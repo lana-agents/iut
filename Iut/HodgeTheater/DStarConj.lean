@@ -27,10 +27,10 @@ arguments: `BelyiCuspSpec` (MR8) and `RelIsomDGC.Exists` (MR7).
   preserving `Δ_C` acts on `Gal(k̄ / K)` as conjugation by `σ` with `σ(j) = j`);
 * `resK` (`π₁(C_K) → Gal(k̄ / K)`), `iotaK` (`k̄ ≃ F̄`, an `F_mod`-embedding), **`iotaK_resK`**:
   `π₁(C_K) ↪ π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)` is `resK` conjugated by `iotaK`;
-* **`ckSemiAbsConj`**; **`hAbs_of_strict`**, **`piCmodAutEquivOfStrict`**: the input `hAbs` of
-  `DStarDescent` discharged; `CKStrictSemiAbs` is proved in `DStarElastic.lean` (`ckStrictSemiAbs`)
-  from the very elasticity of `Gal(F̄/F_mod)` ([AbsTopI] Thm. 1.7 (iii)), the remaining standard
-  input `hEl`.
+* **`ckSemiAbsConj`**; **`hAbs_of_strict`**, **`piCmodAutEquivOfStrict`**,
+  **`piCK_aut_eq_conj_of_strict`**: the input `hAbs` of `DStarDescent` discharged;
+  `CKStrictSemiAbs` is proved in `DStarElastic.lean` (`ckStrictSemiAbs`) from the very
+  elasticity of `Gal(F̄/F_mod)` ([AbsTopI] Thm. 1.7 (iii)), the remaining standard input `hEl`.
 -/
 
 noncomputable section
@@ -458,6 +458,17 @@ def piCmodAutEquivOfStrict (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) :
     piCmod D ≃* contAut (piCK D) :=
   piCmodAutEquiv D hDGC hj (hAbs_of_strict D hEl hS (hDGC D.Kt))
+
+/-- **Every continuous automorphism of `π₁(C_K)` is conjugation by a unique element of
+`π₁(C_{F_mod})`** (`piCK_aut_eq_conj`) with `hAbs` discharged by `hAbs_of_strict`. Inputs: `hEl`
+(`Gal(F̄/F_mod)` very elastic, [AbsTopI] Thm. 1.7 (iii)), `BelyiCuspSpec` (MR8),
+`RelIsomDGC.Exists` (MR7). -/
+theorem piCK_aut_eq_conj_of_strict (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (α : piCK D ≃ₜ* piCK D) :
+    ∃! γ : piCmod D, ∀ x, piCKToCmod D (α x) = γ * piCKToCmod D x * γ⁻¹ :=
+  piCK_aut_eq_conj D hDGC hj (hAbs_of_strict D hEl hS (hDGC D.Kt)) α
 
 end HodgeTheater
 

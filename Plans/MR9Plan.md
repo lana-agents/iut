@@ -2162,3 +2162,40 @@ Thm 1.9 (a), (d), (e), Cor. 1.10 (d), (d′)), Rem. 3.1.7 (i), (ii) (l.4320–43
   (2) local functoriality jointly with PFixedLift (needs a local Belyi-cuspidalization input). **Decisions for the
   lead:** whether to start R8b (1)+(3) next; whether `hEl` should be threaded further up (callers of
   `piCmodAutEquivOfStrict` / `piCKu_aut_eq_conj`) as a global hypothesis of the Θ-Hodge theater.
+
+### Session z3 (2026-11-22, lead christian-aa): R8b steps 1–2 (`NFModel` for `C_v`, κ-coric subsets); `hEl` threading
+Literature looked up: IUT I Rem. 3.1.7 (i), (ii) (l.4320–4389: `C_v` = base change of `C_{F_mod}` to `(F_mod)_v`;
+`|C_L|` is the affine line over `L`; the three κ-coric conditions; ∞κ, ∞κ×), Def. 5.2 (v) (l.9228–9268: `M^κ_v,
+M^{∞κ}_v, M^{∞κ×}_v`, `M^κ_v` = `π₁^rat`-invariants of `M^{∞κ}_v`); [AbsTopIII] Def. 1.7 (l.2040–2050, NF-curves);
+Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinates of the non-zero 2-torsion points).
+* **Modelling decision.** The rational functions on `C_L` are those of `|C_L|`, i.e. of the `x`-line over `L`
+  (Rem. 3.1.7 (i)). So `C_v` is represented by the Galois model of the `x`-line over `Kv` (`H = H_L = Gal(Ω/Kv(x))`,
+  inside `Ω = Kv(Ē_v)^alg`), and its NF-model is `ℚ̄(x)`. This also keeps `[Fact (D.H ≤ D.HL)]` of the
+  `recFunctionField` chain (the stack `C_v` itself has `H/H_L = ±1`).
+* **Done** (new files, ≈720 lines; no new inputs, no debts):
+  - `Thm19/NFModelLine.lean` (generic, any char-0 `k`): `eq_zero_of_sum_aeval_mul_eq_zero`, `transcendental_kbarNF`,
+    **`linearDisjoint_adjoin_kbarNF`** (`ℚ̄(t)` and `k̄` linearly disjoint over `ℚ̄` when `t` is transcendental over
+    `k̄`), `mem_F_baseChange_iff_of_H_eq_top` (`F k̄ = k̄(t)`), **`nfModelOfHTop`** (NF-model `F_NF = ℚ̄(t)` of any
+    Galois model with `D.H = ⊤`), `lineData` (Galois model of the `t`-line), `mem_F_lineData_iff`,
+    `mem_range_of_isAlgebraic_F_lineData`, **`nfModelLine`**.
+  - `Uchida/KappaCoric.lean` (abstract triples): `IsKappaCoric`, `IsInfKappaCoric`, `IsInfKappaCoricTimes`
+    (Rem. 3.1.7 (i), (ii) in terms of `ord_x`, `EvalAt`, critical / strictly critical points), **`Iso.isKappaCoric_iff`**
+    (+ ∞κ, ∞κ×: isomorphisms of triples matching the critical points preserve the three sets),
+    `isKappaCoric_of_isOfFinOrder`, `IsKappaCoric.not_inv`, **`IsKappaCoric.isOfFinOrder_of_mul`** (Rem. 3.1.7 (i):
+    `f`, `c·f` κ-coric ⇒ `c` a root of unity).
+  - `Thm19/KappaCoric.lean`: `recSubset`, `mem_recSubset_iff`, **`recKappa`, `recInfKappa`, `recInfKappaTimes`** ⊆
+    `recFunctionField` with `mem_recKappa_iff` etc. (class of `f` in the subset ⇔ `f` κ-coric on the NF-curve, via
+    `recIso`), `strictCrit` (zeroes of `g(t)`), `crit` (and the pole of `t`), `mKappa`, `mInfKappa`, `mInfKappaTimes`,
+    **`mKappaRat`** (`L`-rational part) with `mem_mKappaRat_iff`.
+  - `Thm19/CvLine.lean` (`Cv` namespace; `E₀` over a number field `k₀`, any char-0 `Kv` with `k₀ → Kv`): `ev`,
+    `OmegaV`, `xV`, **`cvData`** (Galois model of `|C_v|`), `hkF_cvData` (`Kv` algebraically closed in `Kv(x)`, from
+    cj `mem_range_of_isAlgebraic_F` for `E_v`), **`nfModelCv`**, `constQbar`, `twoTorsionNF`, **`mKappaV`,
+    `mInfKappaV`, `mInfKappaTimesV`, `mKappaRatV`** (for `[Fact (IsTorallyKummerFaithful Kv)]`). For IUT:
+    `k₀ = F_mod`, `E₀ = curveMod D.E`, `Kv = (F_mod)_v` (`completionAt`; the `IsNonarchimedeanLocalField` instance
+    needed for the Fact instance does not exist for `adicCompletion` yet — small follow-up).
+  - Task 3 (`hEl` threading): all callers on main already take `hEl` explicitly (MR22's `AutCK`, switched in z2);
+    there is no global bundle. Added `DStarConj.piCK_aut_eq_conj_of_strict` (the `hEl` form of `piCK_aut_eq_conj`,
+    the remaining `hAbs`-taking statement). Noted in MR22-plan.md.
+* **Not done / open:** the group-theoretic reconstruction of the critical points and of the `L`-rationality from
+  `π₁(C_v)` (part of R8b step 3, local `RecTripleIso`, deferred with `PFixedLift`); `UL` (`U_L ∩ ℚ̄(x)^×`) is a
+  parameter of `mInfKappaTimes`; Rem. 3.1.7 (ii) existence of a degree-4 κ-coric `f_sol` not formalised.
