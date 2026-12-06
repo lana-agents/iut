@@ -2199,3 +2199,59 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **Not done / open:** the group-theoretic reconstruction of the critical points and of the `L`-rationality from
   `π₁(C_v)` (part of R8b step 3, local `RecTripleIso`, deferred with `PFixedLift`); `UL` (`U_L ∩ ℚ̄(x)^×`) is a
   parameter of `mInfKappaTimes`; Rem. 3.1.7 (ii) existence of a degree-4 κ-coric `f_sol` not formalised.
+
+### Session z4 (2026-12-06, lead christian-aa; resumed after the 2026-11-23 pause)
+* **Review + push of z3's 51cd1a5** (R8b steps 1–2, `piCK_aut_eq_conj_of_strict`): checked against IUT I Rem. 3.1.7
+  (l.4320–4389; `IsKappaCoric` = the three displayed conditions; "divisor defined over a number field" is automatic for
+  `f ∈ F_NF = ℚ̄(x)`); no `sorry`/axioms/Prop-structures; no new debts. Pushed via `~/iut-push.sh` as **51cd1a5** (first validation OOM-killed at the 7G cap at 15:38:02 UTC with LEAN_NUM_THREADS=4; rerun with LEAN_NUM_THREADS=2 green).
+* **`hEl` threading (task 2): complete, no code change needed.** Survey of iut main and the WIP worktrees (`~/mr8-iut`
+  mr22-p2b4, `~/mr10-iut` mr18-r18, `~/lead-iut-b`): the only consumers of the semi-absoluteness family
+  (`hAbs`, `piCK_aut_eq_conj`, `piCmodAutEquiv`, `hAbsCKu_of_strict`, `piCKu_aut_eq_conj`) outside `HodgeTheater/DStar*`
+  are `Multiradial/Theater/AutCK.lean` (takes `hEl` since z2) and MR22's T8 WIP (`PolyConj.exists_iso`, takes `hEl`
+  explicitly, a143d6a). `DStarDescent.piCK_aut_eq_conj` / `piCmodAutEquiv` keep the generic `hAbs` argument; their `hEl`
+  forms are `DStarConj.piCK_aut_eq_conj_of_strict` / `piCmodAutEquivOfStrict`. New callers should use the `_of_strict`
+  forms. No global bundle (lead decision z2 (b)).
+* **Small follow-up noted (not done):** `CvLine` needs `[Fact (IsTorallyKummerFaithful Kv)]` at `Kv = (F_mod)_v =
+  completionAt`. The instance `fact_isTorallyKummerFaithful_localField` needs `[ValuativeRel Kv]
+  [IsNonarchimedeanLocalField Kv]`; neither Mathlib nor any iut package has these for `adicCompletion` (no local
+  compactness of `adicCompletion` in Mathlib either). Options: (i) prove `IsNonarchimedeanLocalField` for
+  `adicCompletion` of a number field (Mathlib-level, ≈300–600 lines: `ValuativeRel.ofValuation`, valuative topology,
+  local compactness from finite residue field + completeness); (ii) prove `IsTorallyKummerFaithful` for
+  `adicCompletion` directly by transport along an iso with a field carrying the instance. Only needed once R8b step 3 /
+  PFixedLift start.
+* **Scoping: the local Belyi cuspidalization input (shared by R8b step 3 and PFixedLift step (2)).**
+  Literature looked up: [AbsTopII] Def. 3.5 (l.4614–4617: strictly Belyi type = defined over a number field and
+  isogenous to a genus-0 hyperbolic curve), Cor. 3.7 (l.4698–4777: `k` of characteristic zero, `G_k` slim, cyclotomic
+  character with open image for some `l`, `D` chain-full with the rel-isom-DGC; conclusions (a)–(c) "for every nonempty
+  open `U_X ⊆ X` **defined over a number field**", l.4735–4736), Rem. 3.7.2 (l.4779–4790: for `k` an MLF, arbitrary closed
+  points via the `p`-adic approximation lemma [Mzk8] Lemma 3.1 — NOT needed for NF-points), Cor. 3.8 (l.4794–4842:
+  comparison/lifting `φ_U`, uniqueness up to `ker(Π_{U_X} ↠ Π_X)`); [AbsTopI] Ex. 4.8 (i) (l.3553–3568: `D` = hyperbolic
+  orbicurves over generalized sub-`p`-adic fields is chain-full and satisfies the rel-isom-DGC by [Mzk5] Thm 4.12; `G_k`
+  slim); [LocAn] Thm A (l.104ff, `K` sub-`p`-adic); [AbsTopIII] Thm 1.9 (a) (l.2109–2142: over a sub-`p`-adic `k`, `Π_U ↠
+  Π_Y` for `U` = `Y` minus NF-points, via [AbsTopII] Cor. 3.7 (a)–(c)), Cor. 1.10 (h) (l.2512–2530, `k` an MLF, l.2352).
+  * **Precise statement (proposal).** `BelyiCuspSpecLoc Ω C hc` := the five clauses of `BelyiCuspSpec`
+    (`Iut/Reconstruction/Cusp/BelyiSpec.lean` l.125–163), but for `C : HypCurve K` with `K` a finite extension of
+    `ℚ_p` (`[IsSlimGk K Ω]`, cj `isSlimGk_padic`, `Cusp/ArithmeticPadic.lean` l.39), with every quantifier over opens
+    `UX ≤ C.U` restricted to `UX` **defined over a number field** (complement consists of closed points with residue
+    field algebraic over the NF-portion `K_NF`), and clause (d) for `C₂` over a finite extension `K₂/ℚ_p` (the
+    `Π_v ≃ Π_v` case needed by PFixedLift / local `RecTripleIso`), for `C` the base change of an NF-curve of strictly
+    Belyi type (for IUT: `C_v`, `X_v` from `C_{F_mod}`, `X_K`).
+  * **It need not be a new debt.** The cj proof `belyiCusp_spec` (cj `Cusp/BelyiCuspSpec.lean` l.131, cj cb06131) is
+    stated over `[NumberField K]` because (1) the Belyi input `GaloisBelyiInput CX M` (cj `Cusp/Cor37b.lean` l.164)
+    requires a number field `M`, and (2) it uses `hDGC : ∀ k [NumberField k], RelIsomDGC.Exists k`. `arithmeticExt`
+    itself is already general (`[IsSlimGk K Ω]`, cj `Cusp/ArithmeticExt.lean` l.129). A local version follows from
+    (A) `RelIsomDGC.Exists k` for finite extensions `k/ℚ_p` — the **same** literature theorem as `hDGC` ([LocAn] Thm A
+    / [Mzk5] Thm 4.12 cover sub-`p`-adic fields; `RelIsomDGC.Exists` (belyi `Anabelian/LocAn.lean` l.305) is already
+    stated for any `[CharZero k]`), i.e. widen MR7's existing debt `hDGC` from number fields to sub-`p`-adic fields
+    (uniqueness over MLFs is proved: cj `relIsomDGC_unique_padic`); (B) a Galois Belyi input over `K_v` obtained by base
+    change of the NF Belyi map (`GaloisBelyiInput` generalised from `[NumberField M]` to `[IsSlimGk M Ω]`, plus a base-
+    change constructor); (C) the NF-restriction of the `UX`-quantifiers in the cj chain lemmas (`exists_belyiChain_cor38₂`).
+    Estimate (B)+(C): 800–1500 lines in cj (Cusp/ files; rule 13 builds), then an iut pin bump. Decision needed (lead):
+    widen `hDGC` to sub-`p`-adic fields (recommended; one literature input, already the source of `hDGC`) vs. a separate
+    named `BelyiCuspSpecLoc` debt (faster, but a second debt for the same theorem).
+* **Hand-off 2026-12-06 (MR9 track agent, session z4).** Merged iut **51cd1a5** (= z3's 51cd1a5 rebased). No WIP
+  (`mr9-z3` = main after push). Debts unchanged: `hEl` (standard input, [AbsTopI] Thm 1.7 (iii)), `BelyiCuspSpec`
+  (MR8), `RelIsomDGC.Exists` (MR7), `PFixedLift` (deferred). **Next steps:** R8b step 3 + PFixedLift jointly (deferred),
+  needing the local Belyi input above and `IsNonarchimedeanLocalField` (or Kummer-faithfulness) for `completionAt`.
+  **Decisions for the lead:** (1) `hDGC` widening vs. `BelyiCuspSpecLoc`; (2) whether to start the
+  `completionAt` local-field instance (Mathlib-level) now or with step 3.
