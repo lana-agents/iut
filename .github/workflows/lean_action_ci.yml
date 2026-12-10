@@ -11,9 +11,44 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # GitHub's hard limit is 360 minutes. The build step below stops itself earlier so that
+    # the `.lake` cache is still saved; the next run then continues from the saved cache.
+    timeout-minutes: 350
 
     steps:
       - uses: actions/checkout@v5
+
+      # The full build (all dependencies are compiled from source, only Mathlib has an
+      # upstream cache) takes about as long as one job may run. `lean-action`'s own cache is
+      # saved only when the whole job succeeds, so a build that hits the limit never
+      # warms the cache and every later run starts cold. Manage the cache explicitly instead.
+      - name: Restore build cache
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ./.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.sha }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
+            lake-${{ runner.os }}-
+
+      # Installs elan and fetches the Mathlib cache; does not build.
       - uses: leanprover/lean-action@v1
         with:
-          build-args: "--wfail"
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+
+      - name: Build
+        id: build
+        timeout-minutes: 320
+        run: lake build --wfail
+
+      # Save also when the build step failed or timed out, so progress is not lost.
+      - name: Save build cache
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ./.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.sha }}
