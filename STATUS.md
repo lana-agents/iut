@@ -35,10 +35,10 @@
 | MR1 Θ-data | **partial** | 95ca8e7 (`decomp := decompGroup`, `decomp_eq`; shells #6, #38 gone); 3d1f3f8 (`CoreOfJ.lean`, `thetaDataOfJ`: #39 reduced to a condition on j) | **#37** `Anabelian/Local.lean:52` `IsThetaRootModel := IsTypeOneZModPM` still present; `IsThetaRootModel_iff_EtTh` missing (needs `Δ^ell ≅ E[ℓ]` and `Π^tp ↠ ℤ`, i.e. MR13/MR14) | 2–3 k / 2–3 sessions |
 | MR2 π₁ | partial (in pi1/oka) | iut uses pi1 ed24c6c (`Cusp/SurfacePi1.lean`) | see §dependency repos | — |
 | MR3 weights | partial / mostly missing | b4f3e57 (Lemma 4.5 (v) consumer) | shell #35 `Cusp/Weights.lean` `IsQCyclotomic` hypotheses; Cor 1.10 (c) blocked | see repos |
-| MR4 LCFT | partial | iut uses `artin_transfer`, `artin_naturality`, `h2ZHatOneEquiv` | #43 duality shells live only in LCFT; iut does not need them as built | — |
+| MR4 LCFT | partial | iut uses `artin_transfer`, `artin_naturality`, `h2ZHatOneEquiv` | LCFT a6655a8: `localTateDuality`, `localH3Vanishing`, `h3FiniteLevelVanishing` proved; only `LocalEulerCharacteristic` open (unused by iut) | — |
 | MR5 Kummer | partial | CKT 1d5194f | Prop 1.6 (ii) (K4, `J^d`) | — |
-| MR6 p-adic Hodge | **not started** (padic-hodge repo exists, last push 2026-10-19; not pinned) | — | everything | 150–400 k |
-| MR7 [LocAn] | not started (existence half) | uniqueness `relIsomDGC_unique_padic` in curves-jacobian | `hDGC : RelIsomDGC.Exists` (belyi `Anabelian/LocAn.lean:305`) is passed as an argument ~326 times in `Reconstruction/Thm19/*`, `Cusp/*` | 60–150 k |
+| MR6 p-adic Hodge | **partial, narrow MR6a scope** (padic-hodge c440cf8, idle since 10-19, not pinned anywhere) | Tate's H¹(ℂ_p(j)), HT decomposition, p-divisible groups, Tate's Thm 4 over `O_{K'}`, PH5 Kummer maps (§5) | the glue to MR7 (B4-lite); everything [LocAn] S4–S7 needs beyond §9 | 30–100 k (for what MR7 needs) |
+| MR7 [LocAn] | **uniqueness done; existence = skeleton** | cj `innerRigid`, `relIsomDGC_unique_*`; cj `LocAn/ExistsAssembly.lean` (`relIsomDGC_exists_mlf`, `_numberField` from debts `ExistsProperMLF`, `AffineReduction`, `DescentNF`) | `hDGC : RelIsomDGC.Exists` (belyi `Anabelian/LocAn.lean:305`) is passed as an argument ~326 times in `Reconstruction/Thm19/*`, `Cusp/*` | 60–150 k |
 | MR8 Belyi cusp | **iut side done modulo MR7** | 3742d75 (shell #34 removed), 171522b, fbfa466 | local version `BelyiCuspSpecLoc` over K/ℚ_p (generalise cj `GaloisBelyiInput` `Cusp/Cor37b.lean:164` from `[NumberField]` to `[IsSlimGk]`) | 1–2 k / 2–3 sessions |
 | MR9 AbsTopIII 1.9 / 1.10 | **partial, large progress** (120 commits; ~51 k lines in `Reconstruction/`) | `Thm19/RecFunctionField.lean:103,117` `recFunctionField`, `recFunctionFieldEquiv`; 2f72fc0 (`hEl`); 51cd1a5 (`CvLine`, κ-coric) | debts `hDGC` (MR7), `hEl` ([AbsTopI] Thm 1.7 (iii)), `PFixedLift`, Cor 1.10 (c) (MR3), K4; **R8b step 3**: local `RecTripleIso` along `Aut(Π_v)`; instance `IsTorallyKummerFaithful` for `completionAt` | 3–6 k / 5–10 sessions |
 | MR10 Aut-holomorphic | partial (paused since 2026-10-25) | `Iut/AutHolomorphic/` ~9 k lines; be269cb, f357df2 | T7 (cores, `E → H` for general X; Cor 2.7 (a)), co-holomorphicisations, `A_p` via frames; shells #18, #22 | 6–12 k / 6–10 sessions |
@@ -76,10 +76,11 @@ Size left is in k lines / agent sessions.
 
 **Total remaining IUT-specific (iut):** roughly 100–190 k lines, or 130–200 sessions. MR23–MR30 account for ~70–130 k of that. MR6/MR7 come on top (see §5).
 
-## 3. Critical path today
+## 3. Critical path today (sections 2 and 3 are in reverse order)
 
 **MR6/MR7 → (`hDGC`) → MR9 R8b step 3 → MR21 `PFixedLift` → MR22 → MR23 → MR24 → MR25 → MR27 → MR28 → MR29 → MR30.**
 
+- **MR7 detail:** the existence debt `ExistsProperMLF` (cj, stages S4–S7, T6/T7) needs semistable models over `O_K` and arithmetic Chern classes. Nothing in the stack has these, so it is the longest unmet chain. MR6 is not even consumed yet (padic-hodge is not a dependency of cj).
 - If Phase I is accepted (§8.3: `RelIsomDGC.Exists` as the one classical hypothesis), MR6/MR7 drop off the path. The IUT spine is then **MR9 (R8b) → MR21 → MR22 → MR23/MR24 → … → MR30**. Of that spine, MR23–MR30 (~100–200 k lines) are entirely unstarted on genuine objects. That is now the bulk of the remaining IUT-specific work.
 - **Unblocked right now:**
   - MR9 R8b prerequisites (W1, W2);
