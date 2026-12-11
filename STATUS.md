@@ -1,4 +1,4 @@
-# IUT III Thm 3.11 (MR30) — status refresh, 2026-12-11 (version 4, still partial: MR12–MR30 and repo details pending)
+# IUT III Thm 3.11 (MR30) — status refresh, 2026-12-11 (version 5: MR12–MR30 detail and the repo survey are still pending)
 
 Base: iut `upstream/main` = `a6f2bed` (2026-12-06). There are 358 commits since the roadmap (2026-10-16), and `Iut/` has ~232 k lines.
 Sections for MR12–MR30, the dependency repos and the next wave will follow in the next commit.
@@ -23,6 +23,38 @@ Sections for MR12–MR30, the dependency repos and the next wave will follow in 
 Decisions the MR9 lead has to make (z4 hand-off, `Plans/MR9Plan.md` end):
 1. widen `hDGC` to sub-p-adic fields (recommended), or add a separate debt `BelyiCuspSpecLoc`;
 2. when to start the `completionAt` local-field instance.
+
+## 1b. Milestones MR12–MR30 (preliminary, from the commit log; the detailed survey is pending)
+
+| MR | status | latest evidence |
+|---|---|---|
+| MR12 GEA | partial (formal-schemes, active today) | tfg pins with "MR12 T2 S6" (e967aa6) |
+| MR13 tempered anabelian | partial | a6f2bed (step 7, Route B from Galois Tate covers), 08d99cd, b80e5d8; debts `FISlim`, the 4 tfg `TateS6` shells |
+| MR14 étale theta | partial | bf129b3 (run 18); debts C1 `LevelsDominated`, "debt Z" |
+| MR15 mono-theta | partial | 34206d6 (obligation 13 discharged modulo C1, Z, 13a) |
+| MR16 FrdI | partial | `PreservesBase` proved for slim Galois bases, not for `Π_v` |
+| MR17 p-adic/arch Frobenioids | partial | e44ae06 (FrdII Thm 2.4 for `C_v`); `Frobenioid/Angular/` |
+| MR18 tempered Frobenioids | partial, active | b4a9966 (T10 run 17), 577f9a1; debts `TempSlot.Cor53iv`, `TempAutLift`, `CuspDecompFix`, `PivCountable`, `hKummer` |
+| MR19 global Frobenioids | partial | f5c6959; κ-coric items wait for MR9 R8b |
+| MR20 prime-strips | mostly done | a58c38e (T8, genuine strips), f26feba |
+| MR21 Cor 5.3 | partial | 00b412d, 7e16f22 (Cor 5.3 (ii)/(iii) on all of V), e5fdd26 (Θ-Hodge theaters; (iv) is a named input) |
+| MR22 Hodge theaters | partial | 7fe1f38, 56a5dcf, 821d7bc (T5/T6); labels still data (#10) |
+| MR23–MR30 | **not started** on genuine objects (no commits); only the model layers `Wall/`, `ThetaLink/`, `LogLink/` exist | — |
+
+## 3. Critical path today
+
+**MR6/MR7 → (`hDGC`) → MR9 R8b step 3 → MR21 `PFixedLift` → MR22 → MR23 → MR24 → MR25 → MR27 → MR28 → MR29 → MR30.**
+
+- If Phase I is accepted (§8.3: `RelIsomDGC.Exists` as the one classical hypothesis), MR6/MR7 drop off the path. The IUT spine is then **MR9 (R8b) → MR21 → MR22 → MR23/MR24 → … → MR30**. Of that spine, MR23–MR30 (~100–200 k lines) are entirely unstarted on genuine objects. That is now the bulk of the remaining IUT-specific work.
+- **Unblocked right now:**
+  - MR9 R8b prerequisites (W1, W2);
+  - MR22 labels (W3);
+  - MR18 T10 (W5);
+  - MR13 tfg shells (W6);
+  - MR1 (W8);
+  - MR10 T7;
+  - MR6 (padic-hodge);
+  - and the *construction* parts of MR23 (mono-theta environments in theaters: MR15 is far enough) and MR24 (Gaussian monoids over the MR20 prime-strips).
 
 ## 2. Current shell list (HEAD a6f2bed)
 
