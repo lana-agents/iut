@@ -1,4 +1,4 @@
-# IUT III Thm 3.11 (MR30) — status refresh, 2026-12-11 (version 3, still partial)
+# IUT III Thm 3.11 (MR30) — status refresh, 2026-12-11 (version 4, still partial: MR12–MR30 and repo details pending)
 
 Base: iut `upstream/main` = `a6f2bed` (2026-12-06). There are 358 commits since the roadmap (2026-10-16), and `Iut/` has ~232 k lines.
 Sections for MR12–MR30, the dependency repos and the next wave will follow in the next commit.
@@ -85,3 +85,17 @@ These are the real debts.
 - #34 and #38 are struck through, but `CuspData.Iso.map_inertia` and `bad_theta_model` are still `shell`s.
 - #44 (`CuspidalPresentation`, …) is not found in any pinned package. It was probably renamed or removed.
 - The tfg `TateS6` shells and the debts in 2c are missing from §5.
+
+## 4. Next wave (provisional; will be refined once the MR12–MR30 and repo surveys land)
+
+| # | repo | goal: done when … | start from | deps |
+|---|---|---|---|---|
+| W1 | iut | the instance `[Fact (IsTorallyKummerFaithful (completionAt …))]` (or `IsNonarchimedeanLocalField` for `adicCompletion` of a number field) is synthesised, and `CvLine` builds without the instance as a parameter (MR9 z4 follow-up; 300–600 lines) | `Iut/Reconstruction/Thm19/CvLine.lean`, `fact_isTorallyKummerFaithful_localField` | none |
+| W2 | curves-jacobian, then an iut pin bump | `GaloisBelyiInput` (`Cusp/Cor37b.lean:164`) and `exists_belyiChain_cor38₂` are generalised from `[NumberField M]` to `[IsSlimGk M Ω]` with NF-restricted opens, and `belyiCusp_spec` holds over finite `K/ℚ_p` under `hDGC` widened to sub-p-adic `k` (the "local Belyi input" of MR9 z4) | cj `Cusp/BelyiCuspSpec.lean:131`, `Cusp/ArithmeticExt.lean:129` | lead decision: widen `hDGC` (recommended) |
+| W3 | iut | MR22 labels: `DThetaPmEllNFHT.γ₀_apply` and `Iso.glue` (shell #10) are removed, because the labels are computed from `π₁` (cusp labels via `Theater/SemilinearCusp.lean`, `cusp_label_tau`) | `HodgeTheater/HodgeTheater.lean:56,84`, `Multiradial/Theater/*` | none |
+| W4 | iut | the shell `CuspData.Iso.map_inertia` is removed: `CuspData` keeps only genuine `arithCuspData`, and the allowlist entry is deleted | `Reconstruction/Cusp/Belyi.lean:50`, `Cusp/BelyiSpec.lean:84` | none (small) |
+| W5 | iut | MR18 T10: `TempSlot.Cor53iv` and `TempAutLift` are proved for the genuine tempered `F_v` (`tempFrobV`), so `ThetaHT.isoToD_bijective` holds without `hT` | `HodgeTheater/ThetaHT.lean:172–243`, `HodgeTheater/TempSlotModel.lean:177`, `Multiradial/PrimeStrip/PivTateFrob.lean` | none |
+| W6 | tfg | MR13: the shells `TateS6.CovData.hunr₀/hunr₁` and `CovRational.{cusp, node}` are proved for the Tate covers (or turned into `def`s with constructions), then the iut pin is bumped and the 4 allowlist entries are dropped | tfg `SemistableReduction/TateS6Cov.lean`, `TateS6Datum.lean`; iut `RouteBTate` (a6f2bed) | none |
+| W7 | padic-hodge | MR6: the first sub-result on the [LocAn] path (exact target pending the repo survey) | padic-hodge plan | none |
+| W8 | iut | MR1: `IsThetaRootModel_iff_EtTh`, with shell #37 and `bad_theta_model` removed | `Anabelian/Local.lean:52`, `Cor312/ThetaData/LocalConditions.lean:191`, `EtaleTheta/Env/*` | the trusted-closure change is approved for MR1 (Zulip #634) |
+| W9 | iut | a debt ratchet: `scripts/debt_lint.sh`, plus a list of the named hypotheses of §2c, run in `.orchestra/validation.sh` | `scripts/shell_lint.sh` | none (small) |
