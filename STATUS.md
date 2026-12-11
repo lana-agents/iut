@@ -1,7 +1,7 @@
-# IUT III Thm 3.11 (MR30) — status refresh, 2026-12-11 (version 2, still partial)
+# IUT III Thm 3.11 (MR30) — status refresh, 2026-12-11 (version 3, still partial)
 
 Base: iut `upstream/main` = `a6f2bed` (2026-12-06). There are 358 commits since the roadmap (2026-10-16), and `Iut/` has ~232 k lines.
-Sections for MR12–MR30, the shell list, the dependency repos and the next wave will follow in the next commit.
+Sections for MR12–MR30, the dependency repos and the next wave will follow in the next commit.
 
 ## 1. Milestones MR0–MR11
 
@@ -23,3 +23,65 @@ Sections for MR12–MR30, the shell list, the dependency repos and the next wave
 Decisions the MR9 lead has to make (z4 hand-off, `Plans/MR9Plan.md` end):
 1. widen `hDGC` to sub-p-adic fields (recommended), or add a separate debt `BelyiCuspSpecLoc`;
 2. when to start the `completionAt` local-field instance.
+
+## 2. Current shell list (HEAD a6f2bed)
+
+### 2a. Allowlist entries tagged `shell` (32: 28 in iut, 4 in tfg)
+These must disappear by MR30. Paths are relative to `Iut/`.
+
+| entry | file:line | stands for | §5 # | removed by |
+|---|---|---|---|---|
+| `Wall.EtaAlg.{side_nonempty, ind12_acts_on_S, etUnitOnly, realisation}` | `Wall/EtaAlg.lean:96` | (Ind1/2) and the realisation of 3.11 (ii) as inputs | 1 | MR30 (superseded by the constructed algorithm) |
+| `Wall.Scaling.good` | `Wall/Scaling.lean:126` | the scaling is trivial at good primes (Wall model) | (3/45) | MR29/MR30 |
+| `Wall.ValBPS.{finrank_eq_one, pilot_ne_zero, localPilot_ne_zero, Iso.map_localPilot}` | `Wall/BPS.lean:175` | an abstract real line with pilots | 4 | MR20, MR25 |
+| `Wall.EtUnitBPS.iso_model` | `Wall/BPS.lean:136` | Θ-pilot / étale-unit iso to the model | 4 | MR25 |
+| `HodgeTheater.DThetaPmEllNFHT.{γ₀_apply, Iso.glue}` | `HodgeTheater/HodgeTheater.lean:56,84` | labels as data (a chosen torsor iso) | 10 | MR22 (+MR15) |
+| `LocalThetaData.bad_theta_model` | `Cor312/ThetaData/LocalConditions.lean:191` | `IsThetaRootModel` stand-in at `V^bad` | 37 | MR1 |
+| `ThetaLink.LinkedChain.logShell` | `ThetaLink/Wall.lean:198` | `∀ n, LogShellCompat D (kum n)` | 14 | MR29 |
+| `LogLink.LocalLogLink.{cont, cont_symm}` | `LogLink/Local.lean:150` | log-link as `φ : k ≃+* k` | 15 | MR26 |
+| `LogLink.LogColumn.{kum_cont, kum_cont_symm}` | `LogLink/Column.lean:59` | Kummer isos as data | 16 | MR26, MR27 |
+| `LogLink.ArchLogLink.cont`, `ArchColumn.kum_cont` | `LogLink/Arch.lean:128,169` | ℂ in place of Aut-holomorphic spaces | 18 | MR10, MR26 |
+| `LogLink.LatticeKummer.unit` | `LogLink/Kummer.lean:248` | Kummer isos are unit-induced | 19 | MR29, MR30 |
+| `LogLink.AnabelianKummer.anab`, `GalKummer.gal` | `LogLink/GalKummer.lean:362,369` | "Kummer identifications are scalings" | 20 | MR21, MR30 |
+| `LogLink.FullGalKummer.gal` | `LogLink/GalKummerAll.lean:544` | archimedean radial normalisation | 22 | MR10, MR26 |
+| `LogLink.LGPColumn.{strict, kum_gen}`, `LGPLattice.kum_gen` | `LogLink/Split.lean:303`, `LogLink/Thm311LGP.lean:93` | strict generators fixed by Kummer | 23 | MR28, MR29 |
+| `Reconstruction.CuspData.Iso.map_inertia` | `Reconstruction/Cusp/Belyi.lean:50` | residue of #34 (genuine data exists in `Cusp/BelyiSpec.lean:84`) | 34 | MR8/MR9 (likely removable now) |
+| tfg `SemistableReduction.TateS6.CovData.{hunr₀, hunr₁}` | tfg `SemistableReduction/TateS6Cov.lean:113,115` | unramified residues (A1) of the Tate covers | new (MR13 step 7) | MR13 |
+| tfg `TateS6.CovRational.{cusp, node}` | tfg `SemistableReduction/TateS6Datum.lean:167–168` | rationality of nodes and cusps (R1) | new | MR13 |
+
+### 2b. Allowlist entries tagged `statement` (60)
+These are Prop structures that state Thm 3.11 about the model. MR30 replaces them.
+- `LogLink.Thm311` at `LogLink/Thm311.lean:141`
+- `Thm311LGP` at `LogLink/Thm311LGP.lean:126`
+- `Thm15v` and `Thm311iii` at `LogLink/Thm311Rest.lean:529,567`
+- `WallEquiv.NonDerivable.Thm311Package` (34 fields) at `WallEquiv/NonDerivable.lean:118`. This one is kept as a meta-result.
+
+### 2c. Hypotheses passed as theorem arguments (the lint does NOT see these)
+These are the real debts.
+
+| name | where | stands for | removed by | uses |
+|---|---|---|---|---|
+| `hDGC : RelIsomDGC.Exists k` | `Reconstruction/Thm19/*`, `Cusp/*` (e.g. `Thm19/DecompIso.lean:322,339`); defined in belyi `Anabelian/LocAn.lean:305` | existence half of the rel-isom-DGC ([LocAn] Thm A) | **MR7** | 326 lines / 29 files |
+| `hEl : IsVeryElastic (GalG (Fmod D) D.Fbar)` | `HodgeTheater/DStarConj.lean:445…`, `DStarCKu.lean:183…`, `Multiradial/Theater/AutCK.lean` | [AbsTopI] Thm 1.7 (iii) for `F_mod` | MR9 | 37 / 5 files |
+| `hAbs` (`CKStrictSemiAbs`, `CKSemiAbsConj`) | `HodgeTheater/DStarDescent.lean:251–420` | [AbsTopIII] absoluteness (generic form; `_of_strict` versions take `hEl`) | MR9 | 16 |
+| `LevelsDominated` (C1) | `EtaleTheta/ThetaTemperedClass.lean:155` | `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_N}` (2N-gon Tate models) | MR14/MR13 | 55 / 13 files |
+| `FISlim` (`hPY`) | `EtaleTheta/Env/Envelope.lean:253`, `Env/CycRigidity.lean:402…` | finite-index slimness of `Π^tp_Y` | MR13 (tfg `TempSlim.centralizer_eq_bot_of_denseRange` + GEA) | 61 / 14 files |
+| `CuspDecompFix` | `Frobenioid/Tempered/EllTate.lean:421` | CuspSet = geometric cusps | MR18 | 14 |
+| `ActCompat` | `Frobenioid/Tempered/EllB.lean:72` | discharged for the genuine actions (`actCompat_galDeck`); generic form only | MR18 | 26 |
+| `PreservesBase`, `PreservesFrobeniusStructure` | `Frobenioid/Theoreticity.lean:64,76` | FrdI Thm 3.4; proved for slim Galois bases (`Thm34Base.lean:430`), not for `Π_v` | MR16 + MR13 | 21 / 22 |
+| `TempSlot.Cor53iv`, `TempAutLift` | `HodgeTheater/ThetaHT.lean:172,188`; `HodgeTheater/TempSlotModel.lean:177` | IUT I Cor 5.3 (iv) at `V^bad`; lifting of `Aut(Π_v)` to `F_v` | MR18 T10 / MR21 | 25 |
+| `KummerLift D v` | `Multiradial/PrimeStrip/Cor53.lean:64` | [AbsTopIII] Prop 3.2 (iv) (discharged for `Π_v` in `KummerLiftPf.lean`) | MR21 | 18 |
+| `DeltaCharacteristic D v` | `Multiradial/PrimeStrip/MonoAn.lean:317` | [AbsAnab] Lemma 1.3.8 for `Π_v` (**text not available**) | MR13/MR2 | 27 |
+| `TempRecon` / `PivCountable` (`hctbl`) | `Multiradial/PrimeStrip/MonoAn.lean:323`, `PivTemp.lean:171` | [SemiAnbd] Prop 3.2 hypotheses; only countability is left | MR18 | 28 |
+| `PFixedLift`, `TauLift` | `Multiradial/PrimeStrip/VdashRes.lean:312,340` | `F → F^⊢` lifts (IUT I Ex 3.3 (iii)) | MR21 (needs MR9 R8b step 3) | 21 |
+| `hKummer` | `Frobenioid/Tempered/ThetaEnvModel.lean:804` | [EtTh] Prop 5.2 (iii) | MR18 | 6 |
+| `hcore : HasCoreUniversally` | `Anabelian/Existence.lean:382,586` | reduced to a condition on `j` via `canLift27` | MR1 | 28 |
+| `hu hl : IsQCyclotomic` | `Reconstruction/Cusp/Weights.lean:121` | weights (Weil RH) | MR3 | 2 |
+| `IsThetaRootModel := IsTypeOneZModPM` | `Anabelian/Local.lean:52` | [EtTh] Def 2.5 (weakened def) | MR1 | 4 |
+
+**Gap in the lint.** It only sees Prop *fields*. Table 2c lives only in prose. Recommended: add a "named debts" list to the allowlist, or a `scripts/debts.txt` checked by grep, so that the debts are ratcheted too.
+
+**ROADMAP §5 is stale in places:**
+- #34 and #38 are struck through, but `CuspData.Iso.map_inertia` and `bad_theta_model` are still `shell`s.
+- #44 (`CuspidalPresentation`, …) is not found in any pinned package. It was probably renamed or removed.
+- The tfg `TateS6` shells and the debts in 2c are missing from §5.
