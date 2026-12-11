@@ -24,22 +24,33 @@ Decisions the MR9 lead has to make (z4 hand-off, `Plans/MR9Plan.md` end):
 1. widen `hDGC` to sub-p-adic fields (recommended), or add a separate debt `BelyiCuspSpecLoc`;
 2. when to start the `completionAt` local-field instance.
 
-## 1b. Milestones MR12–MR30 (preliminary, from the commit log; the detailed survey is pending)
+## 1b. Milestones MR12–MR30
 
-| MR | status | latest evidence |
-|---|---|---|
-| MR12 GEA | partial (formal-schemes, active today) | tfg pins with "MR12 T2 S6" (e967aa6) |
-| MR13 tempered anabelian | partial | a6f2bed (step 7, Route B from Galois Tate covers), 08d99cd, b80e5d8; debts `FISlim`, the 4 tfg `TateS6` shells |
-| MR14 étale theta | partial | bf129b3 (run 18); debts C1 `LevelsDominated`, "debt Z" |
-| MR15 mono-theta | partial | 34206d6 (obligation 13 discharged modulo C1, Z, 13a) |
-| MR16 FrdI | partial | `PreservesBase` proved for slim Galois bases, not for `Π_v` |
-| MR17 p-adic/arch Frobenioids | partial | e44ae06 (FrdII Thm 2.4 for `C_v`); `Frobenioid/Angular/` |
-| MR18 tempered Frobenioids | partial, active | b4a9966 (T10 run 17), 577f9a1; debts `TempSlot.Cor53iv`, `TempAutLift`, `CuspDecompFix`, `PivCountable`, `hKummer` |
-| MR19 global Frobenioids | partial | f5c6959; κ-coric items wait for MR9 R8b |
-| MR20 prime-strips | mostly done | a58c38e (T8, genuine strips), f26feba |
-| MR21 Cor 5.3 | partial | 00b412d, 7e16f22 (Cor 5.3 (ii)/(iii) on all of V), e5fdd26 (Θ-Hodge theaters; (iv) is a named input) |
-| MR22 Hodge theaters | partial | 7fe1f38, 56a5dcf, 821d7bc (T5/T6); labels still data (#10) |
-| MR23–MR30 | **not started** on genuine objects (no commits); only the model layers `Wall/`, `ThetaLink/`, `LogLink/` exist | — |
+Size left is in k lines / agent sessions.
+
+| MR | status | evidence | left | size left |
+|---|---|---|---|---|
+| MR12 GEA | not on the iut side; in formal-schemes (see §5) | iut only uses tfg's `Estranged`/`TateWildFin` | GEA, `Π^tp ↪ Π̂` | see §5 |
+| MR13 tempered anabelian | **partial** (mostly in tfg) | `Reconstruction/Cusp/RouteB{Level,Vertex,Tate}.lean`; a6f2bed, 08d99cd, b80e5d8 | `IsTateLevel` at every level, B1 (`Δ ≃ Π^Σ_{1,1}`), the tfg `TateS6` shells, `FISlim`, `VerticialTempSlim`, `Estranged`; Thm 1.6 rigidity | iut 1–3 k / 2–3; tfg: see §5 |
+| MR14 étale theta | **mostly done** for the Tate curve | 6a28cf2 (#30 removed), `thetaClassTemp`, `exists_etaleThetaSystem`; C1 is discharged at every level (e638209) but still a binder `hC1` in existentials (`ThetaSystem.lean:490`) | `CuspInertiaWeil` (`hG5`, `ThetaProp13.lean:278`); Thm 1.6, Thm 1.10, Cor 2.19 (iii), Prop 1.8 (need MR13) | 3–6 k / 3–5 |
+| MR15 mono-theta | **partial, advanced** | `EtaleTheta/Env/*`; 34206d6; Cor 2.18 (i), (iii), (iv) and 2.19 (i), (ii) for the Tate-curve environments | `FISlim`, `CuspInertiaWeil`, Cor 2.19 (iii), Cor 2.9 (cusp labels, for MR22), Cor 2.18 (ii) | 3–6 k / 4–6 |
+| MR16 FrdI | **done for the types IUT uses** | `Thm34*.lean`, `GaloisSlim.lean:247`, `Tempered/Thm34Temp.lean:598` | `PreservesBase` for the tempered `Π_v` needs `OrbitObj.isSlim` for temp-slim groups (MR13); shell #33 not formally retired | 1–3 k / 2 |
+| MR17 p-adic/arch Frobenioids | **essentially done** | `Thm24iiPfMain.lean` (FrdII Thm 2.4 (i), (ii) for `C_v`), `Frobenioid/Angular/`; 3a6de54, e44ae06 | optional: drop `N ⊆ H`; bundle as `kummer_categoryTheoretic` | 0–1 k / 1 |
+| MR18 tempered Frobenioids | **partial, large** (~15 k in `Frobenioid/Tempered/`) | [EtTh] Thm 4.4, Prop 5.5, Thm 5.6, 5.10 (ii)/(iii), Cor 5.12; T10: `TempSlotModel.lean:223`, `PivTate.lean`, `PivTateFrob.lean` (b4a9966) | `TempAutLift` (`TempSlotModel.lean:177`), `CuspDecompFix` (`EllTate.lean:421`), the analytic field `𝕂` is a parameter of `tempFrobV`, `T` not yet `tempFrobV`, Thm 5.10 as one theorem | 5–10 k / 6–10 |
+| MR19 global Frobenioids, κ-coric | **half done** (global half) | `Global*`, `HodgeTheater/FStar*`, `DStar*`; f7ed1cc, f5c6959; κ-coric subsets 51cd1a5 | κ-coric structure on the genuine `Π_v` (= MR9 R8b step 3 + `PFixedLift`); `ρΘ_v` at `V^bad`; `M_mod` | 2–4 k / 3–5 |
+| MR20 prime-strips | **mostly done** at `V^non` and `V^arc` | `Multiradial/PrimeStrip/*`; a58c38e (T8), 9f482eb; shells #5–#7 removed | H3 `PiToGQuotient` (argument at `Cor53Bij.lean:90`, `MonoAn.lean:309`, `VdashRes.lean:600`; needs the homotopy sequence at the canonical base point), H4 (`C_v` at `V^bad`), H5 (archimedean lattice, MR10), H7 (`LocalToGlobal.lean:24`), `PivCountable` | 1–3 k / 3–4 |
+| MR21 Cor 5.3 | **mostly done** at strip level | Cor 5.3 (ii), (iii) over all of V (`Cor53Bij`, `ArcRigid`, `Cor53Vdash`), Cor 5.6 (i) (`ThetaHT.lean`); 7e16f22, e5fdd26 | `KummerLift` (reduced to `DeltaCharacteristic` + H3), `PFixedLift`/`TauLift` (`VdashRes.lean:312,340`), `TempSlot.Cor53iv`, Cor 5.6 (ii), (iii); shell #20 | 2–4 k / 3–6 |
+| MR22 Hodge theaters | **partial** (~7.8 k in `Multiradial/Theater/`) | T1–T3, T5, T6 (`AutCK`, `SemilinearCusp`); 821d7bc, 7fe1f38 | `ThetaPmEllNFHT` still independent fields (#9), labels as data (#10); T7/T8 `PolyConj.exists_iso` WIP not on main (a143d6a); Props 4.7–4.11, 6.5–6.9, Cor 4.12, 6.10, 6.12 | 8–15 k / 10–15 |
+| MR23 mono-theta in theaters | **not started** | only the model `MonoThetaKummer` (#25) | IUT II Prop 1.1–1.5, Cor 1.10–1.12; Prop 1.1–1.5 need only MR15+MR18 | 8–15 k / 8–12 |
+| MR24 Gaussian monoids | **not started** | model `ThetaLink/Gauss.lean` | IUT II §2–4 | 15–30 k / 15–25 |
+| MR25 Θ-links | not started | shells #12, #13 | uses `FRlfBlack` strips | 4–8 k / 4–8 |
+| MR26 log-links | not started (genuine) | model `LogLink/*`; genuine `PrimeStrip/Mu.lean`; MR11 done | `logLink` on `FStrip` (IUT III Def 1.1, Prop 1.2) | 5–10 k / 6–10 |
+| MR27 log-theta lattice | not started | `LogLink/Lattice.lean` (#17) | IUT III Thm 1.5 | 3–6 k / 4–6 |
+| MR28 IUT III §2 (Thm 2.2) | not started | — | the hardest unmet step | 10–20 k / 12–20 |
+| MR29 IUT III §3 (Props 3.2–3.10) | not started (genuine) | `Concrete/*`, `Arakelov/*` reusable | shells #3, #13, #14, #19, #23, #45 | 10–20 k / 12–20 |
+| MR30 Thm 3.11 | not started | `Multiradial/Spec.lean` (MR0); no `Main.lean` | `alg`, `thm311_i/ii/iii`, empty `shell`/`statement` allowlist | 6–12 k / 8–12 |
+
+**Total remaining IUT-specific (iut):** roughly 100–190 k lines, or 130–200 sessions. MR23–MR30 account for ~70–130 k of that. MR6/MR7 come on top (see §5).
 
 ## 3. Critical path today
 
