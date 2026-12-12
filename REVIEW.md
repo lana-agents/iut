@@ -16,8 +16,10 @@ new `Iut/Multiradial/LogLink/Local.lean` (547 lines), ROADMAP Appendix C +5 line
   ```
   At af8d054 these are lines 453 (`logRingEquiv_image_logLinkShell`), 466
   (`logLinkFieldAct_logLinkShell`) and 476 (`logLink_prop12_vi`), which are unchanged.
-  The CI runs for af8d054 (48999882026, 48999885728) are still running, but they build the same
-  Lean code, so they will fail the same way.
+- **Confirmed at af8d054**: CI run 48999882026 (push, af8d054) has completed with
+  `✖ Building Iut.Multiradial.LogLink.Local` and
+  `error: Local.lean:453:55` (failed to synthesize instance), `466:2` (Type mismatch),
+  `476:57` (failed to synthesize instance).
 - Round-1 item 1 is fixed: there is no error at `oxMuEquiv_mk` or anywhere before line 442, so
   everything up to `logLinkUnits_mem_logLinkShell` compiles. The new round-2 section does not compile.
 - Diagnosis:
