@@ -256,8 +256,8 @@ theorem exists_mem_Hgp_restrict (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (
     ∃ σ ∈ Hgp E ℓ M pm, ∀ c : algebraicClosure k (Ω E), σ c = g c := by
   have hQ := effLevel_smul_Qpt E (compatible_divSys_of_charZero E) ℓ
   rcases hQq : Qpt E ℓ with _ | ⟨xQ, yQ, hQns⟩
-  · rw [hQq, smul_zero] at hQ
-    exact absurd hQ (by simp [genericPoint])
+  · rw [hQq] at hQ
+    exact absurd (hQ.symm.trans (smul_zero _)) (Affine.Point.some_ne_zero (nonsingular_generic E))
   rw [hQq] at hQ
   have hxQ : Transcendental k xQ :=
     transcendental_of_nsmul_eq_some E hQns _ (nonsingular_generic E) hQ (transcendental_xG E)
