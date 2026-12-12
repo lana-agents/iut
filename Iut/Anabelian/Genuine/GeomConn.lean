@@ -27,7 +27,8 @@ The proof is field theory in `Ω`:
   (`ffEmb`), and `k(Q_ℓ) ⊗_k k̄` is a domain (elliptic-curves'
   `WeierstrassCurve.Affine.isDomain_tensor_functionField`, the geometric integrality of `E`);
 * `k(Q_ℓ) ⊗_k k̄` is then a field, and every `g ∈ Gal(k̄ / k)` extends to an automorphism of `Ω`
-  over `k(Q_ℓ)` (`exists_algEquiv_restrict`, mathlib's `IntermediateField.exists_algHom_of_splits'`);
+  over `k(Q_ℓ)` (`exists_algEquiv_restrict`, mathlib's
+  `IntermediateField.exists_algHom_of_splits'`);
 * `k(x) ⊆ k(Q_ℓ)` (`x` is a coordinate of `ℓ Q_ℓ`), so this automorphism lies in `Gal E`, and it
   fixes `Q_ℓ`, so it lies in `Hgp E ℓ M pm` (`QField_fixing_le`).
 -/
@@ -58,14 +59,16 @@ theorem exists_algEquiv_restrict (K : IntermediateField k Ω) [Algebra.IsAlgebra
   have hT : IsField (K ⊗[k] (algebraicClosure k Ω)) :=
     Algebra.TensorProduct.isField_of_isAlgebraic k K (algebraicClosure k Ω) (Or.inr inferInstance)
   letI : Field (K ⊗[k] (algebraicClosure k Ω)) := hT.toField
-  let ψ₁ : K ⊗[k] (algebraicClosure k Ω) →ₐ[k] Ω := Algebra.TensorProduct.productMap K.val (algebraicClosure k Ω).val
+  let ψ₁ : K ⊗[k] (algebraicClosure k Ω) →ₐ[k] Ω :=
+    Algebra.TensorProduct.productMap K.val (algebraicClosure k Ω).val
   let ψ₂ : K ⊗[k] (algebraicClosure k Ω) →ₐ[k] Ω :=
     Algebra.TensorProduct.productMap K.val ((algebraicClosure k Ω).val.comp g.toAlgHom)
   letI : Algebra (K ⊗[k] (algebraicClosure k Ω)) Ω := ψ₁.toRingHom.toAlgebra
   haveI : IsScalarTower k (K ⊗[k] (algebraicClosure k Ω)) Ω :=
     IsScalarTower.of_algebraMap_eq fun c => (ψ₁.commutes c).symm
   have hint : ∀ s : Ω, IsIntegral (K ⊗[k] (algebraicClosure k Ω)) s := fun s => by
-    have h := IsIntegral.map_of_comp_eq (algebraMap K (K ⊗[k] (algebraicClosure k Ω))) (RingHom.id Ω)
+    have h := IsIntegral.map_of_comp_eq (algebraMap K (K ⊗[k] (algebraicClosure k Ω)))
+      (RingHom.id Ω)
       (RingHom.ext fun a => by
         change ψ₁ (a ⊗ₜ 1) = (a : Ω)
         simp [ψ₁]) (Algebra.IsIntegral.isIntegral (R := K) s)
@@ -91,7 +94,8 @@ end Lift
 
 section Point
 
-open scoped Classical
+-- the group law on `E(Ω)` needs `DecidableEq Ω`
+attribute [local instance low] Classical.propDecidable
 
 variable {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (E : WeierstrassCurve k)
 
@@ -244,6 +248,7 @@ def galOfFix (K : IntermediateField k (Ω E)) (hK : xG E ∈ K) (σ : Ω E ≃�
         exact hle z.2
       exact σ.commutes ⟨r, hr⟩ }
 
+omit [E.IsElliptic] in
 lemma galOfFix_apply (K : IntermediateField k (Ω E)) (hK : xG E ∈ K) (σ : Ω E ≃ₐ[K] Ω E)
     (z : Ω E) : galOfFix E K hK σ z = σ z := rfl
 
