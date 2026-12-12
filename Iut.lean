@@ -21,6 +21,7 @@ import Iut.Anabelian.Existence
 import Iut.Anabelian.Genuine.Basic
 import Iut.Anabelian.Genuine.Core
 import Iut.Anabelian.Genuine.Cover
+import Iut.Anabelian.Genuine.GeomConn
 import Iut.Anabelian.Genuine.Homs
 import Iut.Anabelian.Genuine.Inertia
 import Iut.Anabelian.Genuine.Orbifold
@@ -470,6 +471,7 @@ import Iut.Multiradial.PrimeStrip.Mu
 import Iut.Multiradial.PrimeStrip.MvStr
 import Iut.Multiradial.PrimeStrip.OrbitInner
 import Iut.Multiradial.PrimeStrip.OrbitIsoRecon
+import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.PivTemp
