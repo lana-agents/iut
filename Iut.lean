@@ -183,6 +183,7 @@ import Iut.EtaleTheta.Env.BiTheta
 import Iut.EtaleTheta.Env.CocycleExtend
 import Iut.EtaleTheta.Env.CuspBasePoint
 import Iut.EtaleTheta.Env.CycRigidity
+import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
