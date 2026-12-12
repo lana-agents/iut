@@ -19,6 +19,8 @@ sense of Mathlib's `IsNonarchimedeanLocalField`:
   (`instProperSpaceCompletionAt`), hence locally compact.
 -/
 
+noncomputable section
+
 namespace Iut
 
 namespace LocalConstruct
@@ -45,14 +47,13 @@ instance instIsValuativeTopologyCompletionAt : IsValuativeTopology (completionAt
     apply e.unitsCongr.symm.exists_congr fun a ↦ ?_
     simp [-OrderMonoidIso.val_unitsCongr_symm_apply, OrderMonoidIso.unitsCongr_symm_apply,
       e.lt_symm_apply, e, ← Valuation.restrict_def, sub_eq_neg_add]
-    rfl
 
 /-- The valuation of `K_w` is nontrivial. -/
 instance instIsNontrivialCompletionAt : ValuativeRel.IsNontrivial (completionAt K w) := by
   rw [isNontrivial_iff_isNontrivial (Valued.v : Valuation (completionAt K w) _)]
   obtain ⟨π, hπ⟩ := w.maximalIdeal.valuation_exists_uniformizer K
   refine ⟨(π : completionAt K w), ?_, ?_⟩ <;>
-    rw [HeightOneSpectrum.valuedAdicCompletion_eq_valuation, hπ] <;> decide
+    rw [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', hπ] <;> decide
 
 /-- **The completion `K_w` of a number field at a finite place is a non-archimedean local
 field.** -/
@@ -62,3 +63,5 @@ instance instIsNonarchimedeanLocalFieldCompletionAt :
 end LocalConstruct
 
 end Iut
+
+end
