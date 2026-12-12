@@ -28,6 +28,8 @@ The constructions of `Iut/Multiradial/MonoTheta/Env.lean` for the tempered Frobe
 -- projective system over `N` (`M^Θ_*`, IUT II, Prop. 1.1, 1.2); replace `MonoThetaKummer.envF`,
 -- `envD`, `kum` (`LogLink/Thm311Rest.lean`, shell #25) by these.
 
+noncomputable section
+
 namespace Iut
 
 namespace HodgeTheater
@@ -94,3 +96,5 @@ theorem tempEnvF_isCyc_iff_kummerUnit [Finite μ] (hPY : Envelope.FISlim Θ.PY)
 end HodgeTheater
 
 end Iut
+
+end

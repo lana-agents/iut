@@ -376,7 +376,8 @@ it maps the intrinsic Frobenius-like inputs `envFInputs` onto the étale-like in
 lemma kummer_respects (L Kθ : Subgroup G) :
     (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).Respects
       (envFInputs Θ htf aug L Kθ) (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ) := by
-  have hsj : Function.Surjective (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom :=
+  have hsj : Function.Surjective
+      (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom :=
     (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e.surjective
   obtain ⟨hL, hK, hD⟩ :=
     envFInputs_eq_comap Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ
