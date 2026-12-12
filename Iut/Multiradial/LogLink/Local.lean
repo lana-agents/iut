@@ -93,17 +93,21 @@ theorem unitsOneBar_eq : unitsOneBar p = unitsΩ p (PadicAlgCl p) := by
     PadicField.nrm p (PadicAlgCl p) ((u : (PadicAlgCl p)ˣ) : PadicAlgCl p) = 1
   rw [PadicField.nrm_apply, PadicAlgCl.spectralNorm_eq]
 
+/-- An isomorphism maps the torsion subgroup onto the torsion subgroup. -/
+theorem map_torsion_eq {G H : Type*} [CommGroup G] [CommGroup H] (e : G ≃* H) :
+    (CommGroup.torsion G).map (e : G →* H) = CommGroup.torsion H := by
+  ext x
+  simp only [Subgroup.mem_map, CommGroup.mem_torsion]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact (e : G →* H).isOfFinOrder hy
+  · intro hx
+    exact ⟨e.symm x, (e.symm : H →* G).isOfFinOrder hx, by simp⟩
+
 /-- The quotient by the torsion is functorial for isomorphisms. -/
 def torsionQuotCongr {G H : Type*} [CommGroup G] [CommGroup H] (e : G ≃* H) :
     G ⧸ CommGroup.torsion G ≃* H ⧸ CommGroup.torsion H :=
-  QuotientGroup.congr _ _ e (by
-    ext x
-    simp only [Subgroup.mem_map, CommGroup.mem_torsion]
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact (e : G →* H).isOfFinOrder hy
-    · intro hx
-      exact ⟨e.symm x, (e.symm : H →* G).isOfFinOrder hx, by simp⟩)
+  QuotientGroup.congr _ _ e (map_torsion_eq e)
 
 /-- **`O^{×μ}_{\bar{ℚ}_p}` (`Mu.lean`) `≅` `unitsMu p \bar{ℚ}_p` (`LogShellGalois.lean`).** -/
 def oxMuEquiv : OxMuBar p ≃* unitsMu p (PadicAlgCl p) :=
@@ -112,7 +116,7 @@ def oxMuEquiv : OxMuBar p ≃* unitsMu p (PadicAlgCl p) :=
 theorem oxMuEquiv_mk (u : unitsOneBar p) :
     oxMuEquiv p (QuotientGroup.mk u) =
       QuotientGroup.mk (MulEquiv.subgroupCongr (unitsOneBar_eq p) u) :=
-  QuotientGroup.congr_mk _ _ _ _ u
+  QuotientGroup.congr_mk _ _ _ (map_torsion_eq _) u
 
 variable (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 
@@ -122,9 +126,7 @@ theorem oxMuEquiv_smul (σ : PAdicGalois.GK p K) (x : OxMuBar p) :
   induction x using QuotientGroup.induction_on with
   | H u =>
     rw [PrimeStrip.smul_mk, oxMuEquiv_mk, oxMuEquiv_mk]
-    all_goals first
-      | rfl
-      | exact congrArg QuotientGroup.mk (Subtype.ext (Units.ext rfl))
+    rfl
 
 /-! ### The log-link on the units of the domain -/
 
@@ -156,10 +158,7 @@ theorem logUnits_smul (σ : PAdicGalois.GK p K) (x : OxMuBar p) :
   induction x using QuotientGroup.induction_on with
   | H u =>
     rw [logUnits_apply, logUnits_apply, oxMuEquiv_smul, oxMuEquiv_mk]
-    all_goals first
-      | rfl
-      | exact (kTildeMap_tmul ((σ.restrictScalars ℚ_[p]) : PadicAlgCl p →ₐ[ℚ_[p]] PadicAlgCl p)
-          1 _).symm
+    rfl
 
 /-- `a^n` stays in the lattice of `O^×_F`. -/
 theorem pow_mem_lattice (F : IntermediateField ℚ_[p] (PadicAlgCl p)) {a : unitsMu p (PadicAlgCl p)}
@@ -217,8 +216,8 @@ def logRingEquiv : LogField p ≃+* PadicAlgCl p where
   invFun := (logEquivMu p (PadicAlgCl p)).symm
   left_inv := (logEquivMu p (PadicAlgCl p)).symm_apply_apply
   right_inv := (logEquivMu p (PadicAlgCl p)).apply_symm_apply
-  map_mul' x y := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
-  map_add' x y := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
+  map_mul' _ _ := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
+  map_add' _ _ := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
 
 theorem logRingEquiv_apply (z : LogField p) :
     logRingEquiv p z = logEquivMu p (PadicAlgCl p) z := rfl
@@ -350,7 +349,132 @@ def logLinkTautNon (P : FStrip D) : (logLink P).non.Iso (FStripNon.ofThetaData D
 
 end Strip
 
-/-! ### IUT III, Proposition 1.2 (vi) at `v ∈ V^non` -/
+/-! ### The field of `log(†F)_v` and IUT III, Proposition 1.2 (vi) for the log-link -/
+
+section LogLinkField
+
+variable {D : InitialThetaData.{0}}
+
+attribute [local instance] finiteDimensional_Lv_rigid
+
+/-- **The `Π_v`-field underlying `(logLink P).non.comp v`**: the constituent `log(†F)_v` is
+`logFrob D v` (`logLink_non_comp`), the model Frobenioid of the `Π_v`-module
+`LogPiMul D v = (logLinkField P v)^×`; `logLinkField P v` is the field `k∼ = ℚ ⊗ O^{×μ}` of IUT
+III, Definition 1.1 (i), with the field structure transported along `log_k` (`LogField`).
+
+At `V^non` it does not depend on `P`, since `logLink` is constant there: the Kummer data of
+`†F_v` from which `log(†F_v)` should be built are MR21 (`TODO(MR26)` in `logLink`). -/
+abbrev logLinkField (_P : FStrip D) (v : Vnon D) : Type := LogField (pv D v)
+
+/-- **The rational functions of `log(†F)_v` are the units of `logLinkField P v`.** -/
+theorem logLink_ratFun (P : FStrip D) (v : Vnon D) :
+    LogPiMul D v = Additive (logLinkField P v)ˣ := rfl
+
+/-- **The action of `g ∈ Π_v` on the field of `log(†F)_v`**: `\bar{ℚ}_p` acted on through
+`Π_v → G_v`, transported along `log_k`. -/
+def logLinkFieldAct (P : FStrip D) (v : Vnon D) (g : (Piv D v).carrier) :
+    logLinkField P v ≃+* logLinkField P v :=
+  ((logRingEquiv (pv D v)).trans (piToG D v g).toRingEquiv).trans (logRingEquiv (pv D v)).symm
+
+/-- `logLinkFieldAct` is the `Π_v`-action on the rational functions `LogPiMul D v` of `log(†F)_v`
+(the action of `logFrob D v`). -/
+theorem logLinkFieldAct_ratFun (P : FStrip D) (v : Vnon D) (g : (Piv D v).carrier)
+    (u : (logLinkField P v)ˣ) :
+    ((Additive.toMul (g • (show LogPiMul D v from Additive.ofMul u)) : (LogField (pv D v))ˣ) :
+      LogField (pv D v)) = logLinkFieldAct P v g u :=
+  rfl
+
+/-- **The `Π_v`-action on the field of `log(†F)_v` is the action on `k∼`** (through
+`Π_v → G_v`). -/
+theorem logLinkFieldAct_eq (P : FStrip D) (v : Vnon D) (g : (Piv D v).carrier)
+    (z : logLinkField P v) :
+    logLinkFieldAct P v g z = galTilde (piToG D v g) z :=
+  logRingEquiv_symm_smul (pv D v) (Lv D v) (piToG D v g) z
+
+/-- **The log-link on the units of the domain, with values in the field of `log(†F)_v`**
+(IUT III, Definition 1.1 (i)): `a ↦ 1 ⊗ a`, `O^{×μ}_{\bar{ℚ}_p} → logLinkField P v`. -/
+def logLinkUnits (P : FStrip D) (v : Vnon D) (x : OxMuBar (pv D v)) : logLinkField P v :=
+  logUnits (pv D v) (Additive.ofMul x)
+
+/-- **Read through `log(†F)_v ≅ C_v` (`log_k`), the log-link on units is the `p`-adic
+logarithm.** -/
+theorem logRingEquiv_logLinkUnits (P : FStrip D) (v : Vnon D) (u : unitsOneBar (pv D v)) :
+    logRingEquiv (pv D v) (logLinkUnits P v (QuotientGroup.mk u)) =
+      logΩ (pv D v) (MulEquiv.subgroupCongr (unitsOneBar_eq (pv D v)) u) :=
+  logEquivMu_logUnits (pv D v) u
+
+/-- **IUT III, Proposition 1.2 (ii), in the field of `log(†F)_v`**: the log-link turns the
+multiplication of the units of the domain into the addition of the field of the codomain. -/
+theorem logLinkUnits_mul (P : FStrip D) (v : Vnon D) (x y : OxMuBar (pv D v)) :
+    logLinkUnits P v (x * y) = logLinkUnits P v x + logLinkUnits P v y := by
+  apply (logRingEquiv (pv D v)).injective
+  rw [map_add, logRingEquiv_apply, logRingEquiv_apply, logRingEquiv_apply]
+  change logEquivMu _ _ (logUnits _ (Additive.ofMul (x * y))) =
+    logEquivMu _ _ (logUnits _ (Additive.ofMul x)) + logEquivMu _ _ (logUnits _ (Additive.ofMul y))
+  rw [logUnits_mul, map_add]
+
+/-- **The log-link on units is `Π_v`-equivariant** (IUT III, Definition 1.1 (i)): `Π_v` acts on
+the domain `O^{×μ}` through `Π_v → G_v` and on the field of `log(†F)_v` by `logLinkFieldAct`. -/
+theorem logLinkUnits_smul (P : FStrip D) (v : Vnon D) (g : (Piv D v).carrier)
+    (x : OxMuBar (pv D v)) :
+    logLinkUnits P v (piToG D v g • x) = logLinkFieldAct P v g (logLinkUnits P v x) := by
+  rw [logLinkFieldAct_eq]
+  exact logUnits_smul (pv D v) (Lv D v) (piToG D v g) x
+
+/-- **The log-shell `𝓘_{K_v}` in the field of `log(†F)_v`**: `(p*)⁻¹ ⊗ O^×_{K_v}` ([AbsTopIII],
+Definition 5.4 (iii)). -/
+def logLinkShell (P : FStrip D) (v : Vnon D) : Set (logLinkField P v) :=
+  logShellTilde (pv D v) (Lv D v)
+
+/-- **IUT III, Proposition 1.2 (vi), log-shell containment for the log-link**: the units
+`O^×_{K_v}` of the domain are mapped by the log-link into the log-shell of the field of
+`log(†F)_v`. -/
+theorem logLinkUnits_mem_logLinkShell (P : FStrip D) (v : Vnon D) {x : OxMuBar (pv D v)}
+    (hx : oxMuEquiv (pv D v) x ∈ lattice (pv D v) (Lv D v)) :
+    logLinkUnits P v x ∈ logLinkShell P v :=
+  logUnits_mem_logShellTilde (pv D v) (Lv D v) hx
+
+/-- **The log-shell of `log(†F)_v` is the log-shell `𝓘_{K_v}` of `C_v`**: through
+`log(†F)_v ≅ C_v` (`logLinkTautNon`, induced by `log_k = logRingEquiv`), `logLinkShell P v` is
+`𝓘_{K_v} = (p*)⁻¹ · log(O^×_{K_v}) ⊆ \bar{ℚ}_p` (`Iut.logShell`). -/
+theorem logRingEquiv_image_logLinkShell (P : FStrip D) (v : Vnon D) :
+    logRingEquiv (pv D v) '' logLinkShell P v =
+      (fun y : Lv D v => (y : PadicAlgCl (pv D v))) '' logShell (Lv D v) (pv D v) :=
+  image_logShellTilde (Lv D v)
+
+/-- **The log-shell of `log(†F)_v` is fixed by `Π_v`** (its elements are `G_v`-invariant: they
+lie over `K_v`). -/
+theorem logLinkFieldAct_logLinkShell (P : FStrip D) (v : Vnon D) (g : (Piv D v).carrier)
+    {z : logLinkField P v} (hz : z ∈ logLinkShell P v) :
+    logLinkFieldAct P v g z = z := by
+  obtain ⟨a, ⟨u, hu, rfl⟩, rfl⟩ := hz
+  apply (logRingEquiv (pv D v)).injective
+  rw [logLinkFieldAct_eq, logRingEquiv_apply, logRingEquiv_apply, logEquivMu_galTilde,
+    logEquivMu_pStar, logΩ_eq (Lv D v) u hu, map_mul, map_inv₀, map_natCast]
+  congr 1
+  exact (piToG D v g).commutes _
+
+/-- **IUT III, Proposition 1.2 (vi), for the log-link**: the image under the log-link of the
+units `O^×_{K_v}` of the domain lies in the log-shell of `log(†F)_v`, which is `Π_v`-fixed and
+is carried by `log(†F)_v ≅ C_v` onto `𝓘_{K_v}`. -/
+theorem logLink_prop12_vi (P : FStrip D) (v : Vnon D) {x : OxMuBar (pv D v)}
+    (hx : oxMuEquiv (pv D v) x ∈ lattice (pv D v) (Lv D v)) :
+    logLinkUnits P v x ∈ logLinkShell P v ∧
+      (∀ g : (Piv D v).carrier, logLinkFieldAct P v g (logLinkUnits P v x) = logLinkUnits P v x) ∧
+      logRingEquiv (pv D v) (logLinkUnits P v x) ∈
+        (fun y : Lv D v => (y : PadicAlgCl (pv D v))) '' logShell (Lv D v) (pv D v) := by
+  have h := logLinkUnits_mem_logLinkShell P v hx
+  refine ⟨h, fun g => logLinkFieldAct_logLinkShell P v g h, ?_⟩
+  rw [← logRingEquiv_image_logLinkShell P v]
+  exact Set.mem_image_of_mem _ h
+
+end LogLinkField
+
+/-! ### Proposition 1.2 (vi): the statements of MR11 at `v`
+
+The following are the MR11 statements (`Iut/Reconstruction/Local/LogShellGalois.lean`,
+`MonoLogShell`) specialised to `p = p_v`, `K = K_v`, in `k∼ = logLinkField P v`; they do not
+mention `logLink` (its field at `V^non` is `k∼` for every `P`, see `logLinkField`). -/
 
 section Prop12
 
