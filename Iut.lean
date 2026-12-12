@@ -349,6 +349,7 @@ import Iut.Frobenioid.Tempered.EnvTransport
 import Iut.Frobenioid.Tempered.FracPair
 import Iut.Frobenioid.Tempered.Hull
 import Iut.Frobenioid.Tempered.HullEquiv
+import Iut.Frobenioid.Tempered.KbarCompletion
 import Iut.Frobenioid.Tempered.KummerTransport
 import Iut.Frobenioid.Tempered.PadicEmbed
 import Iut.Frobenioid.Tempered.PiTpONS
