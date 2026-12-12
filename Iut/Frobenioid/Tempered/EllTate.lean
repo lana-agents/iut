@@ -415,6 +415,10 @@ variable {K : Type u} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametr
   {ι : Type u} (W : ι → ValuationSubring Ω) (hVW : ∀ i, V ≤ W i)
   (ρ : temperedPi1 O R A V hV →* GalDeck t) (α : ι → Cusp t)
 
+-- TODO(MR18): prove `CuspDecompFix` for the genuine action `tateGalDeckK` (`TateGalSigma`) over
+-- `𝕂 = KbarCompl` (`KbarCompletion`) and the analytic cusps below the cuspidal places of
+-- `Multiradial/Theater/CuspPlaces` (`cuspDecomp`, `isCuspPlace_smul`); this needs the dictionary
+-- between the algebraic cusp places of the Tate curve and the cusps of `Ÿ_∞` (wave 1 T5 stretch).
 /-- **Explicit hypothesis (T7c debt "CuspSet = geometric cusps")**: the decomposition group
 `D_i = N(I^tp_{W i})` of the base cusp over `W i` fixes the analytic cusp `α i` of `Ÿ_∞` below
 it. -/
