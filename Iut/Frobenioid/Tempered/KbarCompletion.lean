@@ -3,7 +3,6 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.Frobenioid.Tempered.TateGalSigma
 import Iut.Frobenioid.Tempered.EllDiv
 import Mathlib.Analysis.Normed.Algebra.Ultra
 import Mathlib.Analysis.Normed.Field.Instances
@@ -39,7 +38,7 @@ noncomputable section
 
 namespace Iut.Frobenioid.BAn
 
-open TateCurvesTheta KummerTheory.Curve
+open TateCurvesTheta
 
 universe u
 
@@ -48,16 +47,17 @@ section KbarCompl
 variable (k : Type u) [NontriviallyNormedField k] [CompleteSpace k] [IsUltrametricDist k]
   (Ω : Type u) [Field Ω] [Algebra k Ω]
 
-/-- **`k̄` with the spectral norm**: a type synonym of `kbar k Ω` (the algebraic closure of `k` in
-`Ω`), so that the norm is not an instance on `kbar k Ω` itself. -/
-def KbarSp : Type u := kbar k Ω
+/-- **`k̄` with the spectral norm**: a type synonym of `k̄ = algebraicClosure k Ω` (the algebraic
+closure of `k` in `Ω`, `KummerTheory.Curve.kbar k Ω`), so that the norm is not an instance on
+`k̄` itself. -/
+def KbarSp : Type u := algebraicClosure k Ω
 
-instance : Field (KbarSp k Ω) := inferInstanceAs (Field (kbar k Ω))
+instance : Field (KbarSp k Ω) := inferInstanceAs (Field (algebraicClosure k Ω))
 
-instance : Algebra k (KbarSp k Ω) := inferInstanceAs (Algebra k (kbar k Ω))
+instance : Algebra k (KbarSp k Ω) := inferInstanceAs (Algebra k (algebraicClosure k Ω))
 
 instance : Algebra.IsAlgebraic k (KbarSp k Ω) :=
-  inferInstanceAs (Algebra.IsAlgebraic k (kbar k Ω))
+  inferInstanceAs (Algebra.IsAlgebraic k (algebraicClosure k Ω))
 
 /-- The spectral norm on `k̄`. -/
 instance KbarSp.normedField : NormedField (KbarSp k Ω) := spectralNorm.normedField k _
@@ -70,10 +70,11 @@ instance : IsUltrametricDist (KbarSp k Ω) := IsUltrametricDist.of_normedAlgebra
 instance : UniformContinuousConstSMul k (KbarSp k Ω) :=
   uniformContinuousConstSMul_of_continuousConstSMul k _
 
-/-- The identification `kbar k Ω ≃ₐ[k] KbarSp k Ω`. -/
-def KbarSp.equiv : kbar k Ω ≃ₐ[k] KbarSp k Ω := AlgEquiv.refl
+/-- The identification `algebraicClosure k Ω ≃ₐ[k] KbarSp k Ω`. -/
+def KbarSp.equiv : algebraicClosure k Ω ≃ₐ[k] KbarSp k Ω := AlgEquiv.refl
 
-lemma KbarSp.norm_equiv (y : kbar k Ω) : ‖KbarSp.equiv k Ω y‖ = spectralNorm k (kbar k Ω) y :=
+lemma KbarSp.norm_equiv (y : algebraicClosure k Ω) :
+    ‖KbarSp.equiv k Ω y‖ = spectralNorm k (algebraicClosure k Ω) y :=
   rfl
 
 /-- **`𝕂 = ` the completion of `k̄`** for the spectral norm. -/
@@ -93,12 +94,12 @@ example : CompleteSpace (KbarCompl k Ω) := inferInstance
 example : NormedAlgebra k (KbarCompl k Ω) := inferInstance
 
 /-- **The dense embedding `ι : k̄ →ₐ[k] 𝕂`.** -/
-def kbarToCompl : kbar k Ω →ₐ[k] KbarCompl k Ω where
+def kbarToCompl : algebraicClosure k Ω →ₐ[k] KbarCompl k Ω where
   __ := (UniformSpace.Completion.coeRingHom : KbarSp k Ω →+* KbarCompl k Ω).comp
     (KbarSp.equiv k Ω).toRingEquiv.toRingHom
   commutes' _ := rfl
 
-lemma kbarToCompl_apply (y : kbar k Ω) :
+lemma kbarToCompl_apply (y : algebraicClosure k Ω) :
     kbarToCompl k Ω y = ((KbarSp.equiv k Ω y : KbarSp k Ω) : KbarCompl k Ω) := rfl
 
 theorem denseRange_kbarToCompl : DenseRange (kbarToCompl k Ω) :=
@@ -106,8 +107,8 @@ theorem denseRange_kbarToCompl : DenseRange (kbarToCompl k Ω) :=
     (UniformSpace.Completion.continuous_coe _)
 
 /-- **`‖ι y‖` is the spectral norm of `y`.** -/
-theorem norm_kbarToCompl (y : kbar k Ω) :
-    ‖kbarToCompl k Ω y‖ = spectralNorm k (kbar k Ω) y := by
+theorem norm_kbarToCompl (y : algebraicClosure k Ω) :
+    ‖kbarToCompl k Ω y‖ = spectralNorm k (algebraicClosure k Ω) y := by
   rw [kbarToCompl_apply, UniformSpace.Completion.norm_coe]
   rfl
 
@@ -116,7 +117,7 @@ variable {k Ω}
 /-- **Every nonzero `x ∈ 𝕂` has the norm of some nonzero `y ∈ k̄`** (density and the ultrametric
 inequality). -/
 theorem exists_norm_kbarToCompl_eq (x : KbarCompl k Ω) (hx : x ≠ 0) :
-    ∃ y : kbar k Ω, y ≠ 0 ∧ ‖kbarToCompl k Ω y‖ = ‖x‖ := by
+    ∃ y : algebraicClosure k Ω, y ≠ 0 ∧ ‖kbarToCompl k Ω y‖ = ‖x‖ := by
   have hpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
   obtain ⟨y, hy⟩ := (denseRange_kbarToCompl k Ω).exists_dist_lt x hpos
   have hyx : ‖kbarToCompl k Ω y - x‖ < ‖x‖ := by rwa [← dist_eq_norm, dist_comm]
