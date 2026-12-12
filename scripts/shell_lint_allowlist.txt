@@ -1887,3 +1887,19 @@ SemistableReduction.TateS6.CovData.towT0	def
 SemistableReduction.TateS6.CovData.towT1	def
 SemistableReduction.TateS6.CovRational.cusp	shell
 SemistableReduction.TateS6.CovRational.node	shell
+# 2026-12-12 (MR23 wave-1 T9): `FrobThetaData` is the Frobenioid-theoretic theta data of [EtTh] §5 on a tempered
+# Frobenioid (N-th root s⊓, s⊔ of a right fraction-pair, base-Frobenius section σ, π, Π_Ÿ ⊆ Π_Y, image of K^×); its Prop
+# fields are the defining conditions of these data (the hypotheses of Model.frobEnv).
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.isIso_s	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.isIso_t	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hs	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.ht	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hb	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hsec	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hsfix	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hπ	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.normal	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hle	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.htfix	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hFN	def
+Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hKfix	def
