@@ -41,7 +41,7 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
 
 ## Main results (IUT III, Proposition 1.2 at `V^non`)
 
-* `logUnits_add` / `logEquivMu_logUnits` (Prop 1.2 (ii)): the log-link turns the multiplicative
+* `logUnits_mul` / `logEquivMu_logUnits` (Prop 1.2 (ii)): the log-link turns the multiplicative
   structure of the units of the domain into the additive structure of the codomain;
 * **`logUnits_mem_logShellTilde`** (log-shell containment, Prop 1.2 (v)(c), (vi)): the units
   `O^×_E` of the domain (`E/ℚ_p` finite, e.g. `E = K_v`) are mapped into the log-shell
@@ -89,8 +89,9 @@ variable (p : ℕ) [Fact p.Prime]
 the spectral norm `nrm`). -/
 theorem unitsOneBar_eq : unitsOneBar p = unitsΩ p (PadicAlgCl p) := by
   ext u
-  rw [mem_unitsΩ, PadicField.nrm_apply, PadicAlgCl.spectralNorm_eq]
-  rfl
+  change ‖((u : (PadicAlgCl p)ˣ) : PadicAlgCl p)‖ = 1 ↔
+    PadicField.nrm p (PadicAlgCl p) ((u : (PadicAlgCl p)ˣ) : PadicAlgCl p) = 1
+  rw [PadicField.nrm_apply, PadicAlgCl.spectralNorm_eq]
 
 /-- The quotient by the torsion is functorial for isomorphisms. -/
 def torsionQuotCongr {G H : Type*} [CommGroup G] [CommGroup H] (e : G ≃* H) :
@@ -100,9 +101,9 @@ def torsionQuotCongr {G H : Type*} [CommGroup G] [CommGroup H] (e : G ≃* H) :
     simp only [Subgroup.mem_map, CommGroup.mem_torsion]
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact hy.map e
+      exact (e : G →* H).isOfFinOrder hy
     · intro hx
-      exact ⟨e.symm x, hx.map e.symm, by simp⟩)
+      exact ⟨e.symm x, (e.symm : H →* G).isOfFinOrder hx, by simp⟩)
 
 /-- **`O^{×μ}_{\bar{ℚ}_p}` (`Mu.lean`) `≅` `unitsMu p \bar{ℚ}_p` (`LogShellGalois.lean`).** -/
 def oxMuEquiv : OxMuBar p ≃* unitsMu p (PadicAlgCl p) :=
@@ -110,7 +111,8 @@ def oxMuEquiv : OxMuBar p ≃* unitsMu p (PadicAlgCl p) :=
 
 theorem oxMuEquiv_mk (u : unitsOneBar p) :
     oxMuEquiv p (QuotientGroup.mk u) =
-      QuotientGroup.mk (MulEquiv.subgroupCongr (unitsOneBar_eq p) u) := rfl
+      QuotientGroup.mk (MulEquiv.subgroupCongr (unitsOneBar_eq p) u) :=
+  QuotientGroup.congr_mk _ _ _ _ u
 
 variable (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 
@@ -118,25 +120,23 @@ variable (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 theorem oxMuEquiv_smul (σ : PAdicGalois.GK p K) (x : OxMuBar p) :
     oxMuEquiv p (σ • x) = galMu σ (oxMuEquiv p x) := by
   induction x using QuotientGroup.induction_on with
-  | H u => rfl
+  | H u =>
+    rw [PrimeStrip.smul_mk, oxMuEquiv_mk, oxMuEquiv_mk]
+    all_goals first
+      | rfl
+      | exact congrArg QuotientGroup.mk (Subtype.ext (Units.ext rfl))
 
 /-! ### The log-link on the units of the domain -/
 
 /-- **The log-link on `O^{×μ}`** (IUT III, Definition 1.1 (i)): the units of the domain become
 elements of the field `k∼ = ℚ ⊗ O^{×μ}` of the codomain, `a ↦ 1 ⊗ a`. -/
-def logUnits : Additive (OxMuBar p) →+ kTilde p (PadicAlgCl p) where
-  toFun x := (1 : ℚ) ⊗ₜ Additive.ofMul (oxMuEquiv p x.toMul)
-  map_zero' := by
-    change (1 : ℚ) ⊗ₜ Additive.ofMul (oxMuEquiv p 1) = 0
-    rw [map_one]
-    exact TensorProduct.tmul_zero _ _
-  map_add' x y := by
-    change (1 : ℚ) ⊗ₜ Additive.ofMul (oxMuEquiv p (x.toMul * y.toMul)) = _
-    rw [map_mul, ofMul_mul, TensorProduct.tmul_add]
-    rfl
+def logUnits : Additive (OxMuBar p) →+ kTilde p (PadicAlgCl p) :=
+  (TensorProduct.mk ℤ ℚ (Additive (unitsMu p (PadicAlgCl p))) 1).toAddMonoidHom.comp
+    (MulEquiv.toAdditive (oxMuEquiv p)).toAddMonoidHom
 
 theorem logUnits_apply (x : OxMuBar p) :
-    logUnits p (Additive.ofMul x) = (1 : ℚ) ⊗ₜ Additive.ofMul (oxMuEquiv p x) := rfl
+    logUnits p (Additive.ofMul x) = (1 : ℚ) ⊗ₜ Additive.ofMul (oxMuEquiv p x) :=
+  TensorProduct.mk_apply _ _
 
 /-- **The log-link is a homomorphism `(O^{×μ}, ·) → (k∼, +)`** (IUT III, Proposition 1.2 (ii)). -/
 theorem logUnits_mul (x y : OxMuBar p) :
@@ -154,13 +154,18 @@ theorem logEquivMu_logUnits (u : unitsOneBar p) :
 theorem logUnits_smul (σ : PAdicGalois.GK p K) (x : OxMuBar p) :
     logUnits p (Additive.ofMul (σ • x)) = galTilde σ (logUnits p (Additive.ofMul x)) := by
   induction x using QuotientGroup.induction_on with
-  | H u => rfl
+  | H u =>
+    rw [logUnits_apply, logUnits_apply, oxMuEquiv_smul, oxMuEquiv_mk]
+    all_goals first
+      | rfl
+      | exact (kTildeMap_tmul ((σ.restrictScalars ℚ_[p]) : PadicAlgCl p →ₐ[ℚ_[p]] PadicAlgCl p)
+          1 _).symm
 
 /-- `a^n` stays in the lattice of `O^×_F`. -/
 theorem pow_mem_lattice (F : IntermediateField ℚ_[p] (PadicAlgCl p)) {a : unitsMu p (PadicAlgCl p)}
     (ha : a ∈ lattice p F) (n : ℕ) : a ^ n ∈ lattice p F := by
   obtain ⟨u, hu, rfl⟩ := ha
-  exact ⟨u ^ n, by simpa using F.pow_mem hu n, by rw [QuotientGroup.mk_pow]⟩
+  exact ⟨u ^ n, by simpa using pow_mem hu n, by rw [QuotientGroup.mk_pow]⟩
 
 /-- **Log-shell containment** (IUT III, Proposition 1.2 (v)(c), (vi)): the log-link maps the
 units `O^×_F` of the domain (`F/ℚ_p` finite, e.g. `F = K_v`) into the log-shell
@@ -170,10 +175,19 @@ theorem logUnits_mem_logShellTilde (F : IntermediateField ℚ_[p] (PadicAlgCl p)
     logUnits p (Additive.ofMul x) ∈ logShellTilde p F := by
   refine ⟨oxMuEquiv p x ^ pStar p, pow_mem_lattice p F hx _, ?_⟩
   have hp0 : (pStar p : ℚ) ≠ 0 := by
-    unfold pStar
-    split_ifs <;> simp [(Fact.out : p.Prime).ne_zero]
-  rw [logUnits_apply, ofMul_pow, ← Nat.cast_smul_eq_nsmul ℤ, ← TensorProduct.smul_tmul,
-    Nat.cast_smul_eq_nsmul ℤ, nsmul_eq_mul, mul_inv_cancel₀ hp0]
+    rw [Nat.cast_ne_zero, pStar]
+    split_ifs
+    · norm_num
+    · exact (Fact.out : p.Prime).ne_zero
+  -- `c ⊗ (n • a) = (n • c) ⊗ a`
+  have key : ∀ (c : ℚ) (a : Additive (unitsMu p (PadicAlgCl p))) (n : ℕ),
+      c ⊗ₜ[ℤ] (n • a) = (n • c) ⊗ₜ[ℤ] a := fun c a n => by
+    have h1 := map_nsmul (TensorProduct.mk ℤ ℚ (Additive (unitsMu p (PadicAlgCl p))) c) n a
+    have h2 := map_nsmul
+      ((TensorProduct.mk ℤ ℚ (Additive (unitsMu p (PadicAlgCl p)))).flip a) n c
+    simp only [TensorProduct.mk_apply, LinearMap.flip_apply] at h1 h2
+    exact h1.trans h2.symm
+  rw [logUnits_apply, ofMul_pow, key, nsmul_eq_mul, mul_inv_cancel₀ hp0]
 
 /-- The image of the log-link on the units fixed by `G_K`: the `G_K`-invariant units are mapped
 into the `G_K`-invariants of `k∼`. -/
@@ -201,8 +215,8 @@ the identity). -/
 def logRingEquiv : LogField p ≃+* PadicAlgCl p where
   toFun := logEquivMu p (PadicAlgCl p)
   invFun := (logEquivMu p (PadicAlgCl p)).symm
-  left_inv := (logEquivMu p (PadicAlgCl p)).left_inv
-  right_inv := (logEquivMu p (PadicAlgCl p)).right_inv
+  left_inv := (logEquivMu p (PadicAlgCl p)).symm_apply_apply
+  right_inv := (logEquivMu p (PadicAlgCl p)).apply_symm_apply
   map_mul' x y := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
   map_add' x y := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
 
@@ -288,7 +302,9 @@ def logFrob : FrobCat :=
 
 /-- **`log(C_v) ≅ C_v`**, induced by `log_k : k∼ ≅ \bar{ℚ}_p` (`GaloisModel.isoOf`). -/
 def logFrobIso : (logFrob D v).Iso (cvFrob D v) :=
-  GaloisModel.isoOf (ContinuousMulEquiv.refl _) (logPiMulEquiv D v)
+  GaloisModel.isoOf (ℓ := ordLog D v) (hℓ := ordLog_smul D v) (ℓ' := ordPi D v)
+    (hℓ' := ordPi_smul D v) (Γ := PAdicGalois.gammaQ)
+    (ContinuousMulEquiv.refl (Piv D v).carrier) (logPiMulEquiv D v)
     (fun g m => logPiMulEquiv_smul D v g m) (fun _ => rfl)
 
 /-- **Coricity of `Π_v`** (IUT III, Proposition 1.2 (i)): `log(C_v) ≅ C_v` lies over the identity
@@ -340,6 +356,8 @@ section Prop12
 
 variable (D : InitialThetaData.{0}) (v : Vnon D)
 
+attribute [local instance] finiteDimensional_Lv_rigid
+
 /-- **IUT III, Proposition 1.2 (vi) (`Ism`-invariance of the log-shells)**: every element `β` of
 `Ism` (the `G_v`-isometries of `O^{×μ}_{\bar{ℚ}_p}`; `β` is read on the domain `O^{×μ}` of the
 log-link through `oxMuEquiv`) acts on the field `k∼` of the codomain preserving the log-shell
@@ -356,7 +374,8 @@ theorem prop12_vi_ism {β : unitsMu (pv D v) (PadicAlgCl (pv D v)) ≃*
 1.2 (vi)); it acts on the codomain by `y ↦ −y`. -/
 theorem prop12_vi_inv :
     invMu ∈ Ism (pv D v) (PadicAlgCl (pv D v)) (Lv D v) ∧
-      ∀ y : PadicAlgCl (pv D v), ismLogEquiv (invMu (p := pv D v)) y = -y :=
+      ∀ y : PadicAlgCl (pv D v),
+        ismLogEquiv (invMu (p := pv D v) (Ω := PadicAlgCl (pv D v))) y = -y :=
   ⟨invMu_mem_Ism, ismLogEquiv_inv⟩
 
 /-- **Log-shell containment at `v`** (IUT III, Proposition 1.2 (v)(c), (vi)): the units
@@ -367,26 +386,22 @@ theorem prop12_vi_containment {x : OxMuBar (pv D v)}
     logUnits (pv D v) (Additive.ofMul x) ∈ logShellTilde (pv D v) (Lv D v) :=
   logUnits_mem_logShellTilde (pv D v) (Lv D v) hx
 
-open PadicSub in
+open Iut.Reconstruction.PadicSub in
 /-- **IUT III, Proposition 1.2 (vi), mono-analytic log-shells** ([AbsTopIII], Proposition 5.8 (ii);
 MR11): the log-shell `𝓘(G_v)` constructed from the topological group `G_v` alone
 (`monoLogShell`) is the log-shell `𝓘_{K_v} ⊆ k∼` of the codomain of the log-link. -/
 theorem prop12_vi_mono :
-    haveI := finiteDimensional_Lv_rigid D v
     galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) '' monoLogShell (Gv D v) =
       logShellTilde (pv D v)
-        (IsScalarTower.toAlgHom ℚ_[pv D v] (Lv D v) (PadicAlgCl (pv D v))).fieldRange := by
-  haveI := finiteDimensional_Lv_rigid D v
-  exact image_galoisMonoLog _
+        (IsScalarTower.toAlgHom ℚ_[pv D v] (Lv D v) (PadicAlgCl (pv D v))).fieldRange :=
+  image_galoisMonoLog _
 
-open PadicSub in
+open Iut.Reconstruction.PadicSub in
 /-- The mono-analytic log-shell lies in the `G_v`-invariants of `k∼`. -/
 theorem mono_invariant (x : unitsQ (Gv D v)) (σ : Gv D v) :
-    haveI := finiteDimensional_Lv_rigid D v
     galTilde σ (galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) x) =
-      galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) x := by
-  haveI := finiteDimensional_Lv_rigid D v
-  exact galoisMonoLog_invariant _ x σ
+      galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) x :=
+  galoisMonoLog_invariant _ x σ
 
 end Prop12
 
