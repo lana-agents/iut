@@ -27,8 +27,8 @@ of characteristic `0` with `k₀ → Kv` (`(F_mod)_v`):
   (v): `M^κ_v, M^{∞κ}_v, M^{∞κ×}_v`), for `Kv` torally Kummer-faithful (e.g. a finite extension of
   `ℚ_p`);
 * **`mKappaAt`, `mInfKappaAt`, `mInfKappaTimesAt`, `mKappaRatAt`**: the same sets for the genuine
-  `(F_mod)_v = completionAt k₀ w` at a finite place `w` of `k₀`, where torally Kummer-faithfulness is
-  inferred (`isTorallyKummerFaithful_completionAt`: `K_w` is a non-archimedean local field,
+  `(F_mod)_v = completionAt k₀ w` at a finite place `w` of `k₀`, where torally Kummer-faithfulness
+  is inferred (`isTorallyKummerFaithful_completionAt`: `K_w` is a non-archimedean local field,
   `instIsNonarchimedeanLocalFieldCompletionAt`, hence `fact_isTorallyKummerFaithful_localField`).
 -/
 
