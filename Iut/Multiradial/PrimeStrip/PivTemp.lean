@@ -165,6 +165,11 @@ section Theta
 
 variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 
+-- TODO(MR18): prove `PivCountable D v` (wave 1, T6). It needs the finiteness of the finite étale
+-- covers of bounded degree of `X̲_v` over `K_v` up to isomorphism (topological finite generation of
+-- the geometric étale fundamental group, a Riemann-existence / specialization input that no
+-- package of the stack provides; belyi's `finite_isoClasses_of_card_le` reduces it to that) plus
+-- countability of the semistable models and covering spaces of their special fibres.
 /-- **The countability input at `v`** (MR18's debt `hctbl`): the pointed Galois objects of the
 presentation of `X̲_v` have a dominating sequence (`tempCountable` of `X̲_v` over
 `K_v`). -/
