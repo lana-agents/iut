@@ -446,6 +446,7 @@ import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
+import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcRigid

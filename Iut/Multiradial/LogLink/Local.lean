@@ -1,0 +1,412 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.PrimeStrip.Full
+import Iut.Multiradial.PrimeStrip.KummerRigid
+import Iut.Multiradial.PrimeStrip.Transport
+import Iut.Reconstruction.Local.LogShellGalois
+
+/-!
+# The log-link of `F`-prime-strips at `V^non` (MR26, first step)
+
+IUT III, Definition 1.1 (i), (iii) and Proposition 1.2 (i), (ii), (v), (vi) at `v ∈ V^non`, on the
+genuine constituents of `Iut/Multiradial/PrimeStrip` (not on the local-field model of
+`Iut/LogLink/Local.lean`, shell #15).
+
+For `v ∈ V^non` the `F`-prime-strip constituent `C_v` is the model Frobenioid of the `Π_v`-module
+`\bar{ℚ}_p^×` (`Cv`, `cvFrob`), and the `F^{⊢×μ}`-constituent is `G_v ↷ O^{×μ}_{\bar{ℚ}_p}`
+(`fmuModel`). IUT III, Definition 1.1 (i): the `p`-adic logarithm determines a `Π_v`-equivariant
+isomorphism `k∼ := (O^×_{\bar{ℚ}_p})^{pf} = ℚ ⊗ O^{×μ}_{\bar{ℚ}_p} ≅ \bar{ℚ}_p`
+(`Iut.Reconstruction.logEquivMu`, MR11); the field structure of `\bar{ℚ}_p` transported to `k∼`
+gives a new `Π_v`-field, and `log(†F_v)` is the Frobenioid constructed from it as `C_v` is
+constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full poly-isomorphism
+`log(†F) ≅ ‡F` (Definition 1.1 (iii)); it maps the units `O^{×μ}` of the domain into the field
+`k∼` of the codomain by `a ↦ 1 ⊗ a`.
+
+## Main definitions
+
+* `oxMuEquiv p : O^{×μ}_{\bar{ℚ}_p} ≃* unitsMu p \bar{ℚ}_p`: the `O^{×μ}` of `Mu.lean` is the one of
+  `LogShellGalois.lean` (same norm), `G_v`-equivariantly (`oxMuEquiv_smul`);
+* `logUnits p : O^{×μ} →+ k∼`, `a ↦ 1 ⊗ a`: **the log-link on the units of the domain**
+  (`logEquivMu_logUnits`: it is the `p`-adic logarithm, read in `\bar{ℚ}_p`); `G_v`-equivariant
+  (`logUnits_smul`);
+* `LogField p`: `k∼` with the field structure transported along `log_k`, `logRingEquiv p`;
+* `logFrob D v`: **`log(C_v)`**, the model Frobenioid of the `Π_v`-module `LogField^×`;
+  `logFrobIso D v : log(C_v) ≅ C_v` (through `log_k`, `GaloisModel.isoOf`), lying over the
+  identity of `D_v` (`logFrobIso_D`, the coricity of `Π_v` of Proposition 1.2 (i));
+* **`logLink : FStrip D → FStrip D`**, `†F ↦ log(†F)`, and `LogLinkHom P Q := (logLink P).Iso Q`
+  (Definition 1.1 (iii)), `nonempty_logLinkHom`.
+
+## Main results (IUT III, Proposition 1.2 at `V^non`)
+
+* `logUnits_mul` / `logEquivMu_logUnits` (Prop 1.2 (ii)): the log-link turns the multiplicative
+  structure of the units of the domain into the additive structure of the codomain;
+* **`logUnits_mem_logShellTilde`** (log-shell containment, Prop 1.2 (v)(c), (vi)): the units
+  `O^×_E` of the domain (`E/ℚ_p` finite, e.g. `E = K_v`) are mapped into the log-shell
+  `𝓘_E = (p*)⁻¹ · log(O^×_E)` of the codomain;
+* **`prop12_vi_ism`** (Prop 1.2 (vi)): every element of `Ism` (the `G_v`-isometries of
+  `O^{×μ}`) preserves the log-shells of the codomain, for every finite `E/K_v`;
+  `prop12_vi_inv` (the inversion `−1` belongs to `Ism`);
+* **`prop12_vi_mono`** (Prop 1.2 (vi), mono-analytic log-shells; [AbsTopIII], Prop 5.8 (ii)):
+  the log-shell `𝓘(G_v)` constructed group-theoretically from `G_v` alone (MR11,
+  `monoLogShell`) is the log-shell `𝓘_{K_v}` of the codomain `k∼`, and lies in the
+  `G_v`-invariants (`mono_invariant`).
+
+## Remaining debts (`TODO(MR26)`)
+
+* `logLink P` does not depend on `P` at `V^non`: `FStrip` records its constituents only as
+  Frobenioids isomorphic to `C_v`, and the passage from `†F_v` to its `Π_v`-field (its Kummer
+  structure) is MR21 (`KummerLift`). Up to isomorphism nothing is lost (all `F`-prime-strips are
+  isomorphic, `FStrip.nonempty_iso`, and `log(†F_v) ≅ C_v ≅ †F_v`), but the log-link should be
+  defined from the Kummer data of `†F_v` once MR21 provides them.
+* At `V^arc` the constituents are passed through unchanged (Definition 1.1 (ii), the archimedean
+  log-link on Aut-holomorphic orbispaces, needs MR10).
+* Shells #15 (`LogLink.LocalLogLink`) and #16 (`LogLink.LogColumn`) are not yet retired: their
+  consumers (`Iut/LogLink/*`) still use the local-field model; switching them to `logLink` is
+  the next MR26 step.
+-/
+
+noncomputable section
+
+namespace Iut
+
+namespace Multiradial
+
+namespace LogLink
+
+open NumberField Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.PrimeStrip
+open scoped TensorProduct
+
+/-! ### `O^{×μ}_{\bar{ℚ}_p}` of `Mu.lean` and of `LogShellGalois.lean` -/
+
+section Units
+
+variable (p : ℕ) [Fact p.Prime]
+
+/-- `O^×_{\bar{ℚ}_p}` of `Mu.lean` (norm one for the norm of `\bar{ℚ}_p`) is `unitsΩ` (norm one for
+the spectral norm `nrm`). -/
+theorem unitsOneBar_eq : unitsOneBar p = unitsΩ p (PadicAlgCl p) := by
+  ext u
+  change ‖((u : (PadicAlgCl p)ˣ) : PadicAlgCl p)‖ = 1 ↔
+    PadicField.nrm p (PadicAlgCl p) ((u : (PadicAlgCl p)ˣ) : PadicAlgCl p) = 1
+  rw [PadicField.nrm_apply, PadicAlgCl.spectralNorm_eq]
+
+/-- The quotient by the torsion is functorial for isomorphisms. -/
+def torsionQuotCongr {G H : Type*} [CommGroup G] [CommGroup H] (e : G ≃* H) :
+    G ⧸ CommGroup.torsion G ≃* H ⧸ CommGroup.torsion H :=
+  QuotientGroup.congr _ _ e (by
+    ext x
+    simp only [Subgroup.mem_map, CommGroup.mem_torsion]
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact (e : G →* H).isOfFinOrder hy
+    · intro hx
+      exact ⟨e.symm x, (e.symm : H →* G).isOfFinOrder hx, by simp⟩)
+
+/-- **`O^{×μ}_{\bar{ℚ}_p}` (`Mu.lean`) `≅` `unitsMu p \bar{ℚ}_p` (`LogShellGalois.lean`).** -/
+def oxMuEquiv : OxMuBar p ≃* unitsMu p (PadicAlgCl p) :=
+  torsionQuotCongr (MulEquiv.subgroupCongr (unitsOneBar_eq p))
+
+theorem oxMuEquiv_mk (u : unitsOneBar p) :
+    oxMuEquiv p (QuotientGroup.mk u) =
+      QuotientGroup.mk (MulEquiv.subgroupCongr (unitsOneBar_eq p) u) :=
+  QuotientGroup.congr_mk _ _ _ _ u
+
+variable (K : IntermediateField ℚ_[p] (PadicAlgCl p))
+
+/-- **`oxMuEquiv` is `G_K`-equivariant.** -/
+theorem oxMuEquiv_smul (σ : PAdicGalois.GK p K) (x : OxMuBar p) :
+    oxMuEquiv p (σ • x) = galMu σ (oxMuEquiv p x) := by
+  induction x using QuotientGroup.induction_on with
+  | H u =>
+    rw [PrimeStrip.smul_mk, oxMuEquiv_mk, oxMuEquiv_mk]
+    all_goals first
+      | rfl
+      | exact congrArg QuotientGroup.mk (Subtype.ext (Units.ext rfl))
+
+/-! ### The log-link on the units of the domain -/
+
+/-- **The log-link on `O^{×μ}`** (IUT III, Definition 1.1 (i)): the units of the domain become
+elements of the field `k∼ = ℚ ⊗ O^{×μ}` of the codomain, `a ↦ 1 ⊗ a`. -/
+def logUnits : Additive (OxMuBar p) →+ kTilde p (PadicAlgCl p) :=
+  (TensorProduct.mk ℤ ℚ (Additive (unitsMu p (PadicAlgCl p))) 1).toAddMonoidHom.comp
+    (MulEquiv.toAdditive (oxMuEquiv p)).toAddMonoidHom
+
+theorem logUnits_apply (x : OxMuBar p) :
+    logUnits p (Additive.ofMul x) = (1 : ℚ) ⊗ₜ Additive.ofMul (oxMuEquiv p x) :=
+  TensorProduct.mk_apply _ _
+
+/-- **The log-link is a homomorphism `(O^{×μ}, ·) → (k∼, +)`** (IUT III, Proposition 1.2 (ii)). -/
+theorem logUnits_mul (x y : OxMuBar p) :
+    logUnits p (Additive.ofMul (x * y)) =
+      logUnits p (Additive.ofMul x) + logUnits p (Additive.ofMul y) :=
+  map_add (logUnits p) (Additive.ofMul x) (Additive.ofMul y)
+
+/-- **Read in `\bar{ℚ}_p` through `log_k`, the log-link is the `p`-adic logarithm.** -/
+theorem logEquivMu_logUnits (u : unitsOneBar p) :
+    logEquivMu p (PadicAlgCl p) (logUnits p (Additive.ofMul (QuotientGroup.mk u))) =
+      logΩ p (MulEquiv.subgroupCongr (unitsOneBar_eq p) u) := by
+  rw [logUnits_apply, oxMuEquiv_mk, logEquivMu_apply, logTensorMu_tmul, Rat.cast_one, one_mul]
+
+/-- **The log-link is `G_K`-equivariant** (IUT III, Definition 1.1 (i): "`Π_v`-equivariant"). -/
+theorem logUnits_smul (σ : PAdicGalois.GK p K) (x : OxMuBar p) :
+    logUnits p (Additive.ofMul (σ • x)) = galTilde σ (logUnits p (Additive.ofMul x)) := by
+  induction x using QuotientGroup.induction_on with
+  | H u =>
+    rw [logUnits_apply, logUnits_apply, oxMuEquiv_smul, oxMuEquiv_mk]
+    all_goals first
+      | rfl
+      | exact (kTildeMap_tmul ((σ.restrictScalars ℚ_[p]) : PadicAlgCl p →ₐ[ℚ_[p]] PadicAlgCl p)
+          1 _).symm
+
+/-- `a^n` stays in the lattice of `O^×_F`. -/
+theorem pow_mem_lattice (F : IntermediateField ℚ_[p] (PadicAlgCl p)) {a : unitsMu p (PadicAlgCl p)}
+    (ha : a ∈ lattice p F) (n : ℕ) : a ^ n ∈ lattice p F := by
+  obtain ⟨u, hu, rfl⟩ := ha
+  exact ⟨u ^ n, by simpa using pow_mem hu n, by rw [QuotientGroup.mk_pow]⟩
+
+/-- **Log-shell containment** (IUT III, Proposition 1.2 (v)(c), (vi)): the log-link maps the
+units `O^×_F` of the domain (`F/ℚ_p` finite, e.g. `F = K_v`) into the log-shell
+`𝓘_F = (p*)⁻¹ · log(O^×_F)` of the codomain (`1 ⊗ a = (p*)⁻¹ ⊗ a^{p*}`). -/
+theorem logUnits_mem_logShellTilde (F : IntermediateField ℚ_[p] (PadicAlgCl p)) {x : OxMuBar p}
+    (hx : oxMuEquiv p x ∈ lattice p F) :
+    logUnits p (Additive.ofMul x) ∈ logShellTilde p F := by
+  refine ⟨oxMuEquiv p x ^ pStar p, pow_mem_lattice p F hx _, ?_⟩
+  have hp0 : (pStar p : ℚ) ≠ 0 := by
+    rw [Nat.cast_ne_zero, pStar]
+    split_ifs
+    · norm_num
+    · exact (Fact.out : p.Prime).ne_zero
+  -- `c ⊗ (n • a) = (n • c) ⊗ a`
+  have key : ∀ (c : ℚ) (a : Additive (unitsMu p (PadicAlgCl p))) (n : ℕ),
+      c ⊗ₜ[ℤ] (n • a) = (n • c) ⊗ₜ[ℤ] a := fun c a n => by
+    have h1 := map_nsmul (TensorProduct.mk ℤ ℚ (Additive (unitsMu p (PadicAlgCl p))) c) n a
+    have h2 := map_nsmul
+      ((TensorProduct.mk ℤ ℚ (Additive (unitsMu p (PadicAlgCl p)))).flip a) n c
+    simp only [TensorProduct.mk_apply, LinearMap.flip_apply] at h1 h2
+    exact h1.trans h2.symm
+  rw [logUnits_apply, ofMul_pow, key, nsmul_eq_mul, mul_inv_cancel₀ hp0]
+
+/-- The image of the log-link on the units fixed by `G_K`: the `G_K`-invariant units are mapped
+into the `G_K`-invariants of `k∼`. -/
+theorem logUnits_invariant {x : OxMuBar p} (hx : ∀ σ : PAdicGalois.GK p K, σ • x = x)
+    (σ : PAdicGalois.GK p K) :
+    galTilde σ (logUnits p (Additive.ofMul x)) = logUnits p (Additive.ofMul x) := by
+  rw [← logUnits_smul, hx]
+
+end Units
+
+/-! ### The field `k∼` of the codomain and `log(C_v)` -/
+
+section Field
+
+variable (p : ℕ) [Fact p.Prime]
+
+/-- **The field `k∼` of the codomain** (IUT III, Definition 1.1 (i); [AbsTopIII], Definition
+3.1 (iv)): `k∼ = ℚ ⊗ O^{×μ}_{\bar{ℚ}_p}` with the field structure transported along `log_k`. -/
+def LogField : Type := kTilde p (PadicAlgCl p)
+
+instance : Field (LogField p) := (logEquivMu p (PadicAlgCl p)).toEquiv.field
+
+/-- **`log_k : k∼ ≅ \bar{ℚ}_p` as a ring isomorphism** (the log-Frobenius functor is isomorphic to
+the identity). -/
+def logRingEquiv : LogField p ≃+* PadicAlgCl p where
+  toFun := logEquivMu p (PadicAlgCl p)
+  invFun := (logEquivMu p (PadicAlgCl p)).symm
+  left_inv := (logEquivMu p (PadicAlgCl p)).symm_apply_apply
+  right_inv := (logEquivMu p (PadicAlgCl p)).apply_symm_apply
+  map_mul' x y := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
+  map_add' x y := (logEquivMu p (PadicAlgCl p)).apply_symm_apply _
+
+theorem logRingEquiv_apply (z : LogField p) :
+    logRingEquiv p z = logEquivMu p (PadicAlgCl p) z := rfl
+
+variable (K : IntermediateField ℚ_[p] (PadicAlgCl p))
+
+/-- **The Galois action on the field of the codomain is the action on `k∼`**: transporting
+`σ ∈ G_K` along `log_k` gives `galTilde σ` ([AbsTopIII], Definition 3.1 (i): `log_k` is
+`Π_k`-equivariant). -/
+theorem logRingEquiv_symm_smul (σ : PAdicGalois.GK p K) (z : LogField p) :
+    (logRingEquiv p).symm (σ (logRingEquiv p z)) = galTilde σ z := by
+  apply (logRingEquiv p).injective
+  rw [RingEquiv.apply_symm_apply, logRingEquiv_apply, logRingEquiv_apply,
+    logEquivMu_galTilde]
+
+/-- `LogField^×`, written additively. -/
+abbrev LogMul : Type := Additive (LogField p)ˣ
+
+/-- `LogField^× ≅ \bar{ℚ}_p^×` through `log_k`. -/
+def logMulEquiv : LogMul p ≃+ PAdicGalois.Mul p :=
+  MulEquiv.toAdditive (Units.mapEquiv (logRingEquiv p).toMulEquiv)
+
+end Field
+
+/-- An action transported along an additive isomorphism. -/
+@[reducible] def transportAction {G M N : Type*} [Monoid G] [AddCommGroup M] [AddCommGroup N]
+    [DistribMulAction G N] (e : M ≃+ N) : DistribMulAction G M where
+  smul g m := e.symm (g • e m)
+  one_smul m := by
+    change e.symm ((1 : G) • e m) = m
+    rw [one_smul, AddEquiv.symm_apply_apply]
+  mul_smul g h m := by
+    change e.symm ((g * h) • e m) = e.symm (g • e (e.symm (h • e m)))
+    rw [AddEquiv.apply_symm_apply, mul_smul]
+  smul_zero g := by
+    change e.symm (g • e 0) = 0
+    rw [map_zero, smul_zero, map_zero]
+  smul_add g m n := by
+    change e.symm (g • e (m + n)) = e.symm (g • e m) + e.symm (g • e n)
+    rw [map_add, smul_add, map_add]
+
+section Frob
+
+variable (D : InitialThetaData.{0}) (v : Vnon D)
+
+/-- **`LogField^×` as a `Π_v`-module** (the rational functions of `log(C_v)`). -/
+def LogPiMul : Type := LogMul (pv D v)
+
+instance : AddCommGroup (LogPiMul D v) := inferInstanceAs (AddCommGroup (LogMul (pv D v)))
+
+/-- `LogField^× ≅ \bar{ℚ}_p^×` as `Π_v`-modules (the action on the left is transported). -/
+def logPiMulEquiv : LogPiMul D v ≃+ PiMul D v := logMulEquiv (pv D v)
+
+instance : DistribMulAction (Piv D v).carrier (LogPiMul D v) :=
+  transportAction (logPiMulEquiv D v)
+
+theorem logPiMulEquiv_smul (g : (Piv D v).carrier) (m : LogPiMul D v) :
+    logPiMulEquiv D v (g • m) = g • logPiMulEquiv D v m :=
+  (logPiMulEquiv D v).apply_symm_apply _
+
+/-- `ord` on the rational functions of `log(C_v)`. -/
+def ordLog : LogPiMul D v →+ ℝ := (ordPi D v).comp (logPiMulEquiv D v).toAddMonoidHom
+
+theorem ordLog_smul (g : (Piv D v).carrier) (m : LogPiMul D v) :
+    ordLog D v (g • m) = ordLog D v m := by
+  change ordPi D v (logPiMulEquiv D v (g • m)) = ordPi D v (logPiMulEquiv D v m)
+  rw [logPiMulEquiv_smul, ordPi_smul]
+
+/-- **`log(C_v)`** (IUT III, Definition 1.1 (i)): the `p_v`-adic Frobenioid over `D_v` of the
+`Π_v`-field `k∼` of the codomain (constructed from `k∼` as `C_v` is constructed from
+`\bar{ℚ}_p`). -/
+abbrev LogCv : Type :=
+  GaloisModel (Piv D v).carrier (ordLog D v) (ordLog_smul D v) PAdicGalois.gammaQ
+
+/-- **`log(C_v)` with its base `D_v`.** -/
+def logFrob : FrobCat :=
+  FrobCat.ofModel (LogCv D v)
+    (Model.toElem (constPhi (Dv D v) PAdicGalois.gammaQ)
+      (bGal (Piv D v).carrier (ordLog D v) (ordLog_smul D v) PAdicGalois.gammaQ)
+      (divGal (Piv D v).carrier (ordLog D v) (ordLog_smul D v) PAdicGalois.gammaQ))
+
+/-- **`log(C_v) ≅ C_v`**, induced by `log_k : k∼ ≅ \bar{ℚ}_p` (`GaloisModel.isoOf`). -/
+def logFrobIso : (logFrob D v).Iso (cvFrob D v) :=
+  GaloisModel.isoOf (ℓ := ordLog D v) (hℓ := ordLog_smul D v) (ℓ' := ordPi D v)
+    (hℓ' := ordPi_smul D v) (Γ := PAdicGalois.gammaQ)
+    (ContinuousMulEquiv.refl (Piv D v).carrier) (logPiMulEquiv D v)
+    (fun g m => logPiMulEquiv_smul D v g m) (fun _ => rfl)
+
+/-- **Coricity of `Π_v`** (IUT III, Proposition 1.2 (i)): `log(C_v) ≅ C_v` lies over the identity
+of `D_v = B^{(temp)}(Π_v)⁰`. -/
+theorem logFrobIso_D :
+    (logFrobIso D v).D = OrbitObj.equivOfIso (ContinuousMulEquiv.refl (Piv D v).carrier) :=
+  rfl
+
+/-- The `F`-prime-strip constituent `log(C_v)`. -/
+def logFComp : FComp D v := ⟨logFrob D v, ⟨logFrobIso D v⟩⟩
+
+end Frob
+
+/-! ### The log-link of `F`-prime-strips -/
+
+section Strip
+
+variable {D : InitialThetaData.{0}}
+
+-- TODO(MR26): define `log(†F_v)` from the Kummer data of `†F_v` (MR21, `KummerLift`) rather than
+-- from the model, and the archimedean constituents by the archimedean log-link (IUT III,
+-- Definition 1.1 (ii); needs MR10). Up to isomorphism nothing changes (`nonempty_logLinkHom`).
+/-- **`†F ↦ log(†F)`** (IUT III, Definition 1.1 (iii)): at `v ∈ V^non` the constituent is
+`log(C_v)`; the archimedean constituents are kept (see the module docstring). -/
+def logLink (P : FStrip D) : FStrip D := ⟨⟨fun v => logFComp D v⟩, P.arc⟩
+
+/-- **A log-link `†F →log ‡F`** (IUT III, Definition 1.1 (iii)): an isomorphism `log(†F) ≅ ‡F`
+(the log-link is the full poly-isomorphism, i.e. the collection of all of them). -/
+def LogLinkHom (P Q : FStrip D) : Type := (logLink P).Iso Q
+
+/-- **Log-links exist between any two `F`-prime-strips.** -/
+theorem nonempty_logLinkHom (P Q : FStrip D) : Nonempty (LogLinkHom P Q) :=
+  FStrip.nonempty_iso _ _
+
+/-- The constituent of `log(†F)` at `v ∈ V^non` is `log(C_v)`. -/
+@[simp] theorem logLink_non_comp (P : FStrip D) (v : Vnon D) :
+    ((logLink P).non.comp v).F = logFrob D v := rfl
+
+/-- **The tautological log-link at `V^non`**: `log(†F)_v ≅ C_v` through `log_k`, over the identity
+of `D_v` (Proposition 1.2 (i)). -/
+def logLinkTautNon (P : FStrip D) : (logLink P).non.Iso (FStripNon.ofThetaData D) :=
+  fun v => logFrobIso D v
+
+end Strip
+
+/-! ### IUT III, Proposition 1.2 (vi) at `v ∈ V^non` -/
+
+section Prop12
+
+variable (D : InitialThetaData.{0}) (v : Vnon D)
+
+attribute [local instance] finiteDimensional_Lv_rigid
+
+/-- **IUT III, Proposition 1.2 (vi) (`Ism`-invariance of the log-shells)**: every element `β` of
+`Ism` (the `G_v`-isometries of `O^{×μ}_{\bar{ℚ}_p}`; `β` is read on the domain `O^{×μ}` of the
+log-link through `oxMuEquiv`) acts on the field `k∼` of the codomain preserving the log-shell
+`𝓘_E` for every finite extension `E` of `K_v`. -/
+theorem prop12_vi_ism {β : unitsMu (pv D v) (PadicAlgCl (pv D v)) ≃*
+      unitsMu (pv D v) (PadicAlgCl (pv D v))}
+    (hβ : β ∈ Ism (pv D v) (PadicAlgCl (pv D v)) (Lv D v))
+    (E : IntermediateField (Lv D v) (PadicAlgCl (pv D v))) [FiniteDimensional (Lv D v) E] :
+    ismTilde β '' logShellTilde (pv D v) (E.restrictScalars ℚ_[pv D v]) =
+      logShellTilde (pv D v) (E.restrictScalars ℚ_[pv D v]) :=
+  ismTilde_logShellTilde hβ E
+
+/-- **The inversion `−1` of `O^{×μ}` belongs to `Ism`** (the `{±1}`-indeterminacy of Proposition
+1.2 (vi)); it acts on the codomain by `y ↦ −y`. -/
+theorem prop12_vi_inv :
+    invMu ∈ Ism (pv D v) (PadicAlgCl (pv D v)) (Lv D v) ∧
+      ∀ y : PadicAlgCl (pv D v),
+        ismLogEquiv (invMu (p := pv D v) (Ω := PadicAlgCl (pv D v))) y = -y :=
+  ⟨invMu_mem_Ism, ismLogEquiv_inv⟩
+
+/-- **Log-shell containment at `v`** (IUT III, Proposition 1.2 (v)(c), (vi)): the units
+`O^×_{K_v}` of the domain (the `G_v`-invariant part of `O^{×μ}`) are mapped by the log-link into
+the log-shell `𝓘_{K_v}` of the codomain. -/
+theorem prop12_vi_containment {x : OxMuBar (pv D v)}
+    (hx : oxMuEquiv (pv D v) x ∈ lattice (pv D v) (Lv D v)) :
+    logUnits (pv D v) (Additive.ofMul x) ∈ logShellTilde (pv D v) (Lv D v) :=
+  logUnits_mem_logShellTilde (pv D v) (Lv D v) hx
+
+open Iut.Reconstruction.PadicSub in
+/-- **IUT III, Proposition 1.2 (vi), mono-analytic log-shells** ([AbsTopIII], Proposition 5.8 (ii);
+MR11): the log-shell `𝓘(G_v)` constructed from the topological group `G_v` alone
+(`monoLogShell`) is the log-shell `𝓘_{K_v} ⊆ k∼` of the codomain of the log-link. -/
+theorem prop12_vi_mono :
+    galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) '' monoLogShell (Gv D v) =
+      logShellTilde (pv D v)
+        (IsScalarTower.toAlgHom ℚ_[pv D v] (Lv D v) (PadicAlgCl (pv D v))).fieldRange :=
+  image_galoisMonoLog _
+
+open Iut.Reconstruction.PadicSub in
+/-- The mono-analytic log-shell lies in the `G_v`-invariants of `k∼`. -/
+theorem mono_invariant (x : unitsQ (Gv D v)) (σ : Gv D v) :
+    galTilde σ (galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) x) =
+      galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) x :=
+  galoisMonoLog_invariant _ x σ
+
+end Prop12
+
+end LogLink
+
+end Multiradial
+
+end Iut
