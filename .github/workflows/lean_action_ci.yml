@@ -4,9 +4,18 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Weekly warm build of the default branch, so its cache is not evicted after 7 days
+    # without access.
+    - cron: '23 4 * * 1'
 
 permissions:
   contents: read # Read access to repository contents
+
+# Runs of the same ref must not race to warm the same cache; do not cancel a long build.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -16,7 +25,7 @@ jobs:
     timeout-minutes: 350
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The full build (all dependencies are compiled from source, only Mathlib has an
       # upstream cache) takes about as long as one job may run. `lean-action`'s own cache is
@@ -24,7 +33,7 @@ jobs:
       # warms the cache and every later run starts cold. Manage the cache explicitly instead.
       - name: Restore build cache
         id: cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ./.lake
           key: lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.sha }}
@@ -33,7 +42,7 @@ jobs:
             lake-${{ runner.os }}-
 
       # Installs elan and fetches the Mathlib cache; does not build.
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           build: false
           test: false
@@ -48,7 +57,7 @@ jobs:
       # Save also when the build step failed or timed out, so progress is not lost.
       - name: Save build cache
         if: always() && steps.cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ./.lake
           key: lake-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.sha }}
