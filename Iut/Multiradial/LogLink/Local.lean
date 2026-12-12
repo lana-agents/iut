@@ -366,6 +366,8 @@ section LogLinkField
 
 variable {D : InitialThetaData.{0}}
 
+open scoped Iut.Reconstruction.PadicSub
+
 attribute [local instance] finiteDimensional_Lv_rigid
 
 /-- **The `Π_v`-field underlying `(logLink P).non.comp v`**: the constituent `log(†F)_v` is
@@ -462,8 +464,10 @@ theorem logLinkFieldAct_logLinkShell (P : FStrip D) (v : Vnon D) (g : (Piv D v).
   apply (logRingEquiv (pv D v)).injective
   rw [logLinkFieldAct_eq, logRingEquiv_apply, logRingEquiv_apply, logEquivMu_galTilde,
     logEquivMu_pStar, logΩ_eq (Lv D v) u hu, map_mul, map_inv₀, map_natCast]
+  have hfix : ∀ y : Lv D v, piToG D v g (y : PadicAlgCl (pv D v)) = y :=
+    fun y => (piToG D v g).commutes y
   congr 1
-  exact (piToG D v g).commutes _
+  exact hfix _
 
 /-- **IUT III, Proposition 1.2 (vi), for the log-link**: the image under the log-link of the
 units `O^×_{K_v}` of the domain lies in the log-shell of `log(†F)_v`, which is `Π_v`-fixed and
