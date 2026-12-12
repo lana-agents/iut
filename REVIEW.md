@@ -4,7 +4,7 @@ Scope: `git diff origin/main...3cd9c73`. It adds `Iut/Multiradial/LogLink/Local.
 
 ## Build: the PR does not compile
 
-- **CI (Lean Action CI, `pull_request` run 48943509204, job 150533665599): FAILURE.** The job reached the new module and failed there:
+- **CI (Lean Action CI): FAILURE in both runs on this commit.** The `push` run 48943464798 (job 150533665599) and the `pull_request` run 48943509204 (job 150533806772) both reached the new module and failed there with the same error:
   ```
   ✖ [12139/12264] Building Iut.Multiradial.LogLink.Local (20s)
   error: Iut/Multiradial/LogLink/Local.lean:115:31: don't know how to synthesize placeholder for argument `he`
@@ -16,7 +16,7 @@ Scope: `git diff origin/main...3cd9c73`. It adds `Iut/Multiradial/LogLink/Local.
       CommGroup.torsion ↥(unitsΩ p (PadicAlgCl p))
   error: Lean exited with code 1
   ```
-  The error is in `oxMuEquiv_mk`, in the term `QuotientGroup.congr_mk _ _ _ _ u`. The `he` argument (the equality of the mapped torsion subgroups) cannot be inferred by unification. The rest of the job then timed out at the 320-minute limit. The `push` run 48943464798 builds the same commit and was still running when this review was written.
+  The error is in `oxMuEquiv_mk`, in the term `QuotientGroup.congr_mk _ _ _ _ u`. The `he` argument (the equality of the mapped torsion subgroups) cannot be inferred by unification. Both jobs then timed out at the 320-minute limit.
 - **Local build:** I started `LEAN_NUM_THREADS=2 lake build Iut.Multiradial.LogLink.Local`, but it did not finish. About 1,600 dependency modules had no cache, and the machine was heavily loaded (load around 26–29). Once CI had shown the failure, I stopped the local build. `.orchestra/validation.sh` was not run.
 - CI also reports these warnings in the new file:
   - `Local.lean:127` and `:161`: the `all_goals first | rfl | …` fallback branches are never executed (`linter.unusedTactic` / `unreachableTactic`).
