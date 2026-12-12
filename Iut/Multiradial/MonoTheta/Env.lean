@@ -162,12 +162,16 @@ def envYCycₜ (PY : Subgroup PX) : envY aug ψ PY ≃ₜ* envY aug ψ' PY where
   toMulEquiv := envYCyc aug ψ ψ' ι hι PY
   continuous_toFun := by
     refine Continuous.subtype_mk ?_ _
+    change Continuous fun z : envY aug ψ PY =>
+      (⟨ι (z : EnvX aug ψ).left, (z : EnvX aug ψ).right⟩ : EnvX aug ψ')
     refine Envelope.continuous_mk ?_ ?_
     · exact (continuous_of_discreteTopology (f := fun m : μ => ι m)).comp
         (Envelope.continuous_left.comp continuous_subtype_val)
     · exact Envelope.continuous_right.comp continuous_subtype_val
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
+    change Continuous fun z : envY aug ψ' PY =>
+      (⟨ι.symm (z : EnvX aug ψ').left, (z : EnvX aug ψ').right⟩ : EnvX aug ψ)
     refine Envelope.continuous_mk ?_ ?_
     · exact (continuous_of_discreteTopology (f := fun m : μ' => ι.symm m)).comp
         (Envelope.continuous_left.comp continuous_subtype_val)
@@ -182,6 +186,15 @@ variable [IsTopologicalGroup PX] (Kum : Subgroup (G → μ)) (Kum' : Subgroup (G
   (hψ' : IsOpen ((act aug ψ').ker : Set PX)) (hKum : ∀ κ ∈ Kum, IsCocycle ψ κ)
   (hKum' : ∀ κ ∈ Kum', IsCocycle ψ' κ)
 
+omit [TopologicalSpace PX] [TopologicalSpace μ] [DiscreteTopology μ] [TopologicalSpace μ']
+  [DiscreteTopology μ'] [IsTopologicalGroup PX] in
+lemma twist_congr' {κ κ' : G → μ'} (h : κ = κ') (hκ : IsCocycle ψ' κ) (hκ' : IsCocycle ψ' κ') :
+    twist (aug := aug) κ hκ = twist κ' hκ' := by
+  subst h
+  rfl
+
+omit [TopologicalSpace PX] [TopologicalSpace μ] [DiscreteTopology μ] [TopologicalSpace μ']
+  [DiscreteTopology μ'] [IsTopologicalGroup PX] in
 include hK in
 /-- **The subgroups `D` correspond** under the change of cyclotome. -/
 theorem map_DY_envYCyc :
@@ -203,10 +216,11 @@ theorem map_DY_envYCyc :
         (twist κ' (hKum' κ' hκ') * MulAut.conj x') w := by
       intro w
       simp only [β₀, MulAut.mul_apply]
-      rw [← (envXCyc aug ψ ψ' ι hι).symm_apply_apply (MulAut.conj _ _), envXCyc_twist,
-        envXCyc_conj, MulEquiv.apply_symm_apply]
-      simp
-    refine ⟨MonoThetaEnv.conjAut (envYCyc aug ψ ψ' ι hι PY).symm α,
+      rw [← (envXCyc aug ψ ψ' ι hι).symm_apply_apply (MulAut.conj
+          ((envXCyc aug ψ ψ' ι hι).symm x') ((envXCyc aug ψ ψ' ι hι).symm w)),
+        envXCyc_twist, envXCyc_conj, MulEquiv.apply_symm_apply,
+        twist_congr' (funext fun σ => ι.apply_symm_apply (κ' σ)) _ (hKum' κ' hκ')]
+    refine Subgroup.mem_map.2 ⟨MonoThetaEnv.conjAut (envYCyc aug ψ ψ' ι hι PY).symm α,
       ⟨β₀, ⟨_, hκ, _, rfl⟩, fun z => ?_⟩, ?_⟩
     · change ((envXCyc aug ψ ψ' ι hι).symm
           (α (envYCyc aug ψ ψ' ι hι PY z)) : EnvX aug ψ) = _
@@ -230,7 +244,7 @@ def modelEnvCycIso {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) {
           (envYCyc aug ψ ψ' ι hι PY).toMonoidHom =
         (thetaSection aug ψ' hle hη').range.map (MulAut.conj (inlY aug ψ' PY (ι ζ))).toMonoidHom := by
       intro ζ
-      rw [Subgroup.map_map, MonoidHom.map_range, MonoidHom.map_range, MonoidHom.comp_assoc]
+      rw [Subgroup.map_map, ← MonoidHom.range_comp, ← MonoidHom.range_comp]
       congr 1
       refine MonoidHom.ext fun g => ?_
       simp only [MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom, Function.comp_apply,
@@ -368,8 +382,6 @@ abbrev kummerUnitAut (q : Θ.PYdd) : Aut Θ.Y :=
 
 end FrobThetaData
 
-open FrobThetaData
-
 variable {T : TemperedFrobenioidData G} (Θ : FrobThetaData T) (htf : Θ.NoTorsion)
 
 /-- The discrete topology on `Aut_C(Y)` ([EtTh], Lemma 5.9(iv)). -/
@@ -385,7 +397,7 @@ def envF : MonoThetaEnv.{u} :=
   haveI : DiscreteTopology (Aut Θ.Y) := ⟨rfl⟩
   frobEnv Θ.hs Θ.ht Θ.hb Θ.π Θ.hsfix Θ.N Θ.Kcst Θ.hKfix htf Θ.hle Θ.htfix Θ.hFN
 
-@[simp] lemma envF_G : (envF Θ htf).G = Θ.EPi := rfl
+lemma envF_G : (envF Θ htf).G = Θ.EPi := rfl
 
 variable {Gk μ : Type u} [Group Gk] [CommGroup μ] [TopologicalSpace μ] [DiscreteTopology μ]
   (aug : G →* Gk) (ψ : Gk →* MulAut μ) (Kum : Subgroup (Gk → μ))
@@ -400,6 +412,7 @@ abbrev envD {PY PYdd : Subgroup G} (hle : PYdd ≤ PY) {η : PYdd → μ}
     (hη : IsCocycle (actDD aug ψ PYdd) η) : MonoThetaEnv.{u} :=
   modelEnv aug ψ Kum hle hψ hKum hη
 
+variable (G) in
 /-- **The inputs of the cyclotomic rigidity algorithm of `envD`** ([EtTh], Cor. 2.18(i)): the
 preimages of `L = l·Δ_Θ`, of `Kθ = Ker(Π_Y ↠ (Π_Y)^Θ)` and of `Δ_Y`. -/
 def envDInputs {PY PYdd : Subgroup G} (hle : PYdd ≤ PY) {η : PYdd → μ}
@@ -419,16 +432,20 @@ variable (ι : Θ.mu ≃* μ)
 /-- The action of `G_K` on `μ_N(Y)` transported along `ι`. -/
 abbrev psiF : Gk →* MulAut Θ.mu := (MulAut.congr ι.symm).toMonoidHom.comp ψ
 
+omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
 lemma psiF_apply (σ : Gk) (m : Θ.mu) : psiF Θ ψ ι σ m = ι.symm (ψ σ (ι m)) := rfl
 
 /-- The Kummer cocycles transported to `μ_N(Y)` along `ι`. -/
 abbrev kumF : Subgroup (Gk → Θ.mu) := Kum.comap (MonoidHom.compLeft ι.toMonoidHom Gk)
 
+omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
 lemma mem_kumF (κ : Gk → Θ.mu) : κ ∈ kumF Θ Kum ι ↔ (fun σ => ι (κ σ)) ∈ Kum := Iff.rfl
 
+omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
 lemma ι_psiF (σ : Gk) (m : Θ.mu) : ι (psiF Θ ψ ι σ m) = ψ σ (ι m) := by
   rw [psiF_apply, MulEquiv.apply_symm_apply]
 
+omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
 include hKum in
 lemma isCocycle_kumF : ∀ κ ∈ kumF Θ Kum ι, IsCocycle (psiF Θ ψ ι) κ := by
   intro κ hκ σ τ
@@ -449,23 +466,25 @@ variable
   (hKumF' : ∀ κ ∈ kumF Θ Kum ι, ∃ c : constRoots Θ.N Θ.Kcst,
     ∀ x, κ (aug x) = kapC Θ.hs Θ.π Θ.hsfix Θ.N Θ.Kcst Θ.hKfix htf c x)
 
+omit [TopologicalSpace μ] [DiscreteTopology μ] in
 include hact in
 lemma isOpen_ker_psiF : IsOpen ((act aug (psiF Θ ψ ι)).ker : Set G) :=
-  letI := autTop Θ
-  haveI : DiscreteTopology (Aut Θ.Y) := ⟨rfl⟩
   isOpen_ker_act Θ.hs Θ.π Θ.hsfix Θ.N aug (psiF Θ ψ ι) hact Θ.hπ
 
 /-- The Frobenioid theta cocycle `δ⁻¹` transported to `μ` along `ι`. -/
 abbrev etaF (g : Θ.PYdd) : μ :=
   ι (etaModel Θ.hs Θ.ht Θ.hb Θ.π Θ.hsfix Θ.N Θ.htfix Θ.hFN g)
 
+omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
 include hact in
 lemma isCocycle_etaF : IsCocycle (actDD aug ψ Θ.PYdd) (etaF Θ ι) := by
   have h := isCocycle_etaModel Θ.hs Θ.ht Θ.hb Θ.hsec Θ.π Θ.hsfix Θ.N aug (psiF Θ ψ ι) hact Θ.hle
     Θ.htfix Θ.hFN
   intro g g'
   change ι _ = ι _ * ψ (aug g) (ι _)
-  rw [h g g', map_mul, ι_psiF]
+  rw [h g g', map_mul]
+  congr 1
+  exact ι_psiF Θ ψ ι (aug g) _
 
 -- TODO(MR18/MR23): `hKummer` ([EtTh], Prop. 5.2(iii)) and `hKumF`, `hKumF'` (Kummer theory of
 -- `(K^×)^{1/N}`) are inputs; discharge them for the genuine tempered Frobenioid of `X̲_v`.
@@ -513,6 +532,7 @@ theorem kummer_inlE (m : Θ.mu) :
   erw [toEnvY_inlE Θ.hs Θ.hsec Θ.π Θ.hsfix Θ.N aug (psiF Θ ψ ι) hact m]
   exact envYCyc_inlY ι (ι_psiF Θ ψ ι) m
 
+omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
 include hKummer in
 /-- **The Frobenioid cyclotomic map is the étale one on the geometric part** ([EtTh],
 Prop. 5.5): for `q` with `aug q = 1`, `ι(δ(q)) = η(q)⁻¹`. -/
