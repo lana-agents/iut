@@ -101,6 +101,7 @@ import Iut.Concrete.LocalConstruct.Indeterminacy
 import Iut.Concrete.LocalConstruct.Integral
 import Iut.Concrete.LocalConstruct.LatticeSandwich
 import Iut.Concrete.LocalConstruct.LocalDifferent
+import Iut.Concrete.LocalConstruct.LocalField
 import Iut.Concrete.LocalConstruct.LocalLogShell
 import Iut.Concrete.LocalConstruct.LogLattice
 import Iut.Concrete.LocalConstruct.LogShell
