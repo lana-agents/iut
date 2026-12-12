@@ -2255,3 +2255,10 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   needing the local Belyi input above and `IsNonarchimedeanLocalField` (or Kummer-faithfulness) for `completionAt`.
   **Decisions for the lead:** (1) `hDGC` widening vs. `BelyiCuspSpecLoc`; (2) whether to start the
   `completionAt` local-field instance (Mathlib-level) now or with step 3.
+* **Wave 1 T3 (2026-12-12): the `completionAt` local-field instance is done** (supersedes the "small follow-up" above
+  and decision (2) of the z4 hand-off). `Concrete/LocalConstruct/LocalField.lean`: `ValuativeRel (completionAt K w)`
+  (`.ofValuation Valued.v`), `IsValuativeTopology`, `ValuativeRel.IsNontrivial` (a uniformizer) and
+  **`instIsNonarchimedeanLocalFieldCompletionAt`** (local compactness from the existing `instProperSpaceCompletionAt`),
+  so `fact_isTorallyKummerFaithful_localField` fires at every `completionAt K w`. `Thm19/CvLine.lean`:
+  `isTorallyKummerFaithful_completionAt` and `mKappaAt`, `mInfKappaAt`, `mInfKappaTimesAt`, `mKappaRatAt` at
+  `Kv = (F_mod)_v = completionAt k₀ w`, with no Kummer-faithfulness argument. No new debt.

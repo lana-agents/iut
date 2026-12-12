@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Reconstruction.Thm19.KappaCoric
 import Iut.Reconstruction.Thm19.EllipticNF
+import Iut.Concrete.LocalConstruct.LocalField
 
 /-!
 # `C_v` over `(F_mod)_v`: its Galois model, NF-model and κ-coric sets (R8b steps 1–2)
@@ -24,7 +25,11 @@ of characteristic `0` with `k₀ → Kv` (`(F_mod)_v`):
 * **`mKappaV`, `mInfKappaV`, `mInfKappaTimesV`, `mKappaRatV`**: the κ-, ∞κ-, ∞κ×-coric and the
   `Kv`-rational κ-coric subsets of the reconstructed `recFunctionField` of `C_v` (IUT I, Def. 5.2
   (v): `M^κ_v, M^{∞κ}_v, M^{∞κ×}_v`), for `Kv` torally Kummer-faithful (e.g. a finite extension of
-  `ℚ_p`).
+  `ℚ_p`);
+* **`mKappaAt`, `mInfKappaAt`, `mInfKappaTimesAt`, `mKappaRatAt`**: the same sets for the genuine
+  `(F_mod)_v = completionAt k₀ w` at a finite place `w` of `k₀`, where torally Kummer-faithfulness is
+  inferred (`isTorallyKummerFaithful_completionAt`: `K_w` is a non-archimedean local field,
+  `instIsNonarchimedeanLocalFieldCompletionAt`, hence `fact_isTorallyKummerFaithful_localField`).
 -/
 
 open CategoryTheory AlgebraicGeometry KummerTheory Curve AffOrbicurve WeilCurves.FunctionField
@@ -87,6 +92,8 @@ points of `|C_v|^cpt`. -/
 def twoTorsionNF : (algebraicClosure ℚ (OmegaV E₀ Kv))[X] :=
   E₀.twoTorsionPolynomial.toPoly.map (constQbar E₀ Kv)
 
+section Kummer
+
 variable [Fact (IsTorallyKummerFaithful Kv)]
 
 /-- **`M^κ_v`**: the κ-coric classes of `|C_v|` in the reconstructed `recFunctionField`
@@ -106,6 +113,34 @@ abbrev mInfKappaTimesV (UL : Subgroup (fnf (nfModelCv E₀ Kv))ˣ) :=
 /-- The `Kv`-rational κ-coric classes (the κ-coric functions on `C_v` itself). -/
 abbrev mKappaRatV := mKappaRat (nfModelCv E₀ Kv) (hkF_cvData E₀ Kv) (xV_mem_nfModelCv E₀ Kv)
   (twoTorsionNF E₀ Kv)
+
+end Kummer
+
+/-! ### `C_v` over the genuine completion `(F_mod)_v = K_w` -/
+
+section CompletionAt
+
+variable (w : NumberField.FinitePlace k₀)
+
+/-- **`(F_mod)_v` is torally Kummer-faithful**: the completion of the number field `k₀` at a finite
+place is a non-archimedean local field of characteristic `0` (no hypothesis on `w`). -/
+theorem isTorallyKummerFaithful_completionAt : IsTorallyKummerFaithful (completionAt k₀ w) :=
+  Fact.out
+
+/-- **`M^κ_v`** of `C_v` over `(F_mod)_v = K_w` (IUT I, Def. 5.2 (v); Rem. 3.1.7 (i)). -/
+abbrev mKappaAt := mKappaV E₀ (completionAt k₀ w)
+
+/-- **`M^{∞κ}_v`** of `C_v` over `(F_mod)_v = K_w` (IUT I, Def. 5.2 (v); Rem. 3.1.7 (ii)). -/
+abbrev mInfKappaAt := mInfKappaV E₀ (completionAt k₀ w)
+
+/-- **`M^{∞κ×}_v`** of `C_v` over `(F_mod)_v = K_w`, for `U_L ∩ ℚ̄(x)^×` given as `UL`. -/
+abbrev mInfKappaTimesAt (UL : Subgroup (fnf (nfModelCv E₀ (completionAt k₀ w)))ˣ) :=
+  mInfKappaTimesV E₀ (completionAt k₀ w) UL
+
+/-- The `K_w`-rational κ-coric classes of `C_v` over `(F_mod)_v = K_w`. -/
+abbrev mKappaRatAt := mKappaRatV E₀ (completionAt k₀ w)
+
+end CompletionAt
 
 end Cv
 
