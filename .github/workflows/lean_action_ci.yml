@@ -1,7 +1,12 @@
 name: Lean Action CI
 
 on:
+  # Push builds only for the default branch. The `.lake` cache is ~4.5 GB per entry and the
+  # repository has 10 GB of Actions cache (LRU eviction); per-branch pushes used to save one
+  # entry each and evicted main's cache, the only one pull requests can restore. Pushed
+  # branches still get CI through `pull_request`.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
   schedule:
@@ -55,8 +60,10 @@ jobs:
         run: lake build --wfail
 
       # Save also when the build step failed or timed out, so progress is not lost.
+      # Only runs on main save: other refs restore main's cache (via the restore-keys prefix)
+      # but never save, so they cannot evict it.
       - name: Save build cache
-        if: always() && steps.cache.outputs.cache-hit != 'true'
+        if: always() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ./.lake
