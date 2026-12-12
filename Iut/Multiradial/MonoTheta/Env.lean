@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Frobenioid.Tempered
 import Iut.Frobenioid.Tempered.ThetaEnvModel
 import Iut.EtaleTheta.Env.CycTransport
+import Iut.EtaleTheta.Env.Inputs
 
 /-!
 # Mono-theta environments of a tempered Frobenioid and of `Π` (IUT II, Prop. 1.1–1.3; MR23)
@@ -66,6 +67,8 @@ The data `T` and `Θ` are parameters; constructing
 `Θ` on the genuine `tempFrobV` (MR18) and taking the projective system over `N` (IUT II,
 Prop. 1.1–1.2, `M^Θ_*`) are the next MR23 steps.
 -/
+
+noncomputable section
 
 namespace Iut
 
@@ -220,7 +223,7 @@ lemma mem_envFInputs_D (L Kθ : Subgroup G) (x : (envF Θ htf).G) :
 
 section Kummer
 
-/-- The identification `ι : μ_N(Y) ≃* μ` of the Frobenius-like with the étale-like cyclotome. -/
+-- The identification `ι : μ_N(Y) ≃* μ` of the Frobenius-like with the étale-like cyclotome.
 variable (ι : Θ.mu ≃* μ)
 
 /-- The action of `G_K` on `μ_N(Y)` transported along `ι`. -/
@@ -447,3 +450,5 @@ end TemperedFrobenioidData
 end Frobenioid
 
 end Iut
+
+end
