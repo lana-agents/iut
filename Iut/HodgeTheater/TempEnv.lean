@@ -38,10 +38,6 @@ open CategoryTheory Iut.Frobenioid Iut.Frobenioid.TemperedFrobenioidData Iut.Eta
 variable {D : InitialThetaData.{0}} (T : ∀ v : Vnon D, TemperedFrobenioidData (Piv D v).carrier)
   (v : Vnon D)
 
-/-- The category of `tempFrob T v` is the tempered Frobenioid `(T v).Frob`, so Frobenioid-theoretic
-theta data on `tempFrob T v` are `FrobThetaData (T v)`. -/
-lemma tempFrob_C : (tempFrob T v).C = Cat.of (T v).Frob := rfl
-
 /-- **The Frobenius-like mono-theta environment of `tempFrob T v`** (IUT II, Prop. 1.2). -/
 abbrev tempEnvF (Θ : FrobThetaData (T v)) (htf : Θ.NoTorsion) : MonoThetaEnv.{0} :=
   envF Θ htf
@@ -73,7 +69,7 @@ def tempKummer :
 /-- **`cyclotomicRigidity (tempEnvF) = cyclotomicRigidity (tempEnvD) ∘ tempKummer`** (IUT II,
 Prop. 1.3; `isCyc_envF_iff_envD`). -/
 theorem tempEnvF_isCyc_iff_envD (L Kθ : Subgroup (Piv D v).carrier) (t m : (tempEnvF T v Θ htf).G) :
-    (envFInputs Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ).IsCyc t m ↔
+    (envFInputs Θ htf aug L Kθ).IsCyc t m ↔
       (envDInputs (Piv D v).carrier aug ψ Kum hψ hKum Θ.hle hη L Kθ).IsCyc
         ((tempKummer aug ψ Kum hψ hKum Θ htf ι hact hKumF hKumF' hη hKummer).e t)
         ((tempKummer aug ψ Kum hψ hKum Θ htf ι hact hKumF hKumF' hη hKummer).e m) :=
@@ -89,7 +85,7 @@ theorem tempEnvF_isCyc_iff_kummerUnit [Finite μ] (hPY : Envelope.FISlim Θ.PY)
     (hL : Subgroup.closure {c | c ∈ L ∧ ∃ a b, aug a = 1 ∧ b ∈ Θ.PY ∧ aug b = 1 ∧ c = ⁅a, b⁆} ⊔
       Kθ = L)
     (t m : (tempEnvF T v Θ htf).G) :
-    (envFInputs Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ).IsCyc t m ↔
+    (envFInputs Θ htf aug L Kθ).IsCyc t m ↔
       ∃ l : Θ.PYdd, (l : (Piv D v).carrier) ∈ L ∧ t = Θ.sPi l ∧ m = Θ.inlE (Θ.delta l) ∧
         ((Θ.delta l : Θ.mu) : Aut Θ.Y) = (Θ.kummerUnitAut l)⁻¹ :=
   isCyc_envF_iff_kummerUnit Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer hPY hG hsurj

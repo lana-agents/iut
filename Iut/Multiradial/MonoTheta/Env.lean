@@ -40,22 +40,29 @@ MR15's model environments (`Env.modelEnv`, `Env/Model.lean`), MR15's cyclotomic 
 * **`envD`** (IUT II, Prop. 1.1): the étale-like mono-theta environment of the theta setting on
   `G` (augmentation `aug : G → G_K`, cyclotome `μ` with `ψ`, Kummer cocycles, étale theta cocycle
   `η`), with its inputs `envDInputs L Kθ` of the cyclotomic rigidity algorithm.
+* **`envFInputs`**: the inputs of the cyclotomic rigidity algorithm of `envF`, defined
+  intrinsically on `E^Π_N ⊆ Aut_C(Y) × G` as preimages under the projection `(e, p) ↦ p`.
 * **`kummer`** (IUT II, Prop. 1.3): the Kummer isomorphism `envF ≅ envD`, for an identification
   `ι : μ_N(Y) ≃* μ` of the Frobenius-like with the étale-like cyclotome.
+* **`kummer_respects`**: `kummer` maps `envFInputs` onto `envDInputs` (`kummer` commutes with
+  the projections to `G`, `kummer_e_right`).
 * **`isCyc_envF_iff_envD`**: `cyclotomicRigidity envF = cyclotomicRigidity envD ∘ kummer` (the
-  algorithm of [EtTh], Cor. 2.19(i) on `envF` with the inputs transported by `kummer` is the one
-  of `envD` composed with `kummer`).
+  algorithm of [EtTh], Cor. 2.19(i) on `envF` with its intrinsic inputs is the one of `envD`
+  composed with `kummer`).
 * **`isCyc_envF_iff`**, **`isCyc_envF_iff_kummerUnit`**: the cyclotomic rigidity isomorphism of
   `envF` sends `s⊓-Π_N(l)` (`l ∈ l·Δ_Θ`) to `δ(l)`, the inverse of the Kummer unit of the theta
   function ([EtTh], Prop. 5.5, Lemma 5.9(v)); under `kummer` this is `s^alg(l) ↦ η(l)⁻¹`.
 
 ## Debts (MR23)
 
-The hypotheses of `kummer` and of the rigidity theorems are the existing named debts of MR15 and
-MR18 (`STATUS` §2c): `hKummer` ([EtTh], Prop. 5.2(iii), MR18), `FISlim` (`hPY`, MR13), the
-Layer-B obligations `hG`, `hsurj`, `hL`, `hη13` of `Env.cyclotomicRigidity_env` (MR15), and the
-Kummer-theoretic identification `hKumF`, `hKumF'` of the Kummer cocycles of `(K^×)^{1/N}` with
-the étale ones (as in `Model.frobEnvIso`). The data `T` and `Θ` are parameters; constructing
+The hypotheses of `kummer` and of the rigidity theorems are not new:
+* `STATUS` §2c debts: `hKummer` ([EtTh], Prop. 5.2(iii), MR18) and `FISlim` (`hPY`, MR13);
+* pre-existing hypotheses of `Model.frobEnvIso` (MR18), not §2c rows: `hact` (Galois
+  compatibility of `ι`) and `hKumF`, `hKumF'` (Kummer theory of `(K^×)^{1/N}`);
+* pre-existing hypotheses of `Env.cyclotomicRigidity_env` (MR15's Layer-B obligations), not §2c
+  rows: `hG`, `hsurj`, `hL`, `hη13`.
+
+The data `T` and `Θ` are parameters; constructing
 `Θ` on the genuine `tempFrobV` (MR18) and taking the projective system over `N` (IUT II,
 Prop. 1.1–1.2, `M^Θ_*`) are the next MR23 steps.
 -/
@@ -191,6 +198,24 @@ def envDInputs {PY PYdd : Subgroup G} (hle : PYdd ≤ PY) {η : PYdd → μ}
   K := rightSub aug ψ PY Kθ
   D := geomSub aug ψ PY
 
+/-- **The inputs of the cyclotomic rigidity algorithm of `envF`** ([EtTh], Cor. 2.18(i), on the
+Frobenius-like side), defined intrinsically on `E^Π_N ⊆ Aut_C(Y) × G`: the preimages of
+`L = l·Δ_Θ` and of `Kθ` under the projection `(e, p) ↦ p`, and the geometric part
+`Ker(aug ∘ pr₂)`. -/
+def envFInputs (L Kθ : Subgroup G) : MonoThetaEnv.Inputs (envF Θ htf) where
+  L := L.comap ((MonoidHom.snd (Aut Θ.Y) G).comp Θ.EPi.subtype)
+  K := Kθ.comap ((MonoidHom.snd (Aut Θ.Y) G).comp Θ.EPi.subtype)
+  D := (aug.comp ((MonoidHom.snd (Aut Θ.Y) G).comp Θ.EPi.subtype)).ker
+
+lemma mem_envFInputs_L (L Kθ : Subgroup G) (x : (envF Θ htf).G) :
+    x ∈ (envFInputs Θ htf aug L Kθ).L ↔ (show Θ.EPi from x : Aut Θ.Y × G).2 ∈ L := Iff.rfl
+
+lemma mem_envFInputs_K (L Kθ : Subgroup G) (x : (envF Θ htf).G) :
+    x ∈ (envFInputs Θ htf aug L Kθ).K ↔ (show Θ.EPi from x : Aut Θ.Y × G).2 ∈ Kθ := Iff.rfl
+
+lemma mem_envFInputs_D (L Kθ : Subgroup G) (x : (envF Θ htf).G) :
+    x ∈ (envFInputs Θ htf aug L Kθ).D ↔ aug (show Θ.EPi from x : Aut Θ.Y × G).2 = 1 := Iff.rfl
+
 /-! #### The Kummer isomorphism (IUT II, Prop. 1.3) -/
 
 section Kummer
@@ -307,42 +332,61 @@ include hKummer in
 Prop. 5.5): for `q` with `aug q = 1`, `ι(δ(q)) = η(q)⁻¹`. -/
 theorem ι_delta_eq (q : Θ.PYdd) (hq : aug q = 1) : ι (Θ.delta q) = (η q)⁻¹ := by
   obtain ⟨ζ, hζ⟩ := hKummer
-  have h1 : actDD aug ψ Θ.PYdd q = 1 := by
-    change ψ (aug q) = 1
-    rw [hq, map_one]
-  rw [hζ q, h1, MulAut.one_apply, mul_comm ζ, mul_inv_cancel_right]
-  change _ = (ι (Θ.delta q)⁻¹)⁻¹
-  rw [map_inv, inv_inv]
+  have h := deltaE_eq_of_kummer (hs := Θ.hs) (ht := Θ.ht) (hb := Θ.hb) (π := Θ.π)
+    (hsfix := Θ.hsfix) (N := Θ.N) (htfix := Θ.htfix) (hFN := Θ.hFN) (aug := aug)
+    (ψ := psiF Θ ψ ι) (ηθ := fun g => ι.symm (η g)) (q := q) (hq := hq)
+    (hKummer := ⟨ι.symm ζ, fun g => ι.injective (by
+      rw [MulEquiv.apply_symm_apply, hζ g, map_mul, map_mul, map_inv, ι_psiF,
+        MulEquiv.apply_symm_apply])⟩)
+  rw [h, map_inv, MulEquiv.apply_symm_apply]
 
 /-! #### Cyclotomic rigidity (IUT II, Prop. 1.3; [EtTh], Cor. 2.19(i), Lemma 5.9(v)) -/
 
-/-- **The inputs of the cyclotomic rigidity algorithm of `envF`**, transported from those of
-`envD` along `kummer`. -/
-def envFInputs (L Kθ : Subgroup G) : MonoThetaEnv.Inputs (envF Θ htf) where
-  L := (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).L.comap
-    (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom
-  K := (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).K.comap
-    (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom
-  D := (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).D.comap
-    (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom
+/-- `kummer` commutes with the projections to `G`: the `G`-component of `kummer (e, p)` is `p`. -/
+lemma kummer_e_right (x : (envF Θ htf).G) :
+    (((kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e x : envY aug ψ Θ.PY) :
+        EnvX aug ψ).right =
+      (show Θ.EPi from x : Aut Θ.Y × G).2 := by
+  rw [kummer_e_apply, coe_envYCyc, envXCyc_right]
+  exact toEnvHom_right Θ.hs Θ.hsec Θ.π Θ.hsfix Θ.N aug (psiF Θ ψ ι) hact x
 
+/-- The intrinsic inputs `envFInputs` are the preimages of the inputs `envDInputs` under
+`kummer` (by `kummer_e_right`). -/
+theorem envFInputs_eq_comap (L Kθ : Subgroup G) :
+    (envFInputs Θ htf aug L Kθ).L = (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).L.comap
+        (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom ∧
+      (envFInputs Θ htf aug L Kθ).K = (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).K.comap
+        (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom ∧
+      (envFInputs Θ htf aug L Kθ).D = (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).D.comap
+        (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom := by
+  refine ⟨?_, ?_, ?_⟩ <;> ext x <;> rw [Subgroup.mem_comap]
+  · rw [mem_envFInputs_L, envDInputs, mem_rightSub]
+    erw [kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer x]
+  · rw [mem_envFInputs_K, envDInputs, mem_rightSub]
+    erw [kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer x]
+  · rw [mem_envFInputs_D, envDInputs, mem_geomSub]
+    erw [kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer x]
+
+/-- **`kummer` respects the inputs** of the cyclotomic rigidity algorithm ([EtTh], Cor. 2.18(i)):
+it maps the intrinsic Frobenius-like inputs `envFInputs` onto the étale-like inputs
+`envDInputs`. -/
 lemma kummer_respects (L Kθ : Subgroup G) :
     (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).Respects
-      (envFInputs Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ)
-      (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ) := by
-  have hsj : Function.Surjective
-      (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom :=
+      (envFInputs Θ htf aug L Kθ) (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ) := by
+  have hsj : Function.Surjective (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom :=
     (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e.surjective
-  exact ⟨Subgroup.map_comap_eq_self_of_surjective hsj _,
-    Subgroup.map_comap_eq_self_of_surjective hsj _,
-    Subgroup.map_comap_eq_self_of_surjective hsj _⟩
+  obtain ⟨hL, hK, hD⟩ :=
+    envFInputs_eq_comap Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ
+  exact ⟨hL ▸ Subgroup.map_comap_eq_self_of_surjective hsj _,
+    hK ▸ Subgroup.map_comap_eq_self_of_surjective hsj _,
+    hD ▸ Subgroup.map_comap_eq_self_of_surjective hsj _⟩
 
 /-- **`cyclotomicRigidity envF = cyclotomicRigidity envD ∘ kummer`** (IUT II, Prop. 1.3): the
 cyclotomic rigidity isomorphism of [EtTh], Cor. 2.19(i) computed on the Frobenius-like
 environment is the one computed on the étale-like environment, composed with the Kummer
 isomorphism. -/
 theorem isCyc_envF_iff_envD (L Kθ : Subgroup G) (t m : (envF Θ htf).G) :
-    (envFInputs Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ).IsCyc t m ↔
+    (envFInputs Θ htf aug L Kθ).IsCyc t m ↔
       (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).IsCyc
         ((kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e t)
         ((kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e m) :=
@@ -351,8 +395,8 @@ theorem isCyc_envF_iff_envD (L Kθ : Subgroup G) (t m : (envF Θ htf).G) :
 
 open scoped commutatorElement in
 /-- **Cyclotomic rigidity of the Frobenius-like environment** (IUT II, Prop. 1.3; [EtTh],
-Cor. 2.19(i), Lemma 5.9(v), Prop. 5.5): the cyclotomic rigidity isomorphism of `envF` (with the
-inputs transported by `kummer`) sends `s⊓-Π_N(l)`, `l ∈ L = l·Δ_Θ`, to `δ(l) ∈ μ_N(Y)`; under
+Cor. 2.19(i), Lemma 5.9(v), Prop. 5.5): the cyclotomic rigidity isomorphism of `envF` (with its
+intrinsic inputs `envFInputs`) sends `s⊓-Π_N(l)`, `l ∈ L = l·Δ_Θ`, to `δ(l) ∈ μ_N(Y)`; under
 `kummer` this is the étale-like `s^alg(l) ↦ η(l)⁻¹`. The hypotheses are those of
 `Env.cyclotomicRigidity_env` (MR15's Layer-B obligations, `FISlim` = MR13). -/
 theorem isCyc_envF_iff [Finite μ] (hPY : Envelope.FISlim Θ.PY)
@@ -362,7 +406,7 @@ theorem isCyc_envF_iff [Finite μ] (hPY : Envelope.FISlim Θ.PY)
     (hL : Subgroup.closure {c | c ∈ L ∧ ∃ a b, aug a = 1 ∧ b ∈ Θ.PY ∧ aug b = 1 ∧ c = ⁅a, b⁆} ⊔
       Kθ = L)
     (t m : (envF Θ htf).G) :
-    (envFInputs Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ).IsCyc t m ↔
+    (envFInputs Θ htf aug L Kθ).IsCyc t m ↔
       ∃ l : Θ.PYdd, (l : G) ∈ L ∧ t = Θ.sPi l ∧ m = Θ.inlE (Θ.delta l) := by
   set k := kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer
   have hr := kummer_respects Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ
@@ -386,7 +430,7 @@ theorem isCyc_envF_iff_kummerUnit [Finite μ] (hPY : Envelope.FISlim Θ.PY)
     (hL : Subgroup.closure {c | c ∈ L ∧ ∃ a b, aug a = 1 ∧ b ∈ Θ.PY ∧ aug b = 1 ∧ c = ⁅a, b⁆} ⊔
       Kθ = L)
     (t m : (envF Θ htf).G) :
-    (envFInputs Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ).IsCyc t m ↔
+    (envFInputs Θ htf aug L Kθ).IsCyc t m ↔
       ∃ l : Θ.PYdd, (l : G) ∈ L ∧ t = Θ.sPi l ∧ m = Θ.inlE (Θ.delta l) ∧
         ((Θ.delta l : Θ.mu) : Aut Θ.Y) = (Θ.kummerUnitAut l)⁻¹ := by
   rw [isCyc_envF_iff Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer hPY hG hsurj L Kθ hKL
