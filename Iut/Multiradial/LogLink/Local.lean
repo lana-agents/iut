@@ -37,7 +37,11 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
   `logFrobIso D v : log(C_v) ≅ C_v` (through `log_k`, `GaloisModel.isoOf`), lying over the
   identity of `D_v` (`logFrobIso_D`, the coricity of `Π_v` of Proposition 1.2 (i));
 * **`logLink : FStrip D → FStrip D`**, `†F ↦ log(†F)`, and `LogLinkHom P Q := (logLink P).Iso Q`
-  (Definition 1.1 (iii)), `nonempty_logLinkHom`.
+  (Definition 1.1 (iii)), `nonempty_logLinkHom`. **At `V^non`, `logLink P` does not depend on
+  `P`** (`(logLink P).non.comp v = logFrob D v`): a stand-in until MR21, see the debts below;
+* `logLinkField P v`: the `Π_v`-field underlying `(logLink P).non.comp v` (`logLink_ratFun`),
+  with the `Π_v`-action `logLinkFieldAct`; `logLinkUnits P v`, the log-link on the units of the
+  domain with values in it; `logLinkShell P v`, its log-shell `𝓘_{K_v}`.
 
 ## Main results (IUT III, Proposition 1.2 at `V^non`)
 
@@ -46,8 +50,14 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
 * **`logUnits_mem_logShellTilde`** (log-shell containment, Prop 1.2 (v)(c), (vi)): the units
   `O^×_E` of the domain (`E/ℚ_p` finite, e.g. `E = K_v`) are mapped into the log-shell
   `𝓘_E = (p*)⁻¹ · log(O^×_E)` of the codomain;
-* **`prop12_vi_ism`** (Prop 1.2 (vi)): every element of `Ism` (the `G_v`-isometries of
-  `O^{×μ}`) preserves the log-shells of the codomain, for every finite `E/K_v`;
+* **`logLink_prop12_vi`** (Prop 1.2 (vi) for the log-link): the units `O^×_{K_v}` of the domain
+  are mapped by `logLinkUnits P v` into `logLinkShell P v`, which is fixed by `Π_v`
+  (`logLinkFieldAct_logLinkShell`) and is carried by `log(†F)_v ≅ C_v` onto
+  `𝓘_{K_v} ⊆ \bar{ℚ}_p` (`logRingEquiv_image_logLinkShell`); `logLinkUnits_mul` (Prop 1.2 (ii)
+  in the field of `log(†F)_v`), `logLinkUnits_smul`;
+* the MR11 statements specialised to `p = p_v`, `K = K_v` (in `k∼`, not phrased through
+  `logLink P`): **`prop12_vi_ism`** (Prop 1.2 (vi)): every element of `Ism` (the
+  `G_v`-isometries of `O^{×μ}`) preserves the log-shells of the codomain, for every finite `E/K_v`;
   `prop12_vi_inv` (the inversion `−1` belongs to `Ism`);
 * **`prop12_vi_mono`** (Prop 1.2 (vi), mono-analytic log-shells; [AbsTopIII], Prop 5.8 (ii)):
   the log-shell `𝓘(G_v)` constructed group-theoretically from `G_v` alone (MR11,
@@ -56,7 +66,8 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
 
 ## Remaining debts (`TODO(MR26)`)
 
-* `logLink P` does not depend on `P` at `V^non`: `FStrip` records its constituents only as
+* **`logLink P` does not depend on `P` at `V^non`** (it is constant there, and so is
+  `logLinkField P v`): `FStrip` records its constituents only as
   Frobenioids isomorphic to `C_v`, and the passage from `†F_v` to its `Π_v`-field (its Kummer
   structure) is MR21 (`KummerLift`). Up to isomorphism nothing is lost (all `F`-prime-strips are
   isomorphic, `FStrip.nonempty_iso`, and `log(†F_v) ≅ C_v ≅ †F_v`), but the log-link should be
