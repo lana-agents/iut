@@ -34,8 +34,8 @@ namespace Iut
 
 namespace HodgeTheater
 
-open CategoryTheory Iut.Frobenioid Iut.Frobenioid.TemperedFrobenioidData Iut.EtaleTheta
-  Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip
+open CategoryTheory Iut.Frobenioid Iut.Frobenioid.Model Iut.Frobenioid.TemperedFrobenioidData
+  Iut.EtaleTheta Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip
 
 variable {D : InitialThetaData.{0}} (T : ∀ v : Vnon D, TemperedFrobenioidData (Piv D v).carrier)
   (v : Vnon D)
@@ -68,6 +68,7 @@ def tempKummer :
     MonoThetaEnv.Iso (tempEnvF T v Θ htf) (tempEnvD v aug ψ Kum hψ hKum Θ.hle hη) :=
   kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer
 
+include ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer in
 /-- **`cyclotomicRigidity (tempEnvF) = cyclotomicRigidity (tempEnvD) ∘ tempKummer`** (IUT II,
 Prop. 1.3; `isCyc_envF_iff_envD`). -/
 theorem tempEnvF_isCyc_iff_envD (L Kθ : Subgroup (Piv D v).carrier) (t m : (tempEnvF T v Θ htf).G) :
@@ -77,6 +78,7 @@ theorem tempEnvF_isCyc_iff_envD (L Kθ : Subgroup (Piv D v).carrier) (t m : (tem
         ((tempKummer aug ψ Kum hψ hKum Θ htf ι hact hKumF hKumF' hη hKummer).e m) :=
   isCyc_envF_iff_envD Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ t m
 
+include ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer in
 open scoped commutatorElement in
 /-- **Cyclotomic rigidity of `tempEnvF` is the Kummer class of the theta function** (IUT II,
 Prop. 1.3; [EtTh], Cor. 2.19(i), Prop. 5.5; `isCyc_envF_iff_kummerUnit`). -/
