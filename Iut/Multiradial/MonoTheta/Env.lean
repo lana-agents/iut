@@ -235,7 +235,7 @@ lemma psiF_apply (σ : Gk) (m : Θ.mu) : psiF Θ ψ ι σ m = ι.symm (ψ σ (ι
 /-- The Kummer cocycles transported to `μ_N(Y)` along `ι`. -/
 abbrev kumF : Subgroup (Gk → Θ.mu) := Kum.comap (MonoidHom.compLeft ι.toMonoidHom Gk)
 
-omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
+omit [IsTopologicalGroup G] [Group Gk] [TopologicalSpace μ] [DiscreteTopology μ] in
 lemma mem_kumF (κ : Gk → Θ.mu) : κ ∈ kumF Θ Kum ι ↔ (fun σ => ι (κ σ)) ∈ Kum := Iff.rfl
 
 omit [IsTopologicalGroup G] [TopologicalSpace μ] [DiscreteTopology μ] in
@@ -300,7 +300,7 @@ def kummer : MonoThetaEnv.Iso (envF Θ htf) (envD G aug ψ Kum hψ hKum Θ.hle h
   ((frobEnvIso Θ.hs Θ.ht Θ.hb Θ.hsec Θ.π Θ.hsfix Θ.N Θ.Kcst Θ.hKfix htf aug (psiF Θ ψ ι) hact
       (kumF Θ Kum ι) (isCocycle_kumF Θ ψ Kum hKum ι) hKumF hKumF' Θ.hle Θ.htfix Θ.hFN
       Θ.hπ).trans
-    (modelEnvCycIso ι (ι_psiF Θ ψ ι) (kumF Θ Kum ι) Kum (fun κ => Iff.rfl) Θ.hle
+    (modelEnvCycIso ι (ι_psiF Θ ψ ι) (kumF Θ Kum ι) Kum (fun _ => Iff.rfl) Θ.hle
       (isOpen_ker_psiF Θ aug ψ ι hact) hψ (isCocycle_kumF Θ ψ Kum hKum ι) hKum
       (isCocycle_etaModel Θ.hs Θ.ht Θ.hb Θ.hsec Θ.π Θ.hsfix Θ.N aug (psiF Θ ψ ι) hact Θ.hle
         Θ.htfix Θ.hFN) (isCocycle_etaF Θ aug ψ ι hact) fun _ => rfl)).trans
@@ -343,7 +343,8 @@ theorem ι_delta_eq (q : Θ.PYdd) (hq : aug q = 1) : ι (Θ.delta q) = (η q)⁻
         etaModel Θ.hs Θ.ht Θ.hb Θ.π Θ.hsfix Θ.N Θ.htfix Θ.hFN g *
           (psiF Θ ψ ι (aug g) (ι.symm ζ))⁻¹)
       rw [MulEquiv.apply_symm_apply, hζ g, map_mul, map_mul, map_inv, ι_psiF,
-        MulEquiv.apply_symm_apply] <;> rfl)⟩)
+        MulEquiv.apply_symm_apply]
+      rfl)⟩)
   have h' : Θ.delta q = (ι.symm (η q))⁻¹ := h
   rw [h', map_inv, MulEquiv.apply_symm_apply]
 
@@ -351,8 +352,8 @@ theorem ι_delta_eq (q : Θ.PYdd) (hq : aug q = 1) : ι (Θ.delta q) = (η q)⁻
 
 /-- `kummer` commutes with the projections to `G`: the `G`-component of `kummer (e, p)` is `p`. -/
 lemma kummer_e_right (x : (envF Θ htf).G) :
-    (((kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e x : envY aug ψ Θ.PY) :
-        EnvX aug ψ).right =
+    ((show envY aug ψ Θ.PY from
+        (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e x) : EnvX aug ψ).right =
       (show Θ.EPi from x : Aut Θ.Y × G).2 := by
   rw [kummer_e_apply, coe_envYCyc, envXCyc_right]
   exact toEnvHom_right Θ.hs Θ.hsec Θ.π Θ.hsfix Θ.N aug (psiF Θ ψ ι) hact x
@@ -366,13 +367,7 @@ theorem envFInputs_eq_comap (L Kθ : Subgroup G) :
         (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom ∧
       (envFInputs Θ htf aug L Kθ).D = (envDInputs G aug ψ Kum hψ hKum Θ.hle hη L Kθ).D.comap
         (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).hom := by
-  refine ⟨?_, ?_, ?_⟩ <;> ext x <;> rw [Subgroup.mem_comap]
-  · rw [mem_envFInputs_L, envDInputs, mem_rightSub]
-    erw [kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer x]
-  · rw [mem_envFInputs_K, envDInputs, mem_rightSub]
-    erw [kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer x]
-  · rw [mem_envFInputs_D, envDInputs, mem_geomSub]
-    erw [kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer x]
+  refine ⟨?_, ?_, ?_⟩ <;> ext x <;> exact Iff.rfl
 
 /-- **`kummer` respects the inputs** of the cyclotomic rigidity algorithm ([EtTh], Cor. 2.18(i)):
 it maps the intrinsic Frobenius-like inputs `envFInputs` onto the étale-like inputs
