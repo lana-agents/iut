@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Frobenioid.Tempered.TateFrobK
+import Iut.Frobenioid.Tempered.KbarCompletion
 
 /-!
 # Tempered Frobenioid data on the genuine `Π_v` at `v ∈ V^bad` (MR18 run 17, T10)
@@ -19,17 +20,20 @@ exist for `X̲_v` (tfg's `DoubleData` needs `x − e ∈ R^×`). This file build
   and Galois part `σ` fixing `s` (the formula of `tateGalDeck`, with `ψ` in place of
   `character₂`), `isLRat_galDeckOfChar`;
 * `tateParamK`: the Tate parameter `q_v` of `X̲_v` in an analytic field `𝕂 ⊇ K_v`;
-* **`tempFrobV`**: the tempered Frobenioid data on `Π_v` (`G = (Piv D v).carrier`) with
+* `tempFrobVK`: the tempered Frobenioid data on `Π_v` (`G = (Piv D v).carrier`) with
   `ψ = psiV` (graph character and `√(x − e)`-character of `X̲_v`) and `σ = sigmaTemp ∘ (Π_v ≃ Π^tp)`
-  (the Galois action of `Π_v → G_{K_v}` extended isometrically to `𝕂`), `tempFrobV_isFrobenioid`.
+  (the Galois action of `Π_v → G_{K_v}` extended isometrically to `𝕂`), for any analytic field
+  `𝕂` as below, `tempFrobVK_isFrobenioid`;
+* **`tempFrobV`**: `tempFrobVK` for `𝕂 = 𝕂_v` the completion of `k̄_v` (`CKv D v`, built in
+  `KbarCompletion.lean`), with no analytic parameter left (`valueGroupRat_CKv`: `ValueGroupRat`
+  holds for `𝕂_v` since the values of `K_v^×` are `N(v)^ℤ`), `tempFrobV_isFrobenioid`.
 
-**Analytic setup (explicit parameters, not debts).** As in `TateGalSigma`/`TateFrobK` (setup
-accepted by the lead after phase-2 run 15): a complete nonarchimedean field `𝕂` with an isometric
-`K_v`-algebra structure, a dense `K_v`-embedding `ι : k̄ → 𝕂` of the algebraic closure of `K_v` in
-`Ω`, and `ValueGroupRat` (values of `𝕂` in `‖q_v‖^ℚ`). `PadicEmbed`'s `ℂ_p` does not fit directly:
-the norm of `adicCompletion` is `|·|_p^{[K_v : ℚ_p]}`, so `K_v → ℂ_p` is not isometric; the
-completion of `k̄` with the spectral norm (Mathlib `spectralNorm.normedField`) is the intended
-instance (not built here).
+**Analytic setup.** As in `TateGalSigma`/`TateFrobK`, `tempFrobVK` takes a complete
+nonarchimedean field `𝕂` with an isometric `K_v`-algebra structure, a dense `K_v`-embedding
+`ι : k̄ → 𝕂` of the algebraic closure of `K_v` in `Ω`, and `ValueGroupRat` (values of `𝕂` in
+`‖q_v‖^ℚ`). `PadicEmbed`'s `ℂ_p` does not fit directly: the norm of `adicCompletion` is
+`|·|_p^{[K_v : ℚ_p]}`, so `K_v → ℂ_p` is not isometric. The intended instance is the completion
+of `k̄` with the spectral norm (Mathlib `spectralNorm.normedField`); `tempFrobV` uses it.
 -/
 
 namespace Iut.Multiradial.PrimeStrip
@@ -87,7 +91,10 @@ end Generic
 /-! ### The genuine data at `v ∈ V^bad` -/
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)} (hv : v ∈ D.VBad)
-  (K : Type) [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
+
+section Field
+
+variable (K : Type) [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
   [NormedAlgebra (Kv D v) K]
 
 /-- **The Tate parameter `q_v` of `X̲_v` in `𝕂`.** -/
@@ -135,16 +142,41 @@ theorem isLRat_galDeckV : IsLRat (algebraMap (Kv D v) K) (galDeckV hv hι) :=
     ⟨((sigmaV hv hι g : IsoAut (tateParamK hv K))).2.1, sigmaV_algebraMap hv hι g⟩
 
 /-- **The tempered Frobenioid data on the genuine `Π_v`** at `v ∈ V^bad` (unramified layer,
-`B₀` = log-meromorphic functions on `Ÿ_∞` defined over `K_v`), from the characters of `X̲_v`. -/
-abbrev tempFrobV (hval : ValueGroupRat (tateParamK hv K)) :
+`B₀` = log-meromorphic functions on `Ÿ_∞` defined over `K_v`), from the characters of `X̲_v`, for
+an analytic field `𝕂` (see `tempFrobV` for `𝕂 = 𝕂_v`). -/
+abbrev tempFrobVK (hval : ValueGroupRat (tateParamK hv K)) :
     TemperedFrobenioidData (Piv D v).carrier :=
   radDataL (algebraMap (Kv D v) K) norm_algebraMap_k (galDeckV hv hι) (svK hv K) hval
     (svK_sq hv K) (isLRat_galDeckV hv hι)
 
-theorem tempFrobV_isFrobenioid (hval : ValueGroupRat (tateParamK hv K)) :
-    IsFrobenioid (Model.toElem (tempFrobV hv hι hval).Φ₀ (tempFrobV hv hι hval).B₀
-      (tempFrobV hv hι hval).div₀) :=
+theorem tempFrobVK_isFrobenioid (hval : ValueGroupRat (tateParamK hv K)) :
+    IsFrobenioid (Model.toElem (tempFrobVK hv hι hval).Φ₀ (tempFrobVK hv hι hval).B₀
+      (tempFrobVK hv hι hval).div₀) :=
   radDataL_isFrobenioid _ hval _ _
+
+end Field
+
+/-! ### The analytic field `𝕂_v` = the completion of `k̄_v` -/
+
+variable (D v) in
+/-- **`𝕂_v`**: the completion of the algebraic closure `k̄_v` of `K_v` in `Ω` for the spectral
+norm (`KbarCompl`). -/
+abbrev CKv : Type := KbarCompl (Kv D v) (Genuine.Ω (Xv D v).E)
+
+/-- **`ValueGroupRat` for `𝕂_v`**: the values of `𝕂_v^×` lie in `‖q_v‖^ℚ`. -/
+theorem valueGroupRat_CKv : ValueGroupRat (tateParamK hv (CKv D v)) :=
+  valueGroupRat_kbarCompl _ (q₀ := (qv D v hv : Kv D v)) rfl
+    (adicCompletion_logb_rat _ (q_ne_zero hv) (tateS hv).t.norm_lt_one)
+
+/-- **The tempered Frobenioid data on the genuine `Π_v`** at `v ∈ V^bad` (unramified layer,
+`B₀` = log-meromorphic functions on `Ÿ_∞` defined over `K_v`), from the characters of `X̲_v`,
+over `𝕂_v` = the completion of `k̄_v` (no analytic parameter). -/
+abbrev tempFrobV : TemperedFrobenioidData (Piv D v).carrier :=
+  tempFrobVK hv (denseRange_kbarToCompl (Kv D v) (Genuine.Ω (Xv D v).E)) (valueGroupRat_CKv hv)
+
+theorem tempFrobV_isFrobenioid :
+    IsFrobenioid (Model.toElem (tempFrobV hv).Φ₀ (tempFrobV hv).B₀ (tempFrobV hv).div₀) :=
+  tempFrobVK_isFrobenioid hv _ _
 
 end
 
