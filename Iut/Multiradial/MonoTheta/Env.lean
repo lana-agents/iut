@@ -339,9 +339,13 @@ theorem ι_delta_eq (q : Θ.PYdd) (hq : aug q = 1) : ι (Θ.delta q) = (η q)⁻
     (hsfix := Θ.hsfix) (N := Θ.N) (htfix := Θ.htfix) (hFN := Θ.hFN) (aug := aug)
     (ψ := psiF Θ ψ ι) (ηθ := fun g => ι.symm (η g)) (q := q) (hq := hq)
     (hKummer := ⟨ι.symm ζ, fun g => ι.injective (by
+      change ι (ι.symm (η g)) = ι (ι.symm ζ *
+        etaModel Θ.hs Θ.ht Θ.hb Θ.π Θ.hsfix Θ.N Θ.htfix Θ.hFN g *
+          (psiF Θ ψ ι (aug g) (ι.symm ζ))⁻¹)
       rw [MulEquiv.apply_symm_apply, hζ g, map_mul, map_mul, map_inv, ι_psiF,
-        MulEquiv.apply_symm_apply])⟩)
-  rw [h, map_inv, MulEquiv.apply_symm_apply]
+        MulEquiv.apply_symm_apply] <;> rfl)⟩)
+  have h' : Θ.delta q = (ι.symm (η q))⁻¹ := h
+  rw [h', map_inv, MulEquiv.apply_symm_apply]
 
 /-! #### Cyclotomic rigidity (IUT II, Prop. 1.3; [EtTh], Cor. 2.19(i), Lemma 5.9(v)) -/
 
@@ -397,6 +401,7 @@ theorem isCyc_envF_iff_envD (L Kθ : Subgroup G) (t m : (envF Θ htf).G) :
   ((kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).isCyc_inputs_iff
     (kummer_respects Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer L Kθ) t m).symm
 
+include ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer in
 open scoped commutatorElement in
 /-- **Cyclotomic rigidity of the Frobenius-like environment** (IUT II, Prop. 1.3; [EtTh],
 Cor. 2.19(i), Lemma 5.9(v), Prop. 5.5): the cyclotomic rigidity isomorphism of `envF` (with its
@@ -423,6 +428,7 @@ theorem isCyc_envF_iff [Finite μ] (hPY : Envelope.FISlim Θ.PY)
       ← kummer_inlE Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer]
     exact k.e.injective.eq_iff
 
+include ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer in
 open scoped commutatorElement in
 /-- **The cyclotomic rigidity isomorphism of `envF` is the Kummer class of the theta function**
 ([EtTh], Prop. 4.3(iii), Prop. 5.5): `s⊓-Π_N(l) ↦ δ(l)`, and `δ(l)` is the inverse of the Kummer
