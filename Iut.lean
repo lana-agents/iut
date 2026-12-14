@@ -21,6 +21,7 @@ import Iut.Anabelian.Existence
 import Iut.Anabelian.Genuine.Basic
 import Iut.Anabelian.Genuine.Core
 import Iut.Anabelian.Genuine.Cover
+import Iut.Anabelian.Genuine.GeomConn
 import Iut.Anabelian.Genuine.Homs
 import Iut.Anabelian.Genuine.Inertia
 import Iut.Anabelian.Genuine.Orbifold
@@ -351,6 +352,7 @@ import Iut.Frobenioid.Tempered.EnvTransport
 import Iut.Frobenioid.Tempered.FracPair
 import Iut.Frobenioid.Tempered.Hull
 import Iut.Frobenioid.Tempered.HullEquiv
+import Iut.Frobenioid.Tempered.KbarCompletion
 import Iut.Frobenioid.Tempered.KummerTransport
 import Iut.Frobenioid.Tempered.PadicEmbed
 import Iut.Frobenioid.Tempered.PiTpONS
@@ -449,6 +451,7 @@ import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
+import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
@@ -474,6 +477,7 @@ import Iut.Multiradial.PrimeStrip.Mu
 import Iut.Multiradial.PrimeStrip.MvStr
 import Iut.Multiradial.PrimeStrip.OrbitInner
 import Iut.Multiradial.PrimeStrip.OrbitIsoRecon
+import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.PivTemp

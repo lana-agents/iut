@@ -56,8 +56,19 @@ jobs:
 
       - name: Build
         id: build
-        timeout-minutes: 320
-        run: lake build --wfail
+        # `timeout` ends the build itself (TERM, then KILL after 3 min) and exits non-zero, so
+        # a timeout still fails the job. The step limit is only a backstop.
+        timeout-minutes: 310
+        run: timeout --signal=TERM --kill-after=3m 300m lake build --wfail
+
+      # Leftover lean processes would keep writing into `.lake` while it is archived
+      # ("file changed as we read it"), so stop them first.
+      - name: Stop leftover build processes
+        if: always() && github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          pkill -f 'lake build' || true
+          pkill -x lean || true
+          sleep 10
 
       # Save also when the build step failed or timed out, so progress is not lost.
       # Only runs on main save: other refs restore main's cache (via the restore-keys prefix)

@@ -265,6 +265,10 @@ def piToG : (Piv D v).carrier →* Gv D v := (piData D v).2.1
 
 lemma continuous_piToG : Continuous (piToG D v) := (piData D v).2.2
 
+-- TODO(MR20): H3 is proved at `v ∉ V^bad` (`piToGQuotient_of_not_mem_VBad`,
+-- `PrimeStrip/PiToGGood.lean`). At `v ∈ V^bad` it needs a change of base point for tfg's tempered
+-- fibre functors, from iut's `AffineOrbifold.V` to a base point over a `K_v`-rational point where
+-- `Kummer.tempQuotGk` applies (and an orbifold version of `tempQuotGk` when the `±`-flag is set).
 /-- **Debt H3** (MR20 plan): `Π_v → G_v` is a quotient map of topological groups — surjective,
 with open images of open subgroups (IUT I, Definition 3.1 (e), `1 → Δ_v → Π_v → G_v → 1`). -/
 def PiToGQuotient : Prop :=
