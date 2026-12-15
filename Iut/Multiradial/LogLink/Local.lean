@@ -66,7 +66,7 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
 
 ## Remaining debts (`TODO(MR26)`)
 
-* **`logLink P` does not depend on `P` at `V^non`** (it is constant there, and so is
+* **`logLink P` does not depend on `P` at `V^non`** (it is the same for all `P` there, and so is
   `logLinkField P v`): `FStrip` records its constituents only as
   Frobenioids isomorphic to `C_v`, and the passage from `†F_v` to its `Π_v`-field (its Kummer
   structure) is MR21 (`KummerLift`). Up to isomorphism nothing is lost (all `F`-prime-strips are
@@ -375,8 +375,8 @@ attribute [local instance] finiteDimensional_Lv_rigid
 `LogPiMul D v = (logLinkField P v)^×`; `logLinkField P v` is the field `k∼ = ℚ ⊗ O^{×μ}` of IUT
 III, Definition 1.1 (i), with the field structure transported along `log_k` (`LogField`).
 
-At `V^non` it does not depend on `P`, since `logLink` is constant there: the Kummer data of
-`†F_v` from which `log(†F_v)` should be built are MR21 (`TODO(MR26)` in `logLink`). -/
+At `V^non` it does not depend on `P`, since `logLink` is the same for all `P` there: the Kummer
+data of `†F_v` from which `log(†F_v)` should be built are MR21 (`TODO(MR26)` in `logLink`). -/
 abbrev logLinkField (_P : FStrip D) (v : Vnon D) : Type := LogField (pv D v)
 
 /-- **The rational functions of `log(†F)_v` are the units of `logLinkField P v`.** -/

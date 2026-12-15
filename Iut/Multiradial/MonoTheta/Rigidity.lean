@@ -13,13 +13,13 @@ Frobenioid ([EtTh], Cor. 2.19(ii), (iii); MR23)
 The second step of MR23 (`Iut/Multiradial/ROADMAP.md` §6.4), after `MonoTheta/Env.lean`
 (IUT II, Prop. 1.1–1.3: `envF`, `envD`, `kummer`, cyclotomic rigidity). IUT II, §1 uses the
 three rigidity properties of [EtTh], Cor. 2.19 for the environments `M^Θ_*(Π_v)`,
-`M^Θ_*(F_v)`: cyclotomic rigidity (done in `Env.lean`), constant multiple rigidity and discrete
+`M^Θ_*(F_v)`: cyclotomic rigidity (done in `Env.lean`), `K^×`-multiple rigidity and discrete
 rigidity. This file proves discrete rigidity ([EtTh], Cor. 2.19(ii)) for the Frobenius-like and
 the étale-like environments of `Env.lean`.
 
 **Constant multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12 per ROADMAP §6.4) is
 not proved here.** This file only contains algebraic normalisation lemmas towards it. The
-environment-level statement (that the environment determines the constant multiple of its
+environment-level statement (that the environment determines the `K^×`-multiple of its
 theta class) is open; the normalisation of the genuine theta class at the evaluation points
 enters as the hypothesis `hn` of `isNormalizedAt_mul_kummer_iff_cohomologous_mem`, an open debt.
 The IUT II numbering of this file (Prop. 1.5 for discrete rigidity) is tentative: it has not
@@ -30,7 +30,7 @@ been checked against the IUT II text.
 The environment `envD` (or `envF`, through `kummer`) determines its theta cocycle `η` only up to
 coboundaries and up to Kummer cocycles `κ ∈ Kum` of constants (`Env.kummerIso`: `η` and
 `η·(κ ∘ aug)` give isomorphic environments, "`K^×`-multiples of the theta function"). [EtTh],
-Thm. 1.10 fixes the constant multiple by restricting to the decomposition group of an
+Thm. 1.10 fixes the `K^×`-multiple by restricting to the decomposition group of an
 evaluation point (the `√-1`-points of `Ÿ`): this is a section `x : G_K → Π^tp_Ÿ` of the
 augmentation, and the restriction `x^*η ∈ H¹(G_K, μ)` of the class of the theta function
 normalised as in IUT I, Ex. 3.2 lies in the subgroup `Kμ` of Kummer classes of roots of unity.
@@ -38,8 +38,8 @@ normalised as in IUT I, Ex. 3.2 lies in the subgroup `Kμ` of Kummer classes of 
 * `evalRes x η`: the restriction `x^*η : G_K → μ`, a cocycle (`isCocycle_evalRes`);
 * `IsNormalizedAt Kμ x η`: `x^*η` is cohomologous to an element of `Kμ`; it depends only on
   the class of `η` (`isNormalizedAt_iff_of_cohomologous`);
-* `isNormalizedAt_mul_kummer_iff_cohomologous_mem` (normalised constant multiples form a
-  `Kμ`-coset): if `η` is normalised at `x` (hypothesis `hn`), the constant multiple
+* `isNormalizedAt_mul_kummer_iff_cohomologous_mem` (normalised `K^×`-multiples form a
+  `Kμ`-coset): if `η` is normalised at `x` (hypothesis `hn`), the `K^×`-multiple
   `η·(κ ∘ aug)` is normalised iff `κ` is cohomologous to an element of `Kμ`. This is group
   arithmetic in `Gk → μ`; it does not involve any environment;
 * `isNormalizedAt_etaF_iff` (transfer to the Frobenius-like side): under `hKummer` ([EtTh],
@@ -144,9 +144,9 @@ end Cohomologous
 
 /-! ### Normalisation lemmas (towards [EtTh], Thm. 1.10, Cor. 2.19(iii))
 
-These are not constant multiple rigidity. -/
+These are not `K^×`-multiple rigidity. -/
 
--- TODO(MR23): prove constant multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12) at
+-- TODO(MR23): prove `K^×`-multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12) at
 -- the level of environments, and discharge the hypothesis `hn` below (normalisation of the
 -- genuine theta class at the `√-1`-points, [EtTh], Thm. 1.10) and `Kμ` = Kummer image of
 -- `μ_{2l}`.
@@ -196,7 +196,7 @@ lemma cohomologous_evalRes {η η' : PYdd → μ} (h : Cohomologous (actDD aug �
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs in
-/-- Restriction along `x` of a constant multiple: `x^*(η·(κ ∘ aug)) = x^*η · κ`. -/
+/-- Restriction along `x` of a `K^×`-multiple: `x^*(η·(κ ∘ aug)) = x^*η · κ`. -/
 lemma evalRes_mul_kummer (η : PYdd → μ) (κ : Gk → μ) :
     evalRes x hx (fun g => η g * κ (aug g)) = evalRes x hx η * κ := by
   funext σ
@@ -227,9 +227,9 @@ theorem isNormalizedAt_iff_of_cohomologous {η η' : PYdd → μ}
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs in
-/-- **Normalised constant multiples form a `Kμ`-coset** (a normalisation lemma, not constant
-multiple rigidity): if the theta cocycle `η` is normalised at the evaluation section `x`
-(hypothesis `hn`), then a constant multiple `η·(κ ∘ aug)` (the theta cocycle of an isomorphic
+/-- **Normalised `K^×`-multiples form a `Kμ`-coset** (a normalisation lemma, not
+`K^×`-multiple rigidity): if the theta cocycle `η` is normalised at the evaluation section `x`
+(hypothesis `hn`), then a `K^×`-multiple `η·(κ ∘ aug)` (the theta cocycle of an isomorphic
 environment, `Env.kummerIso`) is normalised iff `κ` is cohomologous to an element of `Kμ`.
 Cf. [EtTh], Thm. 1.10, Cor. 2.19(iii), where `hn` holds for the genuine theta class. -/
 theorem isNormalizedAt_mul_kummer_iff_cohomologous_mem {η : PYdd → μ}
@@ -256,8 +256,8 @@ variable {T : TemperedFrobenioidData G} (Θ : FrobThetaData T) (ι : Θ.mu ≃* 
 
 omit [IsTopologicalGroup G] in
 include hKummer hxs' in
-/-- **Normalisation transfers along the Kummer isomorphism** (a normalisation lemma, not constant
-multiple rigidity): under `hKummer` ([EtTh], Prop. 5.2(iii)) the Frobenioid theta cocycle
+/-- **Normalisation transfers along the Kummer isomorphism** (a normalisation lemma, not
+`K^×`-multiple rigidity): under `hKummer` ([EtTh], Prop. 5.2(iii)) the Frobenioid theta cocycle
 `etaF Θ ι = ι ∘ δ⁻¹` is normalised at `x` iff the étale theta cocycle `η` is. -/
 theorem isNormalizedAt_etaF_iff :
     IsNormalizedAt ψ x' hx' Kμ (etaF Θ ι) ↔ IsNormalizedAt ψ x' hx' Kμ η :=
@@ -265,9 +265,9 @@ theorem isNormalizedAt_etaF_iff :
 
 omit [IsTopologicalGroup G] in
 include hKummer hxs' in
-/-- **Normalised constant multiples of the Frobenioid theta cocycle form a `Kμ`-coset** (a
-normalisation lemma, not constant multiple rigidity): if the étale theta cocycle is normalised at
-`x` (hypothesis `hn`), the constant multiples of `etaF Θ ι` that are normalised at `x` are
+/-- **Normalised `K^×`-multiples of the Frobenioid theta cocycle form a `Kμ`-coset** (a
+normalisation lemma, not `K^×`-multiple rigidity): if the étale theta cocycle is normalised at
+`x` (hypothesis `hn`), the `K^×`-multiples of `etaF Θ ι` that are normalised at `x` are
 exactly those by `κ` cohomologous to an element of `Kμ`. -/
 theorem isNormalizedAt_etaF_mul_kummer_iff_cohomologous_mem (hn : IsNormalizedAt ψ x' hx' Kμ η)
     (κ : Gk → μ) :
