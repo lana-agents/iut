@@ -185,6 +185,7 @@ import Iut.EtaleTheta.Env.BiTheta
 import Iut.EtaleTheta.Env.CocycleExtend
 import Iut.EtaleTheta.Env.CuspBasePoint
 import Iut.EtaleTheta.Env.CycRigidity
+import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -423,6 +424,7 @@ import Iut.HodgeTheater.HodgeTheater
 import Iut.HodgeTheater.Labels
 import Iut.HodgeTheater.PmBridge
 import Iut.HodgeTheater.Procession
+import Iut.HodgeTheater.TempEnv
 import Iut.HodgeTheater.TempSlotModel
 import Iut.HodgeTheater.ThetaHT
 import Iut.HodgeTheater.VeryElastic
@@ -450,6 +452,7 @@ import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.LogLink.Local
+import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcRigid
