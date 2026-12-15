@@ -71,9 +71,8 @@ lemma map_map_symm {G H : Type*} [Group G] [Group H] (e : G ≃* H) (J : Subgrou
   simp
 
 /-- **An isomorphism of cuspidal extensions is an isomorphism of cusp data.** -/
-def Iso.ofExtIso {E E' : CuspidalExt.{u}} (Φ : E.Iso E') : (ofExt E).Iso (ofExt E') where
-  toMulEquiv := Φ.pi.toMulEquiv
-  cusps :=
+def Iso.ofExtIso {E E' : CuspidalExt.{u}} (Φ : E.Iso E') : (ofExt E).Iso (ofExt E') :=
+  Iso.mk Φ.pi.toMulEquiv
     { toFun I := ⟨I.1.map Φ.pi.toMulEquiv.toMonoidHom, (Φ.cusps_map I.1).1 I.2⟩
       invFun J := ⟨J.1.map Φ.pi.toMulEquiv.symm.toMonoidHom,
         (Φ.cusps_map _).2 (by rw [map_map_symm]; exact J.2)⟩
@@ -81,7 +80,7 @@ def Iso.ofExtIso {E E' : CuspidalExt.{u}} (Φ : E.Iso E') : (ofExt E).Iso (ofExt
         change (I.1.map Φ.pi.toMulEquiv.toMonoidHom).map Φ.pi.toMulEquiv.symm.toMonoidHom = I.1
         simpa using map_map_symm Φ.pi.toMulEquiv.symm I.1)
       right_inv J := Subtype.ext (map_map_symm Φ.pi.toMulEquiv J.1) }
-  map_inertia _ := rfl
+    fun _ => rfl
 
 end CuspData
 
