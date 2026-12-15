@@ -126,7 +126,6 @@ protected lemma _root_.Iut.EtaleTheta.Cohomologous.inv {δ δ' : P → μ}
   refine ⟨ζ⁻¹, fun g => ?_⟩
   rw [Pi.inv_apply, Pi.inv_apply, hζ g, map_inv, inv_inv]
   simp only [mul_inv, inv_inv]
-  ac_rfl
 
 end Cohomologous
 
@@ -202,7 +201,7 @@ the theta class, hence of the mono-theta environment up to `μ`-conjugation). -/
 theorem isNormalizedAt_iff_of_cohomologous {η η' : PYdd → μ}
     (h : Cohomologous (actDD aug ψ PYdd) η η') :
     IsNormalizedAt ψ x hx Kμ η ↔ IsNormalizedAt ψ x hx Kμ η' := by
-  have h' := cohomologous_evalRes ψ hxs h
+  have h' := cohomologous_evalRes (hx := hx) ψ hxs h
   exact ⟨fun ⟨κ, hκ, hc⟩ => ⟨κ, hκ, hc.trans h'⟩,
     fun ⟨κ, hκ, hc⟩ => ⟨κ, hκ, hc.trans h'.symm⟩⟩
 
@@ -300,13 +299,16 @@ variable {T : TemperedFrobenioidData G} (Θ : ℕ → FrobThetaData T) (htf : �
   /- The Frobenioid theta data of all levels have the same `Π^tp_Y`, `Π^tp_Ÿ`. -/
   (hPYn : ∀ n, (Θ n).PY = PY) (hPYddn : ∀ n, (Θ n).PYdd = PYdd)
 
+omit [IsTopologicalGroup G] [∀ n, TopologicalSpace (μ n)] [∀ n, DiscreteTopology (μ n)]
+  [∀ n, Finite (μ n)] in
 /-- The étale theta cocycle of level `n` on `(Θ n).PYdd = PYdd`. -/
 def etaN (n : ℕ) (g : (Θ n).PYdd) : μ n := η n ⟨g, hPYddn n ▸ g.2⟩
 
-omit [TopologicalSpace G] [IsTopologicalGroup G] [∀ n, TopologicalSpace (μ n)]
-  [∀ n, DiscreteTopology (μ n)] [∀ n, Finite (μ n)] in
+omit [IsTopologicalGroup G] [∀ n, TopologicalSpace (μ n)] [∀ n, DiscreteTopology (μ n)]
+  [∀ n, Finite (μ n)] in
 include hη in
-lemma isCocycle_etaN (n : ℕ) : IsCocycle (actDD aug (ψ n) (Θ n).PYdd) (etaN Θ hPYddn n) :=
+lemma isCocycle_etaN (n : ℕ) :
+    IsCocycle (actDD aug (ψ n) (Θ n).PYdd) (etaN Θ (η := η) hPYddn n) :=
   fun g h => hη n ⟨g, hPYddn n ▸ g.2⟩ ⟨h, hPYddn n ▸ h.2⟩
 
 variable
@@ -320,7 +322,7 @@ variable
   (hKumF' : ∀ n, ∀ κ ∈ kumF (Θ n) (Kum n) (ι n), ∃ c : constRoots (Θ n).N (Θ n).Kcst,
     ∀ x, κ (aug x) = kapC (Θ n).hs (Θ n).π (Θ n).hsfix (Θ n).N (Θ n).Kcst (Θ n).hKfix (htf n) c x)
   (hKummer : ∀ n, Cohomologous (actDD aug (ψ n) (Θ n).PYdd) (etaF (Θ n) (ι n))
-    (etaN Θ hPYddn n))
+    (etaN Θ (η := η) hPYddn n))
 
 /-- **The Kummer isomorphism of level `n`** with values in the model environment of MR15's tower
 (`Env.modelN`): `kummer` (IUT II, Prop. 1.3) followed by `envDCongr`. -/
@@ -331,13 +333,13 @@ def kummerN (n : ℕ) :
     (envDCongr aug (ψ n) (Kum n) (hψ n) (hKum n) (Θ n).hle hle (hPYn n) (hPYddn n)
       (isCocycle_etaN Θ aug ψ hη hPYddn n) (hη n) fun _ _ => rfl)
 
+include hPYn hKumF hKumF' hact hKummer in
 /-- **Discrete rigidity of the Frobenius-like mono-theta environments** (IUT II, Prop. 1.5;
 [EtTh], Cor. 2.19(ii)): every projective system of mono-theta environments (for the reduction
 functors `M ↦ M_{k_n}`) whose levels are isomorphic to the Frobenius-like environments
 `envF (Θ n)` is isomorphic to the natural projective system of étale-like model environments.
 The levelwise isomorphisms are the Kummer isomorphisms `kummerN`; the hypotheses `hlift` and
 `[Π_Y : Π_Ÿ] < ∞` are those of `Env.discreteRigidity_env`. -/
-include hPYn hKumF hKumF' hact hKummer in
 theorem discreteRigidity_envF [(PYdd.subgroupOf PY).FiniteIndex]
     (hlift : ∀ n, (autPYN aug ψ red hred hsurj k hker Kum hKumRed hle hψ hKum hη hηred hPY
       0).range ≤ (autPYN aug ψ red hred hsurj k hker Kum hKumRed hle hψ hKum hη hηred hPY n).range)
@@ -357,10 +359,10 @@ def frobSystem
   X n := envF (Θ n) (htf n)
   γ n := (γ n).toCatIso
 
+include hPYn hKumF hKumF' hact hKummer in
 /-- **`M^Θ_*(C₀) ≅ M^Θ_*(Π)` as projective systems** (IUT II, Prop. 1.5; [EtTh], Cor. 2.19(ii)):
 for any transition isomorphisms `γ`, the Frobenius-like projective system is isomorphic to the
 natural projective system of étale-like model environments. -/
-include hPYn hKumF hKumF' hact hKummer in
 theorem frobSystem_isoModel [(PYdd.subgroupOf PY).FiniteIndex]
     (hlift : ∀ n, (autPYN aug ψ red hred hsurj k hker Kum hKumRed hle hψ hKum hη hηred hPY
       0).range ≤ (autPYN aug ψ red hred hsurj k hker Kum hKumRed hle hψ hKum hη hηred hPY n).range)
