@@ -136,19 +136,21 @@ def conjCME {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (t
 
 section Arith
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk K Ω] in
 /-- `W` is centred on `U_Ω`. -/
 abbrev IsCentredOnU (W : ValuationSubring (FFClosure (geomCurve Ω C))) : Prop :=
   IsCentredOn (geomData Ω C) (geomCurve Ω C) (curveEquivL Ω (transcendental_geomCoord Ω C))
     (baseChangeOpen K Ω C.U) W
 
-/-- **The decomposition groups of the closed points of `U` in `Π_U`** ([AbsTopIII] Thm 1.9 (a),
-the NF-points of a curve over a number field): the `Π_U`-conjugates of the decomposition groups
+omit [IsSlimGk K Ω] in
+/-- **The decomposition groups of the closed points of `U` in `Π_U`** ([AbsTopIII] Thm 1.9 (a);
+over a number field these are the NF-points): the `Π_U`-conjugates of the decomposition groups
 `D_W` of the places `W` centred on `U_Ω` which are cusp places of some nonempty open `U_X ⊆ U`
 (i.e. lie over a closed point of `U ∖ U_X`). -/
 def ptDecomps : Set (Subgroup (arithmeticExt Ω C hc).Pi) :=
@@ -156,6 +158,95 @@ def ptDecomps : Set (Subgroup (arithmeticExt Ω C hc).Pi) :=
       (W : ValuationSubring (FFClosure (geomCurve Ω C))),
       IsCuspPlace Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) W ∧
         IsCentredOnU Ω C W ∧ ∃ g, D = (arithDecomp Ω C hc W).map (MulAut.conj g).toMonoidHom}
+
+/-- **The decomposition groups of the points with Galois Belyi data** (the local form of
+[AbsTopIII] Thm 1.9 (a) over a finite extension of `ℚ_p`, MR9 R8b step 3): as `ptDecomps`, but
+`U_X` admits Galois Belyi data (`HasGaloisBelyiData`), the premise of [AbsTopII] Cor 3.7 (b),
+Cor 3.8 over `K/ℚ_p` (`BelyiCuspSpecPadic`). TODO(MR9): for `X` the base change of a number field
+curve of strictly Belyi type, every `U_X` defined over a number field should admit Galois Belyi
+data, so that these are the decomposition groups of the NF-points. -/
+def ptDecompsBelyi : Set (Subgroup (arithmeticExt Ω C hc).Pi) :=
+  {D | ∃ (UX : C.Xbar.Opens) (hUX : UX ≤ C.U) (hne : (UX : Set C.Xbar).Nonempty)
+      (W : ValuationSubring (FFClosure (geomCurve Ω C))), HasGaloisBelyiData Ω C hc UX ∧
+      IsCuspPlace Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) W ∧
+        IsCentredOnU Ω C W ∧ ∃ g, D = (arithDecomp Ω C hc W).map (MulAut.conj g).toMonoidHom}
+
+lemma ptDecompsBelyi_subset : ptDecompsBelyi Ω C hc ⊆ ptDecomps Ω C hc := by
+  rintro D ⟨UX, hUX, hne, W, -, hW, hWU, g, rfl⟩
+  exact ⟨UX, hUX, hne, W, hW, hWU, g, rfl⟩
+
+/-- Over a number field, every decomposition group of a closed point is one of a point with
+Galois Belyi data, for `X` of strictly Belyi type with a Galois Belyi cover
+(`hasGaloisBelyiData`). -/
+theorem ptDecompsBelyi_eq [NumberField K] {M : Type u} [Field M] [NumberField M] [Algebra K M]
+    [Algebra M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω] (S : GaloisBelyiInput C M) :
+    ptDecompsBelyi Ω C hc = ptDecomps Ω C hc := by
+  refine (ptDecompsBelyi_subset Ω C hc).antisymm ?_
+  rintro D ⟨UX, hUX, hne, W, hW, hWU, g, rfl⟩
+  exact ⟨UX, hUX, hne, W, hasGaloisBelyiData Ω hc S UX hUX hne, hW, hWU, g, rfl⟩
+
+section FillGen
+
+variable (UX : C.Xbar.Opens) (hUX : UX ≤ C.U) (hne : (UX : Set C.Xbar).Nonempty)
+  (α₀ : fiber (basePoint Ω C hc) ≅
+    fiber (fillPoint Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX))
+
+/-- **`cor38Fill` lies over `G_K` up to an inner automorphism** (curves-jacobian's
+`exists_pr_cor38Fill₃`, over any field of characteristic zero with slim `G_K`). -/
+theorem exists_pr_cor38Fill_gen :
+    ∃ t : π₁ᵉᵗ(Spec.map (CommRingCat.ofHom (algebraMap K Ω))), ∀ v,
+      projGk Ω C hc (cor38Fill Ω C hc UX hUX hne α₀ v) =
+        t * projGk Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) v * t⁻¹ := by
+  refine ⟨fiberIsoMap (Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))))
+    (fillPoint_spec₂ Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX)
+    (basePoint_spec₂ Ω C hc)
+    (fiberIsoMap (baseChangeSpec K Ω Γ(C.Xbar, C.U)) rfl rfl α₀).symm, fun v ↦ ?_⟩
+  change fundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))))
+      (basePoint_spec₂ Ω C hc) ((autContinuousMulEquivOfIso
+        (fiberIsoMap (baseChangeSpec K Ω Γ(C.Xbar, C.U)) rfl rfl α₀)).symm
+        (fillMap Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX v)) = _
+  have hB := fundamentalGroupMap_autContinuousMulEquivOfIso
+    (Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))))
+    (fillPoint_spec₂ Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX)
+    (basePoint_spec₂ Ω C hc)
+    (fiberIsoMap (baseChangeSpec K Ω Γ(C.Xbar, C.U)) rfl rfl α₀).symm
+    (fillMap Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX v)
+  rw [autContinuousMulEquivOfIso_symm_apply₂]
+  refine hB.trans ?_
+  rw [autContinuousMulEquivOfIso_self]
+  have hP := projGkFill_fillMap Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX v
+  rw [← hP]
+  rfl
+
+/-- `cor38Fill` and `fillMap` have the same kernel (curves-jacobian's `ker_cor38Fill₂`, over any
+field of characteristic zero with slim `G_K`). -/
+lemma ker_cor38Fill_gen : (cor38Fill Ω C hc UX hUX hne α₀).ker =
+    (fillMap Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX).toMonoidHom.ker := by
+  ext x
+  have e := cor38Fill_eq_iff Ω C hc UX hUX hne α₀ x 1
+  have h1 : fillMap Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX 1 = 1 :=
+    map_one _
+  have h0 : cor38Fill Ω C hc UX hUX hne α₀ 1 = 1 := map_one _
+  exact ⟨fun hx ↦ MonoidHom.mem_ker.2 ((e.1 ((MonoidHom.mem_ker.1 hx).trans h0.symm)).trans h1),
+    fun hx ↦ MonoidHom.mem_ker.2 ((e.2 ((MonoidHom.mem_ker.1 hx).trans h1.symm)).trans h0)⟩
+
+end FillGen
+
+omit [IsSlimGk K Ω] in
+/-- Inertia groups of places centred on `U'_Ω` lie in the kernel of `Π_U ↠ Π_{U'}`
+(curves-jacobian's `arithInertia_le_ker_fillMap_of_isCentredOn₂`, over any field of
+characteristic zero). -/
+lemma arithInertia_le_ker_fillMap_gen {U' : C.Xbar.Opens} (h : C.U ≤ U')
+    (hc' : (U' : Set C.Xbar)ᶜ.Nonempty) [Nonempty (baseChangeOpen K Ω U')]
+    {W : ValuationSubring (FFClosure (geomCurve Ω C))} (hW : IsCuspPlace Ω C hc W)
+    (hWV : IsCentredOn (geomData Ω C) (geomCurve Ω C)
+      (curveEquivL Ω (transcendental_geomCoord Ω C)) (baseChangeOpen K Ω U') W) :
+    arithInertia Ω C hc W ≤ (fillMap Ω C hc h).toMonoidHom.ker := by
+  have e : arithInertia Ω C hc W = (geomCuspInertia Ω C W).map (geomToPi Ω C hc) :=
+    (map_geomCuspInertia Ω C hc hW.1).symm
+  rw [e]
+  exact geomCuspInertia_map_le_ker Ω C hc h hc' hWV
+    fun h' ↦ hW.2 ((isCentredOn_geomOpen_iff Ω C hc W).1 h').2
 
 /-- **[AbsTopII] Cor 3.7 (c) along `cor38Fill`**: up to one conjugation `s ∈ Π_X`, the image of
 the cuspidal decomposition group `Comm_{Π_{U_X}}(I_W)` under `Π_{U_X} ↠ Π_X` is `D_W`, for every
@@ -187,40 +278,53 @@ theorem exists_map_cor38Fill_commensurator (UX : C.Xbar.Opens) (hUX : UX ≤ C.U
 
 end Arith
 
-section Functorial
+section FunctorialGen
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {C : HypCurve K}
-  {hc : (C.U : Set C.Xbar)ᶜ.Nonempty}
-  {K₂ : Type u} [Field K₂] [NumberField K₂] {Ω₂ : Type u} [Field Ω₂] [Algebra K₂ Ω₂]
-  [IsAlgClosed Ω₂] [Algebra.IsAlgebraic K₂ Ω₂] [CharZero Ω₂] {C₂ : HypCurve K₂}
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
+  [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] {C : HypCurve K} {hc : (C.U : Set C.Xbar)ᶜ.Nonempty}
+  {K₂ : Type u} [Field K₂] [CharZero K₂] {Ω₂ : Type u} [Field Ω₂] [Algebra K₂ Ω₂]
+  [IsSlimGk K₂ Ω₂] [IsAlgClosed Ω₂] [Algebra.IsAlgebraic K₂ Ω₂] [CharZero Ω₂] {C₂ : HypCurve K₂}
   {hc₂ : (C₂.U : Set C₂.Xbar)ᶜ.Nonempty}
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
-/-- **Functoriality of [AbsTopIII] Thm 1.9 (a)**: an isomorphism of cuspidal extensions
-`Π_U ≅ Π_{U'}` maps the decomposition groups of the closed points of `U` to decomposition groups of
-closed points of `U'`. The input is [AbsTopII] Cor 3.8 for `U` (`BelyiCuspSpec` (d), debt
-`hDGC`). -/
-theorem map_mem_ptDecomps (hS : BelyiCuspSpec Ω C hc)
-    (Φ : (arithmeticExt Ω C hc).Iso (arithmeticExt Ω₂ C₂ hc₂))
-    {D : Subgroup (arithmeticExt Ω C hc).Pi} (hD : D ∈ ptDecomps Ω C hc) :
-    D.map Φ.pi.toMulEquiv.toMonoidHom ∈ ptDecomps Ω₂ C₂ hc₂ := by
-  obtain ⟨UX, hUX, hne, W, hW, hWU, g, rfl⟩ := hD
+/-- **Functoriality of [AbsTopIII] Thm 1.9 (a), one point** (over any fields of characteristic
+zero with slim `G_K`, on whose open subgroups the mod-`3` cyclotomic character has no finite
+exponent: number fields, finite extensions of `ℚ_p`): if an isomorphism of cuspidal extensions
+`Φ : Π_U ≅ Π_{U'}` lifts along the fillings `Π_{U_X} ↠ Π_U`, `Π_{U'_X} ↠ Π_{U'}` for an open
+`U_X` ([AbsTopII] Cor 3.8, existence, `hlift`), then `Φ` maps the decomposition groups of the
+points of `U ∖ U_X` to decomposition groups of closed points of `U'`. -/
+theorem map_mem_ptDecomps_of_lift (Φ : (arithmeticExt Ω C hc).Iso (arithmeticExt Ω₂ C₂ hc₂))
+    (UX : C.Xbar.Opens) (hUX : UX ≤ C.U) (hne : (UX : Set C.Xbar).Nonempty)
+    (hlift : ∀ α₀ : fiber (basePoint Ω C hc) ≅
+        fiber (fillPoint Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX),
+      ∃ (UX₂ : C₂.Xbar.Opens) (hUX₂ : UX₂ ≤ C₂.U) (hne₂ : (UX₂ : Set C₂.Xbar).Nonempty),
+        ∀ α₂ : fiber (basePoint Ω₂ C₂ hc₂) ≅
+            fiber (fillPoint Ω₂ (subCurve C₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hc₂)
+              hUX₂),
+          ∃ φU : (arithmeticExt Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc)).Pi ≃ₜ*
+              (arithmeticExt Ω₂ (subCurve C₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hc₂)).Pi,
+            ∀ e, cor38Fill Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂ (φU e) =
+              Φ.pi (cor38Fill Ω C hc UX hUX hne α₀ e))
+    {W : ValuationSubring (FFClosure (geomCurve Ω C))}
+    (hW : IsCuspPlace Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) W)
+    (hWU : IsCentredOnU Ω C W) (g : (arithmeticExt Ω C hc).Pi) :
+    ((arithDecomp Ω C hc W).map (MulAut.conj g).toMonoidHom).map Φ.pi.toMulEquiv.toMonoidHom ∈
+      ptDecomps Ω₂ C₂ hc₂ := by
   obtain ⟨α₀⟩ : Nonempty (fiber (basePoint Ω C hc) ≅
       fiber (fillPoint Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) hUX)) := by
     haveI := isIntegral_specTensor Ω C hc
     exact nonempty_iso_of_fiberFunctor _ _
-  have hlift := hS.2.2.2.1 Ω₂ C₂ hc₂ Φ UX hUX hne α₀
-  obtain ⟨UX₂, hUX₂, hne₂, hlift⟩ := hlift
+  obtain ⟨UX₂, hUX₂, hne₂, hlift⟩ := hlift α₀
   obtain ⟨α₂⟩ : Nonempty (fiber (basePoint Ω₂ C₂ hc₂) ≅
       fiber (fillPoint Ω₂ (subCurve C₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hc₂) hUX₂)) := by
     haveI := isIntegral_specTensor Ω₂ C₂ hc₂
     exact nonempty_iso_of_fiberFunctor _ _
   obtain ⟨φU, hφU⟩ := hlift α₂
   -- `φU` lies over `G_K ≃ G_{K₂}` up to conjugations
-  obtain ⟨t, ht⟩ := exists_pr_cor38Fill₃ Ω C hc UX hUX hne α₀
-  obtain ⟨t₂, ht₂⟩ := exists_pr_cor38Fill₃ Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂
+  obtain ⟨t, ht⟩ := exists_pr_cor38Fill_gen Ω C hc UX hUX hne α₀
+  obtain ⟨t₂, ht₂⟩ := exists_pr_cor38Fill_gen Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂
   let g' : π₁ᵉᵗ(Spec.map (CommRingCat.ofHom (algebraMap K Ω))) ≃ₜ*
       π₁ᵉᵗ(Spec.map (CommRingCat.ofHom (algebraMap K₂ Ω₂))) := Φ.g
   let ψU : π₁ᵉᵗ(Spec.map (CommRingCat.ofHom (algebraMap K Ω))) ≃ₜ*
@@ -252,13 +356,13 @@ theorem map_mem_ptDecomps (hS : BelyiCuspSpec Ω C hc)
   haveI : Nonempty (baseChangeOpen K₂ Ω₂ C₂.U) := inferInstanceAs (Nonempty (geomOpen Ω₂ C₂))
   have hker : arithInertia Ω (subCurve C UX hUX hne) (compl_nonempty_of_le hUX hc) W ≤
       (cor38Fill Ω C hc UX hUX hne α₀).ker := by
-    rw [ker_cor38Fill₂]
-    exact arithInertia_le_ker_fillMap_of_isCentredOn₂ Ω (subCurve C UX hUX hne)
+    rw [ker_cor38Fill_gen]
+    exact arithInertia_le_ker_fillMap_gen Ω (subCurve C UX hUX hne)
       (compl_nonempty_of_le hUX hc) hUX hc hW hWU
   have hker₂ : arithInertia Ω₂ (subCurve C₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hc₂) W₂ ≤
       (fillMap Ω₂ (subCurve C₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hc₂)
         hUX₂).toMonoidHom.ker := by
-    rw [← ker_cor38Fill₂ Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂, ← hIW₂]
+    rw [← ker_cor38Fill_gen Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂, ← hIW₂]
     rintro _ ⟨e, he, rfl⟩
     rw [MonoidHom.mem_ker]
     change cor38Fill Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂ (φU e) = 1
@@ -288,6 +392,30 @@ theorem map_mem_ptDecomps (hS : BelyiCuspSpec Ω C hc)
   exact map_conj_eq_of_commensurator (cor38Fill Ω C hc UX hUX hne α₀)
     (cor38Fill Ω₂ C₂ hc₂ UX₂ hUX₂ hne₂ α₂) φU.toMulEquiv Φ.pi.toMulEquiv hφU hIW₂ (hs W hW)
     (hs₂ W₂ hW₂) g
+
+end FunctorialGen
+
+section Functorial
+
+variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {C : HypCurve K}
+  {hc : (C.U : Set C.Xbar)ᶜ.Nonempty}
+  {K₂ : Type u} [Field K₂] [NumberField K₂] {Ω₂ : Type u} [Field Ω₂] [Algebra K₂ Ω₂]
+  [IsAlgClosed Ω₂] [Algebra.IsAlgebraic K₂ Ω₂] [CharZero Ω₂] {C₂ : HypCurve K₂}
+  {hc₂ : (C₂.U : Set C₂.Xbar)ᶜ.Nonempty}
+
+attribute [local instance] isAlgClosure_of_isAlgebraic
+
+/-- **Functoriality of [AbsTopIII] Thm 1.9 (a)**: an isomorphism of cuspidal extensions
+`Π_U ≅ Π_{U'}` maps the decomposition groups of the closed points of `U` to decomposition groups of
+closed points of `U'`. The input is [AbsTopII] Cor 3.8 for `U` (`BelyiCuspSpec` (d), debt
+`hDGC`). -/
+theorem map_mem_ptDecomps (hS : BelyiCuspSpec Ω C hc)
+    (Φ : (arithmeticExt Ω C hc).Iso (arithmeticExt Ω₂ C₂ hc₂))
+    {D : Subgroup (arithmeticExt Ω C hc).Pi} (hD : D ∈ ptDecomps Ω C hc) :
+    D.map Φ.pi.toMulEquiv.toMonoidHom ∈ ptDecomps Ω₂ C₂ hc₂ := by
+  obtain ⟨UX, hUX, hne, W, hW, hWU, g, rfl⟩ := hD
+  exact map_mem_ptDecomps_of_lift Φ UX hUX hne (hS.2.2.2.1 Ω₂ C₂ hc₂ Φ UX hUX hne) hW hWU g
 
 /-- **`Φ(ptDecomps U) = ptDecomps U'`** for an isomorphism of cuspidal extensions between two
 curves satisfying [AbsTopII] Cor 3.7, 3.8 (`BelyiCuspSpec`, e.g. of strictly Belyi type,
