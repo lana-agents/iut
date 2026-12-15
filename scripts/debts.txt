@@ -1,0 +1,31 @@
+# Named hypotheses passed as theorem arguments (STATUS.md §2c; ROADMAP §5, rows D1-D21).
+# The shell lint (shell_lint.sh) only sees Prop fields of structures; these debts are
+# hypotheses/definitions that stand in for theorems, so they are ratcheted by grep.
+#
+# Format: <identifier> TAB <max> TAB <removed by> TAB <stands for>
+#   <max>  the number of lines of Iut/**/*.lean (and Iut4Sec1) containing the identifier as a
+#          whole word; `scripts/shell_lint.sh --debts` fails if a count EXCEEDS <max>, i.e. if a
+#          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
+#          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
+# Lines starting with `#` are comments.
+hDGC	326	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	37	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
+LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
+FISlim	66	MR13	finite-index slimness of Pi^tp_Y
+CuspDecompFix	15	MR18	CuspSet = geometric cusps
+ActCompat	26	MR18	generic action compatibility
+PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
+PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
+Cor53iv	11	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
+TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
+KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
+DeltaCharacteristic	27	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
+PivCountable	29	MR18	countability in [SemiAnbd] Prop 3.2
+PFixedLift	9	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
+TauLift	12	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
+hKummer	47	MR18	[EtTh] Prop 5.2 (iii)
+hcore	28	MR1	HasCoreUniversally
+IsQCyclotomic	15	MR3	weights (Weil RH)
+IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)

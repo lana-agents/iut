@@ -341,7 +341,6 @@ Iut.RHSData.proc_standard	baseline
 Iut.RHSData.thetaPilot_hullAdmissible	baseline
 Iut.RHSData.toRational_finite	baseline
 Iut.RHSData.toRational_infinite	baseline
-Iut.Reconstruction.CuspData.Iso.map_inertia	shell
 Iut.TateFamily.graphLine_galPlace	def
 Iut.TateFamily.isCanonical_galPlace	def
 Iut.TateStructure.hC	def

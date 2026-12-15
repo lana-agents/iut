@@ -5,12 +5,15 @@
 # (outside Lean core, Mathlib and its third-party dependencies; see scripts/ShellLint.lean) and
 # compares them with the allowlist scripts/shell_lint_allowlist.txt.
 #
-# Usage: scripts/shell_lint.sh [--report | --ratchet | --list | --update] [MODULE]
+# Usage: scripts/shell_lint.sh [--report | --ratchet | --list | --update | --debts] [MODULE]
 #   MODULE      the module whose import closure is audited (default: Iut, the whole library)
 #   --report    print the comparison with the allowlist; never fails (default)
 #   --ratchet   as --report, but fail if there is an entry that is not in the allowlist
 #               (a NEW Prop field; entries that disappeared are reported, not errors)
 #   --list      print the entries only
+#   --debts     only the grep ratchet of the named hypotheses in scripts/debts.txt (no build);
+#               it is also run by --report and --ratchet (for the module Iut), where in
+#               --ratchet a debt that spreads is an error
 #   --update    append the new entries to the allowlist with the tag `new` (to be reviewed)
 #
 # Allowlist format: one entry `<Structure>.<field>` per line, then a TAB and a tag:
@@ -30,11 +33,34 @@ mode="--report"
 module="Iut"
 for arg in "$@"; do
   case "$arg" in
-    --report|--ratchet|--list|--update) mode="$arg" ;;
+    --report|--ratchet|--list|--update|--debts) mode="$arg" ;;
     -*) echo "shell_lint: unknown option $arg" >&2; exit 2 ;;
     *) module="$arg" ;;
   esac
 done
+
+# Grep ratchet for the named debts (hypotheses passed as theorem arguments; scripts/debts.txt).
+# Prints a summary; returns 1 if some identifier occurs on more lines than recorded.
+check_debts() {
+  local debts="scripts/debts.txt" bad=0 name max by _ n
+  while IFS=$'\t' read -r name max by _; do
+    [[ -z "$name" || "$name" == \#* ]] && continue
+    n="$(grep -rw --include='*.lean' -- "$name" Iut Iut4Sec1 2>/dev/null | wc -l | tr -d ' ')"
+    if (( n > max )); then
+      echo "shell_lint: debt $name spread: $n lines > recorded $max (removed by $by)" >&2
+      bad=1
+    elif (( n < max )); then
+      echo "shell_lint: debt $name shrank: $n lines < recorded $max (lower it in $debts)"
+    fi
+  done < "$debts"
+  echo "shell_lint: named debts checked against $debts"
+  return $bad
+}
+
+if [[ "$mode" == "--debts" ]]; then
+  check_debts
+  exit $?
+fi
 
 allowlist="scripts/shell_lint_allowlist.txt"
 tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/iut-shell-lint.XXXXXX")"
@@ -75,6 +101,11 @@ if [[ "$new_count" != 0 ]]; then
   sed 's/^/  + /' "$tmp_dir/new.txt"
 fi
 
+debts_status=0
+if [[ "$module" == "Iut" ]]; then
+  check_debts || debts_status=1
+fi
+
 case "$mode" in
   --update)
     if [[ "$new_count" != 0 ]]; then
@@ -83,6 +114,9 @@ case "$mode" in
     fi
     ;;
   --ratchet)
+    if [[ "$debts_status" != 0 ]]; then
+      exit 1
+    fi
     if [[ "$new_count" != 0 ]]; then
       echo "shell_lint: new Prop fields of structures (possible shells). If a field is a defining" >&2
       echo "  condition of a notion, add it to $allowlist with the tag 'def'" >&2
