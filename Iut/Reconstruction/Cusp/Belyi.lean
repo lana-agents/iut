@@ -102,7 +102,9 @@ def IsoData.Compat (φ : IsoData Γ ι Γ' ι') : Prop :=
   ∀ c, (D.inertia c).map φ.toMulEquiv.toMonoidHom = D'.inertia (φ.cusps c)
 
 /-- An isomorphism of cusp data: a group isomorphism carrying `I_c` onto `I'_{σ c}`. -/
-def Iso : Type _ := {φ : IsoData Γ ι Γ' ι' // IsoData.Compat D D' φ}
+abbrev Iso : Type _ := {φ : IsoData Γ ι Γ' ι' // IsoData.Compat D D' φ}
+
+variable {D D'}
 
 /-- The isomorphism of groups. -/
 def Iso.toMulEquiv (φ : D.Iso D') : Γ ≃* Γ' := φ.1.toMulEquiv
@@ -117,8 +119,6 @@ def Iso.mk (e : Γ ≃* Γ') (σ : ι ≃ ι')
 
 theorem Iso.map_inertia (φ : D.Iso D') (c : ι) :
     (D.inertia c).map φ.toMulEquiv.toMonoidHom = D'.inertia (φ.cusps c) := φ.2 c
-
-variable {D D'}
 
 theorem map_kernel (φ : D.Iso D') (S : Set ι) :
     (D.kernel S).map φ.toMulEquiv.toMonoidHom = D'.kernel (φ.cusps '' S) := by
