@@ -88,13 +88,35 @@ theorem mk_inertia {S : Set ι} {c : ι} (hc : c ∉ S) {x : Γ} (hx : x ∈ D.i
 
 variable {Γ' : Type*} [Group Γ'] {ι' : Type*} (D' : CuspData Γ' ι')
 
-/-- An isomorphism of cusp data: a group isomorphism carrying `I_c` onto `I'_{σ c}`. -/
-structure Iso where
+/-- The raw data of an isomorphism of cusp data: a group isomorphism and a bijection of cusps. -/
+structure IsoData (Γ : Type*) [Group Γ] (ι : Type*) (Γ' : Type*) [Group Γ'] (ι' : Type*) where
   /-- The isomorphism of groups. -/
   toMulEquiv : Γ ≃* Γ'
   /-- The bijection of cusps. -/
   cusps : ι ≃ ι'
-  map_inertia : ∀ c, (D.inertia c).map toMulEquiv.toMonoidHom = D'.inertia (cusps c)
+
+/-- The defining condition of an isomorphism of cusp data: `φ` carries `I_c` onto `I'_{σ c}`.
+This is the definition of the notion, not a theorem; it is a `def` (a predicate on the raw
+data) and not a `Prop` field of a structure. -/
+def IsoData.Compat (φ : IsoData Γ ι Γ' ι') : Prop :=
+  ∀ c, (D.inertia c).map φ.toMulEquiv.toMonoidHom = D'.inertia (φ.cusps c)
+
+/-- An isomorphism of cusp data: a group isomorphism carrying `I_c` onto `I'_{σ c}`. -/
+def Iso : Type _ := {φ : IsoData Γ ι Γ' ι' // IsoData.Compat D D' φ}
+
+/-- The isomorphism of groups. -/
+def Iso.toMulEquiv (φ : D.Iso D') : Γ ≃* Γ' := φ.1.toMulEquiv
+
+/-- The bijection of cusps. -/
+def Iso.cusps (φ : D.Iso D') : ι ≃ ι' := φ.1.cusps
+
+/-- Build an isomorphism of cusp data from the raw data and the defining condition. -/
+def Iso.mk (e : Γ ≃* Γ') (σ : ι ≃ ι')
+    (h : ∀ c, (D.inertia c).map e.toMonoidHom = D'.inertia (σ c)) : D.Iso D' :=
+  ⟨⟨e, σ⟩, h⟩
+
+theorem Iso.map_inertia (φ : D.Iso D') (c : ι) :
+    (D.inertia c).map φ.toMulEquiv.toMonoidHom = D'.inertia (φ.cusps c) := φ.2 c
 
 variable {D D'}
 
