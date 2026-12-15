@@ -242,8 +242,7 @@ theorem logLink_prop12_iii (P : FStrip D) {c : Kv D v}
 
 /-- The log-link maps `1` to `0`. -/
 @[simp] theorem logLinkUnits_one (P : FStrip D) : logLinkUnits P v 1 = 0 := by
-  change logUnits (pv D v) (Additive.ofMul 1) = 0
-  rw [ofMul_one, map_zero]
+  rw [logLinkUnits, ofMul_one, map_zero]
 
 /-- **No monoid homomorphism `O^{×μ} → log(†F)_v` agrees with the log-link** (the log-link is
 not a restriction of a Kummer embedding of the units into the field of the codomain). -/
@@ -267,7 +266,7 @@ theorem norm_two_mul_pv_padicAlgCl :
   · rw [norm_mul, Padic.norm_p]
     calc ‖(2 : ℚ_[pv D v])‖ * (pv D v : ℝ)⁻¹ ≤ 1 * (pv D v : ℝ)⁻¹ := by
           gcongr
-          exact_mod_cast padicNormE.norm_int_le_one 2
+          exact_mod_cast Padic.norm_int_le_one 2
       _ < 1 := by
           rw [one_mul]
           exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.one_lt)
@@ -346,7 +345,7 @@ instance : IsGalois (Kv D v) (PadicAlgCl (pv D v)) :=
 
 /-- **`G_v = Gal(\bar{ℚ}_p / L_v) ≅ Gal(\bar{ℚ}_p / K_v)`** (`K_v` acting through `ι`). -/
 def gvEquivKv : Gv D v ≃ₜ* (PadicAlgCl (pv D v) ≃ₐ[Kv D v] PadicAlgCl (pv D v)) :=
-  galConj (RingEquiv.refl _) fun y hy => by
+  HemiGenuine.galConj (RingEquiv.refl _) fun y hy => by
     obtain ⟨c, rfl⟩ := hy
     exact ⟨⟨iotaV v c, c, rfl⟩, rfl⟩
 
@@ -407,8 +406,8 @@ theorem logU_mem_logShell (v : Vnon D) (u : unitGroup (pv D v) (Kv D v)) :
   · exact hp.ne_zero
 
 /-- **The log-link maps a unit of the domain lying in `ι(K_v)` into `ι(𝓘_{K_v})`.** -/
-theorem logLinkUnits_mem_logShell (Q : FStrip D) (v : Vnon D) (u : unitsOneBar (pv D v)) {c : Kv D v}
-    (hc : iotaV v c = ((u : (PadicAlgCl (pv D v))ˣ) : PadicAlgCl (pv D v))) :
+theorem logLinkUnits_mem_logShell (Q : FStrip D) (v : Vnon D) (u : unitsOneBar (pv D v))
+    {c : Kv D v} (hc : iotaV v c = ((u : (PadicAlgCl (pv D v))ˣ) : PadicAlgCl (pv D v))) :
     logRingEquiv (pv D v) (logLinkUnits Q v (QuotientGroup.mk u)) ∈
       iotaV v '' logShell (Kv D v) (pv D v) := by
   have hu : nrm (pv D v) (PadicAlgCl (pv D v))
