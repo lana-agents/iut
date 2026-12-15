@@ -7,17 +7,25 @@ import Iut.Multiradial.MonoTheta.Env
 import Iut.EtaleTheta.Env.Tower
 
 /-!
-# Constant multiple rigidity and discrete rigidity of the mono-theta environments of a
-tempered Frobenioid (IUT II, Prop. 1.4, 1.5; MR23)
+# Discrete rigidity and normalisation lemmas for the mono-theta environments of a tempered
+Frobenioid ([EtTh], Cor. 2.19(ii), (iii); MR23)
 
 The second step of MR23 (`Iut/Multiradial/ROADMAP.md` §6.4), after `MonoTheta/Env.lean`
 (IUT II, Prop. 1.1–1.3: `envF`, `envD`, `kummer`, cyclotomic rigidity). IUT II, §1 uses the
 three rigidity properties of [EtTh], Cor. 2.19 for the environments `M^Θ_*(Π_v)`,
 `M^Θ_*(F_v)`: cyclotomic rigidity (done in `Env.lean`), constant multiple rigidity and discrete
-rigidity. This file treats the latter two, for the Frobenius-like and the étale-like
-environments of `Env.lean`.
+rigidity. This file proves discrete rigidity ([EtTh], Cor. 2.19(ii)) for the Frobenius-like and
+the étale-like environments of `Env.lean`.
 
-## Constant multiple rigidity ([EtTh], Thm. 1.10, Cor. 2.19(iii); IUT II, Prop. 1.4)
+**Constant multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12 per ROADMAP §6.4) is
+not proved here.** This file only contains algebraic normalisation lemmas towards it. The
+environment-level statement (that the environment determines the constant multiple of its
+theta class) is open; the normalisation of the genuine theta class at the evaluation points
+enters as the hypothesis `hn` of `isNormalizedAt_mul_kummer_iff_cohomologous_mem`, an open debt.
+The IUT II numbering of this file (Prop. 1.5 for discrete rigidity) is tentative: it has not
+been checked against the IUT II text.
+
+## Normalisation lemmas (towards [EtTh], Thm. 1.10, Cor. 2.19(iii))
 
 The environment `envD` (or `envF`, through `kummer`) determines its theta cocycle `η` only up to
 coboundaries and up to Kummer cocycles `κ ∈ Kum` of constants (`Env.kummerIso`: `η` and
@@ -30,14 +38,18 @@ normalised as in IUT I, Ex. 3.2 lies in the subgroup `Kμ` of Kummer classes of 
 * `evalRes x η`: the restriction `x^*η : G_K → μ`, a cocycle (`isCocycle_evalRes`);
 * `IsNormalizedAt Kμ x η`: `x^*η` is cohomologous to an element of `Kμ`; it depends only on
   the class of `η` (`isNormalizedAt_iff_of_cohomologous`);
-* **`isNormalizedAt_mul_kummer_iff`** (constant multiple rigidity, algebraic form): if `η` is
-  normalised at `x`, the constant multiple `η·(κ ∘ aug)` is normalised iff `κ` is cohomologous
-  to an element of `Kμ`, i.e. iff the constant is (up to the Kummer kernel) a root of unity;
-* **`isNormalizedAt_etaF_iff`** (Frobenius-like side): under `hKummer` ([EtTh], Prop. 5.2(iii))
-  the Frobenioid theta cocycle `etaF Θ ι = ι ∘ δ⁻¹` is normalised iff the étale theta cocycle
-  `η` is; hence `isNormalizedAt_etaF_mul_kummer_iff`.
+* `isNormalizedAt_mul_kummer_iff_cohomologous_mem` (normalised constant multiples form a
+  `Kμ`-coset): if `η` is normalised at `x` (hypothesis `hn`), the constant multiple
+  `η·(κ ∘ aug)` is normalised iff `κ` is cohomologous to an element of `Kμ`. This is group
+  arithmetic in `Gk → μ`; it does not involve any environment;
+* `isNormalizedAt_etaF_iff` (transfer to the Frobenius-like side): under `hKummer` ([EtTh],
+  Prop. 5.2(iii)) the Frobenioid theta cocycle `etaF Θ ι = ι ∘ δ⁻¹` is normalised iff the étale
+  theta cocycle `η` is; hence `isNormalizedAt_etaF_mul_kummer_iff_cohomologous_mem`.
 
-## Discrete rigidity ([EtTh], Cor. 2.19(ii); IUT II, Prop. 1.5)
+Note that `IsNormalizedAt` is not an invariant of the isomorphism class of the environment:
+`Env.kummerIso` gives `envD η ≅ envD (η·(κ ∘ aug))` for every `κ ∈ Kum`.
+
+## Discrete rigidity ([EtTh], Cor. 2.19(ii); tentatively IUT II, Prop. 1.5)
 
 Let the level `N = e_n` vary, with Frobenioid theta data `Θ n` on one tempered Frobenioid
 `C₀ = T.Frob` (same `Π^tp_Y ⊇ Π^tp_Ÿ` at all levels) and étale-like data forming MR15's tower of
@@ -60,10 +72,11 @@ model environments (`Env.envTower`, with reductions `μ_{n+1} ↠ μ_n`).
   `hKummer`, see `Env.lean`) at every level, and those of `Env.discreteRigidity_env`: the
   tower data (`red`, `hker`, `hKumRed`, `hηred`, `FISlim`) and `hlift` (the surjectivity half
   of [EtTh], Cor. 2.18(iv), a Layer-B obligation of MR15).
-* Constant multiple rigidity is proved in its algebraic form: that the genuine theta class of
-  the Tate curve is normalised at the `√-1`-points (`x^*η ∈ Kμ`; [EtTh], Thm. 1.10, the
-  values `Θ̈(√-1)`, `EtaleTheta/ThetaValues.lean` `normalized_iff`) and that `Kμ` is the
-  Kummer image of `μ_{2l}` are not yet connected to the abstract theta setting.
+* Constant multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12) is **not** proved
+  (`TODO(MR23)` below): the environment-level statement is open; the normalisation of the
+  genuine theta class of the Tate curve at the `√-1`-points (`x^*η ∈ Kμ`; [EtTh], Thm. 1.10,
+  the values `Θ̈(√-1)`, `EtaleTheta/ThetaValues.lean` `normalized_iff`) is the hypothesis `hn`;
+  and that `Kμ` is the Kummer image of `μ_{2l}` is not yet connected to the abstract setting.
 * As in `Env.lean`, `T`, `Θ n` and `η n` are parameters: `Θ` is not yet built on the genuine
   `tempFrobV`, `envD` is not yet built group-theoretically from `Π_v`, and the transition maps
   of the Frobenius-like system are not yet constructed from the Frobenioid (they are arbitrary
@@ -129,7 +142,14 @@ protected lemma _root_.Iut.EtaleTheta.Cohomologous.inv {δ δ' : P → μ}
 
 end Cohomologous
 
-/-! ### Constant multiple rigidity (IUT II, Prop. 1.4; [EtTh], Thm. 1.10, Cor. 2.19(iii)) -/
+/-! ### Normalisation lemmas (towards [EtTh], Thm. 1.10, Cor. 2.19(iii))
+
+These are not constant multiple rigidity. -/
+
+-- TODO(MR23): prove constant multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12) at
+-- the level of environments, and discharge the hypothesis `hn` below (normalisation of the
+-- genuine theta class at the `√-1`-points, [EtTh], Thm. 1.10) and `Kμ` = Kummer image of
+-- `μ_{2l}`.
 
 section ConstMultiple
 
@@ -207,13 +227,13 @@ theorem isNormalizedAt_iff_of_cohomologous {η η' : PYdd → μ}
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs in
-/-- **Constant multiple rigidity** (IUT II, Prop. 1.4; [EtTh], Thm. 1.10, Cor. 2.19(iii),
-algebraic form): if the theta cocycle `η` is normalised at the evaluation section `x`, then a
-constant multiple `η·(κ ∘ aug)` (the theta cocycle of an isomorphic environment,
-`Env.kummerIso`) is normalised iff `κ` is cohomologous to an element of `Kμ` — the
-normalisation fixes the constant multiple up to `Kμ` (in [EtTh]: up to `μ_{2l}`). -/
-theorem isNormalizedAt_mul_kummer_iff {η : PYdd → μ} (hn : IsNormalizedAt ψ x hx Kμ η)
-    (κ : Gk → μ) :
+/-- **Normalised constant multiples form a `Kμ`-coset** (a normalisation lemma, not constant
+multiple rigidity): if the theta cocycle `η` is normalised at the evaluation section `x`
+(hypothesis `hn`), then a constant multiple `η·(κ ∘ aug)` (the theta cocycle of an isomorphic
+environment, `Env.kummerIso`) is normalised iff `κ` is cohomologous to an element of `Kμ`.
+Cf. [EtTh], Thm. 1.10, Cor. 2.19(iii), where `hn` holds for the genuine theta class. -/
+theorem isNormalizedAt_mul_kummer_iff_cohomologous_mem {η : PYdd → μ}
+    (hn : IsNormalizedAt ψ x hx Kμ η) (κ : Gk → μ) :
     IsNormalizedAt ψ x hx Kμ (fun g => η g * κ (aug g)) ↔ ∃ κ' ∈ Kμ, Cohomologous ψ κ' κ := by
   obtain ⟨κ₀, hκ₀, h₀⟩ := hn
   rw [IsNormalizedAt, evalRes_mul_kummer hxs]
@@ -236,8 +256,8 @@ variable {T : TemperedFrobenioidData G} (Θ : FrobThetaData T) (ι : Θ.mu ≃* 
 
 omit [IsTopologicalGroup G] in
 include hKummer hxs' in
-/-- **Constant multiple rigidity on the Frobenius-like side** (IUT II, Prop. 1.4, via the Kummer
-isomorphism of Prop. 1.3): under `hKummer` ([EtTh], Prop. 5.2(iii)) the Frobenioid theta cocycle
+/-- **Normalisation transfers along the Kummer isomorphism** (a normalisation lemma, not constant
+multiple rigidity): under `hKummer` ([EtTh], Prop. 5.2(iii)) the Frobenioid theta cocycle
 `etaF Θ ι = ι ∘ δ⁻¹` is normalised at `x` iff the étale theta cocycle `η` is. -/
 theorem isNormalizedAt_etaF_iff :
     IsNormalizedAt ψ x' hx' Kμ (etaF Θ ι) ↔ IsNormalizedAt ψ x' hx' Kμ η :=
@@ -245,20 +265,22 @@ theorem isNormalizedAt_etaF_iff :
 
 omit [IsTopologicalGroup G] in
 include hKummer hxs' in
-/-- **Constant multiple rigidity of the Frobenioid theta cocycle**: if the étale theta cocycle is
-normalised at `x`, the constant multiples of the Frobenioid theta cocycle `etaF Θ ι` that are
-normalised at `x` are exactly those by `κ` cohomologous to an element of `Kμ`. -/
-theorem isNormalizedAt_etaF_mul_kummer_iff (hn : IsNormalizedAt ψ x' hx' Kμ η) (κ : Gk → μ) :
+/-- **Normalised constant multiples of the Frobenioid theta cocycle form a `Kμ`-coset** (a
+normalisation lemma, not constant multiple rigidity): if the étale theta cocycle is normalised at
+`x` (hypothesis `hn`), the constant multiples of `etaF Θ ι` that are normalised at `x` are
+exactly those by `κ` cohomologous to an element of `Kμ`. -/
+theorem isNormalizedAt_etaF_mul_kummer_iff_cohomologous_mem (hn : IsNormalizedAt ψ x' hx' Kμ η)
+    (κ : Gk → μ) :
     IsNormalizedAt ψ x' hx' Kμ (fun g => etaF Θ ι g * κ (aug g)) ↔
       ∃ κ' ∈ Kμ, Cohomologous ψ κ' κ :=
-  isNormalizedAt_mul_kummer_iff ψ hxs' Kμ
+  isNormalizedAt_mul_kummer_iff_cohomologous_mem ψ hxs' Kμ
     ((isNormalizedAt_etaF_iff ψ Kμ Θ ι hKummer hxs').2 hn) κ
 
 end Frobenius
 
 end ConstMultiple
 
-/-! ### Discrete rigidity (IUT II, Prop. 1.5; [EtTh], Cor. 2.19(ii)) -/
+/-! ### Discrete rigidity ([EtTh], Cor. 2.19(ii); tentatively IUT II, Prop. 1.5) -/
 
 section Congr
 
@@ -334,9 +356,9 @@ def kummerN (n : ℕ) :
       (isCocycle_etaN Θ aug ψ hη hPYddn n) (hη n) fun _ _ => rfl)
 
 include hPYn hKumF hKumF' hact hKummer in
-/-- **Discrete rigidity of the Frobenius-like mono-theta environments** (IUT II, Prop. 1.5;
-[EtTh], Cor. 2.19(ii)): every projective system of mono-theta environments (for the reduction
-functors `M ↦ M_{k_n}`) whose levels are isomorphic to the Frobenius-like environments
+/-- **Discrete rigidity of the Frobenius-like mono-theta environments** ([EtTh], Cor. 2.19(ii);
+tentatively IUT II, Prop. 1.5): every projective system of mono-theta environments (for the
+reduction functors `M ↦ M_{k_n}`) whose levels are isomorphic to the Frobenius-like environments
 `envF (Θ n)` is isomorphic to the natural projective system of étale-like model environments.
 The levelwise isomorphisms are the Kummer isomorphisms `kummerN`; the hypotheses `hlift` and
 `[Π_Y : Π_Ÿ] < ∞` are those of `Env.discreteRigidity_env`. -/
@@ -360,7 +382,8 @@ def frobSystem
   γ n := (γ n).toCatIso
 
 include hPYn hKumF hKumF' hact hKummer in
-/-- **`M^Θ_*(C₀) ≅ M^Θ_*(Π)` as projective systems** (IUT II, Prop. 1.5; [EtTh], Cor. 2.19(ii)):
+/-- **`M^Θ_*(C₀) ≅ M^Θ_*(Π)` as projective systems** ([EtTh], Cor. 2.19(ii); tentatively
+IUT II, Prop. 1.5):
 for any transition isomorphisms `γ`, the Frobenius-like projective system is isomorphic to the
 natural projective system of étale-like model environments. -/
 theorem frobSystem_isoModel [(PYdd.subgroupOf PY).FiniteIndex]
