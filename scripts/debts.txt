@@ -22,7 +22,7 @@ TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
 DeltaCharacteristic	27	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
-PivCountable	29	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	35	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	9	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	12	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	47	MR18	[EtTh] Prop 5.2 (iii)
