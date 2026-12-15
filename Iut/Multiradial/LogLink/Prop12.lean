@@ -242,7 +242,10 @@ theorem logLink_prop12_iii (P : FStrip D) {c : Kv D v}
 
 /-- The log-link maps `1` to `0`. -/
 @[simp] theorem logLinkUnits_one (P : FStrip D) : logLinkUnits P v 1 = 0 := by
-  rw [logLinkUnits, ofMul_one, map_zero]
+  apply (logRingEquiv (pv D v)).injective
+  rw [map_zero, logRingEquiv_apply]
+  change logEquivMu _ _ (logUnits _ (Additive.ofMul 1)) = 0
+  rw [ofMul_one, map_zero, map_zero]
 
 /-- **No monoid homomorphism `O^{×μ} → log(†F)_v` agrees with the log-link** (the log-link is
 not a restriction of a Kummer embedding of the units into the field of the codomain). -/
@@ -345,9 +348,16 @@ instance : IsGalois (Kv D v) (PadicAlgCl (pv D v)) :=
 
 /-- **`G_v = Gal(\bar{ℚ}_p / L_v) ≅ Gal(\bar{ℚ}_p / K_v)`** (`K_v` acting through `ι`). -/
 def gvEquivKv : Gv D v ≃ₜ* (PadicAlgCl (pv D v) ≃ₐ[Kv D v] PadicAlgCl (pv D v)) :=
-  HemiGenuine.galConj (RingEquiv.refl _) fun y hy => by
-    obtain ⟨c, rfl⟩ := hy
-    exact ⟨⟨iotaV v c, c, rfl⟩, rfl⟩
+  HemiGenuine.galConj (RingEquiv.refl _) fun y => by
+    constructor
+    · rintro ⟨l, hl⟩
+      have hm : (l : PadicAlgCl (pv D v)) ∈ (iotaV v).fieldRange := l.2
+      obtain ⟨c, hc⟩ := AlgHom.mem_fieldRange.1 hm
+      refine ⟨c, ?_⟩
+      rw [← hl]
+      exact hc
+    · rintro ⟨c, hc⟩
+      exact ⟨⟨iotaV v c, c, rfl⟩, hc⟩
 
 /-- **IUT III, Proposition 1.2 (ix) at `v ∈ V^non`** (mono-analytic log-volumes): the
 normalised Haar log-volume `log(μ(𝓘)/μ(𝒪_{K_v})) / [K_v : ℚ_p]` of the log-shell of
