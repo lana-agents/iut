@@ -75,11 +75,20 @@ theorem quotient_of_compact_lift {G H P : Type*} [Group G] [TopologicalSpace G] 
     [IsTopologicalGroup P] [CompactSpace P] (f : G →* H) (hf : Continuous f) (φ : P →* G)
     (hφ : Continuous φ) (hs : Function.Surjective (f.comp φ)) :
     Function.Surjective f ∧ ∀ U : Subgroup G, IsOpen (U : Set G) → IsOpen (U.map f : Set H) := by
-  refine ⟨fun h => let ⟨x, hx⟩ := hs h; ⟨φ x, hx⟩, fun U hU => ?_⟩
-  refine Subgroup.isOpen_mono ?_
-    (isOpen_map_of_compactSpace (f.comp φ) (hf.comp hφ) hs (U.comap φ) (hU.preimage hφ))
-  rw [← Subgroup.map_map]
-  exact Subgroup.map_mono (Subgroup.map_comap_le U φ)
+  constructor
+  · intro h
+    obtain ⟨x, hx⟩ := hs h
+    exact ⟨φ x, hx⟩
+  · intro U hU
+    have hc : Continuous (f.comp φ) := by
+      rw [MonoidHom.coe_comp]
+      exact hf.comp hφ
+    have hU' : IsOpen ((U.comap φ : Subgroup P) : Set P) := by
+      rw [Subgroup.coe_comap]
+      exact hU.preimage hφ
+    refine Subgroup.isOpen_mono ?_ (isOpen_map_of_compactSpace (f.comp φ) hc hs _ hU')
+    rintro _ ⟨x, hx, rfl⟩
+    exact ⟨φ x, hx, rfl⟩
 
 section Theta
 
