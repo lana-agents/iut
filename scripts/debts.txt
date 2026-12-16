@@ -23,8 +23,8 @@ KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
 DeltaCharacteristic	27	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	35	MR18	countability in [SemiAnbd] Prop 3.2
-PFixedLift	11	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
-TauLift	13	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
+PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
+TauLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	61	MR18	[EtTh] Prop 5.2 (iii)
 hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
@@ -33,6 +33,20 @@ IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
 # Thm19/DecompIsoPadic.lean) and the reduction of PFixedLift (PrimeStrip/PFixedField.lean). The
 # PFixedLift/TauLift lines there are conclusions of reductions (pFixedLift_of_fieldLift,
 # tauLift_of_fieldLift), not new consumers; their maxima above are raised accordingly.
-hDGCp	15	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
-HasGaloisBelyiData	11	MR9	Galois Belyi data over K/Q_p for opens defined over a number field (premise of BelyiCuspSpecPadic (b), (d); cj TODO(MR9))
-FieldLift	10	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar_p
+hDGCp	17	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
+FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar_p
+# Wave 3 (2026-12-16): curves-jacobian pin fead165. `HasGaloisBelyiData` is discharged for the opens
+# defined over a number field of a base changed curve of strictly Belyi type (cj
+# `hasGaloisBelyiData_bcExt_numberField`, consumed by `ptDecompsNF_subset`, Thm19/DecompIsoPadic.lean);
+# its line is removed. The remaining occurrences restrict the quantifiers of the generic statements
+# `BelyiCuspSpecPadic`, `ptDecompsBelyi` (arbitrary curves over K/Q_p) and are not premises standing
+# for a theorem. hDGCp +2: `map_mem_ptDecomps_completionAt_oncePunctured` (pass-through).
+# `FieldLift` is reduced to (and equivalent to) `FieldLiftNF` (PrimeStrip/FieldLiftNF.lean, proved
+# continuous extension from Qbar to Qbar_p); the FieldLift/PFixedLift/TauLift lines there are
+# conclusions of reductions (fieldLift_of_fieldLiftNF, pFixedLift_of_fieldLiftNF,
+# tauLift_of_fieldLiftNF, pFixedLift_of_fieldLiftEt, tauLift_of_fieldLiftEt), not new consumers.
+# FieldLiftNF is further reduced to the profinite FieldLiftEt (equal at v not in V^bad) and, at
+# V^bad, TempAutExtends; these two are the open inputs.
+FieldLiftNF	22	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
+FieldLiftEt	8	MR9/MR21	FieldLiftNF for the profinite pi_1(X_v) (local [AbsTopIII] Thm 1.9 (e) + continuity)
+TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only)

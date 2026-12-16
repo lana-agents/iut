@@ -38,6 +38,10 @@ over a finite extension `K` of `ℚ_p` (IUT's `K_v`), from curves-jacobian's
    Belyi type (IUT's `X_v`, `C_v`), Galois Belyi data should come from base change of the number
    field data (`hasGaloisBelyiData`); this is being proved in curves-jacobian. Until then every
    consumer carries `HasGaloisBelyiData` as an explicit premise. Recorded in `scripts/debts.txt`.
+   **Discharged (wave 3, cj fead165):** cj's `hasGaloisBelyiData_bcExt_numberField` gives Galois
+   Belyi data of `(U_{X₀})_K` for every nonempty open `U_{X₀}` of a curve `X₀` over a number field
+   with a Galois Belyi input; it is consumed in `Thm19/DecompIsoPadic.lean` (`ptDecompsNF_subset`).
+   `BelyiCuspSpecPadic` keeps the premise because it is stated for an arbitrary curve over `K`.
 -/
 
 universe u

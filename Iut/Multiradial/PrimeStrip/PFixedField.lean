@@ -32,12 +32,15 @@ Here:
 functoriality of MR9's `recFunctionField` along `Aut(Π_v)` (local `RecTripleIso`, MR9 R8b step 3)
 and its continuous extension from `\bar{k}_{NF}` to `\bar{k}`. The input on the anabelian side is
 the local Belyi cuspidalisation (`Reconstruction/Cusp/BelyiSpecPadic.lean`) and its consequence
-for decomposition groups (`Reconstruction/Thm19/DecompIsoPadic.lean`), conditional on
-`HasGaloisBelyiData` (TODO(MR9)); the bridge from `Π_v = π₁(X̲_v)` (an orbicurve, `Xv D v`) to
+for decomposition groups (`Reconstruction/Thm19/DecompIsoPadic.lean`; at the NF-points of a base
+changed curve of strictly Belyi type without a Galois Belyi premise since wave 3,
+`map_mem_ptDecomps_padic_numberField`); the bridge from `Π_v = π₁(X̲_v)` (an orbicurve, `Xv D v`) to
 curves-jacobian's `arithmeticExt` of a `HypCurve` over `K_v` is also missing. At `V^bad`,
 the splitting input is not implied by the field structure (étale theta function, IUT I Ex 3.2
 (vi)(f)).
-`FieldLift` is not used as a hypothesis anywhere else.
+`FieldLift` is not used as a hypothesis anywhere else. Wave 3: `FieldLift D v` is equivalent to
+`FieldLiftNF D v` (the same statement for continuous automorphisms of `\bar{ℚ} ⊆ \bar{ℚ}_p`;
+`PrimeStrip/FieldLiftNF.lean`, continuous extension of [AbsTopIII] Cor 1.10 (h)).
 -/
 
 noncomputable section
