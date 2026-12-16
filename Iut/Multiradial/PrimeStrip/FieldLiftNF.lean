@@ -114,12 +114,12 @@ theorem fieldLift_of_fieldLiftNF (h : FieldLiftNF D v) : FieldLift D v := by
 /-- The restriction of a field automorphism of `\bar{ℚ}_p` to `\bar{ℚ}`. -/
 def qbarRestrict {p : ℕ} [Fact p.Prime] (τ : PadicAlgCl p ≃+* PadicAlgCl p) :
     qbar p ≃+* qbar p where
-  toFun x := ⟨τ x, mem_qbar_map τ x.2⟩
-  invFun x := ⟨τ.symm x, mem_qbar_map τ.symm x.2⟩
-  left_inv x := Subtype.ext (τ.symm_apply_apply x)
-  right_inv x := Subtype.ext (τ.apply_symm_apply x)
-  map_mul' x y := Subtype.ext (map_mul τ x y)
-  map_add' x y := Subtype.ext (map_add τ x y)
+  toFun x := ⟨τ (x : PadicAlgCl p), mem_qbar_map τ x.2⟩
+  invFun x := ⟨τ.symm (x : PadicAlgCl p), mem_qbar_map τ.symm x.2⟩
+  left_inv x := Subtype.ext (τ.symm_apply_apply (x : PadicAlgCl p))
+  right_inv x := Subtype.ext (τ.apply_symm_apply (x : PadicAlgCl p))
+  map_mul' x y := Subtype.ext (map_mul τ (x : PadicAlgCl p) y)
+  map_add' x y := Subtype.ext (map_add τ (x : PadicAlgCl p) y)
 
 /-- `FieldLift D v` restricts to `\bar{ℚ}`. -/
 theorem fieldLiftNF_of_fieldLift (h : FieldLift D v) : FieldLiftNF D v := by
@@ -166,6 +166,7 @@ def TempAutExtends {k : Type} [Field k] (X : Anabelian.Orbicurve k) : Prop :=
 theorem fieldLiftNF_iff_fieldLiftEt (hv : v ∉ D.VBad) : FieldLiftNF D v ↔ FieldLiftEt D v := by
   unfold FieldLiftNF FieldLiftEt piToG Piv piData
   rw [if_neg hv]
+  exact Iff.rfl
 
 /-- **At `v ∈ V^bad` (`Π_v` tempered)**, `FieldLiftNF D v` follows from the profinite statement
 for `π₁(X̲_v)` and the extension of automorphisms from `Π_v = π₁^{tp}(X̲_v)` to `π₁(X̲_v)`. -/

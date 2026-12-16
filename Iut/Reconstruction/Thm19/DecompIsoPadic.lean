@@ -113,6 +113,7 @@ def ptDecompsNF (hc : ((CX₀.bcExt K).U : Set (CX₀.bcExt K).Xbar)ᶜ.Nonempty
         IsCentredOnU Ω (CX₀.bcExt K) W ∧
         ∃ g, D = (arithDecomp Ω (CX₀.bcExt K) hc W).map (MulAut.conj g).toMonoidHom}
 
+omit [CharZero K] in
 /-- A cusp of `(X₀)_K` lies over a cusp of `X₀`. -/
 lemma compl_U_nonempty_of_bcExt (hc : ((CX₀.bcExt K).U : Set (CX₀.bcExt K).Xbar)ᶜ.Nonempty) :
     (CX₀.U : Set CX₀.Xbar)ᶜ.Nonempty := by
