@@ -193,14 +193,16 @@ transports along the Kummer isomorphism `kummer` (IUT II, Prop. 1.3), which uses
 theorem isNormalizedEnv_envF_iff :
     IsNormalizedEnv (envF Θ htf) (incF Θ htf ι) (prF Θ htf aug) Kμ (evalSplitF Θ htf x hx) ↔
       IsNormalizedAt ψ x hx Kμ η := by
-  rw [← (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).isNormalizedEnv_iff
-    (inc' := inlY aug ψ Θ.PY) (pr' := prY aug ψ Θ.PY)
-    (fun m => (kummer_inlE Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer
-      (ι.symm m)).trans (by rw [MulEquiv.apply_symm_apply]))
-    (fun y => congrArg aug (kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη
-      hKummer y)) Kμ (evalSplitF Θ htf x hx),
-    kummer_map_evalSplitF Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer hx]
-  exact isNormalizedEnv_envD_iff aug ψ Kum hψ hKum Θ.hle hx hxs Kμ hη
+  set f := kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer with hf
+  have hinc : ∀ m, f.e (incF Θ htf ι m) = inlY aug ψ Θ.PY m := by
+    intro m
+    rw [show incF Θ htf ι m = (Θ.inlE (ι.symm m) : (envF Θ htf).G) from rfl, hf, kummer_inlE,
+      MulEquiv.apply_symm_apply]
+  have hpr : ∀ y, prY aug ψ Θ.PY (f.e y) = prF Θ htf aug y := fun y =>
+    congrArg aug (kummer_e_right Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer y)
+  have h := f.isNormalizedEnv_iff hinc hpr Kμ (evalSplitF Θ htf x hx)
+  rw [hf, kummer_map_evalSplitF Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer hx] at h
+  exact h.symm.trans (isNormalizedEnv_envD_iff aug ψ Kum hψ hKum Θ.hle hx hxs Kμ hη)
 
 end Frobenius
 
