@@ -39,6 +39,6 @@ FieldLift	10	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with c
 # Wave 3 T6c (2026-12-16): H3 at V^bad reduced to PivCountable + the two inputs below
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
-GalFibreSurj	12	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
+GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
 PivGalSurj	8	MR13	GalFibreSurj for the presentation of X_v
 PivRatPoint	9	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
