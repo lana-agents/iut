@@ -36,7 +36,6 @@ section Transport
 
 variable {K Ω : Type u} [Field K] [Field Ω] [Algebra K Ω]
 
-set_option maxHeartbeats 40000 in
 /-- `pi1EquivOfEq` on representatives. -/
 lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F Ω] [IsGalois F' Ω]
     {H : Subgroup (Ω ≃ₐ[F] Ω)} {S : Set (Ω ≃ₐ[F] Ω)} (hH : IsClosed (H : Set (Ω ≃ₐ[F] Ω)))
@@ -55,15 +54,14 @@ lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F �
   rw [hσ]
   rfl
 
-set_option maxHeartbeats 40000 in
-/-- A cast of an isomorphism `GaloisPi1.pi1 H S ≃ₜ* GaloisPi1.pi1 H S` along an equality of the
-sets of generators, on representatives. -/
-lemma pi1_cast_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
+/-- A cast (`Eq.mpr`) of the identity of `GaloisPi1.pi1 H S` to an isomorphism with
+`GaloisPi1.pi1 H S'` (for `S = S'`), on representatives. -/
+lemma pi1_mpr_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
     (H : Subgroup (Ω ≃ₐ[P] Ω)) (hH : IsClosed (H : Set (Ω ≃ₐ[P] Ω))) {S S' : Set (Ω ≃ₐ[P] Ω)}
     (hS : S = S')
-    (h' : (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S hH) =
-      (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S' hH)) (σ : H) :
-    (cast h' (ContinuousMulEquiv.refl _)) (QuotientGroup.mk σ : GaloisPi1.pi1 H S hH) =
+    (p : (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S' hH) =
+      (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S hH)) (σ : H) :
+    (Eq.mpr p (ContinuousMulEquiv.refl _)) (QuotientGroup.mk σ : GaloisPi1.pi1 H S hH) =
       (QuotientGroup.mk σ : GaloisPi1.pi1 H S' hH) := by
   subst hS
   rfl
@@ -72,22 +70,15 @@ end Transport
 
 attribute [local instance low] Classical.propDecidable
 
-set_option pp.proofs true in
-#print Iut.Anabelian.Genuine.pi1EquivC
-
 variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
   (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
 
-set_option maxHeartbeats 40000 in
 /-- `pi1EquivC` on representatives. -/
 lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
     pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
       (QuotientGroup.mk σ : pi1C E ℓ M pm) := by
-  unfold pi1EquivC
-  simp only [eq_mpr_eq_cast, id_eq, cast_cast]
-  exact pi1_cast_mk _ _ (SgenC_of_charZero E ℓ M).symm _ σ
+  exact pi1_mpr_mk _ _ (SgenC_of_charZero E ℓ M).symm _ σ
 
-set_option maxHeartbeats 40000 in
 /-- `pi1Equiv` on representatives. -/
 lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
     pi1Equiv E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
@@ -96,7 +87,6 @@ lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
           (galoisData E ℓ M pm).isClosed_H) :=
   pi1EquivOfEq_mk _ _ _ _ _ σ
 
-set_option maxHeartbeats 40000 in
 /-- `pi1Equiv⁻¹` on representatives. -/
 lemma pi1Equiv_symm_mk (h : (galoisData E ℓ M pm).H) :
     (pi1Equiv E ℓ M pm).symm (QuotientGroup.mk h :
