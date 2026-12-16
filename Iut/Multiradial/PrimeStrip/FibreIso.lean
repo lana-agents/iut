@@ -123,13 +123,13 @@ section Chain
 variable (hdom : IsDominating Φ 𝒢)
   (hsurj : ∀ G H, 𝒢 G → 𝒢 H → ∀ f : G ⟶ H, Function.Surjective (Φ'.map f))
 
-variable (Φ') in
+variable (Φ Φ' 𝒢) in
 /-- A pointed Galois object of `Φ` with a point of its `Φ'`-fibre. -/
 abbrev Pt₂ : Type _ := Σ p : PtGal Φ 𝒢, Φ'.obj p.G
 
 include hdom hsurj in
-lemma exists_step (x : Pt₂ Φ' (𝒢 := 𝒢)) (q : PtGal Φ 𝒢) :
-    ∃ y : Pt₂ Φ' (𝒢 := 𝒢), (∃ a : y.1.G ⟶ x.1.G, Φ.map a y.1.g = x.1.g ∧ Φ'.map a y.2 = x.2) ∧
+lemma exists_step (x : Pt₂ Φ Φ' 𝒢) (q : PtGal Φ 𝒢) :
+    ∃ y : Pt₂ Φ Φ' 𝒢, (∃ a : y.1.G ⟶ x.1.G, Φ.map a y.1.g = x.1.g ∧ Φ'.map a y.2 = x.2) ∧
       ∃ b : y.1.G ⟶ q.G, Φ.map b y.1.g = q.g := by
   obtain ⟨r, a, b, ha, hb⟩ := dom₂ hdom x.1.G x.1.g q.G q.g
   obtain ⟨y, hy⟩ := hsurj _ _ r.mem x.1.mem a x.2
@@ -137,10 +137,10 @@ lemma exists_step (x : Pt₂ Φ' (𝒢 := 𝒢)) (q : PtGal Φ 𝒢) :
 
 /-- One step of the chain: a pointed Galois object over `x` and `q`, with a lift of the
 `Φ'`-point of `x`. -/
-noncomputable def step (x : Pt₂ Φ' (𝒢 := 𝒢)) (q : PtGal Φ 𝒢) : Pt₂ Φ' (𝒢 := 𝒢) :=
+noncomputable def step (x : Pt₂ Φ Φ' 𝒢) (q : PtGal Φ 𝒢) : Pt₂ Φ Φ' 𝒢 :=
   (exists_step hdom hsurj x q).choose
 
-lemma step_spec (x : Pt₂ Φ' (𝒢 := 𝒢)) (q : PtGal Φ 𝒢) :
+lemma step_spec (x : Pt₂ Φ Φ' 𝒢) (q : PtGal Φ 𝒢) :
     (∃ a : (step hdom hsurj x q).1.G ⟶ x.1.G, Φ.map a (step hdom hsurj x q).1.g = x.1.g ∧
       Φ'.map a (step hdom hsurj x q).2 = x.2) ∧
       ∃ b : (step hdom hsurj x q).1.G ⟶ q.G, Φ.map b (step hdom hsurj x q).1.g = q.g :=
@@ -149,7 +149,7 @@ lemma step_spec (x : Pt₂ Φ' (𝒢 := 𝒢)) (q : PtGal Φ 𝒢) :
 variable (hne' : ∀ G, 𝒢 G → Nonempty (Φ'.obj G)) (s : ℕ → PtGal Φ 𝒢)
 
 /-- **The chain** `t₀ ⟵ t₁ ⟵ ⋯`: `t (n + 1)` dominates `t n` and `s (n + 1)`. -/
-noncomputable def chain : ℕ → Pt₂ Φ' (𝒢 := 𝒢)
+noncomputable def chain : ℕ → Pt₂ Φ Φ' 𝒢
   | 0 => ⟨s 0, (hne' (s 0).G (s 0).mem).some⟩
   | n + 1 => step hdom hsurj (chain n) (s (n + 1))
 
