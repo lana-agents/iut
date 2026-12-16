@@ -119,6 +119,8 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   (V : ValuationSubring Ω) (hV : V.comap (algebraMap k Ω) = O)
   (hp : ∃ p : ℕ, p.Prime ∧ (p : O) ∈ IsLocalRing.maximalIdeal O) (hR : ringKrullDim D.R = 1)
 
+set_option synthInstance.maxHeartbeats 200000 in
+-- `DivisionMonoid (Pi D)` (a quotient of a subgroup of a Galois group) is slow to find
 include hp hR in
 /-- **`Π^tp_V → G_k` is a quotient map, from a rational point and the countability input**
 (scheme case `H_L = H`): given a `k`-rational point `x`, `GalFibreSurj` and a sequence of

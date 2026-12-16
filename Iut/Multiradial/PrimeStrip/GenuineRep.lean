@@ -72,6 +72,9 @@ end Transport
 
 attribute [local instance low] Classical.propDecidable
 
+set_option pp.proofs true in
+#print Iut.Anabelian.Genuine.pi1EquivC
+
 variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
   (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
 
