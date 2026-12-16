@@ -453,6 +453,9 @@ import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
+import Iut.Multiradial.LogLink.Prop12Borel
+import Iut.Multiradial.LogLink.Arc
+import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.PrimeStrip.Arc
