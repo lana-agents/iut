@@ -134,7 +134,7 @@ theorem isNormalizedEnv_envD_mul_kummer_unique {η : PYdd → μ}
   have he : (fun g : PYdd => (η g * κ₁ (aug g)) * (κ₂ * κ₁⁻¹) (aug g)) =
       fun g => η g * κ₂ (aug g) := by
     funext g
-    rw [Pi.mul_apply, Pi.inv_apply, mul_mul_mul_comm, mul_mul_inv_cancel_comm]
+    rw [Pi.mul_apply, Pi.inv_apply, mul_mul_mul_comm, mul_inv_cancel, mul_one]
   rw [← isNormalizedAt_mul_kummer_iff_cohomologous_mem ψ hxs Kμ h₁ (κ₂ * κ₁⁻¹), he]
   exact h₂
 
@@ -178,12 +178,14 @@ theorem kummer_map_evalSplitF :
     (evalSplitF Θ htf x hx).map
         (kummer Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer).e.toMulEquiv.toMonoidHom =
       evalSplit aug ψ Θ.hle x hx := by
-  rw [evalSplitF, evalSplit, ← MonoidHom.range_comp]
-  congr 1
-  exact MonoidHom.ext fun σ =>
-    kummer_sPi Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer _
+  ext z
+  constructor
+  · rintro ⟨_, ⟨σ, rfl⟩, rfl⟩
+    exact ⟨σ, (kummer_sPi Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer _).symm⟩
+  · rintro ⟨σ, rfl⟩
+    exact ⟨_, ⟨σ, rfl⟩, kummer_sPi Θ htf aug ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer _⟩
 
-include hxs in
+include Kum hψ hKum hact hKumF hKumF' hη hKummer hxs in
 /-- **Normalisation of the Frobenius-like environment** (towards [EtTh], Cor. 2.19(iii), on the
 Frobenius-like side): the theta datum of `envF` is normalised at the Frobenius-like evaluation
 splitting `s⊓-Π_N(x(G_K))` iff the étale theta cocycle `η` is normalised at `x`. The proof
