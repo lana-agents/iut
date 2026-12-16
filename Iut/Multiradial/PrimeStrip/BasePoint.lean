@@ -209,6 +209,7 @@ section Etale
 
 variable {K : Type u} [Field K] (O : ValuationSubring K)
   (R : Type u) [CommRing R] [Algebra K R] (A : Type u) [Group A] [MulSemiringAction A R]
+  [SMulCommClass A K R]
   {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
   (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
   (V' : ValuationSubring Ω) (hV' : V'.comap (algebraMap K Ω) = O)
@@ -226,7 +227,8 @@ theorem temperedToEtale_conjEquiv (η : tempFibre O R A V hV ≅ tempFibre O R A
     temperedToEtale O R A V' hV' (FibreIso.conjEquiv η σ) =
       etaleTransport O R A V hV V' hV' η * temperedToEtale O R A V hV σ *
         (etaleTransport O R A V hV V' hV' η)⁻¹ :=
-  FibreIso.restrict_conjEquiv (etaleToTemp O R A) _ _ η σ
+  FibreIso.restrict_conjEquiv (etaleToTemp O R A) (etaleToTempFibreIso O R A V hV)
+    (etaleToTempFibreIso O R A V' hV') η σ
 
 end Etale
 
