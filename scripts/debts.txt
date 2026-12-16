@@ -25,7 +25,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	35	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	11	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	13	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
-hKummer	61	MR18	[EtTh] Prop 5.2 (iii)
+hKummer	70	MR18	[EtTh] Prop 5.2 (iii)
 hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
 IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
@@ -36,3 +36,7 @@ IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
 hDGCp	15	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
 HasGaloisBelyiData	11	MR9	Galois Belyi data over K/Q_p for opens defined over a number field (premise of BelyiCuspSpecPadic (b), (d); cj TODO(MR9))
 FieldLift	10	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar_p
+# Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
+# isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
+# its maximum above is raised accordingly. hEvalKummer is the reduction target of `hn`.
+hEvalKummer	13	MR15/MR23	[EtTh] Prop 1.4(iii) at the sqrt(-1) evaluation section for the abstract theta cocycle (genuine class: exists_thetaClassTemp_points)
