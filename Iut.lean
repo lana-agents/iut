@@ -57,6 +57,7 @@ import Iut.AutHolomorphic.Elliptic.Affine
 import Iut.AutHolomorphic.Elliptic.Chart
 import Iut.AutHolomorphic.Elliptic.CuspModel
 import Iut.AutHolomorphic.Elliptic.Deck
+import Iut.AutHolomorphic.Elliptic.EllAut
 import Iut.AutHolomorphic.Elliptic.EllField
 import Iut.AutHolomorphic.Elliptic.EllModel
 import Iut.AutHolomorphic.Elliptic.EllNat
