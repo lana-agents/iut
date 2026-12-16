@@ -2262,3 +2262,40 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   so `fact_isTorallyKummerFaithful_localField` fires at every `completionAt K w`. `Thm19/CvLine.lean`:
   `isTorallyKummerFaithful_completionAt` and `mKappaAt`, `mInfKappaAt`, `mInfKappaTimesAt`, `mKappaRatAt` at
   `Kv = (F_mod)_v = completionAt k₀ w`, with no Kummer-faithfulness argument. No new debt.
+
+### Wave 2 R8b (2026-12-15): curves-jacobian pin `c3fe84d`, R8b step 3 (local Belyi input consumed), `PFixedLift` reduction
+* **Pin bump.** curves-jacobian `cb06131 → c3fe84d` (cj PR #2: `belyiCusp` over `[IsSlimGk]` fields,
+  `belyiCusp_spec_padic` over finite `K/ℚ_p`). The number field statements (`belyiCusp_spec`,
+  `belyiCusp_spec_oncePunctured`, `ellipticCusp_spec_oncePunctured`) are unchanged; `Cusp/BelyiSpec.lean` and its
+  consumers need no change. Lead decision z4 (1) is taken as "widen `hDGC`": the local input is
+  `hDGCp : LocAn.ForallMLF p (fun L _ _ ↦ RelIsomDGC.Exists L)` (same literature theorem as `hDGC`, MR7).
+* **R8b step 3, part 1 (done).**
+  - `Reconstruction/Cusp/BelyiSpecPadic.lean`: `BelyiCuspSpecPadic p Ω C hc` (the five clauses over `K/ℚ_p`;
+    (b), (d) for opens with `HasGaloisBelyiData`), **`belyiCuspSpecPadic`** (from `hDGCp`),
+    `belyiCuspSpecPadic_completionAt` (at `K_w = completionAt F w`, `w ∣ p`).
+  - `Reconstruction/Thm19/DecompIso.lean` generalised from `[NumberField K]` to `[CharZero K] [IsSlimGk K Ω]`
+    (`ptDecomps`, `IsCentredOnU`, `exists_map_cor38Fill_commensurator`; generic copies `exists_pr_cor38Fill_gen`,
+    `ker_cor38Fill_gen`, `arithInertia_le_ker_fillMap_gen` of cj's NF-sectioned lemmas, whose proofs never used
+    `NumberField`); the one-point functoriality **`map_mem_ptDecomps_of_lift`** (input: the Cor 3.8 lift for one
+    `U_X`) now underlies the NF `map_mem_ptDecomps`. New: `ptDecompsBelyi` (points with Galois Belyi data),
+    `ptDecompsBelyi_eq` (= `ptDecomps` over number fields).
+  - `Reconstruction/Thm19/DecompIsoPadic.lean`: **`map_mem_ptDecomps_padic`**, `map_mem_ptDecomps_padic'` (compatible
+    `Π_U ≃ₜ* Π_{U'}`, `G_K ≃ₜ* G_{K'}`, cusps via [AbsTopI] Lemma 4.5 (v) with `cycNoExponent_padic`),
+    `map_mem_ptDecomps_completionAt` ([AbsTopIII] Thm 1.9 (a) functoriality at `K_w`, into all closed points).
+* **Debts (recorded in `scripts/debts.txt`):** `hDGCp` (MR7); `HasGaloisBelyiData` (TODO(MR9): Galois Belyi data
+  over `K/ℚ_p` for opens defined over a number field of a base changed curve of strictly Belyi type, by base change
+  of the NF data; being proved in curves-jacobian by a parallel task).
+* **`PFixedLift` (MR21): reduced, not discharged.** `Multiradial/PrimeStrip/PFixedField.lean`: `FieldLift D v`
+  ([AbsTopIII] Cor 1.10 (h) at `v`: every `σ ∈ Aut(Π_v)` is compatible with a *continuous* field automorphism of
+  `\bar{ℚ}_p`), **`pFixedLift_of_fieldLift`**, `tauLift_of_fieldLift` (`V^good`). A continuous field automorphism of
+  `\bar{ℚ}_p` is `ℚ_p`-linear and norm-preserving (`norm_ringEquiv_of_continuous`), so its restriction to units is an
+  `ord`-preserving lift fixing `p`. `FieldLift` is not consumed anywhere else.
+* **What remains for `FieldLift` (hence `PFixedLift`, `TauLift` at `V^good`), in order:**
+  1. `HasGaloisBelyiData` over `K_v` (cj, parallel task) — removes the premise of `ptDecompsBelyi`;
+  2. `Φ(ptDecompsBelyi U) = ptDecompsBelyi U'` (NF-points go to NF-points; Cor 3.7 (a) characterisation);
+  3. the bridge `Π_v = π₁(X̲_v)` (`Orbicurve.genuinePi1` of `Xv D v`) ↔ cj `arithmeticExt` of a `HypCurve` over
+     `K_v` (the NF analogue is `HodgeTheater/DStar*`: `piCmod`, `exists_genuinePi1Cover_eq_mkC`);
+  4. local `RecTripleIso` along `Aut(Π_v)`: the 25–30 `Thm19/` files that use `NFModel.mem_FNF_iff_numberField`,
+     `constFnf` and `BelyiCuspSpec` restricted to NF-stages (R8b scoping, session z2), 1–3k lines;
+  5. continuity of the resulting automorphism of `\bar{ℚ}_{NF}` and its extension to `\bar{ℚ}_p` (Cor 1.10 (h)).
+  At `V^bad`, `TauLift` needs the étale theta function (IUT I Ex 3.2 (vi)(f)), not `PFixedLift`.

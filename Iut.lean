@@ -479,6 +479,7 @@ import Iut.Multiradial.PrimeStrip.Mu
 import Iut.Multiradial.PrimeStrip.MvStr
 import Iut.Multiradial.PrimeStrip.OrbitInner
 import Iut.Multiradial.PrimeStrip.OrbitIsoRecon
+import Iut.Multiradial.PrimeStrip.PFixedField
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivTate
@@ -514,6 +515,7 @@ import Iut.NumberTheory.SixExponentials.InterpolationDeterminant
 import Iut.NumberTheory.SixExponentials.LogPrimes
 import Iut.Reconstruction.Cusp.Belyi
 import Iut.Reconstruction.Cusp.BelyiSpec
+import Iut.Reconstruction.Cusp.BelyiSpecPadic
 import Iut.Reconstruction.Cusp.Cor37c
 import Iut.Reconstruction.Cusp.CoverIsoDGC
 import Iut.Reconstruction.Cusp.CuspCentral
@@ -610,6 +612,7 @@ import Iut.Reconstruction.Thm19.CvLine
 import Iut.Reconstruction.Thm19.CycloBridge
 import Iut.Reconstruction.Thm19.CycloIso
 import Iut.Reconstruction.Thm19.DecompIso
+import Iut.Reconstruction.Thm19.DecompIsoPadic
 import Iut.Reconstruction.Thm19.DeltaUCongr
 import Iut.Reconstruction.Thm19.DeltaUEquiv
 import Iut.Reconstruction.Thm19.DeltaUxCongr
