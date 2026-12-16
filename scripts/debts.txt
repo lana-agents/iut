@@ -25,7 +25,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	35	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	11	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	13	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
-hKummer	70	MR18	[EtTh] Prop 5.2 (iii)
+hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
 hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
 IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
