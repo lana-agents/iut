@@ -109,7 +109,7 @@ theorem quotient_of_ker {T P₀ P H₁ H₂ : Type*} [Group T] [TopologicalSpace
 
 section Kummer
 
-open TemperedFundamentalGroups.Kummer KummerTheory.Curve CurvesJacobian.Kummer
+open TemperedFundamentalGroups.Kummer KummerTheory.Curve CurvesJacobian.Kummer AffOrbicurve
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   (D : Pi1.Orbifold.GaloisData k t) [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
