@@ -177,7 +177,7 @@ end Kummer
 
 /-! ### The genuine fundamental group on representatives -/
 
-namespace Genuine
+namespace GenuineRep
 
 open Iut.Anabelian.Genuine
 
@@ -244,13 +244,13 @@ lemma pi1Equiv_symm_mk (h : (galoisData E ℓ M pm).H) :
   congr 1
   exact Subtype.ext ((galEquiv E).apply_symm_apply h.1).symm
 
-end Genuine
+end GenuineRep
 
 /-! ### `Π_v → G_v` through tfg's `Pi D` -/
 
 section ConstGal
 
-open KummerTheory.Curve Iut.Anabelian.Genuine
+open KummerTheory.Curve Iut.Anabelian.Genuine GenuineRep
 
 variable {k : Type} [Field k] [CharZero k] (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k]
   [Algebra.IsAlgebraic ℚ_[p] k]
