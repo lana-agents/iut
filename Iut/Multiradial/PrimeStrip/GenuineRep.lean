@@ -50,32 +50,36 @@ lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F �
     AlgEquiv.ext fun x => galEquivOfEq_apply rfl τ x
   obtain rfl : H = H' := Subgroup.ext fun τ => (hHH τ).trans (by rw [e])
   obtain rfl : S = S' := Set.ext fun τ => (hSS τ).trans (by rw [e])
-  have hσ : (⟨galEquivOfEq rfl σ.1, (hHH σ.1).1 σ.2⟩ : H) = σ := Subtype.ext (e σ.1)
+  have hσ : (⟨galEquivOfEq (rfl : F = F) σ.1, (hHH σ.1).1 σ.2⟩ : H) = σ := Subtype.ext (e σ.1)
   rw [hσ]
   rfl
 
-/-- A cast of `GaloisPi1.pi1` along an equality of the sets of generators, on representatives. -/
-lemma pi1_mpr_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
+/-- A cast of an isomorphism `GaloisPi1.pi1 H S ≃ₜ* GaloisPi1.pi1 H S` along an equality of the
+sets of generators, on representatives. -/
+lemma pi1_cast_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
     (H : Subgroup (Ω ≃ₐ[P] Ω)) (hH : IsClosed (H : Set (Ω ≃ₐ[P] Ω))) {S S' : Set (Ω ≃ₐ[P] Ω)}
-    (h : S' = S) (σ : H) :
-    (Eq.mpr (id (congrArg (fun S'' => GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S'' hH) h))
-      (ContinuousMulEquiv.refl _)) (QuotientGroup.mk σ : GaloisPi1.pi1 H S hH) =
+    (hS : S = S')
+    (h' : (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S hH) =
+      (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S' hH)) (σ : H) :
+    (cast h' (ContinuousMulEquiv.refl _)) (QuotientGroup.mk σ : GaloisPi1.pi1 H S hH) =
       (QuotientGroup.mk σ : GaloisPi1.pi1 H S' hH) := by
-  subst h
+  subst hS
   rfl
 
 end Transport
 
+attribute [local instance low] Classical.propDecidable
+
 variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
   (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
-
-attribute [local instance low] Classical.propDecidable
 
 /-- `pi1EquivC` on representatives. -/
 lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
     pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
-      (QuotientGroup.mk σ : pi1C E ℓ M pm) :=
-  pi1_mpr_mk _ _ _ σ
+      (QuotientGroup.mk σ : pi1C E ℓ M pm) := by
+  unfold pi1EquivC
+  simp only [eq_mpr_eq_cast, id_eq, cast_cast]
+  exact pi1_cast_mk _ _ (SgenC_of_charZero E ℓ M).symm _ σ
 
 /-- `pi1Equiv` on representatives. -/
 lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :

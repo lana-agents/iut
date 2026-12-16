@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.BasePoint
 import TemperedFundamentalGroups.Tempered.GaloisQuotient
+import CurvesJacobian.Kummer.JacobianPi1
 
 /-!
 # Transfer of the quotient property; H3 at a rational base point, moved to any base point
