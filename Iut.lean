@@ -468,6 +468,7 @@ import Iut.Multiradial.PrimeStrip.Cor53Bij
 import Iut.Multiradial.PrimeStrip.Cor53Vdash
 import Iut.Multiradial.PrimeStrip.FRlf
 import Iut.Multiradial.PrimeStrip.FRlfBlack
+import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
 import Iut.Multiradial.PrimeStrip.IsoClass
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -486,6 +487,7 @@ import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.PivTemp
+import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
 import Iut.Multiradial.PrimeStrip.Transport
