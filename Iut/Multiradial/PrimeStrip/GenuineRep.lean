@@ -77,7 +77,9 @@ variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsEllip
 lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
     pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
       (QuotientGroup.mk σ : pi1C E ℓ M pm) := by
-  exact pi1_mpr_mk _ _ (SgenC_of_charZero E ℓ M).symm _ σ
+  -- `p` is a proof, so unification never assigns it (proof irrelevance): give it explicitly.
+  exact pi1_mpr_mk (Hgp E ℓ M pm) (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M).symm
+    (by rw [SgenC_of_charZero]) σ
 
 /-- `pi1Equiv` on representatives. -/
 lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
