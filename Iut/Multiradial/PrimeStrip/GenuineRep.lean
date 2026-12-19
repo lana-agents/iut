@@ -36,6 +36,8 @@ section Transport
 
 variable {K Ω : Type u} [Field K] [Field Ω] [Algebra K Ω]
 
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
 /-- `pi1EquivOfEq` on representatives. -/
 lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F Ω] [IsGalois F' Ω]
     {H : Subgroup (Ω ≃ₐ[F] Ω)} {S : Set (Ω ≃ₐ[F] Ω)} (hH : IsClosed (H : Set (Ω ≃ₐ[F] Ω)))
@@ -54,6 +56,8 @@ lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F �
   rw [hσ]
   rfl
 
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
 /-- A cast (`Eq.mpr`) of the identity of `GaloisPi1.pi1 H S` to an isomorphism with
 `GaloisPi1.pi1 H S'` (for `S = S'`), on representatives. -/
 lemma pi1_mpr_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
@@ -73,6 +77,8 @@ attribute [local instance low] Classical.propDecidable
 variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
   (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
 
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
 /-- `pi1EquivC` on representatives. -/
 lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
     pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
@@ -84,6 +90,8 @@ lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
   exact pi1_mpr_mk (Hgp E ℓ M pm) (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M).symm
     (by rw [SgenC_of_charZero]) σ
 
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
 /-- `pi1Equiv` on representatives. -/
 lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
     pi1Equiv E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
@@ -92,6 +100,8 @@ lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
           (galoisData E ℓ M pm).isClosed_H) :=
   pi1EquivOfEq_mk _ _ _ _ _ σ
 
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
 /-- `pi1Equiv⁻¹` on representatives. -/
 lemma pi1Equiv_symm_mk (h : (galoisData E ℓ M pm).H) :
     (pi1Equiv E ℓ M pm).symm (QuotientGroup.mk h :
