@@ -118,12 +118,14 @@ theorem isEllCusp_mulN {N : ℕ} (hN : 0 < N) : IsEllCusp (ellStr L) (cuspU L N)
 
 /-! ### Classification of the diagrams -/
 
-/-- **Classification of the elliptic cuspidalisation diagrams of `E_Λ`**: every diagram comes from
-a continuous group endomorphism `f` of `T_Λ` (a local homeomorphism), `U = {f ≠ 0}`, `q = f|_U`. -/
-theorem exists_hom_of_isEllCusp {U : Opens (punct L)} {q : U → punct L}
+/-- **Classification of the elliptic cuspidalisation diagrams of `E_Λ`**, with the coordinate
+form: every diagram comes from a continuous group endomorphism `f` of `T_Λ` (a local
+homeomorphism), `U = {f ≠ 0}`, `q = f|_U`, and `f` is induced by `z ↦ a z` or `z ↦ a z̄`. -/
+theorem exists_hom_rc_of_isEllCusp {U : Opens (punct L)} {q : U → punct L}
     (hc : IsEllCusp (ellStr L) U q) :
     ∃ f : Torus L →+ Torus L, (∀ x : punct L, x ∈ U ↔ f x ≠ 0) ∧
-      (∀ x, (q x : Torus L) = f (jU U x)) ∧ IsLocalHomeomorph f := by
+      (∀ x, (q x : Torus L) = f (jU U x)) ∧ IsLocalHomeomorph f ∧
+      ∃ a : ℂ, a ≠ 0 ∧ ∃ δ : Bool, ∀ z, f (mk L z) = mk L (rc a δ z) := by
   obtain ⟨hfin, hqmor, hqcov, hqfin, -, -⟩ := hc
   set F : Torus L → Torus L := σ ∘ cuspExt U q ∘ (σ).symm with hFdef
   have hFc : Continuous F :=
@@ -213,7 +215,16 @@ theorem exists_hom_of_isEllCusp {U : Opens (punct L)} {q : U → punct L}
     rw [← mk_add, hFa, hFa, hFa, ← mk_add]
     congr 1
     cases δ <;> simp [rc, mul_add, map_add]
-  exact ⟨AddMonoidHom.mk' F hadd, hU, hq, hFlh⟩
+  exact ⟨AddMonoidHom.mk' F hadd, hU, hq, hFlh, a, ha, δ, hFa⟩
+
+/-- **Classification of the elliptic cuspidalisation diagrams of `E_Λ`**: every diagram comes from
+a continuous group endomorphism `f` of `T_Λ` (a local homeomorphism), `U = {f ≠ 0}`, `q = f|_U`. -/
+theorem exists_hom_of_isEllCusp {U : Opens (punct L)} {q : U → punct L}
+    (hc : IsEllCusp (ellStr L) U q) :
+    ∃ f : Torus L →+ Torus L, (∀ x : punct L, x ∈ U ↔ f x ≠ 0) ∧
+      (∀ x, (q x : Torus L) = f (jU U x)) ∧ IsLocalHomeomorph f := by
+  obtain ⟨f, hU, hq, hf, -⟩ := exists_hom_rc_of_isEllCusp hc
+  exact ⟨f, hU, hq, hf⟩
 
 /-- **The extension to the one-point compactification is a covering** ([AbsTopIII] Corollary 2.7
 (b): "which necessarily extends to a covering of the one-point compactification"): for every

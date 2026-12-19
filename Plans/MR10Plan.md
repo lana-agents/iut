@@ -395,3 +395,22 @@ MR21 added `AutHolomorphic/Elliptic/EllNat.lean` (MR10's area): for an isomorphi
 **naturality** `ellEquiv_trans : ellEquiv (hS.trans hψ) p = ellTransport hS p ≫ ellEquiv hψ (S p)`;
 generic `lieConj_lieConj`, `lieConj_congr`. Used for IUT I Cor 5.3 (ii) surjectivity at `V^arc`
 (`Multiradial/PrimeStrip/ArcCor53.lean`). No existing MR10 file was changed.
+
+## 9. Wave 3, T7 step 1 (2026-12-16)
+
+The next steps listed in ROADMAP §6.1 MR10 status (Cor 2.3 (i) in torus charts, the group law on
+`OnePoint E`, `A_p` for abstract `(E, A) ≅ E_Λ`) were already done (§§6–8). This session starts
+T7 from its end: the double cover `E → H` for `E` itself.
+
+* `Elliptic/EllAut.lean`: `isIso_ellStr_iff` (`Aut(E_Λ)` = maps induced by `z ↦ a z`,
+  `z ↦ a z̄`), `ellNeg A` (`[-1]` for `(E, A) ≅ E_Λ`, the inverse for `recAdd A`, an automorphism,
+  natural, central, finitely many fixed points), `EllH A = E / [-1]` with `toEllH`, `ellHMap`.
+* `CuspModel.lean`: `exists_hom_rc_of_isEllCusp` (the classification with the coordinate form
+  `z ↦ a z` / `a z̄`); `exists_hom_of_isEllCusp` is now a corollary.
+
+**Next.**
+1. Orbispace structure on `H` (isotropy `ℤ/2` at the three non-trivial `2`-torsion points; exact
+   count of fixed points = 3 needs `T_Λ[2] ≅ (ℤ/2)²`).
+2. `X = E ∖ E[l]` (IUT's `X_v`) as an Aut-holomorphic space and the reconstruction of `E` from it
+   (filling in the cusps; translations by `E[l]`), then the core `X → H` for non-arithmetic `Λ`.
+3. Cor 2.4 in general (commensurators of Fuchsian groups) — large.
