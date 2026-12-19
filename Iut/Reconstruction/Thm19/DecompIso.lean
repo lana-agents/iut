@@ -163,7 +163,7 @@ def ptDecomps : Set (Subgroup (arithmeticExt Ω C hc).Pi) :=
 [AbsTopIII] Thm 1.9 (a) over a finite extension of `ℚ_p`, MR9 R8b step 3): as `ptDecomps`, but
 `U_X` admits Galois Belyi data (`HasGaloisBelyiData`), the premise of [AbsTopII] Cor 3.7 (b),
 Cor 3.8 over `K/ℚ_p` (`BelyiCuspSpecPadic`). TODO(MR9): for `X` the base change of a number field
-curve of strictly Belyi type, every `U_X` defined over a number field should admit Galois Belyi
+curve of strictly Belyi type, every `U_X` defined over a number field should carry Galois Belyi
 data, so that these are the decomposition groups of the NF-points. -/
 def ptDecompsBelyi : Set (Subgroup (arithmeticExt Ω C hc).Pi) :=
   {D | ∃ (UX : C.Xbar.Opens) (hUX : UX ≤ C.U) (hne : (UX : Set C.Xbar).Nonempty)
