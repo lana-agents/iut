@@ -2299,3 +2299,33 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
      `constFnf` and `BelyiCuspSpec` restricted to NF-stages (R8b scoping, session z2), 1–3k lines;
   5. continuity of the resulting automorphism of `\bar{ℚ}_{NF}` and its extension to `\bar{ℚ}_p` (Cor 1.10 (h)).
   At `V^bad`, `TauLift` needs the étale theta function (IUT I Ex 3.2 (vi)(f)), not `PFixedLift`.
+
+### Wave 3 (2026-12-16): curves-jacobian pin `fead165`, `HasGaloisBelyiData` discharged, `FieldLift` continuous extension
+* **Pin bump.** curves-jacobian `c3fe84d → fead165` (cj PR #3: `hasGaloisBelyiData_bcExt_numberField`, Galois Belyi
+  data over any `K ⊇ K₀` of characteristic `0` for the opens `(U_{X₀})_K`, `X₀` over a number field with a Galois
+  Belyi input; `BelyiCuspSpecPadic.lean` there gains the `_numberField` / `_oncePunctured` forms). No other change.
+* **`HasGaloisBelyiData` discharged (step 1 of the R8b "what remains" list).** `Thm19/DecompIsoPadic.lean`:
+  `ptDecompsNF` (decomposition groups of the NF-points of `X = (X₀)_K`: cusp places of the opens `(U_{X₀})_K`),
+  **`ptDecompsNF_subset`** (`⊆ ptDecompsBelyi`, from cj), `map_mem_ptDecomps_padic_numberField(')`,
+  `map_mem_ptDecomps_padic_oncePunctured` (input `BelyiCuspSpecPadic`), `map_mem_ptDecomps_completionAt_oncePunctured`
+  (`X_w = (E ∖ {O})_{K_w}`, input `hDGCp`). The debt line `HasGaloisBelyiData` is removed from `scripts/debts.txt`;
+  the remaining occurrences are the quantifier restrictions of the generic statements (arbitrary curves over `K/ℚ_p`).
+* **`FieldLift`: step 5 (continuous extension, [AbsTopIII] Cor 1.10 (h)) proved.**
+  - `PrimeStrip/QbarExtension.lean` (Mathlib only): `qbar p` (= `algebraicClosure ℚ (PadicAlgCl p)`), **`dense_qbar`**
+    (`\bar{ℚ}` is dense in `\bar{ℚ}_p`), **`exists_continuous_extension`** (a continuous field automorphism of `\bar{ℚ}`
+    extends to a continuous field automorphism of `\bar{ℚ}_p`, through `ℂ_p`), `mem_qbar_map`, `continuous_algEquiv`.
+  - `PrimeStrip/FieldLiftNF.lean`: `FieldLiftNFOf π`, `FieldLiftNF D v`; **`fieldLift_iff_fieldLiftNF`**;
+    `pFixedLift_of_fieldLiftNF`, `tauLift_of_fieldLiftNF`. `FieldLiftEt D v` (the statement for the profinite
+    `π₁(X̲_v)`), `fieldLiftNF_iff_fieldLiftEt` (`v ∉ V^bad`), `TempAutExtends`, `fieldLiftNF_of_fieldLiftEt_bad`
+    (`v ∈ V^bad`, tempered `Π_v`), `pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`.
+* **Not discharged:** `FieldLift` / `FieldLiftNF` (new debt line `FieldLiftNF`, equivalent to `FieldLift`), hence
+  `PFixedLift`, `TauLift`. **What remains, in order:** (a) the bridge `π₁(X̲_v)` (`Orbicurve.genuinePi1` of the
+  level-`ℓ` cover `Xv D v`) ↔ cj `arithmeticExt` of `hypCurveXK (Kv D v) E` (the hemi equivalences of
+  `Cusp/HemiGenuine.lean` hold over any `[CharZero K]`; missing: the open-subgroup bridge from `π₁(X̲_v)` and the
+  identification of `localize` with `bcExt`); (b) `Φ(ptDecompsNF) = ptDecompsNF` (NF-points to NF-points; Cor 3.7 (a));
+  (c) local `RecTripleIso` on NF-stages (an `NFModel` over `K_v`; the ~25 Thm19 files using
+  `NFModel.mem_FNF_iff_numberField`, `constFnf`, `BelyiCuspSpec`), giving an automorphism of `\bar{ℚ}` compatible with
+  `Aut(π₁(X̲_v))` (local `nfConstEquiv`); (d) its continuity (valuation of `\bar{ℚ}` from the decomposition groups);
+  this is `FieldLiftEt D v`. (e) At `V^bad` also `TempAutExtends (Xv D v)` (tfg: `tempToEtale` is the profinite
+  completion, so automorphisms extend). `DeltaCharacteristic` (MR13/MR2) and H3 (`PiToGQuotient`) will be needed in
+  (c) to pass from `σ ∈ Aut(Π_v)` to the compatible `ψ ∈ Aut(G_v)`.

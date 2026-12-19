@@ -17,7 +17,8 @@ vertical line `logIter P` of `Iut/Multiradial/LogLink/Prop12.lean` (the log-link
 `F_n →log F_{n+1}` of genuine `F`-prime-strips), read in `K_v` through `ι : K_v → \bar{ℚ}_p` and
 the Kummer isomorphisms `log(F_n)_v ≅ C_v`:
 
-* `logColumnKv v`: the vertical line of `K_v` whose links are the genuine log-links read through
+* `logColumnKv v`: an abbreviation for the tautological column `Iut.LogLink.LogColumn.taut (Kv D v)`
+  of the model layer; its links are the genuine log-links read through
   `ι` (`logColumnKv_link`: at every level `n ≥ 0`, the link `n → n + 1` of the column, followed
   by `ι`, is the genuine log-link `logIter P n →log logIter P (n + 1)` on the principal units of
   `K_v`, read through `log(F_{n+1})_v ≅ C_v`) and whose Kummer isomorphisms are the identity of
@@ -55,13 +56,12 @@ variable {D : InitialThetaData.{0}} (v : Vnon D)
 
 attribute [local instance] padicAlg finiteDimensional_Kv isAlgebraic_padicAlg
 
-/-- **The vertical line of `K_v` of the genuine vertical line `logIter P`**: the links are the
-genuine log-links read in `K_v` through `ι` (`logColumnKv_link`), the Kummer isomorphisms are
-the identity of `K_v` (`log(F_n)_v ≅ C_v` is the canonical `logFrobIso` at every level; see the
-debts above). -/
-def logColumnKv : Iut.LogLink.LogColumn (Kv D v) :=
-  ⟨fun _ => Iut.LogLink.LocalLogLink.taut, fun _ => RingEquiv.refl _, fun _ => continuous_id,
-    fun _ => continuous_id⟩
+/-- **The model column of `K_v` is the tautological column** `Iut.LogLink.LogColumn.taut (Kv D v)`
+(tautological log-links, identity Kummer isomorphisms; `log(F_n)_v ≅ C_v` is the canonical
+`logFrobIso` at every level, see the debts above). It is an `abbrev`, not a second column: what
+this file adds is `logColumnKv_link`, that its links are the genuine log-links of `logIter P`. -/
+abbrev logColumnKv : Iut.LogLink.LogColumn (Kv D v) :=
+  Iut.LogLink.LogColumn.taut (Kv D v)
 
 /-- **The links of `logColumnKv v` are the genuine log-links of the vertical line**: for every
 level `n ≥ 0` and every principal unit `w` of `K_v`, `ι` of the image of `w` under the link

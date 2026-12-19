@@ -68,18 +68,6 @@ theorem closedBall_subset_of_inter {y b : E} {r ρ : ℝ} (hr : r ≤ ρ)
     (max_le ((IsUltrametricDist.dist_triangle_max w y z).trans
       (max_le (hw.trans hr) ((dist_comm z y ▸ hzy).trans hr))) hzb)
 
-/-- In an ultrametric space every point of a closed ball is a centre of it. -/
-theorem closedBall_eq_of_mem {y z : E} {r : ℝ} (hz : z ∈ closedBall y r) :
-    closedBall y r = closedBall z r := by
-  rw [mem_closedBall] at hz
-  ext w
-  simp only [mem_closedBall]
-  constructor
-  · intro hw
-    exact (IsUltrametricDist.dist_triangle_max w y z).trans (max_le hw (dist_comm z y ▸ hz))
-  · intro hw
-    exact (IsUltrametricDist.dist_triangle_max w z y).trans (max_le hw hz)
-
 omit [IsUltrametricDist E] in
 /-- An isometry of a set onto its image is continuous on it. -/
 theorem continuousOn_of_isometryOn {f : E → E} {s : Set E}
@@ -163,7 +151,7 @@ theorem map_restrict_eq_of_isometryOn {f : E → E} {a b : E} {ρ : ℝ}
       · -- the ball contains `closedBall b ρ`
         have hsub : closedBall b ρ ⊆ closedBall y r := by
           obtain ⟨z, hzy, hzb⟩ := hne
-          rw [closedBall_eq_of_mem hzy, closedBall_eq_of_mem hzb]
+          rw [IsUltrametricDist.closedBall_eq_of_mem hzy, IsUltrametricDist.closedBall_eq_of_mem hzb]
           exact closedBall_subset_closedBall hρr
         rw [inter_eq_right.2 hsub, ← hab]
         congr 1
@@ -173,9 +161,9 @@ theorem map_restrict_eq_of_isometryOn {f : E → E} {a b : E} {ρ : ℝ}
         have hsub := closedBall_subset_of_inter hrρ.le hne
         obtain ⟨z, hz, -⟩ := hne
         obtain ⟨c, hc, rfl⟩ : z ∈ f '' closedBall a ρ := himg ▸ hsub hz
-        rw [inter_eq_left.2 hsub, closedBall_eq_of_mem hz]
+        rw [inter_eq_left.2 hsub, IsUltrametricDist.closedBall_eq_of_mem hz]
         have hcb : closedBall c r ⊆ closedBall a ρ := by
-          rw [closedBall_eq_of_mem hc]
+          rw [IsUltrametricDist.closedBall_eq_of_mem hc]
           exact closedBall_subset_closedBall hrρ.le
         have h : f ⁻¹' closedBall (f c) r ∩ closedBall a ρ = closedBall c r := by
           ext x
