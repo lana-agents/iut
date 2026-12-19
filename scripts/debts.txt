@@ -22,7 +22,7 @@ TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
 DeltaCharacteristic	27	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
-PivCountable	35	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	45	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
@@ -50,6 +50,12 @@ FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with c
 FieldLiftNF	22	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
 FieldLiftEt	8	MR9/MR21	FieldLiftNF for the profinite pi_1(X_v) (local [AbsTopIII] Thm 1.9 (e) + continuity)
 TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only)
+# Wave 3 T6c (2026-12-16): H3 at V^bad reduced to PivCountable + the two inputs below
+# (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
+# consumer piToGQuotient_of_pivCountable and its pass-throughs.
+GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
+PivGalSurj	8	MR13	GalFibreSurj for the presentation of X_v
+PivRatPoint	9	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
 # Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
 # isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
 # its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.

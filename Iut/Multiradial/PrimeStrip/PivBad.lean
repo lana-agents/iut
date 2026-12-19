@@ -32,8 +32,12 @@ closed subgroup that is not open. What is missing:
 
 1. a change of base point for tfg's tempered fibre functors, from `AffineOrbifold.V` to some
    `V' ≤ A`;
-2. the orbifold case of `Kummer.galA`. `X̲_v` is a `±`-orbicurve, so its Galois presentation has
-   `H_L ≠ H`, while tfg's `Kummer.toRAut` assumes `H_L = H`.
+2. ~~the orbifold case of `Kummer.galA`~~: not needed. `X̲_v` is a curve (`± = false`,
+   `Xv_pm`), so its Galois presentation has `H_L = H` by definition (`DGv_HL`).
+
+`PrimeStrip/PivBadH3.lean` builds the compact lift from the change of base point of
+`PrimeStrip/BasePoint.lean` and reduces H3 at `V^bad` to `PivCountable D v` together with
+`PivGalSurj D v` and `PivRatPoint D v` (`piToGQuotient_of_pivCountable`).
 
 **`PivCountable`.** By the Galois property, a dominating sequence of *pointed Galois objects*
 follows from a sequence of *pointed objects* in which every Galois object receives a morphism
@@ -94,10 +98,8 @@ section Theta
 
 variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 
--- TODO(MR20): H3 at `v ∈ V^bad`. Build the compact lift of `piToGQuotient_of_compact_lift`:
--- tfg's `Kummer.galA` on the decomposition group of a place over a `K_v`-rational point of `X̲_v`,
--- transported to iut's base point `AffineOrbifold.V`. This needs a change of base point for tfg's
--- tempered fibre functors, and `Kummer.galA` for orbifold presentations (`H_L ≠ H`).
+-- H3 at `v ∈ V^bad`: the compact lift is built in `PrimeStrip/PivBadH3.lean`
+-- (`piToGQuotient_of_pivCountable`) from `PivCountable`, `PivGalSurj` and `PivRatPoint`.
 /-- **H3 from a compact lift**: `PiToGQuotient D v` holds as soon as some compact group maps
 continuously to `Π_v` with surjective composite `P → Π_v → G_v`. -/
 theorem piToGQuotient_of_compact_lift {P : Type*} [Group P] [TopologicalSpace P]
