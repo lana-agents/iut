@@ -2329,3 +2329,22 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   this is `FieldLiftEt D v`. (e) At `V^bad` also `TempAutExtends (Xv D v)` (tfg: `tempToEtale` is the profinite
   completion, so automorphisms extend). `DeltaCharacteristic` (MR13/MR2) and H3 (`PiToGQuotient`) will be needed in
   (c) to pass from `σ ∈ Aut(Π_v)` to the compatible `ψ ∈ Aut(G_v)`.
+
+### Wave 3b (2026-12-19): step (d), continuity of the reconstructed automorphism of `\bar{ℚ}`, proved
+* **`PrimeStrip/QbarContinuity.lean`** (Mathlib + tfg `Setup/Schmidt` only). For `L ⊆ \bar{ℚ}_p` finite over `ℚ_p`:
+  `fixedQbar L = \bar{ℚ}^{G_L}` (`⊆ L` by infinite Galois theory, `mem_of_mem_fixedQbar`); its unit ball `O_F` is a
+  discrete valuation ring (`isDiscreteValuationRing_unitBall`: `‖x‖^[L:ℚ_p] ∈ p^ℤ` by the spectral norm formula) and
+  henselian (`henselianLocalRing_unitBall`: roots in `\bar{ℚ}`, `G_L`-invariance from the uniqueness of Hensel lifts,
+  `IsLocalRing.eq_of_eval_eq_zero_of_not_isUnit_sub`). **`continuous_of_preserves_fixed`**: a field automorphism `τ₀` of
+  `\bar{ℚ}` with `τ₀(F) = F` preserves `O_F` (F. K. Schmidt, `TemperedFundamentalGroups.eq_of_isHenselianDVR'`), hence
+  the unit ball of `\bar{ℚ}` (`exists_monic_root`: integrality over `O_F`), hence `‖τ₀ x‖ ≤ p ‖x‖`.
+  `preserves_fixed_of_compat`: compatibility with `σ ∈ Aut(P)` along a surjection `π : P ↠ G_L` gives `τ₀(F) = F`.
+* `PrimeStrip/FieldLiftNF.lean`: `FieldLiftAlgOf π` (no continuity), **`fieldLiftNFOf_iff_fieldLiftAlgOf`** (`π`
+  surjective, `L/ℚ_p` finite), `FieldLiftEtAlg D v`, **`fieldLiftEt_iff_fieldLiftEtAlg`** (`piToGX_surjective`).
+* **Not discharged:** `FieldLiftEtAlg D v` (new debt line, replacing `FieldLiftEt` as the open input) and
+  `TempAutExtends (Xv D v)` at `V^bad`; hence `FieldLift`, `PFixedLift`, `TauLift`. What remains is (a)–(c) of
+  "Wave 3" (the field part: bridge to `arithmeticExt` over `K_v`, NF-points to NF-points, local `RecTripleIso`) and (e).
+  For (e): tfg has no density / profinite-completion statement for `AffineOrbifold.temperedToEtale` yet (checked at tfg
+  `beadadc`: only `continuous_temperedToEtale` and compatibilities with Galois/inertia maps), so `TempAutExtends` needs
+  that statement in tfg first (every finite-index open subgroup of `π₁^{tp}` is the preimage of an open subgroup of `π₁`,
+  and the image is dense).
