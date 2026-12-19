@@ -81,9 +81,9 @@ lemma pi1EquivC_heq :
       (ContinuousMulEquiv.refl (GaloisPi1.pi1 (Hgp E ℓ M pm) (Sgen E ℓ M) (isClosed_Hgp E ℓ M pm))) := by
   -- `pi1EquivC` is a cast (`Eq.mpr`) of the identity. Definitional unfolding of the cast makes
   -- the kernel compare `SgenC E ℓ M` and `Sgen E ℓ M` (K-like reduction of `Eq.rec`), which does
-  -- not terminate in practice; so the cast is only ever matched syntactically (`eq_mpr_heq`).
-  rw [pi1EquivC, id_eq, id_eq]
-  exact eq_mpr_heq _ _
+  -- not terminate in practice; so the cast is only ever matched syntactically (`cast_heq`).
+  rw [pi1EquivC, id_eq, id_eq, eq_mpr_eq_cast]
+  exact cast_heq _ _
 
 -- diagnostic: locate the hang
 set_option maxHeartbeats 40000 in
