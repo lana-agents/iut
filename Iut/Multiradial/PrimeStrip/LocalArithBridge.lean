@@ -38,7 +38,8 @@ particular a finite extension of `ℚ_p`, `isSlimGk_padic`), not only over numbe
   **`conjConst_oncePunctured_of_conj`**: for `X = E ∖ {O}`, `ConjConst X` follows from the same
   property of curves-jacobian's Galois model `Pi (curveGaloisData K (transcendental_xN E))`, which
   is the form of the conclusion of [AbsTopIII] Thm 1.9 in `Thm19/AutConj.lean`
-  (`exists_conj_of_aut`, over number fields).
+  (`exists_conj_of_aut`, over number fields). At `v`: `fieldLiftEtAlg_of_conjConst`
+  (`ConjConst (Xv D v)` gives the field statement at `v`).
 
 This file proves no case of the field statement at `v`; it supplies the bridge on which the local
 [AbsTopIII] Thm 1.9 (steps (b), (c)) is to be stated. **What remains** (TODO(MR9)/(MR21)):
@@ -209,6 +210,21 @@ theorem conjConst_oncePunctured_of_conj {K : Type} [Field K] [CharZero K]
     RingEquiv.apply_symm_apply]
 
 end Transfer
+
+/-! ### At `v` -/
+
+section AtV
+
+variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E))
+
+/-- **The field statement at `v` from the conjugation property of `π₁(X̲_v)`**
+(`fieldLiftAlgOf_piToGX_of_conj` at `X = X̲_v`). -/
+theorem fieldLiftEtAlg_of_conjConst (h : ConjConst (Xv D v)) : FieldLiftEtAlg D v := by
+  letI := padicAlg D v
+  haveI := isAlgebraic_padicAlg D v
+  exact fieldLiftAlgOf_piToGX_of_conj (Xv D v) (pv D v) h
+
+end AtV
 
 end PrimeStrip
 

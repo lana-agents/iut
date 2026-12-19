@@ -55,7 +55,7 @@ TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) alo
 # `FieldLiftEt` is equivalent to the field statement without continuity, `FieldLiftEtAlg`
 # (`fieldLiftEt_iff_fieldLiftEtAlg`, using `piToGX_surjective`); the `FieldLiftEt` occurrence there
 # is that equivalence, not a new consumer. `FieldLiftEtAlg` (+ `TempAutExtends` at V^bad) is the open input.
-FieldLiftEtAlg	4	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1(X_v)) compatible with field automorphisms of Qbar (no continuity)
+FieldLiftEtAlg	5	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1(X_v)) compatible with field automorphisms of Qbar (no continuity)
 # Wave 3 T6c (2026-12-16): H3 at V^bad reduced to PivCountable + the two inputs below
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
@@ -69,4 +69,5 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # Wave 4 (2026-12-19): step (a) of FieldLiftEtAlg (PrimeStrip/LocalArithBridge.lean: the genuine
 # pi_1(E \ {O}) as arithmeticExt over any K of char 0 with slim G_K; ArithBridge* generalised from
 # number fields). FieldLiftNF +1: the `import Iut.Multiradial.PrimeStrip.FieldLiftNF` line there
-# (module name, not a consumer).
+# (module name, not a consumer). FieldLiftEtAlg +1: `fieldLiftEtAlg_of_conjConst` there is a conclusion
+# (from `ConjConst (Xv D v)`, a definition that is not assumed anywhere), not a consumer.
