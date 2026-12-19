@@ -26,8 +26,8 @@ Frobenius-like environments `envD`, `envF` of `MonoTheta/Env.lean`.
   splitting `s^alg(x(G_K))` of an evaluation section `x`, normalisation is `IsNormalizedAt`
   (`Rigidity.lean`: `x^*η` is cohomologous to an element of `Kμ`).
 * **`isNormalizedEnv_envD_mul_kummer_iff`** (normalised constant multiples of `envD` with the
-  evaluation splitting fixed; not Cor. 2.19(iii)): if `envD η` is normalised at `E = s^alg(x(G_K))` (`hn`), then the
-  `K^×`-multiple `envD (η·(κ∘aug))` (isomorphic to `envD η` by `Env.kummerIso`) is normalised at
+  evaluation splitting fixed; not Cor. 2.19(iii)): if `envD η` is normalised at `E = s^alg(x(G_K))`
+  (`hn`), then the `K^×`-multiple `envD (η·(κ∘aug))` (isomorphic to `envD η` by `Env.kummerIso`) is normalised at
   the same `E` iff `κ` is cohomologous to an element of `Kμ`.
   **`isNormalizedEnv_envD_mul_kummer_unique`**: two normalised `K^×`-multiples differ by an
   element of `Kμ`, up to a coboundary. This part does not need `hn`. So the normalised
@@ -229,8 +229,8 @@ variable {Gk μ : Type u} [Group Gk] [CommGroup μ] (aug : G →* Gk) (ψ : Gk �
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs hEvalKummer in
 /-- **Normalised multiples under `hEvalKummer`** (coset algebra and `normalized_iff`; does not
-discharge `hn`): under `hEvalKummer`, the multiple `η·kum(c)` with `(c·Θ̈(i))^m = 1` is normalised at `x` with respect
-to the Kummer classes `kum(μ_m)` of the `m`-th roots of unity. -/
+discharge `hn`): under `hEvalKummer`, the multiple `η·kum(c)` with `(c·Θ̈(i))^m = 1` is
+normalised at `x` with respect to the Kummer classes `kum(μ_m)` of the `m`-th roots of unity. -/
 theorem isNormalizedAt_mul_kummer_of_evalKummer (m : ℕ) {c : Kˣ}
     (hc : ((c : K) * etaleTheta t i) ^ m = 1) :
     IsNormalizedAt ψ x hx ((rootsOfUnity m K).map kum) (fun g => η g * kum c (aug g)) := by
