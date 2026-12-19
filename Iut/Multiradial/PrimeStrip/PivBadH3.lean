@@ -153,10 +153,6 @@ theorem quotient_of_presentation (X : Orbicurve k)
         (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm)
         (tempV_comap X.E X.level X.M X.pm)) (fun _ => rfl)) h
 
-variable [IsDiscreteValuationRing (canonicalValuationSubring k)]
-  [IsAdicComplete (maximalIdeal (canonicalValuationSubring k)) (canonicalValuationSubring k)]
-  [PerfectField (ResidueField (canonicalValuationSubring k))]
-
 /-- **H3 for the tempered `π₁` of a model orbicurve**, from tfg's form of it for the Galois
 presentation at the base point `tempV`. -/
 theorem piTempToGX_quotient (X : Orbicurve k)
