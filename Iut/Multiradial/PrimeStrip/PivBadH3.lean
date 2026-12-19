@@ -96,9 +96,11 @@ theorem piToGX_piEquivGenuine_eq_one (X : Orbicurve k)
     have h1 : hToGk (galoisData X.E X.level X.M X.pm) h = 1 := hπ
     rw [h1] at e
     exact e.symm
-  change galK X p (piConstX X (pi1EquivC X.E X.level X.M X.pm
-    ((pi1Equiv X.E X.level X.M X.pm).symm (QuotientGroup.mk h)))) = 1
-  rw [pi1Equiv_symm_mk, pi1EquivC_mk]
+  -- No definitional unfolding through the casts `pi1EquivC`, `pi1Equiv` (see `GenuineRep`).
+  have e1 : piEquivGenuine X (QuotientGroup.mk h) =
+      pi1EquivC X.E X.level X.M X.pm ((pi1Equiv X.E X.level X.M X.pm).symm (QuotientGroup.mk h)) :=
+    ContinuousMulEquiv.trans_apply _ _ _
+  rw [e1, pi1Equiv_symm_mk, pi1EquivC_mk]
   change galK X p (resConst X ((galEquiv X.E).symm h.1)) = 1
   rw [hres, map_one]
 
@@ -137,7 +139,12 @@ theorem quotient_of_presentation (X : Orbicurve k)
   subst hP
   exact quotient_of_ker _ _ (continuous_piToGk _) (piEquivGenuine X) (piToGX X p)
     (continuous_piToGX X p) ((piToGX_surjective X p).comp (piEquivGenuine X).surjective)
-    (piToGX_piEquivGenuine_eq_one p X) _ (fun _ => by rfl) h
+    (piToGX_piEquivGenuine_eq_one p X) _ (fun _ => by
+      -- the casts `pi1EquivC`, `pi1Equiv` as variables: the kernel must not unfold them
+      unfold piEquivGenuine Genuine.etaleEquiv
+      generalize Genuine.pi1EquivC X.E X.level X.M X.pm = C
+      generalize Genuine.pi1Equiv X.E X.level X.M X.pm = Q
+      rfl) h
 
 -- diagnostic: locate a hang
 set_option maxHeartbeats 40000 in
