@@ -73,17 +73,35 @@ attribute [local instance low] Classical.propDecidable
 variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
   (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
 
-/-- `pi1EquivC` on representatives. -/
-lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
-    pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
-      (QuotientGroup.mk σ : pi1C E ℓ M pm) := by
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
+/-- `pi1EquivC` is heterogeneously equal to the identity. -/
+lemma pi1EquivC_heq :
+    HEq (pi1EquivC E ℓ M pm)
+      (ContinuousMulEquiv.refl (GaloisPi1.pi1 (Hgp E ℓ M pm) (Sgen E ℓ M) (isClosed_Hgp E ℓ M pm))) := by
   -- `pi1EquivC` is a cast (`Eq.mpr`) of the identity. Definitional unfolding of the cast makes
   -- the kernel compare `SgenC E ℓ M` and `Sgen E ℓ M` (K-like reduction of `Eq.rec`), which does
   -- not terminate in practice; so the cast is only ever matched syntactically (`eq_mpr_heq`).
-  refine pi1_heq_refl_mk (Hgp E ℓ M pm) (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M).symm
-    (pi1EquivC E ℓ M pm) ?_ σ
   rw [pi1EquivC, id_eq, id_eq]
   exact eq_mpr_heq _ _
+
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
+/-- An isomorphism `pi1Of ≃ₜ* pi1C` heterogeneously equal to the identity, on representatives. -/
+lemma pi1Of_heq_refl_mk (e : pi1Of E ℓ M pm ≃ₜ* pi1C E ℓ M pm)
+    (he : HEq e
+      (ContinuousMulEquiv.refl (GaloisPi1.pi1 (Hgp E ℓ M pm) (Sgen E ℓ M) (isClosed_Hgp E ℓ M pm))))
+    (σ : Hgp E ℓ M pm) :
+    e (QuotientGroup.mk σ : pi1Of E ℓ M pm) = (QuotientGroup.mk σ : pi1C E ℓ M pm) :=
+  pi1_heq_refl_mk (Hgp E ℓ M pm) (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M).symm e he σ
+
+-- diagnostic: locate the hang
+set_option maxHeartbeats 40000 in
+/-- `pi1EquivC` on representatives. -/
+lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
+    pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
+      (QuotientGroup.mk σ : pi1C E ℓ M pm) :=
+  pi1Of_heq_refl_mk E ℓ M pm _ (pi1EquivC_heq E ℓ M pm) σ
 
 /-- `pi1Equiv` on representatives. -/
 lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
