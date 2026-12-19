@@ -40,16 +40,22 @@ particular a finite extension of `ℚ_p`, `isSlimGk_padic`), not only over numbe
   is the form of the conclusion of [AbsTopIII] Thm 1.9 in `Thm19/AutConj.lean`
   (`exists_conj_of_aut`, over number fields). At `v`: `fieldLiftEtAlg_of_conjConst`
   (`ConjConst (Xv D v)` gives the field statement at `v`).
+* **The `\bar{ℚ}`-form** (the shape of the local Thm 1.9, whose NF-portion is `\bar{ℚ}(X)`, so that
+  its `σ` lives on `\bar{ℚ}`, not on `k̄ = \bar{K_v}`): `NFConj E αX` (definition) and
+  **`fieldLiftAlgOf_oncePunctured_of_nfConj`**: if the automorphisms of `π₁(E ∖ {O})` preserve
+  `Δ` and every `Δ`-preserving automorphism of the Galois model of `E ∖ {O}` has a compatible
+  field automorphism of `\bar{ℚ} ⊆ k̄`, then `FieldLiftAlgOf` for `piToGX` of `E ∖ {O}`
+  (`kbarHemiEquiv`, `piToGX_kbarHemiEquiv`).
 
 This file proves no case of the field statement at `v`; it supplies the bridge on which the local
 [AbsTopIII] Thm 1.9 (steps (b), (c)) is to be stated. **What remains** (TODO(MR9)/(MR21)):
 (b) NF-points go to NF-points under `Aut(Π_{X_v})`; (c) the local `RecTripleIso` on NF-stages over
-`K_v` (the conjugation property for `Pi (curveGaloisData K_v _)`, the local form of
-`exists_conj_of_aut`; it also needs that automorphisms of `Π_v` preserve `Δ_v`, [AbsAnab]
-Lemma 1.3.8, a debt of MR13/MR2); and the passage from `π₁(X_v)`, `X_v = E_v ∖ {O}`, to the open
-subgroup `Π_v = π₁(X̲_v)` (`X̲_v` of type `(1, ℓ-tors)`, `Xv D v`): either a local
-self-commensuration of `π₁(C_v)` (`HodgeTheater/ExtendAut.lean`, `exists_extend`, as
-`piCmod_selfComm` over number fields) or a Galois model of `X̲_v` itself.
+`K_v` (`NFConj` for every automorphism of `Pi (curveGaloisData K_v _)` preserving `Δ`, the
+local form of `exists_conj_of_aut`, with `σ` on `\bar{ℚ}`); that automorphisms of `Π_v` preserve
+`Δ_v` ([AbsAnab] Lemma 1.3.8, a debt of MR13/MR2); and the passage from `π₁(X_v)`,
+`X_v = E_v ∖ {O}`, to the open subgroup `Π_v = π₁(X̲_v)` (`X̲_v` of type `(1, ℓ-tors)`,
+`Xv D v`): either a local self-commensuration of `π₁(C_v)` (`HodgeTheater/ExtendAut.lean`,
+`exists_extend`, as `piCmod_selfComm` over number fields) or a Galois model of `X̲_v` itself.
 -/
 
 open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Pi1.Orbifold
@@ -210,6 +216,99 @@ theorem conjConst_oncePunctured_of_conj {K : Type} [Field K] [CharZero K]
     RingEquiv.apply_symm_apply]
 
 end Transfer
+
+/-! ### The `\bar{ℚ}`-form (the shape of the local [AbsTopIII] Thm 1.9) -/
+
+section NF
+
+variable {k : Type} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
+
+/-- **The conjugation property on the algebraic numbers** for an automorphism `αX` of the Galois
+model `Pi (curveGaloisData k (transcendental_xN E))`: some field automorphism `σ` of
+`\bar{ℚ} ⊆ k̄` is compatible with `αX` (if `y = g · x` then `σ y = αX(g) · σ x`). Over a finite
+extension of `ℚ_p` this (not the conjugation of all of `k̄ = \bar{k}`) is what the local
+[AbsTopIII] Thm 1.9 reconstructs: the NF-portion is `\bar{ℚ}(X)`. A definition, not assumed
+anywhere. -/
+def NFConj (αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
+    Pi (curveGaloisData k (transcendental_xN E))) : Prop :=
+  ∃ σ : algebraicClosure ℚ (algebraicClosure k (FFClosure (curveE E))) ≃+*
+      algebraicClosure ℚ (algebraicClosure k (FFClosure (curveE E))),
+    ∀ (q : Pi (curveGaloisData k (transcendental_xN E)))
+      (x y : algebraicClosure ℚ (algebraicClosure k (FFClosure (curveE E)))),
+      (y : algebraicClosure k (FFClosure (curveE E))) =
+          piToGk (curveGaloisData k (transcendental_xN E)) q x →
+        (σ y : algebraicClosure k (FFClosure (curveE E))) =
+          piToGk (curveGaloisData k (transcendental_xN E)) (αX q) (σ x)
+
+variable (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k] [Algebra.IsAlgebraic ℚ_[p] k]
+
+/-- `k̄` of curves-jacobian's Galois model `≃ \bar{ℚ}_p` (through iut's `k̄`, `kbarEquiv`). -/
+def kbarHemiEquiv : algebraicClosure k (FFClosure (curveE E)) ≃+* PadicAlgCl p :=
+  (kbarHemi E).toRingEquiv.symm.trans (kbarEquiv (Orbicurve.oncePunctured E) p)
+
+/-- `piToGX` of `E ∖ {O}` is `piToGk` of the Galois model, transported along `kbarHemiEquiv`. -/
+theorem piToGX_kbarHemiEquiv (g : (Orbicurve.oncePunctured E).genuinePi1)
+    (u : algebraicClosure k (FFClosure (curveE E))) :
+    piToGX (Orbicurve.oncePunctured E) p g (kbarHemiEquiv E p u) =
+      kbarHemiEquiv E p
+        (piToGk (curveGaloisData k (transcendental_xN E)) (genuinePi1HemiXEquiv E g) u) := by
+  have h1 : piConstX (Orbicurve.oncePunctured E) g ((kbarHemi E).symm u) =
+      (kbarHemi E).symm
+        (piToGk (curveGaloisData k (transcendental_xN E)) (genuinePi1HemiXEquiv E g) u) := by
+    apply (kbarHemi E).injective
+    rw [kbarHemi_piConstX, AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
+  rw [piToGX_apply]
+  simp only [kbarHemiEquiv, RingEquiv.trans_apply, RingEquiv.symm_apply_apply]
+  exact congrArg (kbarEquiv (Orbicurve.oncePunctured E) p) h1
+
+/-- `kbarHemiEquiv` as a `ℚ`-algebra isomorphism. -/
+def kbarHemiRat : algebraicClosure k (FFClosure (curveE E)) ≃ₐ[ℚ] PadicAlgCl p :=
+  AlgEquiv.ofRingEquiv (f := kbarHemiEquiv E p) fun q => by
+    rw [eq_ratCast (algebraMap ℚ _) q, eq_ratCast (algebraMap ℚ _) q, map_ratCast]
+
+/-- **The `\bar{ℚ}`-form of the transfer**: if the automorphisms of `π₁(E ∖ {O})` preserve
+`Δ = ker piConstX` (`hΔ`) and every `Δ`-preserving automorphism of the Galois model of
+`E ∖ {O}` has the conjugation property on the algebraic numbers (`NFConj`), then
+`FieldLiftAlgOf` holds for `piToGX` of `E ∖ {O}` (transport `σ` along
+`kbarHemiEquiv : \bar{ℚ} ⊆ k̄ ≃ \bar{ℚ} ⊆ \bar{ℚ}_p`). -/
+theorem fieldLiftAlgOf_oncePunctured_of_nfConj
+    (hΔ : ∀ (α : (Orbicurve.oncePunctured E).genuinePi1 ≃ₜ*
+        (Orbicurve.oncePunctured E).genuinePi1) (g : (Orbicurve.oncePunctured E).genuinePi1),
+      piConstX (Orbicurve.oncePunctured E) (α g) = 1 ↔ piConstX (Orbicurve.oncePunctured E) g = 1)
+    (h : ∀ αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
+        Pi (curveGaloisData k (transcendental_xN E)),
+      (∀ q, piToGk (curveGaloisData k (transcendental_xN E)) (αX q) = 1 ↔
+        piToGk (curveGaloisData k (transcendental_xN E)) q = 1) → NFConj E αX) :
+    FieldLiftAlgOf (piToGX (Orbicurve.oncePunctured E) p) := by
+  intro α
+  let e := genuinePi1HemiXEquiv E
+  have he : ∀ g, ((e.symm.trans α).trans e) (e g) = e (α g) := fun g => by
+    simp only [ContinuousMulEquiv.trans_apply, ContinuousMulEquiv.symm_apply_apply]
+  obtain ⟨σ, hσ⟩ := h ((e.symm.trans α).trans e) fun q => by
+    obtain ⟨g, rfl⟩ := e.surjective q
+    rw [he, ← piConstX_eq_one_iff, ← piConstX_eq_one_iff]
+    exact hΔ α g
+  let Ψ := (kbarHemiRat E p).algebraicClosure
+  refine ⟨((Ψ.toRingEquiv.symm.trans σ).trans Ψ.toRingEquiv), fun g x y hy => ?_⟩
+  have hΨ : ∀ z, ((Ψ z : qbar p) : PadicAlgCl p) =
+      kbarHemiEquiv E p (z : algebraicClosure k (FFClosure (curveE E))) := fun _ => rfl
+  have hΨs : ∀ w : qbar p, kbarHemiEquiv E p
+      ((Ψ.symm w : algebraicClosure ℚ (algebraicClosure k (FFClosure (curveE E)))) :
+        algebraicClosure k (FFClosure (curveE E))) = (w : PadicAlgCl p) := fun w => by
+    rw [← hΨ, AlgEquiv.apply_symm_apply]
+  have hy' : ((Ψ.symm y : algebraicClosure ℚ (algebraicClosure k (FFClosure (curveE E)))) :
+      algebraicClosure k (FFClosure (curveE E))) =
+      piToGk (curveGaloisData k (transcendental_xN E)) (e g) (Ψ.symm x) := by
+    apply (kbarHemiEquiv E p).injective
+    rw [hΨs, ← piToGX_kbarHemiEquiv, hΨs]
+    exact hy
+  have h2 := hσ (e g) _ _ hy'
+  rw [he] at h2
+  change ((Ψ (σ (Ψ.symm y)) : qbar p) : PadicAlgCl p) =
+    piToGX (Orbicurve.oncePunctured E) p (α g) ((Ψ (σ (Ψ.symm x)) : qbar p) : PadicAlgCl p)
+  rw [hΨ, hΨ, h2, piToGX_kbarHemiEquiv]
+
+end NF
 
 /-! ### At `v` -/
 
