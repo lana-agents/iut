@@ -8,8 +8,8 @@ import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.ThetaValues
 
 /-!
-# Constant multiple rigidity for mono-theta environments with an evaluation splitting
-(towards [EtTh], Cor. 2.19(iii); MR23)
+# Normalised constant multiples at a fixed evaluation splitting
+(MR23, step 3; **not** [EtTh], Cor. 2.19(iii))
 
 The third step of MR23 (`Iut/Multiradial/ROADMAP.md` §6.4), after `MonoTheta/Env.lean` and
 `MonoTheta/Rigidity.lean`. `EtaleTheta/Env/Normalized.lean` defines, for a mono-theta environment
@@ -25,8 +25,8 @@ Frobenius-like environments `envD`, `envF` of `MonoTheta/Env.lean`.
 * `isNormalizedEnv_envD_iff`: for the étale-like environment `envD η` and the evaluation
   splitting `s^alg(x(G_K))` of an evaluation section `x`, normalisation is `IsNormalizedAt`
   (`Rigidity.lean`: `x^*η` is cohomologous to an element of `Kμ`).
-* **`isNormalizedEnv_envD_mul_kummer_iff`** (constant multiple rigidity for `envD` with the
-  evaluation splitting fixed): if `envD η` is normalised at `E = s^alg(x(G_K))` (`hn`), then the
+* **`isNormalizedEnv_envD_mul_kummer_iff`** (normalised constant multiples of `envD` with the
+  evaluation splitting fixed; not Cor. 2.19(iii)): if `envD η` is normalised at `E = s^alg(x(G_K))` (`hn`), then the
   `K^×`-multiple `envD (η·(κ∘aug))` (isomorphic to `envD η` by `Env.kummerIso`) is normalised at
   the same `E` iff `κ` is cohomologous to an element of `Kμ`.
   **`isNormalizedEnv_envD_mul_kummer_unique`**: two normalised `K^×`-multiples differ by an
@@ -37,16 +37,16 @@ Frobenius-like environments `envD`, `envF` of `MonoTheta/Env.lean`.
   isomorphism `kummer : envF ≅ envD` (IUT II, Prop. 1.3) maps it onto `s^alg(x(G_K))`. Hence
   `envF` is normalised at `evalSplitF x` iff the étale theta cocycle `η` is normalised at `x`.
   This uses `hKummer`, as `kummer` does.
-* Reduction of `hn` to the evaluation property ([EtTh], Prop. 1.4(iii)) and
-  `ThetaValues.normalized_iff` ([EtTh], Thm. 1.10). Let `kum : K^× → (G_K → μ)` be a
-  homomorphism (a Kummer map) and suppose the restriction `x^*η` is cohomologous to
-  `kum(Θ̈(√-1))` (hypothesis `hEvalKummer`). Then:
+* Coset algebra relative to `hEvalKummer` (this does **not** discharge `hn`; see below). Let
+  `kum : K^× → (G_K → μ)` be an arbitrary homomorphism and suppose the restriction `x^*η` is
+  cohomologous to `kum(Θ̈(i))` for a fixed `i` with `Θ̈(i) ≠ 0` (hypothesis `hEvalKummer`;
+  `i` is not required to satisfy `i^2 = -1`). With `ThetaValues.normalized_iff`:
   `isNormalizedAt_mul_kummer_of_evalKummer`: the multiple `η·kum(c)` with
-  `(c·Θ̈(√-1))^m = 1` is normalised for `Kμ = kum(μ_m)`;
+  `(c·Θ̈(i))^m = 1` is normalised for `Kμ = kum(μ_m)`;
   `isNormalizedAt_mul_kummer_rootOfUnity`: this holds in particular for
-  `c = ζ·Θ̈(√-1)⁻¹`, `ζ^m = 1` (via `normalized_iff`);
+  `c = ζ·Θ̈(i)⁻¹`, `ζ^m = 1` (via `normalized_iff`);
   **`isNormalizedAt_mul_kummer_iff_of_evalKummer`**: `η·kum(c)` is normalised iff
-  `kum(c·Θ̈(√-1))` is cohomologous to an element of `kum(μ_m)`.
+  `kum(c·Θ̈(i))` is cohomologous to an element of `kum(μ_m)`.
 
 ## Not done (`TODO(MR23)`)
 
@@ -55,10 +55,12 @@ Frobenius-like environments `envD`, `envF` of `MonoTheta/Env.lean`.
   side, `s⊓-Π_N(x(G_K))` on the Frobenius side, for a given section `x`. The results are
   therefore about the pair (environment, evaluation splitting), not yet about the environment
   alone. This is why we do not call them [EtTh], Cor. 2.19(iii).
-* `hEvalKummer` is [EtTh], Prop. 1.4(iii) at the `√-1`-point for the *abstract* cocycle `η`. For
-  the genuine tempered class it is proved at the Tate points (`exists_thetaClassTemp_points`,
-  `ClassAtPoint`). Linking the abstract `η`, the section `x` and `kum` to that class is
-  MR15 Layer B; it is recorded in `scripts/debts.txt`.
+* **`hn` is not discharged.** `hEvalKummer` is `hn` restated: for an abstract cocycle `η`, an
+  arbitrary homomorphism `kum` (no Kummer property) and an arbitrary `i` (no `i^2 = -1`), it says
+  `x^*η` is cohomologous to `kum(Θ̈(i))`. It is not [EtTh], Prop. 1.4(iii) or Thm. 1.10, which
+  are statements about the genuine theta class. Discharging it needs MR15 Layer B: a genuine
+  Kummer map and `thetaClassTemp` (cf. `exists_thetaClassTemp_points`, `ClassAtPoint`). It is
+  recorded in `scripts/debts.txt`. Nothing in the repository consumes these results.
 * Shell #25 (`MonoThetaKummer`, `LogLink/Thm311Rest.lean`) is not retired.
 -/
 
@@ -79,8 +81,9 @@ open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.MonoThetaEnv Model
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 -- TODO(MR23): construct the evaluation splittings group-theoretically from the environment
--- ([EtTh], Prop. 1.8, Cor. 2.19(iii)), and prove `hEvalKummer` for the abstract `η` (MR15
--- Layer B; the genuine class: `exists_thetaClassTemp_points`).
+-- ([EtTh], Prop. 1.8, Cor. 2.19(iii)). `hn` is NOT discharged: `hEvalKummer` is `hn` restated
+-- (abstract `η`, arbitrary `kum`, arbitrary `i`), and discharging it needs MR15 Layer B (a
+-- genuine Kummer map and `thetaClassTemp`; cf. `exists_thetaClassTemp_points`).
 
 /-! ### The étale-like environment -/
 
@@ -102,7 +105,7 @@ theorem isNormalizedEnv_envD_iff {η : PYdd → μ} (hη : IsCocycle (actDD aug 
   isNormalizedEnv_modelEnv_iff aug ψ hle Kum hψ hKum hx hxs Kμ hη
 
 include hxs in
-/-- **Constant multiple rigidity for `envD` with a fixed evaluation splitting** (towards
+/-- **Normalised constant multiples for `envD` at a fixed evaluation splitting** (not
 [EtTh], Cor. 2.19(iii)): if the theta datum of `envD η` is normalised at the evaluation
 splitting `E = s^alg(x(G_K))` (hypothesis `hn`), then for a Kummer cocycle `κ ∈ Kum` the theta
 datum of the `K^×`-multiple `envD (η·(κ∘aug))` (isomorphic to `envD η`, `Env.kummerIso`) is
@@ -206,7 +209,7 @@ theorem isNormalizedEnv_envF_iff :
 
 end Frobenius
 
-/-! ### Reduction of `hn` to the evaluation property ([EtTh], Prop. 1.4(iii), Thm. 1.10) -/
+/-! ### Coset algebra relative to `hEvalKummer` (`hn` is not discharged) -/
 
 section Values
 
@@ -218,14 +221,15 @@ variable {Gk μ : Type u} [Group Gk] [CommGroup μ] (aug : G →* Gk) (ψ : Gk �
   /- A Kummer map `K^× → H¹(G_K, μ)`, on the level of cocycles. -/
   (kum : Kˣ →* (Gk → μ)) {i : Kˣ} (hi0 : etaleTheta t i ≠ 0)
   {η : PYdd → μ}
-  /- **[EtTh], Prop. 1.4(iii) at the evaluation point `i = √-1`** (named input): the restriction
-  `x^*η` of the theta cocycle is cohomologous to the Kummer cocycle of the value `Θ̈(i)`. -/
+  /- **`hn` restated** (named input, not a theorem): the restriction `x^*η` of the abstract
+  cocycle `η` is cohomologous to `kum(Θ̈(i))`, for an arbitrary `kum` and `i` (no `i^2 = -1`).
+  Discharging it for the genuine class needs MR15 Layer B. -/
   (hEvalKummer : Cohomologous ψ (kum (Units.mk0 _ hi0)) (evalRes x hx η))
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs hEvalKummer in
-/-- **`hn` for the normalised theta class** (from [EtTh], Prop. 1.4(iii) and Thm. 1.10): under
-`hEvalKummer`, the multiple `η·kum(c)` with `(c·Θ̈(i))^m = 1` is normalised at `x` with respect
+/-- **Normalised multiples under `hEvalKummer`** (coset algebra and `normalized_iff`; does not
+discharge `hn`): under `hEvalKummer`, the multiple `η·kum(c)` with `(c·Θ̈(i))^m = 1` is normalised at `x` with respect
 to the Kummer classes `kum(μ_m)` of the `m`-th roots of unity. -/
 theorem isNormalizedAt_mul_kummer_of_evalKummer (m : ℕ) {c : Kˣ}
     (hc : ((c : K) * etaleTheta t i) ^ m = 1) :
@@ -248,8 +252,8 @@ theorem isNormalizedAt_mul_kummer_rootOfUnity (m : ℕ) {ζ : Kˣ} (hζ : (ζ : 
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs hEvalKummer in
-/-- **The normalised multiples of the theta class** (constant multiple rigidity on the level of
-cocycles, given [EtTh], Prop. 1.4(iii)): under `hEvalKummer`, `η·kum(c)` is normalised at `x`
+/-- **Characterisation of the normalised multiples under `hEvalKummer`** (coset algebra; not
+constant multiple rigidity): under `hEvalKummer`, `η·kum(c)` is normalised at `x`
 with respect to `kum(μ_m)` iff `kum(c·Θ̈(i))` is cohomologous to an element of `kum(μ_m)`. -/
 theorem isNormalizedAt_mul_kummer_iff_of_evalKummer (m : ℕ) (c : Kˣ) :
     IsNormalizedAt ψ x hx ((rootsOfUnity m K).map kum) (fun g => η g * kum c (aug g)) ↔

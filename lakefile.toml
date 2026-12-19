@@ -124,7 +124,7 @@ rev = "e70086a9c442dcfe76152fa03777091c50985d43"
 [[require]]
 name = "curves-jacobian"
 git = "https://github.com/lana-agents/curves-jacobian"
-rev = "c3fe84db25a840076502b6c1d2f32ed230281bdc"
+rev = "fead1653bf20a9ad96267a9b23c79dbf34f4cf3b"
 
 # Corollary 3.12 variant (IUT III) and the ABC target statement.
 [[lean_lib]]
