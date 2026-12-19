@@ -137,7 +137,10 @@ theorem quotient_of_presentation (X : Orbicurve k)
         IsOpen (SetLike.coe (U.map ((piToGX X p).comp (P.2.1.comp
           (P.1.temperedToEtale (canonicalValuationSubring k)))))) := by
   subst hP
-  exact quotient_of_ker _ _ (continuous_piToGk _) (piEquivGenuine X) (piToGX X p)
+  exact quotient_of_ker
+    (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M X.pm)
+      (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm) (tempV_comap X.E X.level X.M X.pm))
+    (piToGk (galoisData X.E X.level X.M X.pm)) (continuous_piToGk _) (piEquivGenuine X) (piToGX X p)
     (continuous_piToGX X p) ((piToGX_surjective X p).comp (piEquivGenuine X).surjective)
     (piToGX_piEquivGenuine_eq_one p X) _ (fun _ => by
       -- the casts `pi1EquivC`, `pi1Equiv` as variables: the kernel must not unfold them
@@ -166,6 +169,28 @@ theorem piTempToGX_quotient (X : Orbicurve k)
       ∀ U : Subgroup X.temperedPi1, IsOpen (U : Set X.temperedPi1) →
         IsOpen (U.map (piTempToGX X p) : Set (PAdicGalois.GK p (Lfield p k))) :=
   quotient_of_presentation p X _ X.temperedPresentation_of_charZero h
+
+/-- `piTempToGX_quotient` for a curve (`X.pm = false`), with the hypothesis stated at `false`. -/
+theorem piTempToGX_quotient_of_pm (X : Orbicurve k) (hpm : X.pm = false)
+    (h : Function.Surjective ((piToGk (galoisData X.E X.level X.M false)).comp
+        (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M false)
+          (canonicalValuationSubring k) (tempV X.E X.level X.M false)
+          (tempV_comap X.E X.level X.M false))) ∧
+      ∀ U : Subgroup (TemperedFundamentalGroups.Kummer.TempPi (galoisData X.E X.level X.M false)
+          (canonicalValuationSubring k) (tempV X.E X.level X.M false)
+          (tempV_comap X.E X.level X.M false)), IsOpen (SetLike.coe U) →
+        IsOpen (U.map ((piToGk (galoisData X.E X.level X.M false)).comp
+          (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M false)
+            (canonicalValuationSubring k) (tempV X.E X.level X.M false)
+            (tempV_comap X.E X.level X.M false))) : Set (Gk k (Ω X.E)))) :
+    Function.Surjective (piTempToGX X p) ∧
+      ∀ U : Subgroup X.temperedPi1, IsOpen (U : Set X.temperedPi1) →
+        IsOpen (U.map (piTempToGX X p) : Set (PAdicGalois.GK p (Lfield p k))) := by
+  cases X
+  rename_i pm
+  change pm = false at hpm
+  subst hpm
+  exact piTempToGX_quotient p _ h
 
 end ConstGal
 
@@ -254,9 +279,8 @@ theorem piToGQuotient_of_pivCountable (hv : v ∈ D.VBad) (hc : PivCountable D v
     (hs : PivGalSurj D v) (hr : PivRatPoint D v) : PiToGQuotient D v := by
   letI := padicAlg D v
   haveI := isAlgebraic_padicAlg D v
-  have key := piTempToGX_quotient (pv D v) (Xv D v) (by
-    rw [show (Xv D v).pm = false from Xv_pm D v]
-    exact tempPiv_quotient D v hc hs hr)
+  have key := piTempToGX_quotient_of_pm (pv D v) (Xv D v) (Xv_pm D v)
+    (tempPiv_quotient D v hc hs hr)
   unfold PiToGQuotient piToG Piv piData
   rw [if_pos hv]
   exact key
