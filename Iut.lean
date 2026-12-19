@@ -191,6 +191,7 @@ import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.Model
+import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
 import Iut.EtaleTheta.Env.PiX
 import Iut.EtaleTheta.Env.Prop214
@@ -454,6 +455,7 @@ import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
+import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.PrimeStrip.Arc

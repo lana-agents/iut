@@ -25,7 +25,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	45	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
-hKummer	61	MR18	[EtTh] Prop 5.2 (iii)
+hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
 hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
 IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
@@ -56,3 +56,7 @@ TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) alo
 GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
 PivGalSurj	8	MR13	GalFibreSurj for the presentation of X_v
 PivRatPoint	9	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
+# Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
+# isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
+# its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.
+hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, arbitrary kum and i (not Prop 1.4(iii); needs MR15 Layer B: genuine Kummer map, thetaClassTemp)
