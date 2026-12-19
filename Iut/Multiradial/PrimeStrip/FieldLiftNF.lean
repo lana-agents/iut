@@ -5,6 +5,8 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.PFixedField
 import Iut.Multiradial.PrimeStrip.QbarExtension
+import Iut.Multiradial.PrimeStrip.QbarContinuity
+import Iut.Multiradial.PrimeStrip.PiToGGood
 
 /-!
 # `FieldLift` from the NF-portion `\bar{ℚ}` ([AbsTopIII] Cor 1.10 (h), continuous extension)
@@ -31,14 +33,17 @@ reconstruction of the field `\bar{k}_{NF}` (here `\bar{ℚ}`, the algebraic clos
   (`TempAutExtends`; `fieldLiftNF_of_fieldLiftEt_bad`, `FieldLiftNFOf.comp`). Hence
   `pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`.
 
-**What remains** (TODO(MR9)/(MR21)): `FieldLiftEt D v`, i.e. the local [AbsTopIII] Thm 1.9 (e)
+* **Continuity is automatic** (`fieldLiftNFOf_of_fieldLiftAlgOf`, from
+  `PrimeStrip/QbarContinuity.lean`): for `π : P ↠ G_L` surjective and `L / ℚ_p` finite, the
+  statement `FieldLiftAlgOf π` without the continuity of `τ₀` suffices. Hence
+  `fieldLiftEt_iff_fieldLiftEtAlg` (`π₁(X̲_v) ↠ G_v` by `piToGX_surjective`).
+
+**What remains** (TODO(MR9)/(MR21)): `FieldLiftEtAlg D v`, i.e. the local [AbsTopIII] Thm 1.9 (e)
 for the profinite `π₁(X̲_v)` (`\bar{ℚ}` with its field structure, functorially in `Aut(π₁(X̲_v))`:
 the bridge `π₁(X̲_v) ↔ arithmeticExt` over `K_v`, then the local `RecTripleIso` on NF-stages,
-MR9 R8b step 3) and the continuity of the resulting automorphism of `\bar{ℚ}` (Cor 1.10 (h): the
-valuation of `\bar{k}_{NF}` is recovered from the decomposition groups of the NF-points,
-`map_mem_ptDecomps_padic_numberField`); at `V^bad` also `TempAutExtends (Xv D v)` (the
-comparison `tempToEtale` as the profinite completion; tempered-fundamental-groups). See
-`Plans/MR9Plan.md`, "Wave 3".
+MR9 R8b step 3; the continuity of Cor 1.10 (h) is no longer needed); at `V^bad` also
+`TempAutExtends (Xv D v)` (the comparison `tempToEtale` as the profinite completion;
+tempered-fundamental-groups). See `Plans/MR9Plan.md`, "Wave 3" and "Wave 3b".
 -/
 
 noncomputable section
@@ -78,6 +83,37 @@ theorem FieldLiftNFOf.comp {P Q : Type*} [Group P] [TopologicalSpace P] [Group Q
   refine ⟨τ₀, hc, fun g x y hy => ?_⟩
   simp only [MonoidHom.comp_apply, hσ'] at hy ⊢
   exact hτ (f g) x y hy
+
+/-- **`FieldLiftNFOf` without continuity** (the field part of [AbsTopIII] Thm 1.9 (e)): every
+automorphism `σ` of `P` is compatible with a field automorphism `τ₀` of `\bar{ℚ} ⊆ \bar{ℚ}_p`. -/
+def FieldLiftAlgOf {P : Type*} [Group P] [TopologicalSpace P] (π : P →* PAdicGalois.GK p L) :
+    Prop :=
+  ∀ σ : P ≃ₜ* P, ∃ τ₀ : qbar p ≃+* qbar p,
+    ∀ (g : P) (x y : qbar p), (y : PadicAlgCl p) = π g (x : PadicAlgCl p) →
+      (τ₀ y : PadicAlgCl p) = π (σ g) (τ₀ x : PadicAlgCl p)
+
+theorem FieldLiftNFOf.fieldLiftAlgOf {P : Type*} [Group P] [TopologicalSpace P]
+    {π : P →* PAdicGalois.GK p L} (h : FieldLiftNFOf π) : FieldLiftAlgOf π := fun σ =>
+  let ⟨τ₀, _, hτ⟩ := h σ
+  ⟨τ₀, hτ⟩
+
+/-- **Continuity is automatic** ([AbsTopIII] Cor 1.10 (h)): for `π : P ↠ G_L` surjective and
+`L / ℚ_p` finite, a field automorphism of `\bar{ℚ}` compatible with `σ ∈ Aut(P)` preserves
+`\bar{ℚ}^{G_L}` (`preserves_fixed_of_compat`), hence is continuous
+(`continuous_of_preserves_fixed`: F. K. Schmidt's theorem for the henselian discrete valuation
+ring of `\bar{ℚ}^{G_L} = \bar{ℚ} ∩ L`). -/
+theorem fieldLiftNFOf_of_fieldLiftAlgOf [FiniteDimensional ℚ_[p] L] {P : Type*} [Group P]
+    [TopologicalSpace P] {π : P →* PAdicGalois.GK p L} (hπ : Function.Surjective π)
+    (h : FieldLiftAlgOf π) : FieldLiftNFOf π := by
+  intro σ
+  obtain ⟨τ₀, hτ⟩ := h σ
+  obtain ⟨h₁, h₂⟩ := preserves_fixed_of_compat π hπ σ (EquivLike.surjective σ) τ₀ hτ
+  exact ⟨τ₀, continuous_of_preserves_fixed τ₀ h₁ h₂, hτ⟩
+
+theorem fieldLiftNFOf_iff_fieldLiftAlgOf [FiniteDimensional ℚ_[p] L] {P : Type*} [Group P]
+    [TopologicalSpace P] {π : P →* PAdicGalois.GK p L} (hπ : Function.Surjective π) :
+    FieldLiftNFOf π ↔ FieldLiftAlgOf π :=
+  ⟨FieldLiftNFOf.fieldLiftAlgOf, fieldLiftNFOf_of_fieldLiftAlgOf hπ⟩
 
 end Generic
 
@@ -188,6 +224,29 @@ theorem pFixedLift_of_fieldLiftEt (hext : v ∈ D.VBad → TempAutExtends (Xv D 
 /-- **`TauLift` at `v ∉ V^bad` from the profinite statement.** -/
 theorem tauLift_of_fieldLiftEt (hv : v ∉ D.VBad) (h : FieldLiftEt D v) : TauLift D v :=
   tauLift_of_fieldLiftNF D v hv ((fieldLiftNF_iff_fieldLiftEt D v hv).2 h)
+
+/-! ### Continuity is automatic: the field statement `FieldLiftEtAlg` -/
+
+/-- **The field statement at `v`** (the local [AbsTopIII] Thm 1.9 (e) for `π₁(X̲_v)`, without
+continuity): every automorphism of `π₁(X̲_v)` is compatible with a field automorphism of
+`\bar{ℚ}`. Equivalent to the profinite statement with continuity
+(`fieldLiftEt_iff_fieldLiftEtAlg`). -/
+def FieldLiftEtAlg : Prop :=
+  letI := padicAlg D v
+  haveI := isAlgebraic_padicAlg D v
+  FieldLiftAlgOf (piToGX (Xv D v) (pv D v))
+
+/-- **The profinite statement is the field statement** ([AbsTopIII] Cor 1.10 (h): the continuity
+of the reconstructed automorphism of `\bar{ℚ}` is automatic, since `π₁(X̲_v) → G_v` is surjective,
+`piToGX_surjective`, and `K_v / ℚ_p` is finite). -/
+theorem fieldLiftEt_iff_fieldLiftEtAlg : FieldLiftEt D v ↔ FieldLiftEtAlg D v := by
+  letI := padicAlg D v
+  haveI := isAlgebraic_padicAlg D v
+  haveI : FiniteDimensional ℚ_[pv D v] (Kv D v) :=
+    LocalConstruct.finite_padicAlgebra (p := pv D v) rfl
+  haveI : FiniteDimensional ℚ_[pv D v] (Lfield (pv D v) (Kv D v)) :=
+    LinearEquiv.finiteDimensional (eL (pv D v) (Kv D v)).toLinearEquiv
+  exact fieldLiftNFOf_iff_fieldLiftAlgOf (piToGX_surjective (Xv D v) (pv D v))
 
 end Field
 

@@ -487,6 +487,7 @@ import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.PivTemp
+import Iut.Multiradial.PrimeStrip.QbarContinuity
 import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
