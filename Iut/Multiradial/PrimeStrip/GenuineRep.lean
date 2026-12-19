@@ -36,8 +36,6 @@ section Transport
 
 variable {K Ω : Type u} [Field K] [Field Ω] [Algebra K Ω]
 
--- diagnostic: locate the hang
-set_option maxHeartbeats 40000 in
 /-- `pi1EquivOfEq` on representatives. -/
 lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F Ω] [IsGalois F' Ω]
     {H : Subgroup (Ω ≃ₐ[F] Ω)} {S : Set (Ω ≃ₐ[F] Ω)} (hH : IsClosed (H : Set (Ω ≃ₐ[F] Ω)))
@@ -56,18 +54,16 @@ lemma pi1EquivOfEq_mk {F F' : IntermediateField K Ω} (h : F = F') [IsGalois F �
   rw [hσ]
   rfl
 
--- diagnostic: locate the hang
-set_option maxHeartbeats 40000 in
-/-- A cast (`Eq.mpr`) of the identity of `GaloisPi1.pi1 H S` to an isomorphism with
-`GaloisPi1.pi1 H S'` (for `S = S'`), on representatives. -/
-lemma pi1_mpr_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
+/-- An isomorphism `GaloisPi1.pi1 H S ≃ₜ* GaloisPi1.pi1 H S'` (for `S = S'`) which is
+heterogeneously equal to the identity, on representatives. -/
+lemma pi1_heq_refl_mk {P : Type u} [Field P] [Algebra P Ω] [IsGalois P Ω]
     (H : Subgroup (Ω ≃ₐ[P] Ω)) (hH : IsClosed (H : Set (Ω ≃ₐ[P] Ω))) {S S' : Set (Ω ≃ₐ[P] Ω)}
-    (hS : S = S')
-    (p : (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S' hH) =
-      (GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S hH)) (σ : H) :
-    (Eq.mpr p (ContinuousMulEquiv.refl _)) (QuotientGroup.mk σ : GaloisPi1.pi1 H S hH) =
+    (hS : S = S') (e : GaloisPi1.pi1 H S hH ≃ₜ* GaloisPi1.pi1 H S' hH)
+    (he : HEq e (ContinuousMulEquiv.refl (GaloisPi1.pi1 H S hH))) (σ : H) :
+    e (QuotientGroup.mk σ : GaloisPi1.pi1 H S hH) =
       (QuotientGroup.mk σ : GaloisPi1.pi1 H S' hH) := by
   subst hS
+  obtain rfl := eq_of_heq he
   rfl
 
 end Transport
@@ -77,21 +73,18 @@ attribute [local instance low] Classical.propDecidable
 variable {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic]
   (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
 
--- diagnostic: locate the hang
-set_option maxHeartbeats 40000 in
 /-- `pi1EquivC` on representatives. -/
 lemma pi1EquivC_mk (σ : Hgp E ℓ M pm) :
     pi1EquivC E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
       (QuotientGroup.mk σ : pi1C E ℓ M pm) := by
-  -- Rewrite to the `Eq.mpr` term syntactically, so that unification compares the `Eq.mpr`s
-  -- argumentwise: unfolding `Eq.mpr` would make the K-like reduction of `Eq.rec` check
-  -- `SgenC E ℓ M ≡ Sgen E ℓ M` definitionally, which does not terminate in practice.
+  -- `pi1EquivC` is a cast (`Eq.mpr`) of the identity. Definitional unfolding of the cast makes
+  -- the kernel compare `SgenC E ℓ M` and `Sgen E ℓ M` (K-like reduction of `Eq.rec`), which does
+  -- not terminate in practice; so the cast is only ever matched syntactically (`eq_mpr_heq`).
+  refine pi1_heq_refl_mk (Hgp E ℓ M pm) (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M).symm
+    (pi1EquivC E ℓ M pm) ?_ σ
   rw [pi1EquivC, id_eq, id_eq]
-  exact pi1_mpr_mk (Hgp E ℓ M pm) (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M).symm
-    (by rw [SgenC_of_charZero]) σ
+  exact eq_mpr_heq _ _
 
--- diagnostic: locate the hang
-set_option maxHeartbeats 40000 in
 /-- `pi1Equiv` on representatives. -/
 lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
     pi1Equiv E ℓ M pm (QuotientGroup.mk σ : pi1Of E ℓ M pm) =
@@ -100,8 +93,6 @@ lemma pi1Equiv_mk (σ : Hgp E ℓ M pm) :
           (galoisData E ℓ M pm).isClosed_H) :=
   pi1EquivOfEq_mk _ _ _ _ _ σ
 
--- diagnostic: locate the hang
-set_option maxHeartbeats 40000 in
 /-- `pi1Equiv⁻¹` on representatives. -/
 lemma pi1Equiv_symm_mk (h : (galoisData E ℓ M pm).H) :
     (pi1Equiv E ℓ M pm).symm (QuotientGroup.mk h :
