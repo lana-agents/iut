@@ -57,6 +57,7 @@ import Iut.AutHolomorphic.Elliptic.Affine
 import Iut.AutHolomorphic.Elliptic.Chart
 import Iut.AutHolomorphic.Elliptic.CuspModel
 import Iut.AutHolomorphic.Elliptic.Deck
+import Iut.AutHolomorphic.Elliptic.EllAut
 import Iut.AutHolomorphic.Elliptic.EllField
 import Iut.AutHolomorphic.Elliptic.EllModel
 import Iut.AutHolomorphic.Elliptic.EllNat
@@ -190,6 +191,7 @@ import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.Model
+import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
 import Iut.EtaleTheta.Env.PiX
 import Iut.EtaleTheta.Env.Prop214
@@ -453,6 +455,7 @@ import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
+import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.PrimeStrip.Arc
@@ -460,6 +463,7 @@ import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
+import Iut.Multiradial.PrimeStrip.BasePoint
 import Iut.Multiradial.PrimeStrip.Black
 import Iut.Multiradial.PrimeStrip.Components
 import Iut.Multiradial.PrimeStrip.Cor53
@@ -467,8 +471,10 @@ import Iut.Multiradial.PrimeStrip.Cor53Bij
 import Iut.Multiradial.PrimeStrip.Cor53Vdash
 import Iut.Multiradial.PrimeStrip.FRlf
 import Iut.Multiradial.PrimeStrip.FRlfBlack
+import Iut.Multiradial.PrimeStrip.FibreIso
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
+import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.IsoClass
 import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.KummerLiftPf
@@ -483,6 +489,8 @@ import Iut.Multiradial.PrimeStrip.OrbitIsoRecon
 import Iut.Multiradial.PrimeStrip.PFixedField
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBad
+import Iut.Multiradial.PrimeStrip.PivBadH3
+import Iut.Multiradial.PrimeStrip.PivBadTransfer
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.PivTemp

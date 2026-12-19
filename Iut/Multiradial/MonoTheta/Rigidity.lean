@@ -149,7 +149,11 @@ These are not `K^×`-multiple rigidity. -/
 -- TODO(MR23): prove `K^×`-multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12) at
 -- the level of environments, and discharge the hypothesis `hn` below (normalisation of the
 -- genuine theta class at the `√-1`-points, [EtTh], Thm. 1.10) and `Kμ` = Kummer image of
--- `μ_{2l}`.
+-- `μ_{2l}`. Partial (`MonoTheta/ConstMult.lean`): the environment-level statements for
+-- environments with an evaluation splitting (`IsNormalizedEnv`), and `hn` for the normalised
+-- multiple relative to `hEvalKummer` with `Kμ = kum(μ_m)`. `hn` is NOT discharged:
+-- `hEvalKummer` is `hn` restated (abstract `η`, arbitrary `kum`, arbitrary `i`), and
+-- discharging it needs MR15 Layer B (a genuine Kummer map and `thetaClassTemp`).
 
 section ConstMultiple
 
