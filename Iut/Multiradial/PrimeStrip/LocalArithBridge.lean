@@ -58,9 +58,9 @@ local form of `exists_conj_of_aut`, with `σ` on `\bar{ℚ}`); that automorphism
 `exists_extend`, as `piCmod_selfComm` over number fields) or a Galois model of `X̲_v` itself.
 -/
 
-open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Pi1.Orbifold
-  KummerTheory KummerTheory.Curve Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19
-  Iut.Reconstruction.HemiGenuine
+open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
+  Pi1.Orbifold AffOrbicurve Topology KummerTheory KummerTheory.Curve Iut.Anabelian
+  Iut.Reconstruction Iut.Reconstruction.Thm19 Iut.Reconstruction.HemiGenuine
 
 noncomputable section
 
@@ -109,10 +109,12 @@ theorem piConstX_eq_one_iff (x : (Orbicurve.oncePunctured E).genuinePi1) :
   · intro h
     refine AlgEquiv.ext fun w => ?_
     obtain ⟨z, rfl⟩ := (kbarHemi E).surjective w
-    rw [← kbarHemi_piConstX, h, AlgEquiv.one_apply, AlgEquiv.one_apply]
+    rw [← kbarHemi_piConstX, h]
+    rfl
   · intro h
     refine AlgEquiv.ext fun z => (kbarHemi E).injective ?_
-    rw [kbarHemi_piConstX, h, AlgEquiv.one_apply, AlgEquiv.one_apply]
+    rw [kbarHemi_piConstX, h]
+    rfl
 
 end Kbar
 
