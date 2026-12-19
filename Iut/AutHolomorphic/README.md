@@ -47,6 +47,7 @@ No module of this directory is imported by the comparator challenge or by the wa
 | `Elliptic/Lift.lean` | `isMorphism_of_lift` (maps induced by RC-holomorphic homeomorphisms of `ℂ` are morphisms), `finite_fiber` | Def 2.1 (ii) |
 | `Elliptic/Deck.lean` | for `q = f|_{f ≠ 0}`, `f` an endomorphism: deck transformations = translations by `ker f` (`exists_eq_translU`), `cuspLim_iff`, `cuspExt_eq` | Cor 2.7 (b) |
 | `Elliptic/CuspModel.lean` | `isEllCusp_mulN` (the `[N]` diagrams); **classification** `exists_hom_of_isEllCusp`; **`mem_cuspTors_iff`**, **`cuspSum_iff`** (torsion points and their law are those of `T_Λ`); **`isRecAdd_iff`, `recAdd_ellStr`** (the model-implicit law on `OnePoint E_Λ` is the group law of `T_Λ`) | **Cor 2.7 (b), (c)** |
+| `Elliptic/EllAut.lean` | **`isIso_ellStr_iff`**: the automorphisms of `E_Λ` are the maps induced by `z ↦ a z`, `z ↦ a z̄`; for abstract `(E, A) ≅ E_Λ`: **`ellNeg A`** (`[-1]`, the inverse for `recAdd A`; automorphism, involution, natural, finitely many fixed points), `EllH A = E / [-1]`, `toEllH`, `ellHMap` | towards Cor 2.7 (a) |
 
 ## Main statements
 
