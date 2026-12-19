@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.LogLink.Prop12
 import Iut.LogLink.Column
+import Iut.LogLink.Lattice
 
 /-!
 # The model vertical line of `Iut/LogLink/Column.lean` read off the genuine log-links (MR26)
