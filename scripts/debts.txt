@@ -50,6 +50,12 @@ FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with c
 FieldLiftNF	22	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
 FieldLiftEt	8	MR9/MR21	FieldLiftNF for the profinite pi_1(X_v) (local [AbsTopIII] Thm 1.9 (e) + continuity)
 TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only)
+# Wave 3b (2026-12-19): continuity is automatic (PrimeStrip/QbarContinuity.lean,
+# `continuous_of_preserves_fixed`: F. K. Schmidt for the henselian DVR of Qbar^{G_L} = Qbar ∩ L).
+# `FieldLiftEt` is equivalent to the field statement without continuity, `FieldLiftEtAlg`
+# (`fieldLiftEt_iff_fieldLiftEtAlg`, using `piToGX_surjective`); the `FieldLiftEt` occurrence there
+# is that equivalence, not a new consumer. `FieldLiftEtAlg` (+ `TempAutExtends` at V^bad) is the open input.
+FieldLiftEtAlg	4	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1(X_v)) compatible with field automorphisms of Qbar (no continuity)
 # Wave 3 T6c (2026-12-16): H3 at V^bad reduced to PivCountable + the two inputs below
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
