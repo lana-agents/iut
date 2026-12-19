@@ -151,7 +151,8 @@ theorem map_restrict_eq_of_isometryOn {f : E → E} {a b : E} {ρ : ℝ}
       · -- the ball contains `closedBall b ρ`
         have hsub : closedBall b ρ ⊆ closedBall y r := by
           obtain ⟨z, hzy, hzb⟩ := hne
-          rw [IsUltrametricDist.closedBall_eq_of_mem hzy, IsUltrametricDist.closedBall_eq_of_mem hzb]
+          rw [IsUltrametricDist.closedBall_eq_of_mem hzy,
+            IsUltrametricDist.closedBall_eq_of_mem hzb]
           exact closedBall_subset_closedBall hρr
         rw [inter_eq_right.2 hsub, ← hab]
         congr 1
