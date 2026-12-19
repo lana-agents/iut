@@ -71,7 +71,7 @@ variable {k : Type} [Field k] [CharZero k] (p : ℕ) [Fact p.Prime] [Algebra ℚ
 attribute [local instance low] Classical.propDecidable
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- `Pi D ≃ₜ* π₁(X)` for the Galois data of a curve `X = (E, ℓ, M, false)`. -/
 def piEquivGenuine (X : Orbicurve k) :
     GaloisPi1.pi1 (galoisData X.E X.level X.M X.pm).H (galoisData X.E X.level X.M X.pm).S
@@ -79,7 +79,7 @@ def piEquivGenuine (X : Orbicurve k) :
   (pi1Equiv X.E X.level X.M X.pm).symm.trans (pi1EquivC X.E X.level X.M X.pm)
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **An element of `Pi D` acting trivially on `k̄` maps to `1` in `G_v`.** -/
 theorem piToGX_piEquivGenuine_eq_one (X : Orbicurve k)
     (π : GaloisPi1.pi1 (galoisData X.E X.level X.M X.pm).H (galoisData X.E X.level X.M X.pm).S
@@ -109,7 +109,7 @@ variable [IsDiscreteValuationRing (canonicalValuationSubring k)]
   [PerfectField (ResidueField (canonicalValuationSubring k))]
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- The quotient property for the tempered presentation `P`, from the one for tfg's map
 `Π^tp → Pi D → G_k`. -/
 theorem quotient_of_presentation (X : Orbicurve k)
@@ -126,16 +126,16 @@ theorem quotient_of_presentation (X : Orbicurve k)
           (tempV_comap X.E X.level X.M X.pm))) ∧
       ∀ U : Subgroup (TemperedFundamentalGroups.Kummer.TempPi (galoisData X.E X.level X.M X.pm)
           (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm)
-          (tempV_comap X.E X.level X.M X.pm)), IsOpen (U : Set _) →
+          (tempV_comap X.E X.level X.M X.pm)), IsOpen (SetLike.coe U) →
         IsOpen (U.map ((piToGk (galoisData X.E X.level X.M X.pm)).comp
           (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M X.pm)
             (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm)
             (tempV_comap X.E X.level X.M X.pm))) : Set (Gk k (Ω X.E)))) :
     Function.Surjective ((piToGX X p).comp (P.2.1.comp
         (P.1.temperedToEtale (canonicalValuationSubring k)))) ∧
-      ∀ U : Subgroup (P.1.canonicalTemperedPi1), IsOpen (U : Set _) →
-        IsOpen (U.map ((piToGX X p).comp (P.2.1.comp
-          (P.1.temperedToEtale (canonicalValuationSubring k)))) : Set _) := by
+      ∀ U : Subgroup (P.1.canonicalTemperedPi1), IsOpen (SetLike.coe U) →
+        IsOpen (SetLike.coe (U.map ((piToGX X p).comp (P.2.1.comp
+          (P.1.temperedToEtale (canonicalValuationSubring k)))))) := by
   subst hP
   exact quotient_of_ker _ _ (continuous_piToGk _) (piEquivGenuine X) (piToGX X p)
     (continuous_piToGX X p) ((piToGX_surjective X p).comp (piEquivGenuine X).surjective)
@@ -147,7 +147,7 @@ theorem quotient_of_presentation (X : Orbicurve k)
       rfl) h
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **H3 for the tempered `π₁` of a model orbicurve**, from tfg's form of it for the Galois
 presentation at the base point `tempV`. -/
 theorem piTempToGX_quotient (X : Orbicurve k)
@@ -157,7 +157,7 @@ theorem piTempToGX_quotient (X : Orbicurve k)
           (tempV_comap X.E X.level X.M X.pm))) ∧
       ∀ U : Subgroup (TemperedFundamentalGroups.Kummer.TempPi (galoisData X.E X.level X.M X.pm)
           (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm)
-          (tempV_comap X.E X.level X.M X.pm)), IsOpen (U : Set _) →
+          (tempV_comap X.E X.level X.M X.pm)), IsOpen (SetLike.coe U) →
         IsOpen (U.map ((piToGk (galoisData X.E X.level X.M X.pm)).comp
           (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M X.pm)
             (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm)
@@ -180,13 +180,13 @@ variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 attribute [local instance low] Classical.propDecidable
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **No orbifold case at `V^bad`**: the Galois data of `X̲_v` has `H_L = H` (`X̲_v` is a curve,
 `Xv_pm`; both groups are `Hgp … false`). -/
 lemma DGv_HL : (DGv D v).HL = (DGv D v).H := rfl
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **Input: surjectivity on fibres** of morphisms between orbifold Galois objects of the
 presentation of `X̲_v`, at every base point (`GalFibreSurj`). -/
 def PivGalSurj : Prop :=
@@ -197,13 +197,13 @@ def PivGalSurj : Prop :=
 -- over the origin of `E_v / M` (a cusp, as in `Iut/EtaleTheta/Env/CuspBasePoint.lean` for the Tate
 -- model), with rational residues on the function field `L_X` of `X̲_v`.
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **Input: a rational point** of `X̲_v` (a `RatPoint` of its Galois data: a place of `Ω`
 containing `K_v` whose residues on the function field of `X̲_v` lie in `K_v`). -/
 def PivRatPoint : Prop := Nonempty (RatPoint (DGv D v))
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- `PivCountable D v` as the hypothesis `hctbl` for the Galois data `DGv D v`. -/
 lemma hctbl_of_pivCountable (hc : PivCountable D v) :
     ∃ s : ℕ → PtGal (tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
@@ -218,14 +218,16 @@ lemma hctbl_of_pivCountable (hc : PivCountable D v) :
         (galO (canonicalValuationSubring (Kv D v)) (Genuine.galoisData X.E X.level X.M false).R
           (Genuine.galoisData X.E X.level X.M false).A (Genuine.Ω X.E)),
         ∀ q, ∃ n, Nonempty (s n ⟶ q) := by
-    rintro ⟨E, _, ℓ, M, pm⟩ hpm hX
+    intro X hpm hX
+    cases X
+    rename_i pm
     change pm = false at hpm
     subst hpm
     exact hX
   exact key (Xv D v) (Xv_pm D v) hc
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **`Π_v → G_v` in tfg's form at `V^bad`**, from the three inputs. -/
 theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) (hr : PivRatPoint D v) :
     Function.Surjective ((piToGk (DGv D v)).comp
@@ -245,7 +247,7 @@ theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) (hr : Piv
     (Pi1.Orbifold.GaloisData.ringKrullDim_R _) (DGv_HL D v) x (hctbl_of_pivCountable D v hc) hs
 
 -- diagnostic: locate a hang
-set_option maxHeartbeats 40000 in
+set_option maxHeartbeats 100000 in
 /-- **H3 at `v ∈ V^bad` from `PivCountable`** (and `PivGalSurj`, `PivRatPoint`): `Π_v → G_v` is
 surjective and maps open subgroups to open subgroups. -/
 theorem piToGQuotient_of_pivCountable (hv : v ∈ D.VBad) (hc : PivCountable D v)
