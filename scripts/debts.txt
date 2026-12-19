@@ -25,7 +25,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	35	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
-hKummer	61	MR18	[EtTh] Prop 5.2 (iii)
+hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
 hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
 IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
@@ -50,3 +50,7 @@ FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with c
 FieldLiftNF	22	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
 FieldLiftEt	8	MR9/MR21	FieldLiftNF for the profinite pi_1(X_v) (local [AbsTopIII] Thm 1.9 (e) + continuity)
 TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only)
+# Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
+# isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
+# its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.
+hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, arbitrary kum and i (not Prop 1.4(iii); needs MR15 Layer B: genuine Kummer map, thetaClassTemp)
