@@ -47,7 +47,7 @@ FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with c
 # tauLift_of_fieldLiftNF, pFixedLift_of_fieldLiftEt, tauLift_of_fieldLiftEt), not new consumers.
 # FieldLiftNF is further reduced to the profinite FieldLiftEt (equal at v not in V^bad) and, at
 # V^bad, TempAutExtends; these two are the open inputs.
-FieldLiftNF	22	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
+FieldLiftNF	23	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
 FieldLiftEt	8	MR9/MR21	FieldLiftNF for the profinite pi_1(X_v) (local [AbsTopIII] Thm 1.9 (e) + continuity)
 TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only)
 # Wave 3b (2026-12-19): continuity is automatic (PrimeStrip/QbarContinuity.lean,
@@ -66,3 +66,7 @@ PivRatPoint	9	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint o
 # isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
 # its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.
 hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, arbitrary kum and i (not Prop 1.4(iii); needs MR15 Layer B: genuine Kummer map, thetaClassTemp)
+# Wave 4 (2026-12-19): step (a) of FieldLiftEtAlg (PrimeStrip/LocalArithBridge.lean: the genuine
+# pi_1(E \ {O}) as arithmeticExt over any K of char 0 with slim G_K; ArithBridge* generalised from
+# number fields). FieldLiftNF +1: the `import Iut.Multiradial.PrimeStrip.FieldLiftNF` line there
+# (module name, not a consumer).
