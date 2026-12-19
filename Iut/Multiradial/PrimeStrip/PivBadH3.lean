@@ -104,6 +104,16 @@ theorem piToGX_piEquivGenuine_eq_one (X : Orbicurve k)
   change galK X p (resConst X ((galEquiv X.E).symm h.1)) = 1
   rw [hres, map_one]
 
+/-- `b ∘ ((E ≫ Q⁻¹) ≫ C) ∘ t_E = b ∘ (Q⁻¹ ≫ C) ∘ t_P` if `E ∘ t_E = t_P`. Stated for abstract
+isomorphisms, so that the casts `pi1EquivC`, `pi1Equiv` are never unfolded (see `GenuineRep`). -/
+lemma comp_trans_apply {T A Pd P₁ G H : Type*} [Group T] [Group A] [TopologicalSpace A]
+    [Group Pd] [TopologicalSpace Pd] [Group P₁] [TopologicalSpace P₁] [Group G]
+    [TopologicalSpace G] [Group H] (tE : T →* A) (E : A ≃ₜ* Pd) (Q : P₁ ≃ₜ* Pd) (C : P₁ ≃ₜ* G)
+    (b : G →* H) (tP : T →* Pd) (h : ∀ τ, E (tE τ) = tP τ) (τ : T) :
+    b.comp (((E.trans Q.symm).trans C).toMulEquiv.toMonoidHom.comp tE) τ =
+      b ((Q.symm.trans C) (tP τ)) :=
+  congrArg (fun x => b (C (Q.symm x))) (h τ)
+
 variable [IsDiscreteValuationRing (canonicalValuationSubring k)]
   [IsAdicComplete (maximalIdeal (canonicalValuationSubring k)) (canonicalValuationSubring k)]
   [PerfectField (ResidueField (canonicalValuationSubring k))]
@@ -141,13 +151,14 @@ theorem quotient_of_presentation (X : Orbicurve k)
     (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M X.pm)
       (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm) (tempV_comap X.E X.level X.M X.pm))
     (piToGk (galoisData X.E X.level X.M X.pm)) (continuous_piToGk _) (piEquivGenuine X) (piToGX X p)
-    (continuous_piToGX X p) ((piToGX_surjective X p).comp (piEquivGenuine X).surjective)
-    (piToGX_piEquivGenuine_eq_one p X) _ (fun _ => by
-      -- the casts `pi1EquivC`, `pi1Equiv` as variables: the kernel must not unfold them
-      unfold piEquivGenuine Genuine.etaleEquiv
-      generalize Genuine.pi1EquivC X.E X.level X.M X.pm = C
-      generalize Genuine.pi1Equiv X.E X.level X.M X.pm = Q
-      rfl) h
+    (continuous_piToGX X p) (piToGX_surjective X p)
+    (piToGX_piEquivGenuine_eq_one p X) _
+    (comp_trans_apply ((Genuine.orbifold X.E X.level X.M X.pm).temperedToEtale
+        (canonicalValuationSubring k)) (galoisData X.E X.level X.M X.pm).equivPi1
+      (pi1Equiv X.E X.level X.M X.pm) (pi1EquivC X.E X.level X.M X.pm) (piToGX X p)
+      (TemperedFundamentalGroups.Kummer.tempToPi (galoisData X.E X.level X.M X.pm)
+        (canonicalValuationSubring k) (tempV X.E X.level X.M X.pm)
+        (tempV_comap X.E X.level X.M X.pm)) (fun _ => rfl)) h
 
 -- diagnostic: locate a hang
 set_option maxHeartbeats 100000 in
