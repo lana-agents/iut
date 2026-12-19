@@ -99,7 +99,7 @@ theorem kbarHemi_piConstX (x : (Orbicurve.oncePunctured E).genuinePi1)
     algebraMap (algebraicClosure K (FFClosure (curveE E))) (FFClosure (curveE E))
       (hToGk (curveGaloisData K (transcendental_xN E)) _ (kbarHemi E z))
   rw [algebraMap_hToGk_apply]
-  exact (hemiGalEquiv_apply' E h z).symm
+  exact (hemiGalEquiv_apply' E h.1 z).symm
 
 /-- The geometric subgroups correspond: `piConstX x = 1` iff `piToGk` of its image is `1`. -/
 theorem piConstX_eq_one_iff (x : (Orbicurve.oncePunctured E).genuinePi1) :
@@ -204,14 +204,17 @@ theorem conjConst_oncePunctured_of_conj {K : Type} [Field K] [CharZero K]
     ConjConst (Orbicurve.oncePunctured E) := by
   intro α
   let e := genuinePi1HemiXEquiv E
-  obtain ⟨σ, hσ⟩ := h ((e.symm.trans α).trans e)
+  let αX : Pi (curveGaloisData K (transcendental_xN E)) ≃ₜ*
+      Pi (curveGaloisData K (transcendental_xN E)) := (e.symm.trans α).trans e
+  have he : ∀ g, αX (e g) = e (α g) := fun g => by
+    show e (α (e.symm (e g))) = e (α g)
+    rw [ContinuousMulEquiv.symm_apply_apply]
+  obtain ⟨σ, hσ⟩ := h αX
   let κ := (kbarHemi E).toRingEquiv
   have hκ : ∀ y, κ y = kbarHemi E y := fun _ => rfl
   refine ⟨(κ.trans σ).trans κ.symm, fun g z => κ.injective ?_⟩
   have h1 := hσ (e g) (κ z)
-  have h2 : ((e.symm.trans α).trans e) (e g) = e (α g) := by
-    simp only [ContinuousMulEquiv.trans_apply, ContinuousMulEquiv.symm_apply_apply]
-  rw [h2] at h1
+  rw [he] at h1
   simp only [RingEquiv.trans_apply, RingEquiv.symm_trans_apply, RingEquiv.symm_symm,
     RingEquiv.apply_symm_apply]
   rw [hκ, kbarHemi_piConstX, ← hκ, h1, hκ (piConstX _ g _), kbarHemi_piConstX, ← hκ,
@@ -260,7 +263,12 @@ theorem piToGX_kbarHemiEquiv (g : (Orbicurve.oncePunctured E).genuinePi1)
     apply (kbarHemi E).injective
     rw [kbarHemi_piConstX, AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
   rw [piToGX_apply]
-  simp only [kbarHemiEquiv, RingEquiv.trans_apply, RingEquiv.symm_apply_apply]
+  show kbarEquiv (Orbicurve.oncePunctured E) p (piConstX (Orbicurve.oncePunctured E) g
+      ((kbarEquiv (Orbicurve.oncePunctured E) p).symm
+        (kbarEquiv (Orbicurve.oncePunctured E) p ((kbarHemi E).symm u)))) =
+    kbarEquiv (Orbicurve.oncePunctured E) p ((kbarHemi E).symm
+      (piToGk (curveGaloisData k (transcendental_xN E)) (genuinePi1HemiXEquiv E g) u))
+  rw [RingEquiv.symm_apply_apply]
   exact congrArg (kbarEquiv (Orbicurve.oncePunctured E) p) h1
 
 /-- `kbarHemiEquiv` as a `ℚ`-algebra isomorphism. -/
@@ -284,9 +292,12 @@ theorem fieldLiftAlgOf_oncePunctured_of_nfConj
     FieldLiftAlgOf (piToGX (Orbicurve.oncePunctured E) p) := by
   intro α
   let e := genuinePi1HemiXEquiv E
-  have he : ∀ g, ((e.symm.trans α).trans e) (e g) = e (α g) := fun g => by
-    simp only [ContinuousMulEquiv.trans_apply, ContinuousMulEquiv.symm_apply_apply]
-  obtain ⟨σ, hσ⟩ := h ((e.symm.trans α).trans e) fun q => by
+  let αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
+      Pi (curveGaloisData k (transcendental_xN E)) := (e.symm.trans α).trans e
+  have he : ∀ g, αX (e g) = e (α g) := fun g => by
+    show e (α (e.symm (e g))) = e (α g)
+    rw [ContinuousMulEquiv.symm_apply_apply]
+  obtain ⟨σ, hσ⟩ := h αX fun q => by
     obtain ⟨g, rfl⟩ := e.surjective q
     rw [he, ← piConstX_eq_one_iff, ← piConstX_eq_one_iff]
     exact hΔ α g
