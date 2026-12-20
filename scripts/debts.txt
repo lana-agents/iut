@@ -104,6 +104,6 @@ AutNFConj	7	MR9	plain definition, the old body of the debt LocalNFConj; must not
 # reduction; FieldLiftEtAlg +3 are their conclusions and docstrings). Thm19/NFModelE.lean (the NF-model
 # Qbar(x, y) of E \ {O} over any char-0 field, proved, no debt) mentions LocalNFStageConj in a docstring.
 AutPreservesNFPoints	7	MR9	step (b), second half: a Delta-preserving automorphism of Pi_U of (E_0 \ {O})_k (k/Q_p finite) maps an NF-point decomposition group whose image is a point decomposition group to an NF-point decomposition group (Qbar-descent of the cover of [AbsTopII] Cor 3.8 (d); [AbsTopII] Cor 3.7 (a))
-LocalNFStageConj	10	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (strictly weaker)
+LocalNFStageConj	10	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain)
 AutPreservesNFPointsAt	5	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement)
 LocalNFStageConjAt	5	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)

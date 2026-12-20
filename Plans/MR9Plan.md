@@ -2439,7 +2439,7 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   independent parts: NF-points go to NF-points (step (b)), and, given that, the NF-stage reconstruction (Kummer classes of
   NF-functions, valuations at NF-points, cusp synchronisation, `RecTripleIso`, `nfConst_galois`) gives the conjugation on
   `\bar{ℚ}`. They are now two named debts, neither a restatement of `LocalNFConj` (the first is about
-  decomposition groups only, the second is `LocalNFConj` restricted, hence strictly weaker):
+  decomposition groups only, the second is `LocalNFConj` restricted, formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain; the hard part of step (c) moved into it, it did not shrink):
   * **`AutPreservesNFPoints p k E₀`**: a `Δ`-preserving `Φ ∈ Aut(Π_U)` of `(E₀ ∖ {O})_k` maps an NF-point decomposition
     group `D` to an NF-point decomposition group *if* `Φ(D)` is a point decomposition group. The proviso is the proved first
     half of (b) (`map_mem_ptDecomps_padic_aut`, from `hDGCp`), so the debt is exactly the `\bar{ℚ}`-descent of the image
