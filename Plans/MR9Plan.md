@@ -2397,3 +2397,14 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **Not discharged:** `FieldLiftEtAlg`, hence `FieldLift`, `PFixedLift`, `TauLift`. **Not attempted:** (b) NF-points to
   NF-points (`Φ(ptDecompsNF) = ptDecompsNF`; now stated on the same `Π_U` as `Π_v` via `exists_openEmbedding_piv_bcExt`),
   (c) `LocalNFConj`. Still open at `V^bad`: `TempAutExtends`, and `DeltaCharacteristicEt` itself.
+
+### Wave 6 track A (2026-12-20, in progress): `PivAutExtends` via the `K_v`-core `C_v`
+* **Route** ([AbsTopII] Cor 3.3, [CanLift] Prop 2.7, IUT I §3): `C_v = X_v/{±1}` is the `K_v`-core of `X̲_v`.
+  `M = π₁(C_v)` (iut's orbicurve `(E_v, 1, ⊥, ±)`) contains `π₁(X_v) ⊇ π₁(X̲_v)`. Apply
+  `HodgeTheater/ExtendAut.exists_extend` with `P = M` (so `hB` is trivial), `H = π₁(X̲_v)`, `pr : M → G_v`:
+  a `Δ`-preserving `α ∈ Aut(π₁(X̲_v))` extends to `β ∈ Aut(π₁(C_v))` preserving `Δ_{C_v}`, given
+  `SelfComm pr` (the self-commensuration of `π₁(C_v)` over `G_v`, allowing a twist by `g ∈ G_v`, so `α`
+  need not lie over the identity of `G_v`) and slimness of `π₁(C_v)`, `G_v`. Then `β` preserves
+  `π₁(X_v) = π₁(X̲_v)·Δ_{X_v}` because `Δ_{X_v}` is characteristic in `Δ_{C_v}` (unique torsion-free
+  index-2 subgroup of `(ℤ/2 * ℤ/2 * ℤ/2)^∧`).
+* Status: see the PR / final commit message of branch `wave6-pivautextends`.
