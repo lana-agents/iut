@@ -40,7 +40,7 @@ section Generic
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   {D : Pi1.Orbifold.GaloisData k t} [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
-  [CharZero Ω] [Fact (D.H ≤ D.HL)] [NumberField k] (N : NFModel D)
+  [CharZero Ω] [Fact (D.H ≤ D.HL)] [Fact (IsTorallyKummerFaithful k)] (N : NFModel D)
   (hkF : ∀ x : F D, IsAlgebraic k x → x ∈ Set.range (algebraMap k (F D)))
 
 attribute [local instance] isAlgClosed_algebraicClosure isFunctionField_fnf

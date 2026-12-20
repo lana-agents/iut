@@ -121,7 +121,7 @@ attribute [local instance] isAlgClosed_algebraicClosure isFunctionField_fnf
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   {D : Pi1.Orbifold.GaloisData k t} [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
-  [CharZero Ω] [Fact (D.H ≤ D.HL)] [NumberField k] (N : NFModel D)
+  [CharZero Ω] [Fact (D.H ≤ D.HL)] [Fact (IsTorallyKummerFaithful k)] (N : NFModel D)
   (hkF : ∀ x : F D, IsAlgebraic k x → x ∈ Set.range (algebraMap k (F D)))
 
 /-- **Distinct points of the reconstructed triple have distinct `U_x`** ([AbsTopIII] Thm 1.9 (e)):
@@ -130,7 +130,7 @@ the restrictions of the Kummer classes to the decomposition groups. -/
 theorem recTriple_U_injective : Function.Injective (recTriple N hkF).U :=
   (recIso N hkF).U_injective Uchida.ofFunctionField.U_injective
 
-omit [NumberField k] in
+omit [Fact (IsTorallyKummerFaithful k)] in
 include hkF in
 /-- **NF-stages on which `f` is a unit, with their points** (`exists_nfStage_units` with the extra
 conjunct of its proof): every nonzero NF-rational function `f` is a unit on an NF-stage whose field
