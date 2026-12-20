@@ -94,8 +94,12 @@ theorem kbarHemi_piConstX (x : (Orbicurve.oncePunctured E).genuinePi1)
         (kbarHemi E z) := by
   obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective x
   apply Subtype.ext
-  rw [coe_kbarHemi, genuinePi1HemiXEquiv]
-  erw [pi1Congr_mk, piToGk_mk, algebraMap_hToGk_apply]
+  rw [coe_kbarHemi]
+  change hemiOmegaEquiv E (h.1 (z : Genuine.Ω E)) =
+    algebraMap (algebraicClosure K (FFClosure (curveE E))) (FFClosure (curveE E))
+      (hToGk (curveGaloisData K (transcendental_xN E))
+        (restrictH (hemiGalEquiv E) (mem_Hgp_false_iff E) h) (kbarHemi E z))
+  rw [algebraMap_hToGk_apply]
   exact (hemiGalEquiv_apply' E h.1 z).symm
 
 /-- The geometric subgroups correspond: `piConstX x = 1` iff `piToGk` of its image is `1`. -/
