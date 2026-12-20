@@ -78,8 +78,8 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # `fieldLiftEtAlg_of_localNFConj_good` (v not in V^bad) via `deltaCharacteristicEt_of_deltaCharacteristic`,
 # and docstrings. The inline hDelta of `fieldLiftAlgOf_oncePunctured_of_nfConj` is not consumed.
 DeltaCharacteristicEt	11	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
-PivAutExtends	10	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
-LocalNFConj	12	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a number field, k/Q_p finite, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model); since wave 7 a conclusion of AutPreservesNFPoints + LocalNFStageConj (+ hDGCp), localNFConj_of_autPreservesNFPoints
+PivAutExtends	19	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
+LocalNFConj	14	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a number field, k/Q_p finite, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model); since wave 7 a conclusion of AutPreservesNFPoints + LocalNFStageConj (+ hDGCp), localNFConj_of_autPreservesNFPoints
 # Wave 6 track B (2026-12-20): step (b), first half (Thm19/DecompIsoPadicAut.lean,
 # PrimeStrip/LocalNFPoints.lean): Delta-preserving automorphisms of Pi_U over K_v (and of Pi_v, through
 # PivAutExtends) map NF-point decomposition groups to point decomposition groups. hDGCp +6,
@@ -107,3 +107,16 @@ AutPreservesNFPoints	7	MR9	step (b), second half: a Delta-preserving automorphis
 LocalNFStageConj	10	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain)
 AutPreservesNFPointsAt	5	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement)
 LocalNFStageConjAt	5	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)
+# Wave 6 track A (2026-12-20): PivAutExtends reduced (PrimeStrip/LocalCoreExtend.lean,
+# `pivAutExtends_of_core`; PrimeStrip/LocalCoverIndex.lean, `pivAutExtends_of_selfComm`) to the single
+# input below, via ExtendAut.exists_extend on pi_1(C_v), C_v = (E_v \ {O})/{+-1} (iut's orbicurve
+# (E_v, 1, bot, true)), an index count replacing the "unique torsion-free index-2 subgroup" argument, and
+# a case split on the slimness of pi_1(C_v) (if it is not slim, pi_1(E_v \ {O}) is self-commensurating).
+# PivAutExtends +9 there: conclusions of that reduction and docstrings, not consumers.
+# Proved there (no debt): the slimness of pi_1(E_v \ {O}) (through piXArith) and of Gal(Kbar_v/K_v)
+# (curves-jacobian isSlim_galoisGroup_padic), [pi_1(C_v) : pi_1(X_v)] = 2 (hemi_orbiIncl), and
+# `pivIndexOdd` ([pi_1(X_v) : pi_1(X_v-underline)] is odd; the definition PivIndexOdd is a theorem, so it
+# has no line here).
+PivCoreSelfComm	6	MR9/MR7	pi_1(C_v) is self-commensurating over G_v (ExtendAut.SelfComm; [AbsTopII] Cor 3.3 (i) at K_v; over number fields this is HemiCore.hemi_selfComm, from the rel-isom-DGC and [CanLift] Prop 2.7)
+# Merge of waves 6A and 7C (2026-12-20): PivAutExtends 17 (wave 6 A) + 2 (wave 7 C) = 19; LocalNFConj 12 -> 14
+# (main's docstring mentions of wave 6 A add 2 to the wave 7 C count); recounted all lines.
