@@ -559,6 +559,7 @@ import Iut.Reconstruction.Cusp.HemiGenuineTwist
 import Iut.Reconstruction.Cusp.HemiInvConj
 import Iut.Reconstruction.Cusp.HemiPiXChar
 import Iut.Reconstruction.Cusp.HemiSelfComm
+import Iut.Reconstruction.Cusp.HemiSelfCommGen
 import Iut.Reconstruction.Cusp.LineCuspGenerators
 import Iut.Reconstruction.Cusp.OutSemidirect
 import Iut.Reconstruction.Cusp.P1ThreeCuspStab
