@@ -484,6 +484,7 @@ import Iut.Multiradial.PrimeStrip.KummerLiftPf
 import Iut.Multiradial.PrimeStrip.KummerRigid
 import Iut.Multiradial.PrimeStrip.Local
 import Iut.Multiradial.PrimeStrip.LocalArithBridge
+import Iut.Multiradial.PrimeStrip.LocalOpenBridge
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
 import Iut.Multiradial.PrimeStrip.Mu
@@ -648,6 +649,7 @@ import Iut.Reconstruction.Thm19.LimCongr
 import Iut.Reconstruction.Thm19.LimEquiv
 import Iut.Reconstruction.Thm19.LimIso
 import Iut.Reconstruction.Thm19.LimOfG
+import Iut.Reconstruction.Thm19.LocalBcExt
 import Iut.Reconstruction.Thm19.MatchCusp
 import Iut.Reconstruction.Thm19.MatchPoint
 import Iut.Reconstruction.Thm19.NFAdditive

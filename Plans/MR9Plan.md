@@ -2368,3 +2368,32 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `Π_v = π₁(X̲_v)` (type `(1, ℓ-tors)`): a local self-commensuration of `π₁(C_v)` (as `piCmod_selfComm` +
   `ExtendAut.exists_extend` globally) or a Galois model / `HypCurve` of `X̲_v` itself (cj has only `E ∖ E[N]`,
   `hypCurveVN`). At `V^bad` also `TempAutExtends`.
+
+### Wave 5 (2026-12-20): step (a) completed up to `PivAutExtends`; reduction of `FieldLiftEtAlg`
+* **`localize` vs `bcExt` (proved).** `Thm19/LocalBcExt.lean`: `specSectionsIso`, **`exists_piEquiv_of_kIso`** (a
+  `KIso C₁ C₂` induces `Π_{U₁} ≃ₜ* Π_{U₂}`, `IsConjInduced` by `Spec Γ(U₁) ≅ Spec Γ(U₂)`, lying over conjugation by some
+  `c ∈ G_K`); `sectionsBcAlgEquiv` (`K ⊗_{K₀} Γ(E ∖ {O}) ≃ₐ[K] Γ(E_K ∖ {O})`, from `sectionsXEAlgEquiv` and
+  elliptic-curves' `baseChangeAlgEquiv`), **`kIsoBc`** (`hypCurveE (E.map (algebraMap K₀ K)) ≅ hypCurveXK K E`, through
+  `bcExtSpecIso`), **`exists_piEquiv_bc`**. `K₀` is a number field (as in cj's `hypCurveXK`).
+* **The open-subgroup bridge (proved).** `PrimeStrip/LocalOpenBridge.lean`: `piToOnce X : π₁(X) → π₁(E ∖ {O})`
+  (iut's `pi1MapC`) for `X = (E, ℓ, M, false)`, `M ⊆ E[ℓ]`: **`isOpenEmbedding_piToOnce`**, **`piConstX_piToOnce`**,
+  **`piToGX_piToOnce`**; `piToOnce_cond_Xv` (from `XKu_type`), `Xv_E` (`E_v = (E_K)_{K_v}`, `rfl`);
+  **`exists_openEmbedding_bcExt`** / **`exists_openEmbedding_piv_bcExt`**: `Π_v = π₁(X̲_v)` is an open subgroup of
+  `Π_U` of `hypCurveXK K_v E_K` (composite of `piToOnce`, `piXArith`, `exists_piEquiv_bc`) with `Δ_v` the preimage of
+  `ker pr`.
+* **The transfer (conditional).** `AutExtendsOnce X`, `LocalNFConj E` (definitions);
+  `fieldLiftAlgOf_of_autExtendsOnce`; at `v`: **`fieldLiftEtAlg_of_localNFConj`** (`DeltaCharacteristicEt D v`,
+  `PivAutExtends D v := AutExtendsOnce (Xv D v)`, `LocalNFConj (Xv D v).E` ⟹ `FieldLiftEtAlg D v`) and
+  `fieldLiftEtAlg_of_localNFConj_good` (`v ∉ V^bad`, with `DeltaCharacteristic D v` through
+  `deltaCharacteristicEt_of_deltaCharacteristic`; `piData_of_not_mem`). `LocalArithBridge.lean`:
+  `exists_qbar_compat_of_nfConj` (the per-automorphism form; `fieldLiftAlgOf_oncePunctured_of_nfConj`, with its inline
+  `hΔ`, is not consumed).
+* **New named debts** (`scripts/debts.txt`): `DeltaCharacteristicEt` ([AbsAnab] Lemma 1.3.8 for the profinite
+  `π₁(X̲_v)`; a consequence of `DeltaCharacteristic` at `v ∉ V^bad`), `PivAutExtends` (local `ExtendAut.exists_extend`:
+  `C_v = X_v/±` is the `K_v`-core of `X̲_v` ([CanLift] Prop 2.7), `π₁(C_v)` is self-commensurating over `G_v` ([AbsTopII]
+  Cor 3.3 (i), from the rel-isom-DGC over `K_v`, i.e. `hemi_selfComm` with `hDGCp` in place of `hDGC`), and the
+  extension to `π₁(C_v)` preserves `π₁(X_v) = π₁(X̲_v)·Δ_{X_v}` because `Δ_{X_v}` is the unique torsion-free index-`2`
+  subgroup of `Δ_{C_v} ≅ ℤ/2 * ℤ/2 * ℤ/2`), `LocalNFConj` (step (c)).
+* **Not discharged:** `FieldLiftEtAlg`, hence `FieldLift`, `PFixedLift`, `TauLift`. **Not attempted:** (b) NF-points to
+  NF-points (`Φ(ptDecompsNF) = ptDecompsNF`; now stated on the same `Π_U` as `Π_v` via `exists_openEmbedding_piv_bcExt`),
+  (c) `LocalNFConj`. Still open at `V^bad`: `TempAutExtends`, and `DeltaCharacteristicEt` itself.
