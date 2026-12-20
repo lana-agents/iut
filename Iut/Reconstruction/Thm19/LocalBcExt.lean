@@ -36,7 +36,8 @@ This file identifies them:
 -/
 
 open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.FiniteEtale Belyi
-  Belyi.Anabelian PreGaloisCategory CurvesJacobian CurvesJacobian.Cusp CurvesJacobian.LocAn HypCurve TensorProduct
+  Belyi.Anabelian PreGaloisCategory CurvesJacobian CurvesJacobian.Cusp CurvesJacobian.LocAn HypCurve
+  TensorProduct
 
 universe u
 
@@ -61,7 +62,7 @@ lemma specSectionsIso_sKU (f : KIso C₁ C₂) :
   simp only [specSectionsIso, Iso.trans_hom, Iso.symm_hom, Category.assoc]
   rw [isoSpec_hom_sKU C₂ hc₂, f.2, isoSpec_inv_toSpec C₁ hc₁]
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
+variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
 
 /-- **A `K`-isomorphism of hyperbolic curves induces `Π_{U₁} ≃ₜ* Π_{U₂}` over `G_K`** (up to
 conjugation by `c ∈ G_K`, from the change of base point): the isomorphism is induced by
@@ -125,25 +126,40 @@ abbrev bcSpecIso : (hypCurveXK K E).U.toScheme ≅
   bcExtSpecIso K (isAffineOpen_U (hypCurveX E) (compl_XE_nonempty E)).isoSpec
     (isoSpec_hom_sKU (hypCurveX E) (compl_XE_nonempty E))
 
+lemma specIsoOfRingEquiv_hom {R S : Type u} [CommRing R] [CommRing S] (a : R ≃+* S) :
+    (specIsoOfRingEquiv a).hom = Spec.map (CommRingCat.ofHom a.toRingHom) := rfl
+
+lemma bcSpecIso_inv_toSpec :
+    (bcSpecIso K E).inv ≫ (hypCurveXK K E).toSpec = strSpec K₀ K Γ(curveE E, XE E) := by
+  rw [Iso.inv_comp_eq]
+  exact (bcExtSpecIso_strSpec K _ _).symm
+
+lemma specMap_sectionsBcAlgEquiv_strSpec :
+    Spec.map (CommRingCat.ofHom (sectionsBcAlgEquiv K E).toRingEquiv.toRingHom) ≫
+        strSpec K₀ K Γ(curveE E, XE E) =
+      sKU (hypCurveE (E.map (algebraMap K₀ K))) := by
+  rw [strSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  congr 2
+  exact (sectionsBcAlgEquiv K E).toAlgHom.comp_algebraMap
+
+/-- The isomorphism `E_K ∖ {O} ≅ (E ∖ {O})_K` of schemes:
+`E_K ∖ {O} ≅ Spec Γ(E_K ∖ {O}) ≅ Spec (K ⊗_{K₀} Γ(E ∖ {O})) ≅ (E ∖ {O})_K`. -/
+def bcOpenIso : (hypCurveE (E.map (algebraMap K₀ K))).U.toScheme ≅ (hypCurveXK K E).U.toScheme :=
+  (isAffineOpen_U (hypCurveE (E.map (algebraMap K₀ K)))
+      (compl_XE_nonempty (E.map (algebraMap K₀ K)))).isoSpec ≪≫
+    specIsoOfRingEquiv (sectionsBcAlgEquiv K E).toRingEquiv ≪≫ (bcSpecIso K E).symm
+
+lemma bcOpenIso_toSpec :
+    (bcOpenIso K E).hom ≫ (hypCurveXK K E).toSpec =
+      (hypCurveE (E.map (algebraMap K₀ K))).toSpec := by
+  rw [bcOpenIso, Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, Category.assoc, Category.assoc,
+    bcSpecIso_inv_toSpec, specIsoOfRingEquiv_hom, specMap_sectionsBcAlgEquiv_strSpec]
+  exact isoSpec_hom_sKU (hypCurveE (E.map (algebraMap K₀ K)))
+    (compl_XE_nonempty (E.map (algebraMap K₀ K)))
+
 /-- **The `K`-isomorphism `E_K ∖ {O} ≅ (E ∖ {O})_K`**. -/
 def kIsoBc : KIso (hypCurveE (E.map (algebraMap K₀ K))) (hypCurveXK K E) :=
-  ⟨(isAffineOpen_U (hypCurveE (E.map (algebraMap K₀ K)))
-      (compl_XE_nonempty (E.map (algebraMap K₀ K)))).isoSpec ≪≫
-    specIsoOfRingEquiv (sectionsBcAlgEquiv K E).toRingEquiv ≪≫ (bcSpecIso K E).symm, by
-    have h1 : (bcSpecIso K E).inv ≫ (hypCurveXK K E).toSpec = strSpec K₀ K Γ(curveE E, XE E) := by
-      rw [Iso.inv_comp_eq]
-      exact (bcExtSpecIso_strSpec K _ _).symm
-    have h2 : Spec.map (CommRingCat.ofHom (sectionsBcAlgEquiv K E).toRingEquiv.toRingHom) ≫
-        strSpec K₀ K Γ(curveE E, XE E) =
-          sKU (hypCurveE (E.map (algebraMap K₀ K))) := by
-      rw [strSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-      congr 2
-      exact (sectionsBcAlgEquiv K E).toAlgHom.comp_algebraMap
-    simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc]
-    change _ ≫ Spec.map (CommRingCat.ofHom (sectionsBcAlgEquiv K E).toRingEquiv.toRingHom) ≫
-      (bcSpecIso K E).inv ≫ (hypCurveXK K E).toSpec = _
-    rw [h1, h2]
-    exact isoSpec_hom_sKU _ (compl_XE_nonempty (E.map (algebraMap K₀ K)))⟩
+  ⟨bcOpenIso K E, bcOpenIso_toSpec K E⟩
 
 variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
 
