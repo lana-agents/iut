@@ -2509,3 +2509,57 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `LocalNFConj` 7 → 14, `LocalNFConjAt` 4 → 5, `AutNFConj` 6 → 7 (conclusions, the weakening lemma, docstrings; two of
   the `LocalNFConj` mentions come from the review wording fix). `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`,
   `TauLift` remain.
+
+### Wave 8 (2026-12-20), track B: first pieces of the local NF-stage chain (`LocalNFStageConj` not discharged)
+* **Goal and outcome.** Discharge `LocalNFStageConj` (`PrimeStrip/LocalNFStage.lean`) by running the local NF-stage
+  `RecTripleIso` chain of [AbsTopIII] Thm 1.9 over `k/ℚ_p`, or reduce it to smaller named inputs. **Neither was
+  achieved: `LocalNFStageConj` is unchanged and no debt is added or discharged.** A survey of the global chain (89
+  `Thm19/` files reachable from `AutConj.lean`) shows that the local chain needs the generalisation of ~25 files
+  (lift data over NF-stages from `BelyiCuspSpecPadic`, the colimit over NF-stages, valuations, `U_x`,
+  `RecTripleIso`, constants on `\bar{ℚ}`); this wave proves three self-contained pieces of it, none of which is yet
+  consumed by a statement about `LocalNFStageConj`.
+* **Proved: the NF-Kummer test along NF-point preserving isomorphisms (`Thm19/NFTestTransport.lean`, new, generic).**
+  For Galois models `D`, `D'` over fields of characteristic `0` with NF-models `N`, `N'`:
+  `MapsNFDecomps N N' e` (`e : Π_U ≃ₜ* Π_{U'}` maps the image of the decomposition group of every NF-point
+  `x ∈ U(k_x)`, `[k_x : k] < ∞`, onto a conjugate of that of such an NF-point of `U'`; this is the form in which the
+  NF-point permutation premise of `LocalNFStageConj` will be used at the stages); `restrictTrivAt_h1Congr`,
+  `restrictNontrivAt_h1Congr`, **`isNFKummerTest_h1Congr`** (the test of [AbsTopIII] Prop 1.8 (i) is carried along
+  `h1Congr e χ`, via `restrictClosed_eq_one_iff` and `decompTriv_h1Congr_iff`), **`exists_pow_eq_kummer_h1Congr`**
+  (if `η ∈ P_U`, `h1Congr e χ η ∈ P_{U'}` and some positive multiple of `η` is the Kummer class of a nonconstant
+  NF-rational unit, so is some positive multiple of `h1Congr e χ η`; Prop 1.8 (i) on both sides over torally
+  Kummer-faithful fields). This is the generic, NF-point form of the global `LiftData.isNFKummerTest_S`
+  (`Thm19/KummerLift.lean`), which over number fields gets the NF-ness of the target points from `F_NF = F k̄`.
+* **Proved: the Jacobian inputs of the stages over `k/ℚ_p` (`Thm19/StagePadic.lean`, new).** `jacDivFree_padicExt'`,
+  `jacDivFree_padic_intermediate` (`⋂_N N · J(K) = 0` for `K` finite over a finite extension of `ℚ_p`),
+  `isKummerFaithfulJac_stage_curve_padic`, **`eta_eq_one_iff_principal_constExt_padic`** ([AbsTopIII] Prop 1.6 (ii)
+  for `U_K`, the input `hEta` of `h1Congr_mem_PU`), **`placeOfF_eq_of_range_decompToPi_le_conj_padic`**,
+  **`placeOfF_eq_of_ratSectionGk_conj_constExt_padic`** ([GalSect] Thm 1.3 (i) / [LocAn] Thm C for rational points of
+  `U`, `U_K`). These are the `p`-adic analogues of the number field statements `jacDivFree_numberField'`,
+  `isKummerFaithfulJac_stage_curve_numberField`, `eta_eq_one_iff_principal_constExt`,
+  `placeOfF_eq_of_range_decompToPi_le_conj`, `placeOfF_eq_of_ratSectionGk_conj_constExt` (class B of the survey).
+* **Generalised in place (no statement weakened): the generic sections of `RecOrd`, `TripleIso`, `RecPoints`,
+  `OrdMatch` (`Generic`), `RecTripleIso` (`Functorial`), `NFConstEquiv` (`Functorial`: `ord_ringEquivOfIso`) and
+  `GalEquiv` (`One`: `exists_resG_eq_of_ofG_eq`, `GStage.exists_fieldOf`, `kummerNF_eq_ofG_const`,
+  `ofG_stageConj_eq`)** now assume `[Fact (IsTorallyKummerFaithful k)]` instead of `[NumberField k]` (number fields
+  provide the instance, `fact_isTorallyKummerFaithful_numberField`; finite extensions of `ℚ_p` too,
+  `fact_isTorallyKummerFaithful_localField`). So the reconstruction of `ord_x` on triples, the injectivity of
+  `x ↦ U_x`, `kummerNF_ringEquivOfIso` and the Galois-conjugation engine `ofG_stageConj_eq` of `nfConst_galois` hold
+  over `K_v`.
+* **What the survey says remains for `LocalNFStageConj`** (in order; class labels as in the survey):
+  1. (A) instance plumbing of the lift-data files (`BelyiLift`, `StageLift`, `LimIso`, `LimEquiv`, `CuspDecomp`,
+     `PlaceConj`, `SyncStage*`, `ResStage`, …) from `[NumberField K]` to `[CharZero K] [IsSlimGk K Ω]` and the
+     torally Kummer-faithful `Fact`; `LiftData.nonempty` from `BelyiCuspSpecPadic` (d) for NF-opens
+     (`HasGaloisBelyiData`, cj `hasGaloisBelyiData_bcExt_numberField`);
+  2. (D) the colimit `GLim` restricted to NF-stages (`τ₀ ∈ F_NF`; `StageNF.lean` has `StageIdx.IsNF`, `nfModel`), and
+     the NF-ness of the target stage of a lift (the global proofs use `NFModel.mem_FNF_iff_numberField` at
+     `RecTripleIso` l.163/218, `ValCompat` l.104/145, `OrdCompat` l.185, `UCompat` l.220, `KummerLift` l.166): here
+     the NF-point permutation premise of `LocalNFStageConj` enters, through `MapsNFDecomps` and
+     `isNFKummerTest_h1Congr` of this wave; the Kummer root `b^{1/M}` in `mk_mem_kummerNFRange_of_pow` needs the
+     algebraic closedness of `F_NF` in `F k̄` (not formalised);
+  3. (C) constants on `\bar{ℚ}` instead of `k̄` (`constFnf`, `kbarRestrict`, `nfConst_galois`, `kbarQbar`) with
+     `nfModelE` in place of `nfModelNF`;
+  4. assembly: `NFConj` for the NF-point permuting `αX` (the statement of `LocalNFStageConj`).
+* **Debts:** none added, none discharged, no count changed (the new docstrings avoid the debt names).
+  `LocalNFStageConj`, `AutPreservesNFPoints` (and their instances at `v`), `FieldLiftEtAlg`, `FieldLift`,
+  `PFixedLift`, `TauLift` remain. Documentation nits of the #31 delta review fixed (debts.txt merge comment, stale
+  Wave 7 counts, duplicated ROADMAP phrase, blank line before "Wave 6 track A").

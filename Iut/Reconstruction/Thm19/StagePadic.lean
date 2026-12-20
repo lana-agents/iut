@@ -26,7 +26,8 @@ Jacobian, [AbsTopIII] Prop 1.6 (ii) for `U_K`) are `jacDivFree_numberField'`,
 * **`placeOfF_eq_of_range_decompToPi_le_conj_padic`**,
   **`placeOfF_eq_of_ratSectionGk_conj_constExt_padic`**: [GalSect] Thm 1.3 (i) / [LocAn] Thm C
   for rational points of `U` and of `U_K` (points are determined by the conjugacy classes of
-  their decomposition groups / sections), the input of the point matching of the Cor 3.8 lifts (`samePt_of_arithDecomp_conj`).
+  their decomposition groups / sections), the input of the point matching of the Cor 3.8 lifts
+  (`samePt_of_arithDecomp_conj`).
 -/
 
 open CategoryTheory AlgebraicGeometry Pi1 Pi1.Orbifold KummerTheory KummerTheory.Curve
