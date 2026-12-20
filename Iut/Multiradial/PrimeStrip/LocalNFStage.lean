@@ -28,8 +28,8 @@ property on `\bar{ℚ}` (`NFConj`). Mochizuki's proof ([AbsTopIII] Thm 1.9 over 
 This file separates the two parts into two named debts and proves the debt of step (c) from them.
 Neither is a restatement of it: the first is about decomposition groups only (no fields), the
 second is the debt of step (c) restricted to NF-point preserving automorphisms (formally weaker:
-implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`; it still contains the whole local NF-stage chain, i.e. the hard
-part of step (c) moved into it, it did not shrink):
+implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`; it still contains the whole
+local NF-stage chain, i.e. the hard part of step (c) moved into it, it did not shrink):
 
 * **`AutPreservesNFPoints p k E₀`** (named debt, part 1 minus what is proved): a `Δ`-preserving
   automorphism `Φ` of `Π_U` of `(E₀ ∖ {O})_k` maps the decomposition group `D` of an NF-point
