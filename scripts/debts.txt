@@ -131,3 +131,7 @@ LocalNFStageConjAt	7	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same
 # LocalCoreExtend 2, LocalCoverIndex 1, CoverIsoDGCGen 1, HemiSelfCommGen 1). Pass-throughs of the new
 # `fieldLiftEtAlg_of_autPreservesNFPoints_hj(_good)`: FieldLiftEtAlg +3, DeltaCharacteristic +1,
 # DeltaCharacteristicEt +1, AutPreservesNFPointsAt +2, LocalNFStageConjAt +2. No new named debt.
+# CanLift27ArithNonCM: an UNPROVED, statement-only pi1 hypothesis ([CanLift] Prop 2.7 input for the two non-CM
+# exceptional j), pre-existing since MR8. Needed for the j-condition `hj` of wave 8 track A
+# (`DStarCore.j_notMem_excJ`), hence `hj` for initial Theta-data rests on it. Removed by: pi1 (dependency).
+CanLift27ArithNonCM	4	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj

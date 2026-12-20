@@ -2532,12 +2532,13 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **At `v`.** `j_Xv_notMem` (`j(E_v) = j(E_F)`), **`pivCoreSelfComm_of_hDGCp`**: `PivCoreSelfComm D v` from `hDGCp` and
   `hj : ∀ c ∈ excJ, D.E.j ≠ c` (the IUT I Def 3.1 `j`-condition, an explicit hypothesis exactly as in MR8's
   `DStarCore.piCmod_selfComm` and `Theater/AutCK.lean`; `DStarCore.j_notMem_excJ` proves it from pi1's named statement
-  `CanLift27ArithNonCM`); **`pivAutExtends_of_hDGCp`**; `fieldLiftEtAlg_of_autPreservesNFPoints_hj(_good)`:
+  `CanLift27ArithNonCM`, which is an UNPROVED statement-only debt of the dependency pi1 (tracked in `scripts/debts.txt`), so
+  `hj` for initial Θ-data rests on an unproved pi1 statement); **`pivAutExtends_of_hDGCp`**; `fieldLiftEtAlg_of_autPreservesNFPoints_hj(_good)`:
   `FieldLiftEtAlg D v` from `DeltaCharacteristicEt` (resp. `DeltaCharacteristic`), `hDGCp`, `hj`,
   `AutPreservesNFPointsAt`, `LocalNFStageConjAt` (no `PivAutExtends`).
 * **Debts.** Discharged: `PivCoreSelfComm` (line removed; the definition stays as the statement proved by
   `pivCoreSelfComm_of_hDGCp`). `PivAutExtends` keeps its line because its consumers (wave 5–7 reductions) still take it as
-  a hypothesis, but it is now a conclusion of `hDGCp` + `hj`. No new named debt. Count increases are pass-throughs and
+  a hypothesis, but it is now a conclusion of `hDGCp` + `hj`. No new named debt (but `hj` rests on the unproved pi1 statement `CanLift27ArithNonCM`, now listed in `scripts/debts.txt`). Count increases are pass-throughs and
   generic hypotheses (`hDGC` in the generic files is the rel-isom-DGC over finite extensions of `K`, discharged at `v` by
   `hDGCp`): see `scripts/debts.txt`, "Wave 8 track A". `DeltaCharacteristicEt` at `V^bad`, `AutPreservesNFPoints`,
   `LocalNFStageConj`, `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
