@@ -117,6 +117,6 @@ LocalNFStageConjAt	5	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same
 # (curves-jacobian isSlim_galoisGroup_padic), [pi_1(C_v) : pi_1(X_v)] = 2 (hemi_orbiIncl), and
 # `pivIndexOdd` ([pi_1(X_v) : pi_1(X_v-underline)] is odd; the definition PivIndexOdd is a theorem, so it
 # has no line here).
-PivCoreSelfComm	6	MR9/MR7	pi_1(C_v) is self-commensurating over G_v (ExtendAut.SelfComm; [AbsTopII] Cor 3.3 (i) at K_v; over number fields this is HemiCore.hemi_selfComm, from the rel-isom-DGC and [CanLift] Prop 2.7)
+PivCoreSelfComm	6	MR9/MR7	pi_1(C_v) is self-commensurating over G_v (ExtendAut.SelfComm; [AbsTopII] Cor 3.3 (i) at K_v; over number fields this is HemiCore.hemi_selfComm, from the rel-isom-DGC and [CanLift] Prop 2.7); true only because j(E_v) = j(E_F) is not in excJ (C_v a K_v-core; DStarCore.j_notMem_excJ), must not be assumed for arbitrary E
 # Merge of waves 6A and 7C (2026-12-20): PivAutExtends 17 (wave 6 A) + 2 (wave 7 C) = 19; LocalNFConj 12 -> 14
 # (main's docstring mentions of wave 6 A add 2 to the wave 7 C count); recounted all lines.

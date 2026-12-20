@@ -528,7 +528,10 @@ variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModu
 `K_v`-core `C_v` of `X̲_v`; over number fields this is MR8's `HemiCore.hemi_selfComm` (from the
 existence half of the rel-isom-DGC and the core property [CanLift] Prop 2.7); over `K_v` it
 should follow in the same way from the rel-isom-DGC over finite extensions of `ℚ_p` ([LocAn]
-Thm A), once the cover machinery of `Cusp/CoverIsoDGC.lean` is available over `p`-adic fields. -/
+Thm A), once the cover machinery of `Cusp/CoverIsoDGC.lean` is available over `p`-adic fields.
+**It holds because `j(E_v) = j(E_F) ∉ excJ`** (so that `C_v` is a `K_v`-core; for initial Θ-data
+`DStarCore.j_notMem_excJ`, from `CanLift27ArithNonCM`); for an arbitrary elliptic curve `E` with
+exceptional `j` the statement can fail, so it must not be assumed for arbitrary `E`. -/
 def PivCoreSelfComm : Prop := HodgeTheater.ExtendAut.SelfComm (prCore (Xv D v).E)
 
 /-- **`[π₁(X_v) : π₁(X̲_v)]` is odd** (a definition, proved in `LocalCoverIndex.lean`,
