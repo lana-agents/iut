@@ -665,6 +665,7 @@ import Iut.Reconstruction.Thm19.NFEval
 import Iut.Reconstruction.Thm19.NFJInvariant
 import Iut.Reconstruction.Thm19.NFKummer
 import Iut.Reconstruction.Thm19.NFLimit
+import Iut.Reconstruction.Thm19.NFModelE
 import Iut.Reconstruction.Thm19.NFModelLine
 import Iut.Reconstruction.Thm19.NFPoints
 import Iut.Reconstruction.Thm19.NFShrink
