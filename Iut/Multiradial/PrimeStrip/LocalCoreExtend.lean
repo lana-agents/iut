@@ -8,6 +8,7 @@ import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.HodgeTheater.ExtendAut
 import Iut.Reconstruction.Cusp.HemiGenuine
 import CurvesJacobian.LocAn.PadicSlim
+import CurvesJacobian.Cusp.ArithmeticPadic
 
 /-!
 # `PivAutExtends` from the `K_v`-core `C_v = X_v / {±1}`
@@ -25,31 +26,39 @@ to the constants `piConstX` (`piConstX_piToCore`).
 
 **The extension** (`autExtendsOnce_of_core`, no new input). Suppose
 
-* `π₁(C)` is slim (`hslim`),
+* `π₁(E ∖ {O})` is slim (`hslimX`; over a field with slim `G_K`, e.g. `k / ℚ_p` finite, this is
+  `isSlim_oncePunctured`, through `piXArith`),
 * `Gal(k̄ / k)` is slim (`hG`; for `k / ℚ_p` finite this is curves-jacobian's
   `isSlim_galoisGroup_padic`, [AbsTopI] Thm 1.7 (ii)),
 * `π₁(C)` is self-commensurating over `Gal(k̄ / k)` (`hSC`, `ExtendAut.SelfComm`: two open
   injections of a compact group into `π₁(C)` lying over `Gal(k̄ / k)` up to conjugation by some
   `g` differ by an inner automorphism of `π₁(C)`; [AbsTopII] Cor 3.3 (i), the core property of
   `C`; over number fields this is MR8's `HemiCore.hemi_selfComm`),
-* the index `[π₁(E ∖ {O}) : π₁(X)]` is odd (`hodd`; geometrically it is the degree `ℓ` of
-  `X̲_v → X_v`).
+* the index `[π₁(E ∖ {O}) : π₁(X)]` is odd (`hodd`; for `X̲_v` this is `pivIndexOdd`,
+  `LocalCoverIndex.lean`).
 
 Then every automorphism `α` of `π₁(X)` preserving `Δ = ker piConstX` extends along `piToOnce` to
-a `Δ`-preserving automorphism of `π₁(E ∖ {O})` (`AutExtendsOnce X`). Proof:
-`HodgeTheater/ExtendAut.exists_extend` with `P = M = π₁(C)` and `H = π₁(X)` (the twist `g` in
-`SelfComm` is what allows `α` to act non-trivially on `Gal(k̄ / k)`) extends `α` to a
-`Δ`-preserving `β ∈ Aut(π₁(C))`. Then `β(π₁(E ∖ {O}))` is a subgroup of index `2` containing
-`β(π₁(X)) = π₁(X)`, which has odd index in `π₁(E ∖ {O})`; so it contains `π₁(E ∖ {O})`
-(`le_map_of_odd_relIndex`), and the same for `β⁻¹`. Hence `β` restricts to `π₁(E ∖ {O})`
-(`exists_restrict_of_maps_range`). This replaces the characterisation of `Δ_{X_v}` as the unique
-torsion-free index-`2` subgroup of `Δ_{C_v}` by an index count.
+a `Δ`-preserving automorphism of `π₁(E ∖ {O})` (`AutExtendsOnce X`). Proof, by cases:
 
-**At `v`** (`pivAutExtends_of_core`): `PivAutExtends D v` follows from `PivCoreSlim D v`
-(`π₁(C_v)` is slim) and `PivCoreSelfComm D v` (the self-commensuration of `π₁(C_v)` over `G_v`),
-the two named debts of `scripts/debts.txt`, and `PivIndexOdd D v` (`[π₁(X_v) : π₁(X̲_v)]` is odd),
-which is a theorem (`LocalCoverIndex.lean`, `pivIndexOdd`; there `pivAutExtends_of_core'`). The
-slimness of `Gal(\bar{K_v} / K_v)` is proved.
+* `π₁(C)` slim (`autExtendsOnce_of_core_of_isSlim`): `HodgeTheater/ExtendAut.exists_extend` with
+  `P = M = π₁(C)` and `H = π₁(X)` (`exists_extend_of_open`; the twist `g` in `SelfComm` is what
+  allows `α` to act non-trivially on `Gal(k̄ / k)`) extends `α` to a `Δ`-preserving
+  `β ∈ Aut(π₁(C))`. Then `β(π₁(E ∖ {O}))` is a subgroup of index `2` containing
+  `β(π₁(X)) = π₁(X)`, which has odd index in `π₁(E ∖ {O})`; so it contains `π₁(E ∖ {O})`
+  (`le_map_of_odd_relIndex`), and the same for `β⁻¹`. Hence `β` restricts to `π₁(E ∖ {O})`
+  (`exists_restrict_of_maps_range`). This replaces the characterisation of `Δ_{X_v}` as the
+  unique torsion-free index-`2` subgroup of `Δ_{C_v}` by an index count.
+* `π₁(C)` not slim: then some `z ∈ π₁(C) ∖ π₁(E ∖ {O})` centralises `π₁(E ∖ {O})`
+  (`exists_central_of_not_isSlim`, from the slimness of `π₁(E ∖ {O})`), so `π₁(E ∖ {O})` is
+  itself self-commensurating over `Gal(k̄ / k)` (`selfComm_once_of_not_isSlim`: replace `γ` by
+  `γ z`), and `exists_extend` applies to `π₁(E ∖ {O})` directly
+  (`autExtendsOnce_of_selfComm_once`).
+
+**At `v`** (`pivAutExtends_of_core`): `PivAutExtends D v` follows from `PivCoreSelfComm D v`
+(the self-commensuration of `π₁(C_v)` over `G_v`, the named debt of `scripts/debts.txt`) and
+`PivIndexOdd D v` (`[π₁(X_v) : π₁(X̲_v)]` is odd), which is a theorem (`LocalCoverIndex.lean`,
+`pivIndexOdd`; there `pivAutExtends_of_selfComm`). The slimness of `π₁(E_v ∖ {O})`
+(`isSlim_pivOnce`) and of `Gal(\bar{K_v} / K_v)` is proved.
 -/
 
 open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
@@ -90,6 +99,18 @@ theorem le_map_of_odd_relIndex {Y H : Subgroup M} (hY : Y.index = 2)
     · rw [h] at hodd'
       exact absurd hodd' (Nat.not_odd_iff_even.2 even_two)
   exact Subgroup.relIndex_eq_one.1 h1
+
+/-- A commutator identity: if `z` commutes with `b` and with `a b a⁻¹`, then `a⁻¹ (z a z⁻¹)`
+commutes with `b`. -/
+lemma comm_aux {z a b : M} (h1 : Commute z b) (h2 : Commute z (a * b * a⁻¹)) :
+    a⁻¹ * (z * a * z⁻¹) * b = b * (a⁻¹ * (z * a * z⁻¹)) := by
+  have h1' : z⁻¹ * b = b * z⁻¹ := h1.inv_left.eq
+  have h2' : z * (a * b * a⁻¹) = a * b * a⁻¹ * z := h2.eq
+  calc a⁻¹ * (z * a * z⁻¹) * b = a⁻¹ * z * a * (z⁻¹ * b) := by group
+    _ = a⁻¹ * z * a * (b * z⁻¹) := by rw [h1']
+    _ = a⁻¹ * (z * (a * b * a⁻¹)) * a * z⁻¹ := by group
+    _ = a⁻¹ * (a * b * a⁻¹ * z) * a * z⁻¹ := by rw [h2']
+    _ = b * (a⁻¹ * (z * a * z⁻¹)) := by group
 
 end GroupTheory
 
@@ -145,6 +166,70 @@ theorem exists_restrict_of_maps_range (j : Q →* M) (hj : IsOpenEmbedding j) (�
   exact ⟨⟨m, hca, hcb⟩, ha⟩
 
 end TopGroup
+
+/-! ### `ExtendAut.exists_extend` along an open embedding -/
+
+section ExtendOpen
+
+variable {Q M G : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q]
+  [Group M] [TopologicalSpace M] [IsTopologicalGroup M] [CompactSpace M] [T2Space M]
+  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+
+/-- **`ExtendAut.exists_extend` for an open embedding `j : Q ↪ M`**: if `M` and `G` are slim and
+`M` is self-commensurating over `pr : M ↠ G`, and `pr ∘ j` is still surjective, then every
+automorphism `α` of `Q` preserving `ker (pr ∘ j)` extends along `j` to an automorphism of `M`
+preserving `ker pr`. -/
+theorem exists_extend_of_open (j : Q →* M) (hj : IsOpenEmbedding j) (pr : M →ₜ* G)
+    (hM : IsSlim M) (hG : IsSlim G) (hpr : Function.Surjective pr)
+    (hsurj : ∀ m : M, ∃ q : Q, pr (j q) = pr m) (hSC : HodgeTheater.ExtendAut.SelfComm pr)
+    (α : Q ≃ₜ* Q) (hα : ∀ q, pr (j (α q)) = 1 ↔ pr (j q) = 1) :
+    ∃ β : M ≃ₜ* M, (∀ q, β (j q) = j (α q)) ∧ ∀ m, pr (β m) = 1 ↔ pr m = 1 := by
+  obtain ⟨θ, hθ⟩ := exists_rangeEquiv j hj
+  let a : j.range ≃ₜ* j.range := θ.symm.trans (α.trans θ)
+  have ha_θ : ∀ q, a (θ q) = θ (α q) := fun q => by
+    change θ (α (θ.symm (θ q))) = θ (α q)
+    rw [ContinuousMulEquiv.symm_apply_apply]
+  have hH : IsOpen ((j.range : Subgroup M) : Set M) := by
+    rw [MonoidHom.coe_range]
+    exact hj.isOpen_range
+  have hsurj' : ∀ ρ : M, ∃ x : j.range,
+      pr (ContinuousMonoidHom.id M (x : M)) = pr (ContinuousMonoidHom.id M ρ) := by
+    intro ρ
+    obtain ⟨q, hq⟩ := hsurj ρ
+    exact ⟨⟨j q, q, rfl⟩, hq⟩
+  have ha : ∀ h : j.range, pr (ContinuousMonoidHom.id M (a h : M)) = 1 ↔
+      pr (ContinuousMonoidHom.id M (h : M)) = 1 := by
+    intro h
+    obtain ⟨q, rfl⟩ := θ.surjective h
+    change pr ((a (θ q) : j.range) : M) = 1 ↔ pr ((θ q : j.range) : M) = 1
+    rw [ha_θ, hθ, hθ]
+    exact hα q
+  obtain ⟨β, hβH, hβΔ⟩ := HodgeTheater.ExtendAut.exists_extend
+    (ι := ContinuousMonoidHom.id M) (H := j.range) (pr := pr)
+    IsOpenEmbedding.id hM hG hpr (fun y _ _ => ⟨y, rfl⟩) hH hsurj' hSC a ha
+  refine ⟨β, fun q => ?_, hβΔ⟩
+  have e := hβH (θ q)
+  rw [ha_θ, hθ, hθ] at e
+  exact e
+
+end ExtendOpen
+
+/-- A topological group mapping to a slim group with open image and slim kernel is slim (as
+`HodgeTheater.isSlim_of_ker`). -/
+lemma isSlim_of_ker' {P G : Type*} [Group P] [TopologicalSpace P] [IsTopologicalGroup P]
+    [CompactSpace P] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    (p : P →ₜ* G) (hG : IsSlim G) (hp : IsOpen (Set.range p)) (hΔ : IsSlim (p : P →* G).ker) :
+    IsSlim P := by
+  intro U z hz
+  have h1 : p z = 1 := eq_one_of_commute_open₄ hG p hp U.isOpen
+    (fun u hu => by rw [← map_mul, ← map_mul, hz u hu])
+  have hΔU : IsOpen (((U : Subgroup P).subgroupOf (p : P →* G).ker :
+      Subgroup (p : P →* G).ker) : Set (p : P →* G).ker) :=
+    U.isOpen.preimage continuous_subtype_val
+  have := hΔ ⟨_, hΔU⟩ ⟨z, h1⟩ (by
+    rintro ⟨u, hu⟩ hu'
+    exact Subtype.ext (hz u hu'))
+  exact congrArg Subtype.val this
 
 /-! ### The core `C = [(E ∖ {O}) / {±1}]` -/
 
@@ -205,7 +290,121 @@ def prCore : (coreOrb E).genuinePi1 →ₜ* (kbar (coreOrb E) ≃ₐ[k] kbar (co
 
 lemma prCore_apply (y : (coreOrb E).genuinePi1) : prCore E y = piConstX (coreOrb E) y := rfl
 
+/-- **`π₁(E ∖ {O}) → Gal(k̄ / k)`** as a continuous homomorphism (`k̄` of `C`, which is that of
+`E ∖ {O}`). -/
+def prOnce : (Orbicurve.oncePunctured E).genuinePi1 →ₜ*
+    (kbar (coreOrb E) ≃ₐ[k] kbar (coreOrb E)) :=
+  ⟨piConstX (Orbicurve.oncePunctured E), continuous_piConstX (Orbicurve.oncePunctured E)⟩
+
+lemma prOnce_apply (y : (Orbicurve.oncePunctured E).genuinePi1) :
+    prOnce E y = piConstX (Orbicurve.oncePunctured E) y := rfl
+
+/-- **If `π₁(C)` is not slim**, then (as `π₁(E ∖ {O})` is slim) some `z ∈ π₁(C) ∖ π₁(E ∖ {O})`
+centralises `π₁(E ∖ {O})`: an element `z ≠ 1` centralising an open subgroup `U` is not in
+`π₁(E ∖ {O})`, and conjugation by `z` is an automorphism of the slim normal subgroup
+`π₁(E ∖ {O})` which is the identity on an open subgroup, hence the identity. -/
+theorem exists_central_of_not_isSlim (hslimX : IsSlim (Orbicurve.oncePunctured E).genuinePi1)
+    (hns : ¬ IsSlim (coreOrb E).genuinePi1) :
+    ∃ z : (coreOrb E).genuinePi1, z ∉ (piToCore E).range ∧
+      ∀ x, z * piToCore E x = piToCore E x * z := by
+  have hι := isOpenEmbedding_piToCore E
+  unfold IsSlim at hns
+  push_neg at hns
+  obtain ⟨U, z, hz, hz1⟩ := hns
+  let V0 := U.comap (piToCore E) hι.continuous
+  refine ⟨z, ?_, fun x => ?_⟩
+  · rintro ⟨p, rfl⟩
+    apply hz1
+    have hp : p = 1 := hslimX V0 p (fun u hu => hι.injective (by
+      have hu' : piToCore E u ∈ U := hu
+      rw [map_mul, map_mul]
+      exact hz _ hu'))
+    rw [hp, map_one]
+  · haveI : (piToCore E).range.Normal := Subgroup.normal_of_index_eq_two (index_range_piToCore E)
+    obtain ⟨y, hy⟩ := Subgroup.Normal.conj_mem ‹_› (piToCore E x) ⟨x, rfl⟩ z
+    let c : (Orbicurve.oncePunctured E).genuinePi1 →* (Orbicurve.oncePunctured E).genuinePi1 :=
+      (MulAut.conj x).toMonoidHom
+    have hc : Continuous c := by
+      change Continuous fun w => x * w * x⁻¹
+      exact (continuous_const.mul continuous_id).mul continuous_const
+    have hxy : x⁻¹ * y = 1 := hslimX (V0 ⊓ V0.comap c hc) (x⁻¹ * y) (fun w hw => by
+      obtain ⟨hw1, hw2⟩ := hw
+      have hw1' : piToCore E w ∈ U := hw1
+      have hw2' : piToCore E (x * w * x⁻¹) ∈ U := hw2
+      have h1 : Commute z (piToCore E w) := hz _ hw1'
+      have h2 : Commute z (piToCore E x * piToCore E w * (piToCore E x)⁻¹) := by
+        have e := hz _ hw2'
+        simp only [map_mul, map_inv] at e
+        exact e
+      apply hι.injective
+      simp only [map_mul, map_inv]
+      rw [hy]
+      exact comm_aux h1 h2)
+    have hyx : y = x := (inv_mul_eq_one.1 hxy).symm
+    rw [hyx] at hy
+    calc z * piToCore E x = z * piToCore E x * z⁻¹ * z := by group
+      _ = piToCore E x * z := by rw [← hy]
+
+/-- **If `π₁(C)` is not slim, `π₁(E ∖ {O})` is self-commensurating** (given that `π₁(C)` is): an
+element `γ ∈ π₁(C) ∖ π₁(E ∖ {O})` given by `SelfComm` for `π₁(C)` can be replaced by `γ z ∈
+π₁(E ∖ {O})`, with `z` as in `exists_central_of_not_isSlim`. -/
+theorem selfComm_once_of_not_isSlim (hslimX : IsSlim (Orbicurve.oncePunctured E).genuinePi1)
+    (hSC : HodgeTheater.ExtendAut.SelfComm (prCore E)) (hns : ¬ IsSlim (coreOrb E).genuinePi1) :
+    HodgeTheater.ExtendAut.SelfComm (prOnce E) := by
+  obtain ⟨z, hzY, hzc⟩ := exists_central_of_not_isSlim E hslimX hns
+  have hι := isOpenEmbedding_piToCore E
+  intro R _ _ _ _ f₁ f₂ hi₁ ho₁ hi₂ ho₂ g hg
+  let ιc : (Orbicurve.oncePunctured E).genuinePi1 →ₜ* (coreOrb E).genuinePi1 :=
+    ⟨piToCore E, hι.continuous⟩
+  have hrange : ∀ f : R →ₜ* (Orbicurve.oncePunctured E).genuinePi1, IsOpen (Set.range f) →
+      IsOpen (Set.range (ιc.comp f)) := fun f hf => by
+    change IsOpen (Set.range (piToCore E ∘ f))
+    rw [Set.range_comp]
+    exact hι.isOpenMap _ hf
+  obtain ⟨γ, hγ⟩ := hSC R (ιc.comp f₁) (ιc.comp f₂) (hι.injective.comp hi₁) (hrange f₁ ho₁)
+    (hι.injective.comp hi₂) (hrange f₂ ho₂) g (fun x => by
+      change prCore E (piToCore E (f₂ x)) = g * prCore E (piToCore E (f₁ x)) * g⁻¹
+      rw [prCore_apply, prCore_apply, piConstX_piToCore, piConstX_piToCore]
+      exact hg x)
+  have hγ' : ∀ x, piToCore E (f₂ x) = γ * piToCore E (f₁ x) * γ⁻¹ := hγ
+  by_cases hγY : γ ∈ (piToCore E).range
+  · obtain ⟨p, rfl⟩ := hγY
+    refine ⟨p, fun x => hι.injective ?_⟩
+    rw [map_mul, map_mul, map_inv]
+    exact hγ' x
+  · have hγz : γ * z ∈ (piToCore E).range :=
+      (Subgroup.mul_mem_iff_of_index_two (index_range_piToCore E)).2 (iff_of_false hγY hzY)
+    obtain ⟨p, hp⟩ := hγz
+    refine ⟨p, fun x => hι.injective ?_⟩
+    rw [map_mul, map_mul, map_inv, hp, hγ' x]
+    have hzx := hzc (f₁ x)
+    calc γ * piToCore E (f₁ x) * γ⁻¹ = γ * (piToCore E (f₁ x) * z) * z⁻¹ * γ⁻¹ := by group
+      _ = γ * (z * piToCore E (f₁ x)) * z⁻¹ * γ⁻¹ := by rw [hzx]
+      _ = γ * z * piToCore E (f₁ x) * (γ * z)⁻¹ := by group
+
 end Core
+
+/-! ### `π₁(E ∖ {O})` is slim over fields with slim `G_K` -/
+
+section SlimOnce
+
+variable {K : Type} [Field K] [CharZero K] (E : WeierstrassCurve K) [E.IsElliptic]
+  (Ω : Type) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
+  [IsSlimGk K Ω]
+
+/-- **`π₁(E ∖ {O})` is slim** if `G_K` is (through `piXArith`, the arithmetic `Π_U` of
+curves-jacobian's `arithmeticExt`, whose `Δ` and `G` are slim). -/
+theorem isSlim_oncePunctured : IsSlim (Orbicurve.oncePunctured E).genuinePi1 := by
+  have h : IsSlim (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).Pi :=
+    isSlim_of_ker' (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).pr
+      (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).slim_G
+      (by
+        rw [(arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).pr_surjective.range_eq]
+        exact isOpen_univ)
+      (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).slim_delta
+  exact IsSlim.of_continuousMulEquiv (piXArith E Ω).symm h
+
+end SlimOnce
 
 /-! ### The extension -/
 
@@ -220,11 +419,10 @@ lemma piConstX_piToCore_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
   rw [prCore_apply, piConstX_piToCore]
   exact piConstX_piToOnce hℓ hM hpm q
 
-/-- **Automorphisms of `π₁(X)` extend to `π₁(E ∖ {O})`, given the core `C`** (module docstring):
-from the slimness of `π₁(C)` and `Gal(k̄ / k)`, the self-commensuration of `π₁(C)` over
-`Gal(k̄ / k)` and the oddness of `[π₁(E ∖ {O}) : π₁(X)]`. -/
-theorem autExtendsOnce_of_core (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false)
-    (hslim : IsSlim (coreOrb X.E).genuinePi1)
+/-- **Case `π₁(C)` slim**: `ExtendAut.exists_extend` on `π₁(C)`, then the index count
+(`le_map_of_odd_relIndex`) shows that the extension preserves `π₁(E ∖ {O})`. -/
+theorem autExtendsOnce_of_core_of_isSlim (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
+    (hpm : X.pm = false) (hslim : IsSlim (coreOrb X.E).genuinePi1)
     (hG : IsSlim (kbar (coreOrb X.E) ≃ₐ[k] kbar (coreOrb X.E)))
     (hSC : HodgeTheater.ExtendAut.SelfComm (prCore X.E))
     (hodd : Odd (piToOnce X).range.index) : AutExtendsOnce X := by
@@ -234,40 +432,12 @@ theorem autExtendsOnce_of_core (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hp
     (isOpenEmbedding_piToCore X.E).comp (isOpenEmbedding_piToOnce hℓ hM hpm)
   have hjpr : ∀ q, prCore X.E (j q) = piConstX X q :=
     piConstX_piToCore_piToOnce hℓ hM hpm
-  -- `α` as an automorphism of the open subgroup `H = j(π₁(X))` of `π₁(C)`
-  obtain ⟨θ, hθ⟩ := exists_rangeEquiv j hj
-  let a : j.range ≃ₜ* j.range := θ.symm.trans (α.trans θ)
-  have ha_θ : ∀ q, a (θ q) = θ (α q) := fun q => by
-    change θ (α (θ.symm (θ q))) = θ (α q)
-    rw [ContinuousMulEquiv.symm_apply_apply]
-  have hH : IsOpen ((j.range : Subgroup (coreOrb X.E).genuinePi1) :
-      Set (coreOrb X.E).genuinePi1) := by
-    rw [MonoidHom.coe_range]
-    exact hj.isOpen_range
-  have hsurj : ∀ ρ : (coreOrb X.E).genuinePi1, ∃ x : j.range,
-      prCore X.E (ContinuousMonoidHom.id _ (x : (coreOrb X.E).genuinePi1)) =
-        prCore X.E (ContinuousMonoidHom.id _ ρ) := by
-    intro ρ
-    obtain ⟨q, hq⟩ := piConstX_surjective X (prCore X.E ρ)
-    exact ⟨⟨j q, q, rfl⟩, (hjpr q).trans hq⟩
-  have ha : ∀ h : j.range,
-      prCore X.E (ContinuousMonoidHom.id _ (a h : (coreOrb X.E).genuinePi1)) = 1 ↔
-        prCore X.E (ContinuousMonoidHom.id _ (h : (coreOrb X.E).genuinePi1)) = 1 := by
-    intro h
-    obtain ⟨q, rfl⟩ := θ.surjective h
-    change prCore X.E ((a (θ q) : j.range) : (coreOrb X.E).genuinePi1) = 1 ↔
-      prCore X.E ((θ q : j.range) : (coreOrb X.E).genuinePi1) = 1
-    rw [ha_θ, hθ, hθ, hjpr, hjpr]
-    exact hα q
-  obtain ⟨β, hβH, hβΔ⟩ := HodgeTheater.ExtendAut.exists_extend
-    (ι := ContinuousMonoidHom.id (coreOrb X.E).genuinePi1) (H := j.range) (pr := prCore X.E)
-    IsOpenEmbedding.id hslim hG (piConstX_surjective (coreOrb X.E)) (fun y _ _ => ⟨y, rfl⟩) hH
-    hsurj hSC a ha
-  -- `β` extends `α` on `j(π₁(X))`
-  have hβj : ∀ q, β (j q) = j (α q) := fun q => by
-    have e := hβH (θ q)
-    rw [ha_θ, hθ, hθ] at e
-    exact e
+  obtain ⟨β, hβj, hβΔ⟩ := exists_extend_of_open j hj (prCore X.E) hslim hG
+    (piConstX_surjective (coreOrb X.E))
+    (fun m => by
+      obtain ⟨q, hq⟩ := piConstX_surjective X (prCore X.E m)
+      exact ⟨q, (hjpr q).trans hq⟩)
+    hSC α (fun q => by rw [hjpr, hjpr]; exact hα q)
   have hβj' : ∀ q, β.symm (j q) = j (α.symm q) := fun q => by
     have e := hβj (α.symm q)
     rw [ContinuousMulEquiv.apply_symm_apply] at e
@@ -313,6 +483,40 @@ theorem autExtendsOnce_of_core (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hp
   · rw [← piConstX_piToCore, ← piConstX_piToCore, ← prCore_apply, ← prCore_apply, hβ']
     exact hβΔ (piToCore X.E g)
 
+/-- **Case `π₁(E ∖ {O})` self-commensurating**: `ExtendAut.exists_extend` on `π₁(E ∖ {O})`
+directly. -/
+theorem autExtendsOnce_of_selfComm_once (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
+    (hpm : X.pm = false) (hslimX : IsSlim (Orbicurve.oncePunctured X.E).genuinePi1)
+    (hG : IsSlim (kbar (coreOrb X.E) ≃ₐ[k] kbar (coreOrb X.E)))
+    (hSC : HodgeTheater.ExtendAut.SelfComm (prOnce X.E)) : AutExtendsOnce X := by
+  intro α hα
+  have hpr : ∀ q, prOnce X.E (piToOnce X q) = piConstX X q := fun q => by
+    rw [prOnce_apply]
+    exact piConstX_piToOnce hℓ hM hpm q
+  obtain ⟨β, hβj, hβΔ⟩ := exists_extend_of_open (piToOnce X)
+    (isOpenEmbedding_piToOnce hℓ hM hpm) (prOnce X.E) hslimX hG
+    (piConstX_surjective (Orbicurve.oncePunctured X.E))
+    (fun m => by
+      obtain ⟨q, hq⟩ := piConstX_surjective X (prOnce X.E m)
+      exact ⟨q, (hpr q).trans hq⟩)
+    hSC α (fun q => by rw [hpr, hpr]; exact hα q)
+  exact ⟨β, hβj, hβΔ⟩
+
+/-- **Automorphisms of `π₁(X)` extend to `π₁(E ∖ {O})`, given the core `C`** (module docstring):
+from the slimness of `π₁(E ∖ {O})` and `Gal(k̄ / k)`, the self-commensuration of `π₁(C)` over
+`Gal(k̄ / k)` and the oddness of `[π₁(E ∖ {O}) : π₁(X)]`. If `π₁(C)` is slim, extend to `π₁(C)` and
+restrict (`autExtendsOnce_of_core_of_isSlim`); otherwise `π₁(E ∖ {O})` is itself
+self-commensurating (`selfComm_once_of_not_isSlim`). -/
+theorem autExtendsOnce_of_core (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false)
+    (hslimX : IsSlim (Orbicurve.oncePunctured X.E).genuinePi1)
+    (hG : IsSlim (kbar (coreOrb X.E) ≃ₐ[k] kbar (coreOrb X.E)))
+    (hSC : HodgeTheater.ExtendAut.SelfComm (prCore X.E))
+    (hodd : Odd (piToOnce X).range.index) : AutExtendsOnce X := by
+  by_cases hslim : IsSlim (coreOrb X.E).genuinePi1
+  · exact autExtendsOnce_of_core_of_isSlim hℓ hM hpm hslim hG hSC hodd
+  · exact autExtendsOnce_of_selfComm_once hℓ hM hpm hslimX hG
+      (selfComm_once_of_not_isSlim X.E hslimX hSC hslim)
+
 end Extend
 
 /-! ### At `v` -/
@@ -320,12 +524,6 @@ end Extend
 section AtV
 
 variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E))
-
-/-- **`π₁(C_v)` is slim (named debt)**, `C_v = [(E_v ∖ {O}) / {±1}]`: as `π₁(C_K)` over number
-fields (`isSlim_piCmod`, from curves-jacobian's `isSlim_ker_hemiCorePr₄`: `Δ_C` is generated by
-involutions outside `Δ_X`, `HemiInvolutionGen`, which is stated over number fields only), with
-the slimness of `G_v` ([AbsTopI] Thm 1.7 (ii)). -/
-def PivCoreSlim : Prop := IsSlim (coreOrb (Xv D v).E).genuinePi1
 
 /-- **`π₁(C_v)` is self-commensurating over `G_v` (named debt)**: [AbsTopII] Cor 3.3 (i) for the
 `K_v`-core `C_v` of `X̲_v`; over number fields this is MR8's `HemiCore.hemi_selfComm` (from the
@@ -340,16 +538,27 @@ Galois model, `σ ↦ σ(Q_ℓ) − Q_ℓ` maps `Hgp E 1 ⊥ false / Hgp E ℓ M
 `E[ℓ]` is `K_v`-rational). -/
 def PivIndexOdd : Prop := Odd (piToOnce (Xv D v)).range.index
 
-/-- **`PivAutExtends` from the core `C_v`**: the slimness and self-commensuration of `π₁(C_v)`
-and the oddness of `[π₁(X_v) : π₁(X̲_v)]` (a theorem, `pivIndexOdd`) give `PivAutExtends D v` (the
-slimness of `Gal(\bar{K_v} / K_v)` is curves-jacobian's `isSlim_galoisGroup_padic`). -/
-theorem pivAutExtends_of_core (hslim : PivCoreSlim D v) (hSC : PivCoreSelfComm D v)
-    (hodd : PivIndexOdd D v) : PivAutExtends D v := by
+/-- **`π₁(E_v ∖ {O})` is slim** (`isSlim_oncePunctured`, with `G_{K_v}` slim). -/
+theorem isSlim_pivOnce : IsSlim (Orbicurve.oncePunctured (Xv D v).E).genuinePi1 := by
+  letI := padicAlg D v
+  haveI : FiniteDimensional ℚ_[pv D v] (Kv D v) :=
+    LocalConstruct.finite_padicAlgebra (p := pv D v) rfl
+  haveI : CharZero (AlgebraicClosure (Kv D v)) :=
+    charZero_of_injective_algebraMap (algebraMap (Kv D v) (AlgebraicClosure (Kv D v))).injective
+  haveI := isSlimGk_padic (pv D v) (K := Kv D v) (AlgebraicClosure (Kv D v))
+  exact isSlim_oncePunctured (Xv D v).E (AlgebraicClosure (Kv D v))
+
+/-- **`PivAutExtends` from the core `C_v`**: the self-commensuration of `π₁(C_v)` and the oddness
+of `[π₁(X_v) : π₁(X̲_v)]` (a theorem, `pivIndexOdd`) give `PivAutExtends D v` (the slimness of
+`π₁(E_v ∖ {O})` and of `Gal(\bar{K_v} / K_v)`, curves-jacobian's `isSlim_galoisGroup_padic`,
+are proved). -/
+theorem pivAutExtends_of_core (hSC : PivCoreSelfComm D v) (hodd : PivIndexOdd D v) :
+    PivAutExtends D v := by
   letI := padicAlg D v
   haveI : FiniteDimensional ℚ_[pv D v] (Kv D v) :=
     LocalConstruct.finite_padicAlgebra (p := pv D v) rfl
   obtain ⟨hℓ, hM, hpm⟩ := piToOnce_cond_Xv D v
-  exact autExtendsOnce_of_core hℓ hM hpm hslim
+  exact autExtendsOnce_of_core hℓ hM hpm (isSlim_pivOnce D v)
     (CurvesJacobian.LocAn.isSlim_galoisGroup_padic (pv D v) (Kv D v) _) hSC hodd
 
 end AtV
