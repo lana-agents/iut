@@ -17,7 +17,7 @@ over a finite extension `K` of `ℚ_p` (IUT's `K_v`), from curves-jacobian's
 
 * `BelyiCuspSpecPadic p Ω C hc`: the statement. As `BelyiCuspSpec` (the number field version,
   `BelyiSpec.lean`), but completeness (b) and Cor 3.8 existence (d) are stated for the nonempty
-  opens `U_X` that admit **Galois Belyi data** (`CurvesJacobian.Cusp.HasGaloisBelyiData`), and in
+  opens `U_X` that carry **Galois Belyi data** (`CurvesJacobian.Cusp.HasGaloisBelyiData`), and in
   (d) the second curve is over a finite extension of `ℚ_p`;
 * **`belyiCuspSpecPadic`**: it holds, given the rel-isom-DGC over all finite extensions of `ℚ_p`
   (`hDGCp`);
