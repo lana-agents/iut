@@ -58,6 +58,7 @@ lemma finite_torsionBy {F : Type*} [Field F] [CharZero F] (W : WeierstrassCurve 
   Affine.finite_torsion_of_intCast_ne_zero (W := W.toAffine) two_ne_zero
     (Nat.cast_ne_zero.2 hn.ne')
 
+omit [E.IsElliptic] in
 /-- **The `n`-torsion of `E(Ω)` is `k`-rational** if `E(k)[n]` has at least `n²` elements:
 `E(k)[n]` injects into `E(Ω)[n]`, which has at most `n²` elements. -/
 theorem exists_base_of_nsmul_eq_zero {n : ℕ} (hn : 0 < n)

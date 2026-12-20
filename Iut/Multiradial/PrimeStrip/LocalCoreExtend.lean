@@ -45,10 +45,11 @@ a `Δ`-preserving automorphism of `π₁(E ∖ {O})` (`AutExtendsOnce X`). Proof
 (`exists_restrict_of_maps_range`). This replaces the characterisation of `Δ_{X_v}` as the unique
 torsion-free index-`2` subgroup of `Δ_{C_v}` by an index count.
 
-**At `v`** (`pivAutExtends_of_core`): `PivAutExtends D v` follows from three named inputs (all in
-`scripts/debts.txt`): `PivCoreSlim D v` (`π₁(C_v)` is slim), `PivCoreSelfComm D v` (the
-self-commensuration of `π₁(C_v)` over `G_v`) and `PivIndexOdd D v`
-(`[π₁(X_v) : π₁(X̲_v)]` is odd). The slimness of `Gal(\bar{K_v} / K_v)` is proved.
+**At `v`** (`pivAutExtends_of_core`): `PivAutExtends D v` follows from `PivCoreSlim D v`
+(`π₁(C_v)` is slim) and `PivCoreSelfComm D v` (the self-commensuration of `π₁(C_v)` over `G_v`),
+the two named debts of `scripts/debts.txt`, and `PivIndexOdd D v` (`[π₁(X_v) : π₁(X̲_v)]` is odd),
+which is a theorem (`LocalCoverIndex.lean`, `pivIndexOdd`; there `pivAutExtends_of_core'`). The
+slimness of `Gal(\bar{K_v} / K_v)` is proved.
 -/
 
 open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
@@ -333,14 +334,15 @@ should follow in the same way from the rel-isom-DGC over finite extensions of `�
 Thm A), once the cover machinery of `Cusp/CoverIsoDGC.lean` is available over `p`-adic fields. -/
 def PivCoreSelfComm : Prop := HodgeTheater.ExtendAut.SelfComm (prCore (Xv D v).E)
 
-/-- **`[π₁(X_v) : π₁(X̲_v)]` is odd (named debt)**: the cover `X̲_v → X_v` of type `(1, ℓ-tors)` has
-degree `ℓ`, an odd prime (in the Galois model: `Hgp E 1 ⊥ false / Hgp E ℓ M false` embeds into
-`E[ℓ] / M ≅ ℤ/ℓ`, as `E[ℓ]` is `K_v`-rational). -/
+/-- **`[π₁(X_v) : π₁(X̲_v)]` is odd** (a definition, proved in `LocalCoverIndex.lean`,
+`pivIndexOdd`): the cover `X̲_v → X_v` of type `(1, ℓ-tors)` has degree a power of `ℓ` (in the
+Galois model, `σ ↦ σ(Q_ℓ) − Q_ℓ` maps `Hgp E 1 ⊥ false / Hgp E ℓ M false` into `E[ℓ] / M`, as
+`E[ℓ]` is `K_v`-rational). -/
 def PivIndexOdd : Prop := Odd (piToOnce (Xv D v)).range.index
 
 /-- **`PivAutExtends` from the core `C_v`**: the slimness and self-commensuration of `π₁(C_v)`
-and the oddness of `[π₁(X_v) : π₁(X̲_v)]` give `PivAutExtends D v` (the slimness of
-`Gal(\bar{K_v} / K_v)` is curves-jacobian's `isSlim_galoisGroup_padic`). -/
+and the oddness of `[π₁(X_v) : π₁(X̲_v)]` (a theorem, `pivIndexOdd`) give `PivAutExtends D v` (the
+slimness of `Gal(\bar{K_v} / K_v)` is curves-jacobian's `isSlim_galoisGroup_padic`). -/
 theorem pivAutExtends_of_core (hslim : PivCoreSlim D v) (hSC : PivCoreSelfComm D v)
     (hodd : PivIndexOdd D v) : PivAutExtends D v := by
   letI := padicAlg D v
