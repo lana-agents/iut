@@ -22,7 +22,11 @@ Jacobian, [AbsTopIII] Prop 1.6 (ii) for `U_K`) are `jacDivFree_numberField'`,
   finite extension of `ℚ_p` with a rational point is Kummer-faithful for its Jacobian;
 * **`eta_eq_one_iff_principal_constExt_padic`**: [AbsTopIII] Prop 1.6 (ii) for `U_K`, `K` finite
   over `k`, the input `hEta` of `h1Congr_mem_PU` (`P_V` along stage isomorphisms) at the local
-  stages.
+  stages;
+* **`placeOfF_eq_of_range_decompToPi_le_conj_padic`**,
+  **`placeOfF_eq_of_ratSectionGk_conj_constExt_padic`**: [GalSect] Thm 1.3 (i) / [LocAn] Thm C for rational points of `U` and of `U_K` (points are
+  determined by the conjugacy classes of their decomposition groups / sections), the input of
+  the point matching of the Cor 3.8 lifts (`samePt_of_arithDecomp_conj`).
 -/
 
 open CategoryTheory AlgebraicGeometry Pi1 Pi1.Orbifold KummerTheory KummerTheory.Curve
@@ -104,6 +108,58 @@ theorem eta_eq_one_iff_principal_constExt_padic [CharZero (FFClosure X)]
     (fun N _ => weilDual_bijective_of_tr φ (kbarConstExt K) hφ
       (weilPairing_nondegenerate_baseChange k hτ))
     (fun N _ => finite_picTorsion_of_tr φ (kbarConstExt K) hφ N) f hf
+
+set_option synthInstance.maxHeartbeats 400000 in
+-- `Inv` on the quotient group `Π_U` is found slowly
+include σ hσ p in
+/-- **[GalSect] Thm 1.3 (i) for rational points of `U` over a finite extension of `ℚ_p`** (the
+analogue of `placeOfF_eq_of_range_decompToPi_le_conj`): if the decomposition group `D_y` of
+`y ∈ U(k)` lies in a conjugate `γ D_x γ⁻¹` of that of `x ∈ U(k)`, then `x = y`. -/
+theorem placeOfF_eq_of_range_decompToPi_le_conj_padic (hg : CurvesJacobian.curveGenus k X ≠ 0)
+    {x y : RatPoint (curveGaloisData k hτ)} (hx : coordT τ ∈ x.A) (hy : coordT τ ∈ y.A)
+    (γ : Pi (curveGaloisData k hτ))
+    (h : ∀ d ∈ (decompToPi (curveGaloisData k hτ) y.A).range,
+      ∃ d' ∈ (decompToPi (curveGaloisData k hτ) x.A).range, d = γ * d' * γ⁻¹) :
+    placeOfF x = placeOfF y := by
+  obtain ⟨δ, hδ, hconj⟩ := exists_conj_of_forall_exists'
+    (piToGk (curveGaloisData k hτ)) (ratSectionGk x rfl hx) (ratSectionGk y rfl hy)
+    (piToGk_ratSectionGk x hx) (piToGk_ratSectionGk y hy) γ (fun g ↦ by
+      obtain ⟨d', hd', he⟩ := h _ (ratSectionGk_mem_range y hy g)
+      obtain ⟨g', rfl⟩ := exists_ratSectionGk_eq x hx hd'
+      exact ⟨g', he⟩)
+  exact placeOfF_eq_of_ratSectionGk_conj_curve k hτ σ hσ (jacDivFree_padic X σ hσ p)
+    (genus_baseChange_ne_zero_of_curveGenus k hτ hg) rfl hx hy hδ hconj
+
+set_option synthInstance.maxHeartbeats 400000 in
+-- `Inv` on the quotient group `Π_{U_K}` is found slowly
+include σ hσ p in
+/-- **[LocAn] Thm C (profinite) for rational points of `U_K`**, `K` finite over a finite
+extension `k` of `ℚ_p` (the analogue of `placeOfF_eq_of_ratSectionGk_conj_constExt`): rational
+points of `U_K` with `Δ_{U_K}`-conjugate sections of `Π_{U_K} → G_K` are equal. -/
+theorem placeOfF_eq_of_ratSectionGk_conj_constExt_padic [CharZero (FFClosure X)]
+    (K : IntermediateField k (FFClosure X)) [FiniteDimensional k K]
+    (hg : CurvesJacobian.curveGenus k X ≠ 0)
+    {x y : RatPoint (constExt K (curveGaloisData k hτ))} (hx : coordT τ ∈ x.A)
+    (hy : coordT τ ∈ y.A) {δ : Pi (constExt K (curveGaloisData k hτ))}
+    (hδ : δ ∈ (piToGk (constExt K (curveGaloisData k hτ))).ker)
+    (h : ∀ g, ratSectionGk y (constExt_HL_eq_curve k hτ K) hy g =
+      δ * ratSectionGk x (constExt_HL_eq_curve k hτ K) hx g * δ⁻¹) :
+    placeOfF x = placeOfF y := by
+  set φ := fBcConstExt (curveGaloisData k hτ) K
+  have hφ := fBcConstExt_tr k hτ K
+  refine placeOfF_eq_of_ratSectionGk_conj
+    (isKummerFaithfulJac_constExt K
+      (isDivFreeOver_curve k hτ σ hσ K (jacDivFree_padic_intermediate k σ hσ p K)))
+    (exists_nsmul_eq_of_tr φ (kbarConstExt K) hφ fun N hN y hy => by
+      obtain ⟨w, hw⟩ := exists_nsmul_eq_jacPsi k hτ σ hσ hN.ne' ⟨y, hy⟩
+      exact ⟨w, congrArg Subtype.val hw⟩)
+    (fun N _ => weilDual_bijective_of_tr φ (kbarConstExt K) hφ
+      (weilPairing_nondegenerate_baseChange k hτ))
+    (fun N _ => finite_picTorsion_of_tr φ (kbarConstExt K) hφ N)
+    (by
+      rw [← genus_eq_of_tr φ (kbarConstExt K) hφ]
+      exact genus_baseChange_ne_zero_of_curveGenus k hτ hg)
+    (constExt_HL_eq_curve k hτ K) hx hy hδ h
 
 end Curve
 
