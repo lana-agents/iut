@@ -78,5 +78,14 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # `fieldLiftEtAlg_of_localNFConj_good` (v not in V^bad) via `deltaCharacteristicEt_of_deltaCharacteristic`,
 # and docstrings. The inline hDelta of `fieldLiftAlgOf_oncePunctured_of_nfConj` is not consumed.
 DeltaCharacteristicEt	9	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
-PivAutExtends	7	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
+PivAutExtends	12	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
 LocalNFConj	10	MR9	local [AbsTopIII] Thm 1.9 (e) for E_v \ {O}, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model)
+# Wave 6 track A (2026-12-20): PivAutExtends reduced (PrimeStrip/LocalCoreExtend.lean,
+# `pivAutExtends_of_core`) to the three inputs below, via ExtendAut.exists_extend on pi_1(C_v),
+# C_v = (E_v \ {O})/{+-1} (iut's orbicurve (E_v, 1, bot, true)), and an index count replacing the
+# "unique torsion-free index-2 subgroup" argument. PivAutExtends +5 there: the conclusion of that
+# reduction and docstrings, not consumers. The slimness of Gal(Kbar_v/K_v) is proved
+# (curves-jacobian isSlim_galoisGroup_padic); [pi_1(C_v) : pi_1(X_v)] = 2 is proved (hemi_orbiIncl).
+PivCoreSlim	3	MR9/MR13	pi_1(C_v) is slim (as isSlim_piCmod over number fields; cj's HemiInvolutionGen is stated over number fields only)
+PivCoreSelfComm	3	MR9/MR7	pi_1(C_v) is self-commensurating over G_v (ExtendAut.SelfComm; [AbsTopII] Cor 3.3 (i) at K_v; over number fields this is HemiCore.hemi_selfComm, from the rel-isom-DGC and [CanLift] Prop 2.7)
+PivIndexOdd	3	MR9	[pi_1(X_v) : pi_1(X_v-underline)] is odd (the cover of type (1, l-tors) has degree l, an odd prime)
