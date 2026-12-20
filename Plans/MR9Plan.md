@@ -2433,3 +2433,8 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   (the consumers `map_mem_ptDecomps_padic_aut`, `exists_aut_bcExt_ptDecomps`, `exists_aut_piU_ptDecomps`), `LocalNFConj`
   10 → 8 is **not a reduction**: it is a move of the two consumers `fieldLiftEtAlg_of_localNFConj(_good)` to the alias
   `LocalNFConjAt` (same debt at `K_v`, `E_K`), now tracked in `debts.txt` together with `AutNFConj`. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
+
+### Wave 7 (2026-12-20), track C: step (c), `LocalNFConj` — in progress
+* Plan: mirror `exists_conj_of_aut` (`Thm19/AutConj.lean`) at `K/ℚ_p` finite; isolate the missing `\bar{ℚ}`-descent
+  input (NF-points to NF-points) as a named debt and prove what is provable of the local `RecTripleIso` chain.
+* Status: skeleton only; nothing proved yet in this wave.
