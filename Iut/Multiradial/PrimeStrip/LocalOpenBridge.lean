@@ -43,10 +43,12 @@ level-`ℓ` cover `X̲_v = Xv D v` of type `(1, ℓ-tors)`.
   **`fieldLiftEtAlg_of_localNFConj`**: these three inputs give `FieldLiftEtAlg D v`.
   `fieldLiftEtAlg_of_localNFConj_good` is the case `v ∉ V^bad`, with `DeltaCharacteristic D v`.
 
-**Not done here:** the identification of `hypCurveE (E.map f)` over `K_v` (iut's `localize`) with
-curves-jacobian's base change `(hypCurveX E).bcExt K_v` (`hypCurveXK`, on which the NF-points
-`ptDecompsNF` are stated). Steps (b) and (c) of the plan (NF-points to NF-points; `LocalNFConj`
-itself) are not attempted. `PivAutExtends` and `DeltaCharacteristicEt` are open inputs.
+* **`exists_openEmbedding_piv_bcExt`**: with `Thm19/LocalBcExt.lean` (iut's `localize` is
+  curves-jacobian's `bcExt`), `Π_v` is an open subgroup of `Π_U` of `hypCurveXK K_v E_K` (on which
+  the NF-points `ptDecompsNF` are stated), with `Δ_v` the preimage of `ker pr`.
+
+**Not done here:** steps (b) and (c) of the plan (NF-points to NF-points; `LocalNFConj` itself).
+`PivAutExtends` and `DeltaCharacteristicEt` are open inputs. No debt is discharged.
 -/
 
 open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
