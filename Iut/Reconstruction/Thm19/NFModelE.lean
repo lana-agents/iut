@@ -114,6 +114,8 @@ theorem adjoin_pair_eq_top_of_finrank {L : Type*} [Field L] [Algebra κ L] {x y 
     rintro ⟨c, hc⟩
     have hc' : (c : L) = y := hc
     exact hy (hc' ▸ c.2)
+  haveI : Module.Free κ⟮x⟯ κ⟮x⟯⟮y⟯ := Module.Free.of_divisionRing _ _
+  haveI : Module.Free κ⟮x⟯⟮y⟯ L := Module.Free.of_divisionRing _ _
   have hmul := Module.finrank_mul_finrank κ⟮x⟯ κ⟮x⟯⟮y⟯ L
   rw [h2] at hmul
   have hd : finrank κ⟮x⟯ κ⟮x⟯⟮y⟯ ∣ 2 := ⟨_, hmul.symm⟩
@@ -421,7 +423,8 @@ theorem linearDisjoint_fnfE (hE : AlgCoeffs E) :
   have hP : P = 0 := by
     rw [hQ, zero_mul, add_zero] at hPQ
     exact hPQ
-  have hcoef : ∀ (w : FFClosure (curveE E) → FFClosure (curveE E)) (hw : ∀ j, w j ∈ qbarX E),
+  have hcoef : ∀ (w : Module.Basis.ofVectorSpaceIndex (algebraicClosure ℚ (FFClosure (curveE E)))
+      (kbarNF k (FFClosure (curveE E))) → FFClosure (curveE E)) (hw : ∀ j, w j ∈ qbarX E),
       ∑ j ∈ s, w j * (b j : FFClosure (curveE E)) = 0 → w i = 0 := by
     intro w hw hsum
     have h := linearIndependent_iff'.1 hA s (fun j => ⟨w j, hw j⟩) (by

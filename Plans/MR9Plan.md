@@ -2434,7 +2434,47 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   10 → 8 is **not a reduction**: it is a move of the two consumers `fieldLiftEtAlg_of_localNFConj(_good)` to the alias
   `LocalNFConjAt` (same debt at `K_v`, `E_K`), now tracked in `debts.txt` together with `AutNFConj`. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
 
-### Wave 7 (2026-12-20), track C: step (c), `LocalNFConj` — in progress
-* Plan: mirror `exists_conj_of_aut` (`Thm19/AutConj.lean`) at `K/ℚ_p` finite; isolate the missing `\bar{ℚ}`-descent
-  input (NF-points to NF-points) as a named debt and prove what is provable of the local `RecTripleIso` chain.
-* Status: skeleton only; nothing proved yet in this wave.
+### Wave 7 (2026-12-20), track C: step (c) reduced to the `\bar{ℚ}`-descent and the NF-stage chain; local NF-model
+* **Reduction of `LocalNFConj` (proved, `PrimeStrip/LocalNFStage.lean`).** [AbsTopIII] Thm 1.9 over `k/ℚ_p` has two
+  independent parts: NF-points go to NF-points (step (b)), and, given that, the NF-stage reconstruction (Kummer classes of
+  NF-functions, valuations at NF-points, cusp synchronisation, `RecTripleIso`, `nfConst_galois`) gives the conjugation on
+  `\bar{ℚ}`. They are now two named debts, each strictly weaker than `LocalNFConj`:
+  * **`AutPreservesNFPoints p k E₀`**: a `Δ`-preserving `Φ ∈ Aut(Π_U)` of `(E₀ ∖ {O})_k` maps an NF-point decomposition
+    group `D` to an NF-point decomposition group *if* `Φ(D)` is a point decomposition group. The proviso is the proved first
+    half of (b) (`map_mem_ptDecomps_padic_aut`, from `hDGCp`), so the debt is exactly the `\bar{ℚ}`-descent of the image
+    point (the open `U_{X₂}` of Cor 3.8 (d) is defined over a number field). It says nothing about fields or `NFConj`.
+  * **`LocalNFStageConj p k E₀`**: `NFConj αX` for the `Δ`-preserving automorphisms `αX` of the Galois model which, for
+    every `Δ`-matching identification `Ψ` of the Galois model with `Π_U` (one exists, `exists_galoisModelBridge`, so the
+    premise is not vacuous), permute the NF-point decomposition groups (`D ∈ NF ↔ Ψ⁻¹αXΨ(D) ∈ NF`). It is `LocalNFConj`
+    restricted to NF-point preserving automorphisms (`localNFStageConj_of_localNFConj`), and does not imply `LocalNFConj`
+    without the first debt.
+  * **`localNFConj_of_autPreservesNFPoints`**: `hDGCp`, `E₀[2]` rational, `AutPreservesNFPoints`, `LocalNFStageConj` ⟹
+    `LocalNFConj` (`Φ = Ψ⁻¹αXΨ` and `Φ⁻¹` are `Δ`-preserving; first half of (b) + the descent debt give both inclusions).
+    At `v`: `AutPreservesNFPointsAt D v`, `LocalNFStageConjAt D v` (instances, own debt lines),
+    `localNFConjAt_of_autPreservesNFPoints` (`E_K[2]` rational: `splits_Ψ₂Sq_XKu`), and
+    **`fieldLiftEtAlg_of_autPreservesNFPoints(_good)`**: `FieldLiftEtAlg D v` from `DeltaCharacteristicEt` (resp.
+    `DeltaCharacteristic`), `PivAutExtends`, `hDGCp`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`.
+* **The local NF-model (proved, `Thm19/NFModelE.lean`).** First input of the local NF-stage chain: for `E` over any `k` of
+  characteristic `0` with algebraic Weierstrass coefficients (`AlgCoeffs E`; `algCoeffs_map` for `E = (E₀)_k`), the
+  NF-model **`nfModelE`** (`NFModel` of `curveGaloisData k (transcendental_xN E)`) with `F_NF = \bar{ℚ}(x, y)`
+  (`fnfE`: the `u + v y`, `u, v ∈ \bar{ℚ}(x)`), i.e. [AbsTopIII] Def. 1.7 (i) for `(E₀ ∖ {O})_k`; `nfModelEMap`.
+  Ingredients: `not_mem_adjoin_of_weq` (`y ∉ κ(x)` for a Weierstrass pair, parity of degrees), `linearDisjoint_fnfE`
+  (`\bar{ℚ}(x, y)` and `k̄` linearly disjoint over `\bar{ℚ}`), `adjoin_xFk_yFk_eq_top` (`F k̄ = k̄(x, y)`, from the generic
+  `finrank_F_xFk`). With it the generic `recTriple (nfModelE E hE) hkF` (`RecFunctionField.lean`, torally
+  Kummer-faithful `k`) is the reconstructed NF-triple of `(E₀ ∖ {O})_{K_v}`.
+* **Not proved:** `AutPreservesNFPoints` (needs `\bar{ℚ}`-descent of covers of `ℙ¹ ∖ {0, 1, ∞}` and finiteness of `Isom`
+  schemes, absent from the dependencies) and `LocalNFStageConj`: the local `RecTripleIso` chain (the Thm19 files
+  `LimIso`/`LimEquiv` (`LiftData`, `h1LimCycloEquiv` from `Φ`), `ValCompat`, `UCompat`, `RecTripleIso`, `GalEquiv`,
+  `NFConstEquiv`) over `k/ℚ_p` with the NF-model `nfModelE` in place of `nfModelNF`. Its number-field uses are
+  (survey of this wave): `BelyiCuspSpec` (d) quantifying over number-field targets (local: `BelyiCuspSpecPadic`),
+  `NumberField.isTorallyKummerFaithful` / `jacDivFree_numberField` (local versions exist), `cycNoExponent_numberField`,
+  `isSlim_Gk` (local versions exist), and genuinely `k̄ = \bar{ℚ}` (`mem_FNF_iff_numberField`, `constFnf`, `kbarRestrict`,
+  "an algebraic element of `F` is a constant"), which locally must be replaced by NF-points/NF-constants.
+* **Debts:** none discharged. Added: `AutPreservesNFPoints`, `LocalNFStageConj` and their instances at `v`
+  `AutPreservesNFPointsAt`, `LocalNFStageConjAt`. `LocalNFConj` (and `LocalNFConjAt`) is no longer an input of the
+  chain to `FieldLiftEtAlg`: it is the conclusion of `localNFConj_of_autPreservesNFPoints`; the old consumers
+  `fieldLiftEtAlg_of_localNFConj(_good)` remain as intermediate steps. Pass-through count increases (consumers at `v`
+  and the generic reduction): `hDGCp` 23 → 31, `DeltaCharacteristic` 35 → 36, `DeltaCharacteristicEt` 10 → 11,
+  `PivAutExtends` 8 → 10, `FieldLiftEtAlg` 9 → 12 (conclusions), `LocalNFConj` 7 → 12, `LocalNFConjAt` 4 → 5,
+  `AutNFConj` 6 → 7 (conclusions, the weakening lemma, docstrings). `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`,
+  `TauLift` remain.
