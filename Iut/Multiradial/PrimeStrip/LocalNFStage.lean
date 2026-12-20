@@ -137,20 +137,13 @@ theorem exists_galoisModelBridge (Ω : Type) [Field Ω] [Algebra k Ω] [IsAlgClo
         piToGk (curveGaloisData k (transcendental_xN (E₀.map (algebraMap K₀ k)))) q = 1 := by
   obtain ⟨Ψ₁, hΨ₁⟩ := exists_piEquiv_once_bcExt E₀ Ω (E₀.map (algebraMap K₀ k)) rfl
   refine ⟨(genuinePi1HemiXEquiv (E₀.map (algebraMap K₀ k))).symm.trans Ψ₁, fun q => ?_⟩
-  rw [ContinuousMulEquiv.trans_apply, hΨ₁, piConstX_eq_one_iff,
-    ContinuousMulEquiv.apply_symm_apply]
-
-/-- `(D.map Φ).map Φ⁻¹ = D`. -/
-lemma map_map_symm_aut {G : Type} [Group G] [TopologicalSpace G] (Φ : G ≃ₜ* G) (D : Subgroup G) :
-    (D.map Φ.toMulEquiv.toMonoidHom).map Φ.symm.toMulEquiv.toMonoidHom = D := by
-  rw [Subgroup.map_map]
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    change Φ.symm (Φ y) ∈ D
-    rwa [ContinuousMulEquiv.symm_apply_apply]
-  · intro hx
-    exact ⟨x, hx, ContinuousMulEquiv.symm_apply_apply Φ x⟩
+  have h1 := hΨ₁ ((genuinePi1HemiXEquiv (E₀.map (algebraMap K₀ k))).symm q)
+  have h2 := piConstX_eq_one_iff (E₀.map (algebraMap K₀ k))
+    ((genuinePi1HemiXEquiv (E₀.map (algebraMap K₀ k))).symm q)
+  exact h1.trans (h2.trans (iff_of_eq (congrArg (· = 1)
+    (congrArg (piToGk (curveGaloisData k (transcendental_xN (E₀.map (algebraMap K₀ k)))))
+      (ContinuousMulEquiv.apply_symm_apply (genuinePi1HemiXEquiv (E₀.map (algebraMap K₀ k)))
+        q)))))
 
 /-- **Step (c) from the two debts**: the `\bar{ℚ}`-descent of the image points
 (`AutPreservesNFPoints`) and the local NF-stage reconstruction (`LocalNFStageConj`), with the
@@ -188,7 +181,16 @@ theorem localNFConj_of_autPreservesNFPoints
     exact (hΦΔ y).symm
   refine ⟨fun h => ?_, fwd Φ hΦΔ D⟩
   have h' := fwd Φ.symm hΦΔ' (D.map Φ.toMulEquiv.toMonoidHom) h
-  rwa [map_map_symm_aut] at h'
+  have e : (D.map Φ.toMulEquiv.toMonoidHom).map Φ.symm.toMulEquiv.toMonoidHom = D := by
+    rw [Subgroup.map_map]
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      change Φ.symm (Φ y) ∈ D
+      rwa [ContinuousMulEquiv.symm_apply_apply]
+    · intro hx
+      exact ⟨x, hx, ContinuousMulEquiv.symm_apply_apply Φ x⟩
+  rwa [e] at h'
 
 end Generic
 
