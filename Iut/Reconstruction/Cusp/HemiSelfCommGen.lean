@@ -232,6 +232,8 @@ theorem hemi_selfCommG_one
     rw [h, h', mul_inv_rev]
     group
 
+set_option maxHeartbeats 1600000 in
+-- unifying the twisted maps with `hemi_selfCommG_one` unfolds `hemiPrK` and `hemiPiXEmbG`
 include Ω' in
 /-- **[AbsTopII] Cor. 3.3 (i) over `K`, the core property of `Π_C`**: `Π_C` is
 self-commensurating over `Gal(k̄ / K)` — every two open injections `R ↪ Π_C` of a compact group
@@ -314,7 +316,8 @@ theorem hemi_selfCommG
     apply (hemiGkEquivG E Ω').injective
     rw [← hemiPrK_eq E Ω', ← hemiPrK_eq E Ω']
     change hemiPrK E (t⁻¹ * f₂ x * t) = hemiPrK E (f₁ x)
-    rw [map_mul, map_mul, map_inv, ht, hg x]
+    rw [map_mul (hemiPrK E) (t⁻¹ * f₂ x) t, map_mul (hemiPrK E) t⁻¹ (f₂ x),
+      map_inv (hemiPrK E) t, ht, hg x]
     group
   obtain ⟨γ, hγ⟩ := hemi_selfCommG_one E Ω' hDGC hj P' f₁' f₂' (hi₁.comp Subtype.val_injective)
     ho₁' (hc_inj.comp (hi₂.comp Subtype.val_injective)) ho₂' hr₁' hr₂' hpr
