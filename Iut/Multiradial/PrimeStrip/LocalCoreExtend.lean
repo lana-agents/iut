@@ -55,7 +55,8 @@ a `Δ`-preserving automorphism of `π₁(E ∖ {O})` (`AutExtendsOnce X`). Proof
   (`autExtendsOnce_of_selfComm_once`).
 
 **At `v`** (`pivAutExtends_of_core`): `PivAutExtends D v` follows from `PivCoreSelfComm D v`
-(the self-commensuration of `π₁(C_v)` over `G_v`, the named debt of `scripts/debts.txt`) and
+(the self-commensuration of `π₁(C_v)` over `G_v`, proved from `hDGCp` and `j(E_F) ∉ excJ` in
+`LocalCoreSelfComm.lean`) and
 `PivIndexOdd D v` (`[π₁(X_v) : π₁(X̲_v)]` is odd), which is a theorem (`LocalCoverIndex.lean`,
 `pivIndexOdd`; there `pivAutExtends_of_selfComm`). The slimness of `π₁(E_v ∖ {O})`
 (`isSlim_pivOnce`) and of `Gal(\bar{K_v} / K_v)` is proved.
@@ -524,12 +525,11 @@ section AtV
 
 variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E))
 
-/-- **`π₁(C_v)` is self-commensurating over `G_v` (named debt)**: [AbsTopII] Cor 3.3 (i) for the
-`K_v`-core `C_v` of `X̲_v`; over number fields this is MR8's `HemiCore.hemi_selfComm` (from the
-existence half of the rel-isom-DGC and the core property [CanLift] Prop 2.7); over `K_v` it
-should follow in the same way from the rel-isom-DGC over finite extensions of `ℚ_p` ([LocAn]
-Thm A), once the cover machinery of `Cusp/CoverIsoDGC.lean` is available over `p`-adic fields.
-**It holds because `j(E_v) = j(E_F) ∉ excJ`** (so that `C_v` is a `K_v`-core; for initial Θ-data
+/-- **`π₁(C_v)` is self-commensurating over `G_v`**: [AbsTopII] Cor 3.3 (i) for the `K_v`-core
+`C_v` of `X̲_v`; over number fields this is MR8's `HemiCore.hemi_selfComm`. **Proved** (wave 8,
+`PrimeStrip/LocalCoreSelfComm.lean`, `pivCoreSelfComm_of_hDGCp`) from the rel-isom-DGC over
+finite extensions of `ℚ_p` (`hDGCp`, [LocAn] Thm A) and `j(E_F) ∉ excJ`. **It holds because
+`j(E_v) = j(E_F) ∉ excJ`** (so that `C_v` is a `K_v`-core; for initial Θ-data
 `DStarCore.j_notMem_excJ`, from `CanLift27ArithNonCM`); for an arbitrary elliptic curve `E` with
 exceptional `j` the statement can fail, so it must not be assumed for arbitrary `E`. -/
 def PivCoreSelfComm : Prop := HodgeTheater.ExtendAut.SelfComm (prCore (Xv D v).E)
