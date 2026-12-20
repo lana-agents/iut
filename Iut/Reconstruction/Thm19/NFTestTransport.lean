@@ -18,8 +18,8 @@ decomposition group of one NF-point and nontrivially to that of another
 isomorphism of Galois models which maps the decomposition groups of NF-points to (conjugates of)
 decomposition groups of NF-points carries this test along, and with it the Kummer classes of the
 NF-rational functions (up to positive multiples). This is the point where the NF-point
-permutation hypothesis of the local NF-stage debt (`PrimeStrip/LocalNFStage.lean`,
-`LocalNFStageConj`) enters the local reconstruction. Here, generically for Galois models `D`,
+permutation hypothesis of the local NF-stage debt of `PrimeStrip/LocalNFStage.lean` enters
+the local reconstruction. Here, generically for Galois models `D`,
 `D'` over fields of characteristic `0` with NF-models `N`, `N'`:
 
 * `MapsNFDecomps N N' e`: `e : Π_U ≃ₜ* Π_{U'}` maps the image of the decomposition group of every
