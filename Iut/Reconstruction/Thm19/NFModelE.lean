@@ -94,6 +94,34 @@ theorem not_mem_adjoin_of_weq {x y : Ω} (hx : Transcendental κ x) (a₁ a₂ a
   rw [natDegree_pow, natDegree_mul hg0 (pow_ne_zero 2 hs0), natDegree_pow, hg3] at hdeg
   omega
 
+omit [CharZero κ] in
+/-- An algebra map sends `κ(x)` into `κ(f x)`. -/
+lemma mem_adjoin_of_algHom {L M : Type*} [Field L] [Field M] [Algebra κ L] [Algebra κ M]
+    (f : L →ₐ[κ] M) {x y : L} (hy : y ∈ κ⟮x⟯) : f y ∈ κ⟮f x⟯ := by
+  have hle : κ⟮x⟯ ≤ (κ⟮f x⟯).comap f := by
+    rw [IntermediateField.adjoin_simple_le_iff]
+    exact IntermediateField.mem_adjoin_simple_self κ (f x)
+  exact hle hy
+
+omit [CharZero κ] in
+/-- **`L = κ(x, y)` if `[L : κ(x)] = 2` and `y ∉ κ(x)`.** -/
+theorem adjoin_pair_eq_top_of_finrank {L : Type*} [Field L] [Algebra κ L] {x y : L}
+    (h2 : finrank κ⟮x⟯ L = 2) (hy : y ∉ κ⟮x⟯) : κ⟮x, y⟯ = ⊤ := by
+  haveI : FiniteDimensional κ⟮x⟯ L := Module.finite_of_finrank_pos (by omega)
+  have hM1 : finrank κ⟮x⟯ κ⟮x⟯⟮y⟯ ≠ 1 := by
+    rw [Ne, IntermediateField.finrank_eq_one_iff, IntermediateField.adjoin_simple_eq_bot_iff,
+      IntermediateField.mem_bot]
+    rintro ⟨c, hc⟩
+    have hc' : (c : L) = y := hc
+    exact hy (hc' ▸ c.2)
+  have hmul := Module.finrank_mul_finrank κ⟮x⟯ κ⟮x⟯⟮y⟯ L
+  rw [h2] at hmul
+  have hd : finrank κ⟮x⟯ κ⟮x⟯⟮y⟯ ∣ 2 := ⟨_, hmul.symm⟩
+  have hM2 : finrank κ⟮x⟯ κ⟮x⟯⟮y⟯ = 2 := ((Nat.dvd_prime Nat.prime_two).1 hd).resolve_left hM1
+  have hM : κ⟮x⟯⟮y⟯ = ⊤ := IntermediateField.eq_of_le_of_finrank_eq le_top
+    (by rw [hM2, IntermediateField.finrank_top', h2])
+  rw [← IntermediateField.adjoin_simple_adjoin_simple, hM, IntermediateField.restrictScalars_top]
+
 end NotMem
 
 /-! ### `[F k̄ : k̄(x)] = 2` over any field of characteristic zero -/
@@ -189,37 +217,23 @@ theorem yE_not_mem_adjoin : yOm E ∉ (kbar k (FFClosure (curveE E)))⟮xOm E⟯
   simp only [← IsScalarTower.algebraMap_apply]
   exact weq_xE_yE E
 
+/-- **`y ∉ k̄(x)` inside `F k̄`.** -/
+theorem yFk_not_mem_adjoin : yFk E ∉ (kbar k (FFClosure (curveE E)))⟮xFk E⟯ := fun hy => by
+  have h := mem_adjoin_of_algHom (IsScalarTower.toAlgHom (kbar k (FFClosure (curveE E)))
+    (F (Kummer.baseChange (curveGaloisData k (transcendental_xN E)))) (FFClosure (curveE E))) hy
+  have e1 : IsScalarTower.toAlgHom (kbar k (FFClosure (curveE E)))
+      (F (Kummer.baseChange (curveGaloisData k (transcendental_xN E)))) (FFClosure (curveE E))
+        (xFk E) = xOm E := rfl
+  have e2 : IsScalarTower.toAlgHom (kbar k (FFClosure (curveE E)))
+      (F (Kummer.baseChange (curveGaloisData k (transcendental_xN E)))) (FFClosure (curveE E))
+        (yFk E) = yOm E := rfl
+  rw [e1, e2] at h
+  exact yE_not_mem_adjoin E h
+
 /-- **`F k̄ = k̄(x, y)`**: `y ∉ k̄(x)` and `[F k̄ : k̄(x)] = 2`. -/
 theorem adjoin_xFk_yFk_eq_top :
-    IntermediateField.adjoin (kbar k (FFClosure (curveE E))) {xFk E, yFk E} = ⊤ := by
-  set κ := kbar k (FFClosure (curveE E))
-  set F' := F (Kummer.baseChange (curveGaloisData k (transcendental_xN E)))
-  have h2 : finrank κ⟮xFk E⟯ F' = 2 := finrank_F_xFk E
-  haveI : FiniteDimensional κ⟮xFk E⟯ F' := Module.finite_of_finrank_eq_succ h2
-  -- `y ∉ k̄(x)` inside `F k̄`
-  have hyL : yFk E ∉ κ⟮xFk E⟯ := by
-    intro hy
-    apply yE_not_mem_adjoin E
-    let f : F' →ₐ[κ] FFClosure (curveE E) := F'.val.restrictScalars κ
-    have hle : κ⟮xFk E⟯ ≤ (κ⟮xOm E⟯).comap f := by
-      rw [IntermediateField.adjoin_simple_le_iff]
-      exact IntermediateField.mem_adjoin_simple_self κ (xOm E)
-    exact hle hy
-  have hM : κ⟮xFk E⟯⟮yFk E⟯ = ⊤ := by
-    have hM1 : finrank κ⟮xFk E⟯ κ⟮xFk E⟯⟮yFk E⟯ ≠ 1 := by
-      rw [Ne, IntermediateField.finrank_eq_one_iff, IntermediateField.adjoin_simple_eq_bot_iff,
-        IntermediateField.mem_bot]
-      rintro ⟨c, hc⟩
-      have hc' : (c : F') = yFk E := hc
-      exact hyL (hc' ▸ c.2)
-    have hmul := Module.finrank_mul_finrank κ⟮xFk E⟯ κ⟮xFk E⟯⟮yFk E⟯ F'
-    rw [h2] at hmul
-    have hd : finrank κ⟮xFk E⟯ κ⟮xFk E⟯⟮yFk E⟯ ∣ 2 := ⟨_, hmul.symm⟩
-    have hM2 : finrank κ⟮xFk E⟯ κ⟮xFk E⟯⟮yFk E⟯ = 2 :=
-      ((Nat.dvd_prime Nat.prime_two).1 hd).resolve_left hM1
-    exact IntermediateField.eq_of_le_of_finrank_eq le_top
-      (by rw [hM2, IntermediateField.finrank_top', h2])
-  rw [← IntermediateField.adjoin_simple_adjoin_simple, hM, IntermediateField.restrictScalars_top]
+    IntermediateField.adjoin (kbar k (FFClosure (curveE E))) {xFk E, yFk E} = ⊤ :=
+  adjoin_pair_eq_top_of_finrank (finrank_F_xFk E) (yFk_not_mem_adjoin E)
 
 /-! ### The NF-portion `\bar{ℚ}(x, y)` -/
 
@@ -239,8 +253,9 @@ variable {E}
 lemma algebraMap_mem_qbarX {c : k} (hc : IsAlgebraic ℚ c) :
     algebraMap k (FFClosure (curveE E)) c ∈ qbarX E :=
   (qbarX E).algebraMap_mem
-    ⟨algebraMap k (FFClosure (curveE E)) c,
-      mem_algebraicClosure_iff.2 (hc.algHom (algebraMap k (FFClosure (curveE E))).toRatAlgHom)⟩
+    (⟨algebraMap k (FFClosure (curveE E)) c,
+      mem_algebraicClosure_iff.2 (hc.algHom (algebraMap k (FFClosure (curveE E))).toRatAlgHom)⟩ :
+        algebraicClosure ℚ (FFClosure (curveE E)))
 
 variable (E)
 
@@ -253,8 +268,9 @@ lemma qbarX_le {m : FFClosure (curveE E)} (hm : m ∈ qbarX E) :
       (Set.range (algebraMap (algebraicClosure ℚ (FFClosure (curveE E))) _) ∪ {xOm E}) := hm
   refine (Subfield.closure_le (t := ((kbar k (FFClosure (curveE E)))⟮xOm E⟯).toSubfield)).2 ?_ hm'
   rintro w (⟨z, rfl⟩ | rfl)
-  · exact IntermediateField.algebraMap_mem _
-      ⟨(z : FFClosure (curveE E)), mem_kbar_of_isAlgebraic (mem_algebraicClosure_iff.1 z.2)⟩
+  · exact IntermediateField.algebraMap_mem ((kbar k (FFClosure (curveE E)))⟮xOm E⟯)
+      (⟨(z : FFClosure (curveE E)), mem_kbar_of_isAlgebraic (mem_algebraicClosure_iff.1 z.2)⟩ :
+        kbar k (FFClosure (curveE E)))
   · exact IntermediateField.mem_adjoin_simple_self _ _
 
 lemma yE_not_mem_qbarX : yOm E ∉ qbarX E := fun h => yE_not_mem_adjoin E (qbarX_le E h)
@@ -354,7 +370,9 @@ lemma yE_mem_fnfE (hE : AlgCoeffs E) : yOm E ∈ fnfE hE :=
 
 lemma algebraic_mem_fnfE (hE : AlgCoeffs E) (z : FFClosure (curveE E)) (hz : IsAlgebraic ℚ z) :
     z ∈ fnfE hE :=
-  ⟨z, (qbarX E).algebraMap_mem ⟨z, mem_algebraicClosure_iff.2 hz⟩, 0, zero_mem _, by ring⟩
+  ⟨z, (qbarX E).algebraMap_mem
+    (⟨z, mem_algebraicClosure_iff.2 hz⟩ : algebraicClosure ℚ (FFClosure (curveE E))), 0,
+    zero_mem _, by ring⟩
 
 /-- **`\bar{ℚ}(x, y)` and `k̄` are linearly disjoint over `\bar{ℚ}`.** -/
 theorem linearDisjoint_fnfE (hE : AlgCoeffs E) :
@@ -386,7 +404,8 @@ theorem linearDisjoint_fnfE (hE : AlgCoeffs E) :
     rw [hgj j]
     ring
   have hbK : ∀ j, (b j : FFClosure (curveE E)) ∈ (kbar k (FFClosure (curveE E)))⟮xOm E⟯ := fun j =>
-    IntermediateField.algebraMap_mem _ ⟨(b j : FFClosure (curveE E)), (b j).2⟩
+    IntermediateField.algebraMap_mem ((kbar k (FFClosure (curveE E)))⟮xOm E⟯)
+      (⟨(b j : FFClosure (curveE E)), (b j).2⟩ : kbar k (FFClosure (curveE E)))
   have hPm : P ∈ (kbar k (FFClosure (curveE E)))⟮xOm E⟯ :=
     sum_mem fun j _ => mul_mem (qbarX_le E (hu j)) (hbK j)
   have hQm : Q ∈ (kbar k (FFClosure (curveE E)))⟮xOm E⟯ :=
@@ -438,14 +457,14 @@ lemma mem_F_of_mem_fnfE (hE : AlgCoeffs E) {z : FFClosure (curveE E)} (hz : z �
 lemma mem_closure_fnfE (hE : AlgCoeffs E) {z : FFClosure (curveE E)}
     (hz : z ∈ F (Kummer.baseChange (curveGaloisData k (transcendental_xN E)))) :
     z ∈ Subfield.closure (((fnfE hE : Subfield (FFClosure (curveE E))) : Set _) ∪
-      kbar k (FFClosure (curveE E))) := by
+      (kbar k (FFClosure (curveE E)) : Set (FFClosure (curveE E)))) := by
   set S := Subfield.closure (((fnfE hE : Subfield (FFClosure (curveE E))) : Set _) ∪
-      kbar k (FFClosure (curveE E)))
+      (kbar k (FFClosure (curveE E)) : Set (FFClosure (curveE E))))
   let T : IntermediateField (kbar k (FFClosure (curveE E))) (FFClosure (curveE E)) :=
     S.toIntermediateField fun c => Subfield.subset_closure (Or.inr c.2)
   let f : F (Kummer.baseChange (curveGaloisData k (transcendental_xN E))) →ₐ[kbar k
       (FFClosure (curveE E))] FFClosure (curveE E) :=
-    (F (Kummer.baseChange (curveGaloisData k (transcendental_xN E)))).val.restrictScalars _
+    IsScalarTower.toAlgHom _ _ _
   have hle : IntermediateField.adjoin (kbar k (FFClosure (curveE E))) {xFk E, yFk E} ≤
       T.comap f := by
     rw [IntermediateField.adjoin_le_iff]
@@ -491,11 +510,12 @@ section Map
 variable {k : Type u} [Field k] [CharZero k] {K₀ : Type u} [Field K₀] [NumberField K₀]
   [Algebra K₀ k] (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic]
 
+omit [E₀.IsElliptic] in
 /-- **`(E₀)_k` has algebraic Weierstrass coefficients** (`E₀` over a number field). -/
 theorem algCoeffs_map : AlgCoeffs (E₀.map (algebraMap K₀ k)) := by
   have h : ∀ c : K₀, IsAlgebraic ℚ (algebraMap K₀ k c) := fun c =>
     (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) c).algHom (algebraMap K₀ k).toRatAlgHom
-  exact ⟨h _, h _, h _, h _, h _⟩
+  exact ⟨h E₀.a₁, h E₀.a₂, h E₀.a₃, h E₀.a₄, h E₀.a₆⟩
 
 /-- **The NF-model `\bar{ℚ}(x, y)` of `(E₀ ∖ {O})_k`** (`k` of characteristic `0` containing the
 number field `K₀`, e.g. `k = K_v`). -/
