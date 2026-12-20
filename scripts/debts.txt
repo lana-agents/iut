@@ -33,7 +33,7 @@ IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
 # Thm19/DecompIsoPadic.lean) and the reduction of PFixedLift (PrimeStrip/PFixedField.lean). The
 # PFixedLift/TauLift lines there are conclusions of reductions (pFixedLift_of_fieldLift,
 # tauLift_of_fieldLift), not new consumers; their maxima above are raised accordingly.
-hDGCp	17	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
+hDGCp	23	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
 FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar_p
 # Wave 3 (2026-12-16): curves-jacobian pin fead165. `HasGaloisBelyiData` is discharged for the opens
 # defined over a number field of a base changed curve of strictly Belyi type (cj
@@ -77,9 +77,21 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # conclusions of that reduction and docstrings, not consumers. DeltaCharacteristic +8 there: the consumer
 # `fieldLiftEtAlg_of_localNFConj_good` (v not in V^bad) via `deltaCharacteristicEt_of_deltaCharacteristic`,
 # and docstrings. The inline hDelta of `fieldLiftAlgOf_oncePunctured_of_nfConj` is not consumed.
-DeltaCharacteristicEt	9	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
-PivAutExtends	16	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
-LocalNFConj	10	MR9	local [AbsTopIII] Thm 1.9 (e) for E_v \ {O}, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model)
+DeltaCharacteristicEt	10	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
+PivAutExtends	17	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
+LocalNFConj	7	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a number field, k/Q_p finite, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model)
+# Wave 6 track B (2026-12-20): step (b), first half (Thm19/DecompIsoPadicAut.lean,
+# PrimeStrip/LocalNFPoints.lean): Delta-preserving automorphisms of Pi_U over K_v (and of Pi_v, through
+# PivAutExtends) map NF-point decomposition groups to point decomposition groups. hDGCp +6,
+# DeltaCharacteristicEt +1, PivAutExtends +1: the consumers map_mem_ptDecomps_padic_aut,
+# exists_aut_bcExt_ptDecomps and exists_aut_piU_ptDecomps (pass-through, not new debts).
+# LocalNFConj is restricted to curves defined over a number field over finite extensions of Q_p (review
+# remark of PR #28); the unrestricted body is the plain definition AutNFConj, not assumed for arbitrary E.
+# Correction (review of PR #29): the 10 -> 8 drop of LocalNFConj is NOT a reduction, it is a move of the
+# two consumers fieldLiftEtAlg_of_localNFConj(_good) to the alias LocalNFConjAt, so both are tracked here.
+# (A further -1 on LocalNFConj is a docstring edit.)
+LocalNFConjAt	4	MR9	instance of the debt LocalNFConj at K_v, E_K (same statement; consumed by fieldLiftEtAlg_of_localNFConj(_good))
+AutNFConj	6	MR9	plain definition, the old body of the debt LocalNFConj; must not be assumed for an arbitrary E (only LocalNFConj / LocalNFConjAt, which restrict to E_0 over a number field, may be)
 # Wave 6 track A (2026-12-20): PivAutExtends reduced (PrimeStrip/LocalCoreExtend.lean,
 # `pivAutExtends_of_core`; PrimeStrip/LocalCoverIndex.lean, `pivAutExtends_of_selfComm`) to the single
 # input below, via ExtendAut.exists_extend on pi_1(C_v), C_v = (E_v \ {O})/{+-1} (iut's orbicurve

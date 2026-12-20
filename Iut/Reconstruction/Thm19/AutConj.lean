@@ -18,7 +18,8 @@ of the Galois model `Π_X = H_L ⧸ ⟨⟨S⟩⟩` (`Pi (curveGaloisData K hτ)`
 subgroup:
 
 * generic: `autG` (the automorphism of `G_K` induced by an automorphism of `Π_U` preserving
-  `Δ_U`; continuous since `Π_U ↠ G_K` is a quotient map of compact groups), **`isoOfAut`** (the
+  `Δ_U`; continuous since `Π_U ↠ G_K` is a quotient map of compact groups; over any `K` of
+  characteristic `0` with slim `G_K`, e.g. a finite extension of `ℚ_p`), **`isoOfAut`** (the
   isomorphism of cuspidal extensions, [AbsTopI] Lemma 4.5 (v), curves-jacobian
   `arithmeticExtIso'`) and **`gkIso_isoOfAut`** (`gkIso` is the induced map on `Gal(k̄ / K)`);
 * **`exists_conj_of_aut`**: for `X = E ∖ {O}` (`hypCurveE E`), every continuous automorphism of
@@ -41,8 +42,8 @@ namespace Iut.Reconstruction.Thm19
 
 section AutG
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {C : HypCurve K}
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] [IsSlimGk K Ω] {C : HypCurve K}
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
 /-- The kernel of `Π_U ↠ G_K` is mapped onto itself by `a`. -/
@@ -113,6 +114,8 @@ lemma autG_pr (a : (arithmeticExt Ω C hc).Pi ≃ₜ* (arithmeticExt Ω C hc).Pi
     (x : (arithmeticExt Ω C hc).Pi) :
     autG hc a ha ((arithmeticExt Ω C hc).pr x) = (arithmeticExt Ω C hc).pr (a x) :=
   autGMul_pr hc a ha x
+
+variable [CurvesJacobian.CuspChar.CycNoExponent K Ω 3]
 
 /-- **The isomorphism of cuspidal extensions defined by `a`** ([AbsTopI] Lemma 4.5 (v):
 cuspidal inertia is preserved, curves-jacobian `arithmeticExtIso'`). -/
