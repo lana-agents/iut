@@ -62,8 +62,8 @@ a `Δ`-preserving automorphism of `π₁(E ∖ {O})` (`AutExtendsOnce X`). Proof
 -/
 
 open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
-  Pi1.Orbifold AffOrbicurve Topology Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.HemiGenuine
-  Pi1.Profinite
+  Pi1.Orbifold AffOrbicurve Topology Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19
+  Iut.Reconstruction.HemiGenuine Pi1.Profinite
 
 noncomputable section
 
@@ -171,7 +171,7 @@ end TopGroup
 
 section ExtendOpen
 
-variable {Q M G : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q]
+variable {Q M G : Type} [Group Q] [TopologicalSpace Q] [CompactSpace Q]
   [Group M] [TopologicalSpace M] [IsTopologicalGroup M] [CompactSpace M] [T2Space M]
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
 
@@ -308,8 +308,7 @@ theorem exists_central_of_not_isSlim (hslimX : IsSlim (Orbicurve.oncePunctured E
     ∃ z : (coreOrb E).genuinePi1, z ∉ (piToCore E).range ∧
       ∀ x, z * piToCore E x = piToCore E x * z := by
   have hι := isOpenEmbedding_piToCore E
-  unfold IsSlim at hns
-  push_neg at hns
+  simp only [IsSlim, not_forall, Classical.not_imp] at hns
   obtain ⟨U, z, hz, hz1⟩ := hns
   let V0 := U.comap (piToCore E) hι.continuous
   refine ⟨z, ?_, fun x => ?_⟩
@@ -320,8 +319,8 @@ theorem exists_central_of_not_isSlim (hslimX : IsSlim (Orbicurve.oncePunctured E
       rw [map_mul, map_mul]
       exact hz _ hu'))
     rw [hp, map_one]
-  · haveI : (piToCore E).range.Normal := Subgroup.normal_of_index_eq_two (index_range_piToCore E)
-    obtain ⟨y, hy⟩ := Subgroup.Normal.conj_mem ‹_› (piToCore E x) ⟨x, rfl⟩ z
+  · have hN : (piToCore E).range.Normal := Subgroup.normal_of_index_eq_two (index_range_piToCore E)
+    obtain ⟨y, hy⟩ := hN.conj_mem (piToCore E x) ⟨x, rfl⟩ z
     let c : (Orbicurve.oncePunctured E).genuinePi1 →* (Orbicurve.oncePunctured E).genuinePi1 :=
       (MulAut.conj x).toMonoidHom
     have hc : Continuous c := by
@@ -389,12 +388,12 @@ end Core
 section SlimOnce
 
 variable {K : Type} [Field K] [CharZero K] (E : WeierstrassCurve K) [E.IsElliptic]
-  (Ω : Type) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
-  [IsSlimGk K Ω]
 
 /-- **`π₁(E ∖ {O})` is slim** if `G_K` is (through `piXArith`, the arithmetic `Π_U` of
 curves-jacobian's `arithmeticExt`, whose `Δ` and `G` are slim). -/
-theorem isSlim_oncePunctured : IsSlim (Orbicurve.oncePunctured E).genuinePi1 := by
+theorem isSlim_oncePunctured (Ω : Type) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
+    [Algebra.IsAlgebraic K Ω] [CharZero Ω] [IsSlimGk K Ω] :
+    IsSlim (Orbicurve.oncePunctured E).genuinePi1 := by
   have h : IsSlim (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).Pi :=
     isSlim_of_ker' (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).pr
       (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).slim_G
