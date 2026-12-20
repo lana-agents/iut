@@ -18,15 +18,15 @@ property on `\bar{ℚ}` (`NFConj`). Mochizuki's proof ([AbsTopIII] Thm 1.9 over 
 1. **(a)/(b): the NF-points are preserved.** The decomposition groups of the NF-points are the
    decomposition groups of the cusps of the Belyi cuspidalisations ([AbsTopII] Cor 3.7, 3.8), so an
    automorphism maps them to decomposition groups of points (proved, `map_mem_ptDecomps_padic_aut`,
-   input `hDGCp`), and these points are again NF-points (the `\bar{ℚ}`-descent of the covers of
-   `ℙ¹ ∖ {0, 1, ∞}` produced by Cor 3.8 (d); not available).
+   from the rel-isom-DGC over `p`-adic fields), and these points are again NF-points (the
+   `\bar{ℚ}`-descent of the covers of `ℙ¹ ∖ {0, 1, ∞}` produced by Cor 3.8 (d); not available).
 2. **(b)–(e): the NF-stage reconstruction.** Given 1, the Kummer classes of the NF-rational
    functions, their valuations at the NF-points and the cusp synchronisation reconstruct the
    NF-portion `\bar{ℚ}(X)` with its `Π_X`-action functorially (the local form of the Thm19 chain
    `RecTripleIso` → `nfRingEquiv` → `nfConst_galois` → `gkIso_eq_conj`), which gives `NFConj`.
 
-This file separates the two parts into two named debts, each strictly weaker than `LocalNFConj`
-(see below), and proves `LocalNFConj` from them:
+This file separates the two parts into two named debts, each strictly weaker than that debt
+(see below), and proves it from them:
 
 * **`AutPreservesNFPoints p k E₀`** (named debt, part 1 minus what is proved): a `Δ`-preserving
   automorphism `Φ` of `Π_U` of `(E₀ ∖ {O})_k` maps the decomposition group `D` of an NF-point
@@ -36,24 +36,24 @@ This file separates the two parts into two named debts, each strictly weaker tha
 * **`LocalNFStageConj p k E₀`** (named debt, part 2): `NFConj` for those `Δ`-preserving `αX` which,
   transported to `Π_U` along *every* `Δ`-matching identification `Ψ : Π_X ≃ₜ* Π_U` (one exists:
   `exists_galoisModelBridge`, so the premise is not vacuous), permute the NF-point decomposition
-  groups. It is `LocalNFConj` restricted to NF-point preserving automorphisms, i.e. strictly weaker
-  than `LocalNFConj` (`localNFStageConj_of_localNFConj`); it does not imply `LocalNFConj` without
-  part 1.
-* **`localNFConj_of_autPreservesNFPoints`**: `hDGCp`, `AutPreservesNFPoints`, `LocalNFStageConj`
-  (and `E₀[2]` rational) give `LocalNFConj`: for a `Δ`-matching `Ψ`, the transport
+  groups. It is the debt of step (c) restricted to NF-point preserving automorphisms, i.e. strictly
+  weaker (`localNFStageConj_of_localNFConj`); it does not imply the debt of step (c) without part 1.
+* **`localNFConj_of_autPreservesNFPoints`**: the two debts, the rel-isom-DGC over `p`-adic fields
+  and `E₀[2]` rational give the debt of step (c): for a `Δ`-matching `Ψ`, the transport
   `Φ = Ψ⁻¹ ∘ αX ∘ Ψ` and its inverse map NF-points to points (first half of (b)), hence to
   NF-points (`AutPreservesNFPoints`), so `Φ` permutes them.
 * At `v`: `AutPreservesNFPointsAt D v`, `LocalNFStageConjAt D v` (instances at `K_v`, `E_K`),
   `localNFConjAt_of_autPreservesNFPoints`, and **`fieldLiftEtAlg_of_autPreservesNFPoints(_good)`**:
-  `FieldLiftEtAlg D v` from `DeltaCharacteristicEt` (resp. `DeltaCharacteristic`),
-  `PivAutExtends`, `hDGCp`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`.
+  the field statement at `v` from the two wave-5 inputs of step (a), the rel-isom-DGC over `p`-adic
+  fields and the two debts of step (c) at `v`.
 
 **Not proved here:** neither debt. The local NF-stage chain (part 2) needs the Thm19 files over
 `k/ℚ_p` with points restricted to NF-points (`Plans/MR9Plan.md`, "Wave 6", "Wave 7").
 -/
 
 open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
-  Pi1 Pi1.Orbifold Iut.Reconstruction Iut.Reconstruction.Thm19
+  Pi1.Orbifold AffOrbicurve Topology KummerTheory KummerTheory.Curve Iut.Anabelian
+  Iut.Reconstruction Iut.Reconstruction.Thm19 Iut.Reconstruction.HemiGenuine
 
 noncomputable section
 
@@ -70,7 +70,7 @@ section Generic
 /-- **Step (b), second half: the `\bar{ℚ}`-descent of the image points (named debt)**: for every
 `Δ`-preserving automorphism `Φ` of `Π_U` of `(E₀ ∖ {O})_k` (`k/ℚ_p` finite, `E₀` over a number
 field `K₀ ⊆ k`) and every decomposition group `D` of an NF-point, if `Φ(D)` is the decomposition
-group of a closed point (which `map_mem_ptDecomps_padic_aut` proves, from `hDGCp`), then that point
+group of a closed point (which `map_mem_ptDecomps_padic_aut` proves, from MR7), then that point
 is an NF-point. Mathematically: the open `U_{X₂}` of [AbsTopII] Cor 3.8 (d) (`BelyiCuspSpecPadic`)
 is again defined over a number field (descent of the finite covers of `ℙ¹ ∖ {0, 1, ∞}`
 from `\bar{k}` to `\bar{ℚ}`, finiteness of the `Isom` scheme of hyperbolic curves);
@@ -96,7 +96,7 @@ transport `Ψ⁻¹ ∘ αX ∘ Ψ` maps exactly the NF-point decomposition group
 groups) has the conjugation property on `\bar{ℚ}` (`NFConj`). This is the local form of the Thm19
 chain on NF-stages (NF-Kummer classes, valuations at NF-points, cusp synchronisation,
 `recTripleIso`, `nfRingEquiv`, `nfConst_galois`, `gkIso_eq_conj`), whose point input is the
-NF-point preservation. It is `LocalNFConj` restricted to NF-point preserving automorphisms
+NF-point preservation. It is the debt of step (c) restricted to NF-point preserving automorphisms
 (`localNFStageConj_of_localNFConj`). -/
 def LocalNFStageConj (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k]
     [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] {K₀ : Type} [Field K₀] [NumberField K₀]
@@ -122,8 +122,8 @@ variable (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [Algebra ℚ
   [FiniteDimensional ℚ_[p] k] {K₀ : Type} [Field K₀] [NumberField K₀] [Algebra K₀ k]
   (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic]
 
-/-- **`LocalNFStageConj` is weaker than `LocalNFConj`** (it only asks `NFConj` for the NF-point
-preserving automorphisms). -/
+/-- **`LocalNFStageConj` is weaker than the debt of step (c)** (it only asks `NFConj` for the
+NF-point preserving automorphisms). -/
 theorem localNFStageConj_of_localNFConj (h : LocalNFConj p k E₀) : LocalNFStageConj p k E₀ :=
   fun αX hαX _ => h αX hαX
 
@@ -154,8 +154,8 @@ lemma map_map_symm_aut {G : Type} [Group G] [TopologicalSpace G] (Φ : G ≃ₜ*
 
 /-- **Step (c) from the two debts**: the `\bar{ℚ}`-descent of the image points
 (`AutPreservesNFPoints`) and the local NF-stage reconstruction (`LocalNFStageConj`), with the
-rel-isom-DGC over the finite extensions of `ℚ_p` (`hDGCp`, for the proved first half of step (b),
-`map_mem_ptDecomps_padic_aut`) and `E₀[2]` rational, give `LocalNFConj`. -/
+rel-isom-DGC over the finite extensions of `ℚ_p` (for the proved first half of step (b),
+`map_mem_ptDecomps_padic_aut`) and `E₀[2]` rational, give the debt of step (c). -/
 theorem localNFConj_of_autPreservesNFPoints
     (hDGCp : CurvesJacobian.LocAn.ForallMLF.{0} p fun L _ _ ↦ RelIsomDGC.Exists L)
     (hE : E₀.Ψ₂Sq.Splits) (hA : AutPreservesNFPoints p k E₀) (hB : LocalNFStageConj p k E₀) :
@@ -214,7 +214,7 @@ abbrev LocalNFStageConjAt : Prop :=
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic statement with `K_v`, `E_K` unfolds the completion `K_v`
-/-- **`LocalNFConj` at `v` from the two debts at `v`** (`E_K[2]` is rational: `splits_Ψ₂Sq_XKu`). -/
+/-- **Step (c) at `v` from the two debts at `v`** (`E_K[2]` is rational: `splits_Ψ₂Sq_XKu`). -/
 theorem localNFConjAt_of_autPreservesNFPoints
     (hDGCp : CurvesJacobian.LocAn.ForallMLF.{0} (pv D v) fun L _ _ ↦ RelIsomDGC.Exists L)
     (hA : AutPreservesNFPointsAt D v) (hB : LocalNFStageConjAt D v) : LocalNFConjAt D v := by
@@ -223,15 +223,15 @@ theorem localNFConjAt_of_autPreservesNFPoints
   exact localNFConj_of_autPreservesNFPoints (pv D v) (Kv D v) (K₀ := D.Kt) D.orb.XKu.E hDGCp
     (splits_Ψ₂Sq_XKu D) hA hB
 
-/-- **`FieldLiftEtAlg D v` from step (c) reduced**: `DeltaCharacteristicEt`, `PivAutExtends`,
-`hDGCp`, and the two debts of step (c) at `v` (`AutPreservesNFPointsAt`, `LocalNFStageConjAt`). -/
+/-- **The field statement at `v` from step (c) reduced**: the inputs of step (a), the rel-isom-DGC
+over `p`-adic fields, and the two debts of step (c) at `v`. -/
 theorem fieldLiftEtAlg_of_autPreservesNFPoints (hΔ : DeltaCharacteristicEt D v)
     (hext : PivAutExtends D v)
     (hDGCp : CurvesJacobian.LocAn.ForallMLF.{0} (pv D v) fun L _ _ ↦ RelIsomDGC.Exists L)
     (hA : AutPreservesNFPointsAt D v) (hB : LocalNFStageConjAt D v) : FieldLiftEtAlg D v :=
   fieldLiftEtAlg_of_localNFConj D v hΔ hext (localNFConjAt_of_autPreservesNFPoints D v hDGCp hA hB)
 
-/-- **At `v ∉ V^bad`** (`DeltaCharacteristic D v` for the profinite `Π_v`). -/
+/-- **At `v ∉ V^bad`** (`Δ`-characteristicity for the profinite `Π_v`). -/
 theorem fieldLiftEtAlg_of_autPreservesNFPoints_good (hv : v ∉ D.VBad)
     (hΔ : DeltaCharacteristic D v) (hext : PivAutExtends D v)
     (hDGCp : CurvesJacobian.LocAn.ForallMLF.{0} (pv D v) fun L _ _ ↦ RelIsomDGC.Exists L)
