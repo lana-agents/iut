@@ -95,6 +95,11 @@ theorem kbarHemi_piConstX (x : (Orbicurve.oncePunctured E).genuinePi1)
   obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective x
   apply Subtype.ext
   rw [coe_kbarHemi]
+  -- `piConstX` on `h` is `galResConst ∘ galEquiv`; `galEquiv` is irreducible (`galEquivOfEq`)
+  change hemiOmegaEquiv E
+      ((CurvesJacobian.Cusp.galResConst (Genuine.xG E) (Genuine.galEquiv E h.1) z :
+      algebraicClosure K (Genuine.Ω E)) : Genuine.Ω E) = _
+  rw [CurvesJacobian.Cusp.galResConst_apply, Genuine.galEquiv_apply]
   change hemiOmegaEquiv E (h.1 (z : Genuine.Ω E)) =
     algebraMap (algebraicClosure K (FFClosure (curveE E))) (FFClosure (curveE E))
       (hToGk (curveGaloisData K (transcendental_xN E))
