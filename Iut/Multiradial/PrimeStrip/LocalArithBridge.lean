@@ -288,21 +288,23 @@ def kbarHemiRat : algebraicClosure k (FFClosure (curveE E)) ≃ₐ[ℚ] PadicAlg
   AlgEquiv.ofRingEquiv (f := kbarHemiEquiv E p) fun q => by
     rw [eq_ratCast (algebraMap ℚ _) q, eq_ratCast (algebraMap ℚ _) q, map_ratCast]
 
-/-- **The `\bar{ℚ}`-form of the transfer**: if the automorphisms of `π₁(E ∖ {O})` preserve
-`Δ = ker piConstX` (`hΔ`) and every `Δ`-preserving automorphism of the Galois model of
-`E ∖ {O}` has the conjugation property on the algebraic numbers (`NFConj`), then
-`FieldLiftAlgOf` holds for `piToGX` of `E ∖ {O}` (transport `σ` along
-`kbarHemiEquiv : \bar{ℚ} ⊆ k̄ ≃ \bar{ℚ} ⊆ \bar{ℚ}_p`). -/
-theorem fieldLiftAlgOf_oncePunctured_of_nfConj
-    (hΔ : ∀ (α : (Orbicurve.oncePunctured E).genuinePi1 ≃ₜ*
-        (Orbicurve.oncePunctured E).genuinePi1) (g : (Orbicurve.oncePunctured E).genuinePi1),
+/-- **The `\bar{ℚ}`-form of the transfer, for one automorphism**: if the automorphism `α` of
+`π₁(E ∖ {O})` preserves `Δ = ker piConstX` (`hα`) and its transport `αX` to the Galois model has the
+conjugation property on the algebraic numbers (`NFConj`, for every `Δ`-preserving `αX`: `h`), then
+`α` is compatible with a field automorphism of `\bar{ℚ} ⊆ \bar{ℚ}_p` through `piToGX` (transport
+`σ` along `kbarHemiEquiv : \bar{ℚ} ⊆ k̄ ≃ \bar{ℚ} ⊆ \bar{ℚ}_p`). -/
+theorem exists_qbar_compat_of_nfConj
+    (α : (Orbicurve.oncePunctured E).genuinePi1 ≃ₜ* (Orbicurve.oncePunctured E).genuinePi1)
+    (hα : ∀ g : (Orbicurve.oncePunctured E).genuinePi1,
       piConstX (Orbicurve.oncePunctured E) (α g) = 1 ↔ piConstX (Orbicurve.oncePunctured E) g = 1)
     (h : ∀ αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
         Pi (curveGaloisData k (transcendental_xN E)),
       (∀ q, piToGk (curveGaloisData k (transcendental_xN E)) (αX q) = 1 ↔
         piToGk (curveGaloisData k (transcendental_xN E)) q = 1) → NFConj E αX) :
-    FieldLiftAlgOf (piToGX (Orbicurve.oncePunctured E) p) := by
-  intro α
+    ∃ τ₀ : qbar p ≃+* qbar p, ∀ (g : (Orbicurve.oncePunctured E).genuinePi1) (x y : qbar p),
+      (y : PadicAlgCl p) = piToGX (Orbicurve.oncePunctured E) p g (x : PadicAlgCl p) →
+        (τ₀ y : PadicAlgCl p) =
+          piToGX (Orbicurve.oncePunctured E) p (α g) (τ₀ x : PadicAlgCl p) := by
   let e := genuinePi1HemiXEquiv E
   let αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
       Pi (curveGaloisData k (transcendental_xN E)) := (e.symm.trans α).trans e
@@ -312,7 +314,7 @@ theorem fieldLiftAlgOf_oncePunctured_of_nfConj
   obtain ⟨σ, hσ⟩ := h αX fun q => by
     obtain ⟨g, rfl⟩ := e.surjective q
     rw [he, ← piConstX_eq_one_iff, ← piConstX_eq_one_iff]
-    exact hΔ α g
+    exact hα g
   let Ψ := (kbarHemiRat E p).algebraicClosure
   refine ⟨((Ψ.toRingEquiv.symm.trans σ).trans Ψ.toRingEquiv), fun g x y hy => ?_⟩
   have hΨ : ∀ z, ((Ψ z : qbar p) : PadicAlgCl p) =
@@ -332,6 +334,23 @@ theorem fieldLiftAlgOf_oncePunctured_of_nfConj
   change ((Ψ (σ (Ψ.symm y)) : qbar p) : PadicAlgCl p) =
     piToGX (Orbicurve.oncePunctured E) p (α g) ((Ψ (σ (Ψ.symm x)) : qbar p) : PadicAlgCl p)
   rw [hΨ, hΨ, h2, piToGX_kbarHemiEquiv]
+
+/-- **The `\bar{ℚ}`-form of the transfer**: if the automorphisms of `π₁(E ∖ {O})` preserve
+`Δ = ker piConstX` (`hΔ`) and every `Δ`-preserving automorphism of the Galois model of
+`E ∖ {O}` has the conjugation property on the algebraic numbers (`NFConj`), then
+`FieldLiftAlgOf` holds for `piToGX` of `E ∖ {O}` (`exists_qbar_compat_of_nfConj`). For the
+level-`ℓ` cover `X̲_v` see `fieldLiftEtAlg_of_localNFConj` (`LocalOpenBridge.lean`), where `hΔ`
+is the named debt `DeltaCharacteristicEt`. -/
+theorem fieldLiftAlgOf_oncePunctured_of_nfConj
+    (hΔ : ∀ (α : (Orbicurve.oncePunctured E).genuinePi1 ≃ₜ*
+        (Orbicurve.oncePunctured E).genuinePi1) (g : (Orbicurve.oncePunctured E).genuinePi1),
+      piConstX (Orbicurve.oncePunctured E) (α g) = 1 ↔ piConstX (Orbicurve.oncePunctured E) g = 1)
+    (h : ∀ αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
+        Pi (curveGaloisData k (transcendental_xN E)),
+      (∀ q, piToGk (curveGaloisData k (transcendental_xN E)) (αX q) = 1 ↔
+        piToGk (curveGaloisData k (transcendental_xN E)) q = 1) → NFConj E αX) :
+    FieldLiftAlgOf (piToGX (Orbicurve.oncePunctured E) p) := fun α =>
+  exists_qbar_compat_of_nfConj E p α (hΔ α) h
 
 end NF
 

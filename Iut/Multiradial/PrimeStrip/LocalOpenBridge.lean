@@ -1,0 +1,250 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.PrimeStrip.LocalArithBridge
+
+/-!
+# The field statement at `v`, step (a) continued: from `π₁(E_v ∖ {O})` to `Π_v = π₁(X̲_v)`
+
+Step (a) of the MR9 "Wave 3" plan (`Plans/MR9Plan.md`) passes from the genuine `π₁` of the
+once-punctured elliptic curve `X_v = E_v ∖ {O}` (`LocalArithBridge.lean`, where it is identified
+with curves-jacobian's `arithmeticExt` over `K_v`) to the open subgroup `Π_v = π₁(X̲_v)` of the
+level-`ℓ` cover `X̲_v = Xv D v` of type `(1, ℓ-tors)`.
+
+* **The open embedding** `piToOnce X : π₁(X) → π₁(E ∖ {O})` for a model orbicurve
+  `X = (E, ℓ, M, false)` with `ℓ > 0` and `M ⊆ E[ℓ]` (the map induced by the cover
+  `X → E ∖ {O}`; iut's `Genuine.pi1MapC`): **`isOpenEmbedding_piToOnce`**, and it is compatible with
+  the restriction to the constants, **`piConstX_piToOnce`** and **`piToGX_piToOnce`**. These hold
+  for `X̲_v` (`piToOnce_cond_Xv`: `ℓ` is prime, `M ⊆ E[ℓ]` and no `±`, from `XKu_type`).
+* **The transfer** (no new input): `AutExtendsOnce X` (a definition: every `Δ`-preserving
+  automorphism of `π₁(X)` extends along `piToOnce` to a `Δ`-preserving automorphism of
+  `π₁(E ∖ {O})`) and **`fieldLiftAlgOf_of_autExtendsOnce`**: the automorphisms of `π₁(X)` preserve
+  `Δ`, they extend (`AutExtendsOnce X`), and the `Δ`-preserving automorphisms of the Galois model of
+  `E ∖ {O}` have the conjugation property on `\bar{ℚ}` (`LocalNFConj E`), then `FieldLiftAlgOf` for
+  `piToGX X`.
+* **At `v`**: three named inputs (all in `scripts/debts.txt`):
+  - `DeltaCharacteristicEt D v`: the automorphisms of the profinite `π₁(X̲_v)` preserve `Δ`
+    ([AbsAnab] Lemma 1.3.8). At `v ∉ V^bad` it follows from MR13's debt `DeltaCharacteristic D v`
+    (`deltaCharacteristicEt_of_deltaCharacteristic`). At `v ∈ V^bad`, `DeltaCharacteristic` is a
+    statement about the tempered `Π_v`, so the profinite `DeltaCharacteristicEt` is a separate input
+    there.
+  - `PivAutExtends D v := AutExtendsOnce (Xv D v)`: the local form of `HodgeTheater/ExtendAut.lean`
+    (`exists_extend`, with `piCmod_selfComm` over number fields). Mathematically: `C_v = X_v/{±1}`
+    is the `K_v`-core of `X̲_v` ([CanLift] Prop 2.7), and `π₁(C_v)` is self-commensurating over
+    `G_v` ([AbsTopII] Cor 3.3 (i), from the rel-isom-DGC over `K_v`), so `α` extends to `π₁(C_v)`.
+    The extension preserves `π₁(X_v) = π₁(X̲_v) · Δ_{X_v}`, because `Δ_{X_v}` is the unique
+    torsion-free subgroup of index `2` of `Δ_{C_v} ≅ ℤ/2 * ℤ/2 * ℤ/2`.
+  - `LocalNFConj (Xv D v).E`: the local [AbsTopIII] Thm 1.9 (e) for `X_v = E_v ∖ {O}` in its
+    `\bar{ℚ}`-form (`NFConj`), i.e. step (c) (the local form of `exists_conj_of_aut`).
+
+  **`fieldLiftEtAlg_of_localNFConj`**: these three inputs give `FieldLiftEtAlg D v`.
+  `fieldLiftEtAlg_of_localNFConj_good` is the case `v ∉ V^bad`, with `DeltaCharacteristic D v`.
+
+**Not done here:** the identification of `hypCurveE (E.map f)` over `K_v` (iut's `localize`) with
+curves-jacobian's base change `(hypCurveX E).bcExt K_v` (`hypCurveXK`, on which the NF-points
+`ptDecompsNF` are stated). Steps (b) and (c) of the plan (NF-points to NF-points; `LocalNFConj`
+itself) are not attempted. `PivAutExtends` and `DeltaCharacteristicEt` are open inputs.
+-/
+
+open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
+  Pi1.Orbifold AffOrbicurve Topology KummerTheory KummerTheory.Curve Iut.Anabelian
+  Iut.Reconstruction Iut.Reconstruction.Thm19 Iut.Reconstruction.HemiGenuine
+
+noncomputable section
+
+namespace Iut
+
+namespace Multiradial
+
+namespace PrimeStrip
+
+attribute [local instance low] Classical.propDecidable
+
+/-! ### The open embedding `π₁(X) ↪ π₁(E ∖ {O})` -/
+
+section Cover
+
+variable {k : Type} [Field k] [CharZero k] (X : Orbicurve k)
+
+/-- **`π₁(X) → π₁(E ∖ {O})`** for a model orbicurve `X = (E, ℓ, M, ±)`: the map induced by the
+cover `X → E ∖ {O}` (iut's `Genuine.pi1MapC`; an open embedding when `ℓ > 0`, `M ⊆ E[ℓ]` and there
+is no `±`, `isOpenEmbedding_piToOnce`). -/
+def piToOnce : X.genuinePi1 →* (Orbicurve.oncePunctured X.E).genuinePi1 :=
+  Anabelian.Genuine.pi1MapC X.E (ℓ := X.level) (ℓ' := 1) (M := X.M) (M' := ⊥) (pm := X.pm)
+    (pm' := false)
+
+variable {X}
+
+/-- `[ℓ](M) = 0` for `M ⊆ E[ℓ]`. -/
+lemma nsmul_mem_bot_of_le_torsion (hM : X.M ≤ X.torsion) :
+    ∀ P ∈ X.M, X.level • P ∈ (⊥ : AddSubgroup X.E.toAffine.Point) := fun P hP =>
+  (AddSubgroup.mem_bot).2 (AddSubgroup.torsionBy.nsmul_iff.1 (hM hP))
+
+/-- The condition under which `pi1MapC` is the map induced by the inclusion of Galois groups. -/
+lemma piToOnce_cond (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false) :
+    Anabelian.Genuine.Hgp X.E X.level X.M X.pm ≤ Anabelian.Genuine.Hgp X.E 1 ⊥ false ∧
+      Anabelian.Genuine.SgenC X.E X.level X.M ⊆ Anabelian.Genuine.SgenC X.E 1 ⊥ := by
+  refine ⟨Anabelian.Genuine.Hgp_le X.E (Anabelian.Genuine.compatible_divSys_of_charZero X.E)
+    hℓ (mul_one _) (nsmul_mem_bot_of_le_torsion hM) (fun h => absurd (hpm.symm.trans h)
+      Bool.false_ne_true), ?_⟩
+  rw [Anabelian.Genuine.SgenC_of_charZero, Anabelian.Genuine.SgenC_of_charZero,
+    Anabelian.Genuine.Sgen_eq_S0, Anabelian.Genuine.Sgen_eq_S0]
+
+/-- **`π₁(X) ↪ π₁(E ∖ {O})` is an open embedding.** -/
+theorem isOpenEmbedding_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
+    (hpm : X.pm = false) : IsOpenEmbedding (piToOnce X) :=
+  Anabelian.Genuine.isOpenEmbedding_pi1MapC X.E hℓ (mul_one _) (nsmul_mem_bot_of_le_torsion hM)
+    (fun h => absurd (hpm.symm.trans h) Bool.false_ne_true)
+
+/-- **`piToOnce` is compatible with the restriction to the constants**: `k̄` is the same field for
+`X` and `E ∖ {O}` (it only depends on `E`), and `piConstX` is the restriction of the same
+`resConst`. -/
+theorem piConstX_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false)
+    (x : X.genuinePi1) :
+    piConstX (Orbicurve.oncePunctured X.E) (piToOnce X x) = piConstX X x := by
+  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective x
+  unfold piToOnce Anabelian.Genuine.pi1MapC
+  rw [dif_pos (piToOnce_cond hℓ hM hpm)]
+  rfl
+
+variable (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k] [Algebra.IsAlgebraic ℚ_[p] k]
+
+/-- **`piToOnce` lies over `G_K`**: `piToGX` of `E ∖ {O}` restricts to `piToGX` of `X`. -/
+theorem piToGX_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false)
+    (x : X.genuinePi1) :
+    piToGX (Orbicurve.oncePunctured X.E) p (piToOnce X x) = piToGX X p x := by
+  change galK (Orbicurve.oncePunctured X.E) p
+      (piConstX (Orbicurve.oncePunctured X.E) (piToOnce X x)) = galK X p (piConstX X x)
+  rw [piConstX_piToOnce hℓ hM hpm]
+  rfl
+
+end Cover
+
+/-! ### The transfer along `π₁(X) ↪ π₁(E ∖ {O})` -/
+
+section Transfer
+
+variable {k : Type} [Field k] [CharZero k] (X : Orbicurve k)
+
+/-- **Automorphisms of `π₁(X)` extend to `π₁(E ∖ {O})`**: every automorphism of `π₁(X)`
+preserving `Δ = ker piConstX` extends along `piToOnce` to an automorphism of `π₁(E ∖ {O})`
+preserving `Δ`. A definition; at `X = X̲_v` it is the named debt `PivAutExtends`. -/
+def AutExtendsOnce : Prop :=
+  ∀ α : X.genuinePi1 ≃ₜ* X.genuinePi1,
+    (∀ g, piConstX X (α g) = 1 ↔ piConstX X g = 1) →
+      ∃ β : (Orbicurve.oncePunctured X.E).genuinePi1 ≃ₜ* (Orbicurve.oncePunctured X.E).genuinePi1,
+        (∀ g, β (piToOnce X g) = piToOnce X (α g)) ∧
+          ∀ g, piConstX (Orbicurve.oncePunctured X.E) (β g) = 1 ↔
+            piConstX (Orbicurve.oncePunctured X.E) g = 1
+
+/-- **The local [AbsTopIII] Thm 1.9 (e) for `E ∖ {O}`, `\bar{ℚ}`-form**: every automorphism of the
+Galois model `Pi (curveGaloisData k (transcendental_xN E))` preserving the geometric subgroup has
+the conjugation property on the algebraic numbers (`NFConj`). A definition; at `E = E_v` it is
+step (c) of the plan (the named debt `LocalNFConj`). Over a number field, the analogous statement
+on all of `k̄ = \bar{ℚ}` is `exists_conj_of_aut` (`Thm19/AutConj.lean`). -/
+def LocalNFConj (E : WeierstrassCurve k) [E.IsElliptic] : Prop :=
+  ∀ αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
+      Pi (curveGaloisData k (transcendental_xN E)),
+    (∀ q, piToGk (curveGaloisData k (transcendental_xN E)) (αX q) = 1 ↔
+      piToGk (curveGaloisData k (transcendental_xN E)) q = 1) → NFConj E αX
+
+variable {X} (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k] [Algebra.IsAlgebraic ℚ_[p] k]
+
+/-- **The transfer along `π₁(X) ↪ π₁(E ∖ {O})`**: if the automorphisms of `π₁(X)` preserve `Δ`
+(`hΔ`), extend to `π₁(E ∖ {O})` (`AutExtendsOnce X`), and the local Thm 1.9 holds for `E ∖ {O}`
+(`LocalNFConj X.E`), then `FieldLiftAlgOf` holds for `piToGX X`. -/
+theorem fieldLiftAlgOf_of_autExtendsOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
+    (hpm : X.pm = false)
+    (hΔ : ∀ (α : X.genuinePi1 ≃ₜ* X.genuinePi1) (g : X.genuinePi1),
+      piConstX X (α g) = 1 ↔ piConstX X g = 1)
+    (hext : AutExtendsOnce X) (h : LocalNFConj X.E) : FieldLiftAlgOf (piToGX X p) := by
+  intro α
+  obtain ⟨β, hβ, hβΔ⟩ := hext α (hΔ α)
+  obtain ⟨τ₀, hτ₀⟩ := exists_qbar_compat_of_nfConj X.E p β hβΔ h
+  refine ⟨τ₀, fun g x y hy => ?_⟩
+  rw [← piToGX_piToOnce p hℓ hM hpm] at hy ⊢
+  rw [← hβ]
+  exact hτ₀ _ x y hy
+
+end Transfer
+
+/-! ### At `v` -/
+
+section AtV
+
+variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E))
+
+/-- `X̲_v` satisfies the hypotheses of `piToOnce`: positive level `ℓ`, `M ⊆ E[ℓ]`, no `±`. -/
+lemma piToOnce_cond_Xv :
+    0 < (Xv D v).level ∧ (Xv D v).M ≤ (Xv D v).torsion ∧ (Xv D v).pm = false := by
+  obtain ⟨hℓ, hlev, hpm, hM, -⟩ := D.orb.XKu_type
+  refine ⟨?_, ?_, hpm⟩
+  · change 0 < D.orb.XKu.level
+    rw [hlev]
+    exact hℓ.pos
+  · rintro _ ⟨P, hP, rfl⟩
+    exact Orbicurve.pointMap_mem_torsion _ D.orb.XKu (hM hP)
+
+/-- **[AbsAnab] Lemma 1.3.8 for the profinite `π₁(X̲_v)` (named debt)**: every automorphism of
+`π₁(X̲_v)` preserves `Δ = ker piConstX`. At `v ∉ V^bad` this is `DeltaCharacteristic D v`
+(`deltaCharacteristicEt_of_deltaCharacteristic`); at `v ∈ V^bad`, where `Π_v` is the tempered group,
+it is the same lemma for the profinite completion. -/
+def DeltaCharacteristicEt : Prop :=
+  ∀ (α : (Xv D v).genuinePi1 ≃ₜ* (Xv D v).genuinePi1) (g : (Xv D v).genuinePi1),
+    piConstX (Xv D v) (α g) = 1 ↔ piConstX (Xv D v) g = 1
+
+/-- **At `v ∉ V^bad`, `DeltaCharacteristicEt` is `DeltaCharacteristic`** (`Π_v = π₁(X̲_v)` there,
+and `ker(Π_v → G_v) = ker piConstX` since `galK` is an isomorphism). -/
+theorem deltaCharacteristicEt_of_deltaCharacteristic (hv : v ∉ D.VBad)
+    (h : DeltaCharacteristic D v) : DeltaCharacteristicEt D v := by
+  letI := padicAlg D v
+  haveI := isAlgebraic_padicAlg D v
+  have h' : ∀ α : (Xv D v).genuinePi1 ≃ₜ* (Xv D v).genuinePi1,
+      (piToGX (Xv D v) (pv D v)).ker.map (α : _ →* _) = (piToGX (Xv D v) (pv D v)).ker := by
+    unfold DeltaCharacteristic deltaV piToG Piv piData at h
+    rw [if_neg hv] at h
+    exact h
+  have hker : ∀ g, piToGX (Xv D v) (pv D v) g = 1 ↔ piConstX (Xv D v) g = 1 := fun g => by
+    change galK (Xv D v) (pv D v) (piConstX (Xv D v) g) = 1 ↔ _
+    rw [← map_one (galK (Xv D v) (pv D v)), (galK (Xv D v) (pv D v)).injective.eq_iff]
+  intro α g
+  rw [← hker, ← hker, ← MonoidHom.mem_ker, ← MonoidHom.mem_ker]
+  constructor
+  · intro hg
+    rw [← h' α] at hg
+    obtain ⟨g', hg', he⟩ := hg
+    have : g' = g := α.injective he
+    exact this ▸ hg'
+  · intro hg
+    rw [← h' α]
+    exact ⟨g, hg, rfl⟩
+
+/-- **Automorphisms of `Π_v = π₁(X̲_v)` extend to `π₁(E_v ∖ {O})` (named debt)**: the local form of
+`HodgeTheater.ExtendAut.exists_extend` (over number fields with `piCmod_selfComm`). See the module
+docstring for the mathematical argument (the `K_v`-core `C_v` of `X̲_v`, [AbsTopII] Cor 3.3 (i),
+[CanLift] Prop 2.7). -/
+def PivAutExtends : Prop := AutExtendsOnce (Xv D v)
+
+/-- **The field statement at `v` from the local Thm 1.9 for `E_v ∖ {O}`**: `DeltaCharacteristicEt`,
+`PivAutExtends` and `LocalNFConj` for `E_v` give `FieldLiftEtAlg D v`. -/
+theorem fieldLiftEtAlg_of_localNFConj (hΔ : DeltaCharacteristicEt D v)
+    (hext : PivAutExtends D v) (h : LocalNFConj (Xv D v).E) : FieldLiftEtAlg D v := by
+  letI := padicAlg D v
+  haveI := isAlgebraic_padicAlg D v
+  obtain ⟨hℓ, hM, hpm⟩ := piToOnce_cond_Xv D v
+  exact fieldLiftAlgOf_of_autExtendsOnce (pv D v) hℓ hM hpm hΔ hext h
+
+/-- **At `v ∉ V^bad`** (`DeltaCharacteristic D v` for the profinite `Π_v`). -/
+theorem fieldLiftEtAlg_of_localNFConj_good (hv : v ∉ D.VBad) (hΔ : DeltaCharacteristic D v)
+    (hext : PivAutExtends D v) (h : LocalNFConj (Xv D v).E) : FieldLiftEtAlg D v :=
+  fieldLiftEtAlg_of_localNFConj D v (deltaCharacteristicEt_of_deltaCharacteristic D v hv hΔ) hext h
+
+end AtV
+
+end PrimeStrip
+
+end Multiradial
+
+end Iut
