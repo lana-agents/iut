@@ -2433,3 +2433,31 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   (the consumers `map_mem_ptDecomps_padic_aut`, `exists_aut_bcExt_ptDecomps`, `exists_aut_piU_ptDecomps`), `LocalNFConj`
   10 → 8 is **not a reduction**: it is a move of the two consumers `fieldLiftEtAlg_of_localNFConj(_good)` to the alias
   `LocalNFConjAt` (same debt at `K_v`, `E_K`), now tracked in `debts.txt` together with `AutNFConj`. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
+### Wave 6 track A (2026-12-20): `PivAutExtends` reduced to the self-commensuration of `π₁(C_v)`
+* **Route** ([AbsTopII] Cor 3.3, [CanLift] Prop 2.7, IUT I §3): `C_v = X_v/{±1}` is the `K_v`-core of `X̲_v`.
+  `M = π₁(C_v)` (iut's orbicurve `(E_v, 1, ⊥, ±)`) contains `π₁(X_v) ⊇ π₁(X̲_v)`. `HodgeTheater/ExtendAut.exists_extend`
+  with `P = M` (so `hB` is trivial), `H = π₁(X̲_v)`, `pr : M → G_v` extends a `Δ`-preserving `α ∈ Aut(π₁(X̲_v))` to
+  `β ∈ Aut(π₁(C_v))` preserving `Δ_{C_v}`, given `SelfComm pr` (with the twist by `g ∈ G_v`, so `α` need not lie over the
+  identity of `G_v`) and slimness. The restriction to `π₁(X_v)` uses an index count instead of the characterisation of
+  `Δ_{X_v}` as the unique torsion-free index-2 subgroup of `Δ_{C_v}`.
+* **Proved (no new hypotheses).** `PrimeStrip/LocalCoreExtend.lean`: `coreOrb E` (`C`), `piToCore`
+  (`genuinePi1Cover (hemiCover E)`, open embedding), `index_range_piToCore` (index `2`, cj's `hemi_orbiIncl` through
+  `genuinePi1Cover_hemi`), `piConstX_piToCore`, `prCore`, `prOnce`; `le_map_of_odd_relIndex` (if `[M : Y] = 2`, `H ≤ Y`
+  of odd index and `H ≤ φ(Y)`, then `Y ≤ φ(Y)`), `comm_aux`, `exists_rangeEquiv`, `exists_restrict_of_maps_range`,
+  `exists_extend_of_open`, `isSlim_of_ker'`, `isSlim_oncePunctured` (`π₁(E ∖ {O})` slim when `G_K` is, via `piXArith`);
+  `exists_central_of_not_isSlim`, `selfComm_once_of_not_isSlim` (if `π₁(C)` is not slim, some `z ∈ π₁(C) ∖ π₁(E ∖ {O})`
+  centralises `π₁(E ∖ {O})`, which is then self-commensurating); `autExtendsOnce_of_core_of_isSlim`,
+  `autExtendsOnce_of_selfComm_once` and **`autExtendsOnce_of_core`**: `AutExtendsOnce X` for `X = (E, ℓ, M, false)` from
+  `IsSlim π₁(E ∖ {O})`, `IsSlim Gal(k̄/k)`, `ExtendAut.SelfComm (prCore X.E)` and `Odd [π₁(E ∖ {O}) : π₁(X)]`.
+  `PrimeStrip/LocalCoverIndex.lean`: `exists_base_of_nsmul_eq_zero` (all of `E(Ω)[n]` is `k`-rational if
+  `#E(k)[n] ≥ n²`; elliptic-curves' `card_torsion_le_sq'`, `finite_torsion_of_intCast_ne_zero`), `divHom`
+  (`σ ↦ σ(Q_ℓ) − Q_ℓ mod M̄`), `ker_divHom`, `odd_relIndex_Hgp`, **`odd_index_piToOnce`**, and at `v` **`pivIndexOdd`**
+  (`ℓ ≥ 5` prime, `#E_K(K)[ℓ] = ℓ²` from `XKu_type`).
+* **At `v`.** `isSlim_pivOnce`, `pivAutExtends_of_core`, **`pivAutExtends_of_selfComm`**: `PivAutExtends D v` from the
+  single new named debt `PivCoreSelfComm D v` (`π₁(C_v)` is self-commensurating over `G_v`, [AbsTopII] Cor 3.3 (i) at
+  `K_v`; over number fields this is the proved `HemiCore.hemi_selfComm`, from the rel-isom-DGC and [CanLift] Prop 2.7;
+  over `K_v` it needs the cover machinery of `Cusp/CoverIsoDGC.lean` over `p`-adic fields and the `p`-adic
+  rel-isom-DGC). The slimness of `G_v` (`isSlim_galoisGroup_padic`) and of `π₁(E_v ∖ {O})` is proved.
+* **Not done.** `PivAutExtends` stays a named debt (its consumers are unchanged; it is now reduced to
+  `PivCoreSelfComm`). `DeltaCharacteristicEt` at `V^bad` ([AbsAnab] Lemma 1.3.8 for the profinite `π₁(X̲_v)`) is not
+  attempted. No debt of the ledger is discharged.
