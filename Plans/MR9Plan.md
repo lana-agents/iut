@@ -2397,3 +2397,38 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **Not discharged:** `FieldLiftEtAlg`, hence `FieldLift`, `PFixedLift`, `TauLift`. **Not attempted:** (b) NF-points to
   NF-points (`Φ(ptDecompsNF) = ptDecompsNF`; now stated on the same `Π_U` as `Π_v` via `exists_openEmbedding_piv_bcExt`),
   (c) `LocalNFConj`. Still open at `V^bad`: `TempAutExtends`, and `DeltaCharacteristicEt` itself.
+
+### Wave 6 (2026-12-20), track B: step (b) up to NF-ness of the image; `LocalNFConj` restricted
+* **`autG` over `p`-adic fields.** `Thm19/AutConj.lean`, section `AutG`: `[NumberField K]` → `[CharZero K] [IsSlimGk K Ω]`
+  (proofs unchanged); `isoOfAut` additionally takes `[CycNoExponent K Ω 3]` (an instance over number fields).
+* **Step (b), first half (proved).** New `Thm19/DecompIsoPadicAut.lean`: **`map_mem_ptDecomps_padic_aut`**: for
+  `X = (E ∖ {O})_K`, `K/ℚ_p` finite, `E` over a number field with rational `E[2]`, every continuous `Δ`-preserving
+  automorphism `α` of `Π_X` maps `ptDecompsNF` into `ptDecomps` (with `ψ = autG α`; input `hDGCp`). New
+  `PrimeStrip/LocalNFPoints.lean`: `splits_Ψ₂Sq_of_sixTorsionRational` (rational `E[6]` ⟹ `Ψ₂Sq` splits),
+  `splits_Ψ₂Sq_XKu` (`E_K[2]` is `K`-rational, from `SixTorsionRational`); **`exists_aut_bcExt_ptDecomps`** (generic)
+  and **`exists_aut_piU_ptDecomps`** (at `v`): an open embedding `j : Π_v ↪ Π_U` (`Π_U` of `(E_K ∖ {O})_{K_v}`, `Δ_v`
+  the preimage of `ker pr`) such that every `α ∈ Aut(Π_v)` is `j`-compatible with a `ker pr`-preserving `Φ ∈ Aut(Π_U)`
+  (`Φ ∘ j = j ∘ α`) mapping the decomposition groups of the NF-points to decomposition groups of closed points.
+  Inputs: `DeltaCharacteristicEt`, `PivAutExtends` (wave 5 debts), `hDGCp`. `LocalOpenBridge.lean`:
+  `exists_piEquiv_once_bcExt` (`π₁(E ∖ {O}) ≃ₜ* Π_U` of `(E₀ ∖ {O})_k`; the open-embedding form is now derived from it).
+* **Step (b), second half: not proved.** That `Φ(D)` is again the decomposition group of an *NF*-point
+  (`Φ(ptDecompsNF) ⊆ ptDecompsNF`). [AbsTopII] Cor 3.7 (a): NF-points are the cusps of Belyi cuspidalisations
+  (`ptDecompsNF_subset` gives one direction); the other direction needs that the open `U_{X₂}` produced by Cor 3.8 (d)
+  (`BelyiCuspSpecPadic`, clause (d), only asserts *some* nonempty open) is again defined over a number field, i.e. the
+  descent of finite covers of `ℙ¹ ∖ {0, 1, ∞}` (and of `X_{K̄_v}`) from `K̄_v` to `\bar{ℚ}` and the finiteness of the
+  `Isom` scheme of hyperbolic curves. Neither is available in the dependencies. No debt was added for it.
+* **`LocalNFConj` restricted (review remark of PR #28).** `AutNFConj E` (the old body: all `Δ`-preserving automorphisms
+  of the Galois model of `E ∖ {O}` satisfy `NFConj`) is now a plain definition, not a debt, and not assumed for an
+  arbitrary `E` (`fieldLiftAlgOf_of_autExtendsOnce` takes it for the specific curve). The named debt is
+  **`LocalNFConj p k E₀ := AutNFConj (E₀.map (algebraMap K₀ k))`** for `k` finite over `ℚ_p` and `E₀` over a number
+  field `K₀ ⊆ k`; `LocalNFConjAt D v` is its instance at `K_v`, `E_K` (consumed by `fieldLiftEtAlg_of_localNFConj(_good)`).
+* **Step (c) (`LocalNFConj`): not discharged, not reduced.** What it needs: the local `RecTripleIso` on NF-stages, i.e.
+  the Thm19 chain (`NFModel`, NF-Kummer classes, cusp synchronisation, `nfRingEquiv`, `nfConstEquiv`) for `K/ℚ_p` with
+  all points replaced by NF-points (`NFModel` in cj is already stated over any `k` of characteristic `0`; the ~40 Thm19
+  files using `[NumberField K]` are not), with the second half of (b) as its point input. A possible shortcut: with
+  `K₁ = \bar{ℚ} ∩ K_v` (henselian, `G_{K₁} ≅ G_{K_v}`), `Π_{X_{K_v}} ≅ Π_{X_{K₁}}`, so `LocalNFConj` is the global
+  statement `exists_conj_of_aut` over the algebraic (not finite) extension `K₁` of `ℚ`, where every point is an
+  NF-point; this needs the invariance of `π₁` of curves under `K̄₁ ⊆ K̄_v` and the Thm19 chain over algebraic `K`.
+* **Debts:** no debt discharged, none added. `hDGCp` 17 → 23, `DeltaCharacteristicEt` 9 → 10, `PivAutExtends` 7 → 8
+  (the consumers `map_mem_ptDecomps_padic_aut`, `exists_aut_bcExt_ptDecomps`, `exists_aut_piU_ptDecomps`), `LocalNFConj`
+  10 → 8. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.

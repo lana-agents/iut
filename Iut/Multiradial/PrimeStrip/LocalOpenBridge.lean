@@ -149,27 +149,39 @@ def AutExtendsOnce : Prop :=
           ∀ g, piConstX (Orbicurve.oncePunctured X.E) (β g) = 1 ↔
             piConstX (Orbicurve.oncePunctured X.E) g = 1
 
-/-- **The local [AbsTopIII] Thm 1.9 (e) for `E ∖ {O}`, `\bar{ℚ}`-form**: every automorphism of the
-Galois model `Pi (curveGaloisData k (transcendental_xN E))` preserving the geometric subgroup has
-the conjugation property on the algebraic numbers (`NFConj`). A definition; at `E = E_v` it is
-step (c) of the plan (the named debt `LocalNFConj`). Over a number field, the analogous statement
-on all of `k̄ = \bar{ℚ}` is `exists_conj_of_aut` (`Thm19/AutConj.lean`). -/
-def LocalNFConj (E : WeierstrassCurve k) [E.IsElliptic] : Prop :=
+/-- **The conjugation property on `\bar{ℚ}` for all automorphisms of `E ∖ {O}`**: every
+automorphism of the Galois model `Pi (curveGaloisData k (transcendental_xN E))` preserving the
+geometric subgroup has the conjugation property on the algebraic numbers (`NFConj`). A definition,
+not assumed anywhere for an arbitrary `E`: for a curve `E` not defined over a number field it need
+not hold (the NF-portion of [AbsTopIII] Thm 1.9 is then not `\bar{ℚ}(X)`). The named debt is its
+restriction `LocalNFConj` to curves defined over a number field, over finite extensions of `ℚ_p`. -/
+def AutNFConj (E : WeierstrassCurve k) [E.IsElliptic] : Prop :=
   ∀ αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
       Pi (curveGaloisData k (transcendental_xN E)),
     (∀ q, piToGk (curveGaloisData k (transcendental_xN E)) (αX q) = 1 ↔
       piToGk (curveGaloisData k (transcendental_xN E)) q = 1) → NFConj E αX
 
+/-- **The local [AbsTopIII] Thm 1.9 (e) for `E ∖ {O}`, `\bar{ℚ}`-form (named debt)**: for a finite
+extension `k` of `ℚ_p` and an elliptic curve `E₀` over a number field `K₀ ⊆ k`, every automorphism
+of the Galois model of `(E₀ ∖ {O})_k` preserving the geometric subgroup has the conjugation property
+on the algebraic numbers (`AutNFConj (E₀.map (algebraMap K₀ k))`). At `k = K_v`, `E₀ = E_K` it is
+step (c) of the plan (`fieldLiftEtAlg_of_localNFConj`). Over a number field `k` the analogous
+statement (on all of `k̄ = \bar{ℚ}`) is `exists_conj_of_aut` (`Thm19/AutConj.lean`). -/
+def LocalNFConj (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [Algebra ℚ_[p] k]
+    [FiniteDimensional ℚ_[p] k] {K₀ : Type} [Field K₀] [NumberField K₀] [Algebra K₀ k]
+    (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic] : Prop :=
+  AutNFConj (E₀.map (algebraMap K₀ k))
+
 variable {X} (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k] [Algebra.IsAlgebraic ℚ_[p] k]
 
 /-- **The transfer along `π₁(X) ↪ π₁(E ∖ {O})`**: if the automorphisms of `π₁(X)` preserve `Δ`
 (`hΔ`), extend to `π₁(E ∖ {O})` (`AutExtendsOnce X`), and the local Thm 1.9 holds for `E ∖ {O}`
-(`LocalNFConj X.E`), then `FieldLiftAlgOf` holds for `piToGX X`. -/
+(`AutNFConj X.E`), then `FieldLiftAlgOf` holds for `piToGX X`. -/
 theorem fieldLiftAlgOf_of_autExtendsOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
     (hpm : X.pm = false)
     (hΔ : ∀ (α : X.genuinePi1 ≃ₜ* X.genuinePi1) (g : X.genuinePi1),
       piConstX X (α g) = 1 ↔ piConstX X g = 1)
-    (hext : AutExtendsOnce X) (h : LocalNFConj X.E) : FieldLiftAlgOf (piToGX X p) := by
+    (hext : AutExtendsOnce X) (h : AutNFConj X.E) : FieldLiftAlgOf (piToGX X p) := by
   intro α
   obtain ⟨β, hβ, hβΔ⟩ := hext α (hΔ α)
   obtain ⟨τ₀, hτ₀⟩ := exists_qbar_compat_of_nfConj X.E p β hβΔ h
@@ -189,21 +201,17 @@ variable {k : Type} [Field k] [CharZero k] {K₀ : Type} [Field K₀] [NumberFie
   (Ω : Type) [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic k Ω] [CharZero Ω]
   [IsSlimGk k Ω]
 
-/-- **`π₁(E ∖ {O}) ≅ Π_U` of `(E₀ ∖ {O})_k`** for `E = (E₀)_k`, as an open embedding matching the
-geometric subgroups (`piXArith`, then the `bcExt` comparison `exists_piEquiv_bc`). -/
-theorem exists_openEmbedding_once_bcExt (E : WeierstrassCurve k) [E.IsElliptic]
+/-- **`π₁(E ∖ {O}) ≃ₜ* Π_U` of `(E₀ ∖ {O})_k`** for `E = (E₀)_k`, matching the geometric subgroups
+(`piXArith`, then the `bcExt` comparison `exists_piEquiv_bc`). -/
+theorem exists_piEquiv_once_bcExt (E : WeierstrassCurve k) [E.IsElliptic]
     (hE : E = E₀.map (algebraMap K₀ k)) :
-    ∃ Ψ : (Orbicurve.oncePunctured E).genuinePi1 →*
+    ∃ Ψ : (Orbicurve.oncePunctured E).genuinePi1 ≃ₜ*
         (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).Pi,
-      IsOpenEmbedding Ψ ∧ ∀ y,
-        (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).pr (Ψ y) = 1 ↔
+      ∀ y, (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).pr (Ψ y) = 1 ↔
           piConstX (Orbicurve.oncePunctured E) y = 1 := by
   subst hE
   obtain ⟨Φ, c, hΦ⟩ := exists_piEquiv_bc k E₀ Ω
-  refine ⟨Φ.toMulEquiv.toMonoidHom.comp
-      (piXArith (E₀.map (algebraMap K₀ k)) Ω).toMulEquiv.toMonoidHom,
-    Φ.toHomeomorph.isOpenEmbedding.comp
-      (piXArith (E₀.map (algebraMap K₀ k)) Ω).toHomeomorph.isOpenEmbedding, fun y => ?_⟩
+  refine ⟨(piXArith (E₀.map (algebraMap K₀ k)) Ω).trans Φ, fun y => ?_⟩
   have h1 := hΦ (piXArith (E₀.map (algebraMap K₀ k)) Ω y)
   change projGk Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)
       (Φ (piXArith (E₀.map (algebraMap K₀ k)) Ω y)) = 1 ↔ _
@@ -212,6 +220,18 @@ theorem exists_openEmbedding_once_bcExt (E : WeierstrassCurve k) [E.IsElliptic]
     (compl_XE_nonempty (E₀.map (algebraMap K₀ k)))
       (piXArith (E₀.map (algebraMap K₀ k)) Ω y) = 1
   rw [mul_inv_eq_one, mul_eq_left]
+
+/-- **`π₁(E ∖ {O}) ≅ Π_U` of `(E₀ ∖ {O})_k`** for `E = (E₀)_k`, as an open embedding matching the
+geometric subgroups (`exists_piEquiv_once_bcExt`). -/
+theorem exists_openEmbedding_once_bcExt (E : WeierstrassCurve k) [E.IsElliptic]
+    (hE : E = E₀.map (algebraMap K₀ k)) :
+    ∃ Ψ : (Orbicurve.oncePunctured E).genuinePi1 →*
+        (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).Pi,
+      IsOpenEmbedding Ψ ∧ ∀ y,
+        (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).pr (Ψ y) = 1 ↔
+          piConstX (Orbicurve.oncePunctured E) y = 1 := by
+  obtain ⟨Ψ, hΨ⟩ := exists_piEquiv_once_bcExt E₀ Ω E hE
+  exact ⟨Ψ.toMulEquiv.toMonoidHom, Ψ.toHomeomorph.isOpenEmbedding, hΨ⟩
 
 /-- **`π₁(X) ↪ Π_U` of `(E₀ ∖ {O})_k`**: for a model orbicurve `X` over `k` whose curve is the
 base change of an elliptic curve `E₀` over a number field `K₀ ⊆ k`, the genuine `π₁(X)` is an open
@@ -320,10 +340,23 @@ docstring for the mathematical argument (the `K_v`-core `C_v` of `X̲_v`, [AbsTo
 [CanLift] Prop 2.7). -/
 def PivAutExtends : Prop := AutExtendsOnce (Xv D v)
 
+/-- `K_v` is finite over `ℚ_{p_v}` (for the structure `padicAlg D v`). -/
+lemma finiteDimensional_padicAlg :
+    letI := padicAlg D v
+    FiniteDimensional ℚ_[pv D v] (Kv D v) :=
+  LocalConstruct.finite_padicAlgebra (p := pv D v) rfl
+
+/-- **The named debt `LocalNFConj` at `v`**: `LocalNFConj` for `K_v / ℚ_{p_v}` and the curve `E_K`
+of `X̲_K` over the number field `K` (so `(E_K)_{K_v} = E_v`, `Xv_E`). -/
+abbrev LocalNFConjAt : Prop :=
+  letI := padicAlg D v
+  haveI := finiteDimensional_padicAlg D v
+  LocalNFConj (pv D v) (Kv D v) D.orb.XKu.E
+
 /-- **The field statement at `v` from the local Thm 1.9 for `E_v ∖ {O}`**: `DeltaCharacteristicEt`,
-`PivAutExtends` and `LocalNFConj` for `E_v` give `FieldLiftEtAlg D v`. -/
+`PivAutExtends` and `LocalNFConj` for `E_v = (E_K)_{K_v}` give `FieldLiftEtAlg D v`. -/
 theorem fieldLiftEtAlg_of_localNFConj (hΔ : DeltaCharacteristicEt D v)
-    (hext : PivAutExtends D v) (h : LocalNFConj (Xv D v).E) : FieldLiftEtAlg D v := by
+    (hext : PivAutExtends D v) (h : LocalNFConjAt D v) : FieldLiftEtAlg D v := by
   letI := padicAlg D v
   haveI := isAlgebraic_padicAlg D v
   obtain ⟨hℓ, hM, hpm⟩ := piToOnce_cond_Xv D v
@@ -331,7 +364,7 @@ theorem fieldLiftEtAlg_of_localNFConj (hΔ : DeltaCharacteristicEt D v)
 
 /-- **At `v ∉ V^bad`** (`DeltaCharacteristic D v` for the profinite `Π_v`). -/
 theorem fieldLiftEtAlg_of_localNFConj_good (hv : v ∉ D.VBad) (hΔ : DeltaCharacteristic D v)
-    (hext : PivAutExtends D v) (h : LocalNFConj (Xv D v).E) : FieldLiftEtAlg D v :=
+    (hext : PivAutExtends D v) (h : LocalNFConjAt D v) : FieldLiftEtAlg D v :=
   fieldLiftEtAlg_of_localNFConj D v (deltaCharacteristicEt_of_deltaCharacteristic D v hv hΔ) hext h
 
 end AtV
