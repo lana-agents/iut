@@ -79,7 +79,7 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # and docstrings. The inline hDelta of `fieldLiftAlgOf_oncePunctured_of_nfConj` is not consumed.
 DeltaCharacteristicEt	10	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
 PivAutExtends	8	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
-LocalNFConj	8	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a number field, k/Q_p finite, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model)
+LocalNFConj	7	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a number field, k/Q_p finite, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model)
 # Wave 6 track B (2026-12-20): step (b), first half (Thm19/DecompIsoPadicAut.lean,
 # PrimeStrip/LocalNFPoints.lean): Delta-preserving automorphisms of Pi_U over K_v (and of Pi_v, through
 # PivAutExtends) map NF-point decomposition groups to point decomposition groups. hDGCp +6,
@@ -87,3 +87,8 @@ LocalNFConj	8	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a nu
 # exists_aut_bcExt_ptDecomps and exists_aut_piU_ptDecomps (pass-through, not new debts).
 # LocalNFConj is restricted to curves defined over a number field over finite extensions of Q_p (review
 # remark of PR #28); the unrestricted body is the plain definition AutNFConj, not assumed for arbitrary E.
+# Correction (review of PR #29): the 10 -> 8 drop of LocalNFConj is NOT a reduction, it is a move of the
+# two consumers fieldLiftEtAlg_of_localNFConj(_good) to the alias LocalNFConjAt, so both are tracked here.
+# (A further -1 on LocalNFConj is a docstring edit.)
+LocalNFConjAt	4	MR9	instance of the debt LocalNFConj at K_v, E_K (same statement; consumed by fieldLiftEtAlg_of_localNFConj(_good))
+AutNFConj	6	MR9	plain definition, the old body of the debt LocalNFConj; must not be assumed for an arbitrary E (only LocalNFConj / LocalNFConjAt, which restrict to E_0 over a number field, may be)

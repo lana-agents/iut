@@ -23,7 +23,7 @@ level-`ℓ` cover `X̲_v = Xv D v` of type `(1, ℓ-tors)`.
   automorphism of `π₁(X)` extends along `piToOnce` to a `Δ`-preserving automorphism of
   `π₁(E ∖ {O})`) and **`fieldLiftAlgOf_of_autExtendsOnce`**: the automorphisms of `π₁(X)` preserve
   `Δ`, they extend (`AutExtendsOnce X`), and the `Δ`-preserving automorphisms of the Galois model of
-  `E ∖ {O}` have the conjugation property on `\bar{ℚ}` (`LocalNFConj E`), then `FieldLiftAlgOf` for
+  `E ∖ {O}` have the conjugation property on `\bar{ℚ}` (`AutNFConj E`), then `FieldLiftAlgOf` for
   `piToGX X`.
 * **At `v`**: three named inputs (all in `scripts/debts.txt`):
   - `DeltaCharacteristicEt D v`: the automorphisms of the profinite `π₁(X̲_v)` preserve `Δ`
@@ -37,8 +37,9 @@ level-`ℓ` cover `X̲_v = Xv D v` of type `(1, ℓ-tors)`.
     `G_v` ([AbsTopII] Cor 3.3 (i), from the rel-isom-DGC over `K_v`), so `α` extends to `π₁(C_v)`.
     The extension preserves `π₁(X_v) = π₁(X̲_v) · Δ_{X_v}`, because `Δ_{X_v}` is the unique
     torsion-free subgroup of index `2` of `Δ_{C_v} ≅ ℤ/2 * ℤ/2 * ℤ/2`.
-  - `LocalNFConj (Xv D v).E`: the local [AbsTopIII] Thm 1.9 (e) for `X_v = E_v ∖ {O}` in its
-    `\bar{ℚ}`-form (`NFConj`), i.e. step (c) (the local form of `exists_conj_of_aut`).
+  - `LocalNFConjAt D v` (the debt `LocalNFConj` at `K_v`, `E_K`): the local [AbsTopIII] Thm 1.9 (e)
+    for `X_v = E_v ∖ {O}` in its `\bar{ℚ}`-form (`NFConj`), i.e. step (c) (the local form of
+    `exists_conj_of_aut`).
 
   **`fieldLiftEtAlg_of_localNFConj`**: these three inputs give `FieldLiftEtAlg D v`.
   `fieldLiftEtAlg_of_localNFConj_good` is the case `v ∉ V^bad`, with `DeltaCharacteristic D v`.
@@ -47,7 +48,8 @@ level-`ℓ` cover `X̲_v = Xv D v` of type `(1, ℓ-tors)`.
   curves-jacobian's `bcExt`), `Π_v` is an open subgroup of `Π_U` of `hypCurveXK K_v E_K` (on which
   the NF-points `ptDecompsNF` are stated), with `Δ_v` the preimage of `ker pr`.
 
-**Not done here:** steps (b) and (c) of the plan (NF-points to NF-points; `LocalNFConj` itself).
+**Not done here:** the second half of step (b) (NF-points to NF-points) and step (c) (`LocalNFConj`
+itself). The first half of step (b) now lives in `PrimeStrip/LocalNFPoints.lean`.
 `PivAutExtends` and `DeltaCharacteristicEt` are open inputs. No debt is discharged.
 -/
 

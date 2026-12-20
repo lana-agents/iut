@@ -2381,7 +2381,7 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   **`exists_openEmbedding_bcExt`** / **`exists_openEmbedding_piv_bcExt`**: `Π_v = π₁(X̲_v)` is an open subgroup of
   `Π_U` of `hypCurveXK K_v E_K` (composite of `piToOnce`, `piXArith`, `exists_piEquiv_bc`) with `Δ_v` the preimage of
   `ker pr`.
-* **The transfer (conditional).** `AutExtendsOnce X`, `LocalNFConj E` (definitions);
+* **The transfer (conditional).** `AutExtendsOnce X`, `AutNFConj E` (definitions);
   `fieldLiftAlgOf_of_autExtendsOnce`; at `v`: **`fieldLiftEtAlg_of_localNFConj`** (`DeltaCharacteristicEt D v`,
   `PivAutExtends D v := AutExtendsOnce (Xv D v)`, `LocalNFConj (Xv D v).E` ⟹ `FieldLiftEtAlg D v`) and
   `fieldLiftEtAlg_of_localNFConj_good` (`v ∉ V^bad`, with `DeltaCharacteristic D v` through
@@ -2431,4 +2431,5 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   NF-point; this needs the invariance of `π₁` of curves under `K̄₁ ⊆ K̄_v` and the Thm19 chain over algebraic `K`.
 * **Debts:** no debt discharged, none added. `hDGCp` 17 → 23, `DeltaCharacteristicEt` 9 → 10, `PivAutExtends` 7 → 8
   (the consumers `map_mem_ptDecomps_padic_aut`, `exists_aut_bcExt_ptDecomps`, `exists_aut_piU_ptDecomps`), `LocalNFConj`
-  10 → 8. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
+  10 → 8 is **not a reduction**: it is a move of the two consumers `fieldLiftEtAlg_of_localNFConj(_good)` to the alias
+  `LocalNFConjAt` (same debt at `K_v`, `E_K`), now tracked in `debts.txt` together with `AutNFConj`. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
