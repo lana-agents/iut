@@ -94,8 +94,8 @@ theorem kbarHemi_piConstX (x : (Orbicurve.oncePunctured E).genuinePi1)
         (kbarHemi E z) := by
   obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective x
   apply Subtype.ext
-  rw [coe_kbarHemi, genuinePi1HemiXEquiv, pi1Congr_mk]
-  erw [piToGk_mk, algebraMap_hToGk_apply]
+  rw [coe_kbarHemi, genuinePi1HemiXEquiv]
+  erw [pi1Congr_mk, piToGk_mk, algebraMap_hToGk_apply]
   exact (hemiGalEquiv_apply' E h.1 z).symm
 
 /-- The geometric subgroups correspond: `piConstX x = 1` iff `piToGk` of its image is `1`. -/
@@ -139,6 +139,7 @@ lemma piXArith_apply (x : (Orbicurve.oncePunctured E).genuinePi1) :
       piBridge (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E)
         (genuinePi1HemiXEquiv E x) := by
   rw [piXArith, ContinuousMulEquiv.trans_apply]
+  rfl
 
 /-- **`piXArith` lies over `G_K`**: `pr ∘ piXArith = gkBridge ∘ piToGk ∘ genuinePi1HemiXEquiv`. -/
 theorem pr_piXArith (x : (Orbicurve.oncePunctured E).genuinePi1) :
@@ -146,7 +147,8 @@ theorem pr_piXArith (x : (Orbicurve.oncePunctured E).genuinePi1) :
       gkBridge (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E)
         (piToGk (curveGaloisData K (transcendental_xN E)) (genuinePi1HemiXEquiv E x)) := by
   rw [piXArith_apply]
-  exact (gkBridge_piToGk (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E) _).symm
+  exact (gkBridge_piToGk (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E)
+    _).symm
 
 /-- **`piXArith` matches the geometric subgroups**: `Δ = ker piConstX` goes onto `ker pr`. -/
 theorem pr_piXArith_eq_one_iff (x : (Orbicurve.oncePunctured E).genuinePi1) :
