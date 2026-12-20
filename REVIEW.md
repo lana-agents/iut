@@ -50,6 +50,13 @@ that is only an out-of-date local main, not the PR.)
 - `j_Xv_notMem`: `(Xv D v).E = D.E.map (F → K_t → K_v)` and `map_j`: correct and non-degenerate.
 
 ## 3. Build
+- **BLOCKER: the repo validation (`.orchestra/validation.sh`) fails at its first step.** The import check
+  (`lake exe mk_all --lib Iut --git --check` on `Iut.lean` without its header) reports *"The file 'Iut.lean' is out of
+  date: run `lake exe mk_all --git` to update it"*. Cause: in `Iut.lean` the PR inserts
+  `import Iut.Reconstruction.Cusp.HemiArithGen` *after* `…Cusp.HemiCoreBaseChange` (line 551). Sorted order needs it
+  *before* (`HemiA… < HemiC…`). Main `03605fb` passes the same check ("No update necessary"). I swapped lines
+  550/551 in a scratch worktree, and the check then passes. `Iut4Sec1.lean` passes. `shell_lint.sh --ratchet` passes
+  at head. The PR's GitHub CI does not run this import check, which is why it is green.
 - PR CI run 50685478746 on **head 99d26ba** (the commit message still says "pending"; it has since finished):
   conclusion **success**, `lake build --wfail`, ✔ CoverIsoDGCGen, HemiArithGen, HemiSelfCommGen, LocalCoreSelfComm;
   "Build completed successfully (12559 jobs)".
@@ -90,6 +97,14 @@ that is only an out-of-date local main, not the PR.)
 The PR body is stale ("work in progress, nothing proved yet"). The last commit message is accurate except that (a)
 its CI line is outdated (CI is now green on 99d26ba), and (b) it does not say that `CanLift27ArithNonCM` is unproved.
 Use the text below.
+
+## Required changes
+
+1. `Iut.lean`: move `import Iut.Reconstruction.Cusp.HemiArithGen` to just before
+   `import Iut.Reconstruction.Cusp.HemiCoreBaseChange` (just after `…Cusp.GaloisConj`), or regenerate it with
+   `lake exe mk_all --git` and keep the copyright header. Then re-run `.orchestra/validation.sh` (its import check
+   fails at 99d26ba). The mathematical content is approved as is. After this one-line fix, a re-review only needs to
+   confirm the diff and a green validation and CI.
 
 ## Summary for the manager (usable as final PR description)
 
@@ -133,4 +148,8 @@ Non-blocking follow-ups:
 1. Add a debts.txt/ROADMAP entry for `CanLift27ArithNonCM` (`h27a`).
 2. Derive `CoverIsoDGC`/`hemi_selfComm` from the generic versions, to remove the duplication.
 
-VERDICT: APPROVE 99d26ba4ea0c1c6dd50056b4658fd06b36d8b73e
+Required changes (repeated):
+1. Fix the import order in `Iut.lean` (`Cusp.HemiArithGen` must come before `Cusp.HemiCoreBaseChange`). The
+   validation's `mk_all --check` fails at 99d26ba.
+
+VERDICT: CHANGES NEEDED
