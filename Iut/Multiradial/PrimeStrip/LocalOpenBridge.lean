@@ -301,7 +301,7 @@ theorem deltaCharacteristicEt_of_deltaCharacteristic (hv : v ∉ D.VBad)
       ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v), continuous_piToGX (Xv D v) (pv D v)⟩
       (piData_of_not_mem D v hv) h
   have hker : ∀ g, piToGX (Xv D v) (pv D v) g = 1 ↔ piConstX (Xv D v) g = 1 :=
-    piToGX_eq_one_iff (Xv D v) (pv D v)
+    fun g => piToGX_eq_one_iff (pv D v) (Xv D v) g
   intro α g
   rw [← hker, ← hker, ← MonoidHom.mem_ker, ← MonoidHom.mem_ker]
   constructor
