@@ -2348,3 +2348,23 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `beadadc`: only `continuous_temperedToEtale` and compatibilities with Galois/inertia maps), so `TempAutExtends` needs
   that statement in tfg first (every finite-index open subgroup of `π₁^{tp}` is the preimage of an open subgroup of `π₁`,
   and the image is dense).
+
+### Wave 4 (2026-12-19): step (a), the genuine `π₁(E ∖ {O})` as `arithmeticExt` over `K_v`
+* `Thm19/ArithBridge.lean`, `ArithBridgeDecomp.lean`, `ArithBridgeGk.lean`: `[NumberField K]` → `[CharZero K]
+  [IsSlimGk K Ω]` (proofs unchanged). `piBridge` (Galois model `Pi (curveGaloisData K hτ)` ≃ₜ* `Π_U` of
+  `arithmeticExt`), `gkBridge`, `gkBridge_piToGk`, `projGk_piBridge_eq_one_iff`, `map_decompH_piBridge`,
+  `mem_cusps_iff_piBridge` now hold over finite extensions of `ℚ_p`.
+* New `PrimeStrip/LocalArithBridge.lean`: `kbarHemi`, **`kbarHemi_piConstX`** (iut's `piConstX` is cj's `piToGk`
+  under `genuinePi1HemiXEquiv`), `piConstX_eq_one_iff`; **`piXArith`** (`π₁(E ∖ {O}) ≃ₜ* (arithmeticExt Ω
+  (hypCurveE E) _).Pi`, any `K` of char. 0 with slim `G_K`), `pr_piXArith`, `pr_piXArith_eq_one_iff` (an isomorphism
+  of extensions over `G_K`). `ConjConst X` (definition; not assumed anywhere): every automorphism of `π₁(X)` acts on
+  `Gal(k̄/k)` by conjugation by a field automorphism of `k̄`; **`fieldLiftAlgOf_piToGX_of_conj`**
+  (`ConjConst X → FieldLiftAlgOf (piToGX X p)`), `fieldLiftEtAlg_of_conjConst` (at `X = Xv D v`),
+  **`conjConst_oncePunctured_of_conj`** (for `E ∖ {O}`, from the conjugation property of the Galois model, the shape
+  of `exists_conj_of_aut`).
+* **Not discharged:** `FieldLiftEtAlg D v`. What remains: (b) NF-points to NF-points; (c) the local `RecTripleIso`,
+  i.e. the conjugation property for `Pi (curveGaloisData K_v _)` (local `exists_conj_of_aut`; needs
+  `DeltaCharacteristic` for `Δ`-preservation); and the passage from `π₁(E_v ∖ {O})` to the open subgroup
+  `Π_v = π₁(X̲_v)` (type `(1, ℓ-tors)`): a local self-commensuration of `π₁(C_v)` (as `piCmod_selfComm` +
+  `ExtendAut.exists_extend` globally) or a Galois model / `HypCurve` of `X̲_v` itself (cj has only `E ∖ E[N]`,
+  `hypCurveVN`). At `V^bad` also `TempAutExtends`.

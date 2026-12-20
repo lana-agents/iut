@@ -18,8 +18,9 @@ group `Π_U`: step (a) produces it with its cuspidal subgroups by Belyi cuspidal
 `arithmeticExt Ω C hc`), steps (b)–(e) use the Kummer classes in `H¹(Π_U, Ẑ(1))`
 (`Thm19/*.lean`, on the Galois model `Pi (curveGaloisData K hτ) = H ⧸ ⟨⟨S⟩⟩` of
 continuous-kummer-theory). This file identifies the two, compatibly with the inertia groups,
-for an affine hyperbolic curve `C` over a number field `K` (`U = X̄ ∖ {cusps}`, `hc`: a cusp
-exists) and a coordinate `τ` of `X̄` with `U = chartOne τ` (`exists_coord`):
+for an affine hyperbolic curve `C` over a field `K` of characteristic `0` with slim `G_K` (number
+fields, finite extensions of `ℚ_p`; `U = X̄ ∖ {cusps}`, `hc`: a cusp exists) and a coordinate `τ`
+of `X̄` with `U = chartOne τ` (`exists_coord`):
 
 * `bridgeGen`: `Π_U ≃ₜ* π₁ᵉᵗ(U)` at the generic geometric point, from curves-jacobian
   `genericL_spec` (SGA 1 V.8.2; `S_U = S` by `SU_chartOne`);
@@ -71,8 +72,8 @@ end FG
 
 section Bridge
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] [IsSlimGk K Ω] (C : HypCurve K)
   [hc : Fact (C.U : Set C.Xbar)ᶜ.Nonempty]
 
 local instance isIntegral_Xbar : IsIntegral C.Xbar := IsCurveOver.isIntegral K C.Xbar

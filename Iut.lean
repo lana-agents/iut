@@ -483,6 +483,7 @@ import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.KummerLiftPf
 import Iut.Multiradial.PrimeStrip.KummerRigid
 import Iut.Multiradial.PrimeStrip.Local
+import Iut.Multiradial.PrimeStrip.LocalArithBridge
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
 import Iut.Multiradial.PrimeStrip.Mu

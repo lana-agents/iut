@@ -57,8 +57,8 @@ end Decomp
 
 section Bridge
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {C : HypCurve K}
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] [IsSlimGk K Ω] {C : HypCurve K}
   [hc : Fact (C.U : Set C.Xbar)ᶜ.Nonempty]
 
 attribute [local instance] isIntegral_Xbar algFF algFFL₀
@@ -109,17 +109,36 @@ theorem map_decompH_piBridge (W : ValuationSubring (FFClosure C.Xbar)) :
 
 /-! ### The geometric fundamental group `Δ_U` -/
 
+/-- `σ` is compatible with the constants: `K → K(X̄)` and `K → Ω` (`ffEmb_algebraMap`). -/
+lemma σc_algebraMap_K (a : K) :
+    σc (Ω := Ω) (C := C) (algebraMap K (FFClosure C.Xbar) a) =
+      algebraMap Ω (FFClosure (geomCurve Ω C)) (algebraMap K Ω a) := by
+  rw [IsScalarTower.algebraMap_apply K C.Xbar.functionField (FFClosure C.Xbar), σc_algebraMap,
+    algebraMap_algFF, ffEmb_algebraMap]
+
 /-- Elements of `K(X̄_Ω)^alg` coming from `Ω` are moved by `σ⁻¹` into `k̄ ⊆ K(X̄)^alg`. -/
 lemma σc_symm_algebraMap_mem_kbar (c : Ω) :
     (σc (Ω := Ω) (C := C)).symm (algebraMap Ω (FFClosure (geomCurve Ω C)) c) ∈
       kbar K (FFClosure C.Xbar) := by
-  haveI : Algebra.IsAlgebraic ℚ Ω := Algebra.IsAlgebraic.trans ℚ K Ω
-  have h1 : IsAlgebraic ℚ (algebraMap Ω (FFClosure (geomCurve Ω C)) c) :=
-    (Algebra.IsAlgebraic.isAlgebraic c).algHom (algebraMap Ω _).toRatAlgHom
-  have h2 : IsAlgebraic ℚ
-      ((σc (Ω := Ω) (C := C)).symm (algebraMap Ω (FFClosure (geomCurve Ω C)) c)) :=
-    h1.algHom (σc (Ω := Ω) (C := C)).symm.toRingHom.toRatAlgHom
-  exact mem_algebraicClosure_iff.2 (h2.tower_top K)
+  let ψ : Ω →ₐ[K] FFClosure C.Xbar :=
+    { (σc (Ω := Ω) (C := C)).symm.toRingHom.comp (algebraMap Ω (FFClosure (geomCurve Ω C))) with
+      commutes' := fun a => by
+        change (σc (Ω := Ω) (C := C)).symm (algebraMap Ω _ (algebraMap K Ω a)) = _
+        rw [← σc_algebraMap_K, RingEquiv.symm_apply_apply] }
+  exact mem_algebraicClosure_iff.2 ((Algebra.IsAlgebraic.isAlgebraic (R := K) c).algHom ψ)
+
+/-- Elements of `k̄ ⊆ K(X̄)^alg` are moved by `σ` into `Ω`. -/
+lemma exists_algebraMap_eq_σc_of_mem_kbar {y : FFClosure C.Xbar}
+    (hy : y ∈ kbar K (FFClosure C.Xbar)) :
+    ∃ c : Ω, algebraMap Ω (FFClosure (geomCurve Ω C)) c = σc (Ω := Ω) (C := C) y := by
+  letI : Algebra K (FFClosure (geomCurve Ω C)) :=
+    ((algebraMap Ω (FFClosure (geomCurve Ω C))).comp (algebraMap K Ω)).toAlgebra
+  haveI : IsScalarTower K Ω (FFClosure (geomCurve Ω C)) :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let χ : FFClosure C.Xbar →ₐ[K] FFClosure (geomCurve Ω C) :=
+    { (σc (Ω := Ω) (C := C)).toRingHom with commutes' := fun a => σc_algebraMap_K a }
+  exact exists_algebraMap_eq_of_isAlgebraic_Omega Ω C _
+    (((mem_algebraicClosure_iff.1 hy).algHom χ).tower_top Ω)
 
 /-- **`h ∈ Δ` transports into the geometric Galois group**: if `h` fixes `k̄`, its transport fixes
 `K(X̄_Ω)` (it fixes `Ω` and `L₀ ⊇ Γ(U)`, which generate `K(X̄_Ω)`). -/
@@ -184,9 +203,7 @@ theorem projGk_piBridge_eq_one_iff (p : Pi (curveGaloisData K hτ)) :
       rw [piToGk_mk, piToGk_mk] at heq
       rw [← heq]
       refine (hToGk_eq_one_iff _ _).2 fun y hy => ?_
-      have hyQ : IsAlgebraic ℚ y := (mem_algebraicClosure_iff.1 hy).restrictScalars ℚ
-      obtain ⟨c, hc'⟩ := exists_algebraMap_eq_of_isAlgebraic Ω C (σc (Ω := Ω) (C := C) y)
-        (hyQ.algHom (σc (Ω := Ω) (C := C)).toRingHom.toRatAlgHom)
+      obtain ⟨c, hc'⟩ := exists_algebraMap_eq_σc_of_mem_kbar (Ω := Ω) (C := C) hy
       change (σc (Ω := Ω) (C := C)).symm
         ((σ : FFClosure (geomCurve Ω C) ≃ₐ[K₀ Ω (coordT (geomCoord Ω C))]
           FFClosure (geomCurve Ω C)) (σc (Ω := Ω) (C := C) y)) = y
