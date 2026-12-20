@@ -20,7 +20,7 @@ PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	11	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
 TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
-DeltaCharacteristic	36	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	35	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	45	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
@@ -74,7 +74,7 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # Wave 5 (2026-12-20): step (a) continued (PrimeStrip/LocalOpenBridge.lean): the open embedding
 # pi_1(X_v) -> pi_1(E_v \ {O}) (`piToOnce`, proved, compatible with piConstX / piToGX) and the transfer
 # `fieldLiftEtAlg_of_localNFConj`: FieldLiftEtAlg D v from the three inputs below. FieldLiftEtAlg +4 there:
-# conclusions of that reduction and docstrings, not consumers. DeltaCharacteristic +9 there: the consumer
+# conclusions of that reduction and docstrings, not consumers. DeltaCharacteristic +8 there: the consumer
 # `fieldLiftEtAlg_of_localNFConj_good` (v not in V^bad) via `deltaCharacteristicEt_of_deltaCharacteristic`,
 # and docstrings. The inline hDelta of `fieldLiftAlgOf_oncePunctured_of_nfConj` is not consumed.
 DeltaCharacteristicEt	9	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
