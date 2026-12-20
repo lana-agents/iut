@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.LocalArithBridge
+import Iut.Reconstruction.Thm19.LocalBcExt
 
 /-!
 # The field statement at `v`, step (a) continued: from `π₁(E_v ∖ {O})` to `Π_v = π₁(X̲_v)`
@@ -77,9 +78,10 @@ def piToOnce : X.genuinePi1 →* (Orbicurve.oncePunctured X.E).genuinePi1 :=
 
 variable {X}
 
+omit [CharZero k] in
 /-- `[ℓ](M) = 0` for `M ⊆ E[ℓ]`. -/
 lemma nsmul_mem_bot_of_le_torsion (hM : X.M ≤ X.torsion) :
-    ∀ P ∈ X.M, X.level • P ∈ (⊥ : AddSubgroup X.E.toAffine.Point) := fun P hP =>
+    ∀ P ∈ X.M, X.level • P ∈ (⊥ : AddSubgroup X.E.toAffine.Point) := fun _ hP =>
   (AddSubgroup.mem_bot).2 (AddSubgroup.torsionBy.nsmul_iff.1 (hM hP))
 
 /-- The condition under which `pi1MapC` is the map induced by the inclusion of Galois groups. -/
@@ -170,6 +172,48 @@ theorem fieldLiftAlgOf_of_autExtendsOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.to
 
 end Transfer
 
+/-! ### `π₁(X) ↪ Π_U` of curves-jacobian's base change `(E₀ ∖ {O})_k` -/
+
+section BcExt
+
+variable {k : Type} [Field k] [CharZero k] {K₀ : Type} [Field K₀] [NumberField K₀]
+  [Algebra K₀ k] (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic]
+  (Ω : Type) [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic k Ω] [CharZero Ω]
+  [IsSlimGk k Ω]
+
+/-- **`π₁(X) ↪ Π_U` of `(E₀ ∖ {O})_k`**: for a model orbicurve `X` over `k` whose curve is the
+base change of an elliptic curve `E₀` over a number field `K₀ ⊆ k`, the genuine `π₁(X)` is an open
+subgroup of curves-jacobian's `Π_U` of `hypCurveXK k E₀ = (hypCurveX E₀).bcExt k`, and the
+geometric subgroups correspond (`Δ_X = ker piConstX` is the preimage of `ker pr`). Composite of
+`piToOnce`, `piXArith` and the `bcExt` comparison `exists_piEquiv_bc` (`Thm19/LocalBcExt.lean`). -/
+theorem exists_openEmbedding_bcExt (X : Orbicurve k) (hE : X.E = E₀.map (algebraMap K₀ k))
+    (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false) :
+    ∃ j : X.genuinePi1 →* (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).Pi,
+      IsOpenEmbedding j ∧ ∀ x,
+        (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).pr (j x) = 1 ↔
+          piConstX X x = 1 := by
+  obtain ⟨E, _, ℓ, M, pm⟩ := X
+  change E = _ at hE
+  subst hE
+  obtain ⟨Φ, c, hΦ⟩ := exists_piEquiv_bc k E₀ Ω
+  let X : Orbicurve k := ⟨E₀.map (algebraMap K₀ k), ℓ, M, pm⟩
+  let j₁ := (piXArith (E₀.map (algebraMap K₀ k)) Ω).toMulEquiv.toMonoidHom.comp (piToOnce X)
+  refine ⟨Φ.toMulEquiv.toMonoidHom.comp j₁, ?_, fun x => ?_⟩
+  · exact Φ.toHomeomorph.isOpenEmbedding.comp
+      ((piXArith (E₀.map (algebraMap K₀ k)) Ω).toHomeomorph.isOpenEmbedding.comp
+        (isOpenEmbedding_piToOnce (X := X) hℓ hM hpm))
+  · have h1 := hΦ (piXArith (E₀.map (algebraMap K₀ k)) Ω (piToOnce X x))
+    change projGk Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)
+        (Φ (piXArith (E₀.map (algebraMap K₀ k)) Ω (piToOnce X x))) = 1 ↔ _
+    rw [h1, ← piConstX_piToOnce (X := X) hℓ hM hpm,
+      ← pr_piXArith_eq_one_iff (E₀.map (algebraMap K₀ k)) Ω]
+    change _ ↔ projGk Ω (hypCurveE (E₀.map (algebraMap K₀ k)))
+      (compl_XE_nonempty (E₀.map (algebraMap K₀ k)))
+        (piXArith (E₀.map (algebraMap K₀ k)) Ω (piToOnce X x)) = 1
+    exact ⟨fun h => by simpa using congrArg (fun z => c⁻¹ * z * c) h, fun h => by simp [h]⟩
+
+end BcExt
+
 /-! ### At `v` -/
 
 section AtV
@@ -187,6 +231,23 @@ lemma piToOnce_cond_Xv :
   · rintro _ ⟨P, hP, rfl⟩
     exact Orbicurve.pointMap_mem_torsion _ D.orb.XKu (hM hP)
 
+/-- `E_v` is the base change of the curve `E_K` of `X̲_K` along `K → K_v`. -/
+lemma Xv_E : (Xv D v).E = D.orb.XKu.E.map (algebraMap D.Kt (Kv D v)) := rfl
+
+/-- **Step (a) at `v`: `Π_v = π₁(X̲_v)` is an open subgroup of `Π_U` of `(E_K ∖ {O})_{K_v}`**
+(curves-jacobian's `hypCurveXK (Kv D v) E_K`, on which the NF-points `ptDecompsNF` and the Belyi
+cuspidalisation over `K_v` are stated), with `Δ_v = ker piConstX` the preimage of `ker pr`. -/
+theorem exists_openEmbedding_piv_bcExt (Ω : Type) [Field Ω] [Algebra (Kv D v) Ω] [IsAlgClosed Ω]
+    [Algebra.IsAlgebraic (Kv D v) Ω] [CharZero Ω] [IsSlimGk (Kv D v) Ω] :
+    ∃ j : (Xv D v).genuinePi1 →* (arithmeticExt Ω (hypCurveXK (Kv D v) D.orb.XKu.E)
+        (compl_XEK_nonempty (Kv D v) D.orb.XKu.E)).Pi,
+      IsOpenEmbedding j ∧ ∀ x,
+        (arithmeticExt Ω (hypCurveXK (Kv D v) D.orb.XKu.E)
+          (compl_XEK_nonempty (Kv D v) D.orb.XKu.E)).pr (j x) = 1 ↔
+          piConstX (Xv D v) x = 1 :=
+  let h := piToOnce_cond_Xv D v
+  exists_openEmbedding_bcExt D.orb.XKu.E Ω (Xv D v) (Xv_E D v) h.1 h.2.1 h.2.2
+
 /-- **[AbsAnab] Lemma 1.3.8 for the profinite `π₁(X̲_v)` (named debt)**: every automorphism of
 `π₁(X̲_v)` preserves `Δ = ker piConstX`. At `v ∉ V^bad` this is `DeltaCharacteristic D v`
 (`deltaCharacteristicEt_of_deltaCharacteristic`); at `v ∈ V^bad`, where `Π_v` is the tempered group,
@@ -195,6 +256,23 @@ def DeltaCharacteristicEt : Prop :=
   ∀ (α : (Xv D v).genuinePi1 ≃ₜ* (Xv D v).genuinePi1) (g : (Xv D v).genuinePi1),
     piConstX (Xv D v) (α g) = 1 ↔ piConstX (Xv D v) g = 1
 
+/-- `Π_v` and `Π_v → G_v` at `v ∉ V^bad`: the profinite `π₁(X̲_v)` with `piToGX`. -/
+lemma piData_of_not_mem (hv : v ∉ D.VBad) :
+    letI := padicAlg D v
+    haveI := isAlgebraic_padicAlg D v
+    piData D v = ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v),
+      continuous_piToGX (Xv D v) (pv D v)⟩ := by
+  unfold piData
+  rw [if_neg hv]
+
+/-- Transport of the `Δ`-preservation statement along an equality of the data `(Π, Π → G_v)`. -/
+lemma map_ker_eq_of_piData_eq {pd pd' : Σ G : TopGrp, {f : G.carrier →* Gv D v // Continuous f}}
+    (hpd : pd = pd')
+    (h : ∀ α : pd.1.carrier ≃ₜ* pd.1.carrier, pd.2.1.ker.map (α : _ →* _) = pd.2.1.ker) :
+    ∀ α : pd'.1.carrier ≃ₜ* pd'.1.carrier, pd'.2.1.ker.map (α : _ →* _) = pd'.2.1.ker := by
+  subst hpd
+  exact h
+
 /-- **At `v ∉ V^bad`, `DeltaCharacteristicEt` is `DeltaCharacteristic`** (`Π_v = π₁(X̲_v)` there,
 and `ker(Π_v → G_v) = ker piConstX` since `galK` is an isomorphism). -/
 theorem deltaCharacteristicEt_of_deltaCharacteristic (hv : v ∉ D.VBad)
@@ -202,10 +280,8 @@ theorem deltaCharacteristicEt_of_deltaCharacteristic (hv : v ∉ D.VBad)
   letI := padicAlg D v
   haveI := isAlgebraic_padicAlg D v
   have h' : ∀ α : (Xv D v).genuinePi1 ≃ₜ* (Xv D v).genuinePi1,
-      (piToGX (Xv D v) (pv D v)).ker.map (α : _ →* _) = (piToGX (Xv D v) (pv D v)).ker := by
-    unfold DeltaCharacteristic deltaV piToG Piv piData at h
-    rw [if_neg hv] at h
-    exact h
+      (piToGX (Xv D v) (pv D v)).ker.map (α : _ →* _) = (piToGX (Xv D v) (pv D v)).ker :=
+    map_ker_eq_of_piData_eq D v (piData_of_not_mem D v hv) h
   have hker : ∀ g, piToGX (Xv D v) (pv D v) g = 1 ↔ piConstX (Xv D v) g = 1 := fun g => by
     change galK (Xv D v) (pv D v) (piConstX (Xv D v) g) = 1 ↔ _
     rw [← map_one (galK (Xv D v) (pv D v)), (galK (Xv D v) (pv D v)).injective.eq_iff]
