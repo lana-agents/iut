@@ -2536,7 +2536,9 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   **`placeOfF_eq_of_ratSectionGk_conj_constExt_padic`** ([GalSect] Thm 1.3 (i) / [LocAn] Thm C for rational points of
   `U`, `U_K`). These are the `p`-adic analogues of the number field statements `jacDivFree_numberField'`,
   `isKummerFaithfulJac_stage_curve_numberField`, `eta_eq_one_iff_principal_constExt`,
-  `placeOfF_eq_of_range_decompToPi_le_conj`, `placeOfF_eq_of_ratSectionGk_conj_constExt` (class B of the survey).
+  `placeOfF_eq_of_range_decompToPi_le_conj`, `placeOfF_eq_of_ratSectionGk_conj_constExt` (class B of the survey); and
+  `exists_kummerMapZHat_eq_of_isNFKummerTest_padic` ([AbsTopIII] Prop 1.8 (i) with Thm 1.9 (d) at one stage over
+  `k/ℚ_p`, the analogue of `exists_kummerMapZHat_eq_of_isNFKummerTest_numberField`).
 * **Generalised in place (no statement weakened): the generic sections of `RecOrd`, `TripleIso`, `RecPoints`,
   `OrdMatch` (`Generic`), `RecTripleIso` (`Functorial`), `NFConstEquiv` (`Functorial`: `ord_ringEquivOfIso`) and
   `GalEquiv` (`One`: `exists_resG_eq_of_ofG_eq`, `GStage.exists_fieldOf`, `kummerNF_eq_ofG_const`,

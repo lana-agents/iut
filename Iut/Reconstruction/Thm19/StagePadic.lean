@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Reconstruction.Thm19.PUStage
+import Iut.Reconstruction.Thm19.NFStage
 
 /-!
 # The Jacobian inputs of the stages over finite extensions of `ℚ_p` (MR9 wave 8)
@@ -27,7 +28,10 @@ Jacobian, [AbsTopIII] Prop 1.6 (ii) for `U_K`) are `jacDivFree_numberField'`,
   **`placeOfF_eq_of_ratSectionGk_conj_constExt_padic`**: [GalSect] Thm 1.3 (i) / [LocAn] Thm C
   for rational points of `U` and of `U_K` (points are determined by the conjugacy classes of
   their decomposition groups / sections), the input of the point matching of the Cor 3.8 lifts
-  (`samePt_of_arithDecomp_conj`).
+  (`samePt_of_arithDecomp_conj`);
+* **`exists_kummerMapZHat_eq_of_isNFKummerTest_padic`**: [AbsTopIII] Prop 1.8 (i) and Thm 1.9 (d)
+  at one stage over `k/ℚ_p` (a class of `P_U` passing the NF-Kummer test is, up to a positive
+  multiple and a constant, the Kummer class of a nonconstant NF-rational unit).
 -/
 
 open CategoryTheory AlgebraicGeometry Pi1 Pi1.Orbifold KummerTheory KummerTheory.Curve
@@ -161,6 +165,31 @@ theorem placeOfF_eq_of_ratSectionGk_conj_constExt_padic [CharZero (FFClosure X)]
       rw [← genus_eq_of_tr φ (kbarConstExt K) hφ]
       exact genus_baseChange_ne_zero_of_curveGenus k hτ hg)
     (constExt_HL_eq_curve k hτ K) hx hy hδ h
+
+
+include σ hσ p in
+/-- **[AbsTopIII] Prop 1.8 (i) and Thm 1.9 (d), one stage, over a finite extension of `ℚ_p`**
+(the analogue of `exists_kummerMapZHat_eq_of_isNFKummerTest_numberField`; `k` torally
+Kummer-faithful): if `η ∈ P_U` passes the test of Prop 1.8 (i), there are `M > 0`, a nonconstant
+NF-rational unit `w` and `b ∈ k^×` with `η^M = κ_U(w)`, and as soon as `b` has an `M`-th root in
+`k`, `η` is the Kummer class of an `M`-th root of `w`. -/
+theorem exists_kummerMapZHat_eq_of_isNFKummerTest_padic [CharZero (FFClosure X)]
+    [IsAlgClosed (FFClosure X)] (htf : IsTorallyKummerFaithful k)
+    (N : NFModel (curveGaloisData k hτ))
+    (η : ContH1 (Pi (curveGaloisData k hτ)) (ZHatOne (F (curveGaloisData k hτ)) (FFClosure X)))
+    (hη : η ∈ PU (curveGaloisData k hτ)) (htest : IsNFKummerTest N rfl η) :
+    ∃ M : ℕ, 0 < M ∧ ∃ (w : units (curveGaloisData k hτ)) (b : kˣ),
+      η ^ M = kummerMapZHat (curveGaloisData k hτ) w ∧
+      w ∉ Set.range (constUnit (curveGaloisData k hτ)) ∧
+      N.IsNFFunction ((w : (F (curveGaloisData k hτ))ˣ) : F (curveGaloisData k hτ)) ∧
+      ∀ β : kˣ, β ^ M = b → ∃ v : units (curveGaloisData k hτ),
+        η = kummerMapZHat (curveGaloisData k hτ) v ∧ v ^ M = w := by
+  obtain ⟨M, hM, w, hw, hwc, hwNF⟩ :=
+    (isNFKummerTest_iff_curve N htf σ hσ k (jacDivFree_padic X σ hσ p) η hη).1 htest
+  obtain ⟨u, b, -, hb⟩ := exists_kummerMapZHat_eq_of_pow_eq
+    (isKummerFaithfulJac_curveGaloisData_of_ext k hτ σ hσ k (jacDivFree_padic X σ hσ p))
+    (mem_range_of_isAlgebraic_F k hτ) hη hM hw
+  exact ⟨M, hM, w, b, hw, hwc, hwNF, hb⟩
 
 end Curve
 
