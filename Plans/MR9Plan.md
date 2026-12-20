@@ -2433,6 +2433,7 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   (the consumers `map_mem_ptDecomps_padic_aut`, `exists_aut_bcExt_ptDecomps`, `exists_aut_piU_ptDecomps`), `LocalNFConj`
   10 → 8 is **not a reduction**: it is a move of the two consumers `fieldLiftEtAlg_of_localNFConj(_good)` to the alias
   `LocalNFConjAt` (same debt at `K_v`, `E_K`), now tracked in `debts.txt` together with `AutNFConj`. `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
+
 ### Wave 6 track A (2026-12-20): `PivAutExtends` reduced to the self-commensuration of `π₁(C_v)`
 * **Route** ([AbsTopII] Cor 3.3, [CanLift] Prop 2.7, IUT I §3): `C_v = X_v/{±1}` is the `K_v`-core of `X̲_v`.
   `M = π₁(C_v)` (iut's orbicurve `(E_v, 1, ⊥, ±)`) contains `π₁(X_v) ⊇ π₁(X̲_v)`. `HodgeTheater/ExtendAut.exists_extend`
@@ -2504,6 +2505,7 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   chain to `FieldLiftEtAlg`: it is the conclusion of `localNFConj_of_autPreservesNFPoints`; the old consumers
   `fieldLiftEtAlg_of_localNFConj(_good)` remain as intermediate steps. Pass-through count increases (consumers at `v`
   and the generic reduction): `hDGCp` 23 → 31, `DeltaCharacteristic` 35 → 36, `DeltaCharacteristicEt` 10 → 11,
-  `PivAutExtends` 8 → 10, `FieldLiftEtAlg` 9 → 12 (conclusions), `LocalNFConj` 7 → 12, `LocalNFConjAt` 4 → 5,
-  `AutNFConj` 6 → 7 (conclusions, the weakening lemma, docstrings). `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`,
+  `PivAutExtends` 17 → 19 (relative to main after wave 6 track A), `FieldLiftEtAlg` 9 → 12 (conclusions),
+  `LocalNFConj` 7 → 14, `LocalNFConjAt` 4 → 5, `AutNFConj` 6 → 7 (conclusions, the weakening lemma, docstrings; two of
+  the `LocalNFConj` mentions come from the review wording fix). `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`,
   `TauLift` remain.
