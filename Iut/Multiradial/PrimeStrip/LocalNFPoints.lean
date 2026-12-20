@@ -178,6 +178,8 @@ theorem splits_Ψ₂Sq_XKu : D.orb.XKu.E.Ψ₂Sq.Splits := by
   rw [WeierstrassCurve.map_Ψ₂Sq]
   exact (splits_Ψ₂Sq_of_sixTorsionRational D.global.six_torsion_rational).map _
 
+set_option maxHeartbeats 1000000 in
+-- unifying the generic statement with `X̲_v`, `K_v`, `E_K` unfolds the completion `K_v`
 /-- **Step (b) at `v`, up to NF-ness of the image**: `Π_v = π₁(X̲_v)` embeds openly into `Π_U` of
 `(E_K ∖ {O})_{K_v}` (`j`, with `Δ_v` the preimage of `ker pr`), every automorphism `α` of `Π_v` is
 the restriction along `j` of a `ker pr`-preserving automorphism `Φ` of `Π_U`, and `Φ` maps the
@@ -210,8 +212,8 @@ theorem exists_aut_piU_ptDecomps (hΔ : DeltaCharacteristicEt D v) (hext : PivAu
   letI := padicAlg D v
   haveI := finiteDimensional_padicAlg D v
   obtain ⟨hℓ, hM, hpm⟩ := piToOnce_cond_Xv D v
-  exact exists_aut_bcExt_ptDecomps (pv D v) Ω hDGCp (splits_Ψ₂Sq_XKu D) (Xv D v) (Xv_E D v) hℓ hM
-    hpm hΔ hext
+  exact exists_aut_bcExt_ptDecomps (k := Kv D v) (K₀ := D.Kt) (E₀ := D.orb.XKu.E) (pv D v) Ω
+    hDGCp (splits_Ψ₂Sq_XKu D) (Xv D v) (Xv_E D v) hℓ hM hpm hΔ hext
 
 end AtV
 
