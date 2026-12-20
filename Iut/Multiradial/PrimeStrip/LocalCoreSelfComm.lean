@@ -75,8 +75,11 @@ theorem hemiPrK_genuinePi1HemiEtaleEquiv (y : (coreOrb E).genuinePi1) :
   refine AlgEquiv.ext fun w => ?_
   obtain ⟨z, rfl⟩ := (kbarHemi E).surjective w
   rw [hemiPrK_apply, h1, AlgEquiv.autCongr_apply, AlgEquiv.trans_apply, AlgEquiv.trans_apply,
-    AlgEquiv.symm_apply_apply, prCore_apply, ← kbarHemi_piConstX_core]
+    AlgEquiv.symm_apply_apply, prCore_apply]
+  exact (kbarHemi_piConstX_core E y z).symm
 
+set_option maxHeartbeats 800000 in
+-- `genuinePi1HemiEtaleEquiv` and `hemiPrK` unfold through the Galois models
 /-- **Transport of the self-commensuration** from curves-jacobian's `Π_C` (over `Gal(k̄' / K)`,
 `hemiPrK`) to iut's genuine `π₁(C)` (over `Gal(k̄ / K)`, `prCore`), along
 `genuinePi1HemiEtaleEquiv` and `kbarHemi`. -/
@@ -105,8 +108,11 @@ theorem selfComm_prCore_of_hemi (h : HodgeTheater.ExtendAut.SelfComm (hemiPrK E)
     exact (genuinePi1HemiEtaleEquiv E).toHomeomorph.isOpenMap _ hf
   obtain ⟨γ, hγ⟩ := h R (F f₁) (F f₂) (hinj f₁ hi₁) (hopen f₁ ho₁) (hinj f₂ hi₂) (hopen f₂ ho₂)
     (AlgEquiv.autCongr (kbarHemi E) g) (fun x => by
-      rw [hF, hF, hemiPrK_genuinePi1HemiEtaleEquiv, hemiPrK_genuinePi1HemiEtaleEquiv, hg x,
-        map_mul, map_mul, map_inv])
+      rw [hF, hF, hemiPrK_genuinePi1HemiEtaleEquiv, hemiPrK_genuinePi1HemiEtaleEquiv, hg x]
+      have e₁ := map_mul (AlgEquiv.autCongr (kbarHemi E)) (g * prCore E (f₁ x)) g⁻¹
+      have e₂ := map_mul (AlgEquiv.autCongr (kbarHemi E)) g (prCore E (f₁ x))
+      have e₃ := map_inv (AlgEquiv.autCongr (kbarHemi E)) g
+      exact e₁.trans (congrArg₂ (· * ·) e₂ e₃))
   refine ⟨(genuinePi1HemiEtaleEquiv E).symm γ, fun x => (genuinePi1HemiEtaleEquiv E).injective ?_⟩
   have h' : genuinePi1HemiEtaleEquiv E (f₂ x) =
       γ * genuinePi1HemiEtaleEquiv E (f₁ x) * γ⁻¹ := hγ x
