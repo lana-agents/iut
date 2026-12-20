@@ -51,7 +51,8 @@ self-commensuration of `π₁(C_v)` over `G_v`) and `PivIndexOdd D v`
 (`[π₁(X_v) : π₁(X̲_v)]` is odd). The slimness of `Gal(\bar{K_v} / K_v)` is proved.
 -/
 
-open Topology Iut.Anabelian Iut.Reconstruction.HemiGenuine CurvesJacobian.Cusp Pi1.Orbifold
+open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
+  Pi1.Orbifold AffOrbicurve Topology Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.HemiGenuine
   Pi1.Profinite
 
 noncomputable section
@@ -80,7 +81,7 @@ theorem le_map_of_odd_relIndex {Y H : Subgroup M} (hY : Y.index = 2)
     have h := Subgroup.relIndex_dvd_index_of_normal (Y.map (φ : M →* M)) Y
     rwa [hY'] at h
   have hd : (Y.map (φ : M →* M)).relIndex Y ∣ H.relIndex Y :=
-    Subgroup.relIndex_dvd_of_le_left hH
+    Subgroup.relIndex_dvd_of_le_left Y hH
   have hodd' : Odd ((Y.map (φ : M →* M)).relIndex Y) := Odd.of_dvd_nat hodd hd
   have h1 : (Y.map (φ : M →* M)).relIndex Y = 1 := by
     rcases (Nat.dvd_prime Nat.prime_two).1 h2 with h | h
@@ -160,6 +161,7 @@ abbrev coreOrb : Orbicurve k := Orbicurve.pmQuotient (Orbicurve.oncePunctured E)
 def piToCore : (Orbicurve.oncePunctured E).genuinePi1 →* (coreOrb E).genuinePi1 :=
   genuinePi1Cover (hemiCover E)
 
+omit [CharZero k] in
 lemma isOpenEmbedding_piToCore : IsOpenEmbedding (piToCore E) :=
   genuinePi1Cover_isOpenEmbedding (hemiCover E)
 

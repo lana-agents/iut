@@ -485,6 +485,7 @@ import Iut.Multiradial.PrimeStrip.KummerRigid
 import Iut.Multiradial.PrimeStrip.Local
 import Iut.Multiradial.PrimeStrip.LocalArithBridge
 import Iut.Multiradial.PrimeStrip.LocalCoreExtend
+import Iut.Multiradial.PrimeStrip.LocalCoverIndex
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
