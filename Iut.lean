@@ -674,6 +674,7 @@ import Iut.Reconstruction.Thm19.NFShrink
 import Iut.Reconstruction.Thm19.NFStage
 import Iut.Reconstruction.Thm19.NFTestTransport
 import Iut.Reconstruction.Thm19.StagePadic
+import Iut.Reconstruction.Thm19.NFConstQbar
 import Iut.Reconstruction.Thm19.NFTransition
 import Iut.Reconstruction.Thm19.OrdCompat
 import Iut.Reconstruction.Thm19.OrdMatch

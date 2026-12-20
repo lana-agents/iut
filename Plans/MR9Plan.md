@@ -2544,7 +2544,15 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   provide the instance, `fact_isTorallyKummerFaithful_numberField`; finite extensions of `ℚ_p` too,
   `fact_isTorallyKummerFaithful_localField`). So the reconstruction of `ord_x` on triples, the injectivity of
   `x ↦ U_x`, `kummerNF_ringEquivOfIso` and the Galois-conjugation engine `ofG_stageConj_eq` of `nfConst_galois` hold
-  over `K_v`.
+  over `K_v`. Likewise `KummerRangeG.ofG_eq_mk`, `ofG_kummerMapZHat` (needed by `GalEquiv`), and the sections
+  `Bridge`, `Iso` of `CycloBridge` (**`bridgeIso`**, `bridgeIso_fill`, **`gkIso`**, `bridgeIso_gk`, **`cycloIso`**,
+  `cycloIso_smul`, `h1CycloIso`: the transport of `Π_U ≃ Π_{U'}` to the Galois models, `G_K ≃ G_{K'}` and the
+  cyclotome of [AbsTopIII] Thm 1.9 (b)) and `Bridge` of `AutConj` (`bridgeAut`, `isoOfAutX`, `gkIso_isoOfAutX`) now
+  assume `[CharZero K] [IsSlimGk K Ω]` (plus `CycNoExponent K Ω 3` for `isoOfAutX`) instead of `[NumberField K]`.
+  These supply the pair `(e, χ) = (bridgeIso, cycloIso)` to which `isNFKummerTest_h1Congr` applies over `K_v`.
+* **Proved: constants on `\bar{ℚ}` over any base field (`Thm19/NFConstQbar.lean`, new, generic).** `constQ`,
+  **`qbarRestrict`** (a ring isomorphism of NF-portions restricts to `\bar{ℚ} ≃+* \bar{ℚ}'`), `apply_constQ`,
+  `qbarRestrict_symm`: the replacement of the number field `kbarRestrict` (class C below).
 * **What the survey says remains for `LocalNFStageConj`** (in order; class labels as in the survey):
   1. (A) instance plumbing of the lift-data files (`BelyiLift`, `StageLift`, `LimIso`, `LimEquiv`, `CuspDecomp`,
      `PlaceConj`, `SyncStage*`, `ResStage`, …) from `[NumberField K]` to `[CharZero K] [IsSlimGk K Ω]` and the
