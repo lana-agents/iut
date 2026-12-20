@@ -538,6 +538,7 @@ import Iut.Reconstruction.Cusp.BelyiSpec
 import Iut.Reconstruction.Cusp.BelyiSpecPadic
 import Iut.Reconstruction.Cusp.Cor37c
 import Iut.Reconstruction.Cusp.CoverIsoDGC
+import Iut.Reconstruction.Cusp.CoverIsoDGCGen
 import Iut.Reconstruction.Cusp.CuspCentral
 import Iut.Reconstruction.Cusp.CuspCentralH1
 import Iut.Reconstruction.Cusp.CuspDataIso
