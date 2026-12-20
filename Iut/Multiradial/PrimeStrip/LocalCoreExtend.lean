@@ -308,7 +308,7 @@ theorem exists_central_of_not_isSlim (hslimX : IsSlim (Orbicurve.oncePunctured E
     ∃ z : (coreOrb E).genuinePi1, z ∉ (piToCore E).range ∧
       ∀ x, z * piToCore E x = piToCore E x * z := by
   have hι := isOpenEmbedding_piToCore E
-  simp only [IsSlim, not_forall, Classical.not_imp] at hns
+  simp only [IsSlim, not_forall] at hns
   obtain ⟨U, z, hz, hz1⟩ := hns
   let V0 := U.comap (piToCore E) hι.continuous
   refine ⟨z, ?_, fun x => ?_⟩
