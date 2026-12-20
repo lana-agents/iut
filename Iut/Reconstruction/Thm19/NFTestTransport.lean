@@ -119,6 +119,7 @@ theorem isNFKummerTest_h1Congr (e : Pi D ≃ₜ* Pi D')
   · rw [← map_pow]
     exact restrictNontrivAt_h1Congr hHL hHL' e χ hχ he h2
 
+include hHL hHL' in
 /-- **[AbsTopIII] Thm 1.9 (b), (d) at one stage: Kummer classes of NF-rational functions are
 carried along isomorphisms preserving the NF-point decomposition groups** (up to positive
 multiples, the exact form of Prop 1.8 (i) over `k`). If `e` maps the decomposition groups of
