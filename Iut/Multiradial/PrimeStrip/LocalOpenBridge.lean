@@ -206,7 +206,7 @@ theorem exists_openEmbedding_once_bcExt (E : WeierstrassCurve k) [E.IsElliptic]
   change _ ↔ projGk Ω (hypCurveE (E₀.map (algebraMap K₀ k)))
     (compl_XE_nonempty (E₀.map (algebraMap K₀ k)))
       (piXArith (E₀.map (algebraMap K₀ k)) Ω y) = 1
-  exact ⟨fun h => by simpa using congrArg (fun z => c⁻¹ * z * c) h, fun h => by simp [h]⟩
+  rw [mul_inv_eq_one, mul_eq_left]
 
 /-- **`π₁(X) ↪ Π_U` of `(E₀ ∖ {O})_k`**: for a model orbicurve `X` over `k` whose curve is the
 base change of an elliptic curve `E₀` over a number field `K₀ ⊆ k`, the genuine `π₁(X)` is an open
@@ -221,7 +221,7 @@ theorem exists_openEmbedding_bcExt (X : Orbicurve k) (hE : X.E = E₀.map (algeb
           piConstX X x = 1 := by
   obtain ⟨Ψ, hΨ, hpr⟩ := exists_openEmbedding_once_bcExt E₀ Ω X.E hE
   refine ⟨Ψ.comp (piToOnce X), hΨ.comp (isOpenEmbedding_piToOnce hℓ hM hpm), fun x => ?_⟩
-  rw [MonoidHom.comp_apply, hpr, piConstX_piToOnce hℓ hM hpm]
+  exact (hpr _).trans (iff_of_eq (congrArg (· = 1) (piConstX_piToOnce hℓ hM hpm x)))
 
 end BcExt
 
