@@ -19,7 +19,8 @@ group `Π_U`: step (a) produces it with its cuspidal subgroups by Belyi cuspidal
 (`Thm19/*.lean`, on the Galois model `Pi (curveGaloisData K hτ) = H ⧸ ⟨⟨S⟩⟩` of
 continuous-kummer-theory). This file identifies the two, compatibly with the inertia groups,
 for an affine hyperbolic curve `C` over a field `K` of characteristic `0` with slim `G_K` (number
-fields, finite extensions of `ℚ_p`; `U = X̄ ∖ {cusps}`, `hc`: a cusp exists) and a coordinate `τ` of `X̄` with `U = chartOne τ` (`exists_coord`):
+fields, finite extensions of `ℚ_p`; `U = X̄ ∖ {cusps}`, `hc`: a cusp exists) and a coordinate `τ`
+of `X̄` with `U = chartOne τ` (`exists_coord`):
 
 * `bridgeGen`: `Π_U ≃ₜ* π₁ᵉᵗ(U)` at the generic geometric point, from curves-jacobian
   `genericL_spec` (SGA 1 V.8.2; `S_U = S` by `SU_chartOne`);

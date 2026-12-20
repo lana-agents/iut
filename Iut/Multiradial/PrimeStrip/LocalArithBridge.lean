@@ -94,11 +94,8 @@ theorem kbarHemi_piConstX (x : (Orbicurve.oncePunctured E).genuinePi1)
         (kbarHemi E z) := by
   obtain ⟨h, rfl⟩ := QuotientGroup.mk_surjective x
   apply Subtype.ext
-  rw [coe_kbarHemi]
-  change hemiOmegaEquiv E (h.1 (z : Genuine.Ω E)) =
-    algebraMap (algebraicClosure K (FFClosure (curveE E))) (FFClosure (curveE E))
-      (hToGk (curveGaloisData K (transcendental_xN E)) _ (kbarHemi E z))
-  rw [algebraMap_hToGk_apply]
+  rw [coe_kbarHemi, genuinePi1HemiXEquiv, pi1Congr_mk]
+  erw [piToGk_mk, algebraMap_hToGk_apply]
   exact (hemiGalEquiv_apply' E h.1 z).symm
 
 /-- The geometric subgroups correspond: `piConstX x = 1` iff `piToGk` of its image is `1`. -/
@@ -140,21 +137,22 @@ def piXArith : (Orbicurve.oncePunctured E).genuinePi1 ≃ₜ*
 lemma piXArith_apply (x : (Orbicurve.oncePunctured E).genuinePi1) :
     piXArith E Ω x =
       piBridge (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E)
-        (genuinePi1HemiXEquiv E x) :=
-  rfl
+        (genuinePi1HemiXEquiv E x) := by
+  rw [piXArith, ContinuousMulEquiv.trans_apply]
 
 /-- **`piXArith` lies over `G_K`**: `pr ∘ piXArith = gkBridge ∘ piToGk ∘ genuinePi1HemiXEquiv`. -/
 theorem pr_piXArith (x : (Orbicurve.oncePunctured E).genuinePi1) :
     (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).pr (piXArith E Ω x) =
       gkBridge (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E)
-        (piToGk (curveGaloisData K (transcendental_xN E)) (genuinePi1HemiXEquiv E x)) :=
-  (gkBridge_piToGk (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E) _).symm
+        (piToGk (curveGaloisData K (transcendental_xN E)) (genuinePi1HemiXEquiv E x)) := by
+  rw [piXArith_apply]
+  exact (gkBridge_piToGk (Ω := Ω) (C := hypCurveE E) (transcendental_xN E) (XE_eq_chartOne E) _).symm
 
 /-- **`piXArith` matches the geometric subgroups**: `Δ = ker piConstX` goes onto `ker pr`. -/
 theorem pr_piXArith_eq_one_iff (x : (Orbicurve.oncePunctured E).genuinePi1) :
     (arithmeticExt Ω (hypCurveE E) (compl_XE_nonempty E)).pr (piXArith E Ω x) = 1 ↔
       piConstX (Orbicurve.oncePunctured E) x = 1 := by
-  rw [piConstX_eq_one_iff]
+  rw [piXArith_apply, piConstX_eq_one_iff]
   exact projGk_piBridge_eq_one_iff (Ω := Ω) (C := hypCurveE E) (transcendental_xN E)
     (XE_eq_chartOne E) _
 
@@ -210,7 +208,7 @@ theorem conjConst_oncePunctured_of_conj {K : Type} [Field K] [CharZero K]
   let αX : Pi (curveGaloisData K (transcendental_xN E)) ≃ₜ*
       Pi (curveGaloisData K (transcendental_xN E)) := (e.symm.trans α).trans e
   have he : ∀ g, αX (e g) = e (α g) := fun g => by
-    show e (α (e.symm (e g))) = e (α g)
+    change e (α (e.symm (e g))) = e (α g)
     rw [ContinuousMulEquiv.symm_apply_apply]
   obtain ⟨σ, hσ⟩ := h αX
   let κ := (kbarHemi E).toRingEquiv
@@ -218,7 +216,7 @@ theorem conjConst_oncePunctured_of_conj {K : Type} [Field K] [CharZero K]
   refine ⟨(κ.trans σ).trans κ.symm, fun g z => κ.injective ?_⟩
   have h1 := hσ (e g) (κ z)
   rw [he] at h1
-  show κ (piConstX _ (α g) z) = κ (κ.symm (σ (κ (piConstX _ g (κ.symm (σ.symm (κ z)))))))
+  change κ (piConstX _ (α g) z) = κ (κ.symm (σ (κ (piConstX _ g (κ.symm (σ.symm (κ z)))))))
   rw [RingEquiv.apply_symm_apply]
   rw [hκ, kbarHemi_piConstX, ← hκ, h1, hκ (piConstX _ g _), kbarHemi_piConstX, ← hκ,
     RingEquiv.apply_symm_apply]
@@ -266,7 +264,7 @@ theorem piToGX_kbarHemiEquiv (g : (Orbicurve.oncePunctured E).genuinePi1)
     apply (kbarHemi E).injective
     rw [kbarHemi_piConstX, AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
   rw [piToGX_apply]
-  show kbarEquiv (Orbicurve.oncePunctured E) p (piConstX (Orbicurve.oncePunctured E) g
+  change kbarEquiv (Orbicurve.oncePunctured E) p (piConstX (Orbicurve.oncePunctured E) g
       ((kbarEquiv (Orbicurve.oncePunctured E) p).symm
         (kbarEquiv (Orbicurve.oncePunctured E) p ((kbarHemi E).symm u)))) =
     kbarEquiv (Orbicurve.oncePunctured E) p ((kbarHemi E).symm
@@ -298,7 +296,7 @@ theorem fieldLiftAlgOf_oncePunctured_of_nfConj
   let αX : Pi (curveGaloisData k (transcendental_xN E)) ≃ₜ*
       Pi (curveGaloisData k (transcendental_xN E)) := (e.symm.trans α).trans e
   have he : ∀ g, αX (e g) = e (α g) := fun g => by
-    show e (α (e.symm (e g))) = e (α g)
+    change e (α (e.symm (e g))) = e (α g)
     rw [ContinuousMulEquiv.symm_apply_apply]
   obtain ⟨σ, hσ⟩ := h αX fun q => by
     obtain ⟨g, rfl⟩ := e.surjective q
