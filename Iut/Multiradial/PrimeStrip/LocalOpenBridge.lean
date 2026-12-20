@@ -183,36 +183,44 @@ variable {k : Type} [Field k] [CharZero k] {K₀ : Type} [Field K₀] [NumberFie
   (Ω : Type) [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic k Ω] [CharZero Ω]
   [IsSlimGk k Ω]
 
+/-- **`π₁(E ∖ {O}) ≅ Π_U` of `(E₀ ∖ {O})_k`** for `E = (E₀)_k`, as an open embedding matching the
+geometric subgroups (`piXArith`, then the `bcExt` comparison `exists_piEquiv_bc`). -/
+theorem exists_openEmbedding_once_bcExt (E : WeierstrassCurve k) [E.IsElliptic]
+    (hE : E = E₀.map (algebraMap K₀ k)) :
+    ∃ Ψ : (Orbicurve.oncePunctured E).genuinePi1 →*
+        (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).Pi,
+      IsOpenEmbedding Ψ ∧ ∀ y,
+        (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).pr (Ψ y) = 1 ↔
+          piConstX (Orbicurve.oncePunctured E) y = 1 := by
+  subst hE
+  obtain ⟨Φ, c, hΦ⟩ := exists_piEquiv_bc k E₀ Ω
+  refine ⟨Φ.toMulEquiv.toMonoidHom.comp
+      (piXArith (E₀.map (algebraMap K₀ k)) Ω).toMulEquiv.toMonoidHom,
+    Φ.toHomeomorph.isOpenEmbedding.comp
+      (piXArith (E₀.map (algebraMap K₀ k)) Ω).toHomeomorph.isOpenEmbedding, fun y => ?_⟩
+  have h1 := hΦ (piXArith (E₀.map (algebraMap K₀ k)) Ω y)
+  change projGk Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)
+      (Φ (piXArith (E₀.map (algebraMap K₀ k)) Ω y)) = 1 ↔ _
+  rw [h1, ← pr_piXArith_eq_one_iff (E₀.map (algebraMap K₀ k)) Ω]
+  change _ ↔ projGk Ω (hypCurveE (E₀.map (algebraMap K₀ k)))
+    (compl_XE_nonempty (E₀.map (algebraMap K₀ k)))
+      (piXArith (E₀.map (algebraMap K₀ k)) Ω y) = 1
+  exact ⟨fun h => by simpa using congrArg (fun z => c⁻¹ * z * c) h, fun h => by simp [h]⟩
+
 /-- **`π₁(X) ↪ Π_U` of `(E₀ ∖ {O})_k`**: for a model orbicurve `X` over `k` whose curve is the
 base change of an elliptic curve `E₀` over a number field `K₀ ⊆ k`, the genuine `π₁(X)` is an open
 subgroup of curves-jacobian's `Π_U` of `hypCurveXK k E₀ = (hypCurveX E₀).bcExt k`, and the
 geometric subgroups correspond (`Δ_X = ker piConstX` is the preimage of `ker pr`). Composite of
-`piToOnce`, `piXArith` and the `bcExt` comparison `exists_piEquiv_bc` (`Thm19/LocalBcExt.lean`). -/
+`piToOnce` and `exists_openEmbedding_once_bcExt`. -/
 theorem exists_openEmbedding_bcExt (X : Orbicurve k) (hE : X.E = E₀.map (algebraMap K₀ k))
     (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false) :
     ∃ j : X.genuinePi1 →* (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).Pi,
       IsOpenEmbedding j ∧ ∀ x,
         (arithmeticExt Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)).pr (j x) = 1 ↔
           piConstX X x = 1 := by
-  obtain ⟨E, _, ℓ, M, pm⟩ := X
-  change E = _ at hE
-  subst hE
-  obtain ⟨Φ, c, hΦ⟩ := exists_piEquiv_bc k E₀ Ω
-  let X : Orbicurve k := ⟨E₀.map (algebraMap K₀ k), ℓ, M, pm⟩
-  let j₁ := (piXArith (E₀.map (algebraMap K₀ k)) Ω).toMulEquiv.toMonoidHom.comp (piToOnce X)
-  refine ⟨Φ.toMulEquiv.toMonoidHom.comp j₁, ?_, fun x => ?_⟩
-  · exact Φ.toHomeomorph.isOpenEmbedding.comp
-      ((piXArith (E₀.map (algebraMap K₀ k)) Ω).toHomeomorph.isOpenEmbedding.comp
-        (isOpenEmbedding_piToOnce (X := X) hℓ hM hpm))
-  · have h1 := hΦ (piXArith (E₀.map (algebraMap K₀ k)) Ω (piToOnce X x))
-    change projGk Ω (hypCurveXK k E₀) (compl_XEK_nonempty k E₀)
-        (Φ (piXArith (E₀.map (algebraMap K₀ k)) Ω (piToOnce X x))) = 1 ↔ _
-    rw [h1, ← piConstX_piToOnce (X := X) hℓ hM hpm,
-      ← pr_piXArith_eq_one_iff (E₀.map (algebraMap K₀ k)) Ω]
-    change _ ↔ projGk Ω (hypCurveE (E₀.map (algebraMap K₀ k)))
-      (compl_XE_nonempty (E₀.map (algebraMap K₀ k)))
-        (piXArith (E₀.map (algebraMap K₀ k)) Ω (piToOnce X x)) = 1
-    exact ⟨fun h => by simpa using congrArg (fun z => c⁻¹ * z * c) h, fun h => by simp [h]⟩
+  obtain ⟨Ψ, hΨ, hpr⟩ := exists_openEmbedding_once_bcExt E₀ Ω X.E hE
+  refine ⟨Ψ.comp (piToOnce X), hΨ.comp (isOpenEmbedding_piToOnce hℓ hM hpm), fun x => ?_⟩
+  rw [MonoidHom.comp_apply, hpr, piConstX_piToOnce hℓ hM hpm]
 
 end BcExt
 
