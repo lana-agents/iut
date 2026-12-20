@@ -70,13 +70,14 @@ theorem exists_base_of_nsmul_eq_zero {n : ℕ} (hn : 0 < n)
   set A : AddSubgroup (Pt E) := (AddSubgroup.torsionBy E.toAffine.Point n).map (base E) with hA
   have hAle : A ≤ AddSubgroup.torsionBy (E⁄(Ω E)).toAffine.Point n := by
     rintro _ ⟨T₀, hT₀, rfl⟩
-    rw [AddSubgroup.torsionBy.nsmul_iff] at hT₀ ⊢
-    rw [← map_nsmul, hT₀, map_zero]
+    have hT₀' : T₀ ∈ AddSubgroup.torsionBy E.toAffine.Point n := hT₀
+    rw [AddSubgroup.torsionBy.nsmul_iff] at hT₀' ⊢
+    rw [← map_nsmul, hT₀', map_zero]
   have hAcard : Nat.card A = Nat.card (AddSubgroup.torsionBy E.toAffine.Point n) :=
     Nat.card_congr (AddSubgroup.equivMapOfInjective _ (base E)
       (pointMap_injective (E := E) (f := algebraMap k (Ω E)))).toEquiv.symm
   have hAeq : A = AddSubgroup.torsionBy (E⁄(Ω E)).toAffine.Point n :=
-    AddSubgroup.eq_of_le_of_card_ge hAle (by omega)
+    AddSubgroup.eq_of_le_of_card_ge hAle (hle.trans (hcard.trans hAcard.ge))
   have hTm : T ∈ A := by
     rw [hAeq, AddSubgroup.torsionBy.nsmul_iff]
     exact hT
@@ -166,9 +167,11 @@ theorem odd_relIndex_Hgp (hℓ : ℓ.Prime) (hodd : Odd ℓ)
   haveI : Finite f.range := ((Set.finite_range g).subset hsub).to_subtype
   -- of exponent `ℓ`
   have hp : IsPGroup ℓ f.range := by
-    rintro ⟨_, ⟨σ, rfl⟩⟩
-    refine ⟨1, Subtype.ext ?_⟩
-    rw [pow_one, Subgroup.coe_pow, Subgroup.coe_one, hf, divHom_apply, ← ofAdd_nsmul,
+    intro y
+    refine ⟨1, ?_⟩
+    obtain ⟨σ, hσ⟩ := y.2
+    apply Subtype.ext
+    rw [pow_one, Subgroup.coe_pow, Subgroup.coe_one, ← hσ, hf, divHom_apply, ← ofAdd_nsmul,
       ← QuotientAddGroup.mk_nsmul, nsmul_act_sub_Qpt E hℓ.pos σ, QuotientAddGroup.mk_zero,
       ofAdd_zero]
   obtain ⟨m, hm⟩ := IsPGroup.iff_card.1 hp
@@ -189,13 +192,16 @@ theorem odd_index_piToOnce (hℓ : X.level.Prime) (hodd : Odd X.level) (hM : X.M
     (hpm : X.pm = false) (hcard : X.level ^ 2 ≤ Nat.card X.torsion) :
     Odd (piToOnce X).range.index := by
   have hc := piToOnce_cond hℓ.pos hM hpm
-  let q : Hgp X.E 1 ⊥ false →* (Orbicurve.oncePunctured X.E).genuinePi1 := QuotientGroup.mk' _
+  let q : Hgp X.E 1 ⊥ false →* (Orbicurve.oncePunctured X.E).genuinePi1 :=
+    QuotientGroup.mk' (GaloisPi1.kernel (Hgp X.E 1 ⊥ false) (SgenC X.E 1 ⊥))
   have hq : Function.Surjective q := QuotientGroup.mk'_surjective _
   have hle : (Hgp X.E X.level X.M false).subgroupOf (Hgp X.E 1 ⊥ false) ≤
       (piToOnce X).range.comap q := by
     intro σ hσ
     rw [Subgroup.mem_subgroupOf] at hσ
-    have hσ' : (σ : Gal X.E) ∈ Hgp X.E X.level X.M X.pm := hpm ▸ hσ
+    have hσ' : (σ : Gal X.E) ∈ Hgp X.E X.level X.M X.pm := by
+      rw [hpm]
+      exact hσ
     refine ⟨QuotientGroup.mk ⟨σ, hσ'⟩, ?_⟩
     unfold piToOnce Anabelian.Genuine.pi1MapC
     rw [dif_pos hc]
@@ -228,7 +234,8 @@ theorem pivIndexOdd : PivIndexOdd D v := by
       (⟨pointMap D.orb.XKu.E (algebraMap D.Kt (Kv D v)) P,
         Orbicurve.pointMap_mem_torsion _ D.orb.XKu P.2⟩ : (Xv D v).torsion)) := by
     intro P P' h
-    exact Subtype.ext (pointMap_injective (congrArg Subtype.val h))
+    exact Subtype.ext (pointMap_injective (E := D.orb.XKu.E) (f := algebraMap D.Kt (Kv D v))
+      (congrArg Subtype.val h))
   have hcardv : (Xv D v).level ^ 2 ≤ Nat.card (Xv D v).torsion := by
     rw [hlevv, ← hcardK]
     exact Nat.card_le_card_of_injective _ hinj
