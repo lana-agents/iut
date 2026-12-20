@@ -96,6 +96,7 @@ lemma piToOnce_cond (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = 
   rw [Anabelian.Genuine.SgenC_of_charZero, Anabelian.Genuine.SgenC_of_charZero,
     Anabelian.Genuine.Sgen_eq_S0, Anabelian.Genuine.Sgen_eq_S0]
 
+omit [CharZero k] in
 /-- **`π₁(X) ↪ π₁(E ∖ {O})` is an open embedding.** -/
 theorem isOpenEmbedding_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion)
     (hpm : X.pm = false) : IsOpenEmbedding (piToOnce X) :=
@@ -276,7 +277,7 @@ lemma piData_of_not_mem (hv : v ∉ D.VBad) :
   rw [if_neg hv]
 
 /-- Transport of the `Δ`-preservation statement along an equality of the data `(Π, Π → G_v)`. -/
-lemma map_ker_eq_of_piData_eq {pd pd' : Σ G : TopGrp, {f : G.carrier →* Gv D v // Continuous f}}
+lemma map_ker_eq_of_piData_eq (pd pd' : Σ G : TopGrp, {f : G.carrier →* Gv D v // Continuous f})
     (hpd : pd = pd')
     (h : ∀ α : pd.1.carrier ≃ₜ* pd.1.carrier, pd.2.1.ker.map (α : _ →* _) = pd.2.1.ker) :
     ∀ α : pd'.1.carrier ≃ₜ* pd'.1.carrier, pd'.2.1.ker.map (α : _ →* _) = pd'.2.1.ker := by
@@ -291,7 +292,9 @@ theorem deltaCharacteristicEt_of_deltaCharacteristic (hv : v ∉ D.VBad)
   haveI := isAlgebraic_padicAlg D v
   have h' : ∀ α : (Xv D v).genuinePi1 ≃ₜ* (Xv D v).genuinePi1,
       (piToGX (Xv D v) (pv D v)).ker.map (α : _ →* _) = (piToGX (Xv D v) (pv D v)).ker :=
-    map_ker_eq_of_piData_eq D v (piData_of_not_mem D v hv) h
+    map_ker_eq_of_piData_eq D v (piData D v)
+      ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v), continuous_piToGX (Xv D v) (pv D v)⟩
+      (piData_of_not_mem D v hv) h
   have hker : ∀ g, piToGX (Xv D v) (pv D v) g = 1 ↔ piConstX (Xv D v) g = 1 := fun g => by
     change galK (Xv D v) (pv D v) (piConstX (Xv D v) g) = 1 ↔ _
     rw [← map_one (galK (Xv D v) (pv D v)), (galK (Xv D v) (pv D v)).injective.eq_iff]

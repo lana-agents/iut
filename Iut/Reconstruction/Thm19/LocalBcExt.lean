@@ -129,6 +129,7 @@ abbrev bcSpecIso : (hypCurveXK K E).U.toScheme ≅
 lemma specIsoOfRingEquiv_hom {R S : Type u} [CommRing R] [CommRing S] (a : R ≃+* S) :
     (specIsoOfRingEquiv a).hom = Spec.map (CommRingCat.ofHom a.toRingHom) := rfl
 
+omit [CharZero K] in
 lemma bcSpecIso_inv_toSpec :
     (bcSpecIso K E).inv ≫ (hypCurveXK K E).toSpec = strSpec K₀ K Γ(curveE E, XE E) := by
   rw [Iso.inv_comp_eq]
@@ -161,7 +162,7 @@ lemma bcOpenIso_toSpec :
 def kIsoBc : KIso (hypCurveE (E.map (algebraMap K₀ K))) (hypCurveXK K E) :=
   ⟨bcOpenIso K E, bcOpenIso_toSpec K E⟩
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
+variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
 
 /-- **`Π_{E_K ∖ {O}} ≃ₜ* Π_{(E ∖ {O})_K}` over `G_K`** (up to conjugation by `c ∈ G_K`): the
 arithmetic fundamental group of iut's `localize` is that of curves-jacobian's `bcExt`. -/
