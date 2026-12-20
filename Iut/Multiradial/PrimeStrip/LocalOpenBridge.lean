@@ -116,6 +116,11 @@ theorem piConstX_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X
 
 variable (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k] [Algebra.IsAlgebraic ℚ_[p] k]
 
+/-- `ker piToGX = ker piConstX` (`galK` is an isomorphism). -/
+lemma piToGX_eq_one_iff (Y : Orbicurve k) (g : Y.genuinePi1) :
+    piToGX Y p g = 1 ↔ piConstX Y g = 1 :=
+  (galK Y p).toMulEquiv.map_eq_one_iff
+
 /-- **`piToOnce` lies over `G_K`**: `piToGX` of `E ∖ {O}` restricts to `piToGX` of `X`. -/
 theorem piToGX_piToOnce (hℓ : 0 < X.level) (hM : X.M ≤ X.torsion) (hpm : X.pm = false)
     (x : X.genuinePi1) :
@@ -295,9 +300,8 @@ theorem deltaCharacteristicEt_of_deltaCharacteristic (hv : v ∉ D.VBad)
     map_ker_eq_of_piData_eq D v (piData D v)
       ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v), continuous_piToGX (Xv D v) (pv D v)⟩
       (piData_of_not_mem D v hv) h
-  have hker : ∀ g, piToGX (Xv D v) (pv D v) g = 1 ↔ piConstX (Xv D v) g = 1 := fun g => by
-    change galK (Xv D v) (pv D v) (piConstX (Xv D v) g) = 1 ↔ _
-    rw [← map_one (galK (Xv D v) (pv D v)), (galK (Xv D v) (pv D v)).injective.eq_iff]
+  have hker : ∀ g, piToGX (Xv D v) (pv D v) g = 1 ↔ piConstX (Xv D v) g = 1 :=
+    piToGX_eq_one_iff (Xv D v) (pv D v)
   intro α g
   rw [← hker, ← hker, ← MonoidHom.mem_ker, ← MonoidHom.mem_ker]
   constructor
