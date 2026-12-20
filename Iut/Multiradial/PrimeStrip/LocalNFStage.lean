@@ -25,8 +25,9 @@ property on `\bar{ℚ}` (`NFConj`). Mochizuki's proof ([AbsTopIII] Thm 1.9 over 
    NF-portion `\bar{ℚ}(X)` with its `Π_X`-action functorially (the local form of the Thm19 chain
    `RecTripleIso` → `nfRingEquiv` → `nfConst_galois` → `gkIso_eq_conj`), which gives `NFConj`.
 
-This file separates the two parts into two named debts, each strictly weaker than that debt
-(see below), and proves it from them:
+This file separates the two parts into two named debts and proves the debt of step (c) from them.
+Neither is a restatement of it: the first is about decomposition groups only (no fields), the
+second is the debt of step (c) restricted to NF-point preserving automorphisms (strictly weaker):
 
 * **`AutPreservesNFPoints p k E₀`** (named debt, part 1 minus what is proved): a `Δ`-preserving
   automorphism `Φ` of `Π_U` of `(E₀ ∖ {O})_k` maps the decomposition group `D` of an NF-point
