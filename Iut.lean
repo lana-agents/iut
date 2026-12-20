@@ -547,6 +547,7 @@ import Iut.Reconstruction.Cusp.Elliptic
 import Iut.Reconstruction.Cusp.EtLocChainIso
 import Iut.Reconstruction.Cusp.GaloisConj
 import Iut.Reconstruction.Cusp.HemiCoreBaseChange
+import Iut.Reconstruction.Cusp.HemiArithGen
 import Iut.Reconstruction.Cusp.HemiCoreRing
 import Iut.Reconstruction.Cusp.HemiCuspDecomp
 import Iut.Reconstruction.Cusp.HemiCuspDecompC
