@@ -103,9 +103,9 @@ AutNFConj	7	MR9	plain definition, the old body of the debt LocalNFConj; must not
 # DeltaCharacteristic +1, DeltaCharacteristicEt +1, PivAutExtends +2, hDGCp +8 with the generic
 # reduction; FieldLiftEtAlg +3 are their conclusions and docstrings). Thm19/NFModelE.lean (the NF-model
 # Qbar(x, y) of E \ {O} over any char-0 field, proved, no debt) mentions LocalNFStageConj in a docstring.
-AutPreservesNFPoints	12	MR9	step (b), second half: a Delta-preserving automorphism of Pi_U of (E_0 \ {O})_k (k/Q_p finite) maps an NF-point decomposition group whose image is a point decomposition group to an NF-point decomposition group (Qbar-descent of the cover of [AbsTopII] Cor 3.8 (d); [AbsTopII] Cor 3.7 (a))
+AutPreservesNFPoints	12	MR9	step (b), second half: a Delta-preserving automorphism of Pi_U of (E_0 \ {O})_k (k/Q_p finite) maps an NF-point decomposition group whose image is a point decomposition group to an NF-point decomposition group (Qbar-descent of the cover of [AbsTopII] Cor 3.8 (d); [AbsTopII] Cor 3.7 (a)); since wave 10 a conclusion of SubPadicDGC + NFHenselComparison (+ E_0[2] rational), autPreservesNFPoints_of_nfHenselComparison
 LocalNFStageConj	12	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain)
-AutPreservesNFPointsAt	12	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement)
+AutPreservesNFPointsAt	12	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement); since wave 10 a conclusion of SubPadicDGC (K_v) + NFHenselComparisonAt
 LocalNFStageConjAt	11	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)
 # Wave 6 track A (2026-12-20): PivAutExtends reduced (PrimeStrip/LocalCoreExtend.lean,
 # `pivAutExtends_of_core`; PrimeStrip/LocalCoverIndex.lean, `pivAutExtends_of_selfComm`) to the single
