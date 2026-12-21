@@ -489,6 +489,7 @@ import Iut.Multiradial.PrimeStrip.LocalCoreExtend
 import Iut.Multiradial.PrimeStrip.LocalCoreSelfComm
 import Iut.Multiradial.PrimeStrip.LocalCoverIndex
 import Iut.Multiradial.PrimeStrip.LocalNFConstKummer
+import Iut.Multiradial.PrimeStrip.LocalNFDescent
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
@@ -639,6 +640,7 @@ import Iut.Reconstruction.Thm19.CvLine
 import Iut.Reconstruction.Thm19.CycloBridge
 import Iut.Reconstruction.Thm19.CycloIso
 import Iut.Reconstruction.Thm19.DecompIso
+import Iut.Reconstruction.Thm19.DecompIsoAutGen
 import Iut.Reconstruction.Thm19.DecompIsoPadic
 import Iut.Reconstruction.Thm19.DecompIsoPadicAut
 import Iut.Reconstruction.Thm19.DeltaUCongr
