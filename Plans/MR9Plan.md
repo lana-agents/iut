@@ -2545,10 +2545,12 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `hDGCp`): see `scripts/debts.txt`, "Wave 8 track A". `DeltaCharacteristicEt` at `V^bad`, `AutPreservesNFPoints`,
   `LocalNFStageConj`, `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
 
-### Wave 8 (2026-12-20), track B: first pieces of the local NF-stage chain (`LocalNFStageConj` not discharged)
+### Wave 8 (2026-12-20/21), track B: local NF-stage chain; `LocalNFStageConj` reduced to `LocalNFConstKummer` (not discharged)
 * **Goal and outcome.** Discharge `LocalNFStageConj` (`PrimeStrip/LocalNFStage.lean`) by running the local NF-stage
   `RecTripleIso` chain of [AbsTopIII] Thm 1.9 over `k/ℚ_p`, or reduce it to smaller named inputs. **Neither was
-  achieved: `LocalNFStageConj` is unchanged and no debt is added or discharged.** A survey of the global chain (89
+  achieved in the first session.** In the continuation (2026-12-21, after merging main with wave 8 track A)
+  `LocalNFStageConj` is reduced to the new named debt `LocalNFConstKummer` (see the last two bullets); the hard part
+  of the chain moved into it, it did not shrink. A survey of the global chain (89
   `Thm19/` files reachable from `AutConj.lean`) shows that the local chain needs the generalisation of ~25 files
   (lift data over NF-stages from `BelyiCuspSpecPadic`, the colimit over NF-stages, valuations, `U_x`,
   `RecTripleIso`, constants on `\bar{ℚ}`); this wave proves three self-contained pieces of it, none of which is yet
@@ -2604,7 +2606,30 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   3. (C) constants on `\bar{ℚ}` instead of `k̄` (`constFnf`, `kbarRestrict`, `nfConst_galois`, `kbarQbar`) with
      `nfModelE` in place of `nfModelNF`;
   4. assembly: `NFConj` for the NF-point permuting `αX` (the statement of `LocalNFStageConj`).
-* **Debts:** none added, none discharged, no count changed (the new docstrings avoid the debt names).
+* **Proved (continuation): the last two steps of the chain, generically (`Thm19/NFConjAssembly.lean`, new).** For one
+  curve over any torally Kummer-faithful `k` of characteristic `0`: `StageConjEquivariant hτ αX H` (a map `H` of
+  `lim→_V H¹(Π_V, Ẑ(1))` intertwines, for every lift `a` of `q ∈ Π_U` and every stage `g` with `a(K₁) ⊆ K₁`, the
+  conjugation `a_*` at `g` with the conjugation by a lift `a₂` of `αX(q)` at some stage `g'`; globally this is
+  `h1Congr_stageConj` for `h1LimCycloEquiv`), `KummerConstCompat N H σ` (`κ(σ c) = H (κ c)` for the algebraic
+  numbers `c ≠ 0`), **`coe_galois_of_kummerConstCompat`** (then `σ(q · y) = αX(q) · σ y` on `\bar{ℚ}`: the proof of
+  `nfConst_galois` for one curve and constants in `\bar{ℚ}`, via `ofG_stageConj_eq` twice and `kummerNF_injective`),
+  `qbarKbarEquiv`, **`exists_qbarConj_of_kummerConstCompat`** (the conjugation property in the shape of `NFConj`),
+  `kummerConstCompat_qbarRestrict` (a Kummer-compatible ring automorphism of the NF-portion, the output of
+  `RecTripleIso`, gives `KummerConstCompat` through `qbarRestrict`), `isTorallyKummerFaithful_of_finite_padic`.
+* **Reduction (continuation, `PrimeStrip/LocalNFConstKummer.lean`, new).** New named debt **`LocalNFConstKummer p k
+  E₀`**: for every `Δ`-preserving, NF-point permuting `αX` (the premise of `LocalNFStageConj`) there are `H` with
+  `StageConjEquivariant` and `σ ∈ Aut(\bar{ℚ})` with `KummerConstCompat` (NF-model `nfModelEMap`).
+  **`localNFStageConj_of_localNFConstKummer`** (proved): `LocalNFConstKummer → LocalNFStageConj`;
+  `localNFConstKummer_of_ringEquiv` (proved): a stage-equivariant `H` with a Kummer-compatible ring automorphism
+  `ψ` of `\bar{ℚ}(x, y)` suffices; at `v`: `LocalNFConstKummerAt`, `localNFStageConjAt_of_localNFConstKummerAt`.
+  **Honest scope:** only the Galois-equivariance and constants steps (`nfConst_galois`, `kbarRestrict` in the
+  global chain) are proved; the local lift data over NF-stages, `h1LimCycloEquiv` and `RecTripleIso` (the content
+  of `H` and `σ`) **moved** into `LocalNFConstKummer`. The new debt is **not** formally weaker than
+  `LocalNFStageConj` (it asks for the colimit map `H`, which `NFConj` does not provide). `LocalNFStageConj` keeps
+  its line (its consumers are unchanged) but is now a conclusion of `LocalNFConstKummer`.
+* **Debts (continuation):** added `LocalNFConstKummer` (6) and `LocalNFConstKummerAt` (3); `LocalNFStageConj`
+  10 → 11 and `LocalNFStageConjAt` 7 → 8 (the conclusions of the two reductions); none discharged.
+* **Debts (first session):** none added, none discharged, no count changed (the new docstrings avoid the debt names).
   `LocalNFStageConj`, `AutPreservesNFPoints` (and their instances at `v`), `FieldLiftEtAlg`, `FieldLift`,
   `PFixedLift`, `TauLift` remain. Documentation nits of the #31 delta review fixed (debts.txt merge comment, stale
   Wave 7 counts, duplicated ROADMAP phrase, blank line before "Wave 6 track A").
