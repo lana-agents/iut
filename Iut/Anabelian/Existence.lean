@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Anabelian.CoreOfJ
 import Iut.Anabelian.Torsion
 import Iut.Anabelian.Linear
 import Iut.Anabelian.LocalInputs
@@ -12,12 +13,12 @@ import Iut.Cor312.ThetaData.Basic
 # Existence of the anabelian part of initial Θ-data (taxis #1469)
 
 `Iut.AdmissiblePrimeData.orbicurveData` and `Iut.AdmissiblePrimeData.localThetaData` construct,
-for admissible prime data `P` over global data whose once-punctured curve admits the genuine
-core `C_F = X_F/{±1}` after every extension of the base field
-(`OrbicurveDataSection.HasCoreUniversally`, a consequence of [CanLift], Proposition 2.7 for
-non-exceptional `j`), the orbicurve data `C̲_K`, `X̲_K`, `ε` (IUT I, Definition 3.1(d), (f)) and
+for admissible prime data `P` over global data whose `j`-invariant is not one of the four
+exceptional values `AffOrbicurve.excJ`, the orbicurve data `C̲_K`, `X̲_K`, `ε` (IUT I, Definition 3.1(d), (f)) and
 the local theta data `V` (Definition 3.1(e), (f)) over the model orbicurves with their genuine
-fundamental groups and cores.
+fundamental groups and cores. The core condition of Definition 3.1(d) (`C_K` is the `K`-core of
+`X_K`, for the genuine cores) is derived from [CanLift], Proposition 2.7
+(`Iut.Anabelian.hasCoreUniversally_of_j`, from `OrbicurveCores.canLift27`); it is not an input.
 
 ## The construction (IUT IV, proof of Corollary 2.2, (P7))
 
@@ -379,12 +380,12 @@ lemma QIso_q : P.QIso P.q = 1 := by
 open scoped Classical in
 /-- **The orbicurve data** `C̲_K`, `X̲_K`, `ε` of IUT I, Definition 3.1(d), (f), for the
 model. -/
-def orbicurveData (hcore : OrbicurveDataSection.HasCoreUniversally F E) :
+def orbicurveData (hj : ∀ c ∈ AffOrbicurve.excJ, E.j ≠ (c : F)) :
     OrbicurveData F E Fbar VBad P where
   CKu := P.CKu
   CKu_type := ⟨P.ℓ_prime, rfl, rfl, P.M_le_TK, P.card_M, P.card_TK⟩
   CKu_core := by
-    have h1 := hcore ↥P.torsionField (algebraMap F ↥P.torsionField)
+    have h1 := hasCoreUniversally_of_j E hj ↥P.torsionField (algebraMap F ↥P.torsionField)
     have h2 := (genuineHasCore_iff_of_cover P.coverXK_CK).mp h1
     exact (genuineHasCore_iff_of_cover P.coverCKu_CK).mpr h2
   XKu := P.XKu
@@ -578,19 +579,37 @@ lemma localType {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) (b : 
     exact (Nat.card_congr (AddSubgroup.equivMapOfInjective P.M _
       (pointMap_injective P.EK (emb P.torsionField (P.sectFin TF v)))).toEquiv).symm
 
+open scoped Classical in
+/-- **The theta-root condition at the chosen place** ([EtTh], Definition 2.5(i), with
+Definition 2.1): the local model `X̲_v` is of type `(1, ℓ-tors)` — its ℓ-torsion has `ℓ²`
+elements since `E(K)[ℓ] ↪ E(K_v)[ℓ]` and `|E(K_v)[ℓ]| ≤ ℓ²` for a Tate curve
+(`Iut.TateFamily.torsion_surj`) — and `M` is the graph line. -/
+lemma localThetaRoot {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) :
+    Orbicurve.IsThetaRootModel P.ℓ
+      ((⟨P.EK, P.ℓ, P.M, false⟩ : Orbicurve ↥P.torsionField).baseChange
+        (emb P.torsionField (P.sectFin TF v)))
+      (TF.S _ (P.sectFin_isBad TF hv)) := by
+  have hb := P.sectFin_isBad TF hv
+  obtain ⟨hp, hlev, hM, hcard⟩ := localType (TF := TF) hv false
+  refine ⟨⟨hp, hlev, rfl, ?_, hcard, ?_⟩, hM⟩
+  · rintro _ ⟨R, hR, rfl⟩
+    exact TateFamily.toLocal_mem_torsion P (P.M_le_TK hR)
+  · change Nat.card (TateStructure.torsion P.ℓ (curveKw E P.torsionField (P.sectFin TF v))) = _
+    rw [← TF.torsion_surj P hb, TateFamily.card_imageTK, sq]
+
 variable (P TF)
 
 open scoped Classical in
 /-- **The local theta data** `V` with the local conditions of IUT I, Definition 3.1(e), (f),
 for the model. -/
-def localThetaData (hcore : OrbicurveDataSection.HasCoreUniversally F E) :
-    LocalThetaData F E Fbar VBad P (P.orbicurveData hcore) where
+def localThetaData (hj : ∀ c ∈ AffOrbicurve.excJ, E.j ≠ (c : F)) :
+    LocalThetaData F E Fbar VBad P (P.orbicurveData hj) where
   sect := P.sect TF
   local_diagram_cartesian _ := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   tateX v hv := TF.S _ (P.sectFin_isBad TF hv)
   tateC v hv := TF.S _ (P.sectFin_isBad TF hv)
   bad_type v hv := localType hv false
-  bad_theta_model v hv := localType hv false
+  bad_theta_model v hv := localThetaRoot hv
   epsilon_graph v hv := by
     change P.CKu.cuspBaseChange (emb P.torsionField (P.sectFin TF v)) (P.CKu.cuspOf P.q) =
       Orbicurve.canonicalGraphCusp (P.CKu.baseChange (emb P.torsionField (P.sectFin TF v)))
