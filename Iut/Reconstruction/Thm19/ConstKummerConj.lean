@@ -402,7 +402,7 @@ lemma map_proj_constH1Iso (K : IntermediateField k Ω) [FiniteDimensional k K]
   -- the levels of `constCyclo` are `kbarMuAut s n` (`zHatRes` is the identity on each level)
   congr 1
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 8000000 in
 -- the stages, their coefficients and the Kummer cocycles unify slowly
 set_option synthInstance.maxHeartbeats 400000 in
 -- the actions of `Π_{U_K}` on `μ_n` and `Ẑ(1)` are found slowly
