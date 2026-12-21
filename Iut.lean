@@ -487,6 +487,7 @@ import Iut.Multiradial.PrimeStrip.LocalArithBridge
 import Iut.Multiradial.PrimeStrip.LocalCoreExtend
 import Iut.Multiradial.PrimeStrip.LocalCoreSelfComm
 import Iut.Multiradial.PrimeStrip.LocalCoverIndex
+import Iut.Multiradial.PrimeStrip.LocalNFConstKummer
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
@@ -664,6 +665,7 @@ import Iut.Reconstruction.Thm19.MatchPoint
 import Iut.Reconstruction.Thm19.NFAdditive
 import Iut.Reconstruction.Thm19.NFCanon
 import Iut.Reconstruction.Thm19.NFColimit
+import Iut.Reconstruction.Thm19.NFConjAssembly
 import Iut.Reconstruction.Thm19.NFConstEquiv
 import Iut.Reconstruction.Thm19.NFConstQbar
 import Iut.Reconstruction.Thm19.NFDecomp
