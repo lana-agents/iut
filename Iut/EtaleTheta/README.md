@@ -624,6 +624,15 @@ the MR15 plan.
   (`prop214Set_eq`: the set is the tautological image of the commutators `[a, b]`, `a ∈ Δ_X`,
   `b ∈ Δ_Y`), with the center-freeness of `G_K` **proved** from `PAdicGalois.isSlimGroup`
   (`gK_center_free`, `prop214Set_eq_padic`).
+* `Env/Genuine.lean` (MR15 Layer B, 2026-12-21) — **Cor. 2.18(ii), (iv)** for the environment computed from
+  `Π^tp_X`. The algorithm moves the theta setting along a chosen isomorphism (`envOf`, `monoThetaEnv`,
+  genuine: `monoThetaEnvTemp`). `monoThetaEnvTemp_equiv` / `monoThetaEnvTemp_self` (`≅ thetaEnv`, the model)
+  are proved with no hypothesis (formal). The class `x` is an input. Functoriality (`exists_iso_envOf`,
+  `exists_iso_monoThetaEnvTemp`) holds under the named debt `TempThetaAutLift` (automorphisms of `Π^tp_X` lift to
+  the model). It is *equivalent* to that functoriality (`autLiftsToEnv_iff_functorial`) and implies that `Π^tp_Y`
+  is characteristic. It is reduced to the class-level `ThetaAutLift` (`autLiftsToEnv_of_thetaAutLift`).
+  Cor. 2.19(i), (ii) for the genuine environments: `cyclotomicRigidity_monoThetaEnvTemp`,
+  `discreteRigidity_monoThetaEnvTemp` (moved over from the model; same hypotheses). Cor. 2.19(iii) is not done.
 * `Env/Transport.lean` — the formal half of **Cor. 2.18(i)** ("functorial group-theoretic
   algorithm"): transporting a reference subgroup along isomorphisms is independent of the choice
   and functorial exactly when the reference subgroup is preserved by all automorphisms

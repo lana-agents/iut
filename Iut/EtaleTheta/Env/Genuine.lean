@@ -43,8 +43,8 @@ Rigidity of the genuine environments: cyclotomic rigidity `cyclotomicRigidity_mo
 ([EtTh] Cor. 2.19(i)) and discrete rigidity `discreteRigidity_monoThetaEnvTemp` (Cor. 2.19(ii)),
 transported from `cyclotomicRigidity_thetaEnv` and `discreteRigidity_thetaEnv` with the same
 named hypotheses. Constant multiple rigidity (Cor. 2.19(iii)) is **not** proved here (the
-evaluation splitting is still a datum, `Env/Normalized.lean`), and `hEvalKummer` / `hn` are not
-discharged.
+evaluation splitting is still a datum, `Env/Normalized.lean`), and `hn` (with its restatement in
+`MonoTheta/ConstMult.lean`) is not discharged.
 -/
 
 open scoped commutatorElement
