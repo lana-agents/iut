@@ -2720,6 +2720,8 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   7 → 12 and `AutPreservesNFPointsAt` 7 → 12 (conclusions of the reduction, docstrings; the old consumers keep it).
   Pass-throughs: `hDGCp` 52 → 58, `FieldLiftEtAlg` 15 → 17, `DeltaCharacteristic` 37 → 38, `DeltaCharacteristicEt`
   12 → 13, `LocalNFStageConjAt` 9 → 11; `hDGC` 343 → 348 (the generic hypothesis of `map_mem_ptDecomps_aut_gen`).
+* **CI.** `lake build --wfail` green (runs 50892800555 code head, 50892964693 docs head; 12568 jobs); `mk_all --check`
+  and `scripts/shell_lint.sh --debts` pass locally.
 * **Next.** `NFHenselComparison` needs: `G_{K₁} ≅ G_k` for henselian `K₁` (Mathlib has no Krasner lemma for
   henselian fields), the invariance of `π₁ᵉᵗ` of curves under algebraically closed base change in characteristic `0`
   (not in Mathlib; cj has none), and the comparison of `arithDecomp` along it.
