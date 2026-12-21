@@ -53,10 +53,10 @@ def ratClosureRestrict (s : L ≃+* L) : algebraicClosure ℚ L ≃+* algebraicC
     (isAlgebraic_rat_map s.toRingHom (mem_algebraicClosure_iff.1 y.2))⟩
   invFun y := ⟨s.symm y, mem_algebraicClosure_iff.2
     (isAlgebraic_rat_map s.symm.toRingHom (mem_algebraicClosure_iff.1 y.2))⟩
-  left_inv y := Subtype.ext (s.symm_apply_apply _)
-  right_inv y := Subtype.ext (s.apply_symm_apply _)
-  map_mul' y z := Subtype.ext (map_mul s _ _)
-  map_add' y z := Subtype.ext (map_add s _ _)
+  left_inv _ := Subtype.ext (s.symm_apply_apply _)
+  right_inv _ := Subtype.ext (s.apply_symm_apply _)
+  map_mul' _ _ := Subtype.ext (map_mul s _ _)
+  map_add' _ _ := Subtype.ext (map_add s _ _)
 
 @[simp] lemma coe_ratClosureRestrict (s : L ≃+* L) (y : algebraicClosure ℚ L) :
     ((ratClosureRestrict s y : algebraicClosure ℚ L) : L) = s y := rfl
