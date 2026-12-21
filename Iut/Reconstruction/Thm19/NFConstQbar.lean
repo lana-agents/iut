@@ -37,9 +37,9 @@ namespace Iut.Reconstruction.Thm19
 section Qbar
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
-  {D : Pi1.Orbifold.GaloisData k t} [IsGalois (K₀ k t) Ω] [CharZero Ω]
+  {D : Pi1.Orbifold.GaloisData k t} [IsGalois (K₀ k t) Ω] [CharZero k] [CharZero Ω]
   {k' Ω' : Type u} [Field k'] [Field Ω'] [Algebra k' Ω'] {t' : Ω'}
-  {D' : Pi1.Orbifold.GaloisData k' t'} [IsGalois (K₀ k' t') Ω'] [CharZero Ω']
+  {D' : Pi1.Orbifold.GaloisData k' t'} [IsGalois (K₀ k' t') Ω'] [CharZero k'] [CharZero Ω']
   (M : NFModel D) (M' : NFModel D')
 
 /-- **An algebraic number as an NF-rational function** (`\bar{ℚ} ⊆ F_NF`, any base field). -/
