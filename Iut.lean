@@ -630,6 +630,7 @@ import Iut.Reconstruction.Thm19.ClosedPtLift
 import Iut.Reconstruction.Thm19.ConstExtThmC
 import Iut.Reconstruction.Thm19.ConstGk
 import Iut.Reconstruction.Thm19.ConstInertia
+import Iut.Reconstruction.Thm19.ConstKummerConj
 import Iut.Reconstruction.Thm19.ConstRestrict
 import Iut.Reconstruction.Thm19.ConstStageKummer
 import Iut.Reconstruction.Thm19.CuspDecomp

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.LocalConstKummer
+import Iut.Reconstruction.Thm19.ConstKummerConj
 
 /-!
 # The local NF-stage debts from the absolute `p`-adic Grothendieck conjecture (MR9 wave 10)
@@ -32,9 +33,14 @@ named debt:
 * **`LocalAbsGCConst p k E₀`** (named debt): for every `Δ`-preserving, NF-point permuting `αX`
   (the premise of `LocalConstKummer` and `LocalNFStageConj`) there is a ring automorphism `s` of
   `k̄` with `s (piToGk q z) = piToGk (αX q) (s z)`.
+* **`localConstKummer_of_localAbsGCConst`** (proved): `LocalAbsGCConst → LocalConstKummer`.
+  With `ψ = s (·) s⁻¹` on `G_k` and `χ = s` on `Ẑ(1)`, the canonical family `constStageMap` maps
+  the Kummer class of `c ∈ K^×` at `U_K` to that of `s(c)` at `U_{ψ(K)}`, so `σ = s|_{\bar{ℚ}}`
+  is Kummer-compatible (`Thm19/ConstKummerConj.lean`, `exists_constKummer_of_kbarConj`).
 * **`localNFStageConj_of_localAbsGCConst`** (proved): `LocalAbsGCConst → LocalNFStageConj`
-  (restrict `s` to `\bar{ℚ} ⊆ k̄`, `ratClosureRestrict`).
-* At `v`: `LocalAbsGCConstAt D v`, `localNFStageConjAt_of_localAbsGCConstAt`.
+  (directly: restrict `s` to `\bar{ℚ} ⊆ k̄`, `ratClosureRestrict`).
+* At `v`: `LocalAbsGCConstAt D v`, `localConstKummerAt_of_localAbsGCConstAt`,
+  `localNFStageConjAt_of_localAbsGCConstAt`.
 
 **Honest scope.** The content of `LocalConstKummer` / `LocalNFStageConj` (that `αX` induces a
 *field* automorphism on the constants) is now the published Cor 2.12 of [Mzk 2007], in the weak
@@ -54,27 +60,6 @@ namespace Iut
 namespace Multiradial
 
 namespace PrimeStrip
-
-section Restrict
-
-variable {L : Type*} [Field L] [CharZero L]
-
-/-- **A ring automorphism of a field `L` restricts to `\bar{ℚ} ⊆ L`** (the algebraic closure of
-`ℚ` in `L`). -/
-def ratClosureRestrict (s : L ≃+* L) : algebraicClosure ℚ L ≃+* algebraicClosure ℚ L where
-  toFun y := ⟨s y, mem_algebraicClosure_iff.2
-    (isAlgebraic_rat_map s.toRingHom (mem_algebraicClosure_iff.1 y.2))⟩
-  invFun y := ⟨s.symm y, mem_algebraicClosure_iff.2
-    (isAlgebraic_rat_map s.symm.toRingHom (mem_algebraicClosure_iff.1 y.2))⟩
-  left_inv y := Subtype.ext (s.symm_apply_apply _)
-  right_inv y := Subtype.ext (s.apply_symm_apply _)
-  map_mul' y z := Subtype.ext (map_mul s _ _)
-  map_add' y z := Subtype.ext (map_add s _ _)
-
-@[simp] lemma coe_ratClosureRestrict (s : L ≃+* L) (y : algebraicClosure ℚ L) :
-    ((ratClosureRestrict s y : algebraicClosure ℚ L) : L) = s y := rfl
-
-end Restrict
 
 section Generic
 
@@ -115,8 +100,19 @@ variable (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [Algebra ℚ
   [FiniteDimensional ℚ_[p] k] {K₀ : Type} [Field K₀] [NumberField K₀] [Algebra K₀ k]
   (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic]
 
+/-- **The debt `LocalConstKummer` from the absolute `p`-adic GC**: the canonical family
+`constStageMap` for `ψ = s (·) s⁻¹`, `χ = s` on `Ẑ(1)`, and `σ = s|_{\bar{ℚ}}`
+(`exists_constKummer_of_kbarConj`). -/
+theorem localConstKummer_of_localAbsGCConst (h : LocalAbsGCConst p k E₀) :
+    LocalConstKummer p k E₀ := by
+  intro αX hαX hNF
+  obtain ⟨s, hs⟩ := h αX hαX hNF
+  haveI : Fact (IsTorallyKummerFaithful k) := ⟨isTorallyKummerFaithful_of_finite_padic p k⟩
+  exact exists_constKummer_of_kbarConj (nfModelEMap (k := k) E₀) αX s hs
+
 /-- **The local NF-stage debt from the absolute `p`-adic GC**: restrict the automorphism `s` of
-`k̄` to `\bar{ℚ} ⊆ k̄`. -/
+`k̄` to `\bar{ℚ} ⊆ k̄` (also `localNFStageConj_of_localConstKummer` after
+`localConstKummer_of_localAbsGCConst`). -/
 theorem localNFStageConj_of_localAbsGCConst (h : LocalAbsGCConst p k E₀) :
     LocalNFStageConj p k E₀ := by
   intro αX hαX hNF
@@ -139,6 +135,15 @@ abbrev LocalAbsGCConstAt : Prop :=
   letI := padicAlg D v
   haveI := finiteDimensional_padicAlg D v
   LocalAbsGCConst (pv D v) (Kv D v) D.orb.XKu.E
+
+set_option maxHeartbeats 1000000 in
+-- unifying the generic statement with `K_v`, `E_K` unfolds the completion `K_v`
+/-- **The debt `LocalConstKummer` at `v` from the absolute `p`-adic GC at `v`.** -/
+theorem localConstKummerAt_of_localAbsGCConstAt (h : LocalAbsGCConstAt D v) :
+    LocalConstKummerAt D v := by
+  letI := padicAlg D v
+  haveI := finiteDimensional_padicAlg D v
+  exact localConstKummer_of_localAbsGCConst (pv D v) (Kv D v) (K₀ := D.Kt) D.orb.XKu.E h
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic statement with `K_v`, `E_K` unfolds the completion `K_v`
