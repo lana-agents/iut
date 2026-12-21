@@ -81,12 +81,12 @@ variable {C : Type u₁} [Category.{v₁} C] {E : Type u₂} [Category.{v₂} E]
 
 theorem CatIsom.refl_trans (a : CatIsom C E) : (CatIsom.refl C).trans a = a := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk ((Equivalence.refl : C ≌ C).trans e) = CatIsom.mk e
+  change CatIsom.mk ((CategoryTheory.Equivalence.refl : C ≌ C).trans e) = CatIsom.mk e
   exact CatIsom.mk_eq_mk.2 ⟨Functor.leftUnitor e.functor⟩
 
 theorem CatIsom.trans_refl (a : CatIsom C E) : a.trans (CatIsom.refl E) = a := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk (e.trans (Equivalence.refl : E ≌ E)) = CatIsom.mk e
+  change CatIsom.mk (e.trans (CategoryTheory.Equivalence.refl : E ≌ E)) = CatIsom.mk e
   exact CatIsom.mk_eq_mk.2 ⟨Functor.rightUnitor e.functor⟩
 
 theorem CatIsom.trans_assoc (a : CatIsom C E) (b : CatIsom E F) (c : CatIsom F G) :
@@ -99,12 +99,12 @@ theorem CatIsom.trans_assoc (a : CatIsom C E) (b : CatIsom E F) (c : CatIsom F G
 
 theorem CatIsom.trans_symm (a : CatIsom C E) : a.trans a.symm = CatIsom.refl C := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk (e.trans e.symm) = CatIsom.mk (Equivalence.refl : C ≌ C)
+  change CatIsom.mk (e.trans e.symm) = CatIsom.mk (CategoryTheory.Equivalence.refl : C ≌ C)
   exact CatIsom.mk_eq_mk.2 ⟨e.unitIso.symm⟩
 
 theorem CatIsom.symm_trans (a : CatIsom C E) : a.symm.trans a = CatIsom.refl E := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk (e.symm.trans e) = CatIsom.mk (Equivalence.refl : E ≌ E)
+  change CatIsom.mk (e.symm.trans e) = CatIsom.mk (CategoryTheory.Equivalence.refl : E ≌ E)
   exact CatIsom.mk_eq_mk.2 ⟨e.counitIso⟩
 
 end CatIsomLaws
