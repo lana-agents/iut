@@ -62,6 +62,8 @@ Prop 3.2), `PivGalSurj` (tempered Galois theory, [André]) and `PivRatPoint` (a 
 rational point). It has a line of its own in `scripts/debts.txt`.
 -/
 
+noncomputable section
+
 namespace Iut.Multiradial
 
 open CategoryTheory NumberField
@@ -79,12 +81,12 @@ variable {C : Type u₁} [Category.{v₁} C] {E : Type u₂} [Category.{v₂} E]
 
 theorem CatIsom.refl_trans (a : CatIsom C E) : (CatIsom.refl C).trans a = a := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  show CatIsom.mk ((Equivalence.refl (C := C)).trans e) = CatIsom.mk e
+  change CatIsom.mk ((Equivalence.refl : C ≌ C).trans e) = CatIsom.mk e
   exact CatIsom.mk_eq_mk.2 ⟨Functor.leftUnitor e.functor⟩
 
 theorem CatIsom.trans_refl (a : CatIsom C E) : a.trans (CatIsom.refl E) = a := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  show CatIsom.mk (e.trans (Equivalence.refl (C := E))) = CatIsom.mk e
+  change CatIsom.mk (e.trans (Equivalence.refl : E ≌ E)) = CatIsom.mk e
   exact CatIsom.mk_eq_mk.2 ⟨Functor.rightUnitor e.functor⟩
 
 theorem CatIsom.trans_assoc (a : CatIsom C E) (b : CatIsom E F) (c : CatIsom F G) :
@@ -92,17 +94,17 @@ theorem CatIsom.trans_assoc (a : CatIsom C E) (b : CatIsom E F) (c : CatIsom F G
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
   obtain ⟨f, rfl⟩ := CatIsom.mk_surjective b
   obtain ⟨g, rfl⟩ := CatIsom.mk_surjective c
-  show CatIsom.mk ((e.trans f).trans g) = CatIsom.mk (e.trans (f.trans g))
+  change CatIsom.mk ((e.trans f).trans g) = CatIsom.mk (e.trans (f.trans g))
   exact CatIsom.mk_eq_mk.2 ⟨Functor.associator e.functor f.functor g.functor⟩
 
 theorem CatIsom.trans_symm (a : CatIsom C E) : a.trans a.symm = CatIsom.refl C := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  show CatIsom.mk (e.trans e.symm) = CatIsom.mk (Equivalence.refl (C := C))
+  change CatIsom.mk (e.trans e.symm) = CatIsom.mk (Equivalence.refl : C ≌ C)
   exact CatIsom.mk_eq_mk.2 ⟨e.unitIso.symm⟩
 
 theorem CatIsom.symm_trans (a : CatIsom C E) : a.symm.trans a = CatIsom.refl E := by
   obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  show CatIsom.mk (e.symm.trans e) = CatIsom.mk (Equivalence.refl (C := E))
+  change CatIsom.mk (e.symm.trans e) = CatIsom.mk (Equivalence.refl : E ≌ E)
   exact CatIsom.mk_eq_mk.2 ⟨e.counitIso⟩
 
 end CatIsomLaws
@@ -111,24 +113,21 @@ namespace TMVdash.Iso
 
 variable {X Y Z W : TMVdash}
 
-theorem ext' : ∀ {f g : X.Iso Y}, f.e = g.e → f = g
-  | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
-
 theorem refl_trans (f : X.Iso Y) : (refl X).trans f = f :=
-  ext' (DFunLike.ext _ _ fun _ => rfl)
+  ext' fun _ => rfl
 
 theorem trans_refl (f : X.Iso Y) : f.trans (refl Y) = f :=
-  ext' (DFunLike.ext _ _ fun _ => rfl)
+  ext' fun _ => rfl
 
 theorem trans_assoc (f : X.Iso Y) (g : Y.Iso Z) (h : Z.Iso W) :
     (f.trans g).trans h = f.trans (g.trans h) :=
-  ext' (DFunLike.ext _ _ fun _ => rfl)
+  ext' fun _ => rfl
 
 theorem trans_symm (f : X.Iso Y) : f.trans f.symm = refl X :=
-  ext' (DFunLike.ext _ _ fun x => f.e.symm_apply_apply x)
+  ext' fun x => f.e.symm_apply_apply x
 
 theorem symm_trans (f : X.Iso Y) : f.symm.trans f = refl Y :=
-  ext' (DFunLike.ext _ _ fun y => f.e.apply_symm_apply y)
+  ext' fun y => f.e.apply_symm_apply y
 
 end TMVdash.Iso
 
@@ -258,7 +257,7 @@ variable {D}
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
-noncomputable def Pending.alg (M : Pending D) (P : Input D) : MRRep M.raw P :=
+def Pending.alg (M : Pending D) (P : Input D) : MRRep M.raw P :=
   MRRep.mk (M.run.val P)
 
 /-- **IUT III, Theorem 3.11 (i)**, functoriality part, on the genuine input groupoid with the
@@ -304,3 +303,5 @@ theorem kummer_isoClassToD_bijective (h : Phase1StripHyp D) (P Q : FStrip D) :
   FStrip.isoClassToD_bijective h.1 h.piToGQuotient (fun v hv => (h.2 v hv).1) P Q
 
 end Iut.Multiradial
+
+end
