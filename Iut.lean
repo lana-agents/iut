@@ -487,6 +487,7 @@ import Iut.Multiradial.PrimeStrip.LocalArithBridge
 import Iut.Multiradial.PrimeStrip.LocalCoreExtend
 import Iut.Multiradial.PrimeStrip.LocalCoreSelfComm
 import Iut.Multiradial.PrimeStrip.LocalCoverIndex
+import Iut.Multiradial.PrimeStrip.LocalNFConstKummer
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
@@ -664,7 +665,9 @@ import Iut.Reconstruction.Thm19.MatchPoint
 import Iut.Reconstruction.Thm19.NFAdditive
 import Iut.Reconstruction.Thm19.NFCanon
 import Iut.Reconstruction.Thm19.NFColimit
+import Iut.Reconstruction.Thm19.NFConjAssembly
 import Iut.Reconstruction.Thm19.NFConstEquiv
+import Iut.Reconstruction.Thm19.NFConstQbar
 import Iut.Reconstruction.Thm19.NFDecomp
 import Iut.Reconstruction.Thm19.NFDirectLimit
 import Iut.Reconstruction.Thm19.NFEval
@@ -676,6 +679,7 @@ import Iut.Reconstruction.Thm19.NFModelLine
 import Iut.Reconstruction.Thm19.NFPoints
 import Iut.Reconstruction.Thm19.NFShrink
 import Iut.Reconstruction.Thm19.NFStage
+import Iut.Reconstruction.Thm19.NFTestTransport
 import Iut.Reconstruction.Thm19.NFTransition
 import Iut.Reconstruction.Thm19.OrdCompat
 import Iut.Reconstruction.Thm19.OrdMatch
@@ -702,6 +706,7 @@ import Iut.Reconstruction.Thm19.StageIso
 import Iut.Reconstruction.Thm19.StageJac
 import Iut.Reconstruction.Thm19.StageLift
 import Iut.Reconstruction.Thm19.StageNF
+import Iut.Reconstruction.Thm19.StagePadic
 import Iut.Reconstruction.Thm19.StagePiJ
 import Iut.Reconstruction.Thm19.SyncCusp
 import Iut.Reconstruction.Thm19.SyncCuspTame

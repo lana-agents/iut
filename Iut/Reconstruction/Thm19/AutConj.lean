@@ -135,8 +135,9 @@ end AutG
 
 section Bridge
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {C : HypCurve K}
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] [IsSlimGk K Ω]
+  [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] {C : HypCurve K}
   [hc : Fact (C.U : Set C.Xbar)ᶜ.Nonempty]
 
 attribute [local instance] isIntegral_Xbar nonempty_U algFF
@@ -144,17 +145,20 @@ attribute [local instance] isIntegral_Xbar nonempty_U algFF
 variable {τ : C.Xbar.functionField} (hτ : Transcendental K τ)
   [IsGalois (K₀ K (coordT τ)) (FFClosure C.Xbar)] (hU : C.U = chartOne K C.Xbar τ)
 
+omit [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] in
 /-- An automorphism `αX` of the Galois model `Π_U`, transported along `piBridge`. -/
 def bridgeAut (αX : Pi (curveGaloisData K hτ) ≃ₜ* Pi (curveGaloisData K hτ)) :
     (arithmeticExt Ω C hc.out).Pi ≃ₜ* (arithmeticExt Ω C hc.out).Pi :=
   (piBridge (Ω := Ω) hτ hU).symm.trans (αX.trans (piBridge (Ω := Ω) hτ hU))
 
+omit [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] in
 lemma bridgeAut_piBridge (αX : Pi (curveGaloisData K hτ) ≃ₜ* Pi (curveGaloisData K hτ))
     (p : Pi (curveGaloisData K hτ)) :
     bridgeAut hτ hU αX (piBridge (Ω := Ω) hτ hU p) = piBridge (Ω := Ω) hτ hU (αX p) := by
   rw [bridgeAut, ContinuousMulEquiv.trans_apply, ContinuousMulEquiv.trans_apply,
     ContinuousMulEquiv.symm_apply_apply]
 
+omit [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] in
 lemma bridgeAut_ker (αX : Pi (curveGaloisData K hτ) ≃ₜ* Pi (curveGaloisData K hτ))
     (hαX : ∀ p, piToGk (curveGaloisData K hτ) (αX p) = 1 ↔ piToGk (curveGaloisData K hτ) p = 1)
     (x : (arithmeticExt Ω C hc.out).Pi) :
@@ -209,7 +213,7 @@ abbrev isoE (αX : Pi (curveGaloisData K (transcendental_xN E)) ≃ₜ*
     (hαX : ∀ p, piToGk (curveGaloisData K (transcendental_xN E)) (αX p) = 1 ↔
       piToGk (curveGaloisData K (transcendental_xN E)) p = 1) :
     (arithmeticExt Ω (hypCurveE E) hc.out).Iso (arithmeticExt Ω (hypCurveE E) hc.out) :=
-  @isoOfAutX K _ _ Ω _ _ _ _ _ (hypCurveE E) hc (xN E) (transcendental_xN E) _
+  @isoOfAutX K _ _ Ω _ _ _ _ _ _ _ (hypCurveE E) hc (xN E) (transcendental_xN E) _
     (XE_eq_chartOne E) αX hαX
 
 set_option maxRecDepth 20000 in
@@ -233,8 +237,8 @@ theorem exists_conj_of_aut (hS : BelyiCuspSpec Ω (hypCurveE E) hc.out)
   let Φ := isoE E Ω αX hαX
   let N := nfModelNF (curveGaloisData K (transcendental_xN E))
   refine ⟨sigmaE E Φ hS σ₀ hσ₀ hDGC N, nfConstEquiv_fix_j E hS σ₀ hσ₀ hDGC N, fun p z => ?_⟩
-  have h1 := @gkIso_isoOfAutX K _ _ Ω _ _ _ _ _ (hypCurveE E) hc (xN E) (transcendental_xN E) _
-    (XE_eq_chartOne E) αX hαX p
+  have h1 := @gkIso_isoOfAutX K _ _ Ω _ _ _ _ _ _ _ (hypCurveE E) hc (xN E)
+    (transcendental_xN E) _ (XE_eq_chartOne E) αX hαX p
   have h2 := @gkIso_eq_conj K _ _ Ω _ _ _ _ _ (hypCurveE E) hc K _ _ Ω _ _ _ _ _ (hypCurveE E) hc
     (xN E) (transcendental_xN E) _ (XE_eq_chartOne E) (xN E) (transcendental_xN E) _
     (XE_eq_chartOne E) Φ _ _ _ _ hS hS σ₀ hσ₀ (curveGenus_hypCurveE_ne E) σ₀ hσ₀

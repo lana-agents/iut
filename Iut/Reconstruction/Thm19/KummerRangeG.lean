@@ -130,6 +130,7 @@ variable {k : Type u} [Field k] [CharZero k] [NumberField k] {X : Scheme.{u}}
   {hτ : Transcendental k τ} [IsGalois (K₀ k (coordT τ)) (FFClosure X)] [CharZero (FFClosure X)]
   [IsAlgClosed (FFClosure X)]
 
+omit [NumberField k] in
 /-- `ofG g y` is the class of `y` at the stage `g.toStage`. -/
 lemma ofG_eq_mk (g : GStage k hτ) (y : H1G g) :
     ofG g y = H1Lim.mk g.toStage
@@ -154,9 +155,11 @@ theorem ofG_mem_kummerNFRange (N : NFModel (curveGaloisData k hτ))
 
 set_option maxHeartbeats 4000000 in
 -- `ContH1` and unit terms over the stages unify slowly
-/-- `ofG g (κ(v))` is the Kummer class of the NF-rational function `v`. -/
-lemma ofG_kummerMapZHat (N : NFModel (curveGaloisData k hτ)) (g : GStage k hτ)
-    (v : units g.data) (f : (fnf N)ˣ)
+omit [NumberField k] in
+/-- `ofG g (κ(v))` is the Kummer class of the NF-rational function `v` (any torally
+Kummer-faithful `k`, e.g. a number field or a finite extension of `ℚ_p`). -/
+lemma ofG_kummerMapZHat [Fact (IsTorallyKummerFaithful k)] (N : NFModel (curveGaloisData k hτ))
+    (g : GStage k hτ) (v : units g.data) (f : (fnf N)ˣ)
     (hv : (((v : (F g.data)ˣ) : F g.data) : FFClosure X) = ((f : fnf N) : FFClosure X)) :
     ofG g (kummerMapZHat g.data v) = kummerNF N (mem_range_of_isAlgebraic_F k hτ) f := by
   rw [ofG_eq_mk, resT_kummerMapZHat]

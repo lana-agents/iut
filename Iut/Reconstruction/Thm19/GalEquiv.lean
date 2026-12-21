@@ -52,12 +52,12 @@ lemma directLimit_exact {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {G : ι 
 
 section One
 
-variable {k : Type u} [Field k] [CharZero k] [NumberField k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [CharZero k] [Fact (IsTorallyKummerFaithful k)] {X : Scheme.{u}}
   [X.Over (Spec (.of k))] [IsCurveOver k X] [IsIntegral X] {τ : X.functionField}
   {hτ : Transcendental k τ} [IsGalois (K₀ k (coordT τ)) (FFClosure X)] [CharZero (FFClosure X)]
   [IsAlgClosed (FFClosure X)]
 
-omit [NumberField k] [CharZero (FFClosure X)] in
+omit [Fact (IsTorallyKummerFaithful k)] [CharZero (FFClosure X)] in
 lemma resT_three {s : StageIdx (curveGaloisData k hτ)} {g g'' : GStage k hτ}
     (h₁ : g.toStage ≤ s) (h₂ : s ≤ g''.toStage) (hg : g ≤ g'') (y : H1G g) :
     resT s.data g''.data (F_le_of_le_toStage h₂) (hW_le h₂) (stage_H_le _ s.K s.ht' s.htr')
@@ -74,7 +74,7 @@ lemma resT_three {s : StageIdx (curveGaloisData k hτ)} {g g'' : GStage k hτ}
 
 set_option maxHeartbeats 800000 in
 -- the transition maps of three stages unify slowly
-omit [NumberField k] [CharZero (FFClosure X)] in
+omit [Fact (IsTorallyKummerFaithful k)] [CharZero (FFClosure X)] in
 /-- **Equal classes in the colimit agree at a common later stage.** -/
 theorem exists_resG_eq_of_ofG_eq {g g' : GStage k hτ} {y : H1G g} {y' : H1G g'}
     (h : ofG g y = ofG g' y') :
@@ -87,7 +87,7 @@ theorem exists_resG_eq_of_ofG_eq {g g' : GStage k hτ} {y : H1G g} {y' : H1G g'}
   exact ⟨g'', h₁, h₂, (resT_three hs₁ hg'' h₁ y).symm.trans
     ((congrArg _ e).trans (resT_three hs₂ hg'' h₂ y'))⟩
 
-omit [NumberField k] [IsCurveOver k X] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
+omit [Fact (IsTorallyKummerFaithful k)] [IsCurveOver k X] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
   [CharZero (FFClosure X)] in
 /-- **Galois stages are cofinal**: `g` and an algebraic `x` lie below a stage with field of
 constants `fieldOf N`, `N ⊆ G_k` open and normal. -/
@@ -117,21 +117,21 @@ abbrev GStage.ofField (g : GStage k hτ) (N : Subgroup (Gk k (FFClosure X)))
   haveI := finiteDimensional_fieldOf hN
   ⟨fieldOf N, g.τ₀, g.hτ₀, g.htV⟩
 
-omit [NumberField k] [IsCurveOver k X] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
+omit [Fact (IsTorallyKummerFaithful k)] [IsCurveOver k X] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
   [CharZero (FFClosure X)] in
 lemma GStage.le_ofField (g : GStage k hτ) (N : Subgroup (Gk k (FFClosure X)))
     (hN : IsOpen (N : Set (Gk k (FFClosure X)))) (hK : ∀ y ∈ g.K, y ∈ fieldOf N) :
     g ≤ g.ofField N hN :=
   ⟨fun y hy => hK y hy, self_mem_chartRing k _⟩
 
-omit [NumberField k] [CharZero (FFClosure X)] in
+omit [Fact (IsTorallyKummerFaithful k)] [CharZero (FFClosure X)] in
 lemma resG_kummerMapZHat {g g' : GStage k hτ} (h : g ≤ g') (u : units g.data) :
     resG h (kummerMapZHat g.data u) =
       kummerMapZHat g'.data (unitsT g.data g'.data (F_mono h) (hW_mono h) u) :=
   resT_kummerMapZHat _ _ _ _ _ u
 
-omit [NumberField k] [IsGalois (K₀ k (coordT τ)) (FFClosure X)] [CharZero (FFClosure X)]
-  [IsAlgClosed (FFClosure X)] in
+omit [Fact (IsTorallyKummerFaithful k)] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
+  [CharZero (FFClosure X)] [IsAlgClosed (FFClosure X)] in
 lemma resG_resG' {g₁ g₂ g₃ : GStage k hτ} (h₁₂ : g₁ ≤ g₂) (h₂₃ : g₂ ≤ g₃) (y : H1G g₁) :
     resG h₂₃ (resG h₁₂ y) = resG (h₁₂.trans h₂₃) y :=
   resT_resT y
@@ -145,8 +145,8 @@ lemma kummerNF_eq_ofG_const (N : NFModel (curveGaloisData k hτ)) (g : GStage k 
 
 variable (a : FFClosure X ≃+* FFClosure X) (hfix : ∀ x ∈ F (curveGaloisData k hτ), a x = x)
 
-omit [NumberField k] [IsGalois (K₀ k (coordT τ)) (FFClosure X)] [CharZero (FFClosure X)]
-  [IsAlgClosed (FFClosure X)] in
+omit [Fact (IsTorallyKummerFaithful k)] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
+  [CharZero (FFClosure X)] [IsAlgClosed (FFClosure X)] in
 include hfix in
 lemma fix_of_fix (g : GStage k hτ) : ∀ x ∈ F (curveGaloisData k g.hτ₀), a x = x :=
   fun _ hx => hfix _ ((mem_F_curveGaloisData_iff hτ).2 ((mem_F_curveGaloisData_iff g.hτ₀).1 hx))
@@ -158,8 +158,8 @@ abbrev GStage.conj (g : GStage k hτ) (hgK : ∀ x ∈ g.K, a x ∈ g.K) : H1G g
 
 set_option maxHeartbeats 1600000 in
 -- the transition maps and the conjugations at two stages unify slowly
-omit [NumberField k] [IsGalois (K₀ k (coordT τ)) (FFClosure X)] [CharZero (FFClosure X)]
-  [IsAlgClosed (FFClosure X)] in
+omit [Fact (IsTorallyKummerFaithful k)] [IsGalois (K₀ k (coordT τ)) (FFClosure X)]
+  [CharZero (FFClosure X)] [IsAlgClosed (FFClosure X)] in
 /-- Conjugation commutes with the transition maps of geometric stages. -/
 lemma resG_conj {g g' : GStage k hτ} (h : g ≤ g') (hgK : ∀ x ∈ g.K, a x ∈ g.K)
     (hgK' : ∀ x ∈ g'.K, a x ∈ g'.K) (y : H1G g) :

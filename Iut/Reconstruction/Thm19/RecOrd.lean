@@ -157,7 +157,7 @@ section Rec
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   {D : Pi1.Orbifold.GaloisData k t} [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
-  [CharZero Ω] [Fact (D.H ≤ D.HL)] [NumberField k] (N : NFModel D)
+  [CharZero Ω] [Fact (D.H ≤ D.HL)] [Fact (IsTorallyKummerFaithful k)] (N : NFModel D)
   (hkF : ∀ x : F D, IsAlgebraic k x → x ∈ Set.range (algebraMap k (F D)))
 
 attribute [local instance] isAlgClosed_algebraicClosure isFunctionField_fnf
@@ -200,7 +200,7 @@ theorem val_recTriple_eq_iff (f : (fnf N)ˣ) {W : ValuationSubring Ω}
       (tameGen_ne_one p (idxVal_ne_top_of_uniformiser N hk hW s p hpW π hπ hπs) hσ) h
 
 omit [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω] [CharZero Ω] [Fact (D.H ≤ D.HL)]
-  [NumberField k] in
+  [Fact (IsTorallyKummerFaithful k)] in
 /-- An element of order `1` at a place cut out by `W` lies in the maximal ideal of `W`. -/
 lemma valuation_lt_one_of_ord_eq_one {κ L : Type*} [Field κ] [Field L] [Algebra κ L]
     [IsFunctionField κ L] [PerfectField κ] {W : ValuationSubring Ω} (P : Place κ L)
@@ -216,7 +216,7 @@ lemma valuation_lt_one_of_ord_eq_one {κ L : Type*} [Field κ] [Field L] [Algebr
   exact absurd this (by norm_num)
 
 omit [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω] [CharZero Ω] [Fact (D.H ≤ D.HL)]
-  [NumberField k] in
+  [Fact (IsTorallyKummerFaithful k)] in
 /-- An element of order `1` has the largest value `< 1`: it is a uniformiser. -/
 lemma valuation_le_of_ord_eq_one {κ L : Type*} [Field κ] [Field L] [Algebra κ L]
     [IsFunctionField κ L] [PerfectField κ] {W : ValuationSubring Ω} (P : Place κ L)
