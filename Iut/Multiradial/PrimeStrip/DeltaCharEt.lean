@@ -59,8 +59,9 @@ the ledger: its consumers still take it, and at `v ∉ V^bad` it also follows fr
 `DeltaCharacteristic`.
 -/
 
-open CurvesJacobian CurvesJacobian.Cusp AffOrbicurve Topology Iut.Anabelian
-  Iut.Reconstruction.HemiGenuine
+open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
+  Pi1.Orbifold AffOrbicurve Topology Iut.Anabelian Iut.Reconstruction
+  Iut.Reconstruction.HemiGenuine Iut.Reconstruction.HemiGen Pi1.Profinite
 
 noncomputable section
 
@@ -131,11 +132,9 @@ end HomRank
 
 /-! ### The group theory: [AbsAnab] Lemma 1.1.4 (ii) and Lemma 1.3.8 -/
 
-section Char
+section IndexMap
 
-variable {P G : Type*} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
-  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-  (φ : P →* G) (hφ : Continuous φ) (hs : Function.Surjective φ)
+variable {P G : Type*} [Group P] [Group G] (φ : P →* G) (hs : Function.Surjective φ)
 
 include hs in
 /-- For `H` of finite index, `ker φ ⊆ H` iff `[G : φ(H)] = [P : H]`. -/
@@ -153,6 +152,12 @@ theorem ker_le_iff_index_map (H : Subgroup P) [H.FiniteIndex] :
     rw [he, mul_eq_right₀ h0, Subgroup.relIndex_eq_one] at h2
     exact le_sup_right.trans h2
 
+end IndexMap
+
+section Comap
+
+variable {P : Type*} [Group P] [TopologicalSpace P]
+
 /-- The automorphism `α` of `P` restricted to `α⁻¹(H) ≃ H`. -/
 def comapEquiv (α : P ≃ₜ* P) (H : Subgroup P) : H.comap (α : P →* P) ≃* H where
   toFun x := ⟨α x, x.2⟩
@@ -169,6 +174,14 @@ lemma homRank_comap (ℓ : ℕ) [Fact ℓ.Prime] (α : P ≃ₜ* P) (H : Subgrou
   homRank_congr ℓ (comapEquiv α H)
     (continuous_induced_rng.2 (α.continuous.comp continuous_subtype_val))
     (continuous_induced_rng.2 (α.symm.continuous.comp continuous_subtype_val))
+
+end Comap
+
+section Char
+
+variable {P G : Type*} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
+  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+  (φ : P →* G) (hφ : Continuous φ) (hs : Function.Surjective φ)
 
 variable (p ℓ : ℕ) [Fact p.Prime] [Fact ℓ.Prime] (n : ℕ)
 
@@ -227,8 +240,8 @@ theorem map_eq_one_iff_of_homRank [TotallyDisconnectedSpace P] (hn : 0 < n)
     have hmem : β x ∉ (({ toSubgroup := φ.ker, isClosed' := hcl } : ClosedSubgroup P) :
         Subgroup P) := hne
     rw [hsInf, Subgroup.mem_sInf] at hmem
-    push_neg at hmem
-    obtain ⟨N, ⟨hNo, hkN⟩, hxN⟩ := hmem
+    obtain ⟨N, hN⟩ := not_forall.mp hmem
+    obtain ⟨⟨hNo, hkN⟩, hxN⟩ := not_imp.mp hN
     exact hxN (ker_le_comap_of_homRank φ hφ hs p ℓ n hn hG hP β N hNo hkN hx)
   refine ⟨fun h => ?_, key α g⟩
   have := key α.symm (α g) h
@@ -251,7 +264,7 @@ def GkHomRankPadic (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[
 
 section AtV
 
-variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
+variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModuli D.F D.E))
 
 /-- **`GkHomRankPadic` for `G_v = Gal(k̄ / K_v)`** (named debt, an instance of the generic
 local class field theory statement). -/

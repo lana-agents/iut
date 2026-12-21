@@ -2682,3 +2682,50 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `ValCompat`, `UCompat`, `RecTripleIso` (wave 8 survey, items A, D, C).
 * **CI.** `lake build --wfail` green on the code head (run 50766887678, 12566 jobs); `mk_all --check` passes locally;
   `scripts/shell_lint.sh --debts` passes.
+
+### Wave 10 track C (2026-12-21): `DeltaCharacteristicEt` at every `v` from local class field theory and [AbsAnab] Lemma 1.1.5
+* **Goal and outcome.** Discharge `DeltaCharacteristicEt D v` (every automorphism of the profinite `π₁(X̲_v)` preserves
+  `Δ = ker piConstX`) at `v ∈ V^bad`, where it was a separate debt. **Reduced, at every `v`, to two named arithmetic
+  inputs.** These are the inputs of Mochizuki's proof ([AbsAnab] Lemma 1.3.8 "follows formally from Lemmas 1.1.4,
+  1.1.5"). The group-theoretic part is proved.
+* **Proved (`PrimeStrip/DeltaCharEt.lean`, new).** `contHom ℓ U` (`Hom_cont(U, ℚ_ℓ)` as a `ℚ_ℓ`-subspace of `U → ℚ_ℓ`),
+  `homRank ℓ U` (its `finrank`), `contHomComap`, **`homRank_congr`** (invariance under `≃*` homeomorphisms). Generic,
+  for `φ : P →* G` continuous and surjective, `P` compact, totally disconnected, `G` Hausdorff:
+  **`ker_le_iff_index_map`** (for finite index `H`: `ker φ ≤ H ↔ [G : φ(H)] = [P : H]`, from
+  `comap φ (map φ H) = H ⊔ ker φ`), `comapEquiv`, `homRank_comap`, `homRank_eq_of_open`, **`ker_le_comap_of_homRank`**
+  (an automorphism `α` keeps `ker φ` inside `α⁻¹(H)` for every open `H ⊇ ker φ`: `homRank p − homRank ℓ` equals
+  `[G : φ(·)]·n` and is `α`-invariant) and **`map_eq_one_iff_of_homRank`** (with
+  `ProfiniteGrp.closedSubgroup_eq_sInf_open`: `α(ker φ) = ker φ`). This is [AbsAnab] Lemma 1.1.4 (ii) (the
+  characterisation of `Δ` by `dim_{ℚ_p} − dim_{ℚ_ℓ}` of abelianisations of open subgroups) and the deduction of Lemma
+  1.3.8. At `v`: **`deltaCharacteristicEt_of_homRank`** (for some prime `ℓ > p_v`, `n = [K_v : ℚ_{p_v}] > 0`,
+  `φ = piConstX (Xv D v)`, surjective by `piConstX_surjective`) and
+  **`fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank`** (`FieldLiftEtAlg D v` with `DeltaCharacteristicEt` replaced
+  by the two inputs; valid at `v ∈ V^bad`).
+* **New named debts** (`scripts/debts.txt`):
+  - **`GkHomRankPadic p k k̄`** (generic; at `v`: **`GkHomRankAt D v`**, same statement): for `k / ℚ_p` finite, an
+    algebraic closure `k̄` and an open `U = G_{k'} ≤ Gal(k̄/k)`: `homRank p U = [G_k : U]·[k : ℚ_p] + 1` and
+    `homRank ℓ U = 1` for primes `ℓ ≠ p`. This is standard local class field theory:
+    `G_{k'}^{ab} ≅ (k'^×)^∧ ≅ \hat{ℤ} × μ(k') × ℤ_p^{[k' : ℚ_p]}` and `[k' : k] = [G_k : U]` ([AbsAnab] Prop 1.2.1;
+    Serre, *Local Fields*; Neukirch II (5.7)). The local-class-field-theory dependency supplies the Artin map
+    (`PadicField.artin_injective`, `artin_naturality`, used by cj's `PadicSlim.lean`); the rank statement is not
+    derived from it here.
+  - **`DeltaHomRankEt D v`**: for open `H ≤ π₁(X̲_v)` and primes `ℓ ≠ p_v`,
+    `homRank p H + homRank ℓ φ(H) = homRank ℓ H + homRank p φ(H)`, where `φ = piConstX`. Its content: Tate duality
+    `H²(G_{k'}, ℚ_ℓ) = 0` makes `0 → Hom(G_{k'}, ℚ_ℓ) → Hom(H, ℚ_ℓ) → Hom(Δ_H, ℚ_ℓ)^{G_{k'}} → 0` exact, and [AbsAnab]
+    Lemma 1.1.5 (the hypothesis (∗) of Lemma 1.1.4 for hyperbolic curves over `p`-adic fields: weights of Tate
+    modules of semi-abelian varieties; Faltings–Chai) gives equal dimensions for `p` and `ℓ`. The difference is
+    essential. At `v ∈ V^bad` the Tate-curve covers `G_m/q^{nℤ} → E_v` give `G`-invariant `Δ → ℚ_p` and `Δ → ℚ_ℓ`. So
+    `homRank p H = homRank p φ(H)` is false in general, while the difference statement holds.
+* **Honest scope.** `DeltaCharacteristicEt` is not removed from the ledger: its consumers (`LocalNFPoints`,
+  `LocalNFStage`, `LocalCoreSelfComm`, `LocalOpenBridge`) still take it, and it is now a theorem from
+  `GkHomRankAt D v` and `DeltaHomRankEt D v` at every `v`. This is a reduction to the two arithmetic inputs of the
+  published proof (LCFT; Lemma 1.1.5 with Tate duality), not a full discharge. The group-theoretic content
+  (Lemma 1.1.4 (ii) and the deduction of Lemma 1.3.8) is proved and did not move into the new debts. The tempered
+  `DeltaCharacteristic` at `V^bad` is not touched.
+* **Debts.** Added `GkHomRankPadic` (4), `GkHomRankAt` (6), `DeltaHomRankEt` (6). `DeltaCharacteristicEt` 12 → 20 (the
+  new file's docstrings and the conclusion `deltaCharacteristicEt_of_homRank`). `DeltaCharacteristic` 37 → 39
+  (docstrings). `hDGCp` 52 → 54, `FieldLiftEtAlg` 15 → 16, `AutPreservesNFPointsAt` 7 → 8 and `LocalNFStageConjAt`
+  9 → 10 come from the new consumer `fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank`. None removed.
+* **Next.** `GkHomRankPadic`: the structure of `O_{k'}^×` (`p`-adic logarithm) together with the Artin isomorphism
+  `G^{ab} ≅ (k'^×)^∧` (the dependency proves injectivity and naturality). `DeltaHomRankEt`: inflation–restriction for
+  continuous homomorphisms (provable), Tate duality for `H²(G_{k'}, ℚ_ℓ)`, and the weights (Lemma 1.1.5).
