@@ -2680,3 +2680,5 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   map into it), the lift data at those stages (`BelyiCuspSpecPadic` (d) for opens of `(E₀)_k` defined over a number
   field, NF targets from the NF-point permutation premise via `MapsNFDecomps`), and the local `kummerNFRangeEquiv`,
   `ValCompat`, `UCompat`, `RecTripleIso` (wave 8 survey, items A, D, C).
+* **CI.** `lake build --wfail` green on the code head (run 50766887678, 12566 jobs); `mk_all --check` passes locally;
+  `scripts/shell_lint.sh --debts` passes.
