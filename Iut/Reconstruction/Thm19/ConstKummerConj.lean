@@ -192,15 +192,15 @@ def zHatConj : ZHatOne L Ω ≃ₜ* ZHatOne L Ω where
     rw [← kbarMuAut_transition s h, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
     exact z.2 i j h⟩
   left_inv z := Subtype.ext (funext fun i => by
-    show (kbarMuAut s i.n).symm (kbarMuAut s i.n ((z : ∀ i, Mu i.n Ω) i)) =
+    change (kbarMuAut s i.n).symm (kbarMuAut s i.n ((z : ∀ i, Mu i.n Ω) i)) =
       (z : ∀ i, Mu i.n Ω) i
     exact (kbarMuAut s i.n).symm_apply_apply _)
   right_inv z := Subtype.ext (funext fun i => by
-    show kbarMuAut s i.n ((kbarMuAut s i.n).symm ((z : ∀ i, Mu i.n Ω) i)) =
+    change kbarMuAut s i.n ((kbarMuAut s i.n).symm ((z : ∀ i, Mu i.n Ω) i)) =
       (z : ∀ i, Mu i.n Ω) i
     exact (kbarMuAut s i.n).apply_symm_apply _)
   map_mul' a b := Subtype.ext (funext fun i => by
-    show kbarMuAut s i.n ((a : ∀ i, Mu i.n Ω) i * (b : ∀ i, Mu i.n Ω) i) =
+    change kbarMuAut s i.n ((a : ∀ i, Mu i.n Ω) i * (b : ∀ i, Mu i.n Ω) i) =
       kbarMuAut s i.n ((a : ∀ i, Mu i.n Ω) i) * kbarMuAut s i.n ((b : ∀ i, Mu i.n Ω) i)
     exact map_mul (kbarMuAut s i.n) _ _)
   continuous_toFun := Continuous.subtype_mk (continuous_pi fun i =>
@@ -324,20 +324,6 @@ variable (αX : Pi D ≃ₜ* Pi D) (s : kbar k Ω ≃+* kbar k Ω)
   (hs : ∀ q z, s (piToGk D q z) = piToGk D (αX q) (s z))
   (hsurj : Function.Surjective (piToGk D))
 
-set_option linter.unusedSimpArgs false in
-set_option synthInstance.maxHeartbeats 400000 in
--- the actions of the Galois groups on units and roots of unity are found slowly
-/-- The levels of the coefficients of `constH1Iso` with `χ = zHatConj s`. -/
-lemma proj_constCyclo (K : IntermediateField k Ω) [FiniteDimensional k K]
-    [FiniteDimensional k (constField (gkConj s hs hsurj) K)]
-    (x : ZHatOne (F (constExt K D)) Ω) (i : KummerIndex (F (constExt (constField
-      (gkConj s hs hsurj) K) D))) :
-    ZHatOne.proj i (constCyclo (gkConj s hs hsurj) (zHatConj s (F D)) K x) =
-      kbarMuAut s i.n (ZHatOne.proj (idxCast (B := F (constExt K D)) i) x) := by
-  simp only [ZHatOne.proj_apply, constCyclo, ContinuousMulEquiv.trans_apply,
-    zHatResEquiv_apply, zHatResEquiv_symm_apply, zHatRes_apply, muMap_self, zHatConj_apply]
-    <;> rfl
-
 set_option synthInstance.maxHeartbeats 400000 in
 -- the actions of the Galois groups on units and roots of unity are found slowly
 include hs in
@@ -413,10 +399,8 @@ lemma map_proj_constH1Iso (K : IntermediateField k Ω) [FiniteDimensional k K]
         (projH1 (constExt K D) _ (idxCast (B := F (constExt K D)) i) X) := by
   obtain ⟨w, rfl⟩ := ContH1.mk_surjective X
   simp only [projH1, constH1Iso, h1Congr_apply, ContH1.map_mk]
+  -- the levels of `constCyclo` are `kbarMuAut s n` (`zHatRes` is the identity on each level)
   congr 1
-  apply Subtype.ext
-  funext q
-  exact proj_constCyclo αX s hs hsurj K _ i
 
 set_option maxHeartbeats 1600000 in
 -- the stages, their coefficients and the Kummer cocycles unify slowly
@@ -474,12 +458,14 @@ theorem constH1Iso_kummerMapZHat_const (K : IntermediateField k Ω) [FiniteDimen
       QuotientGroup.mk_surjective _
     apply Mu.ext
     apply Units.ext
-    change ((Mu.val (kbarMuAut s i.n (muMap i.n (kbar K Ω) Ω (kummerFun (rootUnitK K z) _
+    change ((Mu.val (kbarMuAut s i.n (muMap i.n (kbar K Ω) Ω (kummerFun (rootUnitK K z)
+        (smul_pow_of_pow_eq (rootUnitK_pow K i.n z c hz))
         (piToGk (constExt K D)
           ((constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K).symm
             (σ₂ : Pi (constExt (constField (gkConj s hs hsurj) K) D))))))) : Ωˣ) : Ω) =
       ((Mu.val (muMap i.n (kbar (constField (gkConj s hs hsurj) K) Ω) Ω
-        (kummerFun (rootUnitK (constField (gkConj s hs hsurj) K) z') _
+        (kummerFun (rootUnitK (constField (gkConj s hs hsurj) K) z')
+          (smul_pow_of_pow_eq (rootUnitK_pow (constField (gkConj s hs hsurj) K) i.n z' c' hz'))
           (piToGk (constExt (constField (gkConj s hs hsurj) K) D)
             (σ₂ : Pi (constExt (constField (gkConj s hs hsurj) K) D))))) : Ωˣ) : Ω)
     rw [← hσ₁, coe_muMap_kummerFun (constField (gkConj s hs hsurj) K) i.n _ _ σ₂]
