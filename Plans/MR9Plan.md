@@ -2729,3 +2729,5 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **Next.** `GkHomRankPadic`: the structure of `O_{k'}^×` (`p`-adic logarithm) together with the Artin isomorphism
   `G^{ab} ≅ (k'^×)^∧` (the dependency proves injectivity and naturality). `DeltaHomRankEt`: inflation–restriction for
   continuous homomorphisms (provable), Tate duality for `H²(G_{k'}, ℚ_ℓ)`, and the weights (Lemma 1.1.5).
+* **CI.** `lake build --wfail` green on the code head (run 50894628414); `scripts/shell_lint.sh --debts` passes; the
+  imports in `Iut.lean` are sorted.
