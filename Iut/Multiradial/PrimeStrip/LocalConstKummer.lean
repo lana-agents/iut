@@ -112,6 +112,8 @@ theorem localNFStageConj_of_localConstKummer (h : LocalConstKummer p k E₀) :
   exact exists_qbarConj_of_kummerConstCompatConst (nfModelEMap (k := k) E₀) αX.toMulEquiv H hH σ
     hσ
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the action of the Galois model `Π_U` on `Ẑ(1)` is found slowly
 /-- **The `H` part is not an input**: for each such `αX`, the automorphism `ψ` of `G_k` it
 induces, an `αX`-equivariant automorphism `χ` of `Ẑ(1)` and an automorphism `σ` of `\bar{ℚ}`
 compatible with the canonical family `constStageMap αX ψ χ` give the debt
@@ -140,7 +142,9 @@ theorem localConstKummer_of_constStageMap
             (FFClosure (curveE (E₀.map (algebraMap K₀ k)))) ≃ₜ*
           ZHatOne (F (curveGaloisData k (transcendental_xN (E₀.map (algebraMap K₀ k)))))
             (FFClosure (curveE (E₀.map (algebraMap K₀ k)))))
-        (hχ : ∀ q z, χ (q • z) = αX q • χ z)
+        (hχ : ∀ (q : Pi (curveGaloisData k (transcendental_xN (E₀.map (algebraMap K₀ k)))))
+            (z : ZHatOne (F (curveGaloisData k (transcendental_xN (E₀.map (algebraMap K₀ k)))))
+              (FFClosure (curveE (E₀.map (algebraMap K₀ k))))), χ (q • z) = αX q • χ z)
         (σ : algebraicClosure ℚ (FFClosure (curveE (E₀.map (algebraMap K₀ k)))) ≃+*
           algebraicClosure ℚ (FFClosure (curveE (E₀.map (algebraMap K₀ k))))),
         KummerConstCompatConst (nfModelEMap (k := k) E₀) (constStageMap αX ψ he χ hχ) σ) :
