@@ -255,6 +255,24 @@ theorem autLiftsToEnv_iff_functorial :
       (envOfIso aug ψ Kum hle hψ hKum hη (ContinuousMulEquiv.refl PX)), fun w => ?_⟩
     exact hi ((envOfIso aug ψ Kum hle hψ hKum hη (ContinuousMulEquiv.refl PX)).symm.e w)
 
+/-- **`AutLiftsToEnv` contains [EtTh], Cor. 2.18(i) for `Π_Y`**: if every automorphism of `PX`
+lifts to the model environment, then `Π_Y` is preserved by every automorphism of `PX`
+(`IsCharacteristicT`), so `pullSub e PY` does not depend on `e` (`transportSub_indep`). -/
+theorem isCharacteristicT_of_autLiftsToEnv (h : AutLiftsToEnv aug ψ Kum hle hψ hKum hη) :
+    IsCharacteristicT PY := by
+  have key : ∀ α : PX ≃ₜ* PX, ∀ y ∈ PY, α y ∈ PY := by
+    intro α y hy
+    obtain ⟨a, ha⟩ := h α
+    have h1 : (rightPY aug ψ PY (modelE aug ψ Kum hle hψ hKum hη a (salg aug ψ PY ⟨y, hy⟩)) :
+        PX) = α y := ha _
+    exact h1 ▸ (rightPY aug ψ PY (modelE aug ψ Kum hle hψ hKum hη a (salg aug ψ PY ⟨y, hy⟩))).2
+  intro α
+  refine le_antisymm ?_ ?_
+  · rintro _ ⟨y, hy, rfl⟩
+    exact key α y hy
+  · intro y hy
+    exact ⟨α.symm y, key α.symm y hy, α.apply_symm_apply y⟩
+
 /-- **A sufficient condition in terms of the theta class** ([EtTh], Cor. 2.18(i) and the
 rigidity of the theta class, Thm. 1.6 / Cor. 2.19(iii)): every automorphism `α` of `PX`, with
 compatible automorphisms `σ` of `G` and `u` of `μ`, preserves `Π_Y`, `Π_Ÿ` and the Kummer
@@ -350,6 +368,12 @@ def TempThetaAutLift (x : ContH1 PYddg (Mu n Ω)) : Prop :=
   AutLiftsToEnv augg (psiMu n) (contCocycles (psiMu n)) (piYddotX_le_piY T hL)
     (isOpen_ker_act_augT DXg O V hV n) (isCocycle_of_mem_contCocycles _)
     (isCocycle_repCocycle_theta n x)
+
+/-- **The debt `TempThetaAutLift` contains [EtTh], Cor. 2.18(i) for `Π^tp_Y`**: under it,
+`Π^tp_Y` is preserved by every automorphism of the topological group `Π^tp_X`. -/
+theorem isCharacteristicT_piY_of_tempThetaAutLift {x : ContH1 PYddg (Mu n Ω)}
+    (hlift : TempThetaAutLift T hL n x) : IsCharacteristicT PYg :=
+  isCharacteristicT_of_autLiftsToEnv hlift
 
 /-- **Functoriality of the genuine environment** ([EtTh], Cor. 2.18(ii), (iv)) under the debt
 `TempThetaAutLift`: every isomorphism `f : P ≃ₜ* P'` of groups isomorphic to `Π^tp_X` lifts to an
