@@ -240,8 +240,8 @@ theorem map_eq_one_iff_of_homRank [TotallyDisconnectedSpace P] (hn : 0 < n)
     have hmem : β x ∉ (({ toSubgroup := φ.ker, isClosed' := hcl } : ClosedSubgroup P) :
         Subgroup P) := hne
     rw [hsInf, Subgroup.mem_sInf] at hmem
-    obtain ⟨N, hN⟩ := not_forall.mp hmem
-    obtain ⟨⟨hNo, hkN⟩, hxN⟩ := not_imp.mp hN
+    obtain ⟨N, hN⟩ := _root_.not_forall.mp hmem
+    obtain ⟨⟨hNo, hkN⟩, hxN⟩ := _root_.not_imp.mp hN
     exact hxN (ker_le_comap_of_homRank φ hφ hs p ℓ n hn hG hP β N hNo hkN hx)
   refine ⟨fun h => ?_, key α g⟩
   have := key α.symm (α g) h
@@ -261,6 +261,35 @@ def GkHomRankPadic (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[
   ∀ U : Subgroup (kb ≃ₐ[k] kb), IsOpen (U : Set (kb ≃ₐ[k] kb)) →
     homRank p U = U.index * Module.finrank ℚ_[p] k + 1 ∧
       ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → homRank ℓ U = 1
+
+section Generic
+
+variable {k : Type} [Field k] [CharZero k] (X : Orbicurve k) (p : ℕ) [Fact p.Prime]
+  [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]
+
+/-- **[AbsAnab] Lemma 1.3.8 for `π₁(X)`, `X` a model orbicurve over a `p`-adic field `k`**, from
+`GkHomRankPadic` for `Gal(k̄ / k)` and the rank condition (P) for `piConstX X`. -/
+theorem piConstX_map_eq_one_iff_of_homRank (hG : GkHomRankPadic p k (kbar X))
+    (hP : ∀ H : Subgroup X.genuinePi1, IsOpen (H : Set X.genuinePi1) →
+      ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p →
+        homRank p H + homRank ℓ (H.map (piConstX X)) =
+          homRank ℓ H + homRank p (H.map (piConstX X)))
+    (α : X.genuinePi1 ≃ₜ* X.genuinePi1) (g : X.genuinePi1) :
+    piConstX X (α g) = 1 ↔ piConstX X g = 1 := by
+  obtain ⟨ℓ, hle, hℓ⟩ := Nat.exists_infinite_primes (p + 1)
+  haveI : Fact ℓ.Prime := ⟨hℓ⟩
+  have hne : ℓ ≠ p := by omega
+  have hn : 0 < Module.finrank ℚ_[p] k := Module.finrank_pos
+  have hG' : ∀ U : Subgroup (kbar X ≃ₐ[k] kbar X), IsOpen (U : Set (kbar X ≃ₐ[k] kbar X)) →
+      homRank p U = homRank ℓ U + U.index * Module.finrank ℚ_[p] k := by
+    intro U hU
+    obtain ⟨h1, h2⟩ := hG U hU
+    have h3 := h2 ℓ hne
+    omega
+  exact map_eq_one_iff_of_homRank (piConstX X) (continuous_piConstX X) (piConstX_surjective X)
+    p ℓ _ hn hG' (fun H hH => hP H hH ℓ hne) α g
+
+end Generic
 
 section AtV
 
@@ -286,20 +315,13 @@ def DeltaHomRankEt : Prop :=
 
 /-- **`DeltaCharacteristicEt D v` at every `v`** (in particular at `v ∈ V^bad`) from local class
 field theory (`GkHomRankAt`) and [AbsAnab] Lemma 1.1.5 (`DeltaHomRankEt`), by the
-group-theoretic part `map_eq_one_iff_of_homRank` of [AbsAnab] Lemmas 1.1.4 (ii), 1.3.8. -/
+group-theoretic part `map_eq_one_iff_of_homRank` of [AbsAnab] Lemmas 1.1.4 (ii), 1.3.8
+(`piConstX_map_eq_one_iff_of_homRank`). -/
 theorem deltaCharacteristicEt_of_homRank (hG : GkHomRankAt D v) (hP : DeltaHomRankEt D v) :
     DeltaCharacteristicEt D v := by
   letI := padicAlg D v
   haveI := finiteDimensional_padicAlg D v
-  obtain ⟨ℓ, hle, hℓ⟩ := Nat.exists_infinite_primes (pv D v + 1)
-  haveI : Fact ℓ.Prime := ⟨hℓ⟩
-  have hne : ℓ ≠ pv D v := by omega
-  intro α g
-  refine map_eq_one_iff_of_homRank (piConstX (Xv D v)) (continuous_piConstX _)
-    (piConstX_surjective _) (pv D v) ℓ (Module.finrank ℚ_[pv D v] (Kv D v)) Module.finrank_pos
-    (fun U hU => ?_) (fun H hH => hP H hH ℓ hne) α g
-  obtain ⟨h1, h2⟩ := hG U hU
-  rw [h1, h2 ℓ hne, add_comm]
+  exact piConstX_map_eq_one_iff_of_homRank (Xv D v) (pv D v) hG hP
 
 /-- **The field statement at `v` with `DeltaCharacteristicEt` replaced by its arithmetic inputs**
 (`fieldLiftEtAlg_of_autPreservesNFPoints_hj`, `deltaCharacteristicEt_of_homRank`); valid at every

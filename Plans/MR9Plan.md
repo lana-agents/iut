@@ -2722,7 +2722,7 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   published proof (LCFT; Lemma 1.1.5 with Tate duality), not a full discharge. The group-theoretic content
   (Lemma 1.1.4 (ii) and the deduction of Lemma 1.3.8) is proved and did not move into the new debts. The tempered
   `DeltaCharacteristic` at `V^bad` is not touched.
-* **Debts.** Added `GkHomRankPadic` (4), `GkHomRankAt` (6), `DeltaHomRankEt` (6). `DeltaCharacteristicEt` 12 → 20 (the
+* **Debts.** Added `GkHomRankPadic` (6), `GkHomRankAt` (6), `DeltaHomRankEt` (6). `DeltaCharacteristicEt` 12 → 20 (the
   new file's docstrings and the conclusion `deltaCharacteristicEt_of_homRank`). `DeltaCharacteristic` 37 → 39
   (docstrings). `hDGCp` 52 → 54, `FieldLiftEtAlg` 15 → 16, `AutPreservesNFPointsAt` 7 → 8 and `LocalNFStageConjAt`
   9 → 10 come from the new consumer `fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank`. None removed.

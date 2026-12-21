@@ -170,6 +170,6 @@ LocalConstKummerAt	4	MR9	instance of the debt LocalConstKummer at K_v, E_K (same
 # and the conclusion of the new file. DeltaCharacteristic +2 (docstring mentions), hDGCp +2, FieldLiftEtAlg +1,
 # AutPreservesNFPointsAt +1, LocalNFStageConjAt +1: the new consumer fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank
 # (the field statement at v with DeltaCharacteristicEt replaced by GkHomRankAt + DeltaHomRankEt).
-GkHomRankPadic	4	MR13/MR2	local class field theory: for k finite over Q_p, an algebraic closure kb and an open subgroup U = G_k' of Gal(kb/k): dim Hom_cont(U, Q_p) = [G_k : U] [k : Q_p] + 1 and dim Hom_cont(U, Q_l) = 1 for primes l != p (G_k'^ab = (k'^x)^ = Zhat x mu(k') x Z_p^[k':Q_p]; [AbsAnab] Prop 1.2.1)
+GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an algebraic closure kb and an open subgroup U = G_k' of Gal(kb/k): dim Hom_cont(U, Q_p) = [G_k : U] [k : Q_p] + 1 and dim Hom_cont(U, Q_l) = 1 for primes l != p (G_k'^ab = (k'^x)^ = Zhat x mu(k') x Z_p^[k':Q_p]; [AbsAnab] Prop 1.2.1)
 GkHomRankAt	6	MR13/MR2	instance of the debt GkHomRankPadic at K_v, Gal(kbar/K_v) (same statement)
 DeltaHomRankEt	6	MR13/MR2	[AbsAnab] Lemma 1.1.5 (hypothesis (*) of Lemma 1.1.4) with Tate duality H^2(G_k', Q_l) = 0, for pi_1(X_v): for open H of pi_1(X_v) and primes l != p_v, dim Hom(H, Q_p) - dim Hom(piConstX H, Q_p) = dim Hom(H, Q_l) - dim Hom(piConstX H, Q_l) (both = dim Hom(Delta_H, -)^{G_H}; equal by weights of Tate modules of semi-abelian varieties, Faltings-Chai)
