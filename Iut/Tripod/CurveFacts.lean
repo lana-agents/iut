@@ -471,8 +471,8 @@ def LogCondLeHyp : Prop :=
 
 /-- **[CanLift], Proposition 2.7**: only finitely many points of bounded degree in `K` have
 a curve `E_λ` with one of the four exceptional `j`-invariants; for all other points
-`C_λ = X_λ/{±1}` is the genuine `F_λ`-core of `X_λ` (`Iut.Anabelian.hasCoreUniversally_of_j`). Proved in
-`Iut.Tripod.coreFiniteness`. -/
+`C_λ = X_λ/{±1}` is the genuine `F_λ`-core of `X_λ` (`Iut.Anabelian.hasCoreUniversally_of_j`).
+Proved in `Iut.Tripod.coreFiniteness`. -/
 def CoreFinitenessHyp : Prop :=
   {x | ∃ _ : x ∈ tripodTheory.cbsSet K ∩ tripodTheory.ptLE tripodTheory.tripod d,
     ∃ c ∈ AffOrbicurve.excJ, (P.curve x).E.j = (c : (P.curve x).F)}.Finite

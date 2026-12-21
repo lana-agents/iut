@@ -65,6 +65,7 @@ docstring for what is not yet genuine (the tempered graph quotient, MR13/MR14). 
 def IsThetaRootModel (ℓ : ℕ) (X : Orbicurve k) (S : TateStructure X.E) : Prop :=
   IsTypeOneEllTors ℓ X ∧ X.M = S.graphLine ℓ
 
+omit [CompleteSpace k] in
 open scoped Classical in
 /-- **[EtTh], Definition 2.5(i) via the graph character**: `X̲` is a theta-root model iff it is
 of type `(1, ℓ-tors)` ([EtTh], Definition 2.1) and `M ∩ E(k)[ℓ]` is the kernel of the graph
@@ -89,6 +90,7 @@ theorem IsThetaRootModel_iff_EtTh (ℓ : ℕ) (X : Orbicurve k) (S : TateStructu
       inf_of_le_left hle'] at hM
     exact hM.symm
 
+omit [CompleteSpace k] in
 open scoped Classical in
 /-- A theta-root model is of type `(1, ℤ/ℓℤ)^±` (`IsTypeOneZModPM`). -/
 theorem isTypeOneZModPM_of_isThetaRootModel {ℓ : ℕ} {X : Orbicurve k} {S : TateStructure X.E}
