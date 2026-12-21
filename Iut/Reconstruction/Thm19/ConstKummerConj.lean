@@ -495,7 +495,8 @@ theorem constH1Iso_kummerMapZHat_const (K : IntermediateField k Ω) [FiniteDimen
     have hv' : (⟨_, hmem⟩ : kbar k Ω) =
         piToGk D (piRes K D (σ₁ : Pi (constExt K D))) (z : kbar k Ω) / (z : kbar k Ω) :=
       Subtype.ext hv
-    rw [hv', map_div₀, hs, hq, IntermediateField.coe_div, coe_piToGk_piRes (constField (gkConj s hs hsurj) K) σ₂]
+    rw [hv', map_div₀, hs, hq, IntermediateField.coe_div,
+      coe_piToGk_piRes (constField (gkConj s hs hsurj) K) σ₂]
     rfl
 
 end Transport
