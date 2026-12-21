@@ -145,17 +145,20 @@ attribute [local instance] isIntegral_Xbar nonempty_U algFF
 variable {τ : C.Xbar.functionField} (hτ : Transcendental K τ)
   [IsGalois (K₀ K (coordT τ)) (FFClosure C.Xbar)] (hU : C.U = chartOne K C.Xbar τ)
 
+omit [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] in
 /-- An automorphism `αX` of the Galois model `Π_U`, transported along `piBridge`. -/
 def bridgeAut (αX : Pi (curveGaloisData K hτ) ≃ₜ* Pi (curveGaloisData K hτ)) :
     (arithmeticExt Ω C hc.out).Pi ≃ₜ* (arithmeticExt Ω C hc.out).Pi :=
   (piBridge (Ω := Ω) hτ hU).symm.trans (αX.trans (piBridge (Ω := Ω) hτ hU))
 
+omit [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] in
 lemma bridgeAut_piBridge (αX : Pi (curveGaloisData K hτ) ≃ₜ* Pi (curveGaloisData K hτ))
     (p : Pi (curveGaloisData K hτ)) :
     bridgeAut hτ hU αX (piBridge (Ω := Ω) hτ hU p) = piBridge (Ω := Ω) hτ hU (αX p) := by
   rw [bridgeAut, ContinuousMulEquiv.trans_apply, ContinuousMulEquiv.trans_apply,
     ContinuousMulEquiv.symm_apply_apply]
 
+omit [CurvesJacobian.CuspChar.CycNoExponent K Ω 3] in
 lemma bridgeAut_ker (αX : Pi (curveGaloisData K hτ) ≃ₜ* Pi (curveGaloisData K hτ))
     (hαX : ∀ p, piToGk (curveGaloisData K hτ) (αX p) = 1 ↔ piToGk (curveGaloisData K hτ) p = 1)
     (x : (arithmeticExt Ω C hc.out).Pi) :
