@@ -124,7 +124,8 @@ theorem constStageConjEquivariant_restrictConst
   exact hH q a hfix hag (constStage hτ K) hK w
 
 /-- **Kummer compatibility restricts to the constant stages** (`kummerNF_eq_ofG_const`). -/
-theorem kummerConstCompatConst_restrictConst (N : NFModel (curveGaloisData k hτ))
+theorem kummerConstCompatConst_restrictConst [Fact (IsTorallyKummerFaithful k)]
+    (N : NFModel (curveGaloisData k hτ))
     (H : H1Lim (curveGaloisData k hτ) →* H1Lim (curveGaloisData k hτ))
     (σ : algebraicClosure ℚ (FFClosure X) ≃+* algebraicClosure ℚ (FFClosure X))
     (hσ : KummerConstCompat N H σ) : KummerConstCompatConst N (restrictConst H) σ := by

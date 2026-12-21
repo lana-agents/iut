@@ -97,6 +97,7 @@ theorem localConstKummer_of_localNFConstKummer (h : LocalNFConstKummer p k E₀)
     LocalConstKummer p k E₀ := by
   intro αX hαX hNF
   obtain ⟨H, σ, hH, hσ⟩ := h αX hαX hNF
+  haveI : Fact (IsTorallyKummerFaithful k) := ⟨isTorallyKummerFaithful_of_finite_padic p k⟩
   exact ⟨restrictConst H, σ, constStageConjEquivariant_restrictConst hH,
     kummerConstCompatConst_restrictConst _ H σ hσ⟩
 
