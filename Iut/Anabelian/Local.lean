@@ -92,8 +92,9 @@ theorem IsThetaRootModel_iff_EtTh (ℓ : ℕ) (X : Orbicurve k) (S : TateStructu
 open scoped Classical in
 /-- A theta-root model is of type `(1, ℤ/ℓℤ)^±` (`IsTypeOneZModPM`). -/
 theorem isTypeOneZModPM_of_isThetaRootModel {ℓ : ℕ} {X : Orbicurve k} {S : TateStructure X.E}
-    (h : IsThetaRootModel ℓ X S) : IsTypeOneZModPM ℓ X S :=
-  ⟨h.1.1, h.1.2.1, h.2, h.1.2.2.2.2.1⟩
+    (h : IsThetaRootModel ℓ X S) : IsTypeOneZModPM ℓ X S := by
+  obtain ⟨⟨hp, hlev, -, -, hcard, -⟩, hM⟩ := h
+  exact ⟨hp, hlev, hM, hcard⟩
 
 open scoped Classical in
 /-- **The canonical graph cusp**: the cusp of a canonical generator `±q^{1/ℓ}` of the graph
