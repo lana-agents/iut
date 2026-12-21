@@ -234,8 +234,8 @@ theorem exists_conj_of_aut (hS : BelyiCuspSpec Ω (hypCurveE E) hc.out)
   let Φ := isoE E Ω αX hαX
   let N := nfModelNF (curveGaloisData K (transcendental_xN E))
   refine ⟨sigmaE E Φ hS σ₀ hσ₀ hDGC N, nfConstEquiv_fix_j E hS σ₀ hσ₀ hDGC N, fun p z => ?_⟩
-  have h1 := @gkIso_isoOfAutX K _ _ Ω _ _ _ _ _ _ _ (hypCurveE E) hc (xN E) (transcendental_xN E) _
-    (XE_eq_chartOne E) αX hαX p
+  have h1 := @gkIso_isoOfAutX K _ _ Ω _ _ _ _ _ _ _ (hypCurveE E) hc (xN E)
+    (transcendental_xN E) _ (XE_eq_chartOne E) αX hαX p
   have h2 := @gkIso_eq_conj K _ _ Ω _ _ _ _ _ (hypCurveE E) hc K _ _ Ω _ _ _ _ _ (hypCurveE E) hc
     (xN E) (transcendental_xN E) _ (XE_eq_chartOne E) (xN E) (transcendental_xN E) _
     (XE_eq_chartOne E) Φ _ _ _ _ hS hS σ₀ hσ₀ (curveGenus_hypCurveE_ne E) σ₀ hσ₀
