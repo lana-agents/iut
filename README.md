@@ -1093,7 +1093,7 @@ scripts/fetch-lake-cache.sh
 ```
 
 It runs `lake exe cache get`, downloads and extracts the matching release with `curl` (no
-token; about 1–2 GB; needs `xz`), and then reports, via `lake build --no-build`, the modules
+token; about 1.4 GB, a few minutes; needs `xz`), and then reports, via `lake build --no-build`, the modules
 that are not up to date: normally only the modules changed on the current branch, which
 `lake build` then rebuilds in minutes. Rerunning it is cheap (an extracted cache is not
 downloaded again). If the branch changed `lake-manifest.json` or `lean-toolchain`, the newest
