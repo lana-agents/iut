@@ -30,7 +30,8 @@ Proof, in the Galois model `π₁ = Hgp ⧸ ⟨⟨inertia⟩⟩` of `Iut.Anabeli
 
 **At `v`** (`pivIndexOdd`): `PivIndexOdd D v` holds (`ℓ ≥ 5` is prime, and `E_K(K)[ℓ]` has `ℓ²`
 elements by `XKu_type`, which inject into `E_v(K_v)[ℓ]`). Hence `pivAutExtends_of_selfComm`:
-`PivAutExtends D v` follows from the single named input `PivCoreSelfComm D v`.
+`PivAutExtends D v` follows from `PivCoreSelfComm D v`, which is itself proved from `hDGCp` and
+`j(E_F) ∉ excJ` (`LocalCoreSelfComm.lean`, `pivCoreSelfComm_of_hDGCp`, `pivAutExtends_of_hDGCp`).
 -/
 
 open Iut.Anabelian Iut.Anabelian.Genuine WeierstrassCurve
@@ -242,8 +243,8 @@ theorem pivIndexOdd : PivIndexOdd D v := by
     exact Nat.card_le_card_of_injective _ hinj
   exact odd_index_piToOnce (Xv D v) hℓv hoddv hMv hpmv hcardv
 
-/-- **`PivAutExtends` from the self-commensuration of `π₁(C_v)`** (`PivIndexOdd` proved): the
-single named input `PivCoreSelfComm D v` gives `PivAutExtends D v`. -/
+/-- **`PivAutExtends` from the self-commensuration of `π₁(C_v)`** (`PivIndexOdd` proved):
+`PivCoreSelfComm D v` gives `PivAutExtends D v`. -/
 theorem pivAutExtends_of_selfComm (hSC : PivCoreSelfComm D v) : PivAutExtends D v :=
   pivAutExtends_of_core D v hSC (pivIndexOdd D v)
 

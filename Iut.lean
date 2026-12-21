@@ -485,6 +485,7 @@ import Iut.Multiradial.PrimeStrip.KummerRigid
 import Iut.Multiradial.PrimeStrip.Local
 import Iut.Multiradial.PrimeStrip.LocalArithBridge
 import Iut.Multiradial.PrimeStrip.LocalCoreExtend
+import Iut.Multiradial.PrimeStrip.LocalCoreSelfComm
 import Iut.Multiradial.PrimeStrip.LocalCoverIndex
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
@@ -538,6 +539,7 @@ import Iut.Reconstruction.Cusp.BelyiSpec
 import Iut.Reconstruction.Cusp.BelyiSpecPadic
 import Iut.Reconstruction.Cusp.Cor37c
 import Iut.Reconstruction.Cusp.CoverIsoDGC
+import Iut.Reconstruction.Cusp.CoverIsoDGCGen
 import Iut.Reconstruction.Cusp.CuspCentral
 import Iut.Reconstruction.Cusp.CuspCentralH1
 import Iut.Reconstruction.Cusp.CuspDataIso
@@ -545,6 +547,7 @@ import Iut.Reconstruction.Cusp.CuspTransgression
 import Iut.Reconstruction.Cusp.Elliptic
 import Iut.Reconstruction.Cusp.EtLocChainIso
 import Iut.Reconstruction.Cusp.GaloisConj
+import Iut.Reconstruction.Cusp.HemiArithGen
 import Iut.Reconstruction.Cusp.HemiCoreBaseChange
 import Iut.Reconstruction.Cusp.HemiCoreRing
 import Iut.Reconstruction.Cusp.HemiCuspDecomp
@@ -557,6 +560,7 @@ import Iut.Reconstruction.Cusp.HemiGenuineTwist
 import Iut.Reconstruction.Cusp.HemiInvConj
 import Iut.Reconstruction.Cusp.HemiPiXChar
 import Iut.Reconstruction.Cusp.HemiSelfComm
+import Iut.Reconstruction.Cusp.HemiSelfCommGen
 import Iut.Reconstruction.Cusp.LineCuspGenerators
 import Iut.Reconstruction.Cusp.OutSemidirect
 import Iut.Reconstruction.Cusp.P1ThreeCuspStab
@@ -661,6 +665,7 @@ import Iut.Reconstruction.Thm19.NFAdditive
 import Iut.Reconstruction.Thm19.NFCanon
 import Iut.Reconstruction.Thm19.NFColimit
 import Iut.Reconstruction.Thm19.NFConstEquiv
+import Iut.Reconstruction.Thm19.NFConstQbar
 import Iut.Reconstruction.Thm19.NFDecomp
 import Iut.Reconstruction.Thm19.NFDirectLimit
 import Iut.Reconstruction.Thm19.NFEval
@@ -673,8 +678,6 @@ import Iut.Reconstruction.Thm19.NFPoints
 import Iut.Reconstruction.Thm19.NFShrink
 import Iut.Reconstruction.Thm19.NFStage
 import Iut.Reconstruction.Thm19.NFTestTransport
-import Iut.Reconstruction.Thm19.StagePadic
-import Iut.Reconstruction.Thm19.NFConstQbar
 import Iut.Reconstruction.Thm19.NFTransition
 import Iut.Reconstruction.Thm19.OrdCompat
 import Iut.Reconstruction.Thm19.OrdMatch
@@ -701,6 +704,7 @@ import Iut.Reconstruction.Thm19.StageIso
 import Iut.Reconstruction.Thm19.StageJac
 import Iut.Reconstruction.Thm19.StageLift
 import Iut.Reconstruction.Thm19.StageNF
+import Iut.Reconstruction.Thm19.StagePadic
 import Iut.Reconstruction.Thm19.StagePiJ
 import Iut.Reconstruction.Thm19.SyncCusp
 import Iut.Reconstruction.Thm19.SyncCuspTame

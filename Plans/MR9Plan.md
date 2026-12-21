@@ -2510,6 +2510,41 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   the `LocalNFConj` mentions come from the review wording fix). `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`,
   `TauLift` remain.
 
+### Wave 8 track A (2026-12-20): `PivCoreSelfComm` discharged (from `hDGCp` and the `j`-condition)
+* **Route.** MR8's `HemiCore.hemi_selfComm` (self-commensuration of `Π_C` over `G_K`, `K` a number field) uses
+  number-field hypotheses only through the instances `CharZero K` and `IsSlimGk K Ω` (`isSlimGk_numberField`), and through
+  `hDGC` applied to the constant fields of covers (number fields). Over `K_v` the same proof works with `hDGC` over the
+  finite extensions of `K_v`, which `hDGCp` supplies (a finite extension of `K_v` is finite over `ℚ_p`).
+* **Proved (generic, any `K` of characteristic `0` with slim `G_K`).**
+  * `Cusp/CoverIsoDGCGen.lean`: `exists_coverTheta_gen`, `exists_iso_isConjInduced_of_covers_gen`,
+    `exists_coverIso_of_openSubgroup_iso_gen`, **`exists_ringIso_of_openSubgroup_iso_gen`** (Lemma G over `K`, input
+    `hDGC : ∀ M / K finite, RelIsomDGC.Exists M`). Same proofs as `Cusp/CoverIsoDGC.lean`.
+  * `Cusp/HemiArithGen.lean`: copies of curves-jacobian's `[NumberField K]`-sectioned `HemiArith`
+    (`hemiSpecIsoG`, `hemiFiberIsoG`, `hemiPiXEquivG`, `hemiPiXGalG`, `hemiGkEquivG`, `hemiGkEquivG_pr`, `hemiPiXEmbG`,
+    `hemiPrCG`, `hemi_arith_orbiEmbG`), `HemiSemiElliptic`/`HemiInvolutionGen`/`HemiCoreChain` (`hemi_hgenG`,
+    **`isSlim_ker_hemiPrCG`**: `Δ_C` slim) and iut's `hemiInv_conj` (**`hemiInvG_conj`**), for `[CharZero K] [IsSlimGk K Ω]`,
+    with the same proofs (curves-jacobian cannot be edited from iut).
+  * `Cusp/HemiSelfCommGen.lean`: `hemiPrK : Π_C → Gal(k̄/K)`, **`isSlim_hemiPiC`** (`Π_C` slim), `hemi_selfCommG_one`,
+    **`hemi_selfCommG`**: `ExtendAut.SelfComm (hemiPrK E)` from `hDGC` over the finite extensions of `K` and `j(E) ∉ excJ`
+    (the core property is the proved `hemiCore_eq_or_eq_neg_sections`, [CanLift] Prop 2.7). The slimness of `Π_C` is
+    genuinely needed: if `π₁(C) ≅ π₁(E ∖ {O}) × ℤ/2` (the non-slim case of wave 6 A), `SelfComm` would fail.
+  * `PrimeStrip/LocalCoreSelfComm.lean`: `kbarHemi_piConstX_core`, `hemiPrK_genuinePi1HemiEtaleEquiv`,
+    `selfComm_prCore_of_hemi`, **`selfComm_prCore`** (iut's `π₁(C)` over `Gal(k̄/K)`), `j_notMem_excJ_of_map`,
+    `relIsomDGC_finite_of_padic`.
+* **At `v`.** `j_Xv_notMem` (`j(E_v) = j(E_F)`), **`pivCoreSelfComm_of_hDGCp`**: `PivCoreSelfComm D v` from `hDGCp` and
+  `hj : ∀ c ∈ excJ, D.E.j ≠ c` (the IUT I Def 3.1 `j`-condition, an explicit hypothesis exactly as in MR8's
+  `DStarCore.piCmod_selfComm` and `Theater/AutCK.lean`; `DStarCore.j_notMem_excJ` proves it from pi1's named statement
+  `CanLift27ArithNonCM`, which is an UNPROVED statement-only debt of the dependency pi1 (tracked in `scripts/debts.txt`), so
+  `hj` for initial Θ-data rests on an unproved pi1 statement); **`pivAutExtends_of_hDGCp`**; `fieldLiftEtAlg_of_autPreservesNFPoints_hj(_good)`:
+  `FieldLiftEtAlg D v` from `DeltaCharacteristicEt` (resp. `DeltaCharacteristic`), `hDGCp`, `hj`,
+  `AutPreservesNFPointsAt`, `LocalNFStageConjAt` (no `PivAutExtends`).
+* **Debts.** Discharged: `PivCoreSelfComm` (line removed; the definition stays as the statement proved by
+  `pivCoreSelfComm_of_hDGCp`). `PivAutExtends` keeps its line because its consumers (wave 5–7 reductions) still take it as
+  a hypothesis, but it is now a conclusion of `hDGCp` + `hj`. No new named debt (but `hj` rests on the unproved pi1 statement `CanLift27ArithNonCM`, now listed in `scripts/debts.txt`). Count increases are pass-throughs and
+  generic hypotheses (`hDGC` in the generic files is the rel-isom-DGC over finite extensions of `K`, discharged at `v` by
+  `hDGCp`): see `scripts/debts.txt`, "Wave 8 track A". `DeltaCharacteristicEt` at `V^bad`, `AutPreservesNFPoints`,
+  `LocalNFStageConj`, `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift` remain.
+
 ### Wave 8 (2026-12-20), track B: first pieces of the local NF-stage chain (`LocalNFStageConj` not discharged)
 * **Goal and outcome.** Discharge `LocalNFStageConj` (`PrimeStrip/LocalNFStage.lean`) by running the local NF-stage
   `RecTripleIso` chain of [AbsTopIII] Thm 1.9 over `k/ℚ_p`, or reduce it to smaller named inputs. **Neither was
