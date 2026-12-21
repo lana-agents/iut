@@ -1,6 +1,7 @@
 # MR30 Phase I: a top-down plan for the real IUT III, Theorem 3.11
 
-*2026-12-21. Branch `mr30-phase1-plan`; skeleton in `Iut/Multiradial/Main.lean`.*
+*2026-12-21. Branch `mr30-phase1-plan`; skeleton in `Iut/Multiradial/Main.lean` (compiles, CI green;
+no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`).*
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
