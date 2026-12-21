@@ -20,9 +20,9 @@ PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	11	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
 TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
-DeltaCharacteristic	37	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	40	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
-PivCountable	45	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	48	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
@@ -60,8 +60,8 @@ FieldLiftEtAlg	15	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	8	MR13	GalFibreSurj for the presentation of X_v
-PivRatPoint	9	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
+PivGalSurj	11	MR13	GalFibreSurj for the presentation of X_v
+PivRatPoint	12	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
 # Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
 # isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
 # its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.
@@ -160,3 +160,9 @@ LocalNFConstKummerAt	4	MR9	instance of the debt LocalNFConstKummer at K_v, E_K (
 # localNFStageConjAt_of_localConstKummerAt), not consumers.
 LocalConstKummer	9	MR9	local NF-stage chain on the constant stages ([AbsTopIII] Thm 1.9 (e) for the NF constants over k/Q_p): for the Delta-preserving NF-point permuting automorphisms of the Galois model of (E_0 \ {O})_k, maps H_K of the constant stages U_K into lim H^1(Pi_V, Zhat(1)) intertwining the stage conjugations there (ConstStageConjEquivariant) and sigma in Aut(Qbar) with kappa(sigma c) = H_K(kappa_K c) for algebraic c in K^x (KummerConstCompatConst); formally weaker than LocalNFConstKummer; the H part holds for the canonical constStageMap
 LocalConstKummerAt	4	MR9	instance of the debt LocalConstKummer at K_v, E_K (same statement)
+# MR30 Phase I skeleton (2026-12-21, Iut/Multiradial/Main.lean, Plans/MR30Phase1.md): Phase1StripHyp bundles the
+# named debts DeltaCharacteristic (at V^non) and PivCountable, PivGalSurj, PivRatPoint (at V^bad) as the hypothesis of
+# kummer_isoClassToD_bijective (IUT I Cor 5.3 (ii) on the genuine strips) and of Phase1StripHyp.piToGQuotient (H3).
+# DeltaCharacteristic +3, PivCountable +3, PivGalSurj +3, PivRatPoint +3 there: the definition of the bundle and
+# docstrings (pass-through, not new consumers). Phase1StripHyp is an alias wrapping these debts, so it has its own line.
+Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj, PivRatPoint (v in V^bad), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
