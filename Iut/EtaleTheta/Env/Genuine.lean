@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.ThetaTower
+import Iut.EtaleTheta.Env.Transport
 
 /-!
 # The mono-theta environment of `Π^tp_X` ([EtTh], Cor. 2.18(i), (ii), (iv); MR15 Layer B)
@@ -158,17 +159,15 @@ lemma rightPY_envOfIso_symm (w : envY aug ψ PY) :
       P) = e.symm (rightPY aug ψ PY w : PX) :=
   rfl
 
-variable (P) in
 /-- **The mono-theta environment of a topological group isomorphic to `PX`** ([EtTh],
 Cor. 2.18(ii), the algorithm): `envOf` along a chosen isomorphism. That the result does not
 depend on the choice, functorially, is `exists_iso_monoThetaEnv` (under `AutLiftsToEnv`). -/
 def monoThetaEnv (hP : Nonempty (P ≃ₜ* PX)) : MonoThetaEnv.{u} :=
   envOf aug ψ Kum hle hψ hKum hη hP.some
 
-variable (P) in
 /-- **`monoThetaEnv P ≅ modelEnv`** (for every `P` isomorphic to `PX`). -/
 def monoThetaEnv_equiv (hP : Nonempty (P ≃ₜ* PX)) :
-    MonoThetaEnv.Iso (monoThetaEnv aug ψ Kum hle hψ hKum hη P hP)
+    MonoThetaEnv.Iso (monoThetaEnv aug ψ Kum hle hψ hKum hη hP)
       (modelEnv aug ψ Kum hle hψ hKum hη) :=
   envOfIso aug ψ Kum hle hψ hKum hη hP.some
 
@@ -228,8 +227,8 @@ theorem exists_iso_envOf_indep (hlift : AutLiftsToEnv aug ψ Kum hle hψ hKum h�
 /-- **Functoriality of `monoThetaEnv`** ([EtTh], Cor. 2.18(ii), (iv)) under `AutLiftsToEnv`. -/
 theorem exists_iso_monoThetaEnv (hlift : AutLiftsToEnv aug ψ Kum hle hψ hKum hη)
     (hP : Nonempty (P ≃ₜ* PX)) (hP' : Nonempty (P' ≃ₜ* PX)) (f : P ≃ₜ* P') :
-    ∃ i : MonoThetaEnv.Iso (monoThetaEnv aug ψ Kum hle hψ hKum hη P hP)
-      (monoThetaEnv aug ψ Kum hle hψ hKum hη P' hP'),
+    ∃ i : MonoThetaEnv.Iso (monoThetaEnv aug ψ Kum hle hψ hKum hη hP)
+      (monoThetaEnv aug ψ Kum hle hψ hKum hη hP'),
       ∀ z, (rightPY (pullAug aug hP'.some) ψ (pullSub hP'.some PY)
         (envOfE aug ψ Kum hle hψ hKum hη hP.some i z) : P') =
           f (rightPY (pullAug aug hP.some) ψ (pullSub hP.some PY) z : P) :=
@@ -263,7 +262,7 @@ cocycles and maps the class of `η` to the class of `η · κ · δ⁻¹` for a 
 admissible shift `δ` (the hypotheses of `exists_aut_autPY_eq`). Not assumed anywhere; it implies
 `AutLiftsToEnv` (`autLiftsToEnv_of_thetaAutLift`). -/
 def ThetaAutLift (aug : PX →* G) (ψ : G →* MulAut μ) (Kum : Subgroup (G → μ))
-    {PY PYdd : Subgroup PX} (hle : PYdd ≤ PY) (η : PYdd → μ) : Prop :=
+    {PY PYdd : Subgroup PX} [PY.Normal] (hle : PYdd ≤ PY) (η : PYdd → μ) : Prop :=
   ∀ α : PX ≃ₜ* PX, ∃ (σ : G ≃* G) (u : μ ≃* μ) (_ : ∀ x, aug (α x) = σ (aug x))
     (_ : ∀ g m, u (ψ g m) = ψ (σ g) (u m)) (hPYdd : ∀ x, α x ∈ PYdd ↔ x ∈ PYdd),
     (∀ x, α x ∈ PY ↔ x ∈ PY) ∧ Kum.map (kumMap σ u) = Kum ∧
@@ -320,7 +319,7 @@ def monoThetaEnvTemp (x : ContH1 PYddg (Mu n Ω)) (P : Type u) [Group P] [Topolo
     [IsTopologicalGroup P] (hP : Nonempty (P ≃ₜ* PXg)) : MonoThetaEnv.{u} :=
   monoThetaEnv augg (psiMu n) (contCocycles (psiMu n)) (piYddotX_le_piY T hL)
     (isOpen_ker_act_augT DXg O V hV n) (isCocycle_of_mem_contCocycles _)
-    (isCocycle_repCocycle_theta n x) P hP
+    (isCocycle_repCocycle_theta n x) hP
 
 /-- **`monoThetaEnv (Π^•) ≅ modelEnv`** for the genuine theta setting: the genuine environment is
 isomorphic to the model environment `thetaEnv` of the class `x`. -/
@@ -329,7 +328,7 @@ def monoThetaEnvTemp_equiv (x : ContH1 PYddg (Mu n Ω)) (P : Type u) [Group P]
     MonoThetaEnv.Iso (monoThetaEnvTemp T hL n x P hP) (thetaEnv T hL n x) :=
   monoThetaEnv_equiv augg (psiMu n) (contCocycles (psiMu n)) (piYddotX_le_piY T hL)
     (isOpen_ker_act_augT DXg O V hV n) (isCocycle_of_mem_contCocycles _)
-    (isCocycle_repCocycle_theta n x) P hP
+    (isCocycle_repCocycle_theta n x) hP
 
 /-- **`monoThetaEnv (Π^tp_X) ≅ modelEnv`** (ROADMAP MR15, shell #28): the environment computed
 from `Π^tp_X` itself. -/
