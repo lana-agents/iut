@@ -129,8 +129,9 @@ theorem kummerConstCompat_qbarRestrict (N : NFModel (curveGaloisData k hτ))
     apply Units.ext
     apply Subtype.ext
     have e1 : (u : fnf N) = constQ N c := Subtype.ext hu
-    rw [hu', Units.coe_map, RingEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, e1, apply_constQ,
-      coe_constQ]
+    rw [hu', Units.coe_map]
+    change _ = ((ψ (u : fnf N) : fnf N) : FFClosure X)
+    rw [e1, apply_constQ, coe_constQ]
   rw [h, hψ]
 
 set_option maxHeartbeats 1600000 in
@@ -149,7 +150,7 @@ theorem coe_galois_of_kummerConstCompat [Fact (IsTorallyKummerFaithful k)]
     (hH : StageConjEquivariant hτ αX H)
     (σ : algebraicClosure ℚ (FFClosure X) ≃+* algebraicClosure ℚ (FFClosure X))
     (hσ : KummerConstCompat N H σ) (q : Pi (curveGaloisData k hτ))
-    (y y' z : algebraicClosure ℚ (FFClosure X)) (hy : (y : FFClosure X) ∈ kbar k (FFClosure X))
+    (y y' : algebraicClosure ℚ (FFClosure X)) (hy : (y : FFClosure X) ∈ kbar k (FFClosure X))
     (hy' : (y' : FFClosure X) =
       (piToGk (curveGaloisData k hτ) q ⟨(y : FFClosure X), hy⟩ : FFClosure X))
     (hz : ((σ y : algebraicClosure ℚ (FFClosure X)) : FFClosure X) ∈ kbar k (FFClosure X)) :
@@ -248,7 +249,7 @@ theorem exists_qbarConj_of_kummerConstCompat [Fact (IsTorallyKummerFaithful k)]
   refine ⟨(qbarKbarEquiv k (FFClosure X)).trans (σ.trans (qbarKbarEquiv k (FFClosure X)).symm),
     fun q x y hxy => Subtype.ext ?_⟩
   have h := coe_galois_of_kummerConstCompat N αX H hH σ hσ q (qbarKbarEquiv k (FFClosure X) x)
-    (qbarKbarEquiv k (FFClosure X) y) _ (x : kbar k (FFClosure X)).2
+    (qbarKbarEquiv k (FFClosure X) y) (x : kbar k (FFClosure X)).2
     (congrArg Subtype.val hxy :) (mem_kbar_of_isAlgebraic (mem_algebraicClosure_iff.1
       (σ (qbarKbarEquiv k (FFClosure X) x)).2))
   exact h
