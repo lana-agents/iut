@@ -2702,10 +2702,10 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **Proved (generic, `Thm19/ConstKummerConj.lean`, new).** For a Galois model `D` over `k` (characteristic `0`), an
   automorphism `αX` of `Π_U` and a field automorphism `s` of `k̄` compatible with it:
   `gkConjHom`/`gkConj` (`ψ = s(·)s⁻¹`, bijective since `piToGk` is surjective), `piToGk_gkConj` (`αX` lies over `ψ`);
-  `muEquivKbar`, `muKbarConj`, `muConj` (`s` on `μ_n(Ω)` through `μ_n(k̄)`), `muConj_transition`, `muConj_smul`,
-  `zHatConj` (`s` on `Ẑ(1)`, a `≃ₜ*`), `zHatConj_smul` (`αX`-equivariant); `transition_pi_smul`,
+  `muEquivKbar`, `muKbarConj`, `kbarMuAut` (`s` on `μ_n(Ω)` through `μ_n(k̄)`), `kbarMuAut_transition`, `kbarMuAut_smul`,
+  `zHatConj` (`s` on `Ẑ(1)`, a `≃ₜ*`), `zHatConj_smul` (`αX`-equivariant); `idxCast`, `projH1`, `transition_pi_smul`,
   `mk_eq_one_of_isMulCoboundary_proj`, `eq_of_map_proj` (the proof of `h1ToLimit_injective` for `Π_U`);
-  `smul_piRes_mu`, `coe_piToGk_piRes`, `coe_muMap_kummerFun`, `proj_constCyclo`, `map_proj_constH1Iso`,
+  `smul_piRes_mu`, `coe_piToGk_piRes`, `coe_muMap_kummerFun`, `map_proj_constH1Iso`,
   `rootUnitK`, `kummer_eq_rootUnitK` and **`constH1Iso_kummerMapZHat_const`**: `constH1Iso αX ψ χ` (wave 9's
   canonical stage map, `χ = zHatConj s`) maps `κ_{U_K}(c)` to `κ_{U_{ψ(K)}}(s c)` (on each `μ_n`-component the
   Kummer cocycles `g ↦ g(z)/z` and `g ↦ g(s z)/s z` agree pointwise, `s(g z) = αX(g)(s z)`);
