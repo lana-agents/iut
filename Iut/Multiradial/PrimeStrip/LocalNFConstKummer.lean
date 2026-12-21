@@ -130,7 +130,8 @@ theorem localNFConstKummer_of_ringEquiv
     LocalNFConstKummer p k E₀ := by
   intro αX hαX hNF
   obtain ⟨H, ψ, hH, hψ⟩ := h αX hαX hNF
-  exact ⟨H, Iut.Reconstruction.Thm19.qbarRestrict _ _ ψ, hH, kummerConstCompat_qbarRestrict _ H ψ hψ⟩
+  exact ⟨H, Iut.Reconstruction.Thm19.qbarRestrict _ _ ψ, hH,
+    kummerConstCompat_qbarRestrict _ H ψ hψ⟩
 
 end Generic
 
