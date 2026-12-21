@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Reconstruction.Thm19.NFConjAssembly
+import Iut.Reconstruction.Thm19.NFModelE
 
 /-!
 # The local NF-stage debt from the Kummer-compatible constants (MR9 wave 8, track B)
@@ -35,9 +36,9 @@ debt is reduced to the output of the steps before them:
 * At `v`: `LocalNFConstKummerAt D v` and `localNFStageConjAt_of_localNFConstKummerAt`.
 -/
 
-open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp Belyi Belyi.Anabelian
-  Pi1.Orbifold AffOrbicurve Topology KummerTheory KummerTheory.Curve Iut.Anabelian
-  Iut.Reconstruction Iut.Reconstruction.Thm19 Iut.Reconstruction.HemiGenuine
+open CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Kummer CurvesJacobian.Cusp
+  Belyi Belyi.Anabelian Pi1.Orbifold AffOrbicurve Topology KummerTheory KummerTheory.Curve
+  Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19 Iut.Reconstruction.HemiGenuine
 
 noncomputable section
 
