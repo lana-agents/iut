@@ -113,14 +113,15 @@ def KummerConstCompatConst (N : NFModel (curveGaloisData k hτ)) (H : ConstStage
 /-- The restriction of a map of the colimit to the constant stages. -/
 def restrictConst (H : H1Lim (curveGaloisData k hτ) →* H1Lim (curveGaloisData k hτ)) :
     ConstStageMaps hτ :=
-  fun K _ => H.comp (ofG (constStage hτ K))
+  fun K [FiniteDimensional k K] => H.comp (ofG (constStage hτ K))
 
 /-- **The stage-conjugation property restricts to the constant stages.** -/
 theorem constStageConjEquivariant_restrictConst
     {αX : Pi (curveGaloisData k hτ) ≃* Pi (curveGaloisData k hτ)}
     {H : H1Lim (curveGaloisData k hτ) →* H1Lim (curveGaloisData k hτ)}
-    (hH : StageConjEquivariant hτ αX H) : ConstStageConjEquivariant hτ αX (restrictConst H) :=
-  fun q a hfix hag K _ hK w => hH q a hfix hag (constStage hτ K) hK w
+    (hH : StageConjEquivariant hτ αX H) : ConstStageConjEquivariant hτ αX (restrictConst H) := by
+  intro q a hfix hag K _ hK w
+  exact hH q a hfix hag (constStage hτ K) hK w
 
 /-- **Kummer compatibility restricts to the constant stages** (`kummerNF_eq_ofG_const`). -/
 theorem kummerConstCompatConst_restrictConst (N : NFModel (curveGaloisData k hτ))
@@ -133,8 +134,7 @@ theorem kummerConstCompatConst_restrictConst (N : NFModel (curveGaloisData k hτ
     exact fun h0 => c.ne_zero ((map_eq_zero_iff _ (algebraMap K (FFClosure X)).injective).1 h0)
   let u : (fnf N)ˣ := Units.mk0 (constQ N y) fun h0 => hy0 (congrArg Subtype.val h0 :)
   have e := kummerNF_eq_ofG_const N (constStage hτ K) c u hy
-  rw [hσ y u u' rfl hu', e]
-  rfl
+  exact (hσ y u u' rfl hu').trans (congrArg H e)
 
 /-- `Π_U ↠ G_k` for the Galois model of a curve (`hToGk_surjective`). -/
 lemma piToGk_surjective_galois : Function.Surjective (piToGk (curveGaloisData k hτ)) := by
@@ -156,7 +156,7 @@ variable (αX : Pi (curveGaloisData k hτ) ≃ₜ* Pi (curveGaloisData k hτ))
 /-- **The canonical maps of the constant stages**: `H_K = constH1Iso αX ψ χ K` (the restriction
 of `αX` to `Π_{U_K} ≃ Π_{U_{ψ(K)}}`, coefficients `χ`), followed by the class map of the stage
 `U_{ψ(K)}`, `G_{ψ(K)} = ψ(G_K)`. -/
-def constStageMap : ConstStageMaps hτ := fun K _ =>
+def constStageMap : ConstStageMaps hτ := fun K [FiniteDimensional k K] =>
   haveI := finiteDimensional_constField αX ψ he piToGk_surjective_galois K
   (ofG (constStage hτ (constField ψ K))).comp
     (constH1Iso αX ψ he piToGk_surjective_galois χ hχ K).toMonoidHom
@@ -183,6 +183,10 @@ theorem constStageConjEquivariant_constStageMap :
   -- `piOf a` and `q` have the same image in `G_k`
   have hpa : piToGk (curveGaloisData k hτ) (piOf (curveGaloisData k hτ) a hfix) =
       piToGk (curveGaloisData k hτ) q := by
+    have h1 : piOf (curveGaloisData k hτ) a hfix =
+        ((⟨algOf (curveGaloisData k hτ) a hfix, algOf_mem (curveGaloisData k hτ) a hfix⟩ :
+          (curveGaloisData k hτ).H) : Pi (curveGaloisData k hτ)) := rfl
+    rw [h1, piToGk_mk]
     apply AlgEquiv.ext
     intro z
     apply Subtype.ext
@@ -200,23 +204,23 @@ theorem constStageConjEquivariant_constStageMap :
   have hnorm : ∀ n ∈ (gkFix K).map ψ.toMonoidHom,
       (ψ (piToGk (curveGaloisData k hτ) q))⁻¹ * n * ψ (piToGk (curveGaloisData k hτ) q) ∈
         (gkFix K).map ψ.toMonoidHom := by
-    rintro _ ⟨m, hm, rfl⟩
-    refine ⟨(piToGk (curveGaloisData k hτ) q)⁻¹ * m * piToGk (curveGaloisData k hτ) q, ?_,
-      by simp only [MulEquiv.coe_toMonoidHom, map_mul, map_inv]⟩
+    intro n hn
+    obtain ⟨m, hm, rfl⟩ := Subgroup.mem_map.1 hn
+    refine Subgroup.mem_map.2
+      ⟨(piToGk (curveGaloisData k hτ) q)⁻¹ * m * piToGk (curveGaloisData k hτ) q, ?_,
+        by simp only [MulEquiv.coe_toMonoidHom, map_mul, map_inv]⟩
     rw [mem_gkFix_iff] at hm ⊢
     intro c
     have h1 : piToGk (curveGaloisData k hτ) q
-        ⟨algebraMap K (FFClosure X) c, algebraMap_mem_kbar c⟩ =
-        ⟨algebraMap K (FFClosure X) ⟨a c, hK c c.2⟩,
-          algebraMap_mem_kbar (⟨a c, hK c c.2⟩ : K)⟩ :=
+        (⟨algebraMap K (FFClosure X) c, algebraMap_mem_kbar c⟩ : kbar k (FFClosure X)) =
+        (⟨algebraMap K (FFClosure X) ⟨a c, hK c c.2⟩,
+          algebraMap_mem_kbar (⟨a c, hK c c.2⟩ : K)⟩ : kbar k (FFClosure X)) :=
       Subtype.ext (hag _).symm
     rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, h1, hm, ← h1, AlgEquiv.aut_inv,
       AlgEquiv.symm_apply_apply]
   have hag₂' : ∀ z : kbar k (FFClosure X),
       a₂ z = ψ (piToGk (curveGaloisData k hτ) q) z := fun z => by
-    rw [hag₂ z]
-    change _ = ψ (piToGk (curveGaloisData k hτ) q) z
-    rw [show αX.toMulEquiv q = αX q from rfl, he]
+    rw [hag₂ z, show αX.toMulEquiv q = αX q from rfl, he]
   have hK₂ : ∀ x ∈ constField ψ K, a₂ x ∈ constField ψ K := fun x hx =>
     mem_fieldOf_conj_of_normalizes _ a₂ _ hag₂' hnorm hx
   have hea : αX (piOf (curveGaloisData k hτ) a hfix) = piOf (curveGaloisData k hτ) a₂ hfix₂ := by
@@ -229,9 +233,8 @@ theorem constStageConjEquivariant_constStageMap :
   change ofG (constStage hτ (constField ψ K))
       (constH1Iso αX ψ he piToGk_surjective_galois χ hχ K
         ((constStage hτ K).conj a hfix hK w)) = _
-  congr 1
-  exact h1Congr_stageConj αX ψ he piToGk_surjective_galois χ hχ K a
-    (fix_of_fix a hfix (constStage hτ K)) hK a₂ (fix_of_fix a₂ hfix₂ (constStage hτ K)) hK₂
+  refine congrArg (ofG (constStage hτ (constField ψ K))) ?_
+  exact h1Congr_stageConj αX ψ he piToGk_surjective_galois χ hχ K a hfix hK a₂ hfix₂ hK₂
     (curveGaloisData_H_le k hτ) (curveGaloisData_H_le k hτ) hea w
 
 end Canonical
@@ -303,9 +306,7 @@ theorem coe_galois_of_kummerConstCompatConst [Fact (IsTorallyKummerFaithful k)]
   -- conjugation by `a` at the constant stage is the Kummer class of `a(y) = y'`
   have hconj : (constStage hτ (fieldOf N₁)).conj a hfix hK₁ w₁ =
       kummerMapZHat (constStage hτ (fieldOf N₁)).data (constUnit _ c₁') :=
-    conjPiH1_kummerMapZHat _ _ _ _ _ _ _ _ (by
-      change (y' : FFClosure X) = a (y : FFClosure X)
-      exact hya'.symm)
+    conjPiH1_kummerMapZHat _ _ _ _ _ _ _ _ (by exact hya'.symm)
   -- `H` carries the stage and the conjugation to a stage `g'` and a lift `a₂` of `αX(q)`
   obtain ⟨g', a₂, hfix₂, hK₂, w', hag₂, e1, e2⟩ := hH _ a hfix hag (fieldOf N₁) hK₁ w₁
   let fσ : (fnf N)ˣ := Units.mk0 (constQ N (σ y)) fun h0 => hσne y hyne (congrArg Subtype.val h0 :)
