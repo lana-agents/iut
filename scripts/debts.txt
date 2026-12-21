@@ -104,9 +104,9 @@ AutNFConj	7	MR9	plain definition, the old body of the debt LocalNFConj; must not
 # reduction; FieldLiftEtAlg +3 are their conclusions and docstrings). Thm19/NFModelE.lean (the NF-model
 # Qbar(x, y) of E \ {O} over any char-0 field, proved, no debt) mentions LocalNFStageConj in a docstring.
 AutPreservesNFPoints	7	MR9	step (b), second half: a Delta-preserving automorphism of Pi_U of (E_0 \ {O})_k (k/Q_p finite) maps an NF-point decomposition group whose image is a point decomposition group to an NF-point decomposition group (Qbar-descent of the cover of [AbsTopII] Cor 3.8 (d); [AbsTopII] Cor 3.7 (a))
-LocalNFStageConj	11	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain)
+LocalNFStageConj	12	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain)
 AutPreservesNFPointsAt	7	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement)
-LocalNFStageConjAt	8	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)
+LocalNFStageConjAt	9	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)
 # Wave 6 track A (2026-12-20): PivAutExtends reduced (PrimeStrip/LocalCoreExtend.lean,
 # `pivAutExtends_of_core`; PrimeStrip/LocalCoverIndex.lean, `pivAutExtends_of_selfComm`) to the single
 # input below, via ExtendAut.exists_extend on pi_1(C_v), C_v = (E_v \ {O})/{+-1} (iut's orbicurve
@@ -143,5 +143,20 @@ CanLift27ArithNonCM	4	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj
 # LocalNFConstKummer is not formally weaker than LocalNFStageConj (it asks for the colimit map H). LocalNFStageConj
 # keeps its line (the consumers in LocalNFStage/LocalCoreSelfComm still take it) but is now a conclusion of
 # LocalNFConstKummer; +1 there (the conclusion), LocalNFStageConjAt +1 (the conclusion at v).
-LocalNFConstKummer	6	MR9	local NF-stage chain up to the constants ([AbsTopIII] Thm 1.9 (d), (e) on NF-stages over k/Q_p: local lift data, h1LimCycloEquiv, RecTripleIso): for the Delta-preserving NF-point permuting automorphisms of the Galois model of (E_0 \ {O})_k, a colimit map H of lim H^1(Pi_V, Zhat(1)) intertwining the stage conjugations (StageConjEquivariant) and sigma in Aut(Qbar) with kappa(sigma c) = H(kappa c) on the algebraic numbers (KummerConstCompat)
-LocalNFConstKummerAt	3	MR9	instance of the debt LocalNFConstKummer at K_v, E_K (same statement)
+LocalNFConstKummer	10	MR9	local NF-stage chain up to the constants ([AbsTopIII] Thm 1.9 (d), (e) on NF-stages over k/Q_p: local lift data, h1LimCycloEquiv, RecTripleIso): for the Delta-preserving NF-point permuting automorphisms of the Galois model of (E_0 \ {O})_k, a colimit map H of lim H^1(Pi_V, Zhat(1)) intertwining the stage conjugations (StageConjEquivariant) and sigma in Aut(Qbar) with kappa(sigma c) = H(kappa c) on the algebraic numbers (KummerConstCompat)
+LocalNFConstKummerAt	4	MR9	instance of the debt LocalNFConstKummer at K_v, E_K (same statement)
+# Wave 9 (2026-12-21): LocalNFConstKummer replaced, as the input of LocalNFStageConj, by the FORMALLY WEAKER
+# LocalConstKummer (PrimeStrip/LocalConstKummer.lean; localConstKummer_of_localNFConstKummer proves the implication):
+# the colimit map H is asked only at the constant stages U_K (K/k finite), where the proof of the conjugation
+# property uses it (Thm19/ConstStageKummer.lean: coe_galois_of_kummerConstCompatConst). The H part is no longer an
+# input: for the automorphism psi of G_k induced by alpha_X and any alpha_X-equivariant automorphism chi of Zhat(1),
+# the canonical family constStageMap (constH1Iso, no Belyi lift data) has the stage-conjugation property
+# (constStageConjEquivariant_constStageMap; localConstKummer_of_constStageMap). What remains in LocalConstKummer is
+# the sigma part (sigma in Aut(Qbar) compatible on the Kummer classes of the algebraic numbers at the constant
+# stages): the local RecTripleIso chain restricted to the constants; it did NOT shrink. Nothing discharged.
+# LocalNFConstKummer (+4: import, docstring, the formal-weakness theorem) and LocalNFConstKummerAt (+1: its form at v)
+# are no longer on the path to LocalNFStageConj; they stay as the statements of the formal-weakness theorems.
+# LocalNFStageConj +1, LocalNFStageConjAt +1: conclusions of the new reductions (localNFStageConj_of_localConstKummer,
+# localNFStageConjAt_of_localConstKummerAt), not consumers.
+LocalConstKummer	9	MR9	local NF-stage chain on the constant stages ([AbsTopIII] Thm 1.9 (e) for the NF constants over k/Q_p): for the Delta-preserving NF-point permuting automorphisms of the Galois model of (E_0 \ {O})_k, maps H_K of the constant stages U_K into lim H^1(Pi_V, Zhat(1)) intertwining the stage conjugations there (ConstStageConjEquivariant) and sigma in Aut(Qbar) with kappa(sigma c) = H_K(kappa_K c) for algebraic c in K^x (KummerConstCompatConst); formally weaker than LocalNFConstKummer; the H part holds for the canonical constStageMap
+LocalConstKummerAt	4	MR9	instance of the debt LocalConstKummer at K_v, E_K (same statement)
