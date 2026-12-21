@@ -160,5 +160,13 @@ LocalNFConstKummerAt	4	MR9	instance of the debt LocalNFConstKummer at K_v, E_K (
 # localNFStageConjAt_of_localConstKummerAt), not consumers.
 LocalConstKummer	21	MR9	local NF-stage chain on the constant stages ([AbsTopIII] Thm 1.9 (e) for the NF constants over k/Q_p): for the Delta-preserving NF-point permuting automorphisms of the Galois model of (E_0 \ {O})_k, maps H_K of the constant stages U_K into lim H^1(Pi_V, Zhat(1)) intertwining the stage conjugations there (ConstStageConjEquivariant) and sigma in Aut(Qbar) with kappa(sigma c) = H_K(kappa_K c) for algebraic c in K^x (KummerConstCompatConst); formally weaker than LocalNFConstKummer; the H part holds for the canonical constStageMap
 LocalConstKummerAt	5	MR9	instance of the debt LocalConstKummer at K_v, E_K (same statement)
+# Wave 10 track A (2026-12-21): LocalConstKummer reduced to a PUBLISHED theorem, the new named debt LocalAbsGCConst
+# (PrimeStrip/LocalAbsGCConst.lean): the constant-field part of [Mzk, Absolute anabelian cuspidalizations of proper
+# hyperbolic curves, J. Math. Kyoto Univ. 47 (2007)] Cor 2.12 (absolute p-adic GC for curves of Belyi type), with the
+# premise of LocalConstKummer kept. NOT formally weaker than LocalConstKummer (content moved into a published theorem).
+# Proved: localConstKummer_of_localAbsGCConst (generic Thm19/ConstKummerConj.lean: constH1Iso maps kappa_K(c) to
+# kappa_{psi(K)}(s c) for psi = s(.)s^-1, chi = s on Zhat(1)), localNFStageConj_of_localAbsGCConst, and the forms at v.
+# LocalConstKummer +12 / LocalConstKummerAt +1 / LocalNFStageConj +4 / LocalNFStageConjAt +1: conclusions and
+# docstrings of the new file, not consumers.
 LocalAbsGCConst	8	MR9	constant field part of the absolute p-adic Grothendieck conjecture for curves of Belyi type ([Mzk, Absolute anabelian cuspidalizations of proper hyperbolic curves, J. Math. Kyoto Univ. 47 (2007)] Cor 2.12; (E_0 \ {O})_k is of Belyi type, loc. cit. Rem 2.13.2): for the Delta-preserving NF-point permuting automorphisms alpha_X of the Galois model of (E_0 \ {O})_k (k/Q_p finite), a field automorphism s of kbar with s(g z) = alpha_X(g) s(z); a published theorem (consequence), not proved here
 LocalAbsGCConstAt	4	MR9	instance of the debt LocalAbsGCConst at K_v, E_K (same statement)

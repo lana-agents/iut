@@ -15,7 +15,7 @@ classes of the algebraic numbers (`KummerConstCompatConst`), and shows that the 
 automorphism `s` of `k̄`** compatible with `αX` (`s (g · z) = αX(g) · s z`):
 
 * `gkConj αX s`: the automorphism `ψ = s (·) s⁻¹` of `G_k` (`piToGk_gkConj`: `αX` lies over it);
-* `muConj s n`, `zHatConj s L`: `s` on `μ_n(Ω)` and on `Ẑ(1) = lim μ_n(Ω)` (through
+* `kbarMuAut s n`, `zHatConj s L`: `s` on `μ_n(Ω)` and on `Ẑ(1) = lim μ_n(Ω)` (through
   `μ_n(k̄) ≃ μ_n(Ω)`), `αX`-equivariant (`zHatConj_smul`);
 * `mk_eq_one_of_isMulCoboundary_proj`: a class of `H¹(Π_U, Ẑ(1))` all of whose `μ_n`-components
   vanish is trivial (`h1ToLimit_injective` for `Π_U`);
@@ -75,6 +75,17 @@ lemma transition_pi_smul {m n : ℕ} [NeZero m] [NeZero n] (h : m ∣ n) (g : Pi
   induction g using QuotientGroup.induction_on with
   | H σ => exact Mu.transition_smul h (σ : Ω ≃ₐ[K₀ k t] Ω) ζ
 
+/-- The `μ_n`-component `H¹(Π_U, Ẑ(1)) → H¹(Π_U, μ_n)`. -/
+abbrev projH1 (L : Type*) [Field L] (i : KummerIndex L) :
+    ContH1 (Pi D) (ZHatOne L Ω) →* ContH1 (Pi D) (Mu i.n Ω) :=
+  ContH1.map (MonoidHom.id (Pi D)) continuous_id (ZHatOne.proj i) (ZHatOne.continuous_proj i)
+    (fun g x => proj_pi_smul i g x)
+
+/-- `projH1` of a Kummer class (`map_proj_kummerMapZHat`). -/
+lemma projH1_kummerMapZHat (i : KummerIndex (F D)) (u : units D) :
+    projH1 D (F D) i (kummerMapZHat D u) = kummerMap D i.n u :=
+  map_proj_kummerMapZHat i u
+
 /-- **A class of `H¹(Π_U, Ẑ(1))` whose `μ_n`-components are all trivial is trivial** (the proof
 of `h1ToLimit_injective` for `Π_U`: compatible trivialisations exist by compactness). -/
 theorem mk_eq_one_of_isMulCoboundary_proj (L : Type*) [Field L]
@@ -101,17 +112,14 @@ theorem mk_eq_one_of_isMulCoboundary_proj (L : Type*) [Field L]
 
 /-- **`H¹(Π_U, Ẑ(1))` is detected on the `μ_n`-components.** -/
 theorem eq_of_map_proj (L : Type*) [Field L] (X Y : ContH1 (Pi D) (ZHatOne L Ω))
-    (h : ∀ i : KummerIndex L, ContH1.map (MonoidHom.id _) continuous_id (ZHatOne.proj i)
-      (ZHatOne.continuous_proj i) (fun g x => proj_pi_smul i g x) X =
-      ContH1.map (MonoidHom.id _) continuous_id (ZHatOne.proj i)
-      (ZHatOne.continuous_proj i) (fun g x => proj_pi_smul i g x) Y) : X = Y := by
+    (h : ∀ i : KummerIndex L, projH1 D L i X = projH1 D L i Y) : X = Y := by
   obtain ⟨c, rfl⟩ := ContH1.mk_surjective X
   obtain ⟨d, rfl⟩ := ContH1.mk_surjective Y
   rw [← div_eq_one, ← map_div]
   apply mk_eq_one_of_isMulCoboundary_proj D L
   intro i
   have hi := h i
-  rw [ContH1.map_mk, ContH1.map_mk, ContH1.mk_eq_mk_iff] at hi
+  simp only [projH1, ContH1.map_mk, ContH1.mk_eq_mk_iff] at hi
   obtain ⟨m, hm⟩ := hi
   exact ⟨m, fun g => (hm g).trans (by
     simp only [ContH1.cocyclesMap_apply, ContH1.coe_div_apply, map_div, MonoidHom.id_apply])⟩
@@ -141,26 +149,26 @@ lemma coe_muKbarConj (n : ℕ) (ζ : Mu n (kbar k Ω)) :
       s ((Mu.val ζ : (kbar k Ω)ˣ) : kbar k Ω) := rfl
 
 /-- **`s` on `μ_n(Ω)`** (through `μ_n(k̄) ≃ μ_n(Ω)`). -/
-def muConj (n : ℕ) [NeZero n] : Mu n Ω ≃* Mu n Ω :=
+def kbarMuAut (n : ℕ) [NeZero n] : Mu n Ω ≃* Mu n Ω :=
   (muEquivKbar n).symm.trans ((muKbarConj s n).trans (muEquivKbar n))
 
-lemma muConj_muMap (n : ℕ) [NeZero n] (ζ : Mu n (kbar k Ω)) :
-    muConj s n (muMap n (kbar k Ω) Ω ζ) = muMap n (kbar k Ω) Ω (muKbarConj s n ζ) := by
+lemma kbarMuAut_muMap (n : ℕ) [NeZero n] (ζ : Mu n (kbar k Ω)) :
+    kbarMuAut s n (muMap n (kbar k Ω) Ω ζ) = muMap n (kbar k Ω) Ω (muKbarConj s n ζ) := by
   change muEquivKbar n (muKbarConj s n ((muEquivKbar n).symm (muEquivKbar n ζ))) = _
   rw [MulEquiv.symm_apply_apply]
   rfl
 
-/-- The value of `muConj s n ζ` is `s` of the value of `ζ` (roots of unity lie in `k̄`). -/
-lemma coe_muConj (n : ℕ) [NeZero n] (ζ : Mu n Ω) (h : ((Mu.val ζ : Ωˣ) : Ω) ∈ kbar k Ω) :
-    ((Mu.val (muConj s n ζ) : Ωˣ) : Ω) = ((s ⟨_, h⟩ : kbar k Ω) : Ω) := by
+/-- The value of `kbarMuAut s n ζ` is `s` of the value of `ζ` (roots of unity lie in `k̄`). -/
+lemma coe_kbarMuAut (n : ℕ) [NeZero n] (ζ : Mu n Ω) (h : ((Mu.val ζ : Ωˣ) : Ω) ∈ kbar k Ω) :
+    ((Mu.val (kbarMuAut s n ζ) : Ωˣ) : Ω) = ((s ⟨_, h⟩ : kbar k Ω) : Ω) := by
   obtain ⟨ζ', rfl⟩ := muMap_surjective (k := k) (Ω := Ω) n ζ
-  rw [muConj_muMap]
+  rw [kbarMuAut_muMap]
   rfl
 
-lemma muConj_transition {m n : ℕ} [NeZero m] [NeZero n] (h : m ∣ n) (ζ : Mu n Ω) :
-    Mu.transition h (muConj s n ζ) = muConj s m (Mu.transition h ζ) := by
+lemma kbarMuAut_transition {m n : ℕ} [NeZero m] [NeZero n] (h : m ∣ n) (ζ : Mu n Ω) :
+    Mu.transition h (kbarMuAut s n ζ) = kbarMuAut s m (Mu.transition h ζ) := by
   obtain ⟨ζ', rfl⟩ := muMap_surjective (k := k) (Ω := Ω) n ζ
-  rw [muConj_muMap, ← muMap_transition, ← muMap_transition, muConj_muMap]
+  rw [kbarMuAut_muMap, ← muMap_transition, ← muMap_transition, kbarMuAut_muMap]
   congr 1
   apply Mu.ext
   apply Units.ext
@@ -168,37 +176,37 @@ lemma muConj_transition {m n : ℕ} [NeZero m] [NeZero n] (h : m ∣ n) (ζ : Mu
 
 variable (L : Type*) [Field L]
 
-/-- **`s` on `Ẑ(1) = lim μ_n(Ω)`** (levelwise `muConj`). -/
+/-- **`s` on `Ẑ(1) = lim μ_n(Ω)`** (levelwise `kbarMuAut`). -/
 def zHatConj : ZHatOne L Ω ≃ₜ* ZHatOne L Ω where
-  toFun z := ⟨fun i => muConj s i.n ((z : ∀ i, Mu i.n Ω) i), fun i j h =>
-    (muConj_transition s h _).trans (congrArg (muConj s i.n) (z.2 i j h))⟩
-  invFun z := ⟨fun i => (muConj s i.n).symm ((z : ∀ i, Mu i.n Ω) i), fun i j h => by
-    apply (muConj s i.n).injective
-    rw [← muConj_transition s h, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
+  toFun z := ⟨fun i => kbarMuAut s i.n ((z : ∀ i, Mu i.n Ω) i), fun i j h =>
+    (kbarMuAut_transition s h _).trans (congrArg (kbarMuAut s i.n) (z.2 i j h))⟩
+  invFun z := ⟨fun i => (kbarMuAut s i.n).symm ((z : ∀ i, Mu i.n Ω) i), fun i j h => by
+    apply (kbarMuAut s i.n).injective
+    rw [← kbarMuAut_transition s h, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
     exact z.2 i j h⟩
-  left_inv z := Subtype.ext (funext fun i => (muConj s i.n).symm_apply_apply _)
-  right_inv z := Subtype.ext (funext fun i => (muConj s i.n).apply_symm_apply _)
+  left_inv z := Subtype.ext (funext fun i => (kbarMuAut s i.n).symm_apply_apply _)
+  right_inv z := Subtype.ext (funext fun i => (kbarMuAut s i.n).apply_symm_apply _)
   map_mul' a b := by
     apply Subtype.ext
     funext i
-    exact map_mul (muConj s i.n) _ _
+    exact map_mul (kbarMuAut s i.n) _ _
   continuous_toFun := Continuous.subtype_mk (continuous_pi fun i =>
     continuous_of_discreteTopology.comp ((continuous_apply i).comp continuous_subtype_val)) _
   continuous_invFun := Continuous.subtype_mk (continuous_pi fun i =>
     continuous_of_discreteTopology.comp ((continuous_apply i).comp continuous_subtype_val)) _
 
 lemma zHatConj_apply (z : ZHatOne L Ω) (i : KummerIndex L) :
-    ((zHatConj s L z : ZHatOne L Ω) : ∀ i, Mu i.n Ω) i = muConj s i.n ((z : ∀ i, Mu i.n Ω) i) :=
+    ((zHatConj s L z : ZHatOne L Ω) : ∀ i, Mu i.n Ω) i = kbarMuAut s i.n ((z : ∀ i, Mu i.n Ω) i) :=
   rfl
 
 variable {αX : Pi D ≃ₜ* Pi D} (hs : ∀ q z, s (piToGk D q z) = piToGk D (αX q) (s z))
 
 include hs in
-/-- **`muConj s` is `αX`-equivariant.** -/
-lemma muConj_smul (n : ℕ) [NeZero n] (q : Pi D) (ζ : Mu n Ω) :
-    muConj s n (q • ζ) = αX q • muConj s n ζ := by
+/-- **`kbarMuAut s` is `αX`-equivariant.** -/
+lemma kbarMuAut_smul (n : ℕ) [NeZero n] (q : Pi D) (ζ : Mu n Ω) :
+    kbarMuAut s n (q • ζ) = αX q • kbarMuAut s n ζ := by
   obtain ⟨ζ', rfl⟩ := muMap_surjective (k := k) (Ω := Ω) n ζ
-  rw [← muMap_piToGk_smul D n q ζ', muConj_muMap, muConj_muMap,
+  rw [← muMap_piToGk_smul D n q ζ', kbarMuAut_muMap, kbarMuAut_muMap,
     ← muMap_piToGk_smul D n (αX q)]
   congr 1
   apply Mu.ext
@@ -212,12 +220,12 @@ lemma zHatConj_smul (q : Pi D) (z : ZHatOne L Ω) :
   apply Subtype.ext
   funext i
   rw [coe_smul_zHatOne D L (αX q), zHatConj_apply, zHatConj_apply, coe_smul_zHatOne D L q,
-    muConj_smul s hs]
+    kbarMuAut_smul s hs]
 
 variable (hsurj : Function.Surjective (piToGk D))
 
 include hs hsurj in
-lemma conj_algebraMap (g : Gk k Ω) (c : k) :
+lemma gkConj_algebraMap (g : Gk k Ω) (c : k) :
     s (g (s.symm (algebraMap k (kbar k Ω) c))) = algebraMap k (kbar k Ω) c := by
   obtain ⟨q, rfl⟩ := hsurj g
   rw [hs, RingEquiv.apply_symm_apply, AlgEquiv.commutes]
@@ -225,7 +233,7 @@ lemma conj_algebraMap (g : Gk k Ω) (c : k) :
 /-- `g ↦ s g s⁻¹` on `G_k`. -/
 def gkConjHom : Gk k Ω →* Gk k Ω where
   toFun g := AlgEquiv.ofRingEquiv (f := (s.symm.trans g.toRingEquiv).trans s)
-    (fun c => conj_algebraMap s hs hsurj g c)
+    (fun c => gkConj_algebraMap s hs hsurj g c)
   map_one' := AlgEquiv.ext fun z => s.apply_symm_apply z
   map_mul' g h := AlgEquiv.ext fun z => by
     change s (g (h (s.symm z))) = s (g (s.symm (s (h (s.symm z)))))
@@ -240,7 +248,7 @@ def gkConj : Gk k Ω ≃* Gk k Ω :=
     ⟨fun g h hgh => AlgEquiv.ext fun z => by
       have e := congrArg (fun f : Gk k Ω => f (s z)) hgh
       change s (g (s.symm (s z))) = s (h (s.symm (s z))) at e
-      rw [RingEquiv.symm_apply_apply, RingEquiv.symm_apply_apply] at e
+      simp only [RingEquiv.symm_apply_apply] at e
       exact s.injective e,
     fun g' => by
       obtain ⟨q', rfl⟩ := hsurj g'
@@ -264,6 +272,8 @@ section Transport
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   {D : Pi1.Orbifold.GaloisData k t} [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 lemma smul_piRes_mu (K : IntermediateField k Ω) [FiniteDimensional k K] (n : ℕ) [NeZero n]
     (r : Pi (constExt K D)) (ζ : Mu n Ω) : r • ζ = piRes K D r • ζ := by
   induction r using QuotientGroup.induction_on with
@@ -274,6 +284,8 @@ lemma smul_piRes_mu (K : IntermediateField k Ω) [FiniteDimensional k K] (n : �
     exact (Mu.val_smul_coe (σ : Ω ≃ₐ[K₀ K t] Ω) ζ).trans
       (Mu.val_smul_coe ((hRes K D σ : D.H) : Ω ≃ₐ[K₀ k t] Ω) ζ).symm
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 lemma coe_piToGk_piRes (K : IntermediateField k Ω) [FiniteDimensional k K]
     (σ : (constExt K D).H) (z : kbar k Ω) :
     ((piToGk D (piRes K D (σ : Pi (constExt K D))) z : kbar k Ω) : Ω) =
@@ -281,6 +293,8 @@ lemma coe_piToGk_piRes (K : IntermediateField k Ω) [FiniteDimensional k K]
   rw [piRes_mk, piToGk_mk]
   exact algebraMap_hToGk_apply D (hRes K D σ) z
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 lemma coe_muMap_kummerFun (K : IntermediateField k Ω) [FiniteDimensional k K] (n : ℕ)
     [NeZero n] (β : (kbar K Ω)ˣ) (hβ : ∀ g : Gk K Ω, g • β ^ n = β ^ n)
     (σ : (constExt K D).H) :
@@ -296,30 +310,36 @@ variable (αX : Pi D ≃ₜ* Pi D) (s : kbar k Ω ≃+* kbar k Ω)
   (hs : ∀ q z, s (piToGk D q z) = piToGk D (αX q) (s z))
   (hsurj : Function.Surjective (piToGk D))
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 /-- The levels of the coefficients of `constH1Iso` with `χ = zHatConj s`. -/
 lemma proj_constCyclo (K : IntermediateField k Ω) [FiniteDimensional k K]
     [FiniteDimensional k (constField (gkConj s hs hsurj) K)]
     (x : ZHatOne (F (constExt K D)) Ω) (i : KummerIndex (F (constExt (constField
       (gkConj s hs hsurj) K) D))) :
     ZHatOne.proj i (constCyclo (gkConj s hs hsurj) (zHatConj s (F D)) K x) =
-      muConj s i.n (ZHatOne.proj (reindex (k := F (constExt K D)) i) x) := by
+      kbarMuAut s i.n (ZHatOne.proj (reindex (k := F (constExt K D)) i) x) := by
   simp only [ZHatOne.proj_apply, constCyclo, ContinuousMulEquiv.trans_apply,
     zHatResEquiv_apply, zHatResEquiv_symm_apply, zHatRes_apply, muMap_self, zHatConj_apply]
     <;> rfl
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 include hs in
-lemma muConj_constIso_symm_smul (K : IntermediateField k Ω) [FiniteDimensional k K]
+lemma kbarMuAut_constIso_symm_smul (K : IntermediateField k Ω) [FiniteDimensional k K]
     [FiniteDimensional k (constField (gkConj s hs hsurj) K)] (n : ℕ) [NeZero n]
     (g : Pi (constExt (constField (gkConj s hs hsurj) K) D)) (m : Mu n Ω) :
-    (muConj s n).toMonoidHom
-        ((constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K).symm.toMulEquiv
-          .toMonoidHom g • m) = g • (muConj s n).toMonoidHom m := by
-  change muConj s n ((constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K).symm g
-    • m) = g • muConj s n m
-  rw [smul_piRes_mu K n, muConj_smul s hs, smul_piRes_mu (constField (gkConj s hs hsurj) K) n g,
+    (kbarMuAut s n).toMonoidHom
+        ((constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj
+          K).symm.toMulEquiv.toMonoidHom g • m) = g • (kbarMuAut s n).toMonoidHom m := by
+  change kbarMuAut s n ((constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj
+    K).symm g • m) = g • kbarMuAut s n m
+  rw [smul_piRes_mu K n, kbarMuAut_smul s hs, smul_piRes_mu (constField (gkConj s hs hsurj) K) n g,
     ← piRes_constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K,
     ContinuousMulEquiv.apply_symm_apply]
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 lemma piRes_constIso_symm_apply (K : IntermediateField k Ω) [FiniteDimensional k K]
     [FiniteDimensional k (constField (gkConj s hs hsurj) K)]
     (g : Pi (constExt (constField (gkConj s hs hsurj) K) D)) :
@@ -329,11 +349,15 @@ lemma piRes_constIso_symm_apply (K : IntermediateField k Ω) [FiniteDimensional 
   rw [← piRes_constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K,
     ContinuousMulEquiv.apply_symm_apply]
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 /-- A root `z ∈ k̄` of `c ∈ K` as a unit of `K̄`. -/
 def rootUnitK (K : IntermediateField k Ω) (z : (kbar k Ω)ˣ) : (kbar K Ω)ˣ :=
   Units.mk0 (⟨((z : kbar k Ω) : Ω), mem_kbarK ((z : kbar k Ω))⟩ : kbar K Ω) fun h0 =>
     z.ne_zero (Subtype.ext (congrArg Subtype.val h0 :))
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 lemma rootUnitK_pow (K : IntermediateField k Ω) (n : ℕ) (z : (kbar k Ω)ˣ) (c : Kˣ)
     (hz : (((z : kbar k Ω) : Ω)) ^ n = algebraMap K Ω (c : K)) :
     rootUnitK K z ^ n = Units.map (algebraMap K (kbar K Ω) : K →* kbar K Ω) c := by
@@ -341,6 +365,8 @@ lemma rootUnitK_pow (K : IntermediateField k Ω) (n : ℕ) (z : (kbar k Ω)ˣ) (
   apply Subtype.ext
   simpa [rootUnitK] using hz
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of the Galois groups on units and roots of unity are found slowly
 /-- `κ_K(c) = [g ↦ g(z) / z]` for any root `z ∈ k̄` of `c` (class independent of the root). -/
 lemma kummer_eq_rootUnitK (K : IntermediateField k Ω) [FiniteDimensional k K] (n : ℕ)
     [NeZero n] (z : (kbar k Ω)ˣ) (c : Kˣ)
@@ -354,25 +380,23 @@ set_option maxHeartbeats 1600000 in
 -- the coefficients of the base change are unified slowly
 set_option synthInstance.maxHeartbeats 400000 in
 -- the actions of `Π_{U_K}` on `μ_n` and `Ẑ(1)` are found slowly
-/-- The `μ_n`-component of `constH1Iso` (with `χ = zHatConj s`) is `muConj s n` along `e⁻¹`. -/
+/-- The `μ_n`-component of `constH1Iso` (with `χ = zHatConj s`) is `kbarMuAut s n` along `e⁻¹`. -/
 lemma map_proj_constH1Iso (K : IntermediateField k Ω) [FiniteDimensional k K]
     [FiniteDimensional k (constField (gkConj s hs hsurj) K)]
     (X : ContH1 (Pi (constExt K D)) (ZHatOne (F (constExt K D)) Ω))
     (i : KummerIndex (F (constExt (constField (gkConj s hs hsurj) K) D))) :
-    ContH1.map (MonoidHom.id _) continuous_id (ZHatOne.proj i) (ZHatOne.continuous_proj i)
-        (fun g x => proj_pi_smul i g x)
+    projH1 (constExt (constField (gkConj s hs hsurj) K) D) _ i
         (constH1Iso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj (zHatConj s (F D))
           (zHatConj_smul s (F D) hs) K X) =
-      ContH1.map (constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K).symm
-          .toMulEquiv.toMonoidHom
+      ContH1.map
+        (constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj
+          K).symm.toMulEquiv.toMonoidHom
         (constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K).symm.continuous
-        (muConj s i.n).toMonoidHom continuous_of_discreteTopology
-        (muConj_constIso_symm_smul αX s hs hsurj K i.n)
-        (ContH1.map (MonoidHom.id _) continuous_id
-          (ZHatOne.proj (reindex (k := F (constExt K D)) i)) (ZHatOne.continuous_proj _)
-          (fun g x => proj_pi_smul _ g x) X) := by
+        (kbarMuAut s i.n).toMonoidHom continuous_of_discreteTopology
+        (kbarMuAut_constIso_symm_smul αX s hs hsurj K i.n)
+        (projH1 (constExt K D) _ (reindex (k := F (constExt K D)) i) X) := by
   obtain ⟨w, rfl⟩ := ContH1.mk_surjective X
-  simp only [constH1Iso, h1Congr_apply, ContH1.map_mk]
+  simp only [projH1, constH1Iso, h1Congr_apply, ContH1.map_mk]
   congr 1
   apply Subtype.ext
   funext q
@@ -412,12 +436,11 @@ theorem constH1Iso_kummerMapZHat_const (K : IntermediateField k Ω) [FiniteDimen
       algebraMap (constField (gkConj s hs hsurj) K) Ω (c' : constField (gkConj s hs hsurj) K) := by
     rw [hc]
     simpa [z'] using congrArg (fun x : kbar k Ω => ((s x : kbar k Ω) : Ω)) hz₀
-  have h₁ : ContH1.map (MonoidHom.id _) continuous_id
-      (ZHatOne.proj (reindex (k := F (constExt K D)) i)) (ZHatOne.continuous_proj _)
-      (fun g x => proj_pi_smul _ g x) (kummerMapZHat (constExt K D) (constUnit _ c)) =
+  have h₁ : projH1 (constExt K D) _ (reindex (k := F (constExt K D)) i)
+      (kummerMapZHat (constExt K D) (constUnit _ c)) =
       kummerMap (constExt K D) i.n (constUnit _ c) :=
-    map_proj_kummerMapZHat _ _
-  rw [map_proj_constH1Iso αX s hs hsurj K, h₁, map_proj_kummerMapZHat,
+    projH1_kummerMapZHat _ _
+  rw [map_proj_constH1Iso αX s hs hsurj K, h₁, projH1_kummerMapZHat,
     kummerMap_const (constExt K D) i.n c,
     kummerMap_const (constExt (constField (gkConj s hs hsurj) K) D) i.n c',
     kummer_eq_rootUnitK K i.n z c hz,
@@ -434,7 +457,7 @@ theorem constH1Iso_kummerMapZHat_const (K : IntermediateField k Ω) [FiniteDimen
         (σ₂ : Pi (constExt (constField (gkConj s hs hsurj) K) D)))
     apply Mu.ext
     apply Units.ext
-    change ((Mu.val (muConj s i.n (muMap i.n (kbar K Ω) Ω (kummerFun (rootUnitK K z) _
+    change ((Mu.val (kbarMuAut s i.n (muMap i.n (kbar K Ω) Ω (kummerFun (rootUnitK K z) _
         (piToGk (constExt K D)
           ((constIso αX (gkConj s hs hsurj) (piToGk_gkConj s hs hsurj) hsurj K).symm
             (σ₂ : Pi (constExt (constField (gkConj s hs hsurj) K) D))))))) : Ωˣ) : Ω) =
@@ -456,7 +479,7 @@ theorem constH1Iso_kummerMapZHat_const (K : IntermediateField k Ω) [FiniteDimen
         (piToGk (constExt K D) (σ₁ : Pi (constExt K D))))) : Ωˣ) : Ω) ∈ kbar k Ω := by
       rw [hv]
       exact SetLike.coe_mem _
-    rw [coe_muConj s i.n _ hmem]
+    rw [coe_kbarMuAut s i.n _ hmem]
     have hv' : (⟨_, hmem⟩ : kbar k Ω) =
         piToGk D (piRes K D (σ₁ : Pi (constExt K D))) (z : kbar k Ω) / (z : kbar k Ω) :=
       Subtype.ext hv

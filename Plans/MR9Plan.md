@@ -2682,3 +2682,46 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `ValCompat`, `UCompat`, `RecTripleIso` (wave 8 survey, items A, D, C).
 * **CI.** `lake build --wfail` green on the code head (run 50766887678, 12566 jobs); `mk_all --check` passes locally;
   `scripts/shell_lint.sh --debts` passes.
+
+### Wave 10 track A (2026-12-21): `LocalConstKummer` reduced to [Mzk 2007] Cor 2.12 (published theorem)
+* **Goal and outcome.** Discharge the `σ` part of `LocalConstKummer` (wave 9), or reduce it to a standard published
+  theorem stated as a named debt. **Reduced** to the new named debt `LocalAbsGCConst` (constant-field part of the
+  absolute `p`-adic Grothendieck conjecture for curves of Belyi type); `LocalConstKummer` is proved from it.
+* **The published theorem.** [Mzk, *Absolute anabelian cuspidalizations of proper hyperbolic curves*, J. Math. Kyoto
+  Univ. 47 (2007) 451–539], Cor 2.12: for hyperbolic curves `U`, `V` over nonarchimedean local fields, one of Belyi
+  type (Def 2.9 (ii)), every isomorphism of profinite groups `Π_U ≃ Π_V` arises from a uniquely determined
+  isomorphism of the profinite étale coverings `Ũ ≃ Ṽ` over an isomorphism `U ≃ V`. Rem 2.13.2: every hyperbolic
+  curve of type `(g, r)`, `g ≤ 1`, defined over a number field is of Belyi type; so `(E₀ ∖ {O})_k` is. The proof
+  rests on [Mzk4] = [LocAn] Thm A (the rel-isom-DGC, our `hDGCp`) and the Belyi cuspidalisation of [Mzk8].
+* **New named debt `LocalAbsGCConst p k E₀`** (`PrimeStrip/LocalAbsGCConst.lean`; `LocalAbsGCConstAt D v`): the
+  premise of `LocalConstKummer` (`Δ`-preserving, NF-point permuting `αX`); conclusion: a field automorphism `s` of
+  `k̄ = algebraicClosure k Ω` with `s (piToGk q z) = piToGk (αX q) (s z)`. Cor 2.12 gives this for every `αX` (in the
+  Galois model `Π_U = Gal(F̃/F)`, `F̃ ⊆ Ω`, the scheme automorphism of `Ũ` over `αX` restricts to the constants `k̄`
+  of `F̃`); the debt keeps the premises, so it is only used where `LocalConstKummer` was. **Not proved; not formally
+  weaker than `LocalConstKummer`**: the content moved into a published, refereed theorem.
+* **Proved (generic, `Thm19/ConstKummerConj.lean`, new).** For a Galois model `D` over `k` (characteristic `0`), an
+  automorphism `αX` of `Π_U` and a field automorphism `s` of `k̄` compatible with it:
+  `gkConjHom`/`gkConj` (`ψ = s(·)s⁻¹`, bijective since `piToGk` is surjective), `piToGk_gkConj` (`αX` lies over `ψ`);
+  `muEquivKbar`, `muKbarConj`, `muConj` (`s` on `μ_n(Ω)` through `μ_n(k̄)`), `muConj_transition`, `muConj_smul`,
+  `zHatConj` (`s` on `Ẑ(1)`, a `≃ₜ*`), `zHatConj_smul` (`αX`-equivariant); `transition_pi_smul`,
+  `mk_eq_one_of_isMulCoboundary_proj`, `eq_of_map_proj` (the proof of `h1ToLimit_injective` for `Π_U`);
+  `smul_piRes_mu`, `coe_piToGk_piRes`, `coe_muMap_kummerFun`, `proj_constCyclo`, `map_proj_constH1Iso`,
+  `rootUnitK`, `kummer_eq_rootUnitK` and **`constH1Iso_kummerMapZHat_const`**: `constH1Iso αX ψ χ` (wave 9's
+  canonical stage map, `χ = zHatConj s`) maps `κ_{U_K}(c)` to `κ_{U_{ψ(K)}}(s c)` (on each `μ_n`-component the
+  Kummer cocycles `g ↦ g(z)/z` and `g ↦ g(s z)/s z` agree pointwise, `s(g z) = αX(g)(s z)`);
+  `ratClosureRestrict` (`s` on `\bar{ℚ}`), `kummerConstCompatConst_of_kbarConj`, **`exists_constKummer_of_kbarConj`**
+  (the conclusion of `LocalConstKummer`: `constStageMap` with `constStageConjEquivariant_constStageMap`, and
+  `σ = s|_{\bar{ℚ}}`).
+* **Proved (`PrimeStrip/LocalAbsGCConst.lean`).** **`localConstKummer_of_localAbsGCConst`**,
+  `localNFStageConj_of_localAbsGCConst` (directly), `localConstKummerAt_of_localAbsGCConstAt`,
+  `localNFStageConjAt_of_localAbsGCConstAt`.
+* **Debts.** Added `LocalAbsGCConst` (8) and `LocalAbsGCConstAt` (4). `LocalConstKummer` 9 → 21 and
+  `LocalConstKummerAt` 4 → 5, `LocalNFStageConj` 12 → 16 and `LocalNFStageConjAt` 9 → 10: conclusions of the new
+  reductions and docstrings, not consumers. `LocalConstKummer(At)` keep their lines (`localNFStageConj_of_localConstKummer`
+  consumes them) but are no longer leaves of the chain. None of the ledger's leaves is discharged.
+* **What remains for `FieldLiftEtAlg`.** `hDGCp`, `hj` (pi1's `CanLift27ArithNonCM`), `DeltaCharacteristicEt` at
+  `V^bad`, `AutPreservesNFPoints(At)`, and now `LocalAbsGCConst(At)` in place of `LocalNFStageConj(At)`.
+  **Remark for the lead.** Cor 2.12 needs no NF-point premise. A debt without it ("every `Δ`-preserving `αX` of the
+  Galois model of `(E₀ ∖ {O})_k` is compatible with a field automorphism of `k̄`") would give `LocalNFConj`
+  directly, by the same `ratClosureRestrict` argument, and bypass `AutPreservesNFPoints`. That is not done here
+  (another track works on that debt).
