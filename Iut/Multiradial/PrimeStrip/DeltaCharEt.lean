@@ -240,8 +240,13 @@ theorem map_eq_one_iff_of_homRank [TotallyDisconnectedSpace P] (hn : 0 < n)
     have hmem : β x ∉ (({ toSubgroup := φ.ker, isClosed' := hcl } : ClosedSubgroup P) :
         Subgroup P) := hne
     rw [hsInf, Subgroup.mem_sInf] at hmem
-    obtain ⟨N, hN⟩ := _root_.not_forall.mp hmem
-    obtain ⟨⟨hNo, hkN⟩, hxN⟩ := _root_.not_imp.mp hN
+    have hex : ∃ N : Subgroup P, (IsOpen (N : Set P) ∧ φ.ker ≤ N) ∧ β x ∉ N := by
+      by_contra hcon
+      apply hmem
+      intro N hN
+      by_contra hxN
+      exact hcon ⟨N, hN, hxN⟩
+    obtain ⟨N, ⟨hNo, hkN⟩, hxN⟩ := hex
     exact hxN (ker_le_comap_of_homRank φ hφ hs p ℓ n hn hG hP β N hNo hkN hx)
   refine ⟨fun h => ?_, key α g⟩
   have := key α.symm (α g) h
