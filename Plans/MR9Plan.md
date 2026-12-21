@@ -2633,3 +2633,8 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `LocalNFStageConj`, `AutPreservesNFPoints` (and their instances at `v`), `FieldLiftEtAlg`, `FieldLift`,
   `PFixedLift`, `TauLift` remain. Documentation nits of the #31 delta review fixed (debts.txt merge comment, stale
   Wave 7 counts, duplicated ROADMAP phrase, blank line before "Wave 6 track A").
+
+### Wave 9 (2026-12-21): discharge of `LocalNFConstKummer` (in progress)
+* **Goal.** Discharge `LocalNFConstKummer` (`PrimeStrip/LocalNFConstKummer.lean`) by assembling the local lift data
+  over NF-stages, the local `h1LimCycloEquiv` and the local `RecTripleIso`, or reduce it to strictly smaller named
+  inputs. Status: work in progress; the final status is recorded at the end of this section.
