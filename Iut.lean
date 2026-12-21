@@ -484,6 +484,7 @@ import Iut.Multiradial.PrimeStrip.KummerLiftPf
 import Iut.Multiradial.PrimeStrip.KummerRigid
 import Iut.Multiradial.PrimeStrip.Local
 import Iut.Multiradial.PrimeStrip.LocalArithBridge
+import Iut.Multiradial.PrimeStrip.LocalConstKummer
 import Iut.Multiradial.PrimeStrip.LocalCoreExtend
 import Iut.Multiradial.PrimeStrip.LocalCoreSelfComm
 import Iut.Multiradial.PrimeStrip.LocalCoverIndex
@@ -629,6 +630,7 @@ import Iut.Reconstruction.Thm19.ConstExtThmC
 import Iut.Reconstruction.Thm19.ConstGk
 import Iut.Reconstruction.Thm19.ConstInertia
 import Iut.Reconstruction.Thm19.ConstRestrict
+import Iut.Reconstruction.Thm19.ConstStageKummer
 import Iut.Reconstruction.Thm19.CuspDecomp
 import Iut.Reconstruction.Thm19.CuspEval
 import Iut.Reconstruction.Thm19.CuspPrincipal

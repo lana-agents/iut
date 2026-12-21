@@ -2633,3 +2633,52 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `LocalNFStageConj`, `AutPreservesNFPoints` (and their instances at `v`), `FieldLiftEtAlg`, `FieldLift`,
   `PFixedLift`, `TauLift` remain. Documentation nits of the #31 delta review fixed (debts.txt merge comment, stale
   Wave 7 counts, duplicated ROADMAP phrase, blank line before "Wave 6 track A").
+
+### Wave 9 (2026-12-21): `LocalNFConstKummer` replaced by the formally weaker `LocalConstKummer` (not discharged)
+* **Goal and outcome.** Discharge `LocalNFConstKummer` (`PrimeStrip/LocalNFConstKummer.lean`), or reduce it to strictly
+  smaller named inputs. **Not discharged.** It is replaced, as the input of `LocalNFStageConj`, by the formally weaker
+  `LocalConstKummer` (the implication is proved), whose `H` part is proved to hold for a canonical family; the `σ`
+  part remains and did not shrink.
+* **Diagnosis.** `coe_galois_of_kummerConstCompat` (`Thm19/NFConjAssembly.lean`) evaluates the colimit map `H` only
+  at the constant stages `U_K` (`K / k` finite, the stage `(fieldOf N₁, τ)`), on Kummer classes of constants.
+  `LocalNFConstKummer` asked for `H` on the whole colimit `lim→_V H¹(Π_V, Ẑ(1))` with `StageConjEquivariant` at
+  every stage, including the stages that remove non-NF points. Over `k/ℚ_p` those stages carry no Belyi
+  cuspidalisation ([AbsTopII] Cor 3.8 only lifts to opens defined over a number field, `BelyiCuspSpecPadic`), and
+  the NF-stages are not cofinal among them, so that `H` was out of reach of the lift data of the global chain.
+* **Proved (`Thm19/ConstStageKummer.lean`, new, generic: one curve over a torally Kummer-faithful `k`).**
+  `constStage hτ K` (the stage `U_K`), `ConstStageMaps hτ` (families `H_K : H¹(Π_{U_K}, Ẑ(1)) →* lim→_V`),
+  `ConstStageConjEquivariant hτ αX H` (`StageConjEquivariant` with the source stage restricted to the `U_K`),
+  `KummerConstCompatConst N H σ` (`κ(σ c) = H_K (κ_K(c))` for algebraic `c ∈ K^×`); `restrictConst`,
+  **`constStageConjEquivariant_restrictConst`**, **`kummerConstCompatConst_restrictConst`** (the hypotheses of
+  `NFConjAssembly.lean` imply these); **`coe_galois_of_kummerConstCompatConst`**,
+  **`exists_qbarConj_of_kummerConstCompatConst`** (the conjugation property on `\bar{ℚ}` from the weaker hypotheses;
+  the conjugate of the Kummer class of `y` at `U_K` is the Kummer class of `a(y)`, `conjPiH1_kummerMapZHat`);
+  `mem_fieldOf_conj_of_normalizes`, `piToGk_surjective_galois`; **the canonical family** `constStageMap αX ψ he χ hχ`
+  (`H_K = constH1Iso αX ψ χ K`, then the class map of `U_{ψ(K)}`, for `αX` over an automorphism `ψ` of `G_k` and any
+  `αX`-equivariant automorphism `χ` of `Ẑ(1)`) and **`constStageConjEquivariant_constStageMap`** (a lift `a₂` of
+  `αX(piOf a)` acts on `k̄` as `αX(q)`, maps `ψ(K)` into itself because `ψ(q)` normalises `ψ(G_K)`, and
+  `h1Congr_stageConj` intertwines the conjugations by `a` and `a₂`; no lift data, no Belyi cuspidalisation).
+* **New named debt (`PrimeStrip/LocalConstKummer.lean`, new).** **`LocalConstKummer p k E₀`**: for every
+  `Δ`-preserving, NF-point permuting `αX` (the premise of `LocalNFStageConj`), a family `H` of the constant stages with
+  `ConstStageConjEquivariant` and `σ ∈ Aut(\bar{ℚ})` with `KummerConstCompatConst` (NF-model `nfModelEMap`); at `v`:
+  `LocalConstKummerAt`. Proved: **`localConstKummer_of_localNFConstKummer`** (so the new debt is **formally weaker**
+  than the wave 8 debt), **`localNFStageConj_of_localConstKummer`**, **`localConstKummer_of_constStageMap`** (an
+  automorphism `σ` compatible with the canonical family, for some `ψ` and `αX`-equivariant `χ`, suffices; i.e. the
+  `H` part is not an input), `localNFStageConjAt_of_localConstKummerAt`, `localConstKummerAt_of_localNFConstKummerAt`.
+* **Honest scope.** What remains in `LocalConstKummer` is the `σ` part: an automorphism of `\bar{ℚ}` compatible, on
+  the Kummer classes of the algebraic numbers at the constant stages, with the constant-stage maps (for instance with
+  `constStageMap`, i.e. with the transport of `G_K`-Kummer classes along `ψ` and `χ`). This is [AbsTopIII] Thm 1.9 (e)
+  for the NF constants, i.e. the local `RecTripleIso` chain restricted to the constants (it needs the lift data over
+  the NF-stages to reconstruct `\bar{ℚ}(x, y)`); **it did not shrink**. The equivalence of `LocalConstKummer` with
+  `LocalNFStageConj` (the converse would build `χ` from `σ` and compute `constH1Iso` on Kummer cocycles) is not proved.
+* **Debts.** Added `LocalConstKummer` (9) and `LocalConstKummerAt` (4). `LocalNFConstKummer` 6 → 10 and
+  `LocalNFConstKummerAt` 3 → 4 (the import, a docstring and the formal-weakness theorems; they are no longer on the
+  path to `LocalNFStageConj`); `LocalNFStageConj` 11 → 12 and `LocalNFStageConjAt` 8 → 9 (conclusions of the new
+  reductions). None discharged. Still open on this path: `LocalNFStageConj` (now a conclusion of `LocalConstKummer`),
+  `AutPreservesNFPoints` (+At), `FieldLiftEtAlg`, `FieldLift`, `PFixedLift`, `TauLift`.
+* **Next.** The `σ` part needs the NF-stage colimit (stages removing NF-points, their directedness and the NF Kummer
+  map into it), the lift data at those stages (`BelyiCuspSpecPadic` (d) for opens of `(E₀)_k` defined over a number
+  field, NF targets from the NF-point permutation premise via `MapsNFDecomps`), and the local `kummerNFRangeEquiv`,
+  `ValCompat`, `UCompat`, `RecTripleIso` (wave 8 survey, items A, D, C).
+* **CI.** `lake build --wfail` green on the code head (run 50766887678, 12566 jobs); `mk_all --check` passes locally;
+  `scripts/shell_lint.sh --debts` passes.
