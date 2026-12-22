@@ -42,8 +42,9 @@ a **functor of the `D^⊚`** (`MmodFunctor D : DCircCat D ⥤ Type`), with no in
 `piCmodPr` are the *model* ones, read on `A` through the identifications (transport of
 structure, as for the log-shells of WP-A1, `LogShell/Frame.lean`); the reconstruction
 algorithms themselves ([AbsTopII] Cor 3.3 (i), [AbsTopIII] Thm 1.9:
-`Reconstruction/Thm19/RecFunctionField.lean`) are not applied to an abstract profinite group. Their functoriality in automorphisms is exactly
-what the contracted product uses (`exists_normCK_eq`), so the result is the same set.
+`Reconstruction/Thm19/RecFunctionField.lean`) are not applied to an abstract profinite group.
+Their functoriality in automorphisms is exactly what the contracted product uses
+(`exists_normCK_eq`), so the result is the same set.
 -/
 
 noncomputable section
@@ -51,7 +52,7 @@ noncomputable section
 namespace Iut.Multiradial.Global
 
 open CategoryTheory Iut.Frobenioid Iut.Multiradial.Theater Iut.Multiradial.PrimeStrip
-  Iut.HodgeTheater Iut.Anabelian CurvesJacobian.Cusp
+  Iut.HodgeTheater Iut.Anabelian Iut.Reconstruction Belyi.Anabelian
 
 /-! ### Invariant units of a field with a group action -/
 
