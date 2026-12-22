@@ -42,15 +42,16 @@ and is insensitive to inner automorphisms (they act trivially on `G^ab`).
   same for every constituent) is the normalised Haar log-volume of `𝓘_{K_v}`
   (`logVolV_eq_haar`, from `LogLink.logLink_prop12_ix`).
 
-## Not done here (rest of WP-A1)
+## The `Ism`-action
 
-* The `Ism(G_v)`-action on `LogShellV` (IUT III, Proposition 1.2 (vi), the (Ind2)-indeterminacy).
-  `PrimeStrip.IsmV D v` is a fixed subgroup of `Aut(O^{×μ}_{\bar{ℚ}_p})`; it does *not* commute
-  with the action of `Aut(G_v)` on `𝓘(G_v)` in general, so it cannot act naturally on the
-  `LogShellV` of all strips. The natural action is by `Ism(†D^⊢_v)`, built group-theoretically
-  from `G_v` (`O^{×μ}(G)` from `Reconstruction/Local/UnitsColimit.lean`); see `LogShell/Ism.lean`
-  when present.
-* `V^arc` (WP-A2).
+`PrimeStrip.IsmV D v` is a fixed subgroup of `Aut(O^{×μ}_{\bar{ℚ}_p})`. It does not commute with the
+action of `Aut(G_v)` on `𝓘(G_v)` in general, so it cannot act naturally on the log-shells of all
+strips through a fixed identification. The natural action is by `Ism(†D^⊢_v)`, built from `G_v`
+alone: `LogShell/Ism.lean` (`IsmOn`, on the log-shell `LogShellV'` inside `k∼`). It is identified
+with `IsmV` at the tautological strip in `LogShell/Kummer.lean`. The comparison of `LogShellV`
+(inside `𝒪^×(G) ⊗ ℚ`) with `LogShellV'` (inside `ℚ ⊗ O^{×μ}(G)`) is not formalised. Both are
+identified with `ι(𝓘_{K_v})` at the tautological strip (`range_kummerTaut`,
+`range_kummerTaut'`). `V^arc` is WP-A2.
 -/
 
 noncomputable section
