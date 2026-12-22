@@ -201,14 +201,16 @@ def TempComp.iso {v : Vnon D} {hv : v ∈ D.VBad} (X : TempComp T v hv) :
   Classical.choice X.2
 
 /-- **The base equivalence of `a` transported to `D_v`** through the chosen identifications. -/
-def tempBaseConj {v : Vnon D} {hv : v ∈ D.VBad} {X Y : TempComp T v hv} (a : FrobCat.IsoClass X.1 Y.1) :
+def tempBaseConj {v : Vnon D} {hv : v ∈ D.VBad} {X Y : TempComp T v hv}
+    (a : FrobCat.IsoClass X.1 Y.1) :
     CatIsom (cvFrob D v).D (cvFrob D v).D :=
   (CatIsom.mk X.iso.D).symm.trans (a.toD.trans (CatIsom.mk Y.iso.D))
 
 /-- **The hull of an isomorphism class of tempered Frobenioids** (IUT I, Example 3.2 (iii),
 (vi) (d)): the class of `C_v` with the same base equivalence (see the module docstring;
 `tempHullClass_toD`). -/
-def tempHullClass {v : Vnon D} {hv : v ∈ D.VBad} {X Y : TempComp T v hv} (a : FrobCat.IsoClass X.1 Y.1) :
+def tempHullClass {v : Vnon D} {hv : v ∈ D.VBad} {X Y : TempComp T v hv}
+    (a : FrobCat.IsoClass X.1 Y.1) :
     FrobCat.IsoClass (cvFrob D v) (cvFrob D v) :=
   @Classical.epsilon _ ⟨FrobCat.IsoClass.refl _⟩ fun c => c.toD = tempBaseConj a
 
