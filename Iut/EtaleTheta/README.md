@@ -624,12 +624,14 @@ the MR15 plan.
   (`prop214Set_eq`: the set is the tautological image of the commutators `[a, b]`, `a ∈ Δ_X`,
   `b ∈ Δ_Y`), with the center-freeness of `G_K` **proved** from `PAdicGalois.isSlimGroup`
   (`gK_center_free`, `prop214Set_eq_padic`).
-* `Env/Genuine.lean` (MR15 Layer B, 2026-12-21) — **Cor. 2.18(ii), (iv)** for the environment computed from
-  `Π^tp_X`. The algorithm moves the theta setting along a chosen isomorphism (`envOf`, `monoThetaEnv`,
+* `Env/Genuine.lean` (MR15 Layer B, 2026-12-21) — the formal half of **Cor. 2.18(ii), (iv)** for the environment
+  of `Π^tp_X` (transport by construction; the content is the debt `TempThetaAutLift`). The algorithm moves the theta setting along a chosen isomorphism (`envOf`, `monoThetaEnv`,
   genuine: `monoThetaEnvTemp`). `monoThetaEnvTemp_equiv` / `monoThetaEnvTemp_self` (`≅ thetaEnv`, the model)
-  are proved with no hypothesis (formal). The class `x` is an input. Functoriality (`exists_iso_envOf`,
+  are proved with no hypothesis (by construction: the model transported along a chosen isomorphism;
+  nothing is reconstructed from `Π^tp_X`; they do not discharge shell #28). The class `x` is an input. Functoriality (`exists_iso_envOf`,
   `exists_iso_monoThetaEnvTemp`) holds under the named debt `TempThetaAutLift` (automorphisms of `Π^tp_X` lift to
-  the model). It is *equivalent* to that functoriality (`autLiftsToEnv_iff_functorial`) and implies that `Π^tp_Y`
+  the model; intended only for `x = thetaClassTemp`, expected false for general `x`; an adaptation of
+  [EtTh]'s `X̲`, `l·Δ_Θ` statement). It is *equivalent* to that functoriality (`autLiftsToEnv_iff_functorial`) and implies that `Π^tp_Y`
   is characteristic. It is reduced to the class-level `ThetaAutLift` (`autLiftsToEnv_of_thetaAutLift`).
   Cor. 2.19(i), (ii) for the genuine environments: `cyclotomicRigidity_monoThetaEnvTemp`,
   `discreteRigidity_monoThetaEnvTemp` (moved over from the model; same hypotheses). Cor. 2.19(iii) is not done.

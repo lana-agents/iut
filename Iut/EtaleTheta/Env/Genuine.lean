@@ -159,13 +159,20 @@ lemma rightPY_envOfIso_symm (w : envY aug ψ PY) :
       P) = e.symm (rightPY aug ψ PY w : PX) :=
   rfl
 
-/-- **The mono-theta environment of a topological group isomorphic to `PX`** ([EtTh],
-Cor. 2.18(ii), the algorithm): `envOf` along a chosen isomorphism. That the result does not
-depend on the choice, functorially, is `exists_iso_monoThetaEnv` (under `AutLiftsToEnv`). -/
+/-- **The mono-theta environment of a topological group isomorphic to `PX`**: `envOf` along the
+chosen isomorphism `hP.some`, i.e. the reference model transported to `P`.
+
+**By construction, not the algorithm of [EtTh] Cor. 2.18(ii).** Nothing (not `Π_Y`, `Π_Ÿ`, the
+augmentation, the cyclotome or the class) is reconstructed from the group structure of `P`. The
+content of Cor. 2.18(ii) (independence of the choice, functoriality) is
+`exists_iso_monoThetaEnv`, under the debt `AutLiftsToEnv`. -/
 def monoThetaEnv (hP : Nonempty (P ≃ₜ* PX)) : MonoThetaEnv.{u} :=
   envOf aug ψ Kum hle hψ hKum hη hP.some
 
-/-- **`monoThetaEnv P ≅ modelEnv`** (for every `P` isomorphic to `PX`). -/
+/-- **`monoThetaEnv P ≅ modelEnv`** (for every `P` isomorphic to `PX`). Holds by construction
+(`mapIso` with `rfl` compatibilities): `monoThetaEnv P` is the reference model transported along
+`hP.some`, and nothing is reconstructed from `P`. It is not the content of [EtTh] Cor. 2.18(ii),
+which is the debt `AutLiftsToEnv`. -/
 def monoThetaEnv_equiv (hP : Nonempty (P ≃ₜ* PX)) :
     MonoThetaEnv.Iso (monoThetaEnv aug ψ Kum hle hψ hKum hη hP)
       (modelEnv aug ψ Kum hle hψ hKum hη) :=
@@ -329,18 +336,26 @@ local notation "PYddg" => piYddotX V hV T hL
 variable (n : ℕ) [NeZero n]
 
 variable (T hL) in
-/-- **The genuine mono-theta environment** ([EtTh], Cor. 2.18(ii); MR15 Layer B) of a topological
-group `P` isomorphic to `Π^tp_X` (`X = E_q ∖ {O}`, `Δ_Θ`), for a class `x ∈ H¹(Π^tp_Ÿ, μ_n)` (for
-the theta environment: the étale theta class `thetaClassTemp η n` of MR14): `monoThetaEnv` of
-the genuine theta setting of `Env/ThetaSystem.lean`. -/
+/-- **The mono-theta environment of a topological group `P` isomorphic to `Π^tp_X`**
+(`X = E_q ∖ {O}`, `Δ_Θ`; MR15 Layer B), for a class `x ∈ H¹(Π^tp_Ÿ, μ_n)` (for the theta
+environment: the étale theta class `thetaClassTemp η n` of MR14): `monoThetaEnv` of the genuine
+theta setting of `Env/ThetaSystem.lean`.
+
+**By construction, not the algorithm of [EtTh] Cor. 2.18(ii).** This is the reference model
+transported along the chosen isomorphism `hP.some`; nothing (not `Π_Y`, `Π_Ÿ`, the cyclotome or the
+class `x`) is reconstructed from `P`. The content of Cor. 2.18(ii) is the debt
+`TempThetaAutLift`. -/
 def monoThetaEnvTemp (x : ContH1 PYddg (Mu n Ω)) (P : Type u) [Group P] [TopologicalSpace P]
     [IsTopologicalGroup P] (hP : Nonempty (P ≃ₜ* PXg)) : MonoThetaEnv.{u} :=
   monoThetaEnv augg (psiMu n) (contCocycles (psiMu n)) (piYddotX_le_piY T hL)
     (isOpen_ker_act_augT DXg O V hV n) (isCocycle_of_mem_contCocycles _)
     (isCocycle_repCocycle_theta n x) hP
 
-/-- **`monoThetaEnv (Π^•) ≅ modelEnv`** for the genuine theta setting: the genuine environment is
-isomorphic to the model environment `thetaEnv` of the class `x`. -/
+/-- **`monoThetaEnvTemp P ≅ thetaEnv`** for the genuine theta setting: the environment is
+isomorphic to the model environment `thetaEnv` of the class `x`. Holds by construction (`mapIso`
+with `rfl` compatibilities), since `monoThetaEnvTemp` is the model transported along `hP.some`;
+nothing is reconstructed from `P`. The content of [EtTh] Cor. 2.18(ii) is the debt
+`TempThetaAutLift`. -/
 def monoThetaEnvTemp_equiv (x : ContH1 PYddg (Mu n Ω)) (P : Type u) [Group P]
     [TopologicalSpace P] [IsTopologicalGroup P] (hP : Nonempty (P ≃ₜ* PXg)) :
     MonoThetaEnv.Iso (monoThetaEnvTemp T hL n x P hP) (thetaEnv T hL n x) :=
@@ -348,8 +363,11 @@ def monoThetaEnvTemp_equiv (x : ContH1 PYddg (Mu n Ω)) (P : Type u) [Group P]
     (isOpen_ker_act_augT DXg O V hV n) (isCocycle_of_mem_contCocycles _)
     (isCocycle_repCocycle_theta n x) hP
 
-/-- **`monoThetaEnv (Π^tp_X) ≅ modelEnv`** (ROADMAP MR15, shell #28): the environment computed
-from `Π^tp_X` itself. -/
+/-- **`monoThetaEnvTemp` at `P = Π^tp_X` with `e = refl` is isomorphic to `thetaEnv`.** This is the
+model transported along the identity, so it is true by construction and carries no content beyond
+`monoThetaEnvTemp_equiv`. It does **not** discharge shell #28 or the MR15 "Done when" item
+`monoThetaEnv_equiv`: nothing is reconstructed from `Π^tp_X`, and the class `x` is an input. The
+content of [EtTh] Cor. 2.18(ii) is the debt `TempThetaAutLift`. -/
 def monoThetaEnvTemp_self (x : ContH1 PYddg (Mu n Ω)) :
     MonoThetaEnv.Iso (monoThetaEnvTemp T hL n x PXg ⟨ContinuousMulEquiv.refl _⟩)
       (thetaEnv T hL n x) :=
@@ -363,7 +381,13 @@ functoriality of the algorithm `monoThetaEnvTemp` ([EtTh], Cor. 2.18(ii)). In [E
 on Cor. 2.18(i) (`Π^tp_Y`, `Π^tp_Ÿ` characteristic: Prop. 2.4, [SemiAnbd]), [AbsAnab] Lemma 1.3.8
 (`Δ` and the cyclotomic character are preserved) and the rigidity of the étale theta class
 (Thm. 1.6, Cor. 2.19(iii)); `autLiftsToEnv_of_thetaAutLift` reduces it to the class-level form
-`ThetaAutLift`. -/
+`ThetaAutLift`.
+
+**Scope.** This is a statement about a given class `x`. It is intended (expected true) only for
+`x` = the étale theta class `thetaClassTemp`. For a general `x` it is expected false (an
+automorphism of `Π^tp_X` has no reason to preserve an arbitrary class), which makes the
+conditional theorems vacuous for that `x`. [EtTh] Cor. 2.18 is stated for `X̲` and `l·Δ_Θ`; the
+`X` / `Δ_Θ` form here is an adaptation, whose truth is plausible but unverified. -/
 def TempThetaAutLift (x : ContH1 PYddg (Mu n Ω)) : Prop :=
   AutLiftsToEnv augg (psiMu n) (contCocycles (psiMu n)) (piYddotX_le_piY T hL)
     (isOpen_ker_act_augT DXg O V hV n) (isCocycle_of_mem_contCocycles _)
