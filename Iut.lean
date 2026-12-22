@@ -468,6 +468,7 @@ import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
 import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
+import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env

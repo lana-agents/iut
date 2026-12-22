@@ -29,7 +29,8 @@ identifications by `σ` changes the packet element by `σ`. No choice is made.
   `Packet.map_comp`. This is how isomorphisms of processions act on the packets of a capsule;
 * `Packet.exists_mk_eq_mk_act`: two families of identifications differ by an element `σ`
   (given the reconstruction of self-equivalences of `B(G_v)⁰`, [Mzk2], Proposition 3.2);
-* `proj A c`: the projection `⊗_t ⊕_v F_v → ⊗_t F_{c t}` to the summand indexed by a choice
+* `LinAutFamily.packetProj R c`: the projection `⊗_t ⊕_v F_v → ⊗_t F_{c t}` to the summand
+  indexed by a choice
   `c` of a place for every label (distributivity of `⊗` over `⊕`); `proj_packetAct`;
 * **`Packet.reading e S`**: the reading of a region `S` of the packet through identifications `e`,
   and **`Packet.proj_reading`**: changing `e` changes the reading of every summand `c` by the
@@ -111,7 +112,8 @@ theorem packetAct_trans (σ τ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : 
 theorem packetAct_symm_act (σ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : ι, ∀ v, F v) :
     A.packetAct (fun t v => (σ t v).symm) (A.packetAct σ x) = x := by
   rw [← packetAct_trans]
-  have : (fun t v => (σ t v).trans (σ t v).symm) = fun (_ : ι) v => ContinuousMulEquiv.refl (G v) := by
+  have : (fun t v => (σ t v).trans (σ t v).symm) =
+      fun (_ : ι) v => ContinuousMulEquiv.refl (G v) := by
     funext t v
     ext
     simp
@@ -120,7 +122,8 @@ theorem packetAct_symm_act (σ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : 
 theorem packetAct_act_symm (σ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : ι, ∀ v, F v) :
     A.packetAct σ (A.packetAct (fun t v => (σ t v).symm) x) = x := by
   rw [← packetAct_trans]
-  have : (fun t v => (σ t v).symm.trans (σ t v)) = fun (_ : ι) v => ContinuousMulEquiv.refl (G v) := by
+  have : (fun t v => (σ t v).symm.trans (σ t v)) =
+      fun (_ : ι) v => ContinuousMulEquiv.refl (G v) := by
     funext t v
     ext
     simp
@@ -134,16 +137,19 @@ theorem packetAct_reindex (π : ι ≃ ι) (σ : ι → ∀ v, G v ≃ₜ* G v) 
 
 /-! ### Projections to the summands -/
 
+variable (R) in
 /-- **The projection to the summand of a choice `c` of a place for every label**:
 `⊗_t ⊕_v F_v → ⊗_t F_{c t}` (distributivity of `⊗` over `⊕`). -/
-def proj (c : ι → V) : (⨂[R] _ : ι, ∀ v, F v) →ₗ[R] ⨂[R] t, F (c t) :=
+def packetProj (c : ι → V) : (⨂[R] _ : ι, ∀ v, F v) →ₗ[R] ⨂[R] t, F (c t) :=
   PiTensorProduct.map fun t => LinearMap.proj (c t)
 
-/-- **The projections are equivariant**: `proj_c ∘ (⊗_t ⊕_v σ_{t,v}) = (⊗_t σ_{t, c t}) ∘ proj_c`. -/
+/-- **The projections are equivariant**:
+`proj_c ∘ (⊗_t ⊕_v σ_{t,v}) = (⊗_t σ_{t, c t}) ∘ proj_c`. -/
 theorem proj_packetAct (c : ι → V) (σ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : ι, ∀ v, F v) :
-    A.proj c (A.packetAct σ x) =
-      PiTensorProduct.map (fun t => (A.act (c t) (σ t (c t))).toLinearMap) (A.proj c x) := by
-  rw [proj, packetAct, ← LinearMap.comp_apply, ← PiTensorProduct.map_comp,
+    packetProj R c (A.packetAct σ x) =
+      PiTensorProduct.map (fun t => (A.act (c t) (σ t (c t))).toLinearMap)
+        (packetProj R c x) := by
+  rw [packetProj, packetAct, ← LinearMap.comp_apply, ← PiTensorProduct.map_comp,
     ← LinearMap.comp_apply, ← PiTensorProduct.map_comp]
   rfl
 
@@ -162,7 +168,8 @@ variable (X : ι → V → Type) [∀ t v, Category.{0} (X t v)]
 /-- The identifications `X_{t,v} ≌ B(G_v)⁰`. -/
 abbrev Frames : Type _ := ∀ t v, X t v ≌ OrbitObj (G v)
 
-/-- **The relation of the contracted product**: `(e, x) ∼ (e', x')` iff `e'_{t,v} ≅ e_{t,v} ⋙ σ_{t,v,*}`
+/-- **The relation of the contracted product**: `(e, x) ∼ (e', x')` iff
+`e'_{t,v} ≅ e_{t,v} ⋙ σ_{t,v,*}`
 for all `t, v` and `x' = σ · x`, for an element `σ` of `∏_{t,v} Aut(G_v)`. -/
 def Rel (a b : Frames (G := G) X × ⨂[R] _ : ι, ∀ v, F v) : Prop :=
   ∃ σ : ι → ∀ v, G v ≃ₜ* G v,
@@ -277,16 +284,19 @@ theorem map_eq_mapEquiv (π : ι ≃ ι) (c : ∀ s v, CatIsom (X (π.symm s) v)
   funext s v
   exact h s v
 
-theorem map_id (x : Packet A X) : map (Equiv.refl ι) (fun _ _ => CatIsom.refl _) x = x := by
-  rw [map_eq_mapEquiv (Equiv.refl ι) _ (fun _ _ => CategoryTheory.Equivalence.refl)
-    (fun _ _ => rfl)]
+theorem map_id' (c : ∀ s v, CatIsom (X s v) (X s v)) (hc : ∀ s v, c s v = CatIsom.refl _)
+    (x : Packet A X) : map (Equiv.refl ι) c x = x := by
+  refine (congrFun (map_eq_mapEquiv (Equiv.refl ι) c
+    (fun _ _ => CategoryTheory.Equivalence.refl) hc) x).trans ?_
   obtain ⟨e, y, rfl⟩ := mk_surjective x
-  rw [mapEquiv_mk, PiTensorProduct.reindex_refl]
-  refine mk_eq_mk.2 ⟨fun _ v => ContinuousMulEquiv.refl (G v), fun s v =>
-    ⟨Shell.isoReflRight _⟩, ?_⟩
-  change y = _
-  rw [A.packetAct_refl]
+  refine (mapEquiv_mk _ _ e y).trans (mk_eq_mk.2 ⟨fun _ v => ContinuousMulEquiv.refl (G v),
+    fun s v => ⟨(Functor.leftUnitor _).symm ≪≫ Shell.isoReflRight _⟩, ?_⟩)
+  change y = A.packetAct _ (PiTensorProduct.reindex R _ (Equiv.refl ι) y)
+  rw [PiTensorProduct.reindex_refl, A.packetAct_refl]
   rfl
+
+theorem map_id (x : Packet A X) : map (Equiv.refl ι) (fun _ _ => CatIsom.refl _) x = x :=
+  map_id' _ (fun _ _ => rfl) x
 
 theorem map_comp (π π' : ι ≃ ι) (c : ∀ s v, CatIsom (X (π.symm s) v) (Y s v))
     (c' : ∀ s v, CatIsom (Y (π'.symm s) v) (Z s v))
@@ -295,13 +305,21 @@ theorem map_comp (π π' : ι ≃ ι) (c : ∀ s v, CatIsom (X (π.symm s) v) (Y
     map (π.trans π') c'' x = map π' c' (map π c x) := by
   have hc : ∀ s v, c s v = CatIsom.mk (c s v).out := fun s v => (Quotient.out_eq _).symm
   have hc' : ∀ s v, c' s v = CatIsom.mk (c' s v).out := fun s v => (Quotient.out_eq _).symm
-  rw [map_eq_mapEquiv (π.trans π') c'' (fun s v => (c (π'.symm s) v).out.trans (c' s v).out)
-    (fun s v => by rw [h, hc (π'.symm s) v, hc' s v, CatIsom.trans_mk, ← hc, ← hc'])]
+  refine (congrFun (map_eq_mapEquiv (π.trans π') c''
+    (fun s v => (c (π'.symm s) v).out.trans (c' s v).out) (fun s v => by
+      rw [h]
+      conv_lhs => rw [hc (π'.symm s) v, hc' s v]
+      exact CatIsom.trans_mk _ _)) x).trans ?_
   obtain ⟨e, y, rfl⟩ := mk_surjective x
-  change _ = mapEquiv π' _ (mapEquiv π _ _)
-  rw [mapEquiv_mk, mapEquiv_mk, mapEquiv_mk, PiTensorProduct.reindex_reindex]
-  exact mk_eq_mk.2 ⟨fun _ v => ContinuousMulEquiv.refl (G v), fun s v =>
-    ⟨Functor.associator _ _ _ ≪≫ Shell.isoReflRight _⟩, (A.packetAct_refl _).symm⟩
+  refine (mapEquiv_mk _ _ e y).trans ?_
+  refine Eq.trans ?_ (congrArg (mapEquiv π' fun s v => (c' s v).out)
+    (mapEquiv_mk π (fun s v => (c s v).out) e y)).symm
+  refine Eq.trans ?_ (mapEquiv_mk π' _ _ _).symm
+  refine mk_eq_mk.2 ⟨fun _ v => ContinuousMulEquiv.refl (G v), fun s v =>
+    ⟨(Functor.associator _ _ _).symm ≪≫ Shell.isoReflRight _⟩, ?_⟩
+  change PiTensorProduct.reindex R _ π' (PiTensorProduct.reindex R _ π y) =
+    A.packetAct _ (PiTensorProduct.reindex R _ (π.trans π') y)
+  rw [A.packetAct_refl, PiTensorProduct.reindex_reindex]
 
 /-! ### Changing the identifications -/
 
@@ -337,9 +355,9 @@ theorem exists_reading_eq (hr : ∀ v, OrbitEquivRecon (G v) (G v)) (e e' : Fram
 theorem exists_proj_reading_eq (hr : ∀ v, OrbitEquivRecon (G v) (G v))
     (e e' : Frames (G := G) X) :
     ∃ σ : ι → ∀ v, G v ≃ₜ* G v, ∀ (c : ι → V) (S : Set (Packet A X)),
-      A.proj c '' reading e' S =
+      LinAutFamily.packetProj R c '' reading e' S =
         PiTensorProduct.map (fun t => (A.act (c t) (σ t (c t))).toLinearMap) ''
-          (A.proj c '' reading e S) := by
+          (LinAutFamily.packetProj R c '' reading e S) := by
   obtain ⟨σ, hσ⟩ := exists_reading_eq (A := A) hr e e'
   refine ⟨σ, fun c S => ?_⟩
   rw [hσ S, Set.image_image, Set.image_image]

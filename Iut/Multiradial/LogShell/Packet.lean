@@ -69,27 +69,33 @@ def Hom.isoAt {P Q : Procession C n} (f : P ⟶ Q) (j : Fin n) (s : Fin (j + 1))
   Hom.iso f j _ ≪≫ eqToIso (congrArg (Q.obj j) (Equiv.apply_symm_apply _ s))
 
 theorem Hom.iso_congr {P Q : Procession C n} (g : P ⟶ Q) (j : Fin n) {a b : Fin (j + 1)}
-    (h : a = b) :
-    (Hom.iso g j a).hom ≫ eqToHom (congrArg (fun x => Q.obj j (Hom.perm g j x)) h) =
-      eqToHom (congrArg (P.obj j) h) ≫ (Hom.iso g j b).hom := by
-  subst h
+    (hab : a = b) {Z : C} (h : Q.obj j (Hom.perm g j a) = Z) (h' : Q.obj j (Hom.perm g j b) = Z) :
+    (Hom.iso g j a).hom ≫ eqToHom h =
+      eqToHom (congrArg (P.obj j) hab) ≫ (Hom.iso g j b).hom ≫ eqToHom h' := by
+  subst hab
   simp
 
 theorem Hom.isoAt_id (P : Procession C n) (j : Fin n) (s : Fin (j + 1)) :
-    (Hom.isoAt (𝟙 P) j s).hom = 𝟙 _ := by
+    (Hom.isoAt (𝟙 P) j s).hom =
+      eqToHom (congrArg (P.obj j) (Equiv.apply_symm_apply (Hom.perm (𝟙 P) j) s)) := by
   simp [Hom.isoAt]
-  rfl
 
 theorem Hom.isoAt_comp {P Q S : Procession C n} (f : P ⟶ Q) (g : Q ⟶ S) (j : Fin n)
     (s : Fin (j + 1)) :
     (Hom.isoAt (f ≫ g) j s).hom =
       (Hom.isoAt f j ((Hom.perm g j).symm s)).hom ≫ (Hom.isoAt g j s).hom := by
-  simp only [Hom.isoAt, Iso.trans_hom, eqToIso.hom, comp_iso, Category.assoc]
-  congr 1
-  rw [← Category.assoc, ← Category.assoc, ← Hom.iso_congr g j
-    (Equiv.apply_symm_apply (Hom.perm f j) ((Hom.perm g j).symm s)), Category.assoc,
-    eqToHom_trans]
+  have hab : Hom.perm f j ((Hom.perm (f ≫ g) j).symm s) = (Hom.perm g j).symm s :=
+    Equiv.apply_symm_apply _ _
+  rw [Hom.isoAt, Hom.isoAt, Hom.isoAt, comp_iso]
+  simp only [Iso.trans_hom, eqToIso.hom, Category.assoc]
+  rw [Hom.iso_congr g j hab]
   rfl
+
+theorem map_eqToHom_apply (P : Procession C n) (L : C ⥤ Type w) (j : Fin n)
+    (x : ∀ t : Fin (j + 1), L.obj (P.obj j t)) {a b : Fin (j + 1)} (h : a = b) :
+    L.map (eqToHom (congrArg (P.obj j) h)) (x a) = x b := by
+  subst h
+  simp
 
 /-- **The product over the capsules**: for `L : C ⥤ Type`, `P ↦ ∏_{j, t} L(P_{j,t})`, functorial
 in isomorphisms of processions (an isomorphism with label bijections `π_j` sends the factor `t`
@@ -101,15 +107,17 @@ def capsuleProd (L : C ⥤ Type w) : Procession C n ⥤ Type w where
     apply ConcreteCategory.hom_ext
     intro x
     funext j s
-    change L.map (Hom.isoAt (𝟙 P) j s).hom (x j s) = x j s
-    rw [Hom.isoAt_id, Functor.map_id_apply]
+    change L.map (Hom.isoAt (𝟙 P) j s).hom (x j _) = x j s
+    rw [Hom.isoAt_id]
+    exact map_eqToHom_apply P L j (x j) _
   map_comp f g := by
     apply ConcreteCategory.hom_ext
     intro x
     funext j s
     change L.map (Hom.isoAt (f ≫ g) j s).hom (x j _) =
       L.map (Hom.isoAt g j s).hom (L.map (Hom.isoAt f j _).hom (x j _))
-    rw [Hom.isoAt_comp, Functor.map_comp_apply]
+    rw [← Functor.map_comp_apply]
+    exact congrArg (fun φ => L.map φ (x j ((Hom.perm (f ≫ g) j).symm s))) (Hom.isoAt_comp f g j s)
 
 theorem capsuleProd_map_apply (L : C ⥤ Type w) {P Q : Procession C n} (f : P ⟶ Q)
     (x : (capsuleProd L).obj P) (j : Fin n) (s : Fin (j + 1)) :
@@ -134,21 +142,22 @@ a functor on the groupoid of `D^⊢`-prime-strips. -/
 def stripShells : DVdashStrip D ⥤ Type where
   obj P := (logShellFunctor' D).obj P × ∀ v : Varc D, P.arcLogShell v
   map f := TypeCat.ofHom fun x =>
-    ((logShellFunctor' D).map f x.1, fun v => (arcLogShellFunctor D v).map f (x.2 v))
+    ((logShellFunctor' D).map f x.1, fun v => (DVdashStrip.arcLogShellFunctor D v).map f (x.2 v))
   map_id P := by
     apply ConcreteCategory.hom_ext
     intro x
     refine Prod.ext (Functor.map_id_apply _ _) (funext fun v => ?_)
-    exact Functor.map_id_apply (arcLogShellFunctor D v) (x.2 v)
+    exact Functor.map_id_apply (DVdashStrip.arcLogShellFunctor D v) (x.2 v)
   map_comp f g := by
     apply ConcreteCategory.hom_ext
     intro x
     refine Prod.ext (Functor.map_comp_apply _ _ _ _) (funext fun v => ?_)
-    exact Functor.map_comp_apply (arcLogShellFunctor D v) f g (x.2 v)
+    exact Functor.map_comp_apply (DVdashStrip.arcLogShellFunctor D v) f g (x.2 v)
 
 theorem stripShells_map_apply {P Q : DVdashStrip D} (f : P ⟶ Q) (x : (stripShells D).obj P) :
     (stripShells D).map f x =
-      ((logShellFunctor' D).map f x.1, fun v => (arcLogShellFunctor D v).map f (x.2 v)) :=
+      ((logShellFunctor' D).map f x.1,
+        fun v => (DVdashStrip.arcLogShellFunctor D v).map f (x.2 v)) :=
   rfl
 
 variable (D) in
@@ -188,8 +197,9 @@ theorem mapEquivOfClass_symm {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.
 transport of log-shells), a group isomorphism `IsmOn X ≃* IsmOn Y`. -/
 def ismOnMap {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.C Y.C) :
     IsmOn X ≃* IsmOn Y where
-  toFun φ := ⟨(Shell.mapEquivOfClass c).permCongr φ, IsmOn.permCongr_mem c φ.2⟩
-  invFun ψ := ⟨(Shell.mapEquivOfClass c).symm.permCongr ψ, by
+  toFun φ := ⟨(Shell.mapEquivOfClass c).permCongr (φ : Equiv.Perm (LogShellV' X)),
+    IsmOn.permCongr_mem c φ.2⟩
+  invFun ψ := ⟨(Shell.mapEquivOfClass c).symm.permCongr (ψ : Equiv.Perm (LogShellV' Y)), by
     rw [mapEquivOfClass_symm]
     exact IsmOn.permCongr_mem c.symm ψ.2⟩
   left_inv φ := Subtype.ext (Equiv.ext fun x => by
@@ -220,7 +230,7 @@ theorem stripShells_map_smul {P Q : DVdashStrip D} (f : P ⟶ Q) (β : IsmFull P
       Shell.map ((f : P.IsoClass Q).1 v) ((β.1 v : Equiv.Perm _)
         (Shell.map ((f : P.IsoClass Q).1 v).symm (Shell.map ((f : P.IsoClass Q).1 v) (x.1 v))))
     rw [Shell.map_symm_map]
-  · exact arcLogShellFunctor_map_smul v f (β.2 v) (x.2 v)
+  · exact DVdashStrip.arcLogShellFunctor_map_smul v f (β.2 v) (x.2 v)
 
 /-! ### The (Ind2)-indeterminacy of a procession -/
 

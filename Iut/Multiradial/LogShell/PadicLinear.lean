@@ -6,6 +6,7 @@ Authors: LANA Project
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Additive automorphisms preserving a bounded open subgroup are `ℚ_p`-linear (MR30 WP-A3)
@@ -82,11 +83,12 @@ theorem map_ratCast_mul [CharZero k] (f : k ≃+ k) (q : ℚ) (x : k) :
 continuous `ℚ_p`-algebra structure (`ℚ` is dense in `ℚ_p`). -/
 theorem map_smul_of_continuous [CharZero k] (hc : Continuous (algebraMap ℚ_[p] k)) (f : k ≃+ k)
     (hf : Continuous f) (c : ℚ_[p]) (x : k) : f (c • x) = c • f x := by
-  have h := (Padic.denseRange_ratCast p).equalizer
-    (f := fun c : ℚ_[p] => f (algebraMap ℚ_[p] k c * x))
-    (g := fun c : ℚ_[p] => algebraMap ℚ_[p] k c * f x)
-    (hf.comp (hc.mul continuous_const)) (hc.mul continuous_const)
-    (funext fun q => by simp only [Function.comp_apply, map_ratCast, map_ratCast_mul])
+  have h : (fun c : ℚ_[p] => f (algebraMap ℚ_[p] k c * x)) =
+      fun c => algebraMap ℚ_[p] k c * f x :=
+    (Padic.denseRange_ratCast p).equalizer (hf.comp (hc.mul continuous_const))
+      (hc.mul continuous_const) (funext fun q => by
+        simp only [Function.comp_apply, map_ratCast]
+        exact map_ratCast_mul f q x)
   rw [Algebra.smul_def, Algebra.smul_def]
   exact congrFun h c
 
