@@ -463,8 +463,11 @@ import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
 import Iut.Multiradial.LogShell.Kummer
+import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
+import Iut.Multiradial.LogShell.PadicLinear
+import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
