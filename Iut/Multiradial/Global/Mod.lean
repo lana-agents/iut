@@ -40,9 +40,9 @@ a **functor of the `D^⊚`** (`MmodFunctor D : DCircCat D ⥤ Type`), with no in
 
 **What is not done here.** The group `π₁(C_{F_mod})`, the field `F̄` and the action
 `piCmodPr` are the *model* ones, read on `A` through the identifications (transport of
-structure, as for the log-shells of WP-A1, `LogShell/Frame.lean`); the reconstruction algorithms
-themselves ([AbsTopII] Cor 3.3 (i), [AbsTopIII] Thm 1.9: `Reconstruction/Thm19/RecFunctionField.lean`)
-are not applied to an abstract profinite group. Their functoriality in automorphisms is exactly
+structure, as for the log-shells of WP-A1, `LogShell/Frame.lean`); the reconstruction
+algorithms themselves ([AbsTopII] Cor 3.3 (i), [AbsTopIII] Thm 1.9:
+`Reconstruction/Thm19/RecFunctionField.lean`) are not applied to an abstract profinite group. Their functoriality in automorphisms is exactly
 what the contracted product uses (`exists_normCK_eq`), so the result is the same set.
 -/
 
@@ -51,7 +51,7 @@ noncomputable section
 namespace Iut.Multiradial.Global
 
 open CategoryTheory Iut.Frobenioid Iut.Multiradial.Theater Iut.Multiradial.PrimeStrip
-  Iut.HodgeTheater
+  Iut.HodgeTheater Iut.Anabelian CurvesJacobian.Cusp
 
 /-! ### Invariant units of a field with a group action -/
 
@@ -79,7 +79,7 @@ lemma mem_invUnits_iff (u : Eˣ) : u ∈ invUnits pr ↔ ∀ p, pr p (u : E) = u
 
 /-- The Galois action of `p` on a unit. -/
 def galUnit (σ : E ≃ₐ[F] E) (u : Eˣ) : Eˣ :=
-  ⟨σ u, σ (u⁻¹ : Eˣ), by rw [← map_mul, Units.mul_inv, map_one],
+  ⟨σ (u : E), σ ((u⁻¹ : Eˣ) : E), by rw [← map_mul, Units.mul_inv, map_one],
     by rw [← map_mul, Units.inv_mul, map_one]⟩
 
 @[simp] lemma coe_galUnit (σ : E ≃ₐ[F] E) (u : Eˣ) : (galUnit σ u : E) = σ u := rfl
@@ -88,14 +88,14 @@ variable (pr)
 
 /-- **The Galois action of `P` on the invariant units** (restriction of the action on `E^×`). -/
 instance invUnits.mulAction : MulAction P (invUnits pr) where
-  smul p u := ⟨galUnit (pr p) u, fun q => by
-    change pr q (pr p (u : E)) = pr p (u : E)
+  smul p u := ⟨galUnit (pr p) (u : Eˣ), fun q => by
+    change pr q (pr p ((u : Eˣ) : E)) = pr p ((u : Eˣ) : E)
     rw [u.2 p, u.2 q]⟩
   one_smul u := Subtype.ext (Units.ext (by
-    change pr 1 (u : E) = u
+    change pr 1 ((u : Eˣ) : E) = ((u : Eˣ) : E)
     rw [map_one, AlgEquiv.one_apply]))
   mul_smul p q u := Subtype.ext (Units.ext (by
-    change pr (p * q) (u : E) = pr p (pr q (u : E))
+    change pr (p * q) ((u : Eˣ) : E) = pr p (pr q ((u : Eˣ) : E))
     rw [map_mul, AlgEquiv.mul_apply]))
 
 /-- **The action on the invariants is trivial.** -/
