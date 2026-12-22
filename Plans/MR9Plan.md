@@ -2683,6 +2683,92 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
 * **CI.** `lake build --wfail` green on the code head (run 50766887678, 12566 jobs); `mk_all --check` passes locally;
   `scripts/shell_lint.sh --debts` passes.
 
+### Wave 10 track A (2026-12-21): `LocalConstKummer` reduced to [Mzk 2007] Cor 2.12 (published theorem)
+* **Goal and outcome.** Discharge the `σ` part of `LocalConstKummer` (wave 9), or reduce it to a standard published
+  theorem stated as a named debt. **Reduced** to the new named debt `LocalAbsGCConst` (constant-field part of the
+  absolute `p`-adic Grothendieck conjecture for curves of Belyi type); `LocalConstKummer` is proved from it.
+* **The published theorem.** [Mzk, *Absolute anabelian cuspidalizations of proper hyperbolic curves*, J. Math. Kyoto
+  Univ. 47 (2007) 451–539], Cor 2.12: for hyperbolic curves `U`, `V` over nonarchimedean local fields, one of Belyi
+  type (Def 2.9 (ii)), every isomorphism of profinite groups `Π_U ≃ Π_V` arises from a uniquely determined
+  isomorphism of the profinite étale coverings `Ũ ≃ Ṽ` over an isomorphism `U ≃ V`. Rem 2.13.2: every hyperbolic
+  curve of type `(g, r)`, `g ≤ 1`, defined over a number field is of Belyi type; so `(E₀ ∖ {O})_k` is. The proof
+  rests on [Mzk4] = [LocAn] Thm A (the rel-isom-DGC, our `hDGCp`) and the Belyi cuspidalisation of [Mzk8].
+* **New named debt `LocalAbsGCConst p k E₀`** (`PrimeStrip/LocalAbsGCConst.lean`; `LocalAbsGCConstAt D v`): the
+  premise of `LocalConstKummer` (`Δ`-preserving, NF-point permuting `αX`); conclusion: a field automorphism `s` of
+  `k̄ = algebraicClosure k Ω` with `s (piToGk q z) = piToGk (αX q) (s z)`. Cor 2.12 gives this for every `αX` (in the
+  Galois model `Π_U = Gal(F̃/F)`, `F̃ ⊆ Ω`, the scheme automorphism of `Ũ` over `αX` restricts to the constants `k̄`
+  of `F̃`); the debt keeps the premises, so it is only used where `LocalConstKummer` was. **Not proved; not formally
+  weaker than `LocalConstKummer`**: the content moved into a published, refereed theorem.
+* **Proved (generic, `Thm19/ConstKummerConj.lean`, new).** For a Galois model `D` over `k` (characteristic `0`), an
+  automorphism `αX` of `Π_U` and a field automorphism `s` of `k̄` compatible with it:
+  `gkConjHom`/`gkConj` (`ψ = s(·)s⁻¹`, bijective since `piToGk` is surjective), `piToGk_gkConj` (`αX` lies over `ψ`);
+  `muEquivKbar`, `muKbarConj`, `kbarMuAut` (`s` on `μ_n(Ω)` through `μ_n(k̄)`), `kbarMuAut_transition`, `kbarMuAut_smul`,
+  `zHatConj` (`s` on `Ẑ(1)`, a `≃ₜ*`), `zHatConj_smul` (`αX`-equivariant); `idxCast`, `projH1`, `transition_pi_smul`,
+  `mk_eq_one_of_isMulCoboundary_proj`, `eq_of_map_proj` (the proof of `h1ToLimit_injective` for `Π_U`);
+  `smul_piRes_mu`, `coe_piToGk_piRes`, `coe_muMap_kummerFun`, `map_proj_constH1Iso`,
+  `rootUnitK`, `kummer_eq_rootUnitK` and **`constH1Iso_kummerMapZHat_const`**: `constH1Iso αX ψ χ` (wave 9's
+  canonical stage map, `χ = zHatConj s`) maps `κ_{U_K}(c)` to `κ_{U_{ψ(K)}}(s c)` (on each `μ_n`-component the
+  Kummer cocycles `g ↦ g(z)/z` and `g ↦ g(s z)/s z` agree pointwise, `s(g z) = αX(g)(s z)`);
+  `ratClosureRestrict` (`s` on `\bar{ℚ}`), `kummerConstCompatConst_of_kbarConj`, **`exists_constKummer_of_kbarConj`**
+  (the conclusion of `LocalConstKummer`: `constStageMap` with `constStageConjEquivariant_constStageMap`, and
+  `σ = s|_{\bar{ℚ}}`).
+* **Proved (`PrimeStrip/LocalAbsGCConst.lean`).** **`localConstKummer_of_localAbsGCConst`**,
+  `localNFStageConj_of_localAbsGCConst` (directly), `localConstKummerAt_of_localAbsGCConstAt`,
+  `localNFStageConjAt_of_localAbsGCConstAt`.
+* **Debts.** Added `LocalAbsGCConst` (8) and `LocalAbsGCConstAt` (4). `LocalConstKummer` 9 → 21 and
+  `LocalConstKummerAt` 4 → 5, `LocalNFStageConj` 12 → 16 and `LocalNFStageConjAt` 9 → 10: conclusions of the new
+  reductions and docstrings, not consumers. `LocalConstKummer(At)` keep their lines (`localNFStageConj_of_localConstKummer`
+  consumes them) but are no longer leaves of the chain. None of the ledger's leaves is discharged.
+* **What remains for `FieldLiftEtAlg`.** `hDGCp`, `hj` (pi1's `CanLift27ArithNonCM`), `DeltaCharacteristicEt` at
+  `V^bad`, `AutPreservesNFPoints(At)`, and now `LocalAbsGCConst(At)` in place of `LocalNFStageConj(At)`.
+  **Remark for the lead.** Cor 2.12 needs no NF-point premise. A debt without it ("every `Δ`-preserving `αX` of the
+  Galois model of `(E₀ ∖ {O})_k` is compatible with a field automorphism of `k̄`") would give `LocalNFConj`
+  directly, by the same `ratClosureRestrict` argument, and bypass `AutPreservesNFPoints`. That is not done here
+  (another track works on that debt).
+
+### Wave 10 track B (2026-12-21): `AutPreservesNFPoints` reduced to the comparison with `K₁ = \bar{ℚ} ∩ k` (not discharged)
+* **Why not the NF-Kummer test.** `IsNFKummerTest` (`Thm19/NFKummer.lean`) quantifies over the NF-point
+  decomposition groups, so transporting it along `Φ` presupposes `AutPreservesNFPoints` (circular).
+* **Why not the descent of the Cor 3.8 (d) open directly.** cj's `cor38_exists_of_data` builds `U_{X₂}` from the
+  geometric realisation of the transported Belyi chain (`exists_cover_fill`, `cor38_side2`); `IsGeomCandidate₂` keeps
+  only `Y`, `U'`, `q`, not the tripod cover, so the descent along the chain would need the chain internals of cj plus
+  the `\bar{ℚ}`-descent of covers of `ℙ¹ ∖ {0, 1, ∞}` and the finiteness of `Isom` schemes. Not attempted.
+* **Route taken.** Over `K₁ = \bar{ℚ} ∩ k` every closed point of `X_{K₁}` is an NF-point, and the Belyi
+  cuspidalisation of an automorphism works over any char-0 field with slim `G_K` (cj is generic). So:
+  - **Proved** (`Thm19/DecompIsoAutGen.lean`): `map_mem_ptDecomps_aut_gen`: for `X = (E₀ ∖ {O})_K`, `K ⊇ K₀` of
+    characteristic `0`, slim `G_K`, `CycNoExponent K Ω 3`, `E₀[2]` rational, every `Δ`-preserving automorphism of
+    `Π_X` maps `ptDecompsNF` into `ptDecomps`. Input `RelIsomDGCFin K` (cj `cor38_exists_of_data`,
+    `hasGaloisBelyiData_bcExt_numberField`, `nonempty_galoisBelyiInput`, iut `map_mem_ptDecomps_of_lift`, `isoOfAut`).
+  - **New named debts** (`PrimeStrip/LocalNFDescent.lean`):
+    `SubPadicDGC k` (`∀ K₁ → k, RelIsomDGCFin K₁`: [LocAn] Thm A / [Mzk5] Thm 4.12 over sub-`p`-adic fields, the
+    literature theorem of `hDGC`, `hDGCp`); `NFHenselComparison p k E₀` (+`At`): some `K₁ ⊇ K₀` with `K₁ → k`, an
+    algebraic closure `Ω₁` (`G_{K₁}` slim, `CycNoExponent K₁ Ω₁ 3`) and `c : Π_{X_k} ≃ₜ* Π_{X_{K₁}}` matching `Δ`,
+    with `c(ptDecompsNF_k) ⊆ ptDecompsNF_{K₁}` and `c⁻¹(ptDecomps_{K₁}) ⊆ ptDecompsNF_k`. True for `K₁ = \bar{ℚ} ∩ k`,
+    `Ω₁ = \bar{ℚ}`, `c` = restriction: `G_k ≅ G_{K₁}` (henselian `K₁`, Krasner), invariance of the geometric `π₁`
+    of a curve under `\bar{ℚ} ⊆ Ω` in characteristic `0` ([SGA1] XIII 2.12, 4.6; X 1.8), decomposition groups of
+    `y ∈ X(\bar{ℚ})` and of its image correspond (`k(y) = k·K₁(y)`), closed points of `X_{K₁}` are `\bar{ℚ}`-points.
+    `NFHenselComparison` is not vacuous: `K₁ = k`, `c = id` would need every closed point of `X_k` to be an NF-point.
+  - **Proved reduction** `autPreservesNFPoints_of_nfHenselComparison` (`Φ₁ = c ∘ Φ ∘ c⁻¹` is `Δ`-preserving;
+    `c(D)` is an NF-point decomposition group of `X_{K₁}`; `Φ₁(c(D)) ∈ ptDecomps_{K₁}` by `map_mem_ptDecomps_aut_gen`;
+    `c⁻¹` of it is `Φ(D)`, in `ptDecompsNF_k`). It proves the statement *without* the proviso of
+    `AutPreservesNFPoints` (that `Φ(D)` is a point decomposition group). At `v`:
+    `autPreservesNFPointsAt_of_nfHenselComparison`, `fieldLiftEtAlg_of_nfHenselComparison_hj(_good)` (the field
+    statement at `v` from `DeltaCharacteristic(Et)`, `hDGCp`, `hj`, `SubPadicDGC (K_v)`, `NFHenselComparisonAt D v`,
+    `LocalNFStageConjAt D v`).
+* **What moved.** The `\bar{ℚ}`-descent content is now in `NFHenselComparison`, in the standard form of the invariance
+  of `π₁` for the natural comparison map (no automorphism, no Belyi cuspidalisation, no anabelian input). The
+  anabelian part is proved over `K₁` from `SubPadicDGC`. The finiteness of `Isom` schemes is no longer used.
+  `SubPadicDGC` is formally a new hypothesis (it is not derived from `hDGCp`), but it is the same published theorem.
+* **Debts.** Added `SubPadicDGC` (10), `NFHenselComparison` (8), `NFHenselComparisonAt` (6). `AutPreservesNFPoints`
+  7 → 12 and `AutPreservesNFPointsAt` 7 → 12 (conclusions of the reduction, docstrings; the old consumers keep it).
+  Pass-throughs: `hDGCp` 52 → 58, `FieldLiftEtAlg` 15 → 17, `DeltaCharacteristic` 37 → 38, `DeltaCharacteristicEt`
+  12 → 13, `LocalNFStageConjAt` 9 → 11; `hDGC` 343 → 348 (the generic hypothesis of `map_mem_ptDecomps_aut_gen`).
+* **CI.** `lake build --wfail` green (runs 50892800555 code head, 50892964693 docs head; 12568 jobs); `mk_all --check`
+  and `scripts/shell_lint.sh --debts` pass locally.
+* **Next.** `NFHenselComparison` needs: `G_{K₁} ≅ G_k` for henselian `K₁` (Mathlib has no Krasner lemma for
+  henselian fields), the invariance of `π₁ᵉᵗ` of curves under algebraically closed base change in characteristic `0`
+  (not in Mathlib; cj has none), and the comparison of `arithDecomp` along it.
+
 ### Wave 10 track C (2026-12-21): `DeltaCharacteristicEt` at every `v` from local class field theory and [AbsAnab] Lemma 1.1.5
 * **Goal and outcome.** Discharge `DeltaCharacteristicEt D v` (every automorphism of the profinite `π₁(X̲_v)` preserves
   `Δ = ker piConstX`) at `v ∈ V^bad`, where it was a separate debt. **Reduced, at every `v`, to two named arithmetic
