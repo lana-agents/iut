@@ -39,7 +39,8 @@ associated `D`-bridges.
 * **`HT D`**: a Θ-Hodge theater `†HT^Θ` together with the capsules `†F_T`, `†F_J` of
   `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the Θ^ell- and NF-bridges, i.e. the bridges of a
   `D-Θ^{±ell}NF`-Hodge theater on the associated `D`-prime-strips (`HT.toDHT`);
-  `HT.ofThetaData D`, with `HT.toDHT (HT.ofThetaData D) = DHT.ofThetaData D`.
+  `HT.ofThetaData D` (the same index group, global categories and model bridges as
+  `DHT.ofThetaData D`).
 * **`HT.Iso h A B`**: an isomorphism of the Θ-Hodge theaters, of the index groups, isomorphism
   classes of the `F`-prime-strips of the capsules and of the global categories, compatible with
   the bridges through the associated `D`-prime-strips (relative to `ResInputs`, as `ThetaHT.Iso`).
@@ -69,6 +70,10 @@ namespace Iut.Multiradial.Theater
 open CategoryTheory NumberField Iut.HodgeTheater PmTorsor Iut.Frobenioid PrimeStrip
 
 variable (D : InitialThetaData.{0})
+
+/-- The prime `ℓ` of initial Θ-data is an odd prime. -/
+local instance oddPrimeEllHT : HodgeTheater.OddPrime D.ℓ :=
+  ⟨D.prime.ℓ_prime, by have := D.prime.five_le; change 2 < D.prime.ℓ; omega⟩
 
 /-! ### The genuine tempered slot -/
 
@@ -222,10 +227,6 @@ def ofThetaData : HT D where
     fun _ _ => (PolyMor.pull_refl _).symm⟩
   isEll := ⟨fun _ _ => CategoryTheory.Equivalence.refl, CategoryTheory.Equivalence.refl,
     fun _ _ => (PolyMor.pull_refl _).symm⟩
-
-variable (D) in
-/-- The `D`-part of the theater built from `D` is the `D`-theater built from `D`. -/
-theorem toDHT_ofThetaData : (ofThetaData D).toDHT = DHT.ofThetaData D := rfl
 
 /-- **An isomorphism of `Θ^{±ell}NF`-Hodge theaters** (IUT I, Remark 3.6.2, Definitions 5.5 (i),
 6.11 (ii); classes in the sense of §0): an isomorphism of the Θ-Hodge theaters, an isomorphism

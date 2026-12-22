@@ -267,7 +267,6 @@ theorem tempSlot_cor53iv (h : ∀ v : Vnon D, v ∈ D.VBad → ResInputs D v)
       ((fun c : CatIsom (X' hv).1.D (Y' hv).1.D => (CatIsom.mk (X' hv).iso.D).symm.trans
         (c.trans (CatIsom.mk (Y' hv).iso.D))) ∘ FrobCat.IsoClass.toD) ∘ fun a => a hv := by
     funext a
-    change ((tempSlot T).hullClass a).toD = _
     rw [tempSlot_hullClass hv a]
     exact tempHullClass_toD hcv (a hv)
   rw [e]

@@ -300,7 +300,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `thetaHTOfThetaData D` is the Θ-HT built from `D`.
     - `HT D` contains a Θ-HT, the capsules `†F_T`, `†F_J` of `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the
       Θ^ell- and NF-bridges (Def 5.5 (i), 6.11 (ii)). The bridges are `D`-bridges on the associated
-      `D`-strips (`HT.toDHT`), and `HT.toDHT (HT.ofThetaData D) = DHT.ofThetaData D` holds by `rfl`.
+      `D`-strips (`HT.toDHT`); `HT.ofThetaData D` has the model bridges of `DHT.ofThetaData D`.
     - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
     - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i) / 5.6 (ii)) from `ResInputs` (whose
       Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
