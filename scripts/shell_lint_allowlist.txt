@@ -1903,3 +1903,7 @@ Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hle	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.htfix	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hFN	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hKfix	def
+Iut.Multiradial.LogShell.AutAction.act_refl	def
+Iut.Multiradial.LogShell.AutAction.act_trans	def
+Iut.Multiradial.PrimeStrip.OneParam.continuous	def
+Iut.Multiradial.PrimeStrip.OneParam.map_add	def
