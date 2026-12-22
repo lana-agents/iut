@@ -109,6 +109,24 @@ theorem mem_Ism_iff_IsmR (ι : OxMuBar p ≃* OxMuBar p) :
       rw [mem_latticeH_iff_lattice, mem_latticeH_iff_lattice]
       exact this
 
+/-- `O^{×μ}(G_K) ≅ O^{×μ}_{\bar{ℚ}_p}` in the form of `PrimeStrip/Mu.lean`. -/
+def oxMuGalBar [FiniteDimensional ℚ_[p] K] : OxMuG (PAdicGalois.GK p K) ≃* OxMuBar p :=
+  (oxMuGalEquiv p K (PadicAlgCl p)).trans (LogLink.oxMuEquiv p).symm
+
+/-- **The group-theoretic `Ism(G_K)` is `PrimeStrip.Ism p K`** (for `K = L_v`: `IsmV D v`, the
+local factor of the (Ind2)-group of `Main.lean`): `mem_IsmG_iff_Ism` and `mem_Ism_iff_IsmR`. -/
+theorem mem_IsmG_iff_PIsm [FiniteDimensional ℚ_[p] K]
+    (β : OxMuG (PAdicGalois.GK p K) ≃* OxMuG (PAdicGalois.GK p K)) :
+    β ∈ IsmG (PAdicGalois.GK p K) ↔
+      (oxMuGalBar K).symm.trans (β.trans (oxMuGalBar K)) ∈ PrimeStrip.Ism p K := by
+  rw [mem_IsmG_iff_Ism (p := p), mem_Ism_iff_IsmR]
+  have e : (oxMuGalEquiv p K (PadicAlgCl p)).symm.trans (β.trans (oxMuGalEquiv p K (PadicAlgCl p)))
+      = (LogLink.oxMuEquiv p).symm.trans
+          (((oxMuGalBar K).symm.trans (β.trans (oxMuGalBar K))).trans (LogLink.oxMuEquiv p)) := by
+    ext x
+    simp [oxMuGalBar]
+  rw [e]
+
 end Compare
 
 end Iut.Multiradial.LogShell
