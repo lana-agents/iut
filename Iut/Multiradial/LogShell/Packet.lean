@@ -74,11 +74,11 @@ theorem Hom.isoAt_id (P : Procession C n) (j : Fin n) (s : Fin (j + 1)) :
   Category.id_comp _
 
 theorem Hom.comp_eqToHom_aux {P Q S : Procession C n} (f : P ⟶ Q) (g : Q ⟶ S) (j : Fin n)
-    (t u s : Fin (j + 1)) (hu : Hom.perm f j t = u) (hs : Hom.perm g j u = s)
-    (h : S.obj j (Hom.perm g j (Hom.perm f j t)) = S.obj j s)
-    (h₁ : Q.obj j (Hom.perm f j t) = Q.obj j u) (h₂ : S.obj j (Hom.perm g j u) = S.obj j s) :
-    ((Hom.iso f j t).hom ≫ (Hom.iso g j (Hom.perm f j t)).hom) ≫ eqToHom h =
-      ((Hom.iso f j t).hom ≫ eqToHom h₁) ≫ ((Hom.iso g j u).hom ≫ eqToHom h₂) := by
+    (t u s : Fin (j + 1)) (hu : Hom.perm f j t = u) (hs : Hom.perm g j u = s) :
+    ((Hom.iso f j t).hom ≫ (Hom.iso g j (Hom.perm f j t)).hom) ≫
+        eqToHom (congrArg (S.obj j) ((congrArg (Hom.perm g j) hu).trans hs)) =
+      ((Hom.iso f j t).hom ≫ eqToHom (congrArg (Q.obj j) hu)) ≫
+        ((Hom.iso g j u).hom ≫ eqToHom (congrArg (S.obj j) hs)) := by
   subst hu hs
   simp
 
@@ -86,7 +86,7 @@ theorem Hom.isoAt_comp {P Q S : Procession C n} (f : P ⟶ Q) (g : Q ⟶ S) (j :
     (s : Fin (j + 1)) :
     (Hom.isoAt (f ≫ g) j s).hom =
       (Hom.isoAt f j ((Hom.perm g j).symm s)).hom ≫ (Hom.isoAt g j s).hom :=
-  Hom.comp_eqToHom_aux f g j _ _ s (Equiv.apply_symm_apply _ _) (Equiv.apply_symm_apply _ _) _ _ _
+  Hom.comp_eqToHom_aux f g j _ _ s (Equiv.apply_symm_apply _ _) (Equiv.apply_symm_apply _ _)
 
 theorem map_eqToHom_apply (P : Procession C n) (L : C ⥤ Type w) (j : Fin n)
     (x : ∀ t : Fin (j + 1), L.obj (P.obj j t)) {a b : Fin (j + 1)} (h : a = b) :
@@ -143,13 +143,22 @@ def stripShells : DVdashStrip D ⥤ Type where
   map_id P := by
     apply ConcreteCategory.hom_ext
     intro x
-    refine Prod.ext (Functor.map_id_apply _ _ x.1) (funext fun v => ?_)
-    exact Functor.map_id_apply (DVdashStrip.arcLogShellFunctor D v) P (x.2 v)
+    change ((logShellFunctor' D).map (𝟙 P) x.1,
+      fun v => (DVdashStrip.arcLogShellFunctor D v).map (𝟙 P) (x.2 v)) = x
+    refine Prod.ext ?_ (funext fun v => ?_)
+    · exact Functor.map_id_apply _ _ x.1
+    · exact Functor.map_id_apply (DVdashStrip.arcLogShellFunctor D v) P (x.2 v)
   map_comp f g := by
     apply ConcreteCategory.hom_ext
     intro x
-    refine Prod.ext (Functor.map_comp_apply _ _ _ _) (funext fun v => ?_)
-    exact Functor.map_comp_apply (DVdashStrip.arcLogShellFunctor D v) f g (x.2 v)
+    change ((logShellFunctor' D).map (f ≫ g) x.1,
+      fun v => (DVdashStrip.arcLogShellFunctor D v).map (f ≫ g) (x.2 v)) =
+      ((logShellFunctor' D).map g ((logShellFunctor' D).map f x.1),
+        fun v => (DVdashStrip.arcLogShellFunctor D v).map g
+          ((DVdashStrip.arcLogShellFunctor D v).map f (x.2 v)))
+    refine Prod.ext ?_ (funext fun v => ?_)
+    · exact Functor.map_comp_apply _ f g x.1
+    · exact Functor.map_comp_apply (DVdashStrip.arcLogShellFunctor D v) f g (x.2 v)
 
 theorem stripShells_map_apply {P Q : DVdashStrip D} (f : P ⟶ Q) (x : (stripShells D).obj P) :
     (stripShells D).map f x =
@@ -279,9 +288,12 @@ theorem capsuleShells_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (capsuleShells D).map f (β • x) = Ind2At.map f β • (capsuleShells D).map f x :=
   funext fun j => funext fun s => by
     change (stripShells D).map (Procession.Hom.isoAt f j s).hom
-        ((β j _ : IsmFull _) • (x j _ : (stripShells D).obj _)) =
-      (IsmFull.map (Procession.Hom.isoAt f j s).hom (β j _) : IsmFull _) •
-        ((stripShells D).map (Procession.Hom.isoAt f j s).hom (x j _) : (stripShells D).obj _)
+        ((β j ((Procession.Hom.perm f j).symm s) : IsmFull _) •
+          (x j ((Procession.Hom.perm f j).symm s) : (stripShells D).obj _)) =
+      (IsmFull.map (Procession.Hom.isoAt f j s).hom (β j ((Procession.Hom.perm f j).symm s)) :
+          IsmFull _) •
+        ((stripShells D).map (Procession.Hom.isoAt f j s).hom
+          (x j ((Procession.Hom.perm f j).symm s)) : (stripShells D).obj _)
     exact stripShells_map_smul _ _ _
 
 end LogShell

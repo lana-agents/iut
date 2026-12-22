@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.LogShell.Frame
-import Mathlib.LinearAlgebra.PiTensorProduct
+import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
 /-!
 # Tensor packets read through families of identifications (MR30 WP-A3)
@@ -404,11 +404,13 @@ theorem reading_mapEquiv (π : ι ≃ ι) (f : ∀ s v, X (π.symm s) v ≌ Y s 
       LinearEquiv.apply_symm_apply _ _⟩
     have h : mapEquiv π f (mk e ((PiTensorProduct.reindex R (fun _ => ∀ v, F v) π).symm y)) =
         mk (fun s v => (f s v).symm.trans (e (π.symm s) v)) y :=
-      (mapEquiv_mk π f e _).trans (congrArg _ (LinearEquiv.apply_symm_apply _ _))
+      (mapEquiv_mk π f e _).trans
+        (congrArg (mk (A := A) fun s v => (f s v).symm.trans (e (π.symm s) v))
+          (LinearEquiv.apply_symm_apply _ _))
     change mk e _ ∈ S
     rw [← mapEquiv_injective π f (hzy.trans h.symm)]
     exact hz
-  · rintro _ ⟨x, hx, rfl⟩
+  · rintro ⟨x, hx, rfl⟩
     exact ⟨_, hx, mapEquiv_mk π f e x⟩
 
 end Packet

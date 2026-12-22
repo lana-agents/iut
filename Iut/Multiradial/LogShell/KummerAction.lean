@@ -37,7 +37,7 @@ open scoped Valued
 section Generic
 
 variable {p : ℕ} [hp : Fact p.Prime]
-variable {k : Type*} [Field k] [Valued k (WithZero (Multiplicative ℤ))]
+variable {k : Type} [Field k] [Valued k (WithZero (Multiplicative ℤ))]
   [Valuation.RankOne (Valued.v : Valuation k (WithZero (Multiplicative ℤ)))]
   [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] [CompleteSpace k] [CharZero k]
 variable {Ω : Type*} [Field Ω] [Algebra k Ω] [Algebra ℚ_[p] Ω] [IsScalarTower ℚ_[p] k Ω]
