@@ -294,7 +294,8 @@ def localSubgroup (hne : Nonempty (X ≌ OrbitObj G)) (hr : OrbitEquivRecon G G)
     obtain ⟨e, q, hq, h⟩ := hφ
     refine ⟨e, q⁻¹, Q.inv_mem hq, fun x => ?_⟩
     apply φ.injective
-    rw [Equiv.Perm.apply_inv_self, h, Equiv.Perm.apply_inv_self]
+    change φ (φ.symm (mk e x)) = φ (mk e (q.symm x))
+    rw [Equiv.apply_symm_apply, h, Equiv.apply_symm_apply]
 
 theorem mem_localSubgroup {hne : Nonempty (X ≌ OrbitObj G)} {hr : OrbitEquivRecon G G}
     {Q : Subgroup (Equiv.Perm S)} {hQ : AutStable (A := A) Q} {φ : Equiv.Perm (Shell A X)} :

@@ -460,6 +460,7 @@ import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
 import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
+import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult

@@ -57,6 +57,7 @@ namespace Iut.Multiradial.LogShell
 
 open CategoryTheory NumberField Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.Theater
   Iut.Multiradial.PrimeStrip
+open scoped TensorProduct
 
 /-! ### `O^{×μ}(G)` -/
 
@@ -119,11 +120,11 @@ theorem oxMuMap_symm (ψ : G ≃ₜ* G') (a : OxMuG G') : (oxMuMap ψ).symm a = 
 /-- **`O^{×μ}(ψ)` is equivariant**: `ψ ∘ g = ψ(g) ∘ ψ` for the `G`-action `oxMuMap (conjCont g)`. -/
 theorem oxMuMap_conj (ψ : G ≃ₜ* G') (g : G) (a : OxMuG G) :
     oxMuMap ψ (oxMuMap (conjCont g) a) = oxMuMap (conjCont (ψ g)) (oxMuMap ψ a) := by
-  rw [← oxMuMap_trans, ← oxMuMap_trans]
-  congr 1
-  ext x
-  change ψ (conjCont g x) = conjCont (ψ g) (ψ x)
-  rw [conjCont_apply, conjCont_apply, map_mul, map_mul, map_inv]
+  have h : (conjCont g).trans ψ = ψ.trans (conjCont (ψ g)) := by
+    ext x
+    change ψ (conjCont g x) = conjCont (ψ g) (ψ x)
+    rw [conjCont_apply, conjCont_apply, map_mul, map_mul, map_inv]
+  rw [← oxMuMap_trans, ← oxMuMap_trans, h]
 
 /-! ### Lattices -/
 
@@ -131,19 +132,20 @@ variable (G) in
 /-- The index of the open subgroup `G` itself. -/
 def topIdx : OpenIdx G := OrderDual.toDual ⊤
 
+omit [IsTopologicalGroup G] [CompactSpace G] in
 theorem mem_sg_topIdx (g : G) : g ∈ sg (topIdx G) := OpenSubgroup.mem_top g
 
 theorem idxMap_symm_idxMap (ψ : G ≃ₜ* G') (i : OpenIdx G) : idxMap ψ.symm (idxMap ψ i) = i :=
   OpenSubgroup.ext fun x => by
     change x ∈ sg (idxMap ψ.symm (idxMap ψ i)) ↔ x ∈ sg i
-    rw [sg_idxMap, sg_idxMap, Subgroup.mem_comap, Subgroup.mem_comap]
-    simp
+    change ψ.symm (ψ x) ∈ sg i ↔ x ∈ sg i
+    rw [ContinuousMulEquiv.symm_apply_apply]
 
 theorem idxMap_idxMap_symm (ψ : G ≃ₜ* G') (i : OpenIdx G') : idxMap ψ (idxMap ψ.symm i) = i :=
   OpenSubgroup.ext fun x => by
     change x ∈ sg (idxMap ψ (idxMap ψ.symm i)) ↔ x ∈ sg i
-    rw [sg_idxMap, sg_idxMap, Subgroup.mem_comap, Subgroup.mem_comap]
-    simp
+    change ψ (ψ.symm x) ∈ sg i ↔ x ∈ sg i
+    rw [ContinuousMulEquiv.apply_symm_apply]
 
 theorem idxMap_topIdx (ψ : G ≃ₜ* G') : idxMap ψ (topIdx G) = topIdx G' :=
   OpenSubgroup.ext fun x => by
@@ -411,14 +413,20 @@ def tautEquiv' :
   Shell.modelEquiv (A := logShellAct' (Gv D v)) orbitEquivRecon_of_profinite
     hasONSBasis_of_profinite Theater.isONSComplete_of_compact logShellAct'_innerTrivial
 
+theorem tautEquiv'_apply (x : monoShell' (Gv D v)) :
+    tautEquiv' v x = Shell.mk CategoryTheory.Equivalence.refl x := rfl
+
 /-- **At the tautological strip, the `Ism`-indeterminacy is the action of `Ism(G_v)`.** -/
-theorem mem_IsmOn_taut_iff {φ : Equiv.Perm (LogShellV' ((DVdashStrip.ofThetaData D).non.comp v))} :
+theorem mem_IsmOn_taut_iff
+    {φ : Equiv.Perm (LogShellV' ((DVdashStrip.ofThetaData D).non.comp v))} :
     φ ∈ IsmOn ((DVdashStrip.ofThetaData D).non.comp v) ↔
       ∃ β : IsmG (Gv D v), ∀ x, φ (tautEquiv' v x) = tautEquiv' v (β • x) := by
+  simp only [tautEquiv'_apply]
   constructor
   · intro h
-    obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at orbitEquivRecon_of_profinite ismQ_autStable h
-      CategoryTheory.Equivalence.refl
+    obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at
+      (X := ((DVdashStrip.ofThetaData D).non.comp v).C)
+      orbitEquivRecon_of_profinite ismQ_autStable h CategoryTheory.Equivalence.refl
     obtain ⟨β, rfl⟩ := MonoidHom.mem_range.1 hq
     exact ⟨β, hφ⟩
   · rintro ⟨β, hβ⟩
