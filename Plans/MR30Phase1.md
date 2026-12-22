@@ -1,7 +1,11 @@
 # MR30 Phase I: a top-down plan for the real IUT III, Theorem 3.11
 
 *2026-12-21. Branch `mr30-phase1-plan`; skeleton in `Iut/Multiradial/Main.lean` (compiles, CI green;
-no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`).*
+no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`). Revised 2026-12-22 after the independent review
+of PR #38 (`reviews/iut-pr38`).*
+
+**Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1 and WP-S (§4) have been
+started. WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -10,7 +14,8 @@ no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`).*
 objects computed from `D : InitialThetaData.{0}` alone, so no strips, Kummer isomorphisms, environments or
 lattices are passed in (ROADMAP §1.3, (L2), (L3)). It must be proved from an explicit conjunction
 `Phase1Hyp D` of named `Prop`s. Each of these states a *published classical theorem* about genuine objects and
-has a line in `scripts/debts.txt` (ROADMAP §8.3, Phase I).
+has a line in `scripts/debts.txt` (ROADMAP §8.3, Phase I). The list of such theorems proposed in §3.1 is
+longer than the one of ROADMAP §8.3 and needs Christian's sign-off (see the note at the start of §3).
 
 **Sources used.** `ROADMAP.md` (§1, §3–§6), `Plans/MultiradialTarget.md`, `Spec.lean`, `scripts/debts.txt`, and
 an inventory of `Multiradial/{PrimeStrip,Theater,MonoTheta,LogLink}`, `ThetaLink`, `LogLink`, `Frobenioid`,
@@ -28,8 +33,11 @@ of the paper matters is marked **(verify)**.
    - the genuine `Prc(n,∘D⊢_T)`, the étale-picture symmetries, and the genuine (Ind2)-group (with
      `Ism(G_v)` at `V^non`);
    - Thm 3.11 (i) (formal) for any construction of the output;
-   - two proved pieces of (ii): the local (Ind3) upper semi-compatibility of the genuine log-links
-     (unconditional), and Cor 5.3 (ii) Kummer theory of genuine strips (conditional on `Phase1StripHyp`).
+   - two proved pieces of (ii): the field-level ingredient of Prop 3.5 (ii)(a) (iterated `log` of the units
+     stays in `ι(𝓘_{K_v})`, at the tautological strip; unconditional), and Cor 5.3 (ii) Kummer theory of
+     genuine strips (conditional on `Phase1StripHyp`). The log-links do not depend on the strip yet
+     (`logIterLink P n := FStrip.Iso.refl _`, WP-L), and the (Ind3) clause of Thm 3.11 (ii)(a) (about the
+     output region, through the Kummer isos) is not stated yet.
    - **Missing:** the output data `raw` and the construction `run`. They are collected in the data-only
      structure `Pending`, which is an *explicit* (L2) violation that must disappear. Thm 3.11 (ii) and (iii)
      are not stated yet. §1 gives their intended form.
@@ -45,9 +53,14 @@ of the paper matters is marked **(verify)**.
    further for Phase I. That chain re-proves the local [AbsTopIII] Cor 1.10 (h) / Thm 1.9 (e), which is a
    published, pre-IUT theorem. Take **one** clean statement of it as the Phase I assumption `AbsTopIIICor110h`,
    and move the agents to the construction work packages of §4.
-4. **Critical path to a stated (not proved) real 3.11:** about 8 work packages, 4 of which can start
-   immediately in parallel (§4). Under Phase I, a *proved* real 3.11 needs about 25 packages, i.e. MR22–MR29 at
-   object level with classical theorems assumed.
+4. **Critical path (§4):** 9 sequential packages, A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30.
+   The real 3.11 (i) is *stated* after WP-RAW (5 sequential packages), (ii) and (iii) after WP-K (7).
+   5 packages can start immediately in parallel (WP-A1, A2, H1, B0, S; WP-B0 continues PR #40), probably
+   also WP-C. Under Phase I, a *proved* real 3.11 needs 19 packages, about 25 agent slots with the splits,
+   i.e. MR22–MR29 at object level with classical theorems assumed. **Realism:** this is about 25 × 1.5k ≈
+   40k lines, against 70–130k lines estimated for MR23–MR30 in STATUS.md; even with more classical input
+   assumed, the estimate is probably optimistic by a factor 2–3. WP-B0, WP-H2, WP-B2 and WP-iii are each
+   multi-session.
 
 ---
 
@@ -108,7 +121,8 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 **Points of interpretation to verify against the text (verify).**
 - (i)(c) uses the étale-like `∘D^⊚` (κ-coric `F_mod`) besides `Prc(n,∘D⊢_T)`. Is the input groupoid then
   pairs `(Prc(n,∘D⊢_T), n,∘D^⊚)`? If so, `Input` becomes `Procession … × DCircCat D` with the product
-  groupoid (`DCircCat` is genuine, `Theater/Global.lean`), and the change is mechanical.
+  groupoid (`DCircCat` is genuine, `Theater/Global.lean`), and the change is mechanical. **Owner: WP-C**,
+  which must settle this question (and change `Input` in `Main.lean` if needed) before WP-RAW starts.
 - Is the coric region of (a) at `V^arc` the closed unit ball / disc of radius π (`Thm311LGP.arcUpperSemi`,
   `arcSurj`)?
 
@@ -121,14 +135,14 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | `D⊢`-prime-strip, isos | IUT I Def 4.1, §0 | ✅ `PrimeStrip.DVdashStrip` (`Full.lean:58`), `IsoClass` (`RlfClass.lean:92`); groupoid ✅ `Main.lean` (new) | done. **Caveat H5:** the archimedean `D_v` is `E_{Λ₀}`, not the orbispace of `E_v` (lead decision, temporary) |
 | tautological `∘D⊢` | IUT I Ex 3.2–3.4 | ✅ `DVdashStrip.ofThetaData` | done |
 | processions, groupoid | IUT I Def 4.10 | ✅ `Spec.lean` `Procession`, `Procession.groupoid` | done |
-| `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. Once the HTs exist (WP-H), prove that the procession of the HT's `D⊢`-strips is isomorphic to it |
+| `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. Once the HTs exist, prove that the procession of the HT's `D⊢`-strips is isomorphic to it (**owner: WP-H2**) |
 | étale-picture symmetries | IUT II Cor 4.11, III Thm 3.11 (i) | ✅ `Main.lean` `etalePicture` (full poly-iso) | done |
 | `Ism(G_v)`, (Ind2) | III Prop 1.2 (vi), (vii) | ✅ `PrimeStrip.IsmV` (`Kummer.lean:122`), `Main.lean` `Ind2` | done |
 | `O^{×μ}`, ×μ-Kummer structures | III Def 1.1, IUT I Def 5.2 | ✅ `Mu.lean` `OxMuBar`, `Kummer.lean` `KummerStr`, `FMuKStripNon` | done at `V^non`; `V^arc` `OxMuArc` exists |
 | mono-analytic log-shell `I(D⊢_v)` as a functor of the `D⊢`-strip | III Prop 1.2 (ix), [AbsTopIII] Prop 5.8 | ❌. `Reconstruction/Local` computes `I` from a *group* `G ≅ G_{K_v}`; `logLink_prop12_ix` gives the volume `monoLogVol (Gv D v)` | **WP-A1**: `D⊢_v ≌ B(G_v)⁰` ↦ the outer-iso class of `G_v` (`Theater/OuterHom.lean`, `orbitEquivRecon_profinite`) ↦ `I(G_v)` with its `Ism(G_v)`-action, as a functor `DVdashStrip D ⥤ Type`. **WP-A2**: `V^arc`, from `TM^⊢` (the unit disc in `O^▷`) |
 | tensor packets of log-shells, log-volumes | III Prop 3.2, 3.4, 3.9 | partly: `Concrete/LocalConstruct/{Packet,LogShell,Volume}` over *fields* (`componentVol`, `logShell`, `processionVol`) | **WP-A3**: packets over the capsules of a procession, from WP-A1 componentwise; the volume is transported from `Concrete` through the Kummer identification `I(G_v) ≅ 𝓘_{K_v}` (exists: `LogLink.logIterSet`, `iotaV`) |
 | splitting monoids / theta values up to μ | III Prop 3.5 (ii)(c), II Cor 3.5–4.8 | partial: `ThetaLink/Gauss.lean` `gaussGen`, `splitMonoid` (concrete, in `K_v^n`) | **WP-B1**: the étale-like theta monoid from a genuine mono-theta environment of `Π_v` (needs WP-B0 env), **WP-B2**: Gaussian monoid functor of the procession, values `q^{j²}` *derived* (II Cor 3.5) |
-| mono-theta environments `envD(Π_v)`, `envF` | II Prop 1.1–1.5, [EtTh] Cor 2.18 | ❌ computed from `D`: `MonoTheta/Env.lean` takes `T`, `Θ`, `η`, `aug` as parameters | **WP-B0**: `envD (Π_v)` from `Π^tp_Y[μ_N]` of the genuine `Piv D v` (`EtaleTheta/TemperedCovering.lean`, `ThetaTemperedClass.lean`); assume [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) as Phase I names |
+| mono-theta environments `envD(Π_v)`, `envF` | II Prop 1.1–1.5, [EtTh] Cor 2.18 | ❌ computed from `D`: `MonoTheta/Env.lean` takes `T`, `Θ`, `η`, `aug` as parameters; PR #40 (open) adds `EtaleTheta/Env/Genuine.lean` `monoThetaEnvTemp`, transported from the model *by construction*, debt `TempThetaAutLift` | **WP-B0** (continues PR #40): `envD (Π_v)` from `Π^tp_Y[μ_N]` of the genuine `Piv D v` (`EtaleTheta/TemperedCovering.lean`, `ThetaTemperedClass.lean`); assume [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) as Phase I names |
 | `F_mod`, `M_MOD`, `M_mod`, global realified Frobenioids | III Ex 3.6, Prop 3.7, 3.10; IUT I Ex 5.1 | partial: `GlobalRealified`, `GlobalFrobenioid`, `Prime ≅ V` (`Frobenioid/Global*.lean`); κ-coric from [AbsTopIII] Thm 1.9: `Reconstruction/Thm19/RecFunctionField.lean`, `KappaCoric.lean` (with `hS`, `hDGC`) | **WP-C**: `M_MOD`/`M_mod` as functors of `n,∘D^⊚` (`DCircCat D`), via `recFunctionField` on `Π_{C_K}`; Prop 3.10 (ii) exists on fields (`LogLink/Global.lean` `nonInterference`) |
 | Θ^{±ell}NF-Hodge theaters with bridges | IUT I §4–6 (Def 6.13) | partial: étale-like `D^⊚`, `φ^NF`, `φ^Θell`, `Aut_ε(C_K)`, labels from cusps (`Theater/*.lean`); `ThetaPmEllNFHT` has no bridges (shell #9) | **WP-H1** (D-HT): bundle `phiNFStarEps`, `phiEllCsp`, `labCuspCirc` into `DHT D` with D-strips; **WP-H2** (HT): F-strips plus Kummer (`FStrip.ofThetaData`, `kummerLift`) over WP-H1 |
 | log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved; independent of `P`; `V^arc` passed through | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
@@ -141,6 +155,16 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 
 ## 3. (c) Big theorems taken as named assumptions in Phase I
 
+**Departure from ROADMAP §8.3; needs Christian's sign-off.** ROADMAP §8.3 proposes a *short, fixed* list of
+Phase I assumptions (`RelIsomDGC`, possibly `WeilRH` and `GrothendieckExistence`), each with an exact
+citation and a statement reviewed against the source text. The list of §3.1 below is considerably longer.
+Christian's directive of 2026-12-21 ("fine if it still depends on some assumptions of big theorems")
+arguably allows this, but the expansion must be signed off by Christian before work packages rely on it.
+Rows marked **(verify)** do not yet meet the §8.3 rule (exact citation, statement checked against the
+text); they must be checked against the source before the sign-off. The paper texts were not available
+when this plan was written, so the (verify) marks are rows 3, 7, 8, 13, 14, 16, 17 (the citation number or
+the exact statement is uncertain).
+
 Criterion: the result is published, it is not one of the papers IUT I–IV, and it is stated about *genuine*
 objects (Galois groups, tempered/étale π₁ of the genuine curves, genuine Frobenioids). The Lean shape gives
 the existing `Prop` where there is one. "new" means the name is to be introduced, with a debts.txt line,
@@ -152,21 +176,21 @@ by the work package that first consumes it.
 |---|---|---|---|---|
 | 1 | `hDGC`, `hDGCp` | [LocAn] = Mochizuki, *The local pro-p anabelian geometry of curves*, Invent. Math. 138 (1999), Thm A; isomorphism form [TopSurr] Thm 4.12 | `∀ k [NumberField k], RelIsomDGC.Exists k`; `LocAn.ForallMLF (pv D v) fun L _ _ ↦ RelIsomDGC.Exists L` | the relative p-adic Grothendieck conjecture; proof via p-adic Hodge theory; pre-IUT |
 | 2 | `hEl` | [AbsTopI] Thm 1.7 (iii) (J. Math. Sci. Univ. Tokyo 19, 2012) | `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | elasticity of `G_F` for number fields |
-| 3 | `hAbs` (`CKStrictSemiAbs`, …) | [AbsTopIII] Cor 1.10 / [AbsTopI] semi-absoluteness | as in `Theater/*` | published anabelian |
-| 4 | `hS : BelyiCuspSpec …` | [AbsTopII] Cor 3.7 (needs 1) | `BelyiCuspSpec Ω (hypCurveE E) _` (curves-jacobian) | Belyi cuspidalisation |
+| 3 | `hAbs` (`CKStrictSemiAbs`, …) | [AbsTopIII] Cor 1.10 / [AbsTopI] semi-absoluteness **(verify)** | as in `Theater/*` | published anabelian |
+| 4 | ~~`hS : BelyiCuspSpec …`~~ **not an assumption: derived from #1** | [AbsTopII] Cor 3.7 | `BelyiCuspSpec Ω (hypCurveE E) _`, *proved* in curves-jacobian (`belyiCusp_spec`) from `hDGC` | Belyi cuspidalisation; this is why it has no debts.txt line. Listed only because WP-H1 uses it |
 | 5 | `DeltaCharacteristic`, `DeltaCharacteristicEt` | [AbsAnab] Lemma 1.3.8 (Mochizuki 2004) | `∀ α : Π_v ≃ₜ* Π_v, Δ_v.map α = Δ_v` | `Δ_X` characteristic in `Π_X` over p-adic fields |
 | 6 | `IsQCyclotomic` | Weil RH for curves; [AbsTopI] Lemma 4.5 | weights | Weil 1948 |
-| 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `PivRatPoint`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics |
-| 8 | `FISlim`, `LevelsDominated`, `TempAutExtends` | [SemiAnbd] §3 (Mochizuki 2006); [EtTh] §1 (2009) (verify the exact numbers) | as in debts.txt | tempered anabelian geometry, pre-IUT |
+| 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 **(verify)** | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics. (`PivRatPoint` moved to §3.2: elementary) |
+| 8 | `FISlim`, `TempAutExtends` | [SemiAnbd] §3 (Mochizuki 2006); [EtTh] §1 (2009) **(verify)** the exact numbers | as in debts.txt | tempered anabelian geometry, pre-IUT. (`LevelsDominated` moved to §3.2: no citation) |
 | 9 | `PreservesBase`, `PreservesFrobeniusStructure` | [FrdI] Thm 3.4 (Mochizuki, Publ. RIMS 2008) | `Frobenioid/Theoreticity.lean` | category-theoreticity of Frobenioids |
-| 10 | `hKummer`, `CuspDecompFix`, `ActCompat` | [EtTh] Prop 5.2 (iii), §3–5 | as in debts.txt | tempered Frobenioids of [EtTh] |
+| 10 | `hKummer` | [EtTh] Prop 5.2 (iii) | as in debts.txt | tempered Frobenioids of [EtTh]. (`CuspDecompFix`, `ActCompat` moved to §3.2: modelling inputs) |
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
 | 12 | `AbsTopIIICor110h` (**new**, replaces the FieldLift family, §5) | [AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) (J. Math. Sci. Univ. Tokyo 22, 2015) | `FieldLiftEtAlg D v` (existing def, `PrimeStrip/FieldLiftNF.lean:234`), stated for each `v ∈ V^non` | mono-anabelian reconstruction of `\bar{ℚ}` from `π₁(X_v)`; pre-IUT |
-| 13 | `EtThCor218`, `EtThCor219` (**new**, WP-B0) | [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) | `envD (Piv D v)` (to be constructed) satisfies discrete, cyclotomic and constant multiple rigidity (`MonoTheta/Rigidity.lean`, `ConstMult.lean` forms) | group-theoretic theta environments, pre-IUT |
-| 14 | `EtThThm16` (**new**, WP-B1) | [EtTh] Thm 1.6 (uses [SemiAnbd] Thm 6.x, [GalSect]) | tempered rigidity of the étale theta class `thetaClassTemp` under `Aut(Π^tp_v)` | pre-IUT |
+| 13 | `EtThCor218`, `EtThCor219` (**new**, WP-B0) | [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) **(verify)** | `envD (Piv D v)` (to be constructed) satisfies discrete, cyclotomic and constant multiple rigidity (`MonoTheta/Rigidity.lean`, `ConstMult.lean` forms) | group-theoretic theta environments, pre-IUT |
+| 14 | `EtThThm16` (**new**, WP-B1) | [EtTh] Thm 1.6 (uses [SemiAnbd] Thm 6.x, [GalSect]) **(verify)** | tempered rigidity of the étale theta class `thetaClassTemp` under `Aut(Π^tp_v)` | pre-IUT |
 | 15 | `AbsTopIIICor27` (**new**, WP-A2/WP-L) | [AbsTopIII] Cor 2.7 (Aut-holomorphic linear structure) | on `EllSp` (`PrimeStrip/Arc.lean`), MR10 | pre-IUT |
-| 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
-| 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) | isomorphisms of model Frobenioids from bases | pre-IUT |
+| 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
+| 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
 | 18 | GEA / formal GAGA (**new** only if MR13 work is resumed) | EGA III 5.1.4 | in formal-schemes | classical; not needed for Phase I if 7, 8 are assumed |
 
 Each of these appears in Lean as a `def … : Prop` about genuine objects, and `Phase1Hyp D` is their
@@ -182,7 +206,12 @@ transiently.
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
-| `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists |
+| `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
+| `CuspDecompFix` | modelling input (`Frobenioid/Tempered/EllTate.lean:419–425`, "T7c debt 'CuspSet = geometric cusps'", TODO(MR18)) | not an [EtTh] result: **prove** for the genuine action (MR18), or replace by an exact published statement about genuine objects |
+| `ActCompat` | modelling input (`EllB.lean:70–72`, "explicit input" for an arbitrary group `G` acting on a field `R`) | **prove** at the genuine instance (MR18) |
+| `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | elementary (`E_v(K_v)` is infinite; e.g. over the origin of `E_v/M`, TODO(MR20) in `PivBadH3.lean`): **prove**, not tempered Galois theory. It is still a conjunct of `Phase1StripHyp` until proved |
+| `LevelsDominated` | "C1: `Π^tp_Y ≤ Π^tp_{Y'_N}`" (debts.txt), a structural fact about the coverings | no exact citation found: **prove** (MR13/MR14), or give an exact published statement and move it to §3.1 |
+| `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1 |
 
 **Rule for Phase I.** A new named hypothesis is allowed only if it is a row of §3.1, i.e. it has a citation
@@ -198,7 +227,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-0** `Main.lean` skeleton: the groupoid of `D⊢`-strips, `Input`, `coricProc`, `etalePicture`, `Ind2`,
   `Pending`, `thm311_i`, the proved pieces of (ii), `Phase1StripHyp`.
 
-### Stage 1 (all start now, in parallel)
+### Stage 1 (all start now, in parallel; A1, A2, H1, S started by orchestra on 2026-12-21)
 - **WP-A1** ∥ *Mono-analytic log-shells of a `D⊢`-strip at `V^non`.*
   - The functor `DVdashStrip D ⥤ Type` that sends a strip to `∏_v I(G_v)`, with its `Ism`-action.
   - Route: `D⊢_v ≌ B(G_v)⁰` → outer class of `G_v` (`Theater/OuterHom.lean` `OrbitEquivRecon`,
@@ -211,20 +240,29 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     `ι(𝓘_{K_v})` at the tautological strip. The `Ism`-action is the natural subgroup `IsmOn` of
     permutations, from `Ism(G_v)` built from `G_v` (`IsmG`), compared with the field-side `Ism`.
     A *fixed* `IsmV` cannot act naturally, because it does not commute with `Aut(G_v)`.
-    Not done: the composite `IsmG G_v ≅ IsmV D v` as one theorem, and `LogShellV ≅ LogShellV'`.
+    Not done: the composite `IsmG G_v ≅ IsmV D v` as one theorem (both steps are proved), and
+    `LogShellV ≅ LogShellV'`.
 - **WP-A2** ∥ *Archimedean log-shells from `TM^⊢`* (`Arc.lean` `TMVdash`): the closed unit disc / radius-π
   region and its `ℤ/2`-action. About 0.5–1 k lines.
 - **WP-H1** ∥ *Object-level D-Θ^{±ell}NF-Hodge theater.*
   - `DHT D` with `D^⊚`, `D^⊚±`, the capsules of D-strips, `φ^NF_⋇ := phiNFStarEps`, `φ^Θell := phiEllCsp`,
     and the labels `labCuspCirc` (`Theater/*.lean`).
   - Isomorphisms; `DHT.ofThetaData D`.
-  - Hypotheses `hEl`, `hS`, `hDGC`, `hj` (#1–#4, #11).
+  - Hypotheses `hEl`, `hDGC` (#1–#3, #11); `hS` is derived from `hDGC` (row 4), and `hj` is a condition on
+    `D` (§3.2), not a theorem.
   - 1.5–2.5 k lines. Removes shell #9 for the D-part.
-- **WP-B0** ∥ *Genuine mono-theta environment of `Π_v`* at `v ∈ V^bad`.
+- **WP-B0** ∥ *Genuine mono-theta environment of `Π_v`* at `v ∈ V^bad`. **Continues PR #40** (MR15 Layer B),
+  do not start fresh.
+  - PR #40 adds `EtaleTheta/Env/Genuine.lean`: `monoThetaEnv`, `monoThetaEnvTemp` and the debt
+    `TempThetaAutLift` (the content of [EtTh] Cor 2.18 (ii), scoped to the class `x`). Its environment is
+    the model setting transported along an iso `P ≅ Π_X`, i.e. *true by construction*: nothing is
+    reconstructed from `P`, and the class `x` is an input. WP-B0 builds on it and must make the
+    environment depend on `Piv D v` genuinely.
   - `envD D v : MonoThetaEnv` built from `Piv D v`, i.e. from `Π^tp_Y[μ_N]` (`EtaleTheta/TemperedCovering`,
     `TemperedDouble`, `ThetaTemperedClass`).
   - Introduce `EtThCor218`, `EtThCor219` (#13) as named `Prop`s about `envD D v`.
   - 1.5–2 k lines. Removes the parameters `T`, `Θ`, `aug` of `MonoTheta/Env.lean` at the genuine instance.
+  - **May need splitting** (multi-session: #40 alone already carries a new debt, `TempThetaAutLift`).
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.
@@ -234,10 +272,15 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   gives `⊗_{t ≤ j} ⊕_v I(P_{j,t,v})`. The (Ind2)-action, the volume from `Concrete/LocalConstruct/Volume`
   `componentVol`, and the functor `Input D ⥤ Type`. 1–2 k lines.
 - **WP-H2** (after H1, S) *Θ^{±ell}NF-Hodge theater with F-strips.* `HT D` over `DHT D`; Kummer through
-  `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10. 1.5–2.5 k.
+  `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10 (and with
+  `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is
+  isomorphic to `coricProc` (§2). 1.5–2.5 k. **May need splitting** (proving Cor 5.3 (iv) at `V^bad` is
+  multi-session on its own).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
-- **WP-C** ∥ (after H1) *Global data (c).* `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
+- **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
+  data (c).* **First** settle whether `Input` must include `n,∘D^⊚` (§1, (verify)); this must be done
+  before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
   (`Reconstruction/Thm19`), `F^⊩_mod`, `Prime ≅ V`; Prop 3.7; Prop 3.10 transported from `LogLink/Global.lean`.
   1.5–2 k.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
@@ -269,7 +312,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   `shell_lint.sh --report Iut.Multiradial.Main` with no `shell`/`statement`/`baseline` entries in the closure;
   a comparator challenge file; the comparison with `thetaPilotOn` (shell #40). 0.5–1 k.
 
-**Count:** 19 packages, about 25 agent-slots including the splits. Width: 5 in stage 1, 5 in stage 2, 3 in
+**Count:** 19 packages, about 25 agent-slots including the splits (probably more: see the realism note in
+§0 item 4). Width: 5 in stage 1, 5 in stage 2, 3 in
 stage 3, 4 in stage 4. With 4 concurrent builds, the critical path is
 A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 sequential packages.
 

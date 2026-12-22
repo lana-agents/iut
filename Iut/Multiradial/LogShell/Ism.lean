@@ -44,10 +44,12 @@ On `D^⊢`-prime-strips (`v ∈ V^non`):
 * `mem_IsmOn_iff`: read through any identification `X ≌ B(G_v)⁰` (e.g. the identity at the
   tautological strip), it is exactly the action of `IsmG G_v` on `monoShell' G_v`.
 
-**Not done here.** The comparison of `IsmG G_v` with the field-theoretic
-`PrimeStrip.IsmV D v ⊆ Aut(O^{×μ}_{\bar{ℚ}_p})` and of `monoShell' G_v` with `ι(𝓘_{K_v})` (through
-`unitsBarEquiv`, `UnitsColimitGalois.lean`); the comparison of `monoShell' G` with
-`monoLogShell G` (`NonArch.lean`). The continuity condition on `Ism` is not imposed (as in
+**Comparisons (done elsewhere).** The comparison of `IsmG G_v` with the field-theoretic
+`Reconstruction.Ism` is `mem_IsmG_iff_Ism` in `Kummer.lean`, and with `PrimeStrip.IsmV D v` it is
+`mem_Ism_iff_IsmR` in `IsmCompare.lean`; that of `monoShell' G_v` with `ι(𝓘_{K_v})` is
+`image_monoShell'` / `range_kummerTaut'` in `Kummer.lean`. **Not done here.** The composite
+`IsmG G_v ≅ IsmV D v` as a single theorem (both steps are proved), and the comparison of
+`monoShell' G` with `monoLogShell G` (`NonArch.lean`). The continuity condition on `Ism` is not imposed (as in
 `PrimeStrip.Ism`), so `IsmG` is a priori larger than IUT's `Ism(G)`.
 -/
 
