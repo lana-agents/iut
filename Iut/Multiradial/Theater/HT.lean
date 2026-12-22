@@ -13,15 +13,15 @@ import Iut.Multiradial.Theater.DHT
 
 IUT I, Definition 3.6 (Θ-Hodge theaters), Definition 5.5 (i) (NF-bridges), Definition 6.11 (ii)
 (Θ^ell-bridges), Corollary 5.6 (i), Corollary 6.12 (i) (`references/iut1.txt`, l.9384–9433,
-l.10509–10614). A Θ^ell-bridge `†F_T → †D^⊚±` is a capsule of `F`-prime-strips together with a `D-Θ^ell`-bridge
-on the capsule of the *associated* `D`-prime-strips (Remark 5.2.1 (i)). An NF-bridge of Definition
-5.5 (i), `‡F_J →ψ^NF ‡F^⊚ ⇢ ‡F^⊛`, has more data: categories `F^⊚`, `F^⊛` equivalent to the global
-Frobenioids of Example 5.1 (iii), the arrow `⇢` (a morphism `D^⊚ → D^⊛` and an isomorphism
-`F^⊚ ≅ F^⊛|_{D^⊚}`) and a poly-morphism `ψ^NF` lifting the `D-NF`-bridge. `HT` records only the
-*D-part* of the NF-bridge (the capsule `†F_J` and the `D-NF`-bridge on its associated
-`D`-prime-strips); `F^⊚`, `F^⊛`, `⇢` and `ψ^NF` are missing (see "Not done here"). Isomorphisms are pairs of poly-isomorphisms of
-the capsules of `F`-prime-strips and of the global categories that induce an isomorphism of the
-associated `D`-bridges.
+l.10509–10614). A Θ^ell-bridge `†F_T → †D^⊚±` is a capsule of `F`-prime-strips together with a
+`D-Θ^ell`-bridge on the capsule of the *associated* `D`-prime-strips (Remark 5.2.1 (i)). An
+NF-bridge of Definition 5.5 (i), `‡F_J →ψ^NF ‡F^⊚ ⇢ ‡F^⊛`, has more data: categories `F^⊚`, `F^⊛`
+equivalent to the global Frobenioids of Example 5.1 (iii), the arrow `⇢` (a morphism `D^⊚ → D^⊛`
+and an isomorphism `F^⊚ ≅ F^⊛|_{D^⊚}`) and a poly-morphism `ψ^NF` lifting the `D-NF`-bridge. `HT`
+records only the *D-part* of the NF-bridge (the capsule `†F_J` and the `D-NF`-bridge on its
+associated `D`-prime-strips); `F^⊚`, `F^⊛`, `⇢` and `ψ^NF` are missing (see "Not done here").
+Isomorphisms are pairs of poly-isomorphisms of the capsules of `F`-prime-strips and of the global
+categories that induce an isomorphism of the associated `D`-bridges.
 
 ## Contents
 
@@ -41,14 +41,16 @@ associated `D`-bridges.
   IUT I, §0, i.e. with classes of equivalences (`DStrip.IsoClass`, `CatIsom`), compatible with the
   bridges; `DHT.Iso.toClass`.
 * **`HT D`**: a Θ-Hodge theater `†HT^Θ` together with the capsules `†F_T`, `†F_J` of
-  `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the Θ^ell-bridge and the D-part of the NF-bridge, i.e. the bridges of a
-  `D-Θ^{±ell}NF`-Hodge theater on the associated `D`-prime-strips (`HT.toDHT`);
+  `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the Θ^ell-bridge and the D-part of the NF-bridge, i.e. the
+  bridges of a `D-Θ^{±ell}NF`-Hodge theater on the associated `D`-prime-strips (`HT.toDHT`);
   `HT.ofThetaData D` (the same index group, global categories and model bridges as
   `DHT.ofThetaData D`).
-* **`HT.Iso h A B`** (for the NF-bridge, only its D-part): an isomorphism of the Θ-Hodge theaters, of the index groups, isomorphism
+* **`HT.Iso h A B`** (for the NF-bridge, only its D-part): an isomorphism of the Θ-Hodge
+  theaters, of the index groups, isomorphism
   classes of the `F`-prime-strips of the capsules and of the global categories, compatible with
   the bridges through the associated `D`-prime-strips (relative to `ResInputs`, as `ThetaHT.Iso`).
-* **`HT.isoToD_bijective`: IUT I, Corollary 5.6 (i) and Corollary 6.12 (i) for `HT`** (for the NF-bridge only its D-part, so not Corollary 5.6 (ii)):
+* **`HT.isoToD_bijective`: IUT I, Corollary 5.6 (i) and Corollary 6.12 (i) for `HT`**
+  (for the NF-bridge only its D-part, so not Corollary 5.6 (ii)):
   `Isom(†HT, ‡HT) → Isom(†D_>, ‡D_>) × Isom(†D-HT, ‡D-HT)` is bijective, from `ResInputs` (whose
   surjectivity part is `kummerLift`) and Corollary 5.3 (iv) for `tempSlotV`;
   `HT.isoToD_bijective_phase1`: the same with `ResInputs` from the Phase I assumption
@@ -175,10 +177,11 @@ def DHT.Iso.toClass {A B : DHT D} (f : A.Iso B) : DHT.IsoClass A B where
 
 variable (D) in
 /-- **A `Θ^{±ell}NF`-Hodge theater at the level of objects, with `F`-prime-strips** (IUT I,
-Definitions 3.6, 6.11 (ii), 6.13 (i), and 5.5 (i) for the D-part of the NF-bridge only; see the module docstring for what is not recorded
-yet): a Θ-Hodge theater, an `F_ℓ^±`-group `T`, the capsules `†F_T`, `†F_J` of `F`-prime-strips, a
-`†D^⊚` and a `†D^⊚±`, and the Θ^ell-bridge and the D-part of the NF-bridge: `D-Θ^ell`- and `D-NF`-bridges on the
-associated capsules of `D`-prime-strips (defining conditions as in `DHT`). -/
+Definitions 3.6, 6.11 (ii), 6.13 (i), and 5.5 (i) for the D-part of the NF-bridge only; see the
+module docstring for what is not recorded yet): a Θ-Hodge theater, an `F_ℓ^±`-group `T`, the
+capsules `†F_T`, `†F_J` of `F`-prime-strips, a `†D^⊚` and a `†D^⊚±`, and the Θ^ell-bridge and the
+D-part of the NF-bridge: `D-Θ^ell`- and `D-NF`-bridges on the associated capsules of
+`D`-prime-strips (defining conditions as in `DHT`). -/
 structure HT : Type 1 where
   /-- The Θ-Hodge theater `†HT^Θ` (with the genuine tempered Frobenioids at `V^bad`). -/
   theta : ThetaHT D (tempSlotV D)
@@ -239,7 +242,8 @@ def ofThetaData : HT D where
     fun _ _ => (PolyMor.pull_refl _).symm⟩
 
 /-- **An isomorphism of `Θ^{±ell}NF`-Hodge theaters** (IUT I, Remark 3.6.2, Definitions 6.11 (ii)
-and, for the D-part only, 5.5 (i); classes in the sense of §0): an isomorphism of the Θ-Hodge theaters, an isomorphism
+and, for the D-part only, 5.5 (i); classes in the sense of §0): an isomorphism of the Θ-Hodge
+theaters, an isomorphism
 of the index groups, isomorphisms of the `F`-prime-strips of both capsules along it and of the
 global categories, inducing an isomorphism of the associated `D`-bridges. Relative to the inputs
 `h` of `ThetaHT.Iso`. -/
@@ -282,7 +286,8 @@ def Iso.toD {A B : HT D} (x : A.Iso h B) : A.theta.toD.IsoClass B.theta.toD × D
     A.toDHT B.toDHT :=
   (x.theta.toD, x.toDHT)
 
-/-- **IUT I, Corollary 5.6 (i) and Corollary 6.12 (i)** (D-part of the NF-bridge only) for object-level
+/-- **IUT I, Corollary 5.6 (i) and Corollary 6.12 (i)** (D-part of the NF-bridge only) for
+object-level
 `Θ^{±ell}NF`-Hodge theaters (without the `Θ`- and `Θ^±`-bridges, see the module docstring): the
 map from isomorphisms of `HT`s to isomorphisms of the associated `D`-prime-strip `†D_>` and of the
 associated `D-Θ^{±ell}NF`-Hodge theaters is bijective. Inputs: `ResInputs` at `V^non` (`h`; they
