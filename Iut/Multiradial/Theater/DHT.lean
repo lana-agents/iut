@@ -37,10 +37,11 @@ genuine poly-morphisms of Galois categories (`GalMor`, IUT I, §0) between the c
   (`phiNFStarEps`, `phiEllT`; transport `PolyMor.pull`, `Theater/Pull.lean`) to the given one. The
   model component used for `j ∈ J` is the one of `nonzeroAbsEquiv j ∈ F_ℓ^⋇`, for `t ∈ T` the one
   of the chart value of `t` (one chart of the `{±1}`-orbit of charts of `T`);
-* **isomorphisms** `DHT.Iso`: an isomorphism of `F_ℓ^±`-groups `T ≅ T'`, isomorphisms of the
+* **isomorphisms** `DHT.Iso` (`refl`, `trans`, `symm`): an isomorphism of `F_ℓ^±`-groups
+  `T ≅ T'`, isomorphisms of the
   `D`-prime-strips of both capsules along it (on `J = |T| ∖ {0}` the induced map is the identity),
   equivalences `†D^⊚ ≌ ‡D^⊚`, `†D^⊚± ≌ ‡D^⊚±`, **compatible with both bridges** (the bridges of
-  the source are the transports of those of the target); identities and composites;
+  the source are the transports of those of the target);
 * **`DHT.ofThetaData D`**, the theater built from `D` (Examples 4.3, 4.4, 6.2, 6.3): `T` is the
   `F_ℓ^±`-torsor of the cusps of `X̲_K` (`labCuspPmCirc`, `LabCusp^±(D^⊚±)`, computed from the
   orbicurve), the strips are the tautological `D`-prime-strips, the global categories are
@@ -209,6 +210,40 @@ def Iso.trans {A B C : DHT D} (f : A.Iso B) (g : B.Iso C) : A.Iso C where
   compat_Ell t v := (f.compat_Ell t v).trans
     ((congrArg (fun P => PolyMor.pull ((f.DT t).1 v) f.DcircPm P) (g.compat_Ell (f.σ.1 t) v)).trans
       (PolyMor.pull_pull _ _ _ _ _))
+
+/-- Isomorphism of capsule members along an equality of indices. -/
+def castIso {X : Type} (P : X → DStrip D) {a b : X} (h : a = b) : (P a).Iso (P b) :=
+  h ▸ DStrip.Iso.refl (P a)
+
+/-- The capsule part of the inverse isomorphism. -/
+def Iso.symmDT {A B : DHT D} (f : A.Iso B) (s : B.T.carrier) :
+    (B.DT s).Iso (A.DT (f.σ.symm.1 s)) :=
+  (castIso B.DT (f.σ.1.toEquiv.apply_symm_apply s).symm).trans (f.DT (f.σ.symm.1 s)).symm
+
+lemma Iso.compat_symm_Ell {A B : DHT D} (f : A.Iso B) (t : A.T.carrier) (s : B.T.carrier)
+    (h : f.σ.1 t = s) (v : Vnon D) :
+    B.phiEll s v = (A.phiEll t v).pull (((castIso B.DT h.symm).trans (f.DT t).symm).1 v)
+      f.DcircPm.symm := by
+  subst h
+  rw [f.compat_Ell t v, PolyMor.pull_pull]
+  refine (PolyMor.pull_refl _).symm.trans (PolyMor.pull_congr ?_ ?_ _)
+  · exact (Functor.associator _ _ _ ≪≫ Functor.leftUnitor _ ≪≫ ((f.DT t).1 v).counitIso).symm
+  · exact f.DcircPm.counitIso.symm
+
+/-- The inverse isomorphism. -/
+def Iso.symm {A B : DHT D} (f : A.Iso B) : B.Iso A where
+  σ := f.σ.symm
+  DT := f.symmDT
+  DJ j := (f.DJ j).symm
+  Dcirc := f.Dcirc.symm
+  DcircPm := f.DcircPm.symm
+  compat_NF j v := by
+    rw [f.compat_NF j v, PolyMor.pull_pull]
+    refine (PolyMor.pull_refl _).symm.trans (PolyMor.pull_congr ?_ ?_ _)
+    · exact ((f.DJ j).1 v).counitIso.symm
+    · exact f.Dcirc.counitIso.symm
+  compat_Ell s v :=
+    f.compat_symm_Ell (f.σ.symm.1 s) s (f.σ.1.toEquiv.apply_symm_apply s) v
 
 variable (D)
 
