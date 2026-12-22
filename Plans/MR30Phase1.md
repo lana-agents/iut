@@ -124,6 +124,26 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
   pairs `(Prc(n,∘D⊢_T), n,∘D^⊚)`? If so, `Input` becomes `Procession … × DCircCat D` with the product
   groupoid (`DCircCat` is genuine, `Theater/Global.lean`), and the change is mechanical. **Owner: WP-C**,
   which must settle this question (and change `Input` in `Main.lean` if needed) before WP-RAW starts.
+
+  **Settled by WP-C (2026-12-22, PR #47): `Input` stays `Prc(n,∘D⊢_T)`; no change to `Main.lean`.**
+  - *The text* (IUT III pp. 153–155, read from the PDF): Thm 3.11 (i) says "`n,∘R^LGP` may be constructed
+    via an algorithm in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)` that is functorial with
+    respect to isomorphisms of processions". The data (c) are *written* as functions of the D-Hodge
+    theater, `M̄^⊛_MOD(n,∘HT^{D-Θ±ellNF})_j ⊆ I^ℚ(S±_{j+1};n,∘D⊢_{V_ℚ})`, through Prop 3.10 (i).
+  - *Why the procession is enough.*
+    - The text: (c) is a datum of the algorithm on `Prc(n,∘D⊢_T)`, and Thm 3.11 (i) places the whole
+      algorithm "in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)`". That text suffices; it
+      does not ask for `n,∘D^⊚` as a separate input. (The compatibilities `Mmod.proj_map` and
+      `MMOD_eq_MMOD` of `Global/Mod.lean`, `Global/NumberField.lean` hold *by construction*, since the
+      datum is the model's invariant set with trivial `N`-action. They are not evidence for the
+      coricity of `F_mod` and are not used in this argument.)
+    - The only dependence on `P` is the position of the field inside `∏_v I^ℚ(P_v)`. Read through
+      identifications `P_v ≌ B(G_v)⁰` (the contracted product of WP-A1), it is defined up to
+      `Aut(G_v)`. That indeterminacy is absorbed by (Ind2) (`Ism`), which is the sense in which
+      Mochizuki's algorithm runs "in `Prc`".
+  - *If a reviewer still wants `n,∘D^⊚` in the input:* `DCircCat D` is now a groupoid
+    (`Global/DCirc.lean`), so `Input := Procession … × DCircCat D` with Mathlib's `groupoidProd`, and
+    `coricProc n := (⟨…⟩, DCircCat.ofThetaData D)`. This is a 5-line change to `Main.lean`.
 - Is the coric region of (a) at `V^arc` the closed unit ball / disc of radius π (`Thm311LGP.arcUpperSemi`,
   `arcSurj`)?
 
@@ -329,6 +349,33 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
   (`Reconstruction/Thm19`), `F^⊩_mod`, `Prime ≅ V`; Prop 3.7; Prop 3.10 transported from `LogLink/Global.lean`.
   1.5–2 k.
+  - **Status (WP-C, PR #47, branch `wp-c-global-data`):** partly done (without WP-H1). The
+  deliverables "via `recFunctionField`", `F^⊩_mod` and `Prime ≅ V` on an abstract `D^⊚` are **open**;
+  they are the follow-up package **WP-C2** (§4). Files in
+    `Iut/Multiradial/Global/`:
+    - `DCirc.lean`: the groupoid of `D^⊚`s.
+    - `Contracted.lean`: `HShell`, a contracted product over a group `N` acting through `N →* Aut(G)`.
+    - `Mod.lean`: `M^⊛_mod(†D^⊚)` (IUT I Ex 5.1 (i), (iii)) as a functor `DCircCat D ⥤ Type`. It is
+      the `π₁(C_{F_mod})`-invariants of `F̄^×`, read through `†D^⊚ ≌ B(π₁(C̲_K))⁰` over
+      `N(π₁(C̲_K))`. `Mmod.proj_map` holds by construction (model invariant set, trivial `N`-action); it is not a
+      proof of the coricity of IUT I Ex 5.1 (v) / Thm 3.11 (iii)(d) for the reconstructed `F_mod`.
+      `≅ F_mod^×` holds under `hEl`, `hDGC`, `hS`, `hj`.
+    - `NumberField.lean`: `M^⊛_MOD(†D^⊚) ⊆ ∏_{V^non} K_v` (the same set for every `A`, by construction; not a proof
+      of Prop 3.10 (i)); Prop 3.10 (ii)
+      for it (transported from `LogLink/Global.lean`); Prop 3.7 (i) `F^⊛_mod ≌ F^⊛_MOD` over `†D^⊛`.
+    - The `Input` question is answered in §1: no change.
+    - **Not done:**
+      - the reconstruction algorithms are not applied to an abstract `π₁` (transport of structure,
+        as in WP-A1);
+      - `F^⊩_mod`, `Prime ≅ V` and `F^⊛_MOD` are not yet read on an abstract `D^⊚` (the model versions
+        exist: `FRlfGlobal.ofGlobalFrobenioid`, `FRlfGlobal.prime`, `TorsorFrob`);
+      - the `V^arc` components of `M_MOD`;
+      - the embedding of `M_MOD` into `∏ I^ℚ(P_v)`, which belongs to WP-A3/RAW.
+- **WP-C2** (same dependencies as WP-C) *Global data (c), reconstruction on an abstract `D^⊚`.* The
+  open part of WP-C: `M_mod`, `M_MOD` from an abstract `n,∘D^⊚` via `recFunctionField`
+  (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
+  the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
+  reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
@@ -340,7 +387,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
-- **WP-RAW** (after A3, B2, C) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
+- **WP-RAW** (after A3, B2, C, C2) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
   `run`, `alg`, `reg`. **`Pending` is deleted** and `thm311_i` holds for the real output. 0.5–1 k.
   **← From here the real 3.11 (i) is stated over genuine objects.**
 
@@ -388,7 +435,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
 
 ## 6. What blocks the full statement now (precisely)
 
-1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C → WP-RAW.
+1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C, C2 → WP-RAW.
 2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K). The *types* of `kumRegion` etc. depend on
    WP-RAW's raw-output type. Writing them now would mean inventing an abstract interface (a new shell), so
    the skeleton does not do it.

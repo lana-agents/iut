@@ -454,6 +454,10 @@ import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
+import Iut.Multiradial.Global.Contracted
+import Iut.Multiradial.Global.DCirc
+import Iut.Multiradial.Global.Mod
+import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.LogLink.Arc
 import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
