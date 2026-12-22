@@ -21,7 +21,8 @@ model orbicurve `X = (E, ℓ, M, ±)` is
   `X_M → X` is the one attached to the graph quotient;
 * a **theta-root model** (*Étale Theta*, Definition 2.5(i), with Definition 2.1): `X̲` is of
   type `(1, ℓ-tors)` (Definition 2.1: `ℓ` prime, no `±`, `M ⊆ E(k)[ℓ]` of order `ℓ`; the record
-  model additionally requires `|E(k)[ℓ]| = ℓ²`, see below; `Orbicurve.IsTypeOneEllTors`) and the cyclic quotient `E(k)[ℓ] ↠ E(k)[ℓ]/M ≅ ℤ/ℓℤ`
+  model additionally requires `|E(k)[ℓ]| = ℓ²`, see below; `Orbicurve.IsTypeOneEllTors`) and
+  the cyclic quotient `E(k)[ℓ] ↠ E(k)[ℓ]/M ≅ ℤ/ℓℤ`
   defining the cover `X̲ → X` is the graph quotient of the Tate curve modulo `ℓ`, i.e. `M` is
   the graph line `μ_ℓ`; equivalently (`isThetaRootModel_iff_resid_ker`), `M` is the kernel of the
   graph character `E(k)[ℓ] → ℤ/ℓℤ`, `[u] ↦ n mod ℓ` for `u^ℓ = q^n`
@@ -65,8 +66,9 @@ open scoped Classical in
 record model: `X̲` is of type `(1, ℓ-tors)` and its cyclic quotient `E(k)[ℓ]/M ≅ ℤ/ℓℤ` is the
 graph quotient of the Tate structure modulo `ℓ` (`M` is the graph line `μ_ℓ`). The record model
 also requires the full `ℓ`-torsion to be rational (`|E(k)[ℓ]| = ℓ²`), which is stronger than
-Definition 2.1 (only the cusps of `X̲` are rational there); it holds for `K = F(E[ℓ])`. See the module
-docstring for what is not yet genuine (the tempered graph quotient, MR13/MR14). -/
+Definition 2.1 (only the cusps of `X̲` are rational there); it holds for
+`K = F(E[ℓ])`. See the module docstring for what is not yet genuine (the tempered graph
+quotient, MR13/MR14). -/
 def IsThetaRootModel (ℓ : ℕ) (X : Orbicurve k) (S : TateStructure X.E) : Prop :=
   IsTypeOneEllTors ℓ X ∧ X.M = S.graphLine ℓ
 
