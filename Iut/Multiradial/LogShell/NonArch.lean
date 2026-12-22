@@ -49,7 +49,8 @@ action of `Aut(G_v)` on `𝓘(G_v)` in general, so it cannot act naturally on th
 strips through a fixed identification. The natural action is by `Ism(†D^⊢_v)`, built from `G_v`
 alone: `LogShell/Ism.lean` (`IsmOn`, on the log-shell `LogShellV'` inside `k∼`). It is identified
 with `IsmV` at the tautological strip in two steps, `mem_IsmG_iff_Ism` (`LogShell/Kummer.lean`) and
-`mem_Ism_iff_IsmR` (`LogShell/IsmCompare.lean`); the composite single theorem is not stated. The comparison of `LogShellV`
+`mem_Ism_iff_IsmR` (`LogShell/IsmCompare.lean`); the composite single theorem is not stated.
+The comparison of `LogShellV`
 (inside `𝒪^×(G) ⊗ ℚ`) with `LogShellV'` (inside `ℚ ⊗ O^{×μ}(G)`) is not formalised. Both are
 identified with `ι(𝓘_{K_v})` at the tautological strip (`range_kummerTaut`,
 `range_kummerTaut'`). `V^arc` is WP-A2.

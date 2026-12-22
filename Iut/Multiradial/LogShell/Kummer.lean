@@ -31,7 +31,8 @@ field-theoretic objects of `PrimeStrip/Mu.lean`, `PrimeStrip/Kummer.lean` and
 **Comparison with `IsmV`.** The comparison of `Iut.Reconstruction.Ism p \bar{ℚ}_p L_v` with
 `PrimeStrip.IsmV D v` (the same definition on `O^{×μ}_{\bar{ℚ}_p}` of `PrimeStrip/Mu.lean`, with
 lattices indexed by open subgroups; `LogLink.oxMuEquiv`) is `mem_Ism_iff_IsmR` in `IsmCompare.lean`.
-**Not done here.** Only the composite single theorem identifying the (Ind2)-group of `Main.lean` with
+**Not done here.** Only the composite single theorem identifying the (Ind2)-group of
+`Main.lean` with
 `IsmOn` at the tautological strip (combining `mem_IsmG_iff_Ism` and `mem_Ism_iff_IsmR`).
 -/
 

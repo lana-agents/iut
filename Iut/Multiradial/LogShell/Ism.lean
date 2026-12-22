@@ -49,7 +49,8 @@ On `D^⊢`-prime-strips (`v ∈ V^non`):
 `mem_Ism_iff_IsmR` in `IsmCompare.lean`; that of `monoShell' G_v` with `ι(𝓘_{K_v})` is
 `image_monoShell'` / `range_kummerTaut'` in `Kummer.lean`. **Not done here.** The composite
 `IsmG G_v ≅ IsmV D v` as a single theorem (both steps are proved), and the comparison of
-`monoShell' G` with `monoLogShell G` (`NonArch.lean`). The continuity condition on `Ism` is not imposed (as in
+`monoShell' G` with `monoLogShell G` (`NonArch.lean`).
+The continuity condition on `Ism` is not imposed (as in
 `PrimeStrip.Ism`), so `IsmG` is a priori larger than IUT's `Ism(G)`.
 -/
 
