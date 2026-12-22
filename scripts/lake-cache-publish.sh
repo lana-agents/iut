@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Publishes the output of scripts/lake-cache-pack.sh as the GitHub release `lake-cache-<key>`
+# (run by CI after a successful build of main): `scripts/lake-cache-publish.sh [--dry-run] OUTDIR`.
+#
+# Needs `gh` with GH_TOKEN (contents: write) and GH_REPO. The assets of an existing release
+# with the same key are replaced (the parts first, the manifest last, then assets that are no
+# longer listed are deleted). Of the releases `lake-cache-*` with other keys only the
+# LAKE_CACHE_KEEP_OTHER (default 2) most recently created are kept. With --dry-run, only
+# prints what it would do (needs read access only).
+set -euo pipefail
+
+dry=false
+if [ "${1:-}" = --dry-run ]; then dry=true; shift; fi
+out="${1:?usage: scripts/lake-cache-publish.sh [--dry-run] OUTDIR}"
+keep_other="${LAKE_CACHE_KEEP_OTHER:-2}"
+
+key="$(sed -n 's/^key //p' "$out/lake-cache-manifest.txt")"
+commit="$(sed -n 's/^commit //p' "$out/lake-cache-manifest.txt")"
+tag="lake-cache-$key"
+mapfile -t parts < <(sed -n 's/^part \([^ ]*\) .*/\1/p' "$out/lake-cache-manifest.txt")
+[ "${#parts[@]}" -gt 0 ] || { echo "lake-cache-publish: no parts in the manifest" >&2; exit 1; }
+
+run() {
+  echo "+ $*"
+  if ! $dry; then "$@"; fi
+}
+
+notes="Prebuilt lake build outputs of iut and its non-Mathlib dependencies, for the
+lake-manifest.json/lean-toolchain with key \`$key\`, built from $commit.
+Use \`scripts/fetch-lake-cache.sh\`; this release is replaced by CI on later builds of main."
+
+if gh release view "$tag" >/dev/null 2>&1; then
+  run gh release edit "$tag" --notes "$notes"
+else
+  run gh release create "$tag" --target "$commit" --prerelease --latest=false \
+    --title "lake build cache $key" --notes "$notes"
+fi
+run gh release upload "$tag" --clobber "${parts[@]/#/$out/}"
+run gh release upload "$tag" --clobber "$out/lake-cache-manifest.txt"
+
+if gh release view "$tag" >/dev/null 2>&1; then
+  gh release view "$tag" --json assets --jq '.assets[].name' | while read -r asset; do
+    if [ ! -e "$out/$asset" ]; then
+      run gh release delete-asset "$tag" "$asset" --yes
+    fi
+  done
+fi
+
+gh release list --limit 200 --json tagName,createdAt \
+    --jq '[.[] | select(.tagName | startswith("lake-cache-"))] | sort_by(.createdAt) | reverse | .[].tagName' \
+  | { grep -vxF "$tag" || true; } \
+  | tail -n "+$((keep_other + 1))" \
+  | while read -r old; do
+      run gh release delete "$old" --yes --cleanup-tag
+    done
