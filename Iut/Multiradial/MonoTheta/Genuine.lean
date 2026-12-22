@@ -355,7 +355,7 @@ theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hLgen : Subgroup.closure {c | c ∈ thetaLV hv ∧ ∃ a b, augTemp D v a = 1 ∧
       b ∈ piYTemp hv ∧ augTemp D v b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKV hv = thetaLV hv)
     (hx13 : ∀ k (hk : k ∈ piYddTemp hv), k ∈ thetaKV hv → repCocycle x ⟨k, hk⟩ = 1) :
-    EtThCor219Cyc hv N x := fun M f _ _ _ hLs hKs hDs t m =>
+    EtThCor219Cyc hv N x := fun _ f _ _ _ hLs hKs hDs t m =>
   cyclotomicRigidity_env (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
     (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x) hPY hG hsurj
     (thetaLV hv) (thetaKV hv) (thetaKV_le_thetaLV hv) inf_le_left
