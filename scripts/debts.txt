@@ -20,7 +20,7 @@ PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	11	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
 TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
-DeltaCharacteristic	42	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	41	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	51	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))

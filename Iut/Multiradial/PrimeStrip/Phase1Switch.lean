@@ -132,6 +132,15 @@ theorem tauLift_of_absTopIIICor110h (hv : v ∉ D.VBad) (h : AbsTopIIICor110h D 
 
 /-! ### [AbsAnab] Lemma 1.3.8 for `Π_v` from the profinite statement -/
 
+/-- `Π_v` and `Π_v → G_v` at `v ∈ V^bad`: the tempered `π₁^{tp}(X̲_v)` with `piTempToGX`. -/
+lemma piData_of_mem (hv : v ∈ D.VBad) :
+    letI := padicAlg D v
+    haveI := isAlgebraic_padicAlg D v
+    piData D v = ⟨⟨(Xv D v).temperedPi1⟩, piTempToGX (Xv D v) (pv D v),
+      continuous_piTempToGX (Xv D v) (pv D v)⟩ := by
+  unfold piData
+  exact if_pos hv
+
 /-- **`DeltaCharacteristic D v` from `DeltaCharacteristicEt D v`** at every `v`: at `v ∉ V^bad`
 `Π_v = π₁(X̲_v)` and `ker(Π_v → G_v) = ker piConstX`; at `v ∈ V^bad` the map `Π_v → G_v` is
 `π₁^{tp}(X̲_v) → π₁(X̲_v) → G_v`, and the automorphisms of `π₁^{tp}(X̲_v)` extend along
@@ -147,9 +156,10 @@ theorem deltaCharacteristic_of_deltaCharacteristicEt
       ((h α q).trans (piToGX_eq_one_iff (pv D v) (Xv D v) q).symm)
   by_cases hv : v ∈ D.VBad
   · have key := map_ker_comp_eq (piToGX (Xv D v) (pv D v)) (Xv D v).tempToEtale hφ (hext hv)
-    unfold DeltaCharacteristic deltaV piToG Piv piData
-    rw [if_pos hv]
-    exact key
+    exact map_ker_eq_of_piData_eq D v
+      ⟨⟨(Xv D v).temperedPi1⟩, piTempToGX (Xv D v) (pv D v),
+        continuous_piTempToGX (Xv D v) (pv D v)⟩
+      (piData D v) (piData_of_mem D v hv).symm key
   · exact map_ker_eq_of_piData_eq D v
       ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v), continuous_piToGX (Xv D v) (pv D v)⟩
       (piData D v) (piData_of_not_mem D v hv).symm (map_ker_eq_of_iff _ hφ)
