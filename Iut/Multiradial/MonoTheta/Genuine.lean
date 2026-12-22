@@ -19,13 +19,17 @@ the abstract Tate curve along a *chosen* isomorphism. This file builds the theta
 genuine `Π_v` of the initial Θ-data `D`** (`PrimeStrip.Piv D v`), with no parameter except the
 level `N` and the theta class (see "What is still an input" below):
 
-| [EtTh] | here | from |
-|---|---|---|
-| `Π^tp_X̲ ↠ G_K` | `augV hv : Π_v →* G_{K_v}` | `PrimeStrip.pivEquivTemp` (the canonical identification of `Π_v` with its Galois presentation `TempPiv D v`) and tfg's `Π^tp → Π → G_k` (`augT`) |
-| `μ_N` with `G_K`-action | `Mu N Ω`, `psiMu N` | the roots of unity of `Ω ⊇ K_v`, cyclotomic character |
-| Kummer cocycles of `K^×` | `contCocycles (psiMu N)` | all continuous cocycles (= the Kummer cocycles, `Env/ThetaSystem.lean`) |
-| `Π^tp_Y̲ ⊆ Π^tp_X̲` | `piYV hv = Ker χ_v` | the graph character `χ_v` of the Tate model of `X̲_v` (`PrimeStrip.chiTemp`) |
-| `Π^tp_Ÿ̲ ⊆ Π^tp_Y̲` | `piYddV hv = Ker (χ_v, ε_v)` | `ε_v` = the character of the double cover `√(x − e)` (`PrimeStrip.epsTemp`) |
+* `Π^tp_X̲ ↠ G_K`: `augV hv : Π_v →* G_{K_v}`, from `PrimeStrip.pivEquivTemp` (the canonical
+  identification of `Π_v` with its Galois presentation `TempPiv D v`) and tfg's
+  `Π^tp → Π → G_k` (`augT`);
+* `μ_N` with its `G_K`-action: `Mu N Ω`, `psiMu N` (the roots of unity of `Ω ⊇ K_v`, the
+  cyclotomic character);
+* the Kummer cocycles of `K^×`: `contCocycles (psiMu N)`, all continuous cocycles (these are the
+  Kummer cocycles, `Env/ThetaSystem.lean`);
+* `Π^tp_Y̲ ⊆ Π^tp_X̲`: `piYV hv = Ker χ_v`, `χ_v` the graph character of the Tate model of `X̲_v`
+  (`PrimeStrip.chiTemp`);
+* `Π^tp_Ÿ̲ ⊆ Π^tp_Y̲`: `piYddV hv = Ker (χ_v, ε_v)`, `ε_v` the character of the double cover
+  `√(x − e)` (`PrimeStrip.epsTemp`).
 
 All of these are computed from `D` and `v` alone (through `D.localData.tateX v hv` and the choices
 made once and for all in `PrimeStrip/PivTate.lean`). The side conditions of the model environment
@@ -73,7 +77,7 @@ Cor. 2.19(ii) (discrete rigidity of the projective system over `N`) needs the co
 classes `(x_N)_N` of WP-B0b and is stated there.
 -/
 
-open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold
+open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold KummerTheory KummerTheory.Curve
 
 noncomputable section
 
@@ -83,10 +87,18 @@ open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip NumberField
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
-local notation "Ωv" => Iut.Anabelian.Genuine.Ω (Xv D v).E
-local notation "Ov" => canonicalValuationSubring (Kv D v)
-local notation "GKv" => KummerTheory.Curve.Gk (Kv D v) Ωv
-local notation "augTv" => augT (DGv D v) Ov (Vv D v) (Vv_comap D v)
+variable (D v) in
+/-- The algebraically closed field `Ω` of the Galois presentation of `Π_v`. -/
+abbrev OmV : Type := Iut.Anabelian.Genuine.Ω (Xv D v).E
+
+variable (D v) in
+/-- `G_{K_v}` in the Galois presentation of `Π_v` (`Gal(k̄/K_v)`, `k̄ ⊆ Ω`). -/
+abbrev GKV : Type := Gk (Kv D v) (OmV D v)
+
+variable (D v) in
+/-- **The augmentation `Π_v → G_{K_v}`** (Galois presentation, tfg's `Π^tp → Π → G_k`). -/
+abbrev augTemp : TempPiv D v →* GKV D v :=
+  augT (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
 
 /-! ### The genuine theta setting -/
 
@@ -107,17 +119,15 @@ lemma piYddTemp_le : piYddTemp hv ≤ piYTemp hv := fun g hg => by
   rw [MonoidHom.prod_apply, Prod.mk_eq_one] at h
   exact h.1
 
-/-- **The augmentation `Π_v → G_{K_v}`** (Galois presentation). -/
-abbrev augTemp : TempPiv D v →* GKv := augTv
-
 /-- **The augmentation `Π_v → G_{K_v}`** on the genuine `Π_v`. -/
-def augV : (Piv D v).carrier →* GKv :=
-  (augTemp (D := D)).comp (pivEquivTemp D v hv).toMulEquiv.toMonoidHom
+def augV : (Piv D v).carrier →* GKV D v :=
+  (augTemp D v).comp (pivEquivTemp D v hv).toMulEquiv.toMonoidHom
 
 /-- **`Π^tp_Y̲ ⊆ Π_v`** on the genuine `Π_v`. -/
 abbrev piYV : Subgroup (Piv D v).carrier := pullSub (pivEquivTemp D v hv) (piYTemp hv)
 
-/-- **`Π^tp_Ÿ̲ ⊆ Π_v`** on the genuine `Π_v`: the kernel of `ψ_v = (χ_v, ε_v)` (`PrimeStrip.psiV`). -/
+/-- **`Π^tp_Ÿ̲ ⊆ Π_v`** on the genuine `Π_v`: the kernel of `ψ_v = (χ_v, ε_v)`
+(`PrimeStrip.psiV`). -/
 abbrev piYddV : Subgroup (Piv D v).carrier := pullSub (pivEquivTemp D v hv) (piYddTemp hv)
 
 lemma piYddV_eq_ker_psiV : piYddV hv = (psiV hv).ker := rfl
@@ -125,21 +135,22 @@ lemma piYddV_eq_ker_psiV : piYddV hv = (psiV hv).ker := rfl
 variable (N : ℕ) [NeZero N]
 
 lemma isOpen_ker_actTemp :
-    IsOpen ((act (augTemp (D := D) (v := v)) (psiMu (k := Kv D v) (Ω := Ωv) N)).ker :
+    IsOpen ((act (augTemp D v) (psiMu (k := Kv D v) (Ω := (OmV D v)) N)).ker :
       Set (TempPiv D v)) :=
-  isOpen_ker_act_augT (DGv D v) Ov (Vv D v) (Vv_comap D v) N
+  isOpen_ker_act_augT (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) N
 
 /-- The action of `Π_v` on `μ_N` through `augV` has open kernel. -/
 lemma isOpen_ker_actV :
-    IsOpen ((act (augV hv) (psiMu (k := Kv D v) (Ω := Ωv) N)).ker : Set (Piv D v).carrier) :=
-  isOpen_ker_pull augTemp (psiMu N) (isOpen_ker_actTemp N) (pivEquivTemp D v hv)
+    IsOpen ((act (augV hv) (psiMu (k := Kv D v) (Ω := (OmV D v)) N)).ker : Set (Piv D v).carrier) :=
+  isOpen_ker_pull (augTemp D v) (psiMu N) (isOpen_ker_actTemp N) (pivEquivTemp D v hv)
 
 /-- A representative cocycle of a class on `Π^tp_Ÿ̲` is a cocycle for the action through the
 augmentation. -/
-lemma isCocycle_repV (x : ContH1 (piYddTemp hv) (Mu N Ωv)) :
-    IsCocycle (actDD (augTemp (D := D)) (psiMu N) (piYddTemp hv)) (repCocycle x) :=
-  isCocycle_repCocycle (actDD augTemp (psiMu N) (piYddTemp hv))
-    (fun g m => act_augT_psiMu (DGv D v) Ov (Vv D v) (Vv_comap D v) N (g : TempPiv D v) m) x
+lemma isCocycle_repV (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) :
+    IsCocycle (actDD (augTemp D v) (psiMu N) (piYddTemp hv)) (repCocycle x) :=
+  isCocycle_repCocycle (actDD (augTemp D v) (psiMu N) (piYddTemp hv))
+    (fun g m => act_augT_psiMu (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
+      (Vv_comap D v) N (g : TempPiv D v) m) x
 
 end Setting
 
@@ -154,14 +165,14 @@ Def. 2.13(ii); IUT II, Prop. 1.1): `Π^tp_Y̲[μ_N]`, the subgroup `D_Y̲` gener
 `Π_v`-conjugation and the Kummer twists of all continuous cocycles of `G_{K_v}`, and the
 `μ_N`-conjugacy class of the theta section `s^alg − x`, for the genuine theta setting of `Π_v`.
 The class `x ∈ H¹(Π^tp_Ÿ̲, μ_N)` is the only input (intended: the theta class mod `N`; WP-B0b). -/
-def envDTemp (x : ContH1 (piYddTemp hv) (Mu N Ωv)) : MonoThetaEnv.{0} :=
-  modelEnv augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
+def envDTemp (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : MonoThetaEnv.{0} :=
+  modelEnv (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
     (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x)
 
 /-- **`envDTemp` is `MonoTheta/Env.lean`'s `envD` at the genuine setting**: the parameters `G`,
 `aug`, `ψ`, `Kum`, `PY`, `PYdd` of `envD` are determined by `D` and `v`. -/
-theorem envDTemp_eq_envD (x : ContH1 (piYddTemp hv) (Mu N Ωv)) :
-    envDTemp hv N x = Frobenioid.TemperedFrobenioidData.envD (TempPiv D v) augTemp (psiMu N)
+theorem envDTemp_eq_envD (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) :
+    envDTemp hv N x = Frobenioid.TemperedFrobenioidData.envD (TempPiv D v) (augTemp D v) (psiMu N)
       (contCocycles (psiMu N)) (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _)
       (piYddTemp_le hv) (isCocycle_repV hv N x) :=
   rfl
@@ -174,18 +185,18 @@ transported to `Π_v = PrimeStrip.Piv D v` along the canonical identification
 cyclotome and the Kummer cocycles are those of `Π_v` (`augV`, `piYV`, `piYddV`).
 
 **Still an input:** the class `x` (intended: the theta class mod `N`, constructed in WP-B0b). -/
-def envD (x : ContH1 (piYddTemp hv) (Mu N Ωv)) : MonoThetaEnv.{0} :=
-  envOf augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
+def envD (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : MonoThetaEnv.{0} :=
+  envOf (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
     (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x) (pivEquivTemp D v hv)
 
 /-- `envD ≅ envDTemp`, along `pivEquivTemp`. -/
-def envDIso (x : ContH1 (piYddTemp hv) (Mu N Ωv)) :
+def envDIso (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) :
     MonoThetaEnv.Iso (envD hv N x) (envDTemp hv N x) :=
-  envOfIso augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
+  envOfIso (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
     (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x) (pivEquivTemp D v hv)
 
 /-- The augmentation of `envD` is `augV`. -/
-lemma pullAug_eq_augV : pullAug (augTemp (D := D) (v := v)) (pivEquivTemp D v hv) = augV hv := rfl
+lemma pullAug_eq_augV : pullAug (augTemp D v) (pivEquivTemp D v hv) = augV hv := rfl
 
 end Env
 
@@ -196,6 +207,7 @@ section Transport
 variable {P P₀ : Type*} [Group P] [Group P₀] [TopologicalSpace P] [TopologicalSpace P₀]
   [IsTopologicalGroup P] [IsTopologicalGroup P₀]
 
+omit [IsTopologicalGroup P] [IsTopologicalGroup P₀] in
 lemma map_transportSub_eq (S₀ : Subgroup P₀) (e : P ≃ₜ* P₀) (α : P ≃ₜ* P) :
     (transportSub S₀ e).map α.toMulEquiv.toMonoidHom = transportSub S₀ (α.symm.trans e) := by
   ext y
@@ -227,12 +239,13 @@ variable (hv : v ∈ D.VBad)
 of `X̲_v`). [EtTh] Cor. 2.18(i) calls it the preimage of `(l·Δ_Θ)`: for `X̲` the `Δ_Θ` of the
 curve `X̲_v` itself is `l·Δ_Θ` of `X_v` **(verify)**. -/
 abbrev thetaLV : Subgroup (TempPiv D v) :=
-  piYddTemp hv ⊓ thetaSubTemp (DGv D v) Ov (Vv D v) (Vv_comap D v)
+  piYddTemp hv ⊓ thetaSubTemp (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
 
 /-- **The input `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)`** (Galois presentation): `Π^tp_Ÿ̲ ∩ Kθ`, `Kθ` the preimage
 of the theta kernel of `Δ_{X̲_v}` (`thetaKernelTemp`). -/
 abbrev thetaKV : Subgroup (TempPiv D v) :=
-  piYddTemp hv ⊓ thetaKernelTemp (DGv D v) Ov (Vv D v) (Vv_comap D v)
+  piYddTemp hv ⊓
+    thetaKernelTemp (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
 
 lemma thetaKV_le_thetaLV : thetaKV hv ≤ thetaLV hv :=
   fun _ h => ⟨h.1, thetaKernelTemp_le_thetaSubTemp h.2⟩
@@ -256,24 +269,24 @@ functoriality ([EtTh] Cor. 2.18(ii)) of `envD`, see `exists_iso_envD`.
 
 **Scope.** A statement about a given class `x`, intended (expected true) only for `x` = the theta
 class `η̈^{Θ,l·ℤ×μ₂}` mod `N` (to be constructed in WP-B0b); expected false for a general `x`. -/
-def EtThCor218 (x : ContH1 (piYddTemp hv) (Mu N Ωv)) : Prop :=
-  AutLiftsToEnv augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+def EtThCor218 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
+  AutLiftsToEnv (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
     (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x)
 
 /-- The cyclotomic part of `EtThCor219`: for every mono-theta environment `M` with an isomorphism
 `f : M ≅ envD hv N x` and input subgroups of `M` corresponding to the intrinsic inputs `thetaLV`,
 `thetaKV`, `Δ_Y̲` of `Π_v`, the algorithmic isomorphism of cyclotomes of `M`
 (`MonoThetaEnv.IsCyc`, [EtTh] Cor. 2.19(i)) is carried to `s^alg(l) ↦ x(l)⁻¹`. -/
-def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N Ωv)) : Prop :=
+def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   ∀ (M : MonoThetaEnv.{0}) (f : MonoThetaEnv.Iso M (envD hv N x)) (Lsub Ksub Dsub : Subgroup M.G),
     Lsub.map (f.trans (envDIso hv N x)).hom =
-        rightSub augTemp (psiMu N) (piYTemp hv) (thetaLV hv) →
+        rightSub (augTemp D v) (psiMu N) (piYTemp hv) (thetaLV hv) →
     Ksub.map (f.trans (envDIso hv N x)).hom =
-        rightSub augTemp (psiMu N) (piYTemp hv) (thetaKV hv) →
-    Dsub.map (f.trans (envDIso hv N x)).hom = geomSub augTemp (psiMu N) (piYTemp hv) →
+        rightSub (augTemp D v) (psiMu N) (piYTemp hv) (thetaKV hv) →
+    Dsub.map (f.trans (envDIso hv N x)).hom = geomSub (augTemp D v) (psiMu N) (piYTemp hv) →
     ∀ t m : M.G, M.IsCyc Lsub Ksub Dsub t m ↔ ∃ l : piYddTemp hv, (l : TempPiv D v) ∈ thetaLV hv ∧
-      (f.trans (envDIso hv N x)).e t = algSection augTemp (psiMu N) (piYddTemp_le hv) l ∧
-      (f.trans (envDIso hv N x)).e m = inlY augTemp (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹
+      (f.trans (envDIso hv N x)).e t = algSection (augTemp D v) (psiMu N) (piYddTemp_le hv) l ∧
+      (f.trans (envDIso hv N x)).e m = inlY (augTemp D v) (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹
 
 /-- **Named debt (Phase I, plan §3.1 #13): [EtTh] Cor. 2.19(i), (iii) for the genuine `Π_v`**:
 
@@ -286,60 +299,61 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N Ωv)) : Prop :=
 
 Cor. 2.19(ii) (discrete rigidity) is about the projective system over `N` and needs the compatible
 classes of WP-B0b. **Scope** as for `EtThCor218`: intended only for the theta class mod `N`. -/
-def EtThCor219 (x : ContH1 (piYddTemp hv) (Mu N Ωv)) : Prop :=
+def EtThCor219 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   EtThCor219Cyc hv N x ∧
-    ThetaAutLift augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (repCocycle x)
+    ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (repCocycle x)
 
 /-! ### Consequences of the debts -/
 
 variable {hv N}
 
 /-- **`EtThCor218` contains the `Π^tp_Y̲`-part of `EtThCor218i`.** -/
-theorem isCharacteristicT_piYV_of_etThCor218 {x : ContH1 (piYddTemp hv) (Mu N Ωv)}
+theorem isCharacteristicT_piYV_of_etThCor218 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (h : EtThCor218 hv N x) : IsCharacteristicT (piYV hv) :=
   isCharacteristicT_transportSub (isCharacteristicT_of_autLiftsToEnv h) _
 
 /-- **Functoriality of `envD`** ([EtTh] Cor. 2.18(ii), (iv)) under `EtThCor218`: every
 automorphism `α` of the topological group `Π_v` lifts to an automorphism of `envD hv N x` lying
 over `α` (on `Π_Y̲[μ_N] ↠ Π_Y̲ ⊆ Π_v`). -/
-theorem exists_iso_envD {x : ContH1 (piYddTemp hv) (Mu N Ωv)} (h : EtThCor218 hv N x)
+theorem exists_iso_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h : EtThCor218 hv N x)
     (α : (Piv D v).carrier ≃ₜ* (Piv D v).carrier) :
     ∃ i : MonoThetaEnv.Iso (envD hv N x) (envD hv N x),
-      ∀ z, (rightPY (pullAug augTemp (pivEquivTemp D v hv)) (psiMu N)
+      ∀ z, (rightPY (pullAug (augTemp D v) (pivEquivTemp D v hv)) (psiMu N)
         (pullSub (pivEquivTemp D v hv) (piYTemp hv))
-        (envOfE augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+        (envOfE (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
           (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x)
           (pivEquivTemp D v hv) i z) : (Piv D v).carrier) =
-        α (rightPY (pullAug augTemp (pivEquivTemp D v hv)) (psiMu N)
+        α (rightPY (pullAug (augTemp D v) (pivEquivTemp D v hv)) (psiMu N)
           (pullSub (pivEquivTemp D v hv) (piYTemp hv)) z : (Piv D v).carrier) :=
   exists_iso_envOf h α _ _
 
 /-- **Cyclotomic rigidity of `envD`** ([EtTh] Cor. 2.19(i)) under `EtThCor219`. -/
-theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N Ωv)} (h : EtThCor219 hv N x)
+theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h : EtThCor219 hv N x)
     {M : MonoThetaEnv.{0}} (f : MonoThetaEnv.Iso M (envD hv N x)) {Lsub Ksub Dsub : Subgroup M.G}
     (hLs : Lsub.map (f.trans (envDIso hv N x)).hom =
-      rightSub augTemp (psiMu N) (piYTemp hv) (thetaLV hv))
+      rightSub (augTemp D v) (psiMu N) (piYTemp hv) (thetaLV hv))
     (hKs : Ksub.map (f.trans (envDIso hv N x)).hom =
-      rightSub augTemp (psiMu N) (piYTemp hv) (thetaKV hv))
-    (hDs : Dsub.map (f.trans (envDIso hv N x)).hom = geomSub augTemp (psiMu N) (piYTemp hv))
+      rightSub (augTemp D v) (psiMu N) (piYTemp hv) (thetaKV hv))
+    (hDs : Dsub.map (f.trans (envDIso hv N x)).hom = geomSub (augTemp D v) (psiMu N) (piYTemp hv))
     (t m : M.G) :
     M.IsCyc Lsub Ksub Dsub t m ↔ ∃ l : piYddTemp hv, (l : TempPiv D v) ∈ thetaLV hv ∧
-      (f.trans (envDIso hv N x)).e t = algSection augTemp (psiMu N) (piYddTemp_le hv) l ∧
-      (f.trans (envDIso hv N x)).e m = inlY augTemp (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹ :=
+      (f.trans (envDIso hv N x)).e t = algSection (augTemp D v) (psiMu N) (piYddTemp_le hv) l ∧
+      (f.trans (envDIso hv N x)).e m =
+        inlY (augTemp D v) (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹ :=
   h.1 M f Lsub Ksub Dsub hLs hKs hDs t m
 
 /-- **The cyclotomic part of `EtThCor219` is not vacuous**: it follows from the hypotheses of
 MR15's `cyclotomicRigidity_env` for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`),
 `G_{K_v}` center-free, `Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` ([EtTh]
 Prop. 2.12(i)-type) and the vanishing of the class on `thetaKV` ([EtTh] Prop. 1.3). -/
-theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N Ωv)}
-    (hPY : Envelope.FISlim (piYTemp hv)) (hG : ∀ τ : GKv, (∀ σ, τ * σ = σ * τ) → τ = 1)
-    (hsurj : ∀ σ : GKv, ∃ h ∈ piYTemp hv, augTemp h = σ)
-    (hLgen : Subgroup.closure {c | c ∈ thetaLV hv ∧ ∃ a b, augTemp (D := D) a = 1 ∧
-      b ∈ piYTemp hv ∧ augTemp (D := D) b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKV hv = thetaLV hv)
+theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
+    (hPY : Envelope.FISlim (piYTemp hv)) (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
+    (hsurj : ∀ σ : GKV D v, ∃ h ∈ piYTemp hv, (augTemp D v) h = σ)
+    (hLgen : Subgroup.closure {c | c ∈ thetaLV hv ∧ ∃ a b, augTemp D v a = 1 ∧
+      b ∈ piYTemp hv ∧ augTemp D v b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKV hv = thetaLV hv)
     (hx13 : ∀ k (hk : k ∈ piYddTemp hv), k ∈ thetaKV hv → repCocycle x ⟨k, hk⟩ = 1) :
     EtThCor219Cyc hv N x := fun M f _ _ _ hLs hKs hDs t m =>
-  cyclotomicRigidity_env augTemp (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+  cyclotomicRigidity_env (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
     (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x) hPY hG hsurj
     (thetaLV hv) (thetaKV hv) (thetaKV_le_thetaLV hv) inf_le_left
     (fun _ hl => augT_eq_one_of_mem_thetaSubTemp hl.2) hx13 hLgen (f.trans (envDIso hv N x))
@@ -347,10 +361,11 @@ theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N Ωv)}
 
 /-- **Constant multiple rigidity gives the lifting**: `EtThCor219` implies `EtThCor218` under
 `FISlim Π^tp_Y̲` (via `autLiftsToEnv_of_thetaAutLift`, MR15's `exists_aut_autPY_eq`). -/
-theorem etThCor218_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N Ωv)}
+theorem etThCor218_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPY : Envelope.FISlim (piYTemp hv)) (h : EtThCor219 hv N x) : EtThCor218 hv N x :=
   autLiftsToEnv_of_thetaAutLift hPY
-    (fun _ hκ => hκ.2.comp (continuous_augT (DGv D v) Ov (Vv D v) (Vv_comap D v))) h.2
+    (fun _ hκ => hκ.2.comp (continuous_augT (DGv D v) (canonicalValuationSubring (Kv D v))
+      (Vv D v) (Vv_comap D v))) h.2
 
 end Debts
 
