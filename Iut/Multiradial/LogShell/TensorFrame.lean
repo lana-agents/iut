@@ -32,6 +32,8 @@ identifications by `σ` changes the packet element by `σ`. No choice is made.
 * `LinAutFamily.packetProj R c`: the projection `⊗_t ⊕_v F_v → ⊗_t F_{c t}` to the summand
   indexed by a choice
   `c` of a place for every label (distributivity of `⊗` over `⊕`); `proj_packetAct`;
+* `Packet.mapEquiv_injective`, `Packet.reading_mapEquiv`: the transport is injective, and the
+  reading of a transported region through the transported identifications is the relabelling;
 * **`Packet.reading e S`**: the reading of a region `S` of the packet through identifications `e`,
   and **`Packet.proj_reading`**: changing `e` changes the reading of every summand `c` by the
   map `⊗_t A_{c t}(σ_{t, c t})`. So every invariant of regions of `⊗_t F_{c t}` that is invariant
@@ -319,7 +321,8 @@ theorem map_comp (π π' : ι ≃ ι) (c : ∀ s v, CatIsom (X (π.symm s) v) (Y
     ⟨(Functor.associator _ _ _).symm ≪≫ Shell.isoReflRight _⟩, ?_⟩
   change PiTensorProduct.reindex R _ π' (PiTensorProduct.reindex R _ π y) =
     A.packetAct _ (PiTensorProduct.reindex R _ (π.trans π') y)
-  rw [A.packetAct_refl, PiTensorProduct.reindex_reindex]
+  rw [A.packetAct_refl]
+  exact PiTensorProduct.reindex_reindex π π' y
 
 /-! ### Changing the identifications -/
 
@@ -363,14 +366,50 @@ theorem exists_proj_reading_eq (hr : ∀ v, OrbitEquivRecon (G v) (G v))
   rw [hσ S, Set.image_image, Set.image_image]
   simp_rw [A.proj_packetAct]
 
-/-- **The reading after transport**: the reading of `map π c '' S` through the transported
+/-- **The transport is injective.** -/
+theorem mapEquiv_injective (π : ι ≃ ι) (f : ∀ s v, X (π.symm s) v ≌ Y s v) :
+    Function.Injective (mapEquiv π f : Packet A X → Packet A Y) := by
+  intro a b hab
+  obtain ⟨e, x, rfl⟩ := mk_surjective a
+  obtain ⟨e', y, rfl⟩ := mk_surjective b
+  have hab' := (mapEquiv_mk π f e x).symm.trans (hab.trans (mapEquiv_mk π f e' y))
+  obtain ⟨σ', hi, hx⟩ := (mk_eq_mk (A := A)).1 hab'
+  refine mk_eq_mk.2 ⟨fun t => σ' (π t), fun t v => ?_, ?_⟩
+  · obtain ⟨i⟩ := hi (π t) v
+    have hkey : Nonempty ((e' (π.symm (π t)) v).functor ≅
+        (e (π.symm (π t)) v).functor ⋙ OrbitObj.isoFunctor (σ' (π t) v)) :=
+      ⟨(Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight (f (π t) v).unitIso _ ≪≫
+        Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft (f (π t) v).functor i ≪≫
+        (Functor.associator _ _ _).symm ≪≫
+        Functor.isoWhiskerRight ((Functor.associator _ _ _).symm ≪≫
+          Functor.isoWhiskerRight (f (π t) v).unitIso.symm _ ≪≫ Functor.leftUnitor _) _⟩
+    rwa [Equiv.symm_apply_apply] at hkey
+  · apply (PiTensorProduct.reindex R (fun _ => ∀ v, F v) π).injective
+    change PiTensorProduct.reindex R _ π y = PiTensorProduct.reindex R _ π (A.packetAct _ x)
+    rw [← A.packetAct_reindex]
+    convert hx using 3
+    funext s
+    simp
+
+/-- **The reading after transport**: the reading of `mapEquiv π f '' S` through the transported
 identifications is the relabelling of the reading of `S`. -/
 theorem reading_mapEquiv (π : ι ≃ ι) (f : ∀ s v, X (π.symm s) v ≌ Y s v)
     (e : Frames (G := G) X) (S : Set (Packet A X)) :
-    PiTensorProduct.reindex R (fun _ => ∀ v, F v) π '' reading e S ⊆
-      reading (fun s v => (f s v).symm.trans (e (π.symm s) v)) (mapEquiv π f '' S) := by
-  rintro _ ⟨x, hx, rfl⟩
-  exact ⟨_, hx, mapEquiv_mk π f e x⟩
+    reading (fun s v => (f s v).symm.trans (e (π.symm s) v)) (mapEquiv π f '' S) =
+      PiTensorProduct.reindex R (fun _ => ∀ v, F v) π '' reading e S := by
+  ext y
+  constructor
+  · rintro ⟨z, hz, hzy⟩
+    refine ⟨(PiTensorProduct.reindex R (fun _ => ∀ v, F v) π).symm y, ?_,
+      LinearEquiv.apply_symm_apply _ _⟩
+    have h : mapEquiv π f (mk e ((PiTensorProduct.reindex R (fun _ => ∀ v, F v) π).symm y)) =
+        mk (fun s v => (f s v).symm.trans (e (π.symm s) v)) y :=
+      (mapEquiv_mk π f e _).trans (congrArg _ (LinearEquiv.apply_symm_apply _ _))
+    change mk e _ ∈ S
+    rw [← mapEquiv_injective π f (hzy.trans h.symm)]
+    exact hz
+  · rintro _ ⟨x, hx, rfl⟩
+    exact ⟨_, hx, mapEquiv_mk π f e x⟩
 
 end Packet
 

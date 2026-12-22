@@ -68,28 +68,25 @@ def Hom.isoAt {P Q : Procession C n} (f : P ⟶ Q) (j : Fin n) (s : Fin (j + 1))
     P.obj j ((Hom.perm f j).symm s) ≅ Q.obj j s :=
   Hom.iso f j _ ≪≫ eqToIso (congrArg (Q.obj j) (Equiv.apply_symm_apply _ s))
 
-theorem Hom.iso_congr {P Q : Procession C n} (g : P ⟶ Q) (j : Fin n) {a b : Fin (j + 1)}
-    (hab : a = b) {Z : C} (h : Q.obj j (Hom.perm g j a) = Z) (h' : Q.obj j (Hom.perm g j b) = Z) :
-    (Hom.iso g j a).hom ≫ eqToHom h =
-      eqToHom (congrArg (P.obj j) hab) ≫ (Hom.iso g j b).hom ≫ eqToHom h' := by
-  subst hab
-  simp
-
 theorem Hom.isoAt_id (P : Procession C n) (j : Fin n) (s : Fin (j + 1)) :
     (Hom.isoAt (𝟙 P) j s).hom =
-      eqToHom (congrArg (P.obj j) (Equiv.apply_symm_apply (Hom.perm (𝟙 P) j) s)) := by
-  simp [Hom.isoAt]
+      eqToHom (congrArg (P.obj j) (Equiv.apply_symm_apply (Hom.perm (𝟙 P) j) s)) :=
+  Category.id_comp _
+
+theorem Hom.comp_eqToHom_aux {P Q S : Procession C n} (f : P ⟶ Q) (g : Q ⟶ S) (j : Fin n)
+    (t u s : Fin (j + 1)) (hu : Hom.perm f j t = u) (hs : Hom.perm g j u = s)
+    (h : S.obj j (Hom.perm g j (Hom.perm f j t)) = S.obj j s)
+    (h₁ : Q.obj j (Hom.perm f j t) = Q.obj j u) (h₂ : S.obj j (Hom.perm g j u) = S.obj j s) :
+    ((Hom.iso f j t).hom ≫ (Hom.iso g j (Hom.perm f j t)).hom) ≫ eqToHom h =
+      ((Hom.iso f j t).hom ≫ eqToHom h₁) ≫ ((Hom.iso g j u).hom ≫ eqToHom h₂) := by
+  subst hu hs
+  simp
 
 theorem Hom.isoAt_comp {P Q S : Procession C n} (f : P ⟶ Q) (g : Q ⟶ S) (j : Fin n)
     (s : Fin (j + 1)) :
     (Hom.isoAt (f ≫ g) j s).hom =
-      (Hom.isoAt f j ((Hom.perm g j).symm s)).hom ≫ (Hom.isoAt g j s).hom := by
-  have hab : Hom.perm f j ((Hom.perm (f ≫ g) j).symm s) = (Hom.perm g j).symm s :=
-    Equiv.apply_symm_apply _ _
-  rw [Hom.isoAt, Hom.isoAt, Hom.isoAt, comp_iso]
-  simp only [Iso.trans_hom, eqToIso.hom, Category.assoc]
-  rw [Hom.iso_congr g j hab]
-  rfl
+      (Hom.isoAt f j ((Hom.perm g j).symm s)).hom ≫ (Hom.isoAt g j s).hom :=
+  Hom.comp_eqToHom_aux f g j _ _ s (Equiv.apply_symm_apply _ _) (Equiv.apply_symm_apply _ _) _ _ _
 
 theorem map_eqToHom_apply (P : Procession C n) (L : C ⥤ Type w) (j : Fin n)
     (x : ∀ t : Fin (j + 1), L.obj (P.obj j t)) {a b : Fin (j + 1)} (h : a = b) :
@@ -109,7 +106,7 @@ def capsuleProd (L : C ⥤ Type w) : Procession C n ⥤ Type w where
     funext j s
     change L.map (Hom.isoAt (𝟙 P) j s).hom (x j _) = x j s
     rw [Hom.isoAt_id]
-    exact map_eqToHom_apply P L j (x j) _
+    exact map_eqToHom_apply P L j (x j) (Equiv.apply_symm_apply (Hom.perm (𝟙 P) j) s)
   map_comp f g := by
     apply ConcreteCategory.hom_ext
     intro x
@@ -146,8 +143,8 @@ def stripShells : DVdashStrip D ⥤ Type where
   map_id P := by
     apply ConcreteCategory.hom_ext
     intro x
-    refine Prod.ext (Functor.map_id_apply _ _) (funext fun v => ?_)
-    exact Functor.map_id_apply (DVdashStrip.arcLogShellFunctor D v) (x.2 v)
+    refine Prod.ext (Functor.map_id_apply _ _ x.1) (funext fun v => ?_)
+    exact Functor.map_id_apply (DVdashStrip.arcLogShellFunctor D v) P (x.2 v)
   map_comp f g := by
     apply ConcreteCategory.hom_ext
     intro x
@@ -193,22 +190,24 @@ theorem mapEquivOfClass_symm {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.
       Shell.mapEquivOfClass (A := logShellAct' (Gv D v)) c.symm :=
   Equiv.ext fun _ => rfl
 
+/-- Conjugation by `e : α ≃ β`, as an isomorphism of subgroups of permutations. -/
+def permCongrSubgroup {α β : Type*} (e : α ≃ β) (H : Subgroup (Equiv.Perm α))
+    (K : Subgroup (Equiv.Perm β)) (h₁ : ∀ φ ∈ H, e.permCongr φ ∈ K)
+    (h₂ : ∀ ψ ∈ K, e.symm.permCongr ψ ∈ H) : H ≃* K where
+  toFun φ := ⟨e.permCongr φ, h₁ _ φ.2⟩
+  invFun ψ := ⟨e.symm.permCongr ψ, h₂ _ ψ.2⟩
+  left_inv φ := Subtype.ext (Equiv.ext fun x => by simp)
+  right_inv ψ := Subtype.ext (Equiv.ext fun x => by simp)
+  map_mul' φ ψ := Subtype.ext (Equiv.ext fun x => by simp [Equiv.permCongr_apply])
+
 /-- **Transport of `Ism(P_v)` along an isomorphism of constituents** (conjugation by the
 transport of log-shells), a group isomorphism `IsmOn X ≃* IsmOn Y`. -/
 def ismOnMap {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.C Y.C) :
-    IsmOn X ≃* IsmOn Y where
-  toFun φ := ⟨(Shell.mapEquivOfClass c).permCongr (φ : Equiv.Perm (LogShellV' X)),
-    IsmOn.permCongr_mem c φ.2⟩
-  invFun ψ := ⟨(Shell.mapEquivOfClass c).symm.permCongr (ψ : Equiv.Perm (LogShellV' Y)), by
-    rw [mapEquivOfClass_symm]
-    exact IsmOn.permCongr_mem c.symm ψ.2⟩
-  left_inv φ := Subtype.ext (Equiv.ext fun x => by
-    simp only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.symm_apply_apply])
-  right_inv ψ := Subtype.ext (Equiv.ext fun x => by
-    simp only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.apply_symm_apply])
-  map_mul' φ ψ := Subtype.ext (Equiv.ext fun x => by
-    simp only [Subgroup.coe_mul, Equiv.permCongr_apply, Equiv.Perm.coe_mul, Function.comp_apply,
-      Equiv.symm_apply_apply])
+    IsmOn X ≃* IsmOn Y :=
+  permCongrSubgroup (Shell.mapEquivOfClass (A := logShellAct' (Gv D v)) c) (IsmOn X) (IsmOn Y)
+    (fun _ h => IsmOn.permCongr_mem c h) (fun _ h => by
+      rw [mapEquivOfClass_symm]
+      exact IsmOn.permCongr_mem c.symm h)
 
 theorem coe_ismOnMap_apply {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.C Y.C)
     (φ : IsmOn X) (x : LogShellV' Y) :
@@ -226,10 +225,11 @@ theorem stripShells_map_smul {P Q : DVdashStrip D} (f : P ⟶ Q) (β : IsmFull P
     (x : (stripShells D).obj P) :
     (stripShells D).map f (β • x) = IsmFull.map f β • (stripShells D).map f x := by
   refine Prod.ext (funext fun v => ?_) (funext fun v => ?_)
-  · change Shell.map ((f : P.IsoClass Q).1 v) ((β.1 v : Equiv.Perm _) (x.1 v)) =
-      Shell.map ((f : P.IsoClass Q).1 v) ((β.1 v : Equiv.Perm _)
-        (Shell.map ((f : P.IsoClass Q).1 v).symm (Shell.map ((f : P.IsoClass Q).1 v) (x.1 v))))
-    rw [Shell.map_symm_map]
+  · change Shell.map ((f : P.IsoClass Q).1 v)
+        (((β.1 v : IsmOn (P.non.comp v)) : Equiv.Perm (LogShellV' (P.non.comp v))) (x.1 v)) =
+      ((ismOnMap ((f : P.IsoClass Q).1 v) (β.1 v) : IsmOn (Q.non.comp v)) :
+        Equiv.Perm (LogShellV' (Q.non.comp v))) (Shell.map ((f : P.IsoClass Q).1 v) (x.1 v))
+    rw [coe_ismOnMap_apply, Shell.map_symm_map]
   · exact DVdashStrip.arcLogShellFunctor_map_smul v f (β.2 v) (x.2 v)
 
 /-! ### The (Ind2)-indeterminacy of a procession -/
@@ -243,20 +243,33 @@ def Ind2At (P : Input D) : Type :=
 instance (P : Input D) : Group (Ind2At P) :=
   inferInstanceAs (Group (∀ (j : Fin (lstar D + 1)) (t : Fin (j + 1)), IsmFull (P.obj j t)))
 
+/-- The action of `Ind2At P` on the log-shells of the capsules: the copy at `P_{j,t}` acts on the
+factor `t` of the capsule `j`. -/
+def Ind2At.act {P : Input D} (β : Ind2At P) (x : (capsuleShells D).obj P) :
+    (capsuleShells D).obj P :=
+  fun j t => (β j t : IsmFull (P.obj j t)) • (x j t : (stripShells D).obj (P.obj j t))
+
 instance (P : Input D) : MulAction (Ind2At P) ((capsuleShells D).obj P) where
-  smul β x j t := β j t • x j t
-  one_smul x := funext fun j => funext fun t => one_smul _ (x j t)
-  mul_smul β γ x := funext fun j => funext fun t => mul_smul (β j t) (γ j t) (x j t)
+  smul := Ind2At.act
+  one_smul x := funext fun j => funext fun t => by
+    change (1 : IsmFull (P.obj j t)) • (x j t : (stripShells D).obj (P.obj j t)) = x j t
+    exact one_smul _ _
+  mul_smul β γ x := funext fun j => funext fun t => by
+    change (β j t * γ j t : IsmFull (P.obj j t)) • (x j t : (stripShells D).obj (P.obj j t)) =
+      β j t • γ j t • (x j t : (stripShells D).obj (P.obj j t))
+    exact mul_smul _ _ _
 
 theorem ind2At_smul_apply {P : Input D} (β : Ind2At P) (x : (capsuleShells D).obj P)
-    (j : Fin (lstar D + 1)) (t : Fin (j + 1)) : (β • x) j t = β j t • x j t := rfl
+    (j : Fin (lstar D + 1)) (t : Fin (j + 1)) :
+    (β • x) j t = (β j t : IsmFull (P.obj j t)) • (x j t : (stripShells D).obj (P.obj j t)) :=
+  rfl
 
 /-- **Transport of the (Ind2)-group along an isomorphism of processions**: the copy at the
 component `P_{j, π⁻¹ s}` goes to the copy at `Q_{j,s}`. -/
 def Ind2At.map {P Q : Input D} (f : P ⟶ Q) : Ind2At P →* Ind2At Q where
   toFun β j s := IsmFull.map (Procession.Hom.isoAt f j s).hom (β j _)
-  map_one' := funext fun j => funext fun s => map_one (IsmFull.map _)
-  map_mul' β γ := funext fun j => funext fun s => map_mul (IsmFull.map _) (β j _) (γ j _)
+  map_one' := funext fun _ => funext fun _ => map_one (IsmFull.map _)
+  map_mul' β γ := funext fun _ => funext fun _ => map_mul (IsmFull.map _) (β _ _) (γ _ _)
 
 /-- **The transport of the log-shells of the capsules is (Ind2)-equivariant**: for an
 isomorphism `f : P ⟶ Q` of input processions, `f_*(β · x) = f_*(β) · f_*(x)`. This is the
@@ -264,7 +277,12 @@ naturality of the (Ind2)-indeterminacy in the input. -/
 theorem capsuleShells_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (x : (capsuleShells D).obj P) :
     (capsuleShells D).map f (β • x) = Ind2At.map f β • (capsuleShells D).map f x :=
-  funext fun j => funext fun s => stripShells_map_smul _ (β j _) (x j _)
+  funext fun j => funext fun s => by
+    change (stripShells D).map (Procession.Hom.isoAt f j s).hom
+        ((β j _ : IsmFull _) • (x j _ : (stripShells D).obj _)) =
+      (IsmFull.map (Procession.Hom.isoAt f j s).hom (β j _) : IsmFull _) •
+        ((stripShells D).map (Procession.Hom.isoAt f j s).hom (x j _) : (stripShells D).obj _)
+    exact stripShells_map_smul _ _ _
 
 end LogShell
 

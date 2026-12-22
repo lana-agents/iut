@@ -38,7 +38,7 @@ omit [Algebra ℚ_[p] k] in
 theorem map_natCast_mul (f : k ≃+ k) (n : ℕ) (x : k) : f ((n : k) * x) = (n : k) * f x := by
   rw [← nsmul_eq_mul, map_nsmul, nsmul_eq_mul]
 
-omit [Algebra ℚ_[p] k] in
+omit hp [Algebra ℚ_[p] k] in
 /-- **Continuity**: an additive automorphism of `k` mapping the bounded open subgroup `L` onto
 itself is continuous. -/
 theorem continuous_of_preserves (hpk : ‖(p : k)‖ < 1) (hp0 : (p : k) ≠ 0) (L : AddSubgroup k)

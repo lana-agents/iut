@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Concrete.Ind1Invariance
 import Iut.Concrete.LocalConstruct.LogShell
 import Iut.Concrete.LocalConstruct.Volume
 import Iut.Multiradial.LogShell.KummerAction
@@ -47,13 +48,13 @@ preserves the log-shell `𝓘_{K_v}`. The model factor is the factor `K_v` of th
 * **`packetVol_eq`**: the log-volume of a region does not depend on the identifications used to
   read it. This is the mono-analytic invariance of the log-volume of IUT III, Proposition 3.9 (i),
   for the indeterminacies of the identifications `P_{j,t,v} ≌ B(G_v)⁰`. These indeterminacies
-  include all of `Aut(G_v)`, not only the automorphisms induced by `Aut(K_v)`.
+  include all of `Aut(G_v)`, not only the automorphisms induced by `Aut(K_v)`;
+* **`packetVol_map`**: the log-volume is natural in isomorphisms of processions (with the
+  relabelling `c ↦ c ∘ π⁻¹` of the summands). Together with `packetVol_eq`, this is the
+  functoriality of the log-volumes required by Theorem 3.11 (i)(a).
 
 ## Not done here
 
-* The naturality of `packetVol` under isomorphisms of processions with nontrivial label
-  permutations (the summands `c` are relabelled, `c ↦ c ∘ π`; it needs the transport of concrete
-  packets along an equality of families of places).
 * The action of `Ism(P_{j,t,v})` on the packets: `IsmOn` (`LogShell/Ism.lean`) acts on the log-shell
   inside `k∼(G_v) = ℚ ⊗ O^{×μ}(G_v)`, and its transport to `K_v` is not formalised. The (Ind2)
   action on the factors of the packets is `capsuleShells_map_smul` (`LogShell/Packet.lean`).
@@ -367,6 +368,37 @@ theorem packetVol_eq (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes)
   rw [hσ c S, packetVol]
   exact (componentVol_image_congr (fun t => factorAct (c t) (σ t (c t)))
     (fun t => factorAct_mem_iff (c t) (σ t (c t))) _).symm
+
+theorem packetProj_reindex {j : ℕ} (p : Nat.Primes) (c : Fin (j + 1) → Vp D p)
+    (π : Fin (j + 1) ≃ Fin (j + 1))
+    (z : ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
+    LinAutFamily.packetProj ℚ_[p] (c ∘ π.symm)
+        (PiTensorProduct.reindex ℚ_[p] (fun _ => ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) π z) =
+      packetReindex (.finite p) (fun t => placeOf (c t).1) π
+        (LinAutFamily.packetProj ℚ_[p] c z) := by
+  induction z using PiTensorProduct.induction_on with
+  | smul_tprod r x =>
+    rw [map_smul, map_smul, map_smul, map_smul, PiTensorProduct.reindex_tprod]
+    simp only [LinAutFamily.packetProj, PiTensorProduct.map_tprod]
+    rw [packetReindex_tprod]
+    rfl
+  | add x y hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
+
+/-- **The log-volume is natural in isomorphisms of processions**: an isomorphism `f : P ⟶ Q`
+with label bijection `π` of the capsule `j` maps a region of the packet of `P` to a region of the
+packet of `Q` of the same log-volume, the summand `c` going to the summand `c ∘ π⁻¹`. -/
+theorem packetVol_map {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+    (c : Fin (j + 1) → Vp D p) (S : Set (TensorPacket P j p)) :
+    packetVol Q j p (c ∘ (Procession.Hom.perm f j).symm) (TensorPacket.map f j p '' S) =
+      packetVol P j p c S := by
+  rw [packetVol_eq Q j p _ _ (fun s v => (isoAtClass f j p s v).out.symm.trans
+    (someFrames P j p ((Procession.Hom.perm f j).symm s) v))]
+  change componentVol _ _ (LinAutFamily.packetProj ℚ_[p] _ ''
+    Packet.reading _ (Packet.mapEquiv (Procession.Hom.perm f j) _ '' S)) = _
+  rw [Packet.reading_mapEquiv, Set.image_image, packetVol]
+  simp_rw [packetProj_reindex]
+  rw [← Set.image_image (packetReindex _ _ _)]
+  exact componentVol_image_packetReindex _ _ _ _
 
 end Packets
 

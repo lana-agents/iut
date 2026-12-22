@@ -42,7 +42,7 @@ variable {k : Type*} [Field k] [Valued k (WithZero (Multiplicative ℤ))]
   [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] [CompleteSpace k] [CharZero k]
 variable {Ω : Type*} [Field Ω] [Algebra k Ω] [Algebra ℚ_[p] Ω] [IsScalarTower ℚ_[p] k Ω]
   [IsAlgClosed Ω] [IsGalois k Ω] [Algebra.IsAlgebraic ℚ_[p] Ω]
-variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 variable (p) in
 /-- **The action of `σ ∈ Aut(G)` on `k`**, transported from `𝒪^×(G) ⊗ ℚ` through the Kummer
@@ -109,6 +109,7 @@ def kummerActLin {q : ℕ} [Fact q.Prime] [Algebra ℚ_[q] k] (hc : Continuous (
       rw [← SetLike.mem_coe, ← SetLike.mem_coe, coe_logShellSub]
       exact kummerAct_mem_logShell_iff ψ σ x)
 
+omit [ProperSpace k] in
 @[simp] theorem kummerActLin_apply {q : ℕ} [Fact q.Prime] [Algebra ℚ_[q] k]
     (hc : Continuous (algebraMap ℚ_[q] k)) (hqk : ‖(q : k)‖ < 1) (hpk : ‖(p : k)‖ < 1)
     (ψ : G ≃ₜ* (Ω ≃ₐ[k] Ω)) (σ : G ≃ₜ* G) (x : k) :
