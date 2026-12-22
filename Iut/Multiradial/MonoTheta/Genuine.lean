@@ -77,6 +77,8 @@ Cor. 2.19(ii) (discrete rigidity of the projective system over `N`) needs the co
 classes `(x_N)_N` of WP-B0b and is stated there.
 -/
 
+open scoped commutatorElement
+
 open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold KummerTheory KummerTheory.Curve
 
 noncomputable section
@@ -220,6 +222,7 @@ lemma map_transportSub_eq (S₀ : Subgroup P₀) (e : P ≃ₜ* P₀) (α : P �
   · intro hy
     exact ⟨α.symm y, hy, α.apply_symm_apply y⟩
 
+omit [IsTopologicalGroup P] [IsTopologicalGroup P₀] in
 /-- A characteristic subgroup stays characteristic when transported along an isomorphism. -/
 theorem isCharacteristicT_transportSub {S₀ : Subgroup P₀} (hS : IsCharacteristicT S₀)
     (e : P ≃ₜ* P₀) : IsCharacteristicT (transportSub S₀ e) := fun α => by
