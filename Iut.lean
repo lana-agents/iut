@@ -464,6 +464,7 @@ import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
+import Iut.Multiradial.PrimeStrip.ArcLogShell
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
@@ -513,6 +514,7 @@ import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
 import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
+import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
