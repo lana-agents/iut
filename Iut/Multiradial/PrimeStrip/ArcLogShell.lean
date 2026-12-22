@@ -334,7 +334,7 @@ end ArcLogShell
 
 section Model
 
-open Angular Complex Metric
+open Iut.Frobenioid.Angular Complex Metric
 
 /-- `S¹ ≅ (O^▷_ℂ)^×`. -/
 def circleUnit (u : Circle) : (orhdC)ˣ where
@@ -468,7 +468,7 @@ end Model
 
 section Aut
 
-open Angular
+open Iut.Frobenioid.Angular
 
 namespace OneParam
 
@@ -643,8 +643,10 @@ through its `TM^⊢`-component at `v`. -/
 def arcLogShellFunctor (v : Varc D) : DVdashStrip D ⥤ Type where
   obj P := P.arcLogShell v
   map a := TypeCat.ofHom (a.2 v).logShellMap
-  map_id P := by ext x; exact congrFun (TMVdash.Iso.logShellMap_refl _) x
-  map_comp a b := by ext x; exact congrFun (TMVdash.Iso.logShellMap_trans (a.2 v) (b.2 v)) x
+  map_id P := ConcreteCategory.hom_ext _ _ fun x =>
+    congrFun (TMVdash.Iso.logShellMap_refl _) x
+  map_comp a b := ConcreteCategory.hom_ext _ _ fun x =>
+    congrFun (TMVdash.Iso.logShellMap_trans (a.2 v) (b.2 v)) x
 
 lemma arcLogShellFunctor_map_apply (v : Varc D) {P Q : DVdashStrip D} (a : P ⟶ Q)
     (x : P.arcLogShell v) : (arcLogShellFunctor D v).map a x = (a.2 v).logShellMap x := rfl
@@ -653,13 +655,14 @@ lemma arcLogShellFunctor_map_apply (v : Varc D) {P Q : DVdashStrip D} (a : P ⟶
 the (Ind1)-action of isomorphisms of strips). -/
 lemma arcLogShellFunctor_map_smul (v : Varc D) {P Q : DVdashStrip D} (a : P ⟶ Q)
     (g : Multiplicative (ZMod 2)) (x : P.arcLogShell v) :
-    (arcLogShellFunctor D v).map a (g • x) = g • (arcLogShellFunctor D v).map a x :=
+    @Eq (Q.arcLogShell v) ((arcLogShellFunctor D v).map a (g • x))
+      (g • (show Q.arcLogShell v from (arcLogShellFunctor D v).map a x)) :=
   TMVdash.Iso.logShellMap_smul _ g x
 
 /-- **Automorphisms of a `D⊢`-prime-strip act on the archimedean log-shells through `ℤ/2`.** -/
 theorem arcLogShellFunctor_aut (v : Varc D) {P : DVdashStrip D} (a : P ⟶ P) :
-    (∀ x, (arcLogShellFunctor D v).map a x = x) ∨
-      (∀ x, (arcLogShellFunctor D v).map a x = ArcLogShell.conj x) :=
+    (∀ x : P.arcLogShell v, (arcLogShellFunctor D v).map a x = x) ∨
+      (∀ x : P.arcLogShell v, (arcLogShellFunctor D v).map a x = ArcLogShell.conj x) :=
   TMVdash.Iso.logShellMap_eq_or (a.2 v)
 
 variable (D) in
