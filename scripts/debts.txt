@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	348	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	37	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	356	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	44	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	68	MR13	finite-index slimness of Pi^tp_Y
@@ -192,3 +192,7 @@ DeltaHomRankEt	6	MR13/MR2	[AbsAnab] Lemma 1.1.5 (hypothesis (*) of Lemma 1.1.4) 
 # docstrings (pass-through, not new consumers). Phase1StripHyp is an alias wrapping these debts, so it has its own line.
 # Merge with main after #36/#37 (both 40 at DeltaCharacteristic): 40 + 3 = 43 (recounted with shell_lint.sh --debts).
 Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj, PivRatPoint (v in V^bad), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+# MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
+# hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
+# Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The coricity
+# Mmod.proj_map, MMOD_eq and Mmod.nonInterference are unconditional.

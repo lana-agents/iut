@@ -123,6 +123,26 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
   pairs `(Prc(n,∘D⊢_T), n,∘D^⊚)`? If so, `Input` becomes `Procession … × DCircCat D` with the product
   groupoid (`DCircCat` is genuine, `Theater/Global.lean`), and the change is mechanical. **Owner: WP-C**,
   which must settle this question (and change `Input` in `Main.lean` if needed) before WP-RAW starts.
+
+  **Settled by WP-C (2026-12-22, PR #47): `Input` stays `Prc(n,∘D⊢_T)`; no change to `Main.lean`.**
+  - *The text* (IUT III pp. 153–155, read from the PDF): Thm 3.11 (i) says "`n,∘R^LGP` may be constructed
+    via an algorithm in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)` that is functorial with
+    respect to isomorphisms of processions". The data (c) are *written* as functions of the D-Hodge
+    theater, `M̄^⊛_MOD(n,∘HT^{D-Θ±ellNF})_j ⊆ I^ℚ(S±_{j+1};n,∘D⊢_{V_ℚ})`, through Prop 3.10 (i).
+  - *Why the procession is enough.*
+    - The number field is coric. `Global/Mod.lean`: for every `D^⊚` `A`, the genuine `M^⊛_mod(A)` has
+      a canonical map to `F_mod^×` that is compatible with *every* isomorphism of `D^⊚`s
+      (`Mmod.proj_map`, unconditional). It is bijective under `hEl`, `hDGC`, `hS`, `hj`
+      (`Mmod.projEquiv`). `Global/NumberField.lean`: `MMOD A` is the same subset of `∏_v K_v` for
+      every `A` (`MMOD_eq_MMOD`). So the value of (c) does not depend on which `D^⊚` is chosen, and
+      the raw output may use the coric value (e.g. at `DCircCat.ofThetaData D`).
+    - The only dependence on `P` is the position of the field inside `∏_v I^ℚ(P_v)`. Read through
+      identifications `P_v ≌ B(G_v)⁰` (the contracted product of WP-A1), it is defined up to
+      `Aut(G_v)`. That indeterminacy is absorbed by (Ind2) (`Ism`), which is the sense in which
+      Mochizuki's algorithm runs "in `Prc`".
+  - *If a reviewer still wants `n,∘D^⊚` in the input:* `DCircCat D` is now a groupoid
+    (`Global/DCirc.lean`), so `Input := Procession … × DCircCat D` with Mathlib's `groupoidProd`, and
+    `coricProc n := (⟨…⟩, DCircCat.ofThetaData D)`. This is a 5-line change to `Main.lean`.
 - Is the coric region of (a) at `V^arc` the closed unit ball / disc of radius π (`Thm311LGP.arcUpperSemi`,
   `arcSurj`)?
 
@@ -276,12 +296,24 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
   (`Reconstruction/Thm19`), `F^⊩_mod`, `Prime ≅ V`; Prop 3.7; Prop 3.10 transported from `LogLink/Global.lean`.
   1.5–2 k.
-  - **Status (WP-C, branch `wp-c-global-data`, in progress):** `Iut/Multiradial/Global/`:
-    `DCirc.lean` (groupoid of `D^⊚`s), `Contracted.lean` (contracted product over a group `N`
-    acting through `N →* Aut(G)`), `Mod.lean` (`M^⊛_mod(†D^⊚)` as a functor `DCircCat D ⥤ Type`:
-    the `π₁(†D^⊛)`-invariants of `F̄^×` read through the identifications `†D^⊚ ≌ B(π₁(C̲_K))⁰` over
-    `N(π₁(C̲_K))`; coricity `Mmod.proj_map` unconditional; `≅ F_mod^×` under `hEl`, `hDGC`, `hS`,
-    `hj`). Without WP-H1. Answer to the `Input` question: see §1.
+  - **Status (WP-C, PR #47, branch `wp-c-global-data`):** done without WP-H1. Files in
+    `Iut/Multiradial/Global/`:
+    - `DCirc.lean`: the groupoid of `D^⊚`s.
+    - `Contracted.lean`: `HShell`, a contracted product over a group `N` acting through `N →* Aut(G)`.
+    - `Mod.lean`: `M^⊛_mod(†D^⊚)` (IUT I Ex 5.1 (i), (iii)) as a functor `DCircCat D ⥤ Type`. It is
+      the `π₁(C_{F_mod})`-invariants of `F̄^×`, read through `†D^⊚ ≌ B(π₁(C̲_K))⁰` over
+      `N(π₁(C̲_K))`. Coricity (`Mmod.proj_map`) is unconditional; `≅ F_mod^×` holds under `hEl`,
+      `hDGC`, `hS`, `hj`.
+    - `NumberField.lean`: `M^⊛_MOD(†D^⊚) ⊆ ∏_{V^non} K_v` (Prop 3.7 (i)), which is coric; Prop 3.10 (ii)
+      for it (transported from `LogLink/Global.lean`); Prop 3.7 (i) `F^⊛_mod ≌ F^⊛_MOD` over `†D^⊛`.
+    - The `Input` question is answered in §1: no change.
+    - **Not done:**
+      - the reconstruction algorithms are not applied to an abstract `π₁` (transport of structure,
+        as in WP-A1);
+      - `F^⊩_mod`, `Prime ≅ V` and `F^⊛_MOD` are not yet read on an abstract `D^⊚` (the model versions
+        exist: `FRlfGlobal.ofGlobalFrobenioid`, `FRlfGlobal.prime`, `TorsorFrob`);
+      - the `V^arc` components of `M_MOD`;
+      - the embedding of `M_MOD` into `∏ I^ℚ(P_v)`, which belongs to WP-A3/RAW.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.

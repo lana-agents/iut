@@ -51,7 +51,7 @@ noncomputable section
 
 namespace Iut.Multiradial.Global
 
-open CategoryTheory Iut.Frobenioid Iut.Multiradial.Theater Iut.Multiradial.PrimeStrip
+  Iut.HodgeTheater Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19 Belyi.Anabelian
   Iut.HodgeTheater Iut.Anabelian Iut.Reconstruction Belyi.Anabelian
 
 /-! ### Invariant units of a field with a group action -/
