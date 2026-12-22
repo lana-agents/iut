@@ -399,9 +399,11 @@ identity, this is the action of `IsmG G_v` on `monoShell' G_v`). -/
 theorem mem_IsmOn_iff {v : Vnon D} {X : DVdashComp D v} (e : X.C ≌ OrbitObj (Gv D v))
     {φ : Equiv.Perm (LogShellV' X)} :
     φ ∈ IsmOn X ↔ ∃ β : IsmG (Gv D v), ∀ x, φ (Shell.mk e x) = Shell.mk e (ismSmul β x) := by
+  change Shell.IsLocal (ismQ (Gv D v)) φ ↔ _
   constructor
   · intro h
-    obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at orbitEquivRecon_of_profinite ismQ_autStable h e
+    obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at (A := logShellAct' (Gv D v))
+      orbitEquivRecon_of_profinite ismQ_autStable h e
     obtain ⟨β, rfl⟩ := MonoidHom.mem_range.1 hq
     exact ⟨β, hφ⟩
   · rintro ⟨β, hβ⟩
