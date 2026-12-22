@@ -396,6 +396,8 @@ theorem IsmOn.permCongr_mem {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.C
 /-- **The `Ism`-indeterminacy read through any identification** `e : †D^⊢_v ≌ B(G_v)⁰`: it is
 the action of `Ism(G_v)` on `𝓘(G_v)` transported by `e` (for the tautological strip and `e` the
 identity, this is the action of `IsmG G_v` on `monoShell' G_v`). -/
+set_option maxHeartbeats 1000000 in
+-- unfolding `IsmOn` against `Shell.IsLocal` at `G_v` is slow
 theorem mem_IsmOn_iff {v : Vnon D} {X : DVdashComp D v} (e : X.C ≌ OrbitObj (Gv D v))
     {φ : Equiv.Perm (LogShellV' X)} :
     φ ∈ IsmOn X ↔ ∃ β : IsmG (Gv D v), ∀ x, φ (Shell.mk e x) = Shell.mk e (ismSmul β x) := by
@@ -403,7 +405,8 @@ theorem mem_IsmOn_iff {v : Vnon D} {X : DVdashComp D v} (e : X.C ≌ OrbitObj (G
   constructor
   · intro h
     obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at (A := logShellAct' (Gv D v))
-      orbitEquivRecon_of_profinite ismQ_autStable h e
+      (Q := ismQ (Gv D v)) (orbitEquivRecon_of_profinite (G₁ := Gv D v) (G₂ := Gv D v))
+      (ismQ_autStable (G := Gv D v)) h e
     obtain ⟨β, rfl⟩ := MonoidHom.mem_range.1 hq
     exact ⟨β, hφ⟩
   · rintro ⟨β, hβ⟩
