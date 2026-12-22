@@ -1798,6 +1798,10 @@ Iut.Multiradial.PrimeStrip.FRlfBlackData.Iso.rhoNon	def
 Iut.Multiradial.PrimeStrip.FRlfBlackData.Iso.rhoArc	def
 Iut.Multiradial.PrimeStrip.FRlfBlackStrip.equiv_model	def
 Iut.Multiradial.Theater.DCircCat.equiv_model	def
+Iut.Multiradial.Theater.DHT.isNF	def
+Iut.Multiradial.Theater.DHT.isEll	def
+Iut.Multiradial.Theater.DHT.Iso.compat_NF	def
+Iut.Multiradial.Theater.DHT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DCircPmCat.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackComp.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackArcComp.equiv_model	def
