@@ -147,7 +147,7 @@ theorem image_tensorLogShell_congr (f : ∀ t, Factor K p (c t) ≃ₗ[ℚ_[p]] 
   · have hf' : ∀ t y, (f t).symm y ∈ factorLogShell p (c t) ↔ y ∈ factorLogShell p (c t) :=
       fun t y => by rw [← hf t, LinearEquiv.apply_symm_apply]
     have := congr_mem_tensorLogShell (fun t => (f t).symm) hf' hx
-    rwa [PiTensorProduct.congr_symm] at this
+    exact this
 
 variable (p c) in
 theorem haar_tensorLogShell_ne_zero : haar (.finite p) c (tensorLogShell p c) ≠ 0 :=
@@ -204,9 +204,8 @@ theorem kvAct_mem_logShell_iff (v : Vnon D) (σ : Gv D v ≃ₜ* Gv D v) (x : Kv
     kvAct v σ x ∈ Iut.logShell (Kv D v) (pv D v) ↔ x ∈ Iut.logShell (Kv D v) (pv D v) :=
   kummerAct_mem_logShell_iff _ σ x
 
-theorem norm_pv_lt_one (v : Vnon D) : ‖((pv D v : ℕ) : Kv D v)‖ < 1 := by
-  have h := norm_natCast_prime_lt_one (K := D.Kt) (p := pv D v) (w := D.V.sectFin v) rfl
-  rwa [map_natCast] at h
+theorem norm_pv_lt_one (v : Vnon D) : ‖((pv D v : ℕ) : Kv D v)‖ < 1 :=
+  norm_natCast_lt_one_completion (p := ⟨pv D v, (factPrime_pv D v).out⟩) rfl
 
 variable {p : Nat.Primes}
 
@@ -220,8 +219,7 @@ def kvActLin (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1) :
     Kv D v.1 ≃ₗ[ℚ_[p]] Kv D v.1 :=
   letI := padicAlgebra (p := p) v.2
   kummerActLin (p := pv D v.1) (q := p) (continuous_padicEmb v.2)
-    (by have h := norm_natCast_prime_lt_one (K := D.Kt) (p := p) (w := D.V.sectFin v.1) v.2
-        rwa [map_natCast] at h)
+    (norm_natCast_lt_one_completion v.2)
     (norm_pv_lt_one v.1) (LogLink.gvEquivKv v.1) σ
 
 theorem kvActLin_apply (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1) (x : Kv D v.1) :
@@ -262,8 +260,8 @@ theorem factorAct_mem_iff (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1)
         z ∈ Iut.logShell (Kv D v.1) (pv D v.1) := by
     intro z
     have hp : (p : ℕ) = pv D v.1 := v.2.symm
-    rw [factorLogShell, hinj.mem_set_image, hp]
-    rfl
+    rw [factorLogShell, hinj.mem_set_image]
+    exact Iff.of_eq (congrArg (fun q : ℕ => z ∈ Iut.logShell (Kv D v.1) q) hp)
   rw [factorAct_factorMk, key, key, kvAct_mem_logShell_iff]
 
 variable (D p) in
@@ -382,7 +380,9 @@ theorem packetProj_reindex {j : ℕ} (p : Nat.Primes) (c : Fin (j + 1) → Vp D 
     simp only [LinAutFamily.packetProj, PiTensorProduct.map_tprod]
     rw [packetReindex_tprod]
     rfl
-  | add x y hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
+  | add x y hx hy =>
+    rw [map_add, map_add, map_add, map_add, hx, hy]
+    rfl
 
 /-- **The log-volume is natural in isomorphisms of processions**: an isomorphism `f : P ⟶ Q`
 with label bijection `π` of the capsule `j` maps a region of the packet of `P` to a region of the
@@ -393,8 +393,8 @@ theorem packetVol_map {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1)) (p :
       packetVol P j p c S := by
   rw [packetVol_eq Q j p _ _ (fun s v => (isoAtClass f j p s v).out.symm.trans
     (someFrames P j p ((Procession.Hom.perm f j).symm s) v))]
-  change componentVol _ _ (LinAutFamily.packetProj ℚ_[p] _ ''
-    Packet.reading _ (Packet.mapEquiv (Procession.Hom.perm f j) _ '' S)) = _
+  rw [show TensorPacket.map f j p = Packet.mapEquiv (Procession.Hom.perm f j)
+    (fun s v => (isoAtClass f j p s v).out) from rfl]
   rw [Packet.reading_mapEquiv, Set.image_image, packetVol]
   simp_rw [packetProj_reindex]
   rw [← Set.image_image (packetReindex _ _ _)]
