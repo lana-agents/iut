@@ -1805,6 +1805,13 @@ Iut.Multiradial.Theater.DHT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DCircPmCat.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackComp.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackArcComp.equiv_model	def
+# 2026-12-22 (MR30 WP-A1/WP-A3): the functoriality laws of the actions of Aut(G) used by the
+# contracted products of LogShell/Frame.lean and LogShell/TensorFrame.lean (defining conditions of data
+# constructed in LogShell/{NonArch,Ism,KummerAction,TensorPacket}.lean): `def`.
+Iut.Multiradial.LogShell.AutAction.act_refl	def
+Iut.Multiradial.LogShell.AutAction.act_trans	def
+Iut.Multiradial.LogShell.LinAutFamily.act_refl	def
+Iut.Multiradial.LogShell.LinAutFamily.act_trans	def
 # 2026-11-21 (MR13 run 17b, iut tfg pin 80bbc80): Prop fields of tfg construction data reaching the Iut import
 # closure via P1ThreeCuspStab (Algebraization/Hom of adic chart-algebra systems, Overlap.BaseMap, Piece0.Bottom,
 # the special covers P1Three.CuspChart.Special and their morphisms HomG): defining conditions of data constructed in tfg: `def`.
