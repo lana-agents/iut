@@ -1442,6 +1442,7 @@ ComplexAnalytic.relProjectiveLine.BundleData.hN₀	def
 ComplexAnalytic.relProjectiveLine.BundleData.hN₁	def
 CurvesJacobian.Cusp.BelyiData.finFQ	def
 CurvesJacobian.Cusp.BelyiData.finFV	def
+CurvesJacobian.Cusp.BelyiData.finDim	def
 CurvesJacobian.Cusp.BelyiData.finβ	def
 CurvesJacobian.Cusp.BelyiData.h3Q	def
 CurvesJacobian.Cusp.BelyiData.hFQ	def
@@ -1473,13 +1474,13 @@ CurvesJacobian.Cusp.CuspBranch.hm	def
 CurvesJacobian.Cusp.CuspBranch.pt_s	def
 CurvesJacobian.Cusp.CuspBranch.rel	def
 CurvesJacobian.Cusp.GaloisBelyiInput.isGalois	def
+CurvesJacobian.Cusp.GeomModel.charZero	def
 CurvesJacobian.Cusp.GeomModel.cusp	def
 CurvesJacobian.Cusp.GeomModel.finDim	def
 CurvesJacobian.Cusp.GeomModel.hY	def
 CurvesJacobian.Cusp.GeomModel.inj	def
 CurvesJacobian.Cusp.GeomModel.isOpen_range	def
 CurvesJacobian.Cusp.GeomModel.normal	def
-CurvesJacobian.Cusp.GeomModel.numberField	def
 CurvesJacobian.Cusp.GeomModel.toG_eq	def
 CurvesJacobian.Cusp.GeomModel.tower	def
 CurvesJacobian.Cusp.PBranch.etale	def
