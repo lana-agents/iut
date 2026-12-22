@@ -72,6 +72,21 @@ variable (G) in
 (IUT II, Definition 4.9 (i), Example 1.8 (iv)). -/
 abbrev OxMuG : Type := unitsBar G ⧸ CommGroup.torsion (unitsBar G)
 
+/-! Instances at the generic `G` (so that they are found quickly at concrete groups such as
+`G_v`, where the search through the direct limit is expensive). -/
+
+instance (priority := high) instCommGroupAbBar : CommGroup (AbBar G) := inferInstance
+
+instance (priority := high) instCommGroupUnitsBar : CommGroup (unitsBar G) := inferInstance
+
+instance (priority := high) instCommGroupOxMuG : CommGroup (OxMuG G) := inferInstance
+
+instance (priority := high) instNormalTorsionUnitsBar :
+    (CommGroup.torsion (unitsBar G)).Normal := inferInstance
+
+instance (priority := high) instAddCommGroupAdditiveOxMuG : AddCommGroup (Additive (OxMuG G)) :=
+  inferInstance
+
 /-- `O^×_{k̄}(ψ)`. -/
 def unitsBarMap (ψ : G ≃ₜ* G') : unitsBar G ≃* unitsBar G' :=
   ((barEquiv ψ).subgroupMap (unitsBar G)).trans (MulEquiv.subgroupCongr (map_unitsBar ψ))
