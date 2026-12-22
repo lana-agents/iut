@@ -299,10 +299,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       genuine `tempFrobV`, so `ThetaHT` no longer needs an abstract slot at the genuine instance.
       `thetaHTOfThetaData D` is the Θ-HT built from `D`.
     - `HT D` contains a Θ-HT, the capsules `†F_T`, `†F_J` of `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the
-      Θ^ell- and NF-bridges (Def 5.5 (i), 6.11 (ii)). The bridges are `D`-bridges on the associated
+      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)). The bridges are `D`-bridges on the associated
       `D`-strips (`HT.toDHT`); `HT.ofThetaData D` has the model bridges of `DHT.ofThetaData D`.
     - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
-    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i) / 5.6 (ii)) from `ResInputs` (whose
+    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii)) from `ResInputs` (whose
       Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
       gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`. `HT.nonempty_iso`: any two `HT`s
       are isomorphic (same inputs).

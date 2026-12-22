@@ -195,7 +195,7 @@ structure HT : Type 1 where
   Dcirc : DCircCat D
   /-- `†D^⊚±`, a category equivalent to `B(X̲_K)⁰`. -/
   DcircPm : DCircPmCat D
-  /-- The NF-bridge: a `D-NF`-bridge on the associated `D`-prime-strips, at `v ∈ V^non`. -/
+  /-- The D-part of the NF-bridge: a `D-NF`-bridge on the associated `D`-prime-strips, at `v ∈ V^non`. -/
   phiNF : ∀ (j : JStar D) (v : Vnon D),
     PolyMor (((FJ j).toD).non.comp v).C Dcirc.C (Piv D v).carrier (PiCK D)
   /-- The Θ^ell-bridge: a `D-Θ^ell`-bridge on the associated `D`-prime-strips, at `v ∈ V^non`. -/
