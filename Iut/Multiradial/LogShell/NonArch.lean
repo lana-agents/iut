@@ -104,12 +104,12 @@ variable (G) in
 5.8 (ii): `𝓘(G)` is functorial in isomorphisms of topological groups). -/
 def logShellAct : AutAction G (monoLogShell G) where
   act σ x := ⟨unitsQEquiv σ x, unitsQEquiv_mem_monoLogShell σ x.2⟩
-  act_refl x := Subtype.ext (unitsQEquiv_refl _)
-  act_trans σ τ x := Subtype.ext (unitsQEquiv_trans σ τ _)
+  act_refl _ := Subtype.ext (unitsQEquiv_refl _)
+  act_trans σ τ _ := Subtype.ext (unitsQEquiv_trans σ τ _)
 
 /-- **`𝓘(G)` depends on `G` only up to inner automorphisms.** -/
 theorem logShellAct_innerTrivial : (logShellAct G).InnerTrivial :=
-  fun σ γ hσ x => Subtype.ext (unitsQEquiv_inner σ γ hσ _)
+  fun σ γ hσ _ => Subtype.ext (unitsQEquiv_inner σ γ hσ _)
 
 end Group
 
@@ -135,20 +135,37 @@ def LogShellV.map {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.C Y.C) :
   Shell.map c
 
 variable (D) in
-/-- **The mono-analytic log-shells of a `D^⊢`-prime-strip at `V^non`** (IUT III, Proposition
-1.2 (ix), Theorem 3.11 (i)(a)): `P ↦ ∏_{v ∈ V^non} 𝓘(P_v)`, a functor on the groupoid of
+/-- **A group-theoretic datum of the `G_v`, read on the `D^⊢`-prime-strips**: for data `S v` with
+functorial `Aut(G_v)`-actions, `P ↦ ∏_{v ∈ V^non} Shell (A v) P_v`, a functor on the groupoid of
 `D^⊢`-prime-strips (isomorphisms in the sense of IUT I, §0). -/
-def logShellFunctor : DVdashStrip D ⥤ Type where
-  obj P := ∀ v : Vnon D, LogShellV (P.non.comp v)
-  map {P Q} f s v := LogShellV.map ((f : P.IsoClass Q).1 v) (s v)
+def stripFunctor {S : Vnon D → Type} (A : ∀ v, AutAction (Gv D v) (S v)) :
+    DVdashStrip D ⥤ Type where
+  obj P := ∀ v : Vnon D, Shell (A v) (P.non.comp v).C
+  map {P Q} f := TypeCat.ofHom fun s v => Shell.map ((f : P.IsoClass Q).1 v) (s v)
   map_id P := by
-    funext s
+    apply ConcreteCategory.hom_ext
+    intro s
     funext v
     exact Shell.map_refl_apply (s v)
   map_comp f g := by
-    funext s
+    apply ConcreteCategory.hom_ext
+    intro s
     funext v
     exact Shell.map_trans_apply _ _ (s v)
+
+theorem stripFunctor_map_apply {S : Vnon D → Type} (A : ∀ v, AutAction (Gv D v) (S v))
+    {P Q : DVdashStrip D} (f : P ⟶ Q) (s : (stripFunctor D A).obj P) (v : Vnon D) :
+    (stripFunctor D A).map f s v = Shell.map ((f : P.IsoClass Q).1 v) (s v) := rfl
+
+variable (D) in
+/-- **The mono-analytic log-shells of a `D^⊢`-prime-strip at `V^non`** (IUT III, Proposition
+1.2 (ix), Theorem 3.11 (i)(a)): `P ↦ ∏_{v ∈ V^non} 𝓘(P_v)`, a functor on the groupoid of
+`D^⊢`-prime-strips (isomorphisms in the sense of IUT I, §0). -/
+def logShellFunctor : DVdashStrip D ⥤ Type :=
+  stripFunctor D fun v => logShellAct (Gv D v)
+
+theorem logShellFunctor_obj (P : DVdashStrip D) :
+    (logShellFunctor D).obj P = ∀ v : Vnon D, LogShellV (P.non.comp v) := rfl
 
 theorem logShellFunctor_map_apply {P Q : DVdashStrip D} (f : P ⟶ Q)
     (s : (logShellFunctor D).obj P) (v : Vnon D) :
@@ -170,7 +187,7 @@ through the identity of `D^⊢_v = B(G_v)⁰` is a bijection (reconstruction, [M
 def tautEquiv :
     monoLogShell (Gv D v) ≃ LogShellV ((DVdashStrip.ofThetaData D).non.comp v) :=
   Shell.modelEquiv (A := logShellAct (Gv D v)) orbitEquivRecon_of_profinite
-    hasONSBasis_of_profinite isONSComplete_of_compact logShellAct_innerTrivial
+    hasONSBasis_of_profinite Theater.isONSComplete_of_compact logShellAct_innerTrivial
 
 theorem tautEquiv_apply (x : monoLogShell (Gv D v)) :
     tautEquiv v x = Shell.mk CategoryTheory.Equivalence.refl x := rfl
@@ -211,14 +228,13 @@ attribute [local instance] finiteDimensional_Lv_rigid in
 theorem range_kummerTaut :
     Set.range (kummerTaut v) = LogLink.iotaV v '' logShell (Kv D v) (pv D v) := by
   have h := LogLink.logLink_prop12_viii v (FStrip.ofThetaData D)
-  rw [← h.2, ← h.1, Set.image_image]
+  rw [← h.2, ← h.1]
   ext y
   constructor
   · rintro ⟨s, rfl⟩
-    exact ⟨_, ((tautEquiv v).symm s).2, rfl⟩
-  · rintro ⟨x, hx, rfl⟩
-    refine ⟨tautEquiv v ⟨x, hx⟩, ?_⟩
-    simp only [kummerTaut, Equiv.symm_apply_apply]
+    exact ⟨_, ⟨_, ((tautEquiv v).symm s).2, rfl⟩, rfl⟩
+  · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+    exact ⟨tautEquiv v ⟨x, hx⟩, by simp only [kummerTaut, Equiv.symm_apply_apply]⟩
 
 /-- **The log-volume of `𝓘(†D^⊢_v)`** (IUT III, Proposition 1.2 (ix)): the number `monoLogVol G_v`
 computed from the topological group `G_v` alone ([AbsTopIII], Proposition 5.8 (iii)); it is the

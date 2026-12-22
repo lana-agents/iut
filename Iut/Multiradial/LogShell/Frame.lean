@@ -232,6 +232,88 @@ def mapEquivOfClass (c : CatIsom X Y) : Shell A X ≃ Shell A Y where
   left_inv := map_symm_map c
   right_inv := map_map_symm c
 
+/-! ### Changing the identification -/
+
+/-- **Any two identifications differ by an automorphism of `G`** (given `OrbitEquivRecon`):
+`[(e', x)] = [(e, σ⁻¹ · x)]` for some `σ`. -/
+theorem exists_mk_eq_mk_act (hr : OrbitEquivRecon G G) (e e' : X ≌ OrbitObj G) :
+    ∃ σ : G ≃ₜ* G, ∀ x, (mk e' x : Shell A X) = mk e (A.act σ.symm x) := by
+  obtain ⟨σ, ⟨i⟩⟩ := hr (e.symm.trans e')
+  refine ⟨σ, fun x => Eq.symm (mk_eq_mk_of_rel (A := A) (e := e) (x := A.act σ.symm x)
+    (e' := e') (x' := x) ⟨σ, ⟨?_⟩, (A.act_act_symm σ x).symm⟩)⟩
+  exact (Functor.leftUnitor e'.functor).symm ≪≫ Functor.isoWhiskerRight e.unitIso _ ≪≫
+    Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft e.functor i
+
+/-! ### Local permutations (the `Ism`-type indeterminacies read through identifications) -/
+
+variable (A) in
+/-- The permutation `x ↦ σ · x` of `S`. -/
+def actPerm (σ : G ≃ₜ* G) : Equiv.Perm S where
+  toFun := A.act σ
+  invFun := A.act σ.symm
+  left_inv := A.act_symm_act σ
+  right_inv := A.act_act_symm σ
+
+/-- **A local permutation of `Shell A X`**: one that, read through some identification
+`e : X ≌ B(G)⁰`, is an element of the group `Q` of permutations of `S`. -/
+def IsLocal (Q : Subgroup (Equiv.Perm S)) (φ : Equiv.Perm (Shell A X)) : Prop :=
+  ∃ e : X ≌ OrbitObj G, ∃ q ∈ Q, ∀ x, φ (mk e x) = mk e (q x)
+
+/-- `Q` is stable under the automorphisms of `G`. -/
+def AutStable (Q : Subgroup (Equiv.Perm S)) : Prop :=
+  ∀ σ : G ≃ₜ* G, ∀ q ∈ Q, actPerm A σ * q * (actPerm A σ)⁻¹ ∈ Q
+
+/-- **A local permutation is local through every identification** (given `OrbitEquivRecon` and
+the stability of `Q` under `Aut(G)`). -/
+theorem IsLocal.exists_at (hr : OrbitEquivRecon G G) {Q : Subgroup (Equiv.Perm S)}
+    (hQ : AutStable (A := A) Q) {φ : Equiv.Perm (Shell A X)} (h : IsLocal Q φ)
+    (e' : X ≌ OrbitObj G) : ∃ q ∈ Q, ∀ x, φ (mk e' x) = mk e' (q x) := by
+  obtain ⟨e, q, hq, hφ⟩ := h
+  obtain ⟨σ, hσ⟩ := exists_mk_eq_mk_act (A := A) hr e e'
+  refine ⟨actPerm A σ * q * (actPerm A σ)⁻¹, hQ σ q hq, fun x => ?_⟩
+  rw [hσ, hσ, hφ]
+  congr 1
+  change q (A.act σ.symm x) = A.act σ.symm (A.act σ (q (A.act σ.symm x)))
+  rw [A.act_symm_act]
+
+/-- **The local permutations form a subgroup** (`X` admitting an identification with `B(G)⁰`). -/
+def localSubgroup (hne : Nonempty (X ≌ OrbitObj G)) (hr : OrbitEquivRecon G G)
+    (Q : Subgroup (Equiv.Perm S)) (hQ : AutStable (A := A) Q) :
+    Subgroup (Equiv.Perm (Shell A X)) where
+  carrier := {φ | IsLocal Q φ}
+  one_mem' := by
+    obtain ⟨e⟩ := hne
+    exact ⟨e, 1, Q.one_mem, fun _ => rfl⟩
+  mul_mem' {φ ψ} hφ hψ := by
+    obtain ⟨e, q, hq, h⟩ := hφ
+    obtain ⟨q', hq', h'⟩ := IsLocal.exists_at hr hQ hψ e
+    refine ⟨e, q * q', Q.mul_mem hq hq', fun x => ?_⟩
+    rw [Equiv.Perm.mul_apply, h', h]
+    rfl
+  inv_mem' {φ} hφ := by
+    obtain ⟨e, q, hq, h⟩ := hφ
+    refine ⟨e, q⁻¹, Q.inv_mem hq, fun x => ?_⟩
+    apply φ.injective
+    rw [Equiv.Perm.apply_inv_self, h, Equiv.Perm.apply_inv_self]
+
+theorem mem_localSubgroup {hne : Nonempty (X ≌ OrbitObj G)} {hr : OrbitEquivRecon G G}
+    {Q : Subgroup (Equiv.Perm S)} {hQ : AutStable (A := A) Q} {φ : Equiv.Perm (Shell A X)} :
+    φ ∈ localSubgroup hne hr Q hQ ↔ IsLocal Q φ := Iff.rfl
+
+/-- **Naturality of the local permutations**: transport along a class of equivalences
+`c : CatIsom X Y` conjugates local permutations of `Shell A X` into local permutations of
+`Shell A Y`. -/
+theorem IsLocal.permCongr {Q : Subgroup (Equiv.Perm S)} {φ : Equiv.Perm (Shell A X)}
+    (h : IsLocal Q φ) (c : CatIsom X Y) : IsLocal Q ((mapEquivOfClass c).permCongr φ) := by
+  obtain ⟨f, rfl⟩ := CatIsom.mk_surjective c
+  obtain ⟨e, q, hq, hφ⟩ := h
+  refine ⟨f.symm.trans e, q, hq, fun x => ?_⟩
+  have hm : ∀ y, (mk (f.symm.trans e) y : Shell A Y) = map (CatIsom.mk f) (mk e y) :=
+    fun y => rfl
+  rw [Equiv.permCongr_apply, hm, hm]
+  change map (CatIsom.mk f) (φ (map (CatIsom.mk f).symm (map (CatIsom.mk f) (mk e x)))) = _
+  rw [map_symm_map, hφ]
+
 /-! ### The model `B(G)⁰` -/
 
 variable (A) in
