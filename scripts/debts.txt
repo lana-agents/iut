@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	356	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	44	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	360	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	48	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	72	MR13	finite-index slimness of Pi^tp_Y
@@ -207,3 +207,8 @@ Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) a
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The coricity
 # Mmod.proj_map, MMOD_eq and Mmod.nonInterference are unconditional.
+# WP-H1 (MR30 Phase I, 2026-12-22): Multiradial/Theater/DHT.lean. hEl +4, hDGC +4: the consumer
+# `DHT.phiNF_equivariant` (F_l^*-equivariance of the D-NF-bridge of any object-level D-Hodge theater,
+# transported from `actStar_comp`; same named inputs as `exists_normCK_eq`) and its docstring. No new debt.
+# Merge with main after #38 (hDGC 348 there): 348 + 4 = 352 (recounted with shell_lint.sh --debts).
+# Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
