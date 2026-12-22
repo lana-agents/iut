@@ -33,7 +33,10 @@ Each factor carries its own copy of the local indeterminacy group (Ind2): `Ism(P
 
 * `IsmFull.map f`, `Ind2At.map f`: isomorphisms of strips (processions) transport the (Ind2)-groups
   as group homomorphisms, and **`stripShells_map_smul`, `capsuleShells_map_smul`**: the transport
-  of log-shells is equivariant. So the (Ind2)-indeterminacy is natural in the input.
+  of log-shells is equivariant. At `V^non` this holds **by construction**: `IsmFull.map` is
+  *defined* as conjugation by the transport of log-shells (`ismOnMap`), so the equivariance is
+  `coe_ismOnMap_apply` plus `Shell.map_symm_map`. The real inputs are `IsmOn.permCongr_mem` (WP-A1:
+  the conjugate stays in `Ism`) and, at `V^arc`, `arcLogShellFunctor_map_smul` (WP-A2).
 
 ## Remark on the (Ind2)-group of `Main.lean`
 
@@ -229,7 +232,12 @@ def IsmFull.map {P Q : DVdashStrip D} (f : P ⟶ Q) : IsmFull P ≃* IsmFull Q :
     (MulEquiv.refl _)
 
 /-- **The transport of log-shells is (Ind2)-equivariant**: for an isomorphism `f : P ⟶ Q` of
-`D^⊢`-prime-strips, `f_*(β · x) = f_*(β) · f_*(x)`. -/
+`D^⊢`-prime-strips, `f_*(β · x) = f_*(β) · f_*(x)`.
+
+At `V^non` this holds **by construction**: `IsmFull.map` (`ismOnMap`) is defined as conjugation by
+the transport of log-shells, so the proof is `coe_ismOnMap_apply` plus `Shell.map_symm_map`. The real
+input is `IsmOn.permCongr_mem` (WP-A1: the conjugate stays in `Ism`). At `V^arc` the input is
+`DVdashStrip.arcLogShellFunctor_map_smul` (WP-A2). -/
 theorem stripShells_map_smul {P Q : DVdashStrip D} (f : P ⟶ Q) (β : IsmFull P)
     (x : (stripShells D).obj P) :
     (stripShells D).map f (β • x) = IsmFull.map f β • (stripShells D).map f x := by
@@ -281,8 +289,11 @@ def Ind2At.map {P Q : Input D} (f : P ⟶ Q) : Ind2At P →* Ind2At Q where
   map_mul' β γ := funext fun _ => funext fun _ => map_mul (IsmFull.map _) (β _ _) (γ _ _)
 
 /-- **The transport of the log-shells of the capsules is (Ind2)-equivariant**: for an
-isomorphism `f : P ⟶ Q` of input processions, `f_*(β · x) = f_*(β) · f_*(x)`. This is the
-naturality of the (Ind2)-indeterminacy in the input. -/
+isomorphism `f : P ⟶ Q` of input processions, `f_*(β · x) = f_*(β) · f_*(x)`.
+
+At `V^non` this holds **by construction** (see `stripShells_map_smul`): `Ind2At.map` is defined via
+conjugation by the transport of log-shells. The real inputs are `IsmOn.permCongr_mem` (WP-A1) and,
+at `V^arc`, `arcLogShellFunctor_map_smul` (WP-A2). -/
 theorem capsuleShells_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (x : (capsuleShells D).obj P) :
     (capsuleShells D).map f (β • x) = Ind2At.map f β • (capsuleShells D).map f x :=

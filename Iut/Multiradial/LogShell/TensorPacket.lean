@@ -60,7 +60,8 @@ preserves the log-shell `𝓘_{K_v}`. The model factor is the factor `K_v` of th
 
 * The action of `Ism(P_{j,t,v})` on the packets: `IsmOn` (`LogShell/Ism.lean`) acts on the log-shell
   inside `k∼(G_v) = ℚ ⊗ O^{×μ}(G_v)`, and its transport to `K_v` is not formalised. The (Ind2)
-  action on the factors of the packets is `capsuleShells_map_smul` (`LogShell/Packet.lean`).
+  action on the log-shells of the capsules in `k∼` (not on the `K_v`-factors of `TensorPacket`) is
+  `capsuleShells_map_smul` (`LogShell/Packet.lean`).
 * The archimedean packets (from `ArcLogShell`, WP-A2) and the weighted sum over the summands `c`
   (`LocalTheory.processionVol` of the concrete container).
 -/
