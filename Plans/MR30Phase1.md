@@ -237,6 +237,14 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - Size: 1–2 k lines. Uses #16 at most.
 - **WP-A2** ∥ *Archimedean log-shells from `TM^⊢`* (`Arc.lean` `TMVdash`): the closed unit disc / radius-π
   region and its `ℤ/2`-action. About 0.5–1 k lines.
+  - **Status (PR #45, 2026-12-22): done.** `PrimeStrip/ArcLogShell.lean`, about 650 lines, no hypotheses, no debts;
+    #15 (`AbsTopIIICor27`) was not needed.
+    - Construction: the closed `π`-disc in `ℝ × log(C^×)`, where `log(C^×)` is the one-parameter subgroups of
+      the units with the intrinsic norm.
+    - Proved: on the model it is the closed disc of radius `π` in `ℂ`, and the involution is complex
+      conjugation; `TM^⊢`-automorphisms act through `ℤ/2`.
+    - Functor `arcLogShellFunctor D v : DVdashStrip D ⥤ Type`, `ℤ/2`-equivariant. The groupoid instance moved
+      to `PrimeStrip/VdashGroupoid.lean`.
 - **WP-H1** ∥ *Object-level D-Θ^{±ell}NF-Hodge theater.*
   - `DHT D` with `D^⊚`, `D^⊚±`, the capsules of D-strips, `φ^NF_⋇ := phiNFStarEps`, `φ^Θell := phiEllCsp`,
     and the labels `labCuspCirc` (`Theater/*.lean`).
