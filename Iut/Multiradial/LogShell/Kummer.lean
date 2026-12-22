@@ -184,11 +184,11 @@ theorem mem_latticeG_iff_lattice (i : OpenIdx (Ω ≃ₐ[k] Ω)) (a : OxMuG (Ω 
   rw [mem_latticeG_iff_fixed (p := p)]
   constructor
   · rintro ⟨u, hu, hua⟩
-    refine ⟨u, IntermediateField.mem_restrictScalars.2 ?_, hua⟩
+    refine ⟨u, (IntermediateField.mem_restrictScalars ℚ_[p]).2 ?_, hua⟩
     rw [fld, IntermediateField.mem_fixedField_iff]
     exact hu
   · rintro ⟨u, hu, hua⟩
-    have h := IntermediateField.mem_restrictScalars.1 hu
+    have h := (IntermediateField.mem_restrictScalars ℚ_[p]).1 hu
     rw [fld, IntermediateField.mem_fixedField_iff] at h
     exact ⟨u, h, hua⟩
 
