@@ -16,9 +16,10 @@ import Iut.Cor312.ThetaData.Basic
 for admissible prime data `P` over global data whose `j`-invariant is not one of the four
 exceptional values `AffOrbicurve.excJ`, the orbicurve data `C̲_K`, `X̲_K`, `ε` (IUT I,
 Definition 3.1(d), (f)) and the local theta data `V` (Definition 3.1(e), (f)) over the model
-orbicurves with their genuine fundamental groups and cores. The core condition of Definition 3.1(d) (`C_K` is the `K`-core of
-`X_K`, for the genuine cores) is derived from [CanLift], Proposition 2.7
-(`Iut.Anabelian.hasCoreUniversally_of_j`, from `OrbicurveCores.canLift27`); it is not an input.
+orbicurves with their genuine fundamental groups and cores. The core condition of
+Definition 3.1(d) (`C_K` is the `K`-core of `X_K`, for the genuine cores) is derived
+from [CanLift], Proposition 2.7 (`Iut.Anabelian.hasCoreUniversally_of_j`, from
+`OrbicurveCores.canLift27`); it is not an input.
 
 ## The construction (IUT IV, proof of Corollary 2.2, (P7))
 
