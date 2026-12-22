@@ -2682,3 +2682,95 @@ Mathlib `WeierstrassCurve.twoTorsionPolynomial` docstring (roots = `x`-coordinat
   `ValCompat`, `UCompat`, `RecTripleIso` (wave 8 survey, items A, D, C).
 * **CI.** `lake build --wfail` green on the code head (run 50766887678, 12566 jobs); `mk_all --check` passes locally;
   `scripts/shell_lint.sh --debts` passes.
+
+### Wave 10 track B (2026-12-21): `AutPreservesNFPoints` reduced to the comparison with `K₁ = \bar{ℚ} ∩ k` (not discharged)
+* **Why not the NF-Kummer test.** `IsNFKummerTest` (`Thm19/NFKummer.lean`) quantifies over the NF-point
+  decomposition groups, so transporting it along `Φ` presupposes `AutPreservesNFPoints` (circular).
+* **Why not the descent of the Cor 3.8 (d) open directly.** cj's `cor38_exists_of_data` builds `U_{X₂}` from the
+  geometric realisation of the transported Belyi chain (`exists_cover_fill`, `cor38_side2`); `IsGeomCandidate₂` keeps
+  only `Y`, `U'`, `q`, not the tripod cover, so the descent along the chain would need the chain internals of cj plus
+  the `\bar{ℚ}`-descent of covers of `ℙ¹ ∖ {0, 1, ∞}` and the finiteness of `Isom` schemes. Not attempted.
+* **Route taken.** Over `K₁ = \bar{ℚ} ∩ k` every closed point of `X_{K₁}` is an NF-point, and the Belyi
+  cuspidalisation of an automorphism works over any char-0 field with slim `G_K` (cj is generic). So:
+  - **Proved** (`Thm19/DecompIsoAutGen.lean`): `map_mem_ptDecomps_aut_gen`: for `X = (E₀ ∖ {O})_K`, `K ⊇ K₀` of
+    characteristic `0`, slim `G_K`, `CycNoExponent K Ω 3`, `E₀[2]` rational, every `Δ`-preserving automorphism of
+    `Π_X` maps `ptDecompsNF` into `ptDecomps`. Input `RelIsomDGCFin K` (cj `cor38_exists_of_data`,
+    `hasGaloisBelyiData_bcExt_numberField`, `nonempty_galoisBelyiInput`, iut `map_mem_ptDecomps_of_lift`, `isoOfAut`).
+  - **New named debts** (`PrimeStrip/LocalNFDescent.lean`):
+    `SubPadicDGC k` (`∀ K₁ → k, RelIsomDGCFin K₁`: [LocAn] Thm A / [Mzk5] Thm 4.12 over sub-`p`-adic fields, the
+    literature theorem of `hDGC`, `hDGCp`); `NFHenselComparison p k E₀` (+`At`): some `K₁ ⊇ K₀` with `K₁ → k`, an
+    algebraic closure `Ω₁` (`G_{K₁}` slim, `CycNoExponent K₁ Ω₁ 3`) and `c : Π_{X_k} ≃ₜ* Π_{X_{K₁}}` matching `Δ`,
+    with `c(ptDecompsNF_k) ⊆ ptDecompsNF_{K₁}` and `c⁻¹(ptDecomps_{K₁}) ⊆ ptDecompsNF_k`. True for `K₁ = \bar{ℚ} ∩ k`,
+    `Ω₁ = \bar{ℚ}`, `c` = restriction: `G_k ≅ G_{K₁}` (henselian `K₁`, Krasner), invariance of the geometric `π₁`
+    of a curve under `\bar{ℚ} ⊆ Ω` in characteristic `0` ([SGA1] XIII 2.12, 4.6; X 1.8), decomposition groups of
+    `y ∈ X(\bar{ℚ})` and of its image correspond (`k(y) = k·K₁(y)`), closed points of `X_{K₁}` are `\bar{ℚ}`-points.
+    `NFHenselComparison` is not vacuous: `K₁ = k`, `c = id` would need every closed point of `X_k` to be an NF-point.
+  - **Proved reduction** `autPreservesNFPoints_of_nfHenselComparison` (`Φ₁ = c ∘ Φ ∘ c⁻¹` is `Δ`-preserving;
+    `c(D)` is an NF-point decomposition group of `X_{K₁}`; `Φ₁(c(D)) ∈ ptDecomps_{K₁}` by `map_mem_ptDecomps_aut_gen`;
+    `c⁻¹` of it is `Φ(D)`, in `ptDecompsNF_k`). It proves the statement *without* the proviso of
+    `AutPreservesNFPoints` (that `Φ(D)` is a point decomposition group). At `v`:
+    `autPreservesNFPointsAt_of_nfHenselComparison`, `fieldLiftEtAlg_of_nfHenselComparison_hj(_good)` (the field
+    statement at `v` from `DeltaCharacteristic(Et)`, `hDGCp`, `hj`, `SubPadicDGC (K_v)`, `NFHenselComparisonAt D v`,
+    `LocalNFStageConjAt D v`).
+* **What moved.** The `\bar{ℚ}`-descent content is now in `NFHenselComparison`, in the standard form of the invariance
+  of `π₁` for the natural comparison map (no automorphism, no Belyi cuspidalisation, no anabelian input). The
+  anabelian part is proved over `K₁` from `SubPadicDGC`. The finiteness of `Isom` schemes is no longer used.
+  `SubPadicDGC` is formally a new hypothesis (it is not derived from `hDGCp`), but it is the same published theorem.
+* **Debts.** Added `SubPadicDGC` (10), `NFHenselComparison` (8), `NFHenselComparisonAt` (6). `AutPreservesNFPoints`
+  7 → 12 and `AutPreservesNFPointsAt` 7 → 12 (conclusions of the reduction, docstrings; the old consumers keep it).
+  Pass-throughs: `hDGCp` 52 → 58, `FieldLiftEtAlg` 15 → 17, `DeltaCharacteristic` 37 → 38, `DeltaCharacteristicEt`
+  12 → 13, `LocalNFStageConjAt` 9 → 11; `hDGC` 343 → 348 (the generic hypothesis of `map_mem_ptDecomps_aut_gen`).
+* **CI.** `lake build --wfail` green (runs 50892800555 code head, 50892964693 docs head; 12568 jobs); `mk_all --check`
+  and `scripts/shell_lint.sh --debts` pass locally.
+* **Next.** `NFHenselComparison` needs: `G_{K₁} ≅ G_k` for henselian `K₁` (Mathlib has no Krasner lemma for
+  henselian fields), the invariance of `π₁ᵉᵗ` of curves under algebraically closed base change in characteristic `0`
+  (not in Mathlib; cj has none), and the comparison of `arithDecomp` along it.
+
+### Wave 10 track C (2026-12-21): `DeltaCharacteristicEt` at every `v` from local class field theory and [AbsAnab] Lemma 1.1.5
+* **Goal and outcome.** Discharge `DeltaCharacteristicEt D v` (every automorphism of the profinite `π₁(X̲_v)` preserves
+  `Δ = ker piConstX`) at `v ∈ V^bad`, where it was a separate debt. **Reduced, at every `v`, to two named arithmetic
+  inputs.** These are the inputs of Mochizuki's proof ([AbsAnab] Lemma 1.3.8 "follows formally from Lemmas 1.1.4,
+  1.1.5"). The group-theoretic part is proved.
+* **Proved (`PrimeStrip/DeltaCharEt.lean`, new).** `contHom ℓ U` (`Hom_cont(U, ℚ_ℓ)` as a `ℚ_ℓ`-subspace of `U → ℚ_ℓ`),
+  `homRank ℓ U` (its `finrank`), `contHomComap`, **`homRank_congr`** (invariance under `≃*` homeomorphisms). Generic,
+  for `φ : P →* G` continuous and surjective, `P` compact, totally disconnected, `G` Hausdorff:
+  **`ker_le_iff_index_map`** (for finite index `H`: `ker φ ≤ H ↔ [G : φ(H)] = [P : H]`, from
+  `comap φ (map φ H) = H ⊔ ker φ`), `comapEquiv`, `homRank_comap`, `homRank_eq_of_open`, **`ker_le_comap_of_homRank`**
+  (an automorphism `α` keeps `ker φ` inside `α⁻¹(H)` for every open `H ⊇ ker φ`: `homRank p − homRank ℓ` equals
+  `[G : φ(·)]·n` and is `α`-invariant) and **`map_eq_one_iff_of_homRank`** (with
+  `ProfiniteGrp.closedSubgroup_eq_sInf_open`: `α(ker φ) = ker φ`). This is [AbsAnab] Lemma 1.1.4 (ii) (the
+  characterisation of `Δ` by `dim_{ℚ_p} − dim_{ℚ_ℓ}` of abelianisations of open subgroups) and the deduction of Lemma
+  1.3.8. At `v`: **`deltaCharacteristicEt_of_homRank`** (for some prime `ℓ > p_v`, `n = [K_v : ℚ_{p_v}] > 0`,
+  `φ = piConstX (Xv D v)`, surjective by `piConstX_surjective`) and
+  **`fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank`** (`FieldLiftEtAlg D v` with `DeltaCharacteristicEt` replaced
+  by the two inputs; valid at `v ∈ V^bad`).
+* **New named debts** (`scripts/debts.txt`):
+  - **`GkHomRankPadic p k k̄`** (generic; at `v`: **`GkHomRankAt D v`**, same statement): for `k / ℚ_p` finite, an
+    algebraic closure `k̄` and an open `U = G_{k'} ≤ Gal(k̄/k)`: `homRank p U = [G_k : U]·[k : ℚ_p] + 1` and
+    `homRank ℓ U = 1` for primes `ℓ ≠ p`. This is standard local class field theory:
+    `G_{k'}^{ab} ≅ (k'^×)^∧ ≅ \hat{ℤ} × μ(k') × ℤ_p^{[k' : ℚ_p]}` and `[k' : k] = [G_k : U]` ([AbsAnab] Prop 1.2.1;
+    Serre, *Local Fields*; Neukirch II (5.7)). The local-class-field-theory dependency supplies the Artin map
+    (`PadicField.artin_injective`, `artin_naturality`, used by cj's `PadicSlim.lean`); the rank statement is not
+    derived from it here.
+  - **`DeltaHomRankEt D v`**: for open `H ≤ π₁(X̲_v)` and primes `ℓ ≠ p_v`,
+    `homRank p H + homRank ℓ φ(H) = homRank ℓ H + homRank p φ(H)`, where `φ = piConstX`. Its content: Tate duality
+    `H²(G_{k'}, ℚ_ℓ) = 0` makes `0 → Hom(G_{k'}, ℚ_ℓ) → Hom(H, ℚ_ℓ) → Hom(Δ_H, ℚ_ℓ)^{G_{k'}} → 0` exact, and [AbsAnab]
+    Lemma 1.1.5 (the hypothesis (∗) of Lemma 1.1.4 for hyperbolic curves over `p`-adic fields: weights of Tate
+    modules of semi-abelian varieties; Faltings–Chai) gives equal dimensions for `p` and `ℓ`. The difference is
+    essential. At `v ∈ V^bad` the Tate-curve covers `G_m/q^{nℤ} → E_v` give `G`-invariant `Δ → ℚ_p` and `Δ → ℚ_ℓ`. So
+    `homRank p H = homRank p φ(H)` is false in general, while the difference statement holds.
+* **Honest scope.** `DeltaCharacteristicEt` is not removed from the ledger: its consumers (`LocalNFPoints`,
+  `LocalNFStage`, `LocalCoreSelfComm`, `LocalOpenBridge`) still take it, and it is now a theorem from
+  `GkHomRankAt D v` and `DeltaHomRankEt D v` at every `v`. This is a reduction to the two arithmetic inputs of the
+  published proof (LCFT; Lemma 1.1.5 with Tate duality), not a full discharge. The group-theoretic content
+  (Lemma 1.1.4 (ii) and the deduction of Lemma 1.3.8) is proved and did not move into the new debts. The tempered
+  `DeltaCharacteristic` at `V^bad` is not touched.
+* **Debts.** Added `GkHomRankPadic` (6), `GkHomRankAt` (6), `DeltaHomRankEt` (6). `DeltaCharacteristicEt` 12 → 20 (the
+  new file's docstrings and the conclusion `deltaCharacteristicEt_of_homRank`). `DeltaCharacteristic` 37 → 39
+  (docstrings). `hDGCp` 52 → 54, `FieldLiftEtAlg` 15 → 16, `AutPreservesNFPointsAt` 7 → 8 and `LocalNFStageConjAt`
+  9 → 10 come from the new consumer `fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank`. None removed.
+* **Next.** `GkHomRankPadic`: the structure of `O_{k'}^×` (`p`-adic logarithm) together with the Artin isomorphism
+  `G^{ab} ≅ (k'^×)^∧` (the dependency proves injectivity and naturality). `DeltaHomRankEt`: inflation–restriction for
+  continuous homomorphisms (provable), Tate duality for `H²(G_{k'}, ℚ_ℓ)`, and the weights (Lemma 1.1.5).
+* **CI.** `lake build --wfail` green on the code head (run 50894628414); `scripts/shell_lint.sh --debts` passes; the
+  imports in `Iut.lean` are sorted.

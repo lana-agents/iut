@@ -8,7 +8,7 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	343	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hDGC	348	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	37	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
@@ -20,7 +20,7 @@ PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	11	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
 TempAutLift	8	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
-DeltaCharacteristic	37	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	40	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	45	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	15	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
@@ -43,7 +43,7 @@ IsThetaRootModel	8	MR13/MR14	[EtTh] Def 2.5 on the genuine tempered pi_1 (record
 # Thm19/DecompIsoPadic.lean) and the reduction of PFixedLift (PrimeStrip/PFixedField.lean). The
 # PFixedLift/TauLift lines there are conclusions of reductions (pFixedLift_of_fieldLift,
 # tauLift_of_fieldLift), not new consumers; their maxima above are raised accordingly.
-hDGCp	52	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
+hDGCp	60	MR7	existence half of the rel-isom-DGC over finite extensions of Q_p ([LocAn] Thm A; same theorem as hDGC)
 FieldLift	20	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar_p
 # Wave 3 (2026-12-16): curves-jacobian pin fead165. `HasGaloisBelyiData` is discharged for the opens
 # defined over a number field of a base changed curve of strictly Belyi type (cj
@@ -65,7 +65,7 @@ TempAutExtends	7	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) alo
 # `FieldLiftEt` is equivalent to the field statement without continuity, `FieldLiftEtAlg`
 # (`fieldLiftEt_iff_fieldLiftEtAlg`, using `piToGX_surjective`); the `FieldLiftEt` occurrence there
 # is that equivalence, not a new consumer. `FieldLiftEtAlg` (+ `TempAutExtends` at V^bad) is the open input.
-FieldLiftEtAlg	15	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1(X_v)) compatible with field automorphisms of Qbar (no continuity)
+FieldLiftEtAlg	18	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1(X_v)) compatible with field automorphisms of Qbar (no continuity)
 # Wave 3 T6c (2026-12-16): H3 at V^bad reduced to PivCountable + the two inputs below
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
@@ -87,7 +87,7 @@ hEvalKummer	18	MR15/MR23	hn restated: x^*eta ~ kum(Theta(i)) for abstract eta, a
 # conclusions of that reduction and docstrings, not consumers. DeltaCharacteristic +8 there: the consumer
 # `fieldLiftEtAlg_of_localNFConj_good` (v not in V^bad) via `deltaCharacteristicEt_of_deltaCharacteristic`,
 # and docstrings. The inline hDelta of `fieldLiftAlgOf_oncePunctured_of_nfConj` is not consumed.
-DeltaCharacteristicEt	12	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered)
+DeltaCharacteristicEt	21	MR13/MR2	[AbsAnab] Lemma 1.3.8 for the profinite pi_1(X_v) (= DeltaCharacteristic at v not in V^bad; separate at V^bad, where Pi_v is tempered); since wave 10 track C a conclusion at every v of GkHomRankAt + DeltaHomRankEt
 PivAutExtends	24	MR9/MR13	Delta-preserving automorphisms of pi_1(X_v) extend to pi_1(E_v \ {O}) (local ExtendAut.exists_extend: K_v-core C_v, [AbsTopII] Cor 3.3 (i), [CanLift] Prop 2.7; Delta_X unique torsion-free index-2 subgroup of Delta_C)
 LocalNFConj	14	MR9	local [AbsTopIII] Thm 1.9 (e) for (E_0 \ {O})_k, E_0 over a number field, k/Q_p finite, Qbar-form (step (c): local exists_conj_of_aut, Delta-preserving automorphisms of the Galois model); since wave 7 a conclusion of AutPreservesNFPoints + LocalNFStageConj (+ hDGCp), localNFConj_of_autPreservesNFPoints
 # Wave 6 track B (2026-12-20): step (b), first half (Thm19/DecompIsoPadicAut.lean,
@@ -113,10 +113,10 @@ AutNFConj	7	MR9	plain definition, the old body of the debt LocalNFConj; must not
 # DeltaCharacteristic +1, DeltaCharacteristicEt +1, PivAutExtends +2, hDGCp +8 with the generic
 # reduction; FieldLiftEtAlg +3 are their conclusions and docstrings). Thm19/NFModelE.lean (the NF-model
 # Qbar(x, y) of E \ {O} over any char-0 field, proved, no debt) mentions LocalNFStageConj in a docstring.
-AutPreservesNFPoints	7	MR9	step (b), second half: a Delta-preserving automorphism of Pi_U of (E_0 \ {O})_k (k/Q_p finite) maps an NF-point decomposition group whose image is a point decomposition group to an NF-point decomposition group (Qbar-descent of the cover of [AbsTopII] Cor 3.8 (d); [AbsTopII] Cor 3.7 (a))
+AutPreservesNFPoints	12	MR9	step (b), second half: a Delta-preserving automorphism of Pi_U of (E_0 \ {O})_k (k/Q_p finite) maps an NF-point decomposition group whose image is a point decomposition group to an NF-point decomposition group (Qbar-descent of the cover of [AbsTopII] Cor 3.8 (d); [AbsTopII] Cor 3.7 (a)); since wave 10 a conclusion of SubPadicDGC + NFHenselComparison (+ E_0[2] rational), autPreservesNFPoints_of_nfHenselComparison
 LocalNFStageConj	12	MR9	local NF-stage reconstruction ([AbsTopIII] Thm 1.9 (b)-(e) on NF-stages, local RecTripleIso chain): NFConj for the Delta-preserving automorphisms of the Galois model of (E_0 \ {O})_k that permute the NF-points; LocalNFConj restricted to them (formally weaker (implied by `LocalNFConj`, see `localNFStageConj_of_localNFConj`); it still contains the whole local NF-stage chain)
-AutPreservesNFPointsAt	7	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement)
-LocalNFStageConjAt	9	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)
+AutPreservesNFPointsAt	13	MR9	instance of the debt AutPreservesNFPoints at K_v, E_K (same statement); since wave 10 a conclusion of SubPadicDGC (K_v) + NFHenselComparisonAt
+LocalNFStageConjAt	12	MR9	instance of the debt LocalNFStageConj at K_v, E_K (same statement)
 # Wave 6 track A (2026-12-20): PivAutExtends reduced (PrimeStrip/LocalCoreExtend.lean,
 # `pivAutExtends_of_core`; PrimeStrip/LocalCoverIndex.lean, `pivAutExtends_of_selfComm`) to the single
 # input below, via ExtendAut.exists_extend on pi_1(C_v), C_v = (E_v \ {O})/{+-1} (iut's orbicurve
@@ -170,3 +170,16 @@ LocalNFConstKummerAt	4	MR9	instance of the debt LocalNFConstKummer at K_v, E_K (
 # localNFStageConjAt_of_localConstKummerAt), not consumers.
 LocalConstKummer	9	MR9	local NF-stage chain on the constant stages ([AbsTopIII] Thm 1.9 (e) for the NF constants over k/Q_p): for the Delta-preserving NF-point permuting automorphisms of the Galois model of (E_0 \ {O})_k, maps H_K of the constant stages U_K into lim H^1(Pi_V, Zhat(1)) intertwining the stage conjugations there (ConstStageConjEquivariant) and sigma in Aut(Qbar) with kappa(sigma c) = H_K(kappa_K c) for algebraic c in K^x (KummerConstCompatConst); formally weaker than LocalNFConstKummer; the H part holds for the canonical constStageMap
 LocalConstKummerAt	4	MR9	instance of the debt LocalConstKummer at K_v, E_K (same statement)
+# Wave 10 track C (2026-12-21): DeltaCharacteristicEt PROVED at every v (in particular at v in V^bad) from two
+# arithmetic inputs, the inputs of the published proof of [AbsAnab] Lemma 1.3.8 (PrimeStrip/DeltaCharEt.lean,
+# deltaCharacteristicEt_of_homRank). The group theory ([AbsAnab] Lemma 1.1.4 (ii): an open H contains Delta iff
+# dim Hom(H, Q_p) - dim Hom(H, Q_l) = [P : H] [K_v : Q_p]; the deduction of Lemma 1.3.8; closed subgroups of a
+# profinite group are intersections of open ones) is proved (map_eq_one_iff_of_homRank, generic).
+# DeltaCharacteristicEt keeps its line: its consumers still take it. It is now a conclusion of
+# GkHomRankAt + DeltaHomRankEt (and, at v not in V^bad, of DeltaCharacteristic). +8 there: the docstrings
+# and the conclusion of the new file. DeltaCharacteristic +2 (docstring mentions), hDGCp +2, FieldLiftEtAlg +1,
+# AutPreservesNFPointsAt +1, LocalNFStageConjAt +1: the new consumer fieldLiftEtAlg_of_autPreservesNFPoints_hj_homRank
+# (the field statement at v with DeltaCharacteristicEt replaced by GkHomRankAt + DeltaHomRankEt).
+GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an algebraic closure kb and an open subgroup U = G_k' of Gal(kb/k): dim Hom_cont(U, Q_p) = [G_k : U] [k : Q_p] + 1 and dim Hom_cont(U, Q_l) = 1 for primes l != p (G_k'^ab = (k'^x)^ = Zhat x mu(k') x Z_p^[k':Q_p]; [AbsAnab] Prop 1.2.1)
+GkHomRankAt	6	MR13/MR2	instance of the debt GkHomRankPadic at K_v, Gal(kbar/K_v) (same statement)
+DeltaHomRankEt	6	MR13/MR2	[AbsAnab] Lemma 1.1.5 (hypothesis (*) of Lemma 1.1.4) with Tate duality H^2(G_k', Q_l) = 0, for pi_1(X_v): for open H of pi_1(X_v) and primes l != p_v, dim Hom(H, Q_p) - dim Hom(piConstX H, Q_p) = dim Hom(H, Q_l) - dim Hom(piConstX H, Q_l) (both = dim Hom(Delta_H, -)^{G_H}; equal by weights of Tate modules of semi-abelian varieties, Faltings-Chai)
