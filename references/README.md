@@ -27,5 +27,6 @@ Source URL = `https://www.kurims.kyoto-u.ac.jp/~motizuki/` + the file name given
 | `galsect` | Galois Sections in Absolute Anabelian Geometry | no date on paper (page lists 2014-08-09) | [GalSect] | Galois Sections.pdf |
 | `absanab` | The Absolute Anabelian Geometry of Hyperbolic Curves | no date on paper (page lists 2016-06-21) | [AbsAnab] | Absolute Anabelian Geometry.pdf |
 | `topsurr` | Topics Surrounding the Anabelian Geometry of Hyperbolic Curves | September 2002 | [TopSurr] | Topics Surrounding the Anabelian Geometry of Hyperbolic Curves.pdf |
+| `combgc` | Topics Surrounding the Combinatorial Anabelian Geometry of Hyperbolic Curves I: Inertia Groups and Profinite Dehn Twists (Hoshi–Mochizuki) | 2012-08-30 (page date; paper shows "Revised December 28, 2011") | [CombGC] | Combinatorial Anabelian Topics I.pdf |
 
-Missing: none.
+Not included: [GenEll], [NodNon], [QuCnf], [Lang] and André's paper. They are cited in ROADMAP/plan but are either not by Mochizuki or not on the page above, so they were not downloaded.
