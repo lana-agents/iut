@@ -235,8 +235,8 @@ def IsmFull.map {P Q : DVdashStrip D} (f : P ⟶ Q) : IsmFull P ≃* IsmFull Q :
 `D^⊢`-prime-strips, `f_*(β · x) = f_*(β) · f_*(x)`.
 
 At `V^non` this holds **by construction**: `IsmFull.map` (`ismOnMap`) is defined as conjugation by
-the transport of log-shells, so the proof is `coe_ismOnMap_apply` plus `Shell.map_symm_map`. The real
-input is `IsmOn.permCongr_mem` (WP-A1: the conjugate stays in `Ism`). At `V^arc` the input is
+the transport of log-shells, so the proof is `coe_ismOnMap_apply` plus `Shell.map_symm_map`. The
+real input is `IsmOn.permCongr_mem` (WP-A1: the conjugate stays in `Ism`). At `V^arc` the input is
 `DVdashStrip.arcLogShellFunctor_map_smul` (WP-A2). -/
 theorem stripShells_map_smul {P Q : DVdashStrip D} (f : P ⟶ Q) (β : IsmFull P)
     (x : (stripShells D).obj P) :
