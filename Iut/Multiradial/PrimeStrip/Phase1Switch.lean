@@ -76,7 +76,6 @@ theorem map_ker_comp_eq (φ : Q →* G) (f : P →* Q)
     exact (key α x).2 hx
   · intro hg
     refine ⟨α.symm g, (key α (α.symm g)).1 ?_, α.apply_symm_apply g⟩
-    change φ (f (α (α.symm g))) = 1
     rwa [α.apply_symm_apply]
 
 /-- The automorphisms of `Q` preserve `ker φ` if they preserve the fibre of `1`. -/
@@ -133,15 +132,6 @@ theorem tauLift_of_absTopIIICor110h (hv : v ∉ D.VBad) (h : AbsTopIIICor110h D 
 
 /-! ### [AbsAnab] Lemma 1.3.8 for `Π_v` from the profinite statement -/
 
-/-- `Π_v` and `Π_v → G_v` at `v ∈ V^bad`: the tempered `π₁^{tp}(X̲_v)` with `piTempToGX`. -/
-lemma piData_of_mem (hv : v ∈ D.VBad) :
-    letI := padicAlg D v
-    haveI := isAlgebraic_padicAlg D v
-    piData D v = ⟨⟨(Xv D v).temperedPi1⟩, piTempToGX (Xv D v) (pv D v),
-      continuous_piTempToGX (Xv D v) (pv D v)⟩ := by
-  unfold piData
-  rw [if_pos hv]
-
 /-- **`DeltaCharacteristic D v` from `DeltaCharacteristicEt D v`** at every `v`: at `v ∉ V^bad`
 `Π_v = π₁(X̲_v)` and `ker(Π_v → G_v) = ker piConstX`; at `v ∈ V^bad` the map `Π_v → G_v` is
 `π₁^{tp}(X̲_v) → π₁(X̲_v) → G_v`, and the automorphisms of `π₁^{tp}(X̲_v)` extend along
@@ -152,15 +142,14 @@ theorem deltaCharacteristic_of_deltaCharacteristicEt
   letI := padicAlg D v
   haveI := isAlgebraic_padicAlg D v
   have hφ : ∀ (α : (Xv D v).genuinePi1 ≃ₜ* (Xv D v).genuinePi1) (q : (Xv D v).genuinePi1),
-      piToGX (Xv D v) (pv D v) (α q) = 1 ↔ piToGX (Xv D v) (pv D v) q = 1 := fun α q => by
-    rw [piToGX_eq_one_iff, piToGX_eq_one_iff]
-    exact h α q
+      piToGX (Xv D v) (pv D v) (α q) = 1 ↔ piToGX (Xv D v) (pv D v) q = 1 := fun α q =>
+    (piToGX_eq_one_iff (pv D v) (Xv D v) (α q)).trans
+      ((h α q).trans (piToGX_eq_one_iff (pv D v) (Xv D v) q).symm)
   by_cases hv : v ∈ D.VBad
-  · exact map_ker_eq_of_piData_eq D v
-      ⟨⟨(Xv D v).temperedPi1⟩, piTempToGX (Xv D v) (pv D v),
-        continuous_piTempToGX (Xv D v) (pv D v)⟩
-      (piData D v) (piData_of_mem D v hv).symm
-      (map_ker_comp_eq (piToGX (Xv D v) (pv D v)) (Xv D v).tempToEtale hφ (hext hv))
+  · have key := map_ker_comp_eq (piToGX (Xv D v) (pv D v)) (Xv D v).tempToEtale hφ (hext hv)
+    unfold DeltaCharacteristic deltaV piToG Piv piData
+    rw [if_pos hv]
+    exact key
   · exact map_ker_eq_of_piData_eq D v
       ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v), continuous_piToGX (Xv D v) (pv D v)⟩
       (piData D v) (piData_of_not_mem D v hv).symm (map_ker_eq_of_iff _ hφ)
