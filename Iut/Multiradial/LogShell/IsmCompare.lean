@@ -24,7 +24,9 @@ same group (Galois correspondence: `H ↦ \bar{ℚ}_p^H`, `E ↦ G_E`, `Infinite
 
 Together with `mem_IsmG_iff_Ism` (`LogShell/Kummer.lean`), the group-theoretic `Ism(G_v)` of
 `LogShell/Ism.lean` (whose transport to the strips is `IsmOn`) is identified with
-`PrimeStrip.IsmV D v`.
+`PrimeStrip.IsmV D v`: `IsmG G_v → Reconstruction.Ism → PrimeStrip.Ism`, each step by conjugation
+with an explicit isomorphism (`oxMuGalEquiv`, then `LogLink.oxMuEquiv`). The composite statement
+is not written out as a single theorem (an attempt timed out in elaboration at `G_v`).
 -/
 
 noncomputable section
