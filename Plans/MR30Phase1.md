@@ -5,7 +5,8 @@ no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`). Revised 2026-12-22 aft
 of PR #38 (`reviews/iut-pr38`).*
 
 **Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1 and WP-S (§4) have been
-started. WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
+started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
+(`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -224,7 +225,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed) |
-| `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems |
+| `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
 | `CuspDecompFix` | modelling input (`Frobenioid/Tempered/EllTate.lean:419–425`, "T7c debt 'CuspSet = geometric cusps'", TODO(MR18)) | not an [EtTh] result: **prove** for the genuine action (MR18), or replace by an exact published statement about genuine objects |
@@ -300,11 +301,42 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.
+  *Status (PR #42):* done with one deviation. `PFixedLift` (all `v`) and `TauLift` (`v ∉ V^bad`) follow from #12;
+  `TauLift` at `V^bad` is **not** a consequence of assumption #12 and `resInputs_phase1` takes it as an explicit
+  hypothesis (IUT I Ex 3.2 (vi)(f), IUT-internal), to be proved in WP-B1/WP-H2.
 
 ### Stage 2
 - **WP-A3** (after A1, A2) *Tensor packets and the raw output (a).* For a procession `P`, the `j`-th capsule
   gives `⊗_{t ≤ j} ⊕_v I(P_{j,t,v})`. The (Ind2)-action, the volume from `Concrete/LocalConstruct/Volume`
   `componentVol`, and the functor `Input D ⥤ Type`. 1–2 k lines.
+  - *Status (PR #50, branch `wp-a3-tensor-packets`, 2026-12-22): done at `V^non`, no hypotheses, no
+    debts.* Files `Iut/Multiradial/LogShell/{Packet,PadicLinear,KummerAction,TensorFrame,TensorPacket}.lean`.
+    - **Factors.** `capsuleShells D : Input D ⥤ Type`, `P ↦ ∏_{j,t,v} 𝓘(P_{j,t,v})` at all places
+      (WP-A1 at `V^non`, WP-A2 at `V^arc`; label permutations included).
+    - **(Ind2).** `Ind2At P`: independent copies of `Ism(P_{j,t,v})` (`IsmOn`) and `ℤ/2`, one for
+      every component. They are transported along isomorphisms, and the transport of log-shells is
+      equivariant (`capsuleShells_map_smul`). *By construction* at `V^non`: `IsmFull.map` / `ismOnMap`
+      is defined as conjugation by the transport of log-shells, so the equivariance is
+      `coe_ismOnMap_apply` + `Shell.map_symm_map`. The real inputs are `IsmOn.permCongr_mem` (WP-A1:
+      the conjugate stays in `Ism`) and, at `V^arc`, `arcLogShellFunctor_map_smul` (WP-A2).
+    - **Packets.** `tensorPacketFunctor D : Input D ⥤ Type`, `P ↦ ∏_{j,p} ⊗_{ℚ_p, t ≤ j} ⊕_{v ∣ p} K_v`,
+      read on `P` through the identifications `P_{j,t,v} ≌ B(G_v)⁰`. `Aut(G_v)` acts on `K_v`
+      through the Kummer identification `𝒪^×(G_v) ⊗ ℚ ≅ K_v` (`kvAct`). This action is `ℚ_p`-linear
+      because it preserves the log-shell (`PadicLinear.lean`); it is not induced by `Aut(K_v)` in
+      general.
+    - **Bijectivity.** `TensorPacket.modelEquiv` shows that reading through any identifications is a
+      bijection with the model packet.
+    - **Volumes.** `packetVol` is `componentVol` of the concrete packet `⊗_t K_{c t}`. It is
+      independent of the identifications (`packetVol_eq`, the invariance of IUT III Prop 3.9 (i) under
+      all of `Aut(G_v)`) and natural in isomorphisms of processions (`packetVol_map`).
+    - **The fixed `Ind2 D` of `Main.lean` cannot act naturally.** `IsmV` does not commute with
+      `Aut(G_v)`, and isomorphisms of processions permute the labels. WP-RAW must adapt `RawOutput`
+      to the input-dependent `Ind2At P` (module docstring of `Packet.lean`).
+    - **Not done.**
+      - The action of `Ism(P_{j,t,v})` on the packets: `IsmOn` lives in `k∼ = ℚ ⊗ O^{×μ}`, so it needs
+        the comparison `monoShell' ≅ monoLogShell` left open by WP-A1.
+      - Archimedean packets.
+      - The weighted sum over the summands `c` (`processionVol`).
 - **WP-H2** (after H1, S) *Θ^{±ell}NF-Hodge theater with F-strips.* `HT D` over `DHT D`; Kummer through
   `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10 (and with
   `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is
@@ -386,7 +418,8 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
   `V^bad`); `FieldLiftEt` ⇔ `FieldLiftEtAlg`; `FieldLiftEtAlg` ⇐ (`AutPreservesNFPoints` + `LocalNFStageConj`,
   given `hDGCp`, `hj`, `DeltaCharacteristic(Et)`, `PivAutExtends` ⇐ `hDGCp` + `hj`); `LocalNFStageConj` ⇐
   `LocalConstKummer` (wave 9).
-- **Consumers.** `FieldLift…` ⇒ `PFixedLift` ⇒ `TauLift` ⇒ `ResInputs` ⇒ `vdashRes`, `FStrip.vdashClass`,
+- **Consumers.** `FieldLift…` ⇒ `PFixedLift` ⇒ `TauLift` (except at `V^bad`, where `TauLift` is NOT a consequence
+  of #12 but an IUT-internal input, IUT I Ex 3.2 (vi)(f), to be proved in WP-B1/WP-H2) ⇒ `ResInputs` ⇒ `vdashRes`, `FStrip.vdashClass`,
   `FStrip.rlfClass` (`F ↦ F^⊢`, `F ↦ F^⊩` on classes), `ThetaHT` / Cor 5.6. In the plan above, these feed
   **WP-H2** (the F-part of the Hodge theaters) and through it WP-L, WP-T and WP-Λ.
 - **Mathematical content.** All of it is the *local* [AbsTopIII] Thm 1.9 (e) / Cor 1.10 (h) for `π₁(X_v)`.
