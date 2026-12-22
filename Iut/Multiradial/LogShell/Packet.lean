@@ -146,7 +146,7 @@ def stripShells : DVdashStrip D ⥤ Type where
     change ((logShellFunctor' D).map (𝟙 P) x.1,
       fun v => (DVdashStrip.arcLogShellFunctor D v).map (𝟙 P) (x.2 v)) = x
     refine Prod.ext ?_ (funext fun v => ?_)
-    · exact Functor.map_id_apply _ _ x.1
+    · exact Functor.map_id_apply (logShellFunctor' D) P x.1
     · exact Functor.map_id_apply (DVdashStrip.arcLogShellFunctor D v) P (x.2 v)
   map_comp f g := by
     apply ConcreteCategory.hom_ext
@@ -157,7 +157,7 @@ def stripShells : DVdashStrip D ⥤ Type where
         fun v => (DVdashStrip.arcLogShellFunctor D v).map g
           ((DVdashStrip.arcLogShellFunctor D v).map f (x.2 v)))
     refine Prod.ext ?_ (funext fun v => ?_)
-    · exact Functor.map_comp_apply _ f g x.1
+    · exact Functor.map_comp_apply (logShellFunctor' D) f g x.1
     · exact Functor.map_comp_apply (DVdashStrip.arcLogShellFunctor D v) f g (x.2 v)
 
 theorem stripShells_map_apply {P Q : DVdashStrip D} (f : P ⟶ Q) (x : (stripShells D).obj P) :
