@@ -1081,6 +1081,25 @@ trusted import closure separately. The challenge/solution pair is checked with
 `Comparator/config.json`, which permits only the standard axioms; this was confirmed on
 2026-10-10 (`Your solution is okay!`). See [`Comparator/README.md`](Comparator/README.md).
 
+### For agents: fast local builds
+
+`lake exe cache get` only covers Mathlib; compiling the other dependencies from source takes
+hours. After every successful build of `main`, CI publishes the remaining build outputs (iut
+and its non-Mathlib dependencies) as the public release `lake-cache-<key>`, where the key
+hashes `lake-manifest.json` and `lean-toolchain`. Instead of `lake exe cache get`, run
+
+```bash
+scripts/fetch-lake-cache.sh
+```
+
+It runs `lake exe cache get`, downloads and extracts the matching release with `curl` (no
+token; about 1.4 GB, a few minutes; needs `xz`), and then reports, via `lake build --no-build`, the modules
+that are not up to date: normally only the modules changed on the current branch, which
+`lake build` then rebuilds in minutes. Rerunning it is cheap (an extracted cache is not
+downloaded again). If the branch changed `lake-manifest.json` or `lean-toolchain`, the newest
+release is used with a warning, and dependencies at other revisions are rebuilt. See the
+comment at the top of the script for options.
+
 ## Validation
 
 `.orchestra/` tells the agent harness how to prepare the environment and how to check that
@@ -1088,7 +1107,8 @@ a change is complete:
 
 * `before.sh` warms the Mathlib build cache before work starts.
 * `validation.sh` checks the worktree is clean, that every `.lean` file is imported
-  (`lake exe mk_all --check`, for both `Iut` and `Iut4Sec1`), and that everything builds with
+  (`scripts/check_root_imports.sh`, i.e. `lake exe mk_all --check` for both `Iut` and
+  `Iut4Sec1`; CI runs it too), and that everything builds with
   warnings as errors (`lake build --wfail`).
 
 Run it locally with `bash .orchestra/validation.sh`.
