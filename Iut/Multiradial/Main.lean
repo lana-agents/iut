@@ -23,7 +23,9 @@ Part by part:
 * **Genuine, computed from `D`** (no input data):
   * the groupoid of `D⊢`-prime-strips (IUT I, Definition 4.1 (iii), (iv), with isomorphisms in
     the sense of IUT I, §0: classes of equivalences at `V^non`, isomorphisms in `TM^⊢` at
-    `V^arc`), `PrimeStrip.DVdashStrip.groupoid`;
+    `V^arc`), `PrimeStrip.DVdashStrip.groupoid`. **Caveat H5:** at `v ∈ V^arc` the `D_v` is the
+    fixed torus `E_{Λ₀}`, not the Aut-holomorphic orbispace of `E_v` (temporary lead decision,
+    to be lifted in MR10), so at `V^arc` the strips are not yet computed from `D`;
   * the input groupoid of the algorithm, the processions of `D⊢`-prime-strips (`Input`), and the
     procession `Prc(n,∘D⊢_T)` of the vertical line `n` (`coricProc`, built from the tautological
     `D⊢`-strip, IUT I, Proposition 6.9 (ii));
@@ -45,8 +47,13 @@ Part by part:
   construction ("follow immediately from the definitions", proof of Theorem 3.11). All the
   mathematical content of (i) is in the construction of `Pending.raw`, which does not exist yet.
 * **Proved pieces of Theorem 3.11 (ii)** about genuine objects:
-  * the upper semi-compatibility (Ind3) of the genuine log-links at `v ∈ V^non`, for one place
-    and one tensor factor (`thm311_ii_a_upperSemi_non`, unconditional);
+  * the field-level ingredient of IUT III, Proposition 3.5 (ii)(a) at one place `v ∈ V^non`:
+    the iterated `log` of the units stays in `ι(𝓘_{K_v}) ⊆ \bar{ℚ}_p`
+    (`thm311_ii_a_upperSemi_non`, unconditional). This is `LogLink.logIterSet_subset_logShell`
+    at the tautological `F`-strip. The log-links do not depend on the strip yet
+    (`logIterLink P n := FStrip.Iso.refl _`, work package WP-L), and the (Ind3) clause of
+    Theorem 3.11 (ii)(a), about the output region through the Kummer isomorphisms, is not
+    stated yet;
   * the Kummer theory between the Frobenius-like `F`-prime-strips and the étale-like
     `D`-prime-strips (IUT I, Corollary 5.3 (ii) over all of `V`), conditional on the named
     hypothesis `Phase1StripHyp` (`kummer_isoClassToD_bijective`).
@@ -59,7 +66,8 @@ Part by part:
 `Phase1StripHyp D` bundles classical inputs that are already named debts of `scripts/debts.txt`:
 `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivCountable` (countability in [SemiAnbd]
 Prop 3.2), `PivGalSurj` (tempered Galois theory, [André]) and `PivRatPoint` (a place over a
-rational point). It has a line of its own in `scripts/debts.txt`.
+rational point; elementary, to be proved, see `Plans/MR30Phase1.md` §3.2). It has a line of its
+own in `scripts/debts.txt`.
 -/
 
 noncomputable section
@@ -172,7 +180,8 @@ end DVdashStrip.IsoClass
 
 /-- **The groupoid of `D⊢`-prime-strips** (IUT I, Definition 4.1 (iii), (iv)): isomorphisms in
 the sense of IUT I, §0, i.e. classes of equivalences of the constituents `B(G_v)⁰` at `V^non`
-(`CatIsom`) and isomorphisms of the `TM^⊢`-objects at `V^arc` (`DVdashStrip.IsoClass`). -/
+(`CatIsom`) and isomorphisms of the `TM^⊢`-objects at `V^arc` (`DVdashStrip.IsoClass`).
+Caveat H5: at `V^arc` the `D_v` is the fixed torus `E_{Λ₀}`, not the orbispace of `E_v`. -/
 instance DVdashStrip.groupoid : Groupoid (DVdashStrip D) where
   Hom P Q := P.IsoClass Q
   id := DVdashStrip.IsoClass.refl
@@ -199,7 +208,8 @@ def lstar : ℕ := (D.ℓ - 1) / 2
 /-- **The input groupoid of the multiradial algorithm** (IUT III, Theorem 3.11 (i)): the
 `ℓ^±`-processions of `D⊢`-prime-strips (IUT I, Definition 4.10; Proposition 6.9 (ii)) and their
 isomorphisms (`Procession.groupoid`). Genuine: the `D⊢`-strips are those of `PrimeStrip/Full.lean`
-with the isomorphisms of `PrimeStrip.DVdashStrip.groupoid`. -/
+with the isomorphisms of `PrimeStrip.DVdashStrip.groupoid`, up to the caveat H5 (at `V^arc` the
+`D_v` is the fixed torus `E_{Λ₀}`, not the orbispace of `E_v`). -/
 abbrev Input : Type 1 := Procession (DVdashStrip D) (lstar D + 1)
 
 /-- **The procession `Prc(n,∘D⊢_T)`** of the vertical line `n` of the log-theta-lattice (IUT III,
@@ -269,11 +279,14 @@ theorem Pending.thm311_i (M : Pending D) :
 
 /-! ### Proved pieces of Theorem 3.11 (ii) -/
 
-/-- **Theorem 3.11 (ii)(a), (Ind3), at one place `v ∈ V^non` and for one tensor factor**: along
-the vertical line of genuine log-links starting at the tautological `F`-prime-strip, the units
-`O^×_{K_v}` and all their images under the iterated log-links lie in the coric log-shell
-`ι(𝓘_{K_v})`, i.e. are upper semi-compatible with it (IUT III, Proposition 3.5 (ii)(a);
-`LogLink.logIterSet_subset_logShell`). Unconditional. -/
+/-- **The field-level ingredient of IUT III, Proposition 3.5 (ii)(a), at one place `v ∈ V^non`**:
+the units `O^×_{K_v}` and all their images under the iterated `log` lie in the log-shell
+`ι(𝓘_{K_v})`, i.e. are upper semi-compatible with it; sets in `\bar{ℚ}_p`. Unconditional.
+
+This is `LogLink.logIterSet_subset_logShell` at the tautological `F`-prime-strip, restated. It
+is **not** the (Ind3) clause of Theorem 3.11 (ii)(a): that clause is about the output region,
+through the Kummer isomorphisms, which do not exist yet (work package WP-K). Also, the log-links
+do not depend on the strip yet (`logIterLink P n := FStrip.Iso.refl _`, work package WP-L). -/
 theorem thm311_ii_a_upperSemi_non (v : Vnon D) (m : ℕ) :
     UpperSemi (LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v))
       (LogLink.logIterSet (FStrip.ofThetaData D) v m) :=
