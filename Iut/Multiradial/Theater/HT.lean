@@ -49,7 +49,8 @@ associated `D`-bridges.
   surjectivity part is `kummerLift`) and Corollary 5.3 (iv) for `tempSlotV`;
   `HT.isoToD_bijective_phase1`: the same with `ResInputs` from the Phase I assumption
   `AbsTopIIICor110h` (`resInputs_phase1_all`; at `V^bad` it still needs `TauLift`, IUT I,
-  Example 3.2 (vi)(f), recorded as an input) and Corollary 5.3 (iv) reduced by `cor53iv_tempSlotV`.
+  Example 3.2 (vi)(f), recorded as an input) and Corollary 5.3 (iv) reduced by `cor53iv_tempSlotV`;
+  `HT.nonempty_iso`: any two `HT`s are isomorphic (same inputs).
 
 ## Not done here (WP-H2b, `Plans/MR30Phase1.md` §4)
 
@@ -306,6 +307,16 @@ theorem isoToD_bijective (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D)
       rw [hth]
       congr 1
       exact DHT.IsoClass.ext rfl (heq_of_eq (funext hFT)) (funext hFJ) rfl rfl
+
+/-- **Any two `Θ^{±ell}NF`-Hodge theaters are isomorphic** (with the inputs of
+`isoToD_bijective`): lift an isomorphism of the associated `D`-data (`DStrip.nonempty_iso`,
+`DHT.nonempty_iso`) along `isoToD_bijective`. -/
+theorem nonempty_iso (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor53iv)
+    (A B : HT D) : Nonempty (A.Iso h B) := by
+  obtain ⟨f⟩ := DStrip.nonempty_iso A.theta.toD B.theta.toD
+  obtain ⟨c⟩ := DHT.nonempty_iso A.toDHT B.toDHT
+  obtain ⟨x, -⟩ := (isoToD_bijective h hT A B).2 ((fun v => CatIsom.mk (f.1 v), f.2), c.toClass)
+  exact ⟨x⟩
 
 /-- **IUT I, Corollaries 5.6 (i), 6.12 (i) for `HT` in Phase I form**: `ResInputs` from the
 Phase I assumption `AbsTopIIICor110h` and [AbsAnab] Lemma 1.3.8 (`resInputs_phase1_all`; at
