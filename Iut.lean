@@ -511,6 +511,7 @@ import Iut.Multiradial.PrimeStrip.MvStr
 import Iut.Multiradial.PrimeStrip.OrbitInner
 import Iut.Multiradial.PrimeStrip.OrbitIsoRecon
 import Iut.Multiradial.PrimeStrip.PFixedField
+import Iut.Multiradial.PrimeStrip.Phase1Switch
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivBadH3
