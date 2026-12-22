@@ -340,6 +340,9 @@ instance : MulAction (IsmG G) (monoShell' G) where
 theorem coe_ism_smul (β : IsmG G) (x : monoShell' G) :
     ((β • x : monoShell' G) : KTildeG G) = ismTildeG (β : OxMuG G ≃* OxMuG G) x := rfl
 
+/-- The action of `β ∈ Ism(G)` on `𝓘(G)` (as a named function). -/
+def ismSmul (β : IsmG G) (x : monoShell' G) : monoShell' G := β • x
+
 variable (G) in
 /-- The image of `Ism(G)` in the permutations of `𝓘(G)`. -/
 def ismQ : Subgroup (Equiv.Perm (monoShell' G)) :=
@@ -395,7 +398,7 @@ the action of `Ism(G_v)` on `𝓘(G_v)` transported by `e` (for the tautological
 identity, this is the action of `IsmG G_v` on `monoShell' G_v`). -/
 theorem mem_IsmOn_iff {v : Vnon D} {X : DVdashComp D v} (e : X.C ≌ OrbitObj (Gv D v))
     {φ : Equiv.Perm (LogShellV' X)} :
-    φ ∈ IsmOn X ↔ ∃ β : IsmG (Gv D v), ∀ x, φ (Shell.mk e x) = Shell.mk e (β • x) := by
+    φ ∈ IsmOn X ↔ ∃ β : IsmG (Gv D v), ∀ x, φ (Shell.mk e x) = Shell.mk e (ismSmul β x) := by
   constructor
   · intro h
     obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at orbitEquivRecon_of_profinite ismQ_autStable h e
