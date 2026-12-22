@@ -289,6 +289,34 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-A3** (after A1, A2) *Tensor packets and the raw output (a).* For a procession `P`, the `j`-th capsule
   gives `⊗_{t ≤ j} ⊕_v I(P_{j,t,v})`. The (Ind2)-action, the volume from `Concrete/LocalConstruct/Volume`
   `componentVol`, and the functor `Input D ⥤ Type`. 1–2 k lines.
+  - *Status (PR #50, branch `wp-a3-tensor-packets`, 2026-12-22): done at `V^non`, no hypotheses, no
+    debts.* Files `Iut/Multiradial/LogShell/{Packet,PadicLinear,KummerAction,TensorFrame,TensorPacket}.lean`.
+    - **Factors.** `capsuleShells D : Input D ⥤ Type`, `P ↦ ∏_{j,t,v} 𝓘(P_{j,t,v})` at all places
+      (WP-A1 at `V^non`, WP-A2 at `V^arc`; label permutations included).
+    - **(Ind2).** `Ind2At P`: independent copies of `Ism(P_{j,t,v})` (`IsmOn`) and `ℤ/2`, one for
+      every component. They are transported along isomorphisms, and the transport of log-shells is
+      equivariant (`capsuleShells_map_smul`). *By construction* at `V^non`: `IsmFull.map` / `ismOnMap`
+      is defined as conjugation by the transport of log-shells, so the equivariance is
+      `coe_ismOnMap_apply` + `Shell.map_symm_map`. The real inputs are `IsmOn.permCongr_mem` (WP-A1:
+      the conjugate stays in `Ism`) and, at `V^arc`, `arcLogShellFunctor_map_smul` (WP-A2).
+    - **Packets.** `tensorPacketFunctor D : Input D ⥤ Type`, `P ↦ ∏_{j,p} ⊗_{ℚ_p, t ≤ j} ⊕_{v ∣ p} K_v`,
+      read on `P` through the identifications `P_{j,t,v} ≌ B(G_v)⁰`. `Aut(G_v)` acts on `K_v`
+      through the Kummer identification `𝒪^×(G_v) ⊗ ℚ ≅ K_v` (`kvAct`). This action is `ℚ_p`-linear
+      because it preserves the log-shell (`PadicLinear.lean`); it is not induced by `Aut(K_v)` in
+      general.
+    - **Bijectivity.** `TensorPacket.modelEquiv` shows that reading through any identifications is a
+      bijection with the model packet.
+    - **Volumes.** `packetVol` is `componentVol` of the concrete packet `⊗_t K_{c t}`. It is
+      independent of the identifications (`packetVol_eq`, the invariance of IUT III Prop 3.9 (i) under
+      all of `Aut(G_v)`) and natural in isomorphisms of processions (`packetVol_map`).
+    - **The fixed `Ind2 D` of `Main.lean` cannot act naturally.** `IsmV` does not commute with
+      `Aut(G_v)`, and isomorphisms of processions permute the labels. WP-RAW must adapt `RawOutput`
+      to the input-dependent `Ind2At P` (module docstring of `Packet.lean`).
+    - **Not done.**
+      - The action of `Ism(P_{j,t,v})` on the packets: `IsmOn` lives in `k∼ = ℚ ⊗ O^{×μ}`, so it needs
+        the comparison `monoShell' ≅ monoLogShell` left open by WP-A1.
+      - Archimedean packets.
+      - The weighted sum over the summands `c` (`processionVol`).
 - **WP-H2** (after H1, S) *Θ^{±ell}NF-Hodge theater with F-strips.* `HT D` over `DHT D`; Kummer through
   `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10 (and with
   `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is
