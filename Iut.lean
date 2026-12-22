@@ -535,12 +535,14 @@ import Iut.Multiradial.Theater.CuspConj
 import Iut.Multiradial.Theater.CuspGalConst
 import Iut.Multiradial.Theater.CuspPlaces
 import Iut.Multiradial.Theater.CuspSep
+import Iut.Multiradial.Theater.DHT
 import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.OuterHom
+import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
 import Iut.Multiradial.ThetaData
