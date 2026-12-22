@@ -107,7 +107,7 @@ trusted import closure of the comparator challenge (`Comparator/Challenge.lean` 
 * (2026-12-21) Shell #39 (`hcore`) discharged: the existence construction takes `j(E) ∉ excJ`
   and derives the core condition (`hasCoreUniversally_of_j`, universe-polymorphic via
   `OrbicurveCores.canLift27`). Shell #37 refined: `IsThetaRootModel` is [EtTh] Def 2.5(i) + Def 2.1
-  in the record model (`IsTypeOneEllTors ∧ M = graphLine`, `IsThetaRootModel_iff_EtTh` with the
+  in the record model (`IsTypeOneEllTors ∧ M = graphLine`, `isThetaRootModel_iff_resid_ker` with the
   graph character `TateStructure.resid`), proved for the existence data (`localThetaRoot`).
 
 Left:

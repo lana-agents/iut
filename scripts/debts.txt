@@ -33,7 +33,7 @@ IsQCyclotomic	15	MR3	weights (Weil RH)
 # (`hasCoreUniversally_of_j`, via `OrbicurveCores.canLift27`, a theorem). (Four of the 28 lines
 # were unrelated local names `hcore` in HemiCoreRing/DStarCore/CurveFacts, renamed.)
 # MR1 (2026-12-21): `IsThetaRootModel` is now [EtTh] Def 2.5(i) + Def 2.1 in the record model
-# (type (1, l-tors) and M = graph line; `IsThetaRootModel_iff_EtTh` with the graph character),
+# (type (1, l-tors) and M = graph line; `isThetaRootModel_iff_resid_ker` with the graph character),
 # no longer an alias of IsTypeOneZModPM. What is still missing is the form on the genuine
 # tempered pi_1 (graph quotient Pi^tp_X ->> Z, Delta_X ~ E[l]): MR13/MR14. The count rose from 4
 # to 8 by the definition's own module (docstring, iff theorem, bridge lemma) and the existence

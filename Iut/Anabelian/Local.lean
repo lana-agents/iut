@@ -20,10 +20,10 @@ model orbicurve `X = (E, ℓ, M, ±)` is
   the Tate curve corresponding to the dual graph of its special fibre), so that the cover
   `X_M → X` is the one attached to the graph quotient;
 * a **theta-root model** (*Étale Theta*, Definition 2.5(i), with Definition 2.1): `X̲` is of
-  type `(1, ℓ-tors)` (Definition 2.1: `ℓ` prime, no `±`, `E(k)[ℓ]` of order `ℓ²`, `M ⊆ E(k)[ℓ]`
-  of order `ℓ`; `Orbicurve.IsTypeOneEllTors`) and the cyclic quotient `E(k)[ℓ] ↠ E(k)[ℓ]/M ≅ ℤ/ℓℤ`
+  type `(1, ℓ-tors)` (Definition 2.1: `ℓ` prime, no `±`, `M ⊆ E(k)[ℓ]` of order `ℓ`; the record
+  model additionally requires `|E(k)[ℓ]| = ℓ²`, see below; `Orbicurve.IsTypeOneEllTors`) and the cyclic quotient `E(k)[ℓ] ↠ E(k)[ℓ]/M ≅ ℤ/ℓℤ`
   defining the cover `X̲ → X` is the graph quotient of the Tate curve modulo `ℓ`, i.e. `M` is
-  the graph line `μ_ℓ`; equivalently (`IsThetaRootModel_iff_EtTh`), `M` is the kernel of the
+  the graph line `μ_ℓ`; equivalently (`isThetaRootModel_iff_resid_ker`), `M` is the kernel of the
   graph character `E(k)[ℓ] → ℤ/ℓℤ`, `[u] ↦ n mod ℓ` for `u^ℓ = q^n`
   (`Iut.TateStructure.resid`).
 
@@ -33,7 +33,10 @@ model orbicurve `X = (E, ℓ, M, ±)` is
   identification `Δ_X^ell ≅ E[ℓ]` for the genuine π₁ and the graph quotient of the tempered π₁
   of the Tate curve) belongs to MR13/MR14; it is tracked as the debt `IsThetaRootModel` of
   `scripts/debts.txt`. Unlike the former definition (an alias of `IsTypeOneZModPM`), it
-  contains the conditions of Definition 2.1 (no `±`, `|E(k)[ℓ]| = ℓ²`, `M ⊆ E(k)[ℓ]`);
+  contains the conditions of Definition 2.1 (no `±`, `M ⊆ E(k)[ℓ]`). The condition
+  `|E(k)[ℓ]| = ℓ²` is *not* part of Definition 2.1, where only the cusps of `X̲` are rational:
+  the record model requires the full `ℓ`-torsion to be rational, which is stronger than
+  Definition 2.1 and is satisfied for `K = F(E[ℓ])`;
 
 and its **canonical graph cusp** is the cusp of a canonical generator `±q^{1/ℓ}` of the
 graph quotient (`Iut.TateStructure.IsCanonical`), or `0` if there is none.
@@ -60,7 +63,9 @@ def IsTypeOneZModPM (ℓ : ℕ) (X : Orbicurve k) (S : TateStructure X.E) : Prop
 open scoped Classical in
 /-- **Theta-root models** (*Étale Theta*, Definition 2.5(i), with Definition 2.1), in the
 record model: `X̲` is of type `(1, ℓ-tors)` and its cyclic quotient `E(k)[ℓ]/M ≅ ℤ/ℓℤ` is the
-graph quotient of the Tate structure modulo `ℓ` (`M` is the graph line `μ_ℓ`). See the module
+graph quotient of the Tate structure modulo `ℓ` (`M` is the graph line `μ_ℓ`). The record model
+also requires the full `ℓ`-torsion to be rational (`|E(k)[ℓ]| = ℓ²`), which is stronger than
+Definition 2.1 (only the cusps of `X̲` are rational there); it holds for `K = F(E[ℓ])`. See the module
 docstring for what is not yet genuine (the tempered graph quotient, MR13/MR14). -/
 def IsThetaRootModel (ℓ : ℕ) (X : Orbicurve k) (S : TateStructure X.E) : Prop :=
   IsTypeOneEllTors ℓ X ∧ X.M = S.graphLine ℓ
@@ -72,7 +77,7 @@ of type `(1, ℓ-tors)` ([EtTh], Definition 2.1) and `M ∩ E(k)[ℓ]` is the ke
 character `E(k)[ℓ] → ℤ/ℓℤ` of the Tate structure (`Iut.TateStructure.resid`, `[u] ↦ n mod ℓ`
 for `u^ℓ = q^n`), i.e. the quotient `E(k)[ℓ] ↠ E(k)[ℓ]/M` defining `X̲ → X` is the graph
 quotient modulo `ℓ`. -/
-theorem IsThetaRootModel_iff_EtTh (ℓ : ℕ) (X : Orbicurve k) (S : TateStructure X.E) :
+theorem isThetaRootModel_iff_resid_ker (ℓ : ℕ) (X : Orbicurve k) (S : TateStructure X.E) :
     IsThetaRootModel ℓ X S ↔
       IsTypeOneEllTors ℓ X ∧
         (S.resid ℓ).ker = X.M.addSubgroupOf (TateStructure.torsion ℓ X.E) := by
