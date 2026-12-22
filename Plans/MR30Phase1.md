@@ -313,6 +313,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       with `CuspDecompFix`, `ActCompat` proved) and `TempAutLift` (#9, #10), i.e. `Cor53iv`.
     - `TauLift` at `V^bad` (IUT I Ex 3.2 (vi)(f): `q̲_v` up to `μ_{2l}` from the étale theta function,
       [EtTh] Cor 2.8). It needs WP-B1's theta classes, so it stays an input of `resInputs_phase1_all`.
+    - The global part of the NF-bridge (Def 5.5 (i)): `F^⊚`, `F^⊛`, `⇢` and the lift `ψ^NF` of the
+      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C.
     - The Θ-bridge `†F_J → †HT^Θ` and the Θ^±-bridge `†F_T → †F_≻` (Def 5.5 (ii), 6.11 (i)), and the
       gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). These need the `D`-Θ- and `D`-Θ^±-bridges, which
       are missing in `DHT` (WP-H1 remainder). Until then `theta` and the capsules of an `HT` are not
