@@ -88,7 +88,7 @@ theorem cor53iv_tempSlotV (h : ∀ v : Vnon D, v ∈ D.VBad → ResInputs D v)
     (hrig : ∀ (v : Vnon D) (hv : v ∈ D.VBad), (tempFrob (tempDataV D) v hv).AutRigid)
     (hlift : ∀ (v : Vnon D) (hv : v ∈ D.VBad), TempAutLift (tempDataV D) v hv) :
     (tempSlotV D).Cor53iv :=
-  tempSlot_cor53iv _ h hrig hlift
+  tempSlot_cor53iv h hrig hlift
 
 variable (D) in
 /-- **The Θ-Hodge theater built from `D`** (IUT I, Definition 3.6, Examples 3.2–3.5): the

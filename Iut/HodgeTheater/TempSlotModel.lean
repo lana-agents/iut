@@ -233,12 +233,19 @@ def tempSlot : TempSlot D where
   Comp v := ∀ hv : v ∈ D.VBad, TempComp T v hv
   IsoClass X Y := ∀ hv, FrobCat.IsoClass (X hv).1 (Y hv).1
   hull {v} _ := ⟨cvFrob D v, ⟨FrobCat.Iso.refl _⟩⟩
-  hullClass {v} _ _ a := if hv : v ∈ D.VBad then tempHullClass (a hv) else FrobCat.IsoClass.refl _
+  hullClass {v} _ _ a :=
+    haveI := Classical.propDecidable (v ∈ D.VBad)
+    if hv : v ∈ D.VBad then tempHullClass (a hv) else FrobCat.IsoClass.refl _
+
+/-- At `v ∈ V^bad`, the hull class in the slot is `tempHullClass`. -/
+theorem tempSlot_hullClass {v : Vnon D} (hv : v ∈ D.VBad) {X Y : (tempSlot T).Comp v}
+    (a : (tempSlot T).IsoClass X Y) : (tempSlot T).hullClass a = tempHullClass (a hv) :=
+  dif_pos hv
 
 /-- At `v ∈ V^bad`, isomorphism classes in the slot are those of the constituent at `hv`. -/
 theorem tempSlot_eval_bijective {v : Vnon D} (hv : v ∈ D.VBad) (X Y : (tempSlot T).Comp v) :
     Function.Bijective (fun a : (tempSlot T).IsoClass X Y => a hv) :=
-  ⟨fun a b h => funext fun _ => h, fun c => ⟨fun _ => c, rfl⟩⟩
+  ⟨fun _ _ h => funext fun _ => h, fun c => ⟨fun _ => c, rfl⟩⟩
 
 /-- **IUT I, Corollary 5.3 (iv)** for the tempered slot (`TempSlot.Cor53iv (tempSlot T)`):
 from the inputs `ResInputs` at `V^bad` (Corollary 5.3 (ii) at `v`, `OrbitIsoRecon Π_v`), the
@@ -260,11 +267,11 @@ theorem tempSlot_cor53iv (h : ∀ v : Vnon D, v ∈ D.VBad → ResInputs D v)
       ((fun c : CatIsom (X' hv).1.D (Y' hv).1.D => (CatIsom.mk (X' hv).iso.D).symm.trans
         (c.trans (CatIsom.mk (Y' hv).iso.D))) ∘ FrobCat.IsoClass.toD) ∘ fun a => a hv := by
     funext a
-    change (if h' : v ∈ D.VBad then tempHullClass (a h') else FrobCat.IsoClass.refl _).toD = _
-    rw [dif_pos hv]
+    change ((tempSlot T).hullClass a).toD = _
+    rw [tempSlot_hullClass hv a]
     exact tempHullClass_toD hcv (a hv)
   rw [e]
-  exact ((CatIsom.conj_bijective _ _).comp htoD).comp (tempSlot_eval_bijective T hv X' Y')
+  exact ((CatIsom.conj_bijective _ _).comp htoD).comp (tempSlot_eval_bijective hv X' Y')
 
 open ModelAut in
 /-- **IUT I, Corollary 5.3 (iv)** for the tempered slot with the injectivity reduced to IUT's two
