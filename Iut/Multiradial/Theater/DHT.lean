@@ -345,7 +345,7 @@ theorem phiEll_equivariant (A : DHT D) :
   have h1 : ∀ b b', ((actEll D b).pull E E).comp ((actEll D b').pull E E) ⊆
       (actEll D (b + b')).pull E E := fun b b' => by
     rw [← PolyMor.pull_comp]
-    exact Set.image_subset _ (actEll_comp_subset D b b')
+    exact Set.image_mono (actEll_comp_subset D b b')
   have h2 : ∀ (t t' : A.T.carrier) (b : ZMod D.ℓ), A.T.chart t' = A.T.chart t + b → ∀ v,
       (A.phiEll t v).comp ((actEll D b).pull E E) ⊆
         (A.phiEll t' v).pull ((f t v).trans (f t' v).symm) CategoryTheory.Equivalence.refl := by
@@ -355,7 +355,7 @@ theorem phiEll_equivariant (A : DHT D) :
         (E₂ := CategoryTheory.Equivalence.refl.trans E) (E₂' := E)
         (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (f t' v).counitIso ≪≫
           Functor.rightUnitor _) (Functor.leftUnitor _)]
-    exact Set.image_subset _ (phiEllT_comp_subset D _ b v)
+    exact Set.image_mono (phiEllT_comp_subset D _ b v)
   exact ⟨fun b => (actEll D b).pull E E, h1,
     fun t t' b hb => ⟨fun v => (f t v).trans (f t' v).symm, h2 t t' b hb⟩⟩
 
