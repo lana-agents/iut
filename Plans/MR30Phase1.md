@@ -276,6 +276,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
   (`Reconstruction/Thm19`), `F^⊩_mod`, `Prime ≅ V`; Prop 3.7; Prop 3.10 transported from `LogLink/Global.lean`.
   1.5–2 k.
+  - **Status (WP-C, branch `wp-c-global-data`, in progress):** `Iut/Multiradial/Global/`:
+    `DCirc.lean` (groupoid of `D^⊚`s), `Contracted.lean` (contracted product over a group `N`
+    acting through `N →* Aut(G)`), `Mod.lean` (`M^⊛_mod(†D^⊚)` as a functor `DCircCat D ⥤ Type`:
+    the `π₁(†D^⊛)`-invariants of `F̄^×` read through the identifications `†D^⊚ ≌ B(π₁(C̲_K))⁰` over
+    `N(π₁(C̲_K))`; coricity `Mmod.proj_map` unconditional; `≅ F_mod^×` under `hEl`, `hDGC`, `hS`,
+    `hj`). Without WP-H1. Answer to the `Input` question: see §1.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
