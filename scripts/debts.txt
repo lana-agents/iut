@@ -205,8 +205,10 @@ DeltaHomRankEt	6	MR13/MR2	[AbsAnab] Lemma 1.1.5 (hypothesis (*) of Lemma 1.1.4) 
 Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj, PivRatPoint (v in V^bad), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
-# Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The coricity
-# Mmod.proj_map, MMOD_eq and Mmod.nonInterference are unconditional.
+# Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
+# Mmod.proj_map, MMOD_eq and Mmod.nonInterference hold BY CONSTRUCTION (model invariant set, trivial N-action);
+# they are NOT proofs of the coricity of IUT I Ex 5.1 (v), IUT III Thm 3.11 (iii)(d) or Prop 3.10 (i) for the
+# reconstructed F_mod.
 # WP-H1 (MR30 Phase I, 2026-12-22): Multiradial/Theater/DHT.lean. hEl +4, hDGC +4: the consumer
 # `DHT.phiNF_equivariant` (F_l^*-equivariance of the D-NF-bridge of any object-level D-Hodge theater,
 # transported from `actStar_comp`; same named inputs as `exists_normCK_eq`) and its docstring. No new debt.
