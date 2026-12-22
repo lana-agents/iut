@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	348	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	37	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	352	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	41	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	72	MR13	finite-index slimness of Pi^tp_Y
@@ -216,3 +216,7 @@ DeltaHomRankEt	8	MR13/MR2	[AbsAnab] Lemma 1.1.5 (hypothesis (*) of Lemma 1.1.4) 
 # DeltaCharacteristicEt, GkHomRankAt, DeltaHomRankEt are these hypotheses/conclusions and docstrings.
 # Merge with main (2026-12-22): maxima recounted with shell_lint.sh --debts at cf8dc5c (WP-S + Phase1StripHyp on top of main).
 AbsTopIIICor110h	18	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (J. Math. Sci. Univ. Tokyo 22, 2015): Aut(pi_1(X_v)) compatible with field automorphisms of Qbar (= FieldLiftEtAlg; Phase I assumption)
+# WP-H1 (MR30 Phase I, 2026-12-22): Multiradial/Theater/DHT.lean. hEl +4, hDGC +4: the consumer
+# `DHT.phiNF_equivariant` (F_l^*-equivariance of the D-NF-bridge of any object-level D-Hodge theater,
+# transported from `actStar_comp`; same named inputs as `exists_normCK_eq`) and its docstring. No new debt.
+# Merge with main after #38 (hDGC 348 there): 348 + 4 = 352 (recounted with shell_lint.sh --debts).

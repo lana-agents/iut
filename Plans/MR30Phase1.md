@@ -260,6 +260,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - Hypotheses `hEl`, `hDGC` (#1–#3, #11); `hS` is derived from `hDGC` (row 4), and `hj` is a condition on
     `D` (§3.2), not a theorem.
   - 1.5–2.5 k lines. Removes shell #9 for the D-part.
+  - *Status (PR #44, 2026-12-22):* `Theater/Pull.lean`, `Theater/DHT.lean`: `DHT D` with both bridges at
+    `V^non`, `DHT.Iso`, `ofThetaData`, `nonempty_iso`, cusp labels. Equivariance of the bridges:
+    `phiNF_equivariant` (with `hEl`, `hS`, `hDGC`, `hj`; an equality for some action, built as the
+    transport of `actStar`) and `phiEll_equivariant` (unconditional; an equality for the explicit
+    transport of `actEll` along the `E` of `isEll`, via `actEll_comp`, `phiEllT_comp`). Remaining: `V^arc`, the D-Θ^±-bridge, the gluing `†D_J`/`†D_T`
+    (Prop 6.7), chart independence and automorphism groups (Prop 6.6 (iii)); the F-part is WP-H2.
 - **WP-B0** ∥ *Genuine mono-theta environment of `Π_v`* at `v ∈ V^bad`. **Continues PR #40** (MR15 Layer B),
   do not start fresh.
   - PR #40 adds `EtaleTheta/Env/Genuine.lean`: `monoThetaEnv`, `monoThetaEnvTemp` and the debt
