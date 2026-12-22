@@ -279,6 +279,11 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-A3** (after A1, A2) *Tensor packets and the raw output (a).* For a procession `P`, the `j`-th capsule
   gives `⊗_{t ≤ j} ⊕_v I(P_{j,t,v})`. The (Ind2)-action, the volume from `Concrete/LocalConstruct/Volume`
   `componentVol`, and the functor `Input D ⥤ Type`. 1–2 k lines.
+  - *Status (PR, branch `wp-a3-tensor-packets`, in progress):* `LogShell/Packet.lean`: the
+    log-shells of the capsules `capsuleShells D : Input D ⥤ Type` (all places, label permutations
+    included) with the natural (Ind2)-group `Ind2At P` (copies of `Ism(P_{j,t,v})` / `ℤ/2`) and
+    the equivariance `capsuleShells_map_smul`. The fixed `Ind2 D` of `Main.lean` cannot act
+    naturally (see the module docstring); WP-RAW must adapt `RawOutput`.
 - **WP-H2** (after H1, S) *Θ^{±ell}NF-Hodge theater with F-strips.* `HT D` over `DHT D`; Kummer through
   `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10 (and with
   `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is

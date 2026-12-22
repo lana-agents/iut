@@ -1,9 +1,3 @@
-/-
-Copyright (c) 2026 LANA Project. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: LANA Project
--/
-
 import Iut.Abc.Classical
 import Iut.Abc.Counting.Basic
 import Iut.Abc.Counting.E1
@@ -464,6 +458,7 @@ import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
 import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.NonArch
+import Iut.Multiradial.LogShell.Packet
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
