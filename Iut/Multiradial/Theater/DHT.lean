@@ -22,10 +22,11 @@ genuine poly-morphisms of Galois categories (`GalMor`, IUT I, §0) between the c
 `†D_v ≅ B(Π_v)⁰` of `D`-prime-strips and `†D^⊚ ≅ B(C̲_K)⁰`, `†D^⊚± ≅ B(X̲_K)⁰`:
 
 * `actEll D b`: the poly-automorphism of `D^⊚±` given by the automorphisms of `X̲_K` acting on its
-  cusps by the translation `z ↦ z + b` (`psiXK`); `actEll_comp_subset`;
+  cusps by the translation `z ↦ z + b` (`psiXK`); `actEll_comp` (every translation is induced by an
+  automorphism, `psiXK_map_autPm`);
 * **`phiEllT D t v`**, the model `φ^Θell_t : D_t → D^⊚±` (IUT I, Example 6.3 (i)): `φ^Θell_0`
   (`phiEllCsp`, stabilised by `Aut_csp`) followed by the translation by `t`; `phiEllT_zero_subset`,
-  `phiEllT_comp_subset`;
+  `phiEllT_comp_subset`, `phiEllT_comp`;
 * **`DHT D`, a `D-Θ^{±ell}NF`-Hodge theater (`D`-part, objects)**: an `F_ℓ^±`-group `T`, the
   capsule `†D_T` of `D`-prime-strips of the `D-Θ^ell`-bridge, the capsule `†D_J` of the
   `D-NF`-bridge indexed by `J = |T| ∖ {0} ≅ F_ℓ^⋇` (Proposition 6.7, the index set of the
@@ -54,7 +55,7 @@ genuine poly-morphisms of Galois categories (`GalMor`, IUT I, §0) between the c
   `F_ℓ^⋇`-poly-action on `†D^⊚` (`DHT.phiNF_equivariant`; from `actStar_comp`, i.e.
   `Aut(C̲_K)/Aut_ϵ(C̲_K) ≅ F_ℓ^⋇`, with the named inputs `hEl`, `hS`, `hDGC`, `hj` of
   `exists_normCK_eq`) and the translations of `†D^⊚±` (`DHT.phiEll_equivariant`, unconditional,
-  `⊆`).
+  an equality, for the explicit action transported from `actEll`; `actEll_comp`, `phiEllT_comp`).
 
 **Not done here (remaining for WP-H1/H2).** Only the constituents at `V^non` carry bridges (the
 model `φ^NF_v`, `φ^Θell_v` exist only at `V^non`, `Capsule.lean`); the `D-Θ^±`-bridge
@@ -98,6 +99,35 @@ theorem actEll_comp_subset (b b' : ZMod D.ℓ) :
   simp only [Set.mem_preimage, Set.mem_singleton_iff] at hγ hδ ⊢
   rw [QuotientGroup.mk_mul, map_mul, hγ, hδ, affPerm_mul, one_mul, sgn_one, one_mul]
 
+/-- Every translation of the cusps of `X̲_K` is induced by an automorphism of `X̲_K`
+(`psiXK_map_autPm`). -/
+lemma exists_psiN_eq_trans (b : ZMod D.ℓ) : ∃ γ : normXK D, psiN D γ = affPerm D.ℓ 1 b := by
+  have hb : affPerm D.ℓ 1 b ∈ (AutPm D).map (psiXK D) := by
+    rw [psiXK_map_autPm]
+    exact ⟨1, b, rfl⟩
+  obtain ⟨a, -, ha⟩ := hb
+  obtain ⟨γ, rfl⟩ := QuotientGroup.mk_surjective a
+  exact ⟨γ, ha⟩
+
+/-- **The translations compose exactly**: `actEll b ∘ actEll b' = actEll (b + b')` (every
+translation is induced by an automorphism of `X̲_K`, `exists_psiN_eq_trans`). -/
+theorem actEll_comp (b b' : ZMod D.ℓ) :
+    (actEll D b).comp (actEll D b') = actEll D (b + b') := by
+  refine (actEll_comp_subset D b b').antisymm ?_
+  rintro _ ⟨γ, hγ, rfl⟩
+  obtain ⟨γ₀, h₀⟩ := exists_psiN_eq_trans D b
+  simp only [Set.mem_preimage, Set.mem_singleton_iff] at hγ
+  refine ⟨_, ⟨γ₀, h₀, rfl⟩, _,
+    ⟨γ * γ₀⁻¹, ?_, rfl⟩, ?_⟩
+  · simp only [Set.mem_preimage, Set.mem_singleton_iff]
+    rw [QuotientGroup.mk_mul, map_mul, hγ, QuotientGroup.mk_inv, map_inv, psiXK_mk, h₀,
+      affPerm_inv, affPerm_mul, sgn_one, one_mul, one_mul, one_mul]
+    congr 1
+    ring
+  · have h := isComp_autMorN (isOpenEmbedding_iotaXK D).injective
+      (isOpenEmbedding_iotaXK D).isEmbedding γ₀ (γ * γ₀⁻¹)
+    rwa [inv_mul_cancel_right] at h
+
 /-- The translation by `0` is `Aut_csp(D^⊚±)`. -/
 theorem actEll_zero : actEll D 0 = autCspPoly D := by
   unfold actEll autCspPoly
@@ -127,6 +157,16 @@ theorem phiEllT_comp_subset (t t' : ZMod D.ℓ) (v : Vnon D) :
   have hc := isONSComplete_profinite D.orb.XKu.genuinePi1
   rw [phiEllT, PolyMor.comp_assoc hr hr hb hc hb hc]
   exact PolyMor.comp_mono subset_rfl (actEll_comp_subset D t t')
+
+/-- **Equivariance of the model `φ^Θell`**, exactly: translating the component at `t` by `t'`
+gives the component at `t + t'`. -/
+theorem phiEllT_comp (t t' : ZMod D.ℓ) (v : Vnon D) :
+    (phiEllT D t v).comp (actEll D t') = phiEllT D (t + t') v := by
+  have hr := orbitEquivRecon_profinite D.orb.XKu.genuinePi1 D.orb.XKu.genuinePi1
+  have hb := hasONSBasis_profinite D.orb.XKu.genuinePi1
+  have hc := isONSComplete_profinite D.orb.XKu.genuinePi1
+  rw [phiEllT, PolyMor.comp_assoc hr hr hb hc hb hc, actEll_comp]
+  rfl
 
 /-! ### `D-Θ^{±ell}NF`-Hodge theaters (objects, `D`-part) -/
 
@@ -365,34 +405,28 @@ theorem phiNF_equivariant (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     fun j j' c hc => ⟨fun v => (f j v).trans (f j' v).symm, h2 j j' c hc⟩⟩
 
 /-- **The translation-equivariance of the `D-Θ^ell`-bridge** of any theater (transported along the
-isomorphisms of `isEll`): there is a poly-action of `F_ℓ` on `†D^⊚±` by translations of the cusps
-(`act b ∘ act b' ⊆ act (b + b')`) such that post-composing the component at `t` with `act b` lands
-in the component at `t'` whenever `chart t' = chart t + b`, up to an isomorphism of the
-`D`-prime-strips `†D_t ≅ †D_{t'}`. -/
+isomorphisms of `isEll`): for isomorphisms `f`, `E` with the model conjugating `†φ^Θell_±` to
+`φ^Θell_±`, the transports `act b` of the cusp translations `actEll D b` along `E` form an
+action of `F_ℓ` on `†D^⊚±` (`act b ∘ act b' = act (b + b')`, `act 0` the transport of
+`Aut_csp(D^⊚±)`, `actEll_zero`), and post-composing the component at `t` with `act b` **is** the
+component at `t'` whenever `chart t' = chart t + b`, up to the isomorphism `f t ⋙ (f t')⁻¹` of the
+`D`-prime-strips `†D_t ≅ †D_{t'}` (from `phiEllT_comp`). -/
 theorem phiEll_equivariant (A : DHT D) :
-    ∃ act : ZMod D.ℓ → PolyMor A.DcircPm.C A.DcircPm.C (PiXK D) (PiXK D),
-      (∀ b b', (act b).comp (act b') ⊆ act (b + b')) ∧
-      ∀ (t t' : A.T.carrier) (b : ZMod D.ℓ), A.T.chart t' = A.T.chart t + b →
-        ∃ g : ∀ v, ((A.DT t).non.comp v).C ≌ ((A.DT t').non.comp v).C,
-          ∀ v, (A.phiEll t v).comp (act b) ⊆
-            (A.phiEll t' v).pull (g v) CategoryTheory.Equivalence.refl := by
+    ∃ (f : ∀ t v, ((A.DT t).non.comp v).C ≌ Dv D v) (E : A.DcircPm.C ≌ dCircPmModel D),
+      (∀ t v, A.phiEll t v = (phiEllT D (A.T.chart t) v).pull (f t v) E) ∧
+      (∀ b b', ((actEll D b).pull E E).comp ((actEll D b').pull E E) =
+        (actEll D (b + b')).pull E E) ∧
+      ∀ (t t' : A.T.carrier) (b : ZMod D.ℓ), A.T.chart t' = A.T.chart t + b → ∀ v,
+        (A.phiEll t v).comp ((actEll D b).pull E E) =
+          (A.phiEll t' v).pull ((f t v).trans (f t' v).symm) CategoryTheory.Equivalence.refl := by
   obtain ⟨f, E, h⟩ := A.isEll
-  have h1 : ∀ b b', ((actEll D b).pull E E).comp ((actEll D b').pull E E) ⊆
-      (actEll D (b + b')).pull E E := fun b b' => by
-    rw [← PolyMor.pull_comp]
-    exact Set.image_mono (actEll_comp_subset D b b')
-  have h2 : ∀ (t t' : A.T.carrier) (b : ZMod D.ℓ), A.T.chart t' = A.T.chart t + b → ∀ v,
-      (A.phiEll t v).comp ((actEll D b).pull E E) ⊆
-        (A.phiEll t' v).pull ((f t v).trans (f t' v).symm) CategoryTheory.Equivalence.refl := by
-    intro t t' b hb v
-    rw [h, h, ← PolyMor.pull_comp, hb, PolyMor.pull_pull,
-      PolyMor.pull_congr (E₁ := ((f t v).trans (f t' v).symm).trans (f t' v)) (E₁' := f t v)
-        (E₂ := CategoryTheory.Equivalence.refl.trans E) (E₂' := E)
-        (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (f t' v).counitIso ≪≫
-          Functor.rightUnitor _) (Functor.leftUnitor _)]
-    exact Set.image_mono (phiEllT_comp_subset D _ b v)
-  exact ⟨fun b => (actEll D b).pull E E, h1,
-    fun t t' b hb => ⟨fun v => (f t v).trans (f t' v).symm, h2 t t' b hb⟩⟩
+  refine ⟨f, E, h, fun b b' => by rw [← PolyMor.pull_comp, actEll_comp], ?_⟩
+  intro t t' b hb v
+  rw [h, h, ← PolyMor.pull_comp, phiEllT_comp, ← hb, PolyMor.pull_pull]
+  exact PolyMor.pull_congr (E₁ := f t v) (E₁' := ((f t v).trans (f t' v).symm).trans (f t' v))
+    (E₂ := E) (E₂' := CategoryTheory.Equivalence.refl.trans E)
+    (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (f t' v).counitIso ≪≫
+      Functor.rightUnitor _).symm (Functor.leftUnitor _).symm _
 
 end DHT
 

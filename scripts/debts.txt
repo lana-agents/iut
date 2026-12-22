@@ -195,3 +195,4 @@ Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) a
 # WP-H1 (MR30 Phase I, 2026-12-22): Multiradial/Theater/DHT.lean. hEl +4, hDGC +4: the consumer
 # `DHT.phiNF_equivariant` (F_l^*-equivariance of the D-NF-bridge of any object-level D-Hodge theater,
 # transported from `actStar_comp`; same named inputs as `exists_normCK_eq`) and its docstring. No new debt.
+# Merge with main after #38 (hDGC 348 there): 348 + 4 = 352 (recounted with shell_lint.sh --debts).
