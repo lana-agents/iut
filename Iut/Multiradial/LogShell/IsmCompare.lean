@@ -31,7 +31,7 @@ noncomputable section
 
 namespace Iut.Multiradial.LogShell
 
-open Iut.Reconstruction Iut.Multiradial.PrimeStrip
+open Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.PrimeStrip
 
 section Compare
 
