@@ -68,10 +68,12 @@ class and its `l`-th root for the abstract Tate curve). That comparison is **WP-
     `ThetaAutLift`, automorphisms of `Π_v` map the class to itself up to a Kummer class and an
     admissible shift).
 * Consequences: `exists_iso_envD` (functoriality of `envD` in automorphisms of `Π_v`, from
-  `EtThCor218`), `etThCor218i_of_etThCor218`, `etThCor218_of_etThCor219` (the class-level rigidity
-  gives the lifting, under `FISlim Π^tp_Y̲`), `cyclotomicRigidity_envD` (Cor. 2.19(i) for every
-  environment isomorphic to `envD`), and `etThCor219_cyc_of` (the cyclotomic part of `EtThCor219`
-  follows from the hypotheses of MR15's `cyclotomicRigidity_env`: it is not vacuous).
+  `EtThCor218`; a restatement of the debt), `isCharacteristicT_piYV_of_etThCor218` (only the
+  `Π_Y̲`-half of `EtThCor218i`), `etThCor218_of_etThCor219` (the class-level rigidity gives the
+  lifting, under `FISlim Π^tp_Y̲`), `cyclotomicRigidity_envD` (a restatement of the cyclotomic
+  conjunct of the debt `EtThCor219`), and `etThCor219Cyc_of` (a *reduction*: `EtThCor219Cyc` follows
+  from the hypotheses of MR15's `cyclotomicRigidity_env`, which are listed there and **not
+  discharged here**; `hx13` is WP-B0b, MR14 Prop. 1.3).
 
 Cor. 2.19(ii) (discrete rigidity of the projective system over `N`) needs the compatible system of
 classes `(x_N)_N` of WP-B0b and is stated there.
@@ -172,7 +174,8 @@ def envDTemp (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : MonoThetaEnv.{0} :=
     (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x)
 
 /-- **`envDTemp` is `MonoTheta/Env.lean`'s `envD` at the genuine setting**: the parameters `G`,
-`aug`, `ψ`, `Kum`, `PY`, `PYdd` of `envD` are determined by `D` and `v`. -/
+`aug`, `ψ`, `Kum`, `PY`, `PYdd` of `envD` are determined by `D` and `v`. Holds by definition
+(`rfl`): `envDTemp` is defined as this instance. -/
 theorem envDTemp_eq_envD (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) :
     envDTemp hv N x = Frobenioid.TemperedFrobenioidData.envD (TempPiv D v) (augTemp D v) (psiMu N)
       (contCocycles (psiMu N)) (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _)
@@ -191,7 +194,8 @@ def envD (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : MonoThetaEnv.{0} :=
   envOf (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
     (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x) (pivEquivTemp D v hv)
 
-/-- `envD ≅ envDTemp`, along `pivEquivTemp`. -/
+/-- `envD ≅ envDTemp`, along `pivEquivTemp`: an isomorphism by construction (`envOfIso`, since
+`envD` is defined as the transport of `envDTemp`). -/
 def envDIso (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) :
     MonoThetaEnv.Iso (envD hv N x) (envDTemp hv N x) :=
   envOfIso (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (isOpen_ker_actTemp N)
@@ -210,24 +214,10 @@ variable {P P₀ : Type*} [Group P] [Group P₀] [TopologicalSpace P] [Topologic
   [IsTopologicalGroup P] [IsTopologicalGroup P₀]
 
 omit [IsTopologicalGroup P] [IsTopologicalGroup P₀] in
-lemma map_transportSub_eq (S₀ : Subgroup P₀) (e : P ≃ₜ* P₀) (α : P ≃ₜ* P) :
-    (transportSub S₀ e).map α.toMulEquiv.toMonoidHom = transportSub S₀ (α.symm.trans e) := by
-  ext y
-  simp only [Subgroup.mem_map, mem_transportSub]
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    change e (α.symm (α x)) ∈ S₀
-    rw [ContinuousMulEquiv.symm_apply_apply]
-    exact hx
-  · intro hy
-    exact ⟨α.symm y, hy, α.apply_symm_apply y⟩
-
-omit [IsTopologicalGroup P] [IsTopologicalGroup P₀] in
 /-- A characteristic subgroup stays characteristic when transported along an isomorphism. -/
 theorem isCharacteristicT_transportSub {S₀ : Subgroup P₀} (hS : IsCharacteristicT S₀)
-    (e : P ≃ₜ* P₀) : IsCharacteristicT (transportSub S₀ e) := fun α => by
-  rw [map_transportSub_eq]
-  exact transportSub_indep hS _ _
+    (e : P ≃ₜ* P₀) : IsCharacteristicT (transportSub S₀ e) := fun α =>
+  transportSub_map_of_char hS α e e
 
 end Transport
 
@@ -240,7 +230,8 @@ variable (hv : v ∈ D.VBad)
 /-- **The input `Π|_{l·Δ_Θ}` of the cyclotomic rigidity algorithm** (Galois presentation):
 `Π^tp_Ÿ̲ ∩ (preimage of Δ_Θ ⊆ Δ^Θ_{X̲_v})`, computed from `Π_v` (`thetaSubTemp` of the Galois data
 of `X̲_v`). [EtTh] Cor. 2.18(i) calls it the preimage of `(l·Δ_Θ)`: for `X̲` the `Δ_Θ` of the
-curve `X̲_v` itself is `l·Δ_Θ` of `X_v` **(verify)**. -/
+curve `X̲_v` itself is `l·Δ_Θ` of `X_v` **(verify)**; this is an open item of WP-B0b (plan §4),
+since `EtThCor219` and `EtThCor219Cyc` are stated in terms of `thetaLV`. -/
 abbrev thetaLV : Subgroup (TempPiv D v) :=
   piYddTemp hv ⊓ thetaSubTemp (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
 
@@ -276,7 +267,10 @@ def EtThCor218 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   AutLiftsToEnv (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
     (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x)
 
-/-- The cyclotomic part of `EtThCor219`: for every mono-theta environment `M` with an isomorphism
+/-- The cyclotomic part of `EtThCor219` (a per-class statement; **scope:** intended, expected true,
+only for `x` = the theta class mod `N` of WP-B0b, not for a general `x`: its only justification,
+`etThCor219Cyc_of`, needs the vanishing `hx13` of the class on `thetaKV`, [EtTh] Prop. 1.3, which
+holds only for the theta class): for every mono-theta environment `M` with an isomorphism
 `f : M ≅ envD hv N x` and input subgroups of `M` corresponding to the intrinsic inputs `thetaLV`,
 `thetaKV`, `Δ_Y̲` of `Π_v`, the algorithmic isomorphism of cyclotomes of `M`
 (`MonoThetaEnv.IsCyc`, [EtTh] Cor. 2.19(i)) is carried to `s^alg(l) ↦ x(l)⁻¹`. -/
@@ -301,7 +295,10 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   of 2.19(iii) is absorbed by the Kummer classes of the constants).
 
 Cor. 2.19(ii) (discrete rigidity) is about the projective system over `N` and needs the compatible
-classes of WP-B0b. **Scope** as for `EtThCor218`: intended only for the theta class mod `N`. -/
+classes of WP-B0b. `ThetaAutLift` bundles Cor. 2.18(i) + `DeltaCharacteristic` + Cor. 2.19(iii)
+(assumes the class is of standard type, Def. 1.9(ii), 2.7; for the theta class essentially
+[EtTh] Thm. 1.6(iii), the planned debt #14 `EtThThm16`). **Scope** as for `EtThCor218`: intended
+only for the theta class mod `N`. -/
 def EtThCor219 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   EtThCor219Cyc hv N x ∧
     ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (repCocycle x)
@@ -315,7 +312,9 @@ theorem isCharacteristicT_piYV_of_etThCor218 {x : ContH1 (piYddTemp hv) (Mu N (O
     (h : EtThCor218 hv N x) : IsCharacteristicT (piYV hv) :=
   isCharacteristicT_transportSub (isCharacteristicT_of_autLiftsToEnv h) _
 
-/-- **Functoriality of `envD`** ([EtTh] Cor. 2.18(ii), (iv)) under `EtThCor218`: every
+/-- **Functoriality of `envD`** ([EtTh] Cor. 2.18(ii), (iv)) under `EtThCor218`. Its content is
+the debt `EtThCor218` transported along the canonical identification `pivEquivTemp`
+(`exists_iso_envOf`); not an independent result. Every
 automorphism `α` of the topological group `Π_v` lifts to an automorphism of `envD hv N x` lying
 over `α` (on `Π_Y̲[μ_N] ↠ Π_Y̲ ⊆ Π_v`). -/
 theorem exists_iso_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h : EtThCor218 hv N x)
@@ -330,7 +329,8 @@ theorem exists_iso_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h : EtThCo
           (pullSub (pivEquivTemp D v hv) (piYTemp hv)) z : (Piv D v).carrier) :=
   exists_iso_envOf h α _ _
 
-/-- **Cyclotomic rigidity of `envD`** ([EtTh] Cor. 2.19(i)) under `EtThCor219`. -/
+/-- **Cyclotomic rigidity of `envD`** ([EtTh] Cor. 2.19(i)) under `EtThCor219`: a restatement of
+the cyclotomic conjunct of the debt (`h.1`). -/
 theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h : EtThCor219 hv N x)
     {M : MonoThetaEnv.{0}} (f : MonoThetaEnv.Iso M (envD hv N x)) {Lsub Ksub Dsub : Subgroup M.G}
     (hLs : Lsub.map (f.trans (envDIso hv N x)).hom =
@@ -345,10 +345,11 @@ theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h 
         inlY (augTemp D v) (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹ :=
   h.1 M f Lsub Ksub Dsub hLs hKs hDs t m
 
-/-- **The cyclotomic part of `EtThCor219` is not vacuous**: it follows from the hypotheses of
-MR15's `cyclotomicRigidity_env` for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`),
-`G_{K_v}` center-free, `Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` ([EtTh]
-Prop. 2.12(i)-type) and the vanishing of the class on `thetaKV` ([EtTh] Prop. 1.3). -/
+/-- **`EtThCor219Cyc` reduces to the (undischarged) hypotheses of `cyclotomicRigidity_env`** (MR15)
+for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`), `G_{K_v}` center-free,
+`Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` ([EtTh] Prop. 2.12(i)-type) and the
+vanishing `hx13` of the class on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class, WP-B0b
+via MR14 Prop. 1.3). None of these is discharged here; this does not show the debt is satisfiable. -/
 theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPY : Envelope.FISlim (piYTemp hv)) (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : GKV D v, ∃ h ∈ piYTemp hv, (augTemp D v) h = σ)

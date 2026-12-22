@@ -292,7 +292,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     (Cor 2.19 (i) cyclotomic + (iii) constant multiple rigidity in the class-level form
     `ThetaAutLift`), with the helper `EtThCor219Cyc`. Proved: functoriality `exists_iso_envD` from
     `EtThCor218`; `EtThCor218` from `EtThCor219` + `FISlim`; the cyclotomic part from the
-    hypotheses of MR15's `cyclotomicRigidity_env` (`etThCor219Cyc_of`, so it is not vacuous).
+    hypotheses of MR15's `cyclotomicRigidity_env` (`etThCor219Cyc_of`, a reduction to the undischarged hypotheses of `cyclotomicRigidity_env`; `hx13` is WP-B0b).
     **Still an input (by construction): the theta class** `x ∈ H¹(Π^tp_Ÿ̲, μ_N)`. The debts are
     stated per class and are intended only for the theta class mod `N`.
   - **WP-B0b** (next): construct the class `x` for the genuine `Π_v`, so that `envD D v N` has no
@@ -307,7 +307,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
        cocycle `cX`, obligation 13) to `Π^tp_Ÿ̲`; define `thetaClassV D v N`;
     3. `envD D v N := envD hv N (thetaClassV D v N)`, restate `EtThCor218/219` without `x`, and
        add Cor 2.19 (ii) (`discreteRigidity` for the system over `N`, `Env/Tower.lean`) to
-       `EtThCor219`; discharge `hx13` from MR14's Prop 1.3 (`exists_thetaClassTemp_prop13`).
+       `EtThCor219`; discharge `hx13` from MR14's Prop 1.3 (`exists_thetaClassTemp_prop13`);
+    4. **open check (verify):** the `Δ_Θ` of `X̲_v` itself (used by `thetaLV`) equals [EtTh]'s
+       `l·Δ_Θ` of `X_v`; `EtThCor219`/`EtThCor219Cyc` are about `thetaLV`, so a wrong identification
+       would make the debt about the wrong subgroup;
+    5. overlap: for the theta class, `ThetaAutLift` is essentially [EtTh] Thm 1.6(iii) = debt #14
+       `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count.
     The comparison in step 1 is the hard part (two presentations of the same curve); about
     1–1.5 k lines.
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
