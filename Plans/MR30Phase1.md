@@ -304,7 +304,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
     - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i) / 5.6 (ii)) from `ResInputs` (whose
       Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
-      gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`.
+      gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`. `HT.nonempty_iso`: any two `HT`s
+      are isomorphic (same inputs).
     - `Cor53iv` for `tempSlotV` is reduced (`cor53iv_tempSlotV`) to `AutRigid` and `TempAutLift` of
       `tempFrobV`. It is **not proved**.
   - *Remaining (WP-H2b):*
