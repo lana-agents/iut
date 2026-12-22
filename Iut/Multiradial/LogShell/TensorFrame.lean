@@ -27,6 +27,9 @@ identifications by `σ` changes the packet element by `σ`. No choice is made.
 * **`Packet.map π c`**: transport along a bijection `π` of the labels and classes of equivalences
   `c_{s,v} : X_{π⁻¹ s, v} ⥲ Y_{s,v}` (isomorphisms in the sense of IUT I, §0); `Packet.map_id`,
   `Packet.map_comp`. This is how isomorphisms of processions act on the packets of a capsule;
+* **`Packet.modelEquiv`**: given the rigidity of `B(G_v)⁰` and the triviality of the action of
+  inner automorphisms, reading through any identifications `e` is a bijection
+  `⊗_t ⊕_v F_v ≃ Packet A X`;
 * `Packet.exists_mk_eq_mk_act`: two families of identifications differ by an element `σ`
   (given the reconstruction of self-equivalences of `B(G_v)⁰`, [Mzk2], Proposition 3.2);
 * `LinAutFamily.packetProj R c`: the projection `⊗_t ⊕_v F_v → ⊗_t F_{c t}` to the summand
@@ -130,6 +133,14 @@ theorem packetAct_act_symm (σ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : 
     ext
     simp
   rw [this, packetAct_refl]
+
+theorem packetAct_of_forall (σ : ι → ∀ v, G v ≃ₜ* G v) (h : ∀ t v y, A.act v (σ t v) y = y)
+    (x : ⨂[R] _ : ι, ∀ v, F v) : A.packetAct σ x = x := by
+  have h' : (fun t : ι => A.sumAct (σ t)) = fun _ => LinearMap.id := by
+    funext t
+    exact LinearMap.ext fun y => funext fun v => h t v (y v)
+  rw [packetAct, h', PiTensorProduct.map_id]
+  rfl
 
 /-- The packet action commutes with relabelling (`PiTensorProduct.reindex`). -/
 theorem packetAct_reindex (π : ι ≃ ι) (σ : ι → ∀ v, G v ≃ₜ* G v) (x : ⨂[R] _ : ι, ∀ v, F v) :
@@ -337,6 +348,43 @@ theorem exists_mk_eq_mk_act (hr : ∀ v, OrbitEquivRecon (G v) (G v)) (e e' : Fr
   exact ⟨(Functor.leftUnitor (e' t v).functor).symm ≪≫
     Functor.isoWhiskerRight (e t v).unitIso _ ≪≫ Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (e t v).functor i⟩
+
+/-- **Reading through identifications is surjective** (given the reconstruction of the
+self-equivalences of `B(G_v)⁰`). -/
+theorem mk_surjective_of_frames (hr : ∀ v, OrbitEquivRecon (G v) (G v)) (e : Frames (G := G) X) :
+    Function.Surjective (mk (A := A) e) := by
+  intro s
+  obtain ⟨e', y, rfl⟩ := mk_surjective s
+  obtain ⟨σ, hσ⟩ := exists_mk_eq_mk_act (A := A) hr e e'
+  exact ⟨_, (hσ y).symm⟩
+
+/-- **Reading through identifications is injective** (given the rigidity of the functors `σ_*`,
+`conj_of_isoFunctor_iso`, and the triviality of the action of inner automorphisms). -/
+theorem mk_injective_of_frames [∀ v, IsTopologicalGroup (G v)] [∀ v, T2Space (G v)]
+    (hb : ∀ v, HasONSBasis (G v)) (hc : ∀ v, IsONSComplete (G v))
+    (hA : ∀ σ : ι → ∀ v, G v ≃ₜ* G v, (∀ t v, ∃ γ : G v, ∀ g, σ t v g = γ * g * γ⁻¹) →
+      ∀ x, A.packetAct σ x = x)
+    (e : Frames (G := G) X) : Function.Injective (mk (A := A) e) := by
+  intro x y h
+  obtain ⟨σ, hi, hx⟩ := (mk_eq_mk (A := A)).1 h
+  have hinner : ∀ t v, ∃ γ : G v, ∀ g, σ t v g = γ * g * γ⁻¹ := fun t v => by
+    obtain ⟨i⟩ := hi t v
+    obtain ⟨γ, hγ⟩ := conj_of_isoFunctor_iso (hb v) (hc v) _ (σ t v)
+      (isoFunctorRefl ≪≫ (e t v).counitIso.symm ≪≫ Functor.isoWhiskerLeft (e t v).inverse i ≪≫
+        (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (e t v).counitIso _ ≪≫
+        Functor.leftUnitor _)
+    exact ⟨γ, fun g => hγ g⟩
+  change x = y
+  rw [show y = A.packetAct σ x from hx, hA σ hinner x]
+
+/-- **The packet is the model packet `⊗_t ⊕_v F_v`, read through any identifications `e`.** -/
+def modelEquiv [∀ v, IsTopologicalGroup (G v)] [∀ v, T2Space (G v)]
+    (hr : ∀ v, OrbitEquivRecon (G v) (G v)) (hb : ∀ v, HasONSBasis (G v))
+    (hc : ∀ v, IsONSComplete (G v))
+    (hA : ∀ σ : ι → ∀ v, G v ≃ₜ* G v, (∀ t v, ∃ γ : G v, ∀ g, σ t v g = γ * g * γ⁻¹) →
+      ∀ x, A.packetAct σ x = x)
+    (e : Frames (G := G) X) : (⨂[R] _ : ι, ∀ v, F v) ≃ Packet A X :=
+  Equiv.ofBijective (mk e) ⟨mk_injective_of_frames hb hc hA e, mk_surjective_of_frames hr e⟩
 
 /-- **The reading of a region `S` of the packet** through identifications `e`: the region
 `{x | [(e, x)] ∈ S}` of the model packet `⊗_t ⊕_v F_v`. -/

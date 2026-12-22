@@ -49,6 +49,9 @@ preserves the log-shell `𝓘_{K_v}`. The model factor is the factor `K_v` of th
   read it. This is the mono-analytic invariance of the log-volume of IUT III, Proposition 3.9 (i),
   for the indeterminacies of the identifications `P_{j,t,v} ≌ B(G_v)⁰`. These indeterminacies
   include all of `Aut(G_v)`, not only the automorphisms induced by `Aut(K_v)`;
+* **`TensorPacket.modelEquiv`**: the packet is the model packet `⊗_{ℚ_p, t} ⊕_{v ∣ p} K_v`, read
+  through any identifications (a bijection; reconstruction and rigidity of `B(G_v)⁰`, and the
+  triviality of the action of inner automorphisms on `K_v`, `kvAct_inner`);
 * **`packetVol_map`**: the log-volume is natural in isomorphisms of processions (with the
   relabelling `c ↦ c ∘ π⁻¹` of the summands). Together with `packetVol_eq`, this is the
   functoriality of the log-volumes required by Theorem 3.11 (i)(a).
@@ -264,6 +267,18 @@ theorem factorAct_mem_iff (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1)
     exact Iff.of_eq (congrArg (fun q : ℕ => z ∈ Iut.logShell (Kv D v.1) q) hp)
   rw [factorAct_factorMk, key, key, kvAct_mem_logShell_iff]
 
+/-- **Inner automorphisms act trivially on `K_v`** (they act trivially on `𝒪^×(G_v)`). -/
+theorem kvAct_inner (v : Vnon D) (σ : Gv D v ≃ₜ* Gv D v) (γ : Gv D v)
+    (hσ : ∀ g, σ g = γ * g * γ⁻¹) (x : Kv D v) : kvAct v σ x = x := by
+  change monoLogEquiv (p := pv D v) (LogLink.gvEquivKv v)
+    (unitsQEquiv σ ((monoLogEquiv (p := pv D v) (LogLink.gvEquivKv v)).symm x)) = x
+  rw [unitsQEquiv_inner σ γ hσ, AddEquiv.apply_symm_apply]
+
+theorem factorAct_inner (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1) (γ : Gv D v.1)
+    (hσ : ∀ g, σ g = γ * g * γ⁻¹) (y : Factor D.Kt p (placeOf v.1)) : factorAct v σ y = y := by
+  obtain ⟨x, rfl⟩ := factorMk_surjective p (placeOf v.1) y
+  rw [factorAct_factorMk, kvAct_inner v.1 σ γ hσ]
+
 variable (D p) in
 /-- **The functorial `ℚ_p`-linear action of `∏_{v ∣ p} Aut(G_v)` on the factors `K_v`.** -/
 def factorFamily :
@@ -336,6 +351,24 @@ def tensorPacketFunctor : Input D ⥤ Type where
 theorem tensorPacketFunctor_map_apply {P Q : Input D} (f : P ⟶ Q)
     (x : (tensorPacketFunctor D).obj P) (j : Fin (lstar D + 1)) (p : Nat.Primes) :
     (tensorPacketFunctor D).map f x j p = TensorPacket.map f j p (x j p) := rfl
+
+/-- **The tensor packet of the capsule is the model packet `⊗_{ℚ_p, t} ⊕_{v ∣ p} K_v`, read
+through any identifications** `e_{t,v} : P_{j,t,v} ≌ B(G_v)⁰` (the analogue of `tautEquiv` of
+`LogShell/NonArch.lean` for the packets; reconstruction of `B(G_v)⁰`, [Mzk2], Proposition 3.2,
+and rigidity, both proved for the profinite `G_v`). -/
+def TensorPacket.modelEquiv (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+    (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p)) :
+    (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) ≃ TensorPacket P j p :=
+  Packet.modelEquiv (A := factorFamily D p) (fun _ => orbitEquivRecon_of_profinite)
+    (fun _ => hasONSBasis_of_profinite) (fun _ => Theater.isONSComplete_of_compact)
+    (fun σ hσ x => (factorFamily D p).packetAct_of_forall σ (fun t v y => by
+      obtain ⟨γ, hγ⟩ := hσ t v
+      exact factorAct_inner v (σ t v) γ hγ y) x) e
+
+theorem TensorPacket.modelEquiv_apply (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+    (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
+    (x : ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
+    TensorPacket.modelEquiv P j p e x = Packet.mk e x := rfl
 
 /-! ### Log-volumes -/
 
