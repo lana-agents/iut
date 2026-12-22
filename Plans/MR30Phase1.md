@@ -206,6 +206,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     `I(G_v)`.
   - Kummer identification with `ι(𝓘_{K_v})` at the tautological strip.
   - Size: 1–2 k lines. Uses #16 at most.
+  - *Status (PR #43, `Iut/Multiradial/LogShell/`):* done, no hypotheses (#16 not needed).
+    `logShellFunctor D` (`I` in `𝒪^×(G)⊗ℚ`) and `logShellFunctor' D` (`I` in `k∼(G)`); Kummer onto
+    `ι(𝓘_{K_v})` at the tautological strip. The `Ism`-action is the natural subgroup `IsmOn` of
+    permutations, from `Ism(G_v)` built from `G_v` (`IsmG`), compared with the field-side `Ism`.
+    A *fixed* `IsmV` cannot act naturally, because it does not commute with `Aut(G_v)`.
+    Not done: the composite `IsmG G_v ≅ IsmV D v` as one theorem, and `LogShellV ≅ LogShellV'`.
 - **WP-A2** ∥ *Archimedean log-shells from `TM^⊢`* (`Arc.lean` `TMVdash`): the closed unit disc / radius-π
   region and its `ℤ/2`-action. About 0.5–1 k lines.
 - **WP-H1** ∥ *Object-level D-Θ^{±ell}NF-Hodge theater.*
