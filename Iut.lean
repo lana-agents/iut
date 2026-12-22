@@ -188,6 +188,7 @@ import Iut.EtaleTheta.Env.CuspBasePoint
 import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
+import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.Model
@@ -458,12 +459,18 @@ import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
+import Iut.Multiradial.LogShell.Frame
+import Iut.Multiradial.LogShell.Ism
+import Iut.Multiradial.LogShell.IsmCompare
+import Iut.Multiradial.LogShell.Kummer
+import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
+import Iut.Multiradial.PrimeStrip.ArcLogShell
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
@@ -517,6 +524,7 @@ import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
 import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
+import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
