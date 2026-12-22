@@ -643,7 +643,7 @@ through its `TM^⊢`-component at `v`. -/
 def arcLogShellFunctor (v : Varc D) : DVdashStrip D ⥤ Type where
   obj P := P.arcLogShell v
   map a := TypeCat.ofHom (a.2 v).logShellMap
-  map_id P := ConcreteCategory.hom_ext _ _ fun x =>
+  map_id _ := ConcreteCategory.hom_ext _ _ fun x =>
     congrFun (TMVdash.Iso.logShellMap_refl _) x
   map_comp a b := ConcreteCategory.hom_ext _ _ fun x =>
     congrFun (TMVdash.Iso.logShellMap_trans (a.2 v) (b.2 v)) x
