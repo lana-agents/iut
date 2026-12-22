@@ -112,6 +112,9 @@ def setoid : Setoid ((X ≌ OrbitObj G) × S) :=
 
 end HShell
 
+-- TODO: `HShell` nearly duplicates `Shell` of `Iut/Multiradial/LogShell/Frame.lean` (PR #43,
+-- WP-A1): both are contracted products of `X ≌ B(G)⁰` with a datum, differing only in the acting
+-- group. Unify once #43 lands (e.g. `Shell` as `HShell` with `H = (G ≃ₜ* G)`).
 /-- **The datum `S` read on the category `X`**: the contracted product of the identifications
 `X ≌ B(G)⁰` with `S` over `H`. -/
 def HShell (ρ : H →* MulAut G) (hρ : ∀ h, Continuous (ρ h)) (S : Type) [MulAction H S]

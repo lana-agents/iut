@@ -21,16 +21,18 @@ This file, for a `D^⊚` `A` (`Theater.DCircCat D`):
 
 * `Mmod.toFmod A : Mmod D A → F_mod^×` (the canonical map `Mmod.proj` followed by
   `M^⊛_mod ≅ F_mod^×` at the model), **`Mmod.toFmod_map`** (compatible with every isomorphism of
-  `D^⊚`s) and `Mmod.toFmod_surjective` (unconditional);
+  `D^⊚`s, by construction: see `Mmod.proj_map`) and `Mmod.toFmod_surjective`;
 * **`MMOD A`**: the image of `Mmod D A` in `∏_{w ∈ V^non} K_{v(w)}` under the embeddings
   `F_mod ⊆ K_v` of the section `V_mod ≅ V` (`LogLink.embFin`); **`MMOD_eq`**: it is the image of
-  `F_mod^×`, for every `A` (unconditional), so `MMOD_eq_MMOD`: it does not depend on `A`
-  ("vertical coricity" of `M^⊛_MOD`, IUT III, Proposition 3.10 (i));
+  `F_mod^×`, for every `A`, so `MMOD_eq_MMOD`: it does not depend on `A`. This holds **by
+  construction** (model invariant set, trivial `N`-action); it is **not** a proof of the vertical
+  coricity of `M^⊛_MOD` (IUT III, Proposition 3.10 (i)) for the reconstructed `F_mod`;
 * **`Mmod.nonInterference`** (Proposition 3.10 (ii), transported from
   `LogLink.nonInterference_sect`):
   an element of `M^⊛_mod(†D^⊚)` whose images in all `K_v`, `v ∈ V`, are integral is a root of
   unity, and conversely;
-* **`prop37i`**: `F^⊛_mod ≌ F^⊛_MOD` over IUT's base `†D^⊛ = B(π₁(C_{F_mod}))⁰` (`F^⊛_mod` as in
+* **`prop37i`** (a composition of the existing `starModEquivC` and `TorsorFrob.equivModel`, at the
+  model base): `F^⊛_mod ≌ F^⊛_MOD` over IUT's base `†D^⊛ = B(π₁(C_{F_mod}))⁰` (`F^⊛_mod` as in
   `HodgeTheater/DStar.lean`, `F^⊛_MOD` the torsor category `TorsorFrob` of Example 3.6 (i)), and
   `prop37i_functor`: restricted along `C(F_mod) ≌ F^⊛_mod` it is `TorsorFrob.ofModel`, which induces
   the identity on `F_mod^×` (`TorsorFrob.ofModel_map_one`).
@@ -57,7 +59,8 @@ namespace Mmod
 def toFmod (A : DCircCat D) (s : Mmod D A) : (Fmod D)ˣ :=
   (mmodModelEquiv D).symm (proj A s)
 
-/-- `toFmod` is compatible with every isomorphism of `D^⊚`s. -/
+/-- `toFmod` is compatible with every isomorphism of `D^⊚`s, **by construction** (see
+`Mmod.proj_map`); not a proof of the coricity of IUT I, Example 5.1 (v). -/
 theorem toFmod_map {A B : DCircCat D} (a : A ⟶ B) (s : Mmod D A) :
     toFmod B ((MmodFunctor D).map a s) = toFmod A s := by
   unfold toFmod
@@ -89,7 +92,7 @@ in `∏_{v ∈ V^non} K_v`. -/
 def MMOD (A : DCircCat D) : Set (∀ w : FinitePlace (Fmod D), Kfin D w) :=
   Set.range fun s : Mmod D A => diagFin D (Mmod.toFmod A s : Fmod D)
 
-/-- **`M^⊛_MOD(†D^⊚)` is the image of `F_mod^×`** (for every `D^⊚`; unconditional). -/
+/-- **`M^⊛_MOD(†D^⊚)` is the image of `F_mod^×`** (for every `D^⊚`; by construction). -/
 theorem MMOD_eq (A : DCircCat D) :
     MMOD A = Set.range fun x : (Fmod D)ˣ => diagFin D (x : Fmod D) := by
   ext y
@@ -100,14 +103,18 @@ theorem MMOD_eq (A : DCircCat D) :
     obtain ⟨s, rfl⟩ := Mmod.toFmod_surjective A x
     exact ⟨s, rfl⟩
 
-/-- **`M^⊛_MOD(†D^⊚)` does not depend on the `D^⊚`** (coricity). -/
+/-- **`M^⊛_MOD(†D^⊚)` does not depend on the `D^⊚`, by construction** (it is the image of the
+model's `F_mod^×` for every `A`). This is **not** a proof of the vertical coricity of IUT III,
+Proposition 3.10 (i) / Theorem 3.11 (iii)(d) for the reconstructed `F_mod`. -/
 theorem MMOD_eq_MMOD (A B : DCircCat D) : MMOD A = MMOD B := by
   rw [MMOD_eq, MMOD_eq]
 
 variable (D) in
 /-- **IUT III, Proposition 3.7 (i)** (with Example 3.6 (i)): `F^⊛_mod ≌ F^⊛_MOD`, with `F^⊛_mod`
 over IUT's base `†D^⊛ = B(π₁(C_{F_mod}))⁰` and `F^⊛_MOD` the category of `F_mod^×`-torsors with
-local trivialisations (`TorsorFrob`). -/
+local trivialisations (`TorsorFrob`). This is a composition of the existing `starModEquivC`
+(`HodgeTheater/DStar.lean`) and `TorsorFrob.equivModel` (`Frobenioid/GlobalTorsor.lean`) at the
+model base `†D^⊛ = B(π₁(C_{F_mod}))⁰`; it is not stated over an abstract `†D^⊛`. -/
 def prop37i : globalFrobenioidStarMod D ≌ TorsorFrob (Fmod D) :=
   (starModEquivC D).symm.trans (TorsorFrob.equivModel _)
 

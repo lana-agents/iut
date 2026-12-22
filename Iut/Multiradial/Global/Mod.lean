@@ -29,9 +29,10 @@ a **functor of the `D^⊚`** (`MmodFunctor D : DCircCat D ⥤ Type`), with no in
   (acting on `π₁(C̲_K)` by conjugation, `Theater.conjCK`, and on `F̄^×` through `piCmodPr`);
   **`MmodFunctor D : DCircCat D ⥤ Type`**, functorial in the isomorphisms of `D^⊚`s (IUT I, §0);
 * **`Mmod.proj`** and **`Mmod.proj_map`**: the canonical map `Mmod D A → F_mod^×`, compatible with
-  the transport along *every* isomorphism of `D^⊚`s. This is the "coricity" of `F_mod^×`
-  (`F_mod^×` is not affected by the automorphisms of `D^⊚`; IUT I, Example 5.1 (v), IUT III,
-  Theorem 3.11 (iii)(d)). Unconditional;
+  the transport along *every* isomorphism of `D^⊚`s. This holds **by construction** (the datum is
+  the model's invariant set, on which `N(π₁(C̲_K))` acts trivially). It is **not** a proof of the
+  coricity of `F_mod^×` (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d)) for the
+  reconstructed `F_mod`, which needs the reconstruction algorithms on an abstract `π₁`;
 * **`Mmod.projEquiv`**: this map is a bijection, given the named Phase I inputs of
   `Theater.exists_normCK_eq` (`hEl` = [AbsTopI] Thm 1.7 (iii), `hDGC` = [LocAn] Thm A,
   `hS` = Belyi cuspidalisation, derived from `hDGC` in curves-jacobian, `hj` = the `j`-condition
@@ -187,9 +188,11 @@ namespace Mmod
 def proj (A : DCircCat D) : Mmod D A → MmodModel D :=
   HShell.proj (invUnits.trivialAction (piCmodPr D) (normCK D))
 
-/-- **Coricity of `F_mod^×`** (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d)): the
-canonical map is compatible with the transport along every isomorphism of `D^⊚`s.
-Unconditional. -/
+/-- **Compatibility of `proj` with every isomorphism of `D^⊚`s, by construction**: the datum is
+the model's invariant set, on which `N(π₁(C̲_K))` acts trivially, so `[(e, x)] ↦ x` is constant
+along every transport. This is **not** a proof of the coricity of `F_mod^×` (IUT I, Example 5.1
+(v); IUT III, Theorem 3.11 (iii)(d)) for the reconstructed `F_mod`; that needs the reconstruction
+algorithms ([AbsTopIII] Thm 1.9) on an abstract `π₁`. -/
 theorem proj_map {A B : DCircCat D} (a : A ⟶ B) (s : Mmod D A) :
     proj B ((MmodFunctor D).map a s) = proj A s :=
   HShell.proj_map _ (X := A.C) (Y := B.C) a s
