@@ -391,8 +391,12 @@ theorem packetVol_map {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1)) (p :
     (c : Fin (j + 1) → Vp D p) (S : Set (TensorPacket P j p)) :
     packetVol Q j p (c ∘ (Procession.Hom.perm f j).symm) (TensorPacket.map f j p '' S) =
       packetVol P j p c S := by
-  have h := Packet.reading_mapEquiv (A := factorFamily D p) (Procession.Hom.perm f j)
-    (fun s v => (isoAtClass f j p s v).out) (someFrames P j p) S
+  have h : Packet.reading (A := factorFamily D p)
+      (fun s v => (isoAtClass f j p s v).out.symm.trans
+        (someFrames P j p ((Procession.Hom.perm f j).symm s) v)) (TensorPacket.map f j p '' S) =
+      PiTensorProduct.reindex ℚ_[p] (fun _ => ∀ v : Vp D p, Factor D.Kt p (placeOf v.1))
+        (Procession.Hom.perm f j) '' Packet.reading (someFrames P j p) S :=
+    Packet.reading_mapEquiv _ _ _ S
   have hR : LinAutFamily.packetProj ℚ_[p] (c ∘ (Procession.Hom.perm f j).symm) ''
       (PiTensorProduct.reindex ℚ_[p] (fun _ => ∀ v : Vp D p, Factor D.Kt p (placeOf v.1))
         (Procession.Hom.perm f j) '' Packet.reading (someFrames P j p) S) =
@@ -401,12 +405,9 @@ theorem packetVol_map {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1)) (p :
     rw [Set.image_image, Set.image_image]
     exact Set.image_congr fun z _ => packetProj_reindex p c _ z
   rw [packetVol_eq Q j p _ _ (fun s v => (isoAtClass f j p s v).out.symm.trans
-    (someFrames P j p ((Procession.Hom.perm f j).symm s) v))]
-  refine (congrArg (fun R => componentVol (.finite p)
-    (fun t => placeOf ((c ∘ (Procession.Hom.perm f j).symm) t).1)
-    (LinAutFamily.packetProj ℚ_[p] (c ∘ (Procession.Hom.perm f j).symm) '' R)) h).trans ?_
-  refine (congrArg (componentVol (.finite p) _) hR).trans ?_
-  exact componentVol_image_packetReindex _ _ _ _
+    (someFrames P j p ((Procession.Hom.perm f j).symm s) v)), h, hR]
+  exact componentVol_image_packetReindex (.finite p) (fun t => placeOf (c t).1)
+    (Procession.Hom.perm f j) _
 
 end Packets
 
