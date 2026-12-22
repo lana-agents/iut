@@ -97,6 +97,9 @@ if [ "$tag" != "lake-cache-$key" ]; then
     "instead, dependencies with other revisions will need rebuilding"
 fi
 commit="$(sed -n 's/^commit //p' <<<"$manifest")"
+# Packages that main never built are not in the archive; targets of iut do not need them.
+nb="$(sed -n 's/^notbuilt \([^ ]*\) .*/\1/p' <<<"$manifest" | paste -sd' ')"
+if [ -n "$nb" ]; then log "note: the cache has no build of $nb (not built by main)"; fi
 
 stamp="$root/.lake/lake-cache-stamp"
 stamp_value="$tag $(sha256sum <<<"$manifest" | cut -c1-64)"
