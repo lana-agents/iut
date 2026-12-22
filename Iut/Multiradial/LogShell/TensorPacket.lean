@@ -405,7 +405,9 @@ theorem packetVol_map {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1)) (p :
     rw [Set.image_image, Set.image_image]
     exact Set.image_congr fun z _ => packetProj_reindex p c _ z
   rw [packetVol_eq Q j p _ _ (fun s v => (isoAtClass f j p s v).out.symm.trans
-    (someFrames P j p ((Procession.Hom.perm f j).symm s) v)), h, hR]
+    (someFrames P j p ((Procession.Hom.perm f j).symm s) v))]
+  erw [h]
+  rw [hR]
   exact componentVol_image_packetReindex (.finite p) (fun t => placeOf (c t).1)
     (Procession.Hom.perm f j) _
 
