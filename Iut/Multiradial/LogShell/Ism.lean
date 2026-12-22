@@ -41,8 +41,8 @@ On `D^⊢`-prime-strips (`v ∈ V^non`):
   `G_v` and `ismQ_autStable`), and it is **natural** in isomorphisms of `D^⊢`-strips
   (`IsmOn.permCongr_mem`). This is the `Ism`-indeterminacy of (Ind2) at `v`, as a group acting on
   the log-shell of each `D^⊢`-strip.
-* `mem_IsmOn_taut_iff`: at the tautological strip it is exactly the action of `IsmG G_v` on
-  `monoShell' G_v`.
+* `mem_IsmOn_iff`: read through any identification `X ≌ B(G_v)⁰` (e.g. the identity at the
+  tautological strip), it is exactly the action of `IsmG G_v` on `monoShell' G_v`.
 
 **Not done here.** The comparison of `IsmG G_v` with the field-theoretic
 `PrimeStrip.IsmV D v ⊆ Aut(O^{×μ}_{\bar{ℚ}_p})` and of `monoShell' G_v` with `ι(𝓘_{K_v})` (through
@@ -390,6 +390,20 @@ theorem IsmOn.permCongr_mem {v : Vnon D} {X Y : DVdashComp D v} (c : CatIsom X.C
     (Shell.mapEquivOfClass c).permCongr φ ∈ IsmOn Y :=
   Shell.IsLocal.permCongr hφ c
 
+/-- **The `Ism`-indeterminacy read through any identification** `e : †D^⊢_v ≌ B(G_v)⁰`: it is
+the action of `Ism(G_v)` on `𝓘(G_v)` transported by `e` (for the tautological strip and `e` the
+identity, this is the action of `IsmG G_v` on `monoShell' G_v`). -/
+theorem mem_IsmOn_iff {v : Vnon D} {X : DVdashComp D v} (e : X.C ≌ OrbitObj (Gv D v))
+    {φ : Equiv.Perm (LogShellV' X)} :
+    φ ∈ IsmOn X ↔ ∃ β : IsmG (Gv D v), ∀ x, φ (Shell.mk e x) = Shell.mk e (β • x) := by
+  constructor
+  · intro h
+    obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at orbitEquivRecon_of_profinite ismQ_autStable h e
+    obtain ⟨β, rfl⟩ := MonoidHom.mem_range.1 hq
+    exact ⟨β, hφ⟩
+  · rintro ⟨β, hβ⟩
+    exact ⟨e, MulAction.toPermHom _ _ β, MonoidHom.mem_range.2 ⟨β, rfl⟩, hβ⟩
+
 /-- The `Ism`-indeterminacy at every place, for a `D^⊢`-prime-strip `P` (the factor of the
 (Ind2)-group acting on the log-shells of `P` at `V^non`). -/
 def IsmStrip (P : DVdashStrip D) : Type :=
@@ -415,23 +429,6 @@ def tautEquiv' :
 
 theorem tautEquiv'_apply (x : monoShell' (Gv D v)) :
     tautEquiv' v x = Shell.mk CategoryTheory.Equivalence.refl x := rfl
-
-/-- **At the tautological strip, the `Ism`-indeterminacy is the action of `Ism(G_v)`.** -/
-theorem mem_IsmOn_taut_iff
-    {φ : Equiv.Perm (LogShellV' ((DVdashStrip.ofThetaData D).non.comp v))} :
-    φ ∈ IsmOn ((DVdashStrip.ofThetaData D).non.comp v) ↔
-      ∃ β : IsmG (Gv D v), ∀ x, φ (tautEquiv' v x) = tautEquiv' v (β • x) := by
-  simp only [tautEquiv'_apply]
-  constructor
-  · intro h
-    obtain ⟨q, hq, hφ⟩ := Shell.IsLocal.exists_at
-      (X := ((DVdashStrip.ofThetaData D).non.comp v).C)
-      orbitEquivRecon_of_profinite ismQ_autStable h CategoryTheory.Equivalence.refl
-    obtain ⟨β, rfl⟩ := MonoidHom.mem_range.1 hq
-    exact ⟨β, hφ⟩
-  · rintro ⟨β, hβ⟩
-    exact ⟨CategoryTheory.Equivalence.refl, MulAction.toPermHom _ _ β,
-      MonoidHom.mem_range.2 ⟨β, rfl⟩, hβ⟩
 
 end Strip
 
