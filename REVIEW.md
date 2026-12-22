@@ -108,6 +108,10 @@ On that merge, `scripts/shell_lint.sh --debts` passes ("named debts checked") an
 >
 > `V^arc` is WP-A2.
 
+## Note (not caused by this PR): `shell_lint.sh --ratchet` fails on main cf8dc5c
+
+Running `.orchestra/validation.sh` on a clean checkout of main, `lake build --wfail` succeeds, but the ratchet fails. The allowlist entry `CurvesJacobian.Cusp.GeomModel.numberField` no longer exists, and two fields of the curves-jacobian dependency are not in the allowlist: `CurvesJacobian.Cusp.BelyiData.finDim` and `CurvesJacobian.Cusp.GeomModel.charZero`. This looks like a field rename in the pinned curves-jacobian. It needs a separate fix to `scripts/shell_lint_allowlist.txt` on main; it is not a change required of PR #43.
+
 ## Required changes
 
 1. **Resolve the conflict with main.** The PR is CONFLICTING. Merge `origin/main`:
