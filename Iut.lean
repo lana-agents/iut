@@ -458,6 +458,7 @@ import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
+import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Rigidity
@@ -484,12 +485,14 @@ import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.KummerLiftPf
 import Iut.Multiradial.PrimeStrip.KummerRigid
 import Iut.Multiradial.PrimeStrip.Local
+import Iut.Multiradial.PrimeStrip.LocalAbsGCConst
 import Iut.Multiradial.PrimeStrip.LocalArithBridge
 import Iut.Multiradial.PrimeStrip.LocalConstKummer
 import Iut.Multiradial.PrimeStrip.LocalCoreExtend
 import Iut.Multiradial.PrimeStrip.LocalCoreSelfComm
 import Iut.Multiradial.PrimeStrip.LocalCoverIndex
 import Iut.Multiradial.PrimeStrip.LocalNFConstKummer
+import Iut.Multiradial.PrimeStrip.LocalNFDescent
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
@@ -632,6 +635,7 @@ import Iut.Reconstruction.Thm19.ClosedPtLift
 import Iut.Reconstruction.Thm19.ConstExtThmC
 import Iut.Reconstruction.Thm19.ConstGk
 import Iut.Reconstruction.Thm19.ConstInertia
+import Iut.Reconstruction.Thm19.ConstKummerConj
 import Iut.Reconstruction.Thm19.ConstRestrict
 import Iut.Reconstruction.Thm19.ConstStageKummer
 import Iut.Reconstruction.Thm19.CuspDecomp
@@ -642,6 +646,7 @@ import Iut.Reconstruction.Thm19.CvLine
 import Iut.Reconstruction.Thm19.CycloBridge
 import Iut.Reconstruction.Thm19.CycloIso
 import Iut.Reconstruction.Thm19.DecompIso
+import Iut.Reconstruction.Thm19.DecompIsoAutGen
 import Iut.Reconstruction.Thm19.DecompIsoPadic
 import Iut.Reconstruction.Thm19.DecompIsoPadicAut
 import Iut.Reconstruction.Thm19.DeltaUCongr
