@@ -383,6 +383,54 @@ theorem galModel_autRigid (hpc : Continuous p) (hobj : ∀ A, (P.obj A).H = A.H.
         erw [hi, GrpOn.pb_id']) x
   exact ModelAut.rel_refl_of_fixes hdiv hrat
 
+namespace GalModel
+
+/-- `rep (q_* f) ≡ q(rep f)` modulo the subgroup of the target (`OrbitObj.mapFunctor`). -/
+lemma rep_map_mem {Δ G : Type} [Group Δ] [TopologicalSpace Δ] [Group G] [TopologicalSpace G]
+    (q : Δ →* G) (hq : ∀ U : Subgroup Δ, IsOpen (U : Set Δ) → IsOpen (U.map q : Set G))
+    {A A' : OrbitObj Δ} (f : A ⟶ A') :
+    (q (OrbitHom.rep f))⁻¹ * OrbitHom.rep ((OrbitObj.mapFunctor q hq).map f) ∈ A'.H.map q := by
+  have h1 := OrbitHom.mk_rep ((OrbitObj.mapFunctor q hq).map f)
+  change _ = (OrbitHom.map q hq f).toFun (QuotientGroup.mk 1) at h1
+  rw [OrbitHom.map_mk, one_mul] at h1
+  exact QuotientGroup.eq.1 h1.symm
+
+variable {P p}
+
+/-- `hobj` for `q_* ⋙ P`. -/
+lemma hobj_comp {Δ : Type} [Group Δ] [TopologicalSpace Δ] (q : Δ →* Γ)
+    (hq : ∀ U : Subgroup Δ, IsOpen (U : Set Δ) → IsOpen (U.map q : Set Γ))
+    (hobj : ∀ A, (P.obj A).H = A.H.map p) (A : OrbitObj Δ) :
+    ((OrbitObj.mapFunctor q hq ⋙ P).obj A).H = A.H.map (p.comp q) := by
+  change (P.obj (OrbitObj.map q hq A)).H = _
+  rw [hobj]
+  exact Subgroup.map_map _ _ _
+
+/-- `hrep` for `q_* ⋙ P`. -/
+lemma hrep_comp {Δ : Type} [Group Δ] [TopologicalSpace Δ] (q : Δ →* Γ)
+    (hq : ∀ U : Subgroup Δ, IsOpen (U : Set Δ) → IsOpen (U.map q : Set Γ))
+    (hobj : ∀ A, (P.obj A).H = A.H.map p)
+    (hrep : ∀ {A A' : OrbitObj Γ} (f : A ⟶ A'), (p (OrbitHom.rep f))⁻¹ * OrbitHom.rep (P.map f) ∈
+      (P.obj A').H)
+    {A A' : OrbitObj Δ} (f : A ⟶ A') :
+    ((p.comp q) (OrbitHom.rep f))⁻¹ * OrbitHom.rep ((OrbitObj.mapFunctor q hq ⋙ P).map f) ∈
+      ((OrbitObj.mapFunctor q hq ⋙ P).obj A').H := by
+  set g := (OrbitObj.mapFunctor q hq).map f
+  obtain ⟨c, hc, hce⟩ := Subgroup.mem_map.1 (rep_map_mem q hq f)
+  have h2 := hrep g
+  have hpc : p (q c) ∈ (P.obj ((OrbitObj.mapFunctor q hq).obj A')).H := by
+    rw [hobj]
+    exact Subgroup.mem_map_of_mem p (Subgroup.mem_map_of_mem q hc)
+  have e : ((p.comp q) (OrbitHom.rep f))⁻¹ * OrbitHom.rep (P.map g) =
+      p (q c) * ((p (OrbitHom.rep g))⁻¹ * OrbitHom.rep (P.map g)) := by
+    rw [hce, map_mul, map_inv, MonoidHom.comp_apply]
+    group
+  change _ * OrbitHom.rep (P.map g) ∈ (P.obj ((OrbitObj.mapFunctor q hq).obj A')).H
+  rw [e]
+  exact mul_mem hpc h2
+
+end GalModel
+
 end PrimeStrip
 
 end Multiradial

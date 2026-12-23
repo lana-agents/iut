@@ -225,7 +225,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
-| `Cor53i` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`); **prove** (IUT I's proof: Ex 5.1 (v), the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`, from [AbsTopIII] Thm 1.9) |
+| `Cor53i` → `Cor53iLift` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): the `AutRigid` half is **proved** (`fStarFrob_autRigid`, `fCircFrob_autRigid`, no named hypotheses); the debt is now `Cor53iLift` (`AutLift` only; IUT-internal, **prove**) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -397,12 +397,38 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
   - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
     and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
-  - *Status WP-H2c (PR, branch `wp-h2c-ht`, 2026-12-23): in progress.* First part: `Cor53i`
-    (rigidity of `F^⊛`, `F^⊚` over the identity, by a Kummer argument). Correction to the plan
-    above: `DivGen` with `π_c = id`, `π_n = 0` is **false** for these models (the archimedean
-    coordinates of `Φ^gp` are real, so no positive multiple of a general divisor is principal);
-    the divisor step is done instead through the effective cones and weak approximation at the
-    archimedean places.
+  - *Status WP-H2c (PR #58, branch `wp-h2c-ht`, 2026-12-23): first part done. The rigidity half
+    of `Cor53i` is proved; the lifting half is the remaining debt `Cor53iLift`.*
+    - **Proved, no named hypotheses** (`fStarFrob_autRigid`, `fCircFrob_autRigid`,
+      `Theater/NFBridge.lean`): every automorphism of `F^⊛`, resp. `F^⊚`, over the identity of the
+      base is 2-isomorphic to the identity. So `F ↦ D` is injective on isomorphism classes; this
+      is IUT I Cor 5.3 (i), injectivity. Both are instances of `galModel_autRigid`
+      (`PrimeStrip/GalModelRigid.lean`), which applies to any model Frobenioid over `B(Γ)⁰` with the
+      monoids of [FrdI] Ex 6.3 pulled back along a functor to `B(Gal(F̄/F))⁰` induced by a
+      continuous `Γ → Gal(F̄/F)`.
+    - **Proof** (not IUT I's proof, which uses Ex 5.1 (v) and [AbsTopIII] Thm 1.9). An automorphism
+      over the identity induces natural automorphisms `ψ_A` of the rational functions
+      (`PrimeStrip/ModelAutPsi.lean`).
+      - The `ψ_A` glue to a `Gal(F̄/K₀)`-equivariant multiplicative `ψ : F̄ → F̄`.
+      - `Frobenioid/NFKummerRigid.lean` (Kummer step, valuation step, `⋂_m L^{×m} = 1` by
+        Dirichlet's unit theorem) gives `ψ = id`. Integrality comes from the effective cone,
+        `ArithDiv.isIntegral_of_divG`.
+      - The divisor step, `Frobenioid/ArithDivRigid.lean`, uses the effective cones and Mathlib's
+        weak approximation at the archimedean places.
+      - All inputs are Mathlib theorems.
+    - **Correction to the plan above:** `DivGen` with `π_c = id`, `π_n = 0` is false for these
+      models (the archimedean coordinates of `Φ^gp` are real), so `modelFrob_autRigid` is not used.
+    - **Remaining debt `Cor53iLift`** (IUT-internal, to be proved). It replaces `Cor53i` as the
+      hypothesis of `NFGlobal.Iso.toD_bijective`, `toDcirc_bijective` and `HT.isoToD_bijective`
+      (`_phase1`, `nonempty_iso`). It is `AutLift` of `F^⊚` and `F^⊛`.
+      - For `F^⊚`: automorphisms of `π₁(C̲_K)` are conjugations by `π₁(C_{F_mod})`
+        (`piCKu_aut_eq_conj`). The transport of the model along such a conjugation (Galois
+        conjugation of the fields, `FrobCat.Iso.ofTransport`) is not yet written.
+      - For `F^⊛`: one needs `Aut(π₁(C_{F_mod})) = Inn`. The repository has `piCmod_selfComm`,
+        which needs the induced automorphism of `Gal(F̄/F_mod)` to be inner; the
+        semi-absoluteness of `π₁(C_{F_mod})` is not formalised.
+    - **Not started:** `ψ^NF`; Cor 5.3 (iv) for `tempFrobV`; the Θ-/Θ^±-bridges and the gluings;
+      the procession of the HT's `D⊢`-strips vs `coricProc` (all as listed above).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
