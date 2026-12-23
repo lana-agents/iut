@@ -42,10 +42,14 @@ holds by construction. Here:
 
 **What each construction depends on** (honesty requirement (1) of WP-C3).
 * `AutStar Π`, `innStar`, `autCongr`: only the topological group `Π`. Group theory, no
-  hypotheses. *Deviation:* `AutStar Π` carries the **discrete** topology, so `H¹` here is the
-  cohomology of the abstract group `Aut(Π)` (all cocycles are continuous). The paper uses the
-  profinite topology and the direct limit over open subgroups. The Kummer classes inject in both
-  cases. The congruence topology on `Aut(Π)` is **not done**.
+  hypotheses. `AutStar Π` carries the **congruence topology** (`congrBasis`): the subgroups
+  `U_N = {β : β(x) x⁻¹ ∈ N ∀ x}`, `N ≤ Π` open, form a basis of neighbourhoods of `1`; it is a
+  topological group, Hausdorff for `Π` profinite (`AutStar.t2Space`). For `Π = π₁(C̲_K)` the
+  comparison `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` is a homeomorphism (`continuous_autStarHom`, no
+  hypothesis; `continuous_autStarEquiv_symm`, compact to Hausdorff), so `H¹` here is continuous
+  cohomology of a profinite group. *Deviation:* the paper (IUT I, Example 5.1 (v)) uses the
+  cohomology of all open subgroups of `π₁(†D^⊛)` (direct limit); here only the whole group,
+  where the Kummer classes of `F_mod^×` live.
 * `π₁(†D^⊚)` itself: represented by the profinite group `Π = π₁(C̲_K)` together with an
   identification `A ≌ B(Π)⁰`. This is how IUT I, §0 (`references/iut1.txt` l.1854–1863) defines
   `π₁(C⁰)`: a group with `C ≌ B(Π)⁰`, "up to inner automorphism", by [Mzk2]-type reconstruction.
@@ -88,6 +92,8 @@ holds by construction. Here:
   `ContH1.conjSMul_eq` for the transport induced by `a`;
 * `MmodStarFunctor : DCircCat D ⥤ Type`. Its functor laws hold because every transport is the
   identity (`transport_eq`);
+* `continuous_autStarHom`, `continuous_prStar`: the congruence topology is the right one (the
+  comparison with `N(π₁(C̲_K))` is a homeomorphism);
 * `resStar_kummerMod`: the restriction `H¹(π₁(C_{F_mod}), Ẑ(1)) → H¹(Aut(π₁(C̲_K)), Ẑ(1))` along
   `Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})` maps the Kummer classes of WP-C2 (`kummerMod`) to
   those of this file.
@@ -110,15 +116,11 @@ open Iut.HodgeTheater
 variable (P : Type) [Group P] [TopologicalSpace P]
 
 /-- **`Aut(Π)`**: the continuous automorphisms of a topological group `Π`, as a group, with the
-discrete topology. For `Π = π₁(†D^⊚)` this is the group-theoretic `π₁(†D^⊛)` of WP-C3 (module
-docstring; deviations: discrete topology; `N(π₁(C̲_K))` rather than `π₁(C_{F_mod})`). -/
+congruence topology (`congrBasis`). For `Π = π₁(†D^⊚)` this is the group-theoretic `π₁(†D^⊛)` of
+WP-C3 (module docstring; deviation: `N(π₁(C̲_K))` rather than `π₁(C_{F_mod})`). -/
 def AutStar : Type := contAut P
 
 instance : Group (AutStar P) := inferInstanceAs (Group (contAut P))
-
-instance : TopologicalSpace (AutStar P) := ⊥
-
-instance : DiscreteTopology (AutStar P) := ⟨rfl⟩
 
 variable {P}
 
@@ -131,6 +133,104 @@ def AutStar.toMulAut : AutStar P →* MulAut P := (contAut P).subtype
 
 @[simp] lemma AutStar.toMulAut_ofCont (σ : P ≃ₜ* P) (x : P) :
     AutStar.toMulAut (AutStar.ofCont σ) x = σ x := rfl
+
+lemma AutStar.continuous_toMulAut (β : AutStar P) : Continuous (AutStar.toMulAut β) := β.2.1
+
+/-! #### The congruence topology on `Aut(Π)` -/
+
+variable (P) in
+/-- **The congruence subgroup** `U_N = {β ∈ Aut(Π) : β(x) x⁻¹ ∈ N for all x ∈ Π}` of a subgroup
+`N ≤ Π`. -/
+def congrSub (N : Subgroup P) : Subgroup (AutStar P) where
+  carrier := {β | ∀ x, AutStar.toMulAut β x * x⁻¹ ∈ N}
+  one_mem' x := by
+    rw [map_one, MulAut.one_apply, mul_inv_cancel]
+    exact one_mem N
+  mul_mem' {β γ} hβ hγ x := by
+    have e : AutStar.toMulAut (β * γ) x * x⁻¹ =
+        (AutStar.toMulAut β (AutStar.toMulAut γ x) * (AutStar.toMulAut γ x)⁻¹) *
+          (AutStar.toMulAut γ x * x⁻¹) := by
+      rw [map_mul, MulAut.mul_apply]
+      group
+    rw [e]
+    exact mul_mem (hβ _) (hγ x)
+  inv_mem' {β} hβ x := by
+    set y := AutStar.toMulAut β⁻¹ x
+    have hy : AutStar.toMulAut β y = x := by
+      change AutStar.toMulAut β (AutStar.toMulAut β⁻¹ x) = x
+      rw [← MulAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, MulAut.one_apply]
+    have h := inv_mem (hβ y)
+    rw [hy, mul_inv_rev, inv_inv] at h
+    exact h
+
+variable (P) in
+/-- **The congruence filter basis** of `Aut(Π)`: the subgroups `U_N` for `N` an open subgroup of
+`Π`. Conjugation by `β₀` maps `U_{β₀⁻¹(N)}` into `U_N`. -/
+@[reducible] def congrBasis : GroupFilterBasis (AutStar P) where
+  sets := {S | ∃ N : OpenSubgroup P, S = (congrSub P N.toSubgroup : Set (AutStar P))}
+  nonempty := ⟨_, ⊤, rfl⟩
+  inter_sets := by
+    rintro _ _ ⟨N, rfl⟩ ⟨M, rfl⟩
+    exact ⟨_, ⟨N ⊓ M, rfl⟩, fun β hβ => ⟨fun x => (hβ x).1, fun x => (hβ x).2⟩⟩
+  one' := by
+    rintro _ ⟨N, rfl⟩
+    exact one_mem _
+  mul' := by
+    rintro _ ⟨N, rfl⟩
+    refine ⟨_, ⟨N, rfl⟩, ?_⟩
+    rintro _ ⟨a, ha, b, hb, rfl⟩
+    exact mul_mem ha hb
+  inv' := by
+    rintro _ ⟨N, rfl⟩
+    exact ⟨_, ⟨N, rfl⟩, fun β hβ => inv_mem hβ⟩
+  conj' := by
+    intro β₀
+    rintro _ ⟨N, rfl⟩
+    refine ⟨_, ⟨N.comap (AutStar.toMulAut β₀).toMonoidHom β₀.continuous_toMulAut, rfl⟩,
+      fun γ hγ x => ?_⟩
+    set y := AutStar.toMulAut β₀⁻¹ x
+    have hy : AutStar.toMulAut β₀ y = x := by
+      change AutStar.toMulAut β₀ (AutStar.toMulAut β₀⁻¹ x) = x
+      rw [← MulAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, MulAut.one_apply]
+    have h : AutStar.toMulAut β₀ (AutStar.toMulAut γ y * y⁻¹) ∈ N := hγ y
+    have e1 : AutStar.toMulAut (β₀ * γ * β₀⁻¹) x =
+        AutStar.toMulAut β₀ (AutStar.toMulAut γ y) := rfl
+    have e : AutStar.toMulAut (β₀ * γ * β₀⁻¹) x * x⁻¹ =
+        AutStar.toMulAut β₀ (AutStar.toMulAut γ y * y⁻¹) := by
+      rw [e1, map_mul, map_inv, hy]
+    change AutStar.toMulAut (β₀ * γ * β₀⁻¹) x * x⁻¹ ∈ N
+    rw [e]
+    exact h
+
+/-- **The congruence topology on `Aut(Π)`**: `U_N` (`N ≤ Π` open) is a basis of neighbourhoods of
+`1`. -/
+instance : TopologicalSpace (AutStar P) := (congrBasis P).topology
+
+instance : IsTopologicalGroup (AutStar P) := (congrBasis P).isTopologicalGroup
+
+/-- **A homomorphism into `Aut(Π)` is continuous** if the preimages of the congruence subgroups
+`U_N` are neighbourhoods of `1`. -/
+theorem AutStar.continuous_of_congrSub {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (f : G →* AutStar P)
+    (h : ∀ N : OpenSubgroup P, f ⁻¹' (congrSub P N.toSubgroup : Set (AutStar P)) ∈ nhds 1) :
+    Continuous f := by
+  refine continuous_of_continuousAt_one f ?_
+  rw [ContinuousAt, map_one, ((congrBasis P).nhds_one_hasBasis).tendsto_right_iff]
+  rintro _ ⟨N, rfl⟩
+  exact h N
+
+/-- **`Aut(Π)` is Hausdorff for `Π` profinite**: an element of every `U_N` fixes every `x`, since
+the open (normal) subgroups of `Π` intersect in `1`. -/
+theorem AutStar.t2Space [IsTopologicalGroup P] [CompactSpace P] [TotallyDisconnectedSpace P]
+    [T2Space P] : T2Space (AutStar P) := by
+  rw [(congrBasis P).t2Space_iff_sInter_subset rfl]
+  intro β hβ
+  have hx : ∀ x, AutStar.toMulAut β x = x := fun x => by
+    have h1 : AutStar.toMulAut β x * x⁻¹ = 1 :=
+      Iut.Frobenioid.OrbitObj.eq_one_of_forall_mem fun N =>
+        hβ _ ⟨N.toOpenSubgroup, rfl⟩ x
+    rwa [mul_inv_eq_one] at h1
+  exact Set.mem_singleton_iff.2 (Subtype.ext (MulEquiv.ext hx))
 
 /-- **Functoriality of `Aut`**: an isomorphism `φ : Π ≅ Π'` induces `Aut(Π) ≅ Aut(Π')`,
 `β ↦ φ ∘ β ∘ φ⁻¹`. -/
@@ -216,6 +316,41 @@ lemma autStarHom_iotaCK (x : PiCK D) :
   change iotaCK D (conjCK D _ y) = iotaCK D (x * y * x⁻¹)
   rw [iotaCK_conjCK, map_mul, map_mul, map_inv]
 
+/-- **Conjugation `N(π₁(C̲_K)) → Aut(π₁(C̲_K))` is continuous** for the congruence topology: for
+`N ≤ π₁(C̲_K)` open, choose `M ⊆ N` open normal; conjugation by `ι(m)`, `m ∈ M`, lies in `U_N`
+(`m x m⁻¹ x⁻¹ ∈ M`), and `ι(M) ∩ N(π₁(C̲_K))` is open. -/
+theorem continuous_autStarHom : Continuous (autStarHom D) := by
+  have hι := isOpenEmbedding_iotaCK D
+  refine AutStar.continuous_of_congrSub _ fun N => ?_
+  obtain ⟨M, hM⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one N.isOpen
+    (one_mem N)
+  let S : Set (normCK D) := Subtype.val ⁻¹' (iotaCK D '' (M : Set (PiCK D)))
+  have hS : IsOpen S :=
+    (hι.isOpenMap _ M.isOpen).preimage continuous_subtype_val
+  have h1 : (1 : normCK D) ∈ S := ⟨1, one_mem M, map_one (iotaCK D)⟩
+  refine Filter.mem_of_superset (hS.mem_nhds h1) ?_
+  rintro γ ⟨m, hm, hγ⟩ x
+  have e : conjCK D γ x = m * x * m⁻¹ := by
+    apply hι.injective
+    rw [iotaCK_conjCK, ← hγ, map_mul, map_mul, map_inv]
+  change conjCK D γ x * x⁻¹ ∈ N
+  rw [e]
+  have hmx : x * m⁻¹ * x⁻¹ ∈ M := M.isNormal'.conj_mem _ (inv_mem hm) x
+  have : m * x * m⁻¹ * x⁻¹ ∈ M := by
+    have := mul_mem hm hmx
+    rwa [← mul_assoc, ← mul_assoc] at this
+  exact hM this
+
+/-- `N(π₁(C̲_K))` is compact: it is open (it contains the open subgroup `ι(π₁(C̲_K))`), hence
+closed in the compact group `π₁(C_{F_mod})`. -/
+instance : CompactSpace (normCK D) := by
+  have ho : IsOpen (normCK D : Set (piCmod D)) :=
+    Subgroup.isOpen_mono (H₁ := (iotaCK D).toMonoidHom.range)
+      (fun _ hy => Subgroup.le_normalizer hy) (isOpenEmbedding_iotaCK D).isOpen_range
+  exact isCompact_iff_compactSpace.1 (Subgroup.isClosed_of_isOpen _ ho).isCompact
+
+instance : T2Space (AutStar (PiCK D)) := AutStar.t2Space
+
 /-! ### Transport along isomorphisms of `D^⊚`s, for any action on `Ẑ(1)` through `Gal(F̄/F_mod)`
 
 The constructions and theorems of this part are stated for an arbitrary homomorphism
@@ -225,7 +360,7 @@ instance is `prStar` below. -/
 
 section Transport
 
-variable (pr : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar)
+variable (pr : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar) (hc : Continuous pr)
 
 /-- **`H¹(π₁(†D^⊛), Ẑ(1))`**, `π₁(†D^⊛) = Aut(π₁(C̲_K))` acting on `Ẑ(1) = lim μ_n(F̄)` through
 `pr`. -/
@@ -233,12 +368,12 @@ abbrev HStar : Type := HQ pr
 
 /-- **The Kummer map `F_mod^× → H¹(π₁(†D^⊛), Ẑ(1))`**: the Kummer class `kummerZHat`, inflated
 along `pr` (model Kummer classes, see the module docstring). -/
-def kummerStar : (Fmod D)ˣ →* HStar pr := kummerQ (pr := pr) continuous_of_discreteTopology
+def kummerStar : (Fmod D)ˣ →* HStar pr := kummerQ (pr := pr) hc
 
 /-- **The Kummer map into `H¹(Aut(π₁(C̲_K)), Ẑ(1))` is injective** if the image of `pr` is open
 (`F_mod` is a number field, `kummerQ_injective_of_isOpen`). -/
 theorem kummerStar_injective (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar))) :
-    Function.Injective (kummerStar pr) :=
+    Function.Injective (kummerStar pr hc) :=
   kummerQ_injective_of_isOpen _ hpr
 
 variable (D) in
@@ -313,28 +448,28 @@ theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar pr) : transport
 (iii)(d), at the level of `D^⊚`s): the transport along every isomorphism `a : A ⟶ B` maps the
 Kummer class of `f ∈ F_mod^×` read on `A` to the Kummer class of `f` read on `B`. -/
 theorem transport_kummerStar {A B : DCircCat D} (a : A ⟶ B) (f : (Fmod D)ˣ) :
-    transport pr a (kummerStar pr f) = kummerStar pr f :=
+    transport pr a (kummerStar pr hc f) = kummerStar pr hc f :=
   transport_eq pr a _
 
 /-- **The étale-like `M^⊛_mod`** in `H¹(π₁(†D^⊛), Ẑ(1))`: the Kummer classes of `F_mod^×`
 (model data through `pr`, see the module docstring). -/
-def MmodStar : Set (HStar pr) := Set.range (kummerStar pr)
+def MmodStar : Set (HStar pr) := Set.range (kummerStar pr hc)
 
-theorem transport_mem {A B : DCircCat D} (a : A ⟶ B) {x : HStar pr} (hx : x ∈ MmodStar pr) :
-    transport pr a x ∈ MmodStar pr := by
+theorem transport_mem {A B : DCircCat D} (a : A ⟶ B) {x : HStar pr} (hx : x ∈ MmodStar pr hc) :
+    transport pr a x ∈ MmodStar pr hc := by
   rwa [transport_eq]
 
 variable {pr} in
 /-- **The element of `F_mod^×` with a given Kummer class** (well defined by
 `kummerStar_injective`, for `pr` with open image). -/
 def kumFmodStar (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar))) :
-    MmodStar pr ≃ (Fmod D)ˣ :=
-  (Equiv.ofInjective _ (kummerStar_injective pr hpr)).symm
+    MmodStar pr hc ≃ (Fmod D)ˣ :=
+  (Equiv.ofInjective _ (kummerStar_injective pr hc hpr)).symm
 
 variable {pr} in
 theorem kummerStar_kumFmodStar (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar)))
-    (s : MmodStar pr) : kummerStar pr (kumFmodStar hpr s) = s := by
-  have := (Equiv.ofInjective _ (kummerStar_injective pr hpr)).apply_symm_apply s
+    (s : MmodStar pr hc) : kummerStar pr hc (kumFmodStar hc hpr s) = s := by
+  have := (Equiv.ofInjective _ (kummerStar_injective pr hc hpr)).apply_symm_apply s
   exact congrArg Subtype.val this
 
 variable {pr} in
@@ -342,8 +477,8 @@ variable {pr} in
 the transport along every isomorphism of `D^⊚`s. Proved from `transport_eq`, i.e. from
 `ContH1.conjSMul_eq` for the transport computed from `a`. -/
 theorem kumFmodStar_transport (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar)))
-    {A B : DCircCat D} (a : A ⟶ B) (s : MmodStar pr) :
-    kumFmodStar hpr ⟨transport pr a s, transport_mem pr a s.2⟩ = kumFmodStar hpr s := by
+    {A B : DCircCat D} (a : A ⟶ B) (s : MmodStar pr hc) :
+    kumFmodStar hc hpr ⟨transport pr a s, transport_mem pr hc a s.2⟩ = kumFmodStar hc hpr s := by
   congr 1
   exact Subtype.ext (transport_eq pr a s)
 
@@ -352,8 +487,8 @@ variable (D) in
 through `chosenId A`. The functor laws hold because every transport is the identity
 (`transport_eq`, a theorem). -/
 def MmodStarFunctor : DCircCat D ⥤ Type where
-  obj _ := MmodStar pr
-  map a := TypeCat.ofHom fun s => ⟨transport pr a s, transport_mem pr a s.2⟩
+  obj _ := MmodStar pr hc
+  map a := TypeCat.ofHom fun s => ⟨transport pr a s, transport_mem pr hc a s.2⟩
   map_id A := by
     apply ConcreteCategory.hom_ext
     intro s
@@ -367,19 +502,19 @@ def MmodStarFunctor : DCircCat D ⥤ Type where
 
 /-- **Restriction `H¹(π₁(C_{F_mod}), Ẑ(1)) → H¹(Aut(π₁(C̲_K)), Ẑ(1))`** along a homomorphism
 `φ : Aut(π₁(C̲_K)) → π₁(C_{F_mod})` over `Gal(F̄/F_mod)` (`pr = π ∘ φ`). -/
-def resStar (φ : AutStar (PiCK D) →* piCmod D) (hφ : ∀ β, piCmodPr D (φ β) = pr β) :
-    HMod D →* HStar pr :=
-  ContH1.map φ continuous_of_discreteTopology (MonoidHom.id _) continuous_id fun β m =>
+def resStar (φ : AutStar (PiCK D) →* piCmod D) (hφc : Continuous φ)
+    (hφ : ∀ β, piCmodPr D (φ β) = pr β) : HMod D →* HStar pr :=
+  ContH1.map φ hφc (MonoidHom.id _) continuous_id fun β m =>
     congrArg (fun g : GalG (Fmod D) D.Fbar => g • (show ZHatOne (Fmod D) D.Fbar from m)) (hφ β)
 
 /-- **The restriction maps the Kummer classes of WP-C2 to those of this file.** -/
-theorem resStar_kummerMod (φ : AutStar (PiCK D) →* piCmod D)
+theorem resStar_kummerMod (φ : AutStar (PiCK D) →* piCmod D) (hφc : Continuous φ)
     (hφ : ∀ β, piCmodPr D (φ β) = pr β) (f : (Fmod D)ˣ) :
-    resStar pr φ hφ (kummerMod D f) = kummerStar pr f := by
-  obtain ⟨c, hc⟩ := ContH1.mk_surjective (kummerZHat (Fmod D) D.Fbar f)
-  change resStar pr φ hφ (infl (continuous_piCmodPr D) (kummerZHat (Fmod D) D.Fbar f)) =
-    infl (pr := pr) continuous_of_discreteTopology (kummerZHat (Fmod D) D.Fbar f)
-  rw [← hc]
+    resStar pr φ hφc hφ (kummerMod D f) = kummerStar pr hc f := by
+  obtain ⟨c, hcf⟩ := ContH1.mk_surjective (kummerZHat (Fmod D) D.Fbar f)
+  change resStar pr φ hφc hφ (infl (continuous_piCmodPr D) (kummerZHat (Fmod D) D.Fbar f)) =
+    infl (pr := pr) hc (kummerZHat (Fmod D) D.Fbar f)
+  rw [← hcf]
   simp only [resStar, infl, ContH1.map_mk]
   congr 1
   apply Subtype.ext
@@ -411,11 +546,24 @@ def autStarEquiv : normCK D ≃* AutStar (PiCK D) :=
 def autToCmod : AutStar (PiCK D) →* piCmod D :=
   (normCK D).subtype.comp (autStarEquiv hEl hS hDGC hj).symm.toMonoidHom
 
+/-- **`N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` is a homeomorphism** for the congruence topology: a continuous
+bijection (`continuous_autStarHom`) from a compact space to a Hausdorff space
+(`AutStar.t2Space`). -/
+theorem continuous_autStarEquiv_symm : Continuous (autStarEquiv hEl hS hDGC hj).symm :=
+  (continuous_autStarHom (D := D)).homeoOfEquivCompactToT2
+    (f := (autStarEquiv hEl hS hDGC hj).toEquiv) |>.symm.continuous
+
+theorem continuous_autToCmod : Continuous (autToCmod hEl hS hDGC hj) :=
+  continuous_subtype_val.comp (continuous_autStarEquiv_symm hEl hS hDGC hj)
+
 /-- **`π₁(†D^⊛) = Aut(π₁(C̲_K)) → Gal(F̄/F_mod)`** (model data through Phase I): `autToCmod`
 followed by `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It gives the action of `π₁(†D^⊛)` on
 `Ẑ(1) = lim μ_n(F̄)`. -/
 def prStar : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar :=
   (piCmodPr D).comp (autToCmod hEl hS hDGC hj)
+
+theorem continuous_prStar : Continuous (prStar hEl hS hDGC hj) :=
+  (continuous_piCmodPr D).comp (continuous_autToCmod hEl hS hDGC hj)
 
 lemma prStar_innStar (x : PiCK D) :
     prStar hEl hS hDGC hj (innStar x) = piCmodPr D (iotaCK D x) := by
@@ -439,18 +587,19 @@ theorem isOpen_range_prStar :
 `prStar`, the Kummer reading `M^⊛_mod ≅ F_mod^×` exists, and it is invariant under the transport
 along every isomorphism of `D^⊚`s. -/
 theorem kumFmodStar_transport_phase1 {A B : DCircCat D} (a : A ⟶ B)
-    (s : MmodStar (prStar hEl hS hDGC hj)) :
-    kumFmodStar (isOpen_range_prStar hEl hS hDGC hj)
-        ⟨transport _ a s, transport_mem _ a s.2⟩ =
-      kumFmodStar (isOpen_range_prStar hEl hS hDGC hj) s :=
-  kumFmodStar_transport _ a s
+    (s : MmodStar (prStar hEl hS hDGC hj) (continuous_prStar hEl hS hDGC hj)) :
+    kumFmodStar (continuous_prStar hEl hS hDGC hj) (isOpen_range_prStar hEl hS hDGC hj)
+        ⟨transport _ a s, transport_mem _ (continuous_prStar hEl hS hDGC hj) a s.2⟩ =
+      kumFmodStar (continuous_prStar hEl hS hDGC hj) (isOpen_range_prStar hEl hS hDGC hj) s :=
+  kumFmodStar_transport _ _ a s
 
 /-- **The restriction from WP-C2's `H¹(π₁(C_{F_mod}), Ẑ(1))` maps Kummer classes to Kummer
 classes** (Phase I instance of `resStar_kummerMod`). -/
 theorem resStar_kummerMod_phase1 (f : (Fmod D)ˣ) :
-    resStar _ (autToCmod hEl hS hDGC hj) (fun _ => rfl) (kummerMod D f) =
-      kummerStar (prStar hEl hS hDGC hj) f :=
-  resStar_kummerMod _ _ _ f
+    resStar _ (autToCmod hEl hS hDGC hj) (continuous_autToCmod hEl hS hDGC hj) (fun _ => rfl)
+        (kummerMod D f) =
+      kummerStar (prStar hEl hS hDGC hj) (continuous_prStar hEl hS hDGC hj) f :=
+  resStar_kummerMod _ _ _ _ _ f
 
 end Phase1
 

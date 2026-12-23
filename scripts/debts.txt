@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	382	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	68	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	389	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	75	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	83	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
@@ -266,8 +266,9 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 TempSlimPiX	8	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form
 # Merge with main (#56, #51, #39, then #53, #60) on the WP-C3 branch: main has hDGC 367, hEl 54 (incl. WP-C2).
-# WP-C3 (2026-12-23, Multiradial/Global/AutStar.lean): hDGC +15, hEl +14, pass-through only: the Phase I
+# WP-C3 (2026-12-23, Multiradial/Global/AutStar.lean): hDGC +22, hEl +21, pass-through only: the Phase I
 # inputs of Theater.exists_normCK_eq (surjectivity of N(pi_1(C_K)) -> Aut(pi_1(C_K))) in autStarEquiv,
-# autToCmod, prStar, isOpen_range_prStar and the *_phase1 instances (367 + 15 = 382, 54 + 14 = 68). Transport, coricity
+# autToCmod, prStar, isOpen_range_prStar, the continuity lemmas continuous_autStarEquiv_symm /
+# continuous_autToCmod / continuous_prStar and the *_phase1 instances (367 + 22 = 389, 54 + 21 = 75). Transport, coricity
 # (transport_eq, kumFmodStar_transport) and Kummer injectivity (kummerStar_injective) are generic in
 # the Galois action and use no named hypothesis. No new debt.
