@@ -19,8 +19,8 @@ of the pair `π₁(†D^⊛) ↷ μ_Ẑ`, and inner automorphisms act trivially 
 
 **What WP-C2 did and what changes here.** In `Global/KummerMod.lean` (WP-C2) the datum is the
 model `H¹(π₁(C_{F_mod}), Ẑ(1))` (`HMod D`, built from the algebro-geometric `π₁(C_{F_mod})`). The
-transport along `a : A ⟶ B` is `HShell.map`, which leaves the datum unchanged, so `kumFmod_map` holds
-by construction. Here:
+transport along `a : A ⟶ B` is `HShell.map`, which leaves the datum unchanged, so `kumFmod_map`
+holds by construction. Here:
 
 1. **`π₁(†D^⊛)` is built group-theoretically from `Π = π₁(†D^⊚)`.** It is `AutStar Π`, the group of
    continuous automorphisms of `Π`, with `Π → Aut(Π)` the inner automorphisms (`innStar`). An
@@ -48,11 +48,12 @@ by construction. Here:
   cases. The congruence topology on `Aut(Π)` is **not done**.
 * `sigmaOf a`: `a` and the chosen identifications `chosenId A`, `chosenId B`
   (`Classical.choice` of `A.equiv_model`). It is determined up to an inner automorphism of `Π`.
-  The induced map on `H¹` does not depend on that choice, because it is the identity (`transport_eq`).
+  The induced map on `H¹` does not depend on that choice, because it is the identity
+  (`transport_eq`).
 * `autStarEquiv`, `prStar` (**model data through Phase I**): the comparison
-  `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` by conjugation. Injectivity holds with no hypothesis (`π₁(C_{F_mod})`
-  is slim, `autStarHom_injective`). Surjectivity is `Theater.exists_normCK_eq`, i.e. the named
-  Phase I inputs `hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS` (derived from
+  `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` by conjugation. Injectivity holds with no hypothesis
+  (`π₁(C_{F_mod})` is slim, `autStarHom_injective`). Surjectivity is `Theater.exists_normCK_eq`,
+  i.e. the named Phase I inputs `hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS` (derived from
   `hDGC`, plan §3.1 row 4) and the condition `hj` on `D`. `prStar : Aut(Π) → Gal(F̄/F_mod)` is the
   composite with `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It defines the action of `π₁(†D^⊛)` on
   `Ẑ(1) = lim μ_n(F̄)`.
@@ -372,7 +373,8 @@ followed by `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It gives the action of `π₁
 def prStar : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar :=
   (piCmodPr D).comp (autToCmod hEl hS hDGC hj)
 
-lemma prStar_innStar (x : PiCK D) : prStar hEl hS hDGC hj (innStar x) = piCmodPr D (iotaCK D x) := by
+lemma prStar_innStar (x : PiCK D) :
+    prStar hEl hS hDGC hj (innStar x) = piCmodPr D (iotaCK D x) := by
   rw [← autStarHom_iotaCK]
   change piCmodPr D ((autStarEquiv hEl hS hDGC hj).symm (autStarEquiv hEl hS hDGC hj _) :
     piCmod D) = _

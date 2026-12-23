@@ -20,8 +20,8 @@ not necessarily all of `Gal(F̄/F_mod)`. This file proves injectivity in that ca
   cocycle `σ ↦ σ(α)/α` of an `n`-th root `α`;
 * `kummerQ_injective_of_isOpen`: for `K` a number field and `pr(Q)` open, the Kummer map is
   injective. The fixed field `L` of `pr(Q)` is a finite extension of `K` (infinite Galois theory,
-  `InfiniteGalois.isOpen_iff_finite`), so `L` is a number field, hence Kummer-faithful, and `a` is an
-  `n`-th power in `L` for every `n`;
+  `InfiniteGalois.isOpen_iff_finite`), so `L` is a number field, hence Kummer-faithful, and `a`
+  is an `n`-th power in `L` for every `n`;
 * `isOpen_map_of_isOpen`: the image of an open subgroup under a continuous surjection from a
   compact group to a Hausdorff group is open (it is closed and of finite index).
 
