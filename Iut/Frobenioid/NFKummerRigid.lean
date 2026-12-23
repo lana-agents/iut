@@ -159,7 +159,7 @@ theorem kummer_step (K₀ K : IntermediateField F E) (hK : K₀ ≤ K)
     have hσy : σ y = y * ζ := by rw [hζdef]; field_simp
     have hζm : ζ ^ m = 1 := by
       rw [hζdef, div_pow, ← map_pow, hy, hσx, div_self hx]
-    rw [map_mul, map_zpow₀, hequiv σ hσ0 y hy0, hσy, hmul y ζ hy0 hζ0, hl ζ hζm, mul_zpow,
+    rw [map_mul, map_zpow₀, ← hequiv σ hσ0 y hy0, hσy, hmul y ζ hy0 hζ0, hl ζ hζm, mul_zpow,
       zpow_neg, zpow_neg, zpow_neg]
     field_simp
   · have h1 : (y ^ (-l)) ^ m = x ^ (-l) := by
@@ -178,7 +178,8 @@ variable {L : Type*} [Field L] [NumberField L]
 /-- `c = (|c| + 1) t` forces `c = 0`. -/
 lemma int_eq_zero_of_eq_mul {c t : ℤ} (h : c = ((c.natAbs + 1 : ℕ) : ℤ) * t) : c = 0 := by
   have h' : c.natAbs = (c.natAbs + 1) * t.natAbs := by
-    rw [congrArg Int.natAbs h, Int.natAbs_mul, Int.natAbs_natCast]
+    have := congrArg Int.natAbs h
+    rwa [Int.natAbs_mul, Int.natAbs_natCast] at this
   rcases Nat.eq_zero_or_pos t.natAbs with ht | ht
   · rw [ht, mul_zero] at h'
     exact Int.natAbs_eq_zero.1 h'
@@ -207,7 +208,7 @@ lemma valuation_eq_one_of_forall_pow (q : HeightOneSpectrum (𝓞 L)) {z : L} (h
 /-- An element with trivial valuation at every prime is a unit of `O_L`. -/
 lemma exists_unit_of_valuation_eq_one {z : L} (hz : z ≠ 0)
     (h : ∀ q : HeightOneSpectrum (𝓞 L), q.valuation L z = 1) :
-    ∃ u : (𝓞 L)ˣ, ((u : 𝓞 L) : L) = z := by
+    ∃ u : (𝓞 L)ˣ, algebraMap (𝓞 L) L u = z := by
   obtain ⟨a, ha⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one (R := 𝓞 L) L z
     (fun q => (h q).le)
   obtain ⟨b, hb⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one (R := 𝓞 L) L z⁻¹
@@ -240,10 +241,9 @@ lemma unit_eq_one_of_forall_pow {u : (𝓞 L)ˣ} (h : ∀ m : ℕ, 0 < m → ∃
   haveI : Fintype (Units.torsion L) := Fintype.ofFinite _
   obtain ⟨w, hw⟩ := h (Nat.card (Units.torsion L)) Nat.card_pos
   have hwt : w ∈ Units.torsion L := by
-    rw [hw, Units.mem_torsion, ← CommGroup.mem_torsion] at htors
-    rw [Units.mem_torsion, ← CommGroup.mem_torsion]
-    exact (isOfFinOrder_pow_iff Nat.card_pos.ne').1 htors
-  have := pow_card_eq_one' (G := Units.torsion L) (g := ⟨w, hwt⟩)
+    have h1 : IsOfFinOrder (w ^ Nat.card (Units.torsion L)) := hw ▸ htors
+    exact h1.of_pow Nat.card_pos.ne'
+  have := pow_card_eq_one' (G := Units.torsion L) (x := ⟨w, hwt⟩)
   rw [hw]
   exact congrArg Subtype.val this
 
@@ -261,7 +261,11 @@ theorem eq_one_of_forall_pow {z : L} (hz : z ≠ 0) (h : ∀ m : ℕ, 0 < m → 
   have hvw : ∀ q : HeightOneSpectrum (𝓞 L), q.valuation L w = 1 := fun q => by
     have hz1 := valuation_eq_one_of_forall_pow q hz h
     rw [hw, map_pow] at hz1
-    exact (pow_eq_one_iff_of_ne_zero hm.ne').1 hz1
+    have hv0 : q.valuation L w ≠ 0 := (Valuation.ne_zero_iff _).2 hw0
+    rw [← WithZero.exp_log hv0, ← WithZero.exp_nsmul, ← WithZero.exp_zero, WithZero.exp_inj,
+      nsmul_eq_mul] at hz1
+    rw [← WithZero.exp_log hv0, (mul_eq_zero.1 hz1).resolve_left (by exact_mod_cast hm.ne'),
+      WithZero.exp_zero]
   obtain ⟨v, hv⟩ := exists_unit_of_valuation_eq_one hw0 hvw
   refine ⟨v, Units.ext (FaithfulSMul.algebraMap_injective (𝓞 L) L ?_)⟩
   rw [Units.val_pow_eq_pow_val, map_pow, hv, hu, hw]
@@ -283,10 +287,6 @@ lemma nonempty_heightOneSpectrum (L : Type*) [Field L] [NumberField L] :
   obtain ⟨M, hM⟩ := Ideal.exists_maximal (𝓞 L)
   exact ⟨⟨M, hM.isPrime, Ring.ne_bot_of_isMaximal_of_not_isField hM (RingOfIntegers.not_isField L)⟩⟩
 
-omit [NumberField F] [IsGalois F E] [IsAlgClosed E] in
-lemma charZero_of_algebra : CharZero E :=
-  charZero_of_injective_algebraMap (algebraMap F E).injective
-
 include hne hmul hinj in
 /-- **Step 3, the valuation step**: if moreover `ψ` maps `K₀^×` to `K₀` and nonzero algebraic
 integers of `K₀` to algebraic integers, then `ψ` fixes every root of unity. -/
@@ -296,13 +296,13 @@ theorem roots_fixed (K₀ : IntermediateField F E) [FiniteDimensional F K₀]
     (hint : ∀ y ∈ K₀, y ≠ 0 → IsIntegral ℤ y → IsIntegral ℤ (ψ y))
     {m : ℕ} (hm : 0 < m) {ζ : E} (hζ : ζ ^ m = 1) : ψ ζ = ζ := by
   haveI : NumberField K₀ := NumberField.of_module_finite F K₀
-  haveI : CharZero E := charZero_of_algebra (F := F)
+  haveI : CharZero E := charZero_of_injective_algebraMap (algebraMap F E).injective
   obtain ⟨q⟩ := nonempty_heightOneSpectrum K₀
   obtain ⟨π, hπ⟩ := q.intValuation_exists_uniformizer
   have hπ0 : π ≠ 0 := by
     rintro rfl
-    rw [HeightOneSpectrum.intValuation_apply, map_zero] at hπ
-    exact WithZero.zero_ne_coe hπ
+    rw [map_zero] at hπ
+    exact WithZero.exp_ne_zero hπ.symm
   set p : K₀ := algebraMap (𝓞 K₀) K₀ π
   have hp0 : p ≠ 0 := (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective (𝓞 K₀) K₀)).2 hπ0
   have hvp : q.valuation K₀ p = WithZero.exp (-1 : ℤ) := by
@@ -316,7 +316,7 @@ theorem roots_fixed (K₀ : IntermediateField F E) [FiniteDimensional F K₀]
   have hbint : IsIntegral ℤ b := by
     have h1 : IsIntegral ℤ x₀ := (π.isIntegral_coe.algebraMap : IsIntegral ℤ (p : E))
     have h2 := hint x₀ p.2 hx₀ h1
-    exact (isIntegral_algHom_iff (K₀.val.toAlgHom.restrictScalars ℤ)
+    exact (isIntegral_algHom_iff (K₀.val.restrictScalars ℤ)
       Subtype.val_injective).1 h2
   have hvb : q.valuation K₀ b ≤ 1 := by
     obtain ⟨a, ha⟩ := (IsIntegralClosure.isIntegral_iff (A := 𝓞 K₀)).1 hbint
@@ -338,15 +338,15 @@ theorem roots_fixed (K₀ : IntermediateField F E) [FiniteDimensional F K₀]
     set w' : K₀ := ⟨w, hwK⟩
     have hw'0 : w' ≠ 0 := fun h => hw0 (congrArg Subtype.val h)
     have e : b = p ^ l * w' ^ n := Subtype.ext (by
-      change ψ x₀ = _
-      rw [hw]
-      simp [w', x₀])
+      change ψ x₀ = K₀.val (p ^ l * w' ^ n)
+      rw [map_mul, map_zpow₀, map_pow, hw]
+      rfl)
     have ev := congrArg (q.valuation K₀) e
     rw [map_mul, map_zpow₀, map_pow, hvp] at ev
     have hvw0 : q.valuation K₀ w' ≠ 0 := (Valuation.ne_zero_iff _).2 hw'0
     rw [← WithZero.exp_log hvb0, ← WithZero.exp_log hvw0, ← WithZero.exp_zsmul,
       ← WithZero.exp_nsmul, ← WithZero.exp_add, WithZero.exp_inj] at ev
-    refine ⟨-WithZero.log (q.valuation K₀ w'), ?_⟩
+    refine ⟨WithZero.log (q.valuation K₀ w'), ?_⟩
     rw [smul_eq_mul, nsmul_eq_mul] at ev
     change l - -WithZero.log (q.valuation K₀ b) = _
     rw [ev]

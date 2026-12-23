@@ -88,6 +88,7 @@ lemma divG_snd_eq (x : Kˣ) : (divG K (Additive.ofMul x)).2 = -logv (x : K) := b
   rw [divG_snd]
   rfl
 
+omit [NumberField K] in
 lemma logv_mul {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) : logv (x * y) = logv x + logv y := by
   funext v
   simp only [logv, map_mul, Pi.add_apply]
@@ -144,6 +145,8 @@ lemma eq_one_of_forall_pow {J : (FI K)ˣ} (hJ : (J : FI K) ≤ 1)
   have hJ'1 : J' = 1 := Units.ext (by rw [← hI', h1, coeIdeal_top]; rfl)
   rw [e, hJ'1, one_pow]
 
+section Hom
+
 variable (ρ : ArithDivG K →+ ArithDivG K) (hpos : ∀ D, D ∈ effG K → ρ D ∈ effG K)
 
 include hpos in
@@ -156,7 +159,7 @@ lemma fin_rho_arch_of_nonneg {s : InfinitePlace K → ℝ} (hs : 0 ≤ s) : fin 
   · have e : arch s = n • arch ((n : ℝ)⁻¹ • s) := by
       rw [arch_nsmul]
       congr 1
-      rw [nsmul_eq_smul_cast ℝ, smul_smul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn.ne'), one_smul]
+      rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn.ne'), one_smul]
     rw [e, map_nsmul]
     rfl
 
@@ -170,7 +173,7 @@ lemma fst_rho_arch (s : InfinitePlace K → ℝ) : (ρ (arch s)).1 = 0 := by
   rw [e, map_sub]
   change Additive.ofMul (fin (ρ _ - ρ _)) = 0
   change Additive.ofMul (fin (ρ _) / fin (ρ _)) = 0
-  rw [h1, h2, div_one]
+  rw [h1, h2, _root_.div_one]
   rfl
 
 /-- The archimedean part `T` of `ρ`: `ρ(0, s) = (0, T s)`. -/
@@ -239,6 +242,8 @@ lemma logv_le_archPart {x : Kˣ} (hx : IsIntegral ℤ (x : K)) :
   simp only [Pi.neg_apply] at this
   linarith
 
+end Hom
+
 /-- **Weak approximation**: the vectors `(log|x|_v)_v`, `x ∈ K^×`, are dense in `ℝ^{V_∞(K)}`. -/
 lemma exists_logv_near (t : InfinitePlace K → ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ x : K, x ≠ 0 ∧ ∀ v, |logv x v - t v| < ε := by
@@ -250,8 +255,9 @@ lemma exists_logv_near (t : InfinitePlace K → ℝ) {ε : ℝ} (hε : 0 < ε) :
     have hq : ∀ v : InfinitePlace K, ∃ q : ℚ, Real.exp (t v - ε) < q ∧ (q : ℝ) < Real.exp (t v + ε) :=
       fun v => exists_rat_btwn (Real.exp_lt_exp.2 (by linarith))
     choose q hq using hq
-    refine ⟨fun v => WithAbs.toAbs v.1 (q v : K), Set.mem_iInter.2 fun v => ?_⟩
-    change ‖WithAbs.toAbs v.1 (q v : K)‖ ∈ _
+    refine ⟨(fun v => WithAbs.toAbs v.1 ((q v : ℚ) : K) : (v : InfinitePlace K) → WithAbs v.1),
+      Set.mem_iInter.2 fun v => ?_⟩
+    change ‖WithAbs.toAbs v.1 ((q v : ℚ) : K)‖ ∈ Set.Ioo (Real.exp (t v - ε)) (Real.exp (t v + ε))
     rw [WithAbs.norm_toAbs_eq, ← InfinitePlace.norm_embedding_eq, map_ratCast, Complex.norm_ratCast,
       abs_of_pos (by exact_mod_cast (Real.exp_pos _).trans (hq v).1)]
     exact hq v
@@ -265,11 +271,11 @@ lemma exists_logv_near (t : InfinitePlace K → ℝ) {ε : ℝ} (hε : 0 < ε) :
     rw [map_zero] at this
     exact (Real.exp_pos _).not_gt this
   refine ⟨x, hx0, fun v => abs_sub_lt_iff.2 ⟨?_, ?_⟩⟩
-  · have := Real.log_lt_log (Real.exp_pos _) (hxv v).2
+  · have := Real.log_lt_log ((Real.exp_pos _).trans (hxv v).1) (hxv v).2
     rw [Real.log_exp] at this
     change Real.log (v x) - t v < ε
     linarith
-  · have := Real.log_lt_log (lt_of_lt_of_le (Real.exp_pos _) le_rfl) (hxv v).1
+  · have := Real.log_lt_log (Real.exp_pos _) (hxv v).1
     rw [Real.log_exp] at this
     change t v - Real.log (v x) < ε
     linarith
@@ -370,11 +376,11 @@ lemma archPart_eq (s : InfinitePlace K → ℝ) : archPart ρ.toAddMonoidHom s =
 lemma le_inv_iff (I : (FI K)ˣ) (A : FI K) : A ≤ ((I⁻¹ : (FI K)ˣ) : FI K) ↔ A * I ≤ 1 := by
   constructor
   · intro h
-    calc A * I ≤ ((I⁻¹ : (FI K)ˣ) : FI K) * I := mul_le_mul_right' h _
+    calc A * I ≤ ((I⁻¹ : (FI K)ˣ) : FI K) * I := mul_le_mul' h le_rfl
       _ = 1 := Units.inv_mul I
   · intro h
     calc A = A * I * ((I⁻¹ : (FI K)ˣ) : FI K) := by rw [mul_assoc, Units.mul_inv, mul_one]
-      _ ≤ 1 * ((I⁻¹ : (FI K)ˣ) : FI K) := mul_le_mul_right' h _
+      _ ≤ 1 * ((I⁻¹ : (FI K)ˣ) : FI K) := mul_le_mul' h le_rfl
       _ = _ := one_mul _
 
 /-- `div x + E + (0, s)` is effective iff `(x) E_fin ≤ 1`, for `s` large. -/
@@ -387,7 +393,7 @@ lemma mem_effG_add_arch (x : Kˣ) (E : ArithDivG K) (s : InfinitePlace K → ℝ
   change 0 ≤ (divG K (Additive.ofMul x)).2 v + E.2 v + s v
   rw [divG_snd_eq]
   simp only [Pi.neg_apply]
-  linarith [hs v, neg_abs_le (logv (x : K) v), neg_abs_le (E.2 v)]
+  linarith [hs v, le_abs_self (logv (x : K) v), neg_abs_le (E.2 v)]
 
 include hpos hdiv in
 /-- **An automorphism of `Φ^gp(K)` preserving `Φ(K)` and fixing every principal divisor is the
@@ -406,7 +412,8 @@ theorem eq_of_fixes_divG (D : ArithDivG K) : ρ D = D := by
     have hinv : (((fin D)⁻¹ : (FI K)ˣ) : FI K) = (((fin (ρ D))⁻¹ : (FI K)ˣ) : FI K) := by
       ext y
       by_cases hy : y = 0
-      · simp only [hy, Submodule.zero_mem]
+      · subst hy
+        exact iff_of_true (FractionalIdeal.zero_mem _) (FractionalIdeal.zero_mem _)
       · rw [← spanSingleton_le_iff_mem, ← spanSingleton_le_iff_mem, le_inv_iff, le_inv_iff]
         set u : Kˣ := Units.mk0 y hy
         have hs : ∀ v, |logv (u : K) v| + |D.2 v| ≤
@@ -420,12 +427,12 @@ theorem eq_of_fixes_divG (D : ArithDivG K) : ρ D = D := by
         exact this
     exact (inv_inj.1 (Units.ext hinv.symm))
   -- an element `x` with `(x) D_fin ≤ 1`
-  obtain ⟨a, -, ha, I₀, hI₀⟩ := exists_eq_spanSingleton_mul (fin D : FI K)
+  obtain ⟨a, I₀, ha, hI₀⟩ := exists_eq_spanSingleton_mul (fin D : FI K)
   have ha0 : algebraMap (𝓞 K) K a ≠ 0 :=
     (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective (𝓞 K) K)).2 ha
   set x : Kˣ := Units.mk0 _ ha0
   have hx : spanSingleton (𝓞 K)⁰ (x : K) * (fin D : FI K) ≤ 1 := by
-    rw [hI₀, ← mul_assoc, spanSingleton_mul_spanSingleton, Units.val_mk0,
+    rw [Units.val_mk0, hI₀, ← mul_assoc, spanSingleton_mul_spanSingleton,
       mul_inv_cancel₀ ha0, spanSingleton_one, one_mul]
     exact coeIdeal_le_one
   have hx' : spanSingleton (𝓞 K)⁰ (x : K) * (fin (ρ D) : FI K) ≤ 1 := by rwa [hfin]

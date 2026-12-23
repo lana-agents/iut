@@ -56,6 +56,7 @@ variable (F : Model Φ₁ B₁ divB₁ ⥤ Model Φ₂ B₂ divB₂) [F.IsEquiva
   (hbe : ∀ ⦃X Y : Model Φ₁ B₁ divB₁⦄ (φ φ' : X ⟶ Y),
     φ.base = φ'.base ↔ (F.map φ).base = (F.map φ').base)
 
+omit [F.IsEquivalence] in
 include hbe in
 /-- **Naturality of `F^birat` on units for morphisms of degree `1`**:
 `F^birat((Base φ)^* c) = (Base F φ)^* F^birat(c)` if `φ` and `F φ` have Frobenius degree `1`. -/
@@ -135,7 +136,7 @@ lemma psiX_congr (A : D) (α α' : Φ.obj A) :
 /-- **The automorphism `ψ_A` of the rational functions `B(A)`** induced by `h` through `β`:
 `ψ_A = (ε_X)^* ∘ F^birat` at `X = (A, 0)`. -/
 def psi (A : D) : B.obj A →+ B.obj A :=
-  AddMonoidHom.mk' (psiX h β ⟨A, 0⟩) (psiX_add h β _)
+  AddMonoidHom.mk' (psiX h β ⟨A, 0⟩) fun c d => psiX_add h β (⟨A, 0⟩ : Model Φ B divB) c d
 
 lemma psi_apply (A : D) (c : B.obj A) : psi h β A c = psiX h β ⟨A, 0⟩ c := rfl
 
@@ -157,9 +158,11 @@ lemma eps_hom_comp_cP (X : Model Φ B divB) :
     (eps h β X).hom ≫ (cP h X).base = β.inv.app X.base := by
   have e : (eps h β X).hom ≫ (eps h β X).inv = 𝟙 _ := (eps h β X).hom_inv_id
   rw [eps_inv] at e
-  calc (eps h β X).hom ≫ (cP h X).base
-      = ((eps h β X).hom ≫ (cP h X).base ≫ β.hom.app X.base) ≫ β.inv.app X.base := by simp
-    _ = β.inv.app X.base := by rw [e, Category.id_comp]
+  have e' := congrArg (· ≫ β.inv.app X.base) e
+  have hi : β.hom.app X.base ≫ β.inv.app X.base = 𝟙 _ := β.hom_inv_id_app X.base
+  simp only [Category.assoc, Category.id_comp] at e'
+  erw [hi, Category.comp_id] at e'
+  exact e'
 
 /-- **`ψ` is compatible with the divisor map**: `Div(ψ_A b) = ρ_A(Div b)`. Proof as in
 `fixesDiv_divB`, without assuming `FixesRat`. -/
@@ -222,23 +225,26 @@ def rhoEquiv (A : D) : Φ.obj A ≃+ Φ.obj A where
   toFun := rho h β A
   invFun x := (h.phi A).symm (Φ.pb (β.hom.app A) x)
   left_inv x := by
-    simp only [rho_apply, ← GrpOn.pb_comp', Iso.hom_inv_id_app, GrpOn.pb_id',
-      AddEquiv.symm_apply_apply]
+    have hi : β.hom.app A ≫ β.inv.app A = 𝟙 _ := β.hom_inv_id_app A
+    simp only [rho_apply, ← GrpOn.pb_comp']
+    erw [hi, GrpOn.pb_id', AddEquiv.symm_apply_apply]
   right_inv x := by
-    simp only [rho_apply, AddEquiv.apply_symm_apply, ← GrpOn.pb_comp', Iso.inv_hom_id_app,
-      GrpOn.pb_id']
+    have hi : β.inv.app A ≫ β.hom.app A = 𝟙 _ := β.inv_hom_id_app A
+    simp only [rho_apply, AddEquiv.apply_symm_apply, ← GrpOn.pb_comp']
+    erw [hi, GrpOn.pb_id']
   map_add' x y := map_add (rho h β A) x y
 
 @[simp] lemma rhoEquiv_apply (A : D) (x : Φ.obj A) : rhoEquiv h β A x = rho h β A x := rfl
 
 /-- `ρ_A` identifies the effective cones. -/
 lemma rhoEquiv_pos (A : D) (x : Φ.obj A) : x ∈ Φ.pos A ↔ rhoEquiv h β A x ∈ Φ.pos A := by
-  rw [rhoEquiv_apply, rho_apply, h.phi_pos]
-  constructor
-  · exact fun hx => Φ.pb_mem _ hx
-  · intro hx
-    have := Φ.pb_mem (β.hom.app A) hx
-    rwa [← GrpOn.pb_comp', Iso.hom_inv_id_app, GrpOn.pb_id'] at this
+  rw [rhoEquiv_apply, rho_apply]
+  refine (h.phi_pos A x).trans ⟨fun hx => Φ.pb_mem _ hx, fun hx => ?_⟩
+  have := Φ.pb_mem (β.hom.app A) hx
+  have hi : β.hom.app A ≫ β.inv.app A = 𝟙 _ := β.hom_inv_id_app A
+  rw [← GrpOn.pb_comp'] at this
+  erw [hi, GrpOn.pb_id'] at this
+  exact this
 
 end ModelAut
 
