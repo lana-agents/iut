@@ -22,9 +22,10 @@ the units of this field gives a new topological field, identified with `A_{†D_
 * the Aut-holomorphic space is `†D_v`, unchanged (IUT III, Proposition 1.2 (i));
 * the Kummer structure `κ_log : O^▷(C_v) → A_{†D_v}` maps `O^▷(C_v) ≅ O^▷_ℂ` into the field
   `A_{†D_v}` through an isomorphism `T : †D_v ≅ E_{Λ₀}` of Aut-holomorphic spaces
-  (`Angular.kummerEll`). The given `F`-prime-strip supplies `T` (it is isomorphic to `F_v`); a
-  different `T` changes `κ_log` only by complex conjugation (`logArcKappa_indet`). That is the
-  `Gal(ℂ/ℝ)`-indeterminacy of IUT III, Proposition 1.2 (vii).
+  (`Angular.kummerEll`). `T` is chosen (`kummerIdArc`; `†κ_v` is not used); a different `T`
+  changes `κ_log` only by complex conjugation (`logArcKappa_indet`). This ambiguity comes from the
+  choice of `T`; it is *not* the indeterminacy of IUT III, Proposition 1.2 (vii), which
+  concerns the mono-analytic `k∼ ⊂ (†G_v)` and `{±1}`-poly-isomorphisms.
 
 ## Main definitions and results
 
@@ -134,9 +135,9 @@ theorem ellEquiv_logArcKappa (S : EllSp) (T : S.Iso ellModel) (p : S.X) (A : fAr
     Ell.ellEquiv T.hol p (logArcKappa S T p A hA e) = Angular.val e.1 :=
   Angular.ellEquiv_kummerEll T.hol p hA e
 
-/-- **The `Gal(ℂ/ℝ)`-indeterminacy of `κ_log`** (IUT III, Proposition 1.2 (vii)): read through any
-isomorphism `ψ : S ≅ E_Λ`, the Kummer structure of `log(†F_v)` is the identification
-`O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate, uniformly on `O^▷(A)`. -/
+/-- **The `Gal(ℂ/ℝ)`-ambiguity of `κ_log` from the chosen `T`** (not the indeterminacy of IUT III,
+Proposition 1.2 (vii)): read through any isomorphism `ψ : S ≅ E_Λ`, the Kummer structure of
+`log(†F_v)` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate, uniformly on `O^▷(A)`. -/
 theorem logArcKappa_indet (S : EllSp) (T : S.Iso ellModel) {L : PeriodPair}
     {ψ : S.X ≃ₜ Ell.punct L} (hψ : IsIso S.A (Ell.ellStr L) ψ) (p : S.X) (A : fArcModel.F.C)
     (hA : IsIsotropic fArcModel.F.P A) :

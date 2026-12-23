@@ -47,8 +47,9 @@ units.
   `ψ, ψ'` differ by an element of `{±1} × Gal(ℂ/ℝ)` which preserves the log-shell;
 * **`exp_neg_log_kummerRead`**: the order-two automorphism `−1` of the log-shell is induced by the
   inversion of the units (`z ↦ z⁻¹` on the Kummer images);
-* **`logLink_arc_kummerRead`** (Proposition 1.2 (vii) for the codomain): the Kummer structure of
-  the constituent `log(†F)_v` read through any `ψ` is `O^▷(C_v) ≅ O^▷_ℂ` or its conjugate.
+* **`logLink_arc_kummerRead`**: the Kummer structure of the constituent `log(†F)_v` read through
+  any `ψ` is `O^▷(C_v) ≅ O^▷_ℂ` or its conjugate. The `Gal(ℂ/ℝ)` ambiguity comes from the chosen
+  `T` (`kummerIdArc`); it is not the indeterminacy of Proposition 1.2 (vii).
 
 ## Remaining debts (`TODO(MR26)`, `TODO(MR10)`)
 
@@ -211,8 +212,8 @@ theorem logLink_prop12_vii_kummer (P : FStrip D) (v : Varc D) {L L' : PeriodPair
   exact log_kummerRead_transition hψ hψ' p A hA e he0
 
 /-- **The Kummer structure of `log(†F)_v`, `v ∈ V^arc`, up to `Gal(ℂ/ℝ)`** (IUT III,
-Definition 1.1 (ii), Proposition 1.2 (vii)): read through any isomorphism `ψ` of
-`†D_v = ((logLink P).arc v).X.S` with a once-punctured torus, the Kummer structure of the
+Definition 1.1 (ii)); the ambiguity comes from the chosen `T`, not from Proposition 1.2 (vii):
+read through any isomorphism `ψ` of `†D_v = ((logLink P).arc v).X.S` with a once-punctured torus, the Kummer structure of the
 constituent `log(†F)_v` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate. -/
 theorem logLink_arc_kummerRead (P : FStrip D) (v : Varc D) {L : PeriodPair}
     {ψ : ((logLink P).arc v).X.S.X ≃ₜ Ell.punct L}

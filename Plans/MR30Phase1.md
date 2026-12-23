@@ -202,7 +202,7 @@ by the work package that first consumes it.
 | 5 | `DeltaCharacteristic`, `DeltaCharacteristicEt` | [AbsAnab] Lemma 1.3.8 (Mochizuki 2004) | `∀ α : Π_v ≃ₜ* Π_v, Δ_v.map α = Δ_v` | `Δ_X` characteristic in `Π_X` over p-adic fields |
 | 6 | `IsQCyclotomic` | Weil RH for curves; [AbsTopI] Lemma 4.5 | weights | Weil 1948 |
 | 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 **(verify)** | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics. (`PivRatPoint` moved to §3.2: elementary) |
-| 8 | `FISlim`, `TempAutExtends` | [SemiAnbd] §3 (Mochizuki 2006); [EtTh] §1 (2009) **(verify)** the exact numbers | as in debts.txt | tempered anabelian geometry, pre-IUT. (`LevelsDominated` moved to §3.2: no citation) |
+| 8 | `TempSlimPiX` (with §3.2 `PiYFIOpen`, implies `FISlim`), `TempAutExtends` | `TempSlimPiX`: [SemiAnbd] Example 3.10, last sentence ("both Δ and Π are temp-slim"), checked against `references/semianbd.txt`; it is the input of [EtTh] Prop 2.11 (stated for open subgroups of tempered groups; the proof cites [Mzk14] Ex. 3.10), checked against `references/etth.txt`. `TempAutExtends`: [SemiAnbd] §3 / [EtTh] §1 **(verify)** | as in debts.txt | tempered anabelian geometry, pre-IUT. **`FISlim` is not a published statement**: neither source has the finite-index form. `FISlim Π^tp_Y` ⇐ `TempSlimPiX` + `PiYFIOpen` (`fiSlim_piY_of_tempSlimPiX`, `EtaleTheta/FISlimReduction.lean`); `PiYFIOpen` (finite-index subgroups of `Π^tp_Y` are open) has no source and goes to §3.2. To drop it, move the consumers to the open-subgroup form (`CyclotomicEnvelope.mem_range_inl_iff`, which needs continuous isomorphisms). (`LevelsDominated` moved to §3.2: no citation) |
 | 9 | `PreservesBase`, `PreservesFrobeniusStructure` | [FrdI] Thm 3.4 (Mochizuki, Publ. RIMS 2008) | `Frobenioid/Theoreticity.lean` | category-theoreticity of Frobenioids |
 | 10 | `hKummer` | [EtTh] Prop 5.2 (iii) | as in debts.txt | tempered Frobenioids of [EtTh]. (`CuspDecompFix`, `ActCompat` moved to §3.2: modelling inputs) |
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
@@ -232,6 +232,7 @@ transiently.
 | `ActCompat` | modelling input (`EllB.lean:70–72`, "explicit input" for an arbitrary group `G` acting on a field `R`) | **prove** at the genuine instance (MR18) |
 | `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | elementary (`E_v(K_v)` is infinite; e.g. over the origin of `E_v/M`, TODO(MR20) in `PivBadH3.lean`): **prove**, not tempered Galois theory. It is still a conjunct of `Phase1StripHyp` until proved |
 | `LevelsDominated` | "C1: `Π^tp_Y ≤ Π^tp_{Y'_N}`" (debts.txt), a structural fact about the coverings | no exact citation found: **prove** (MR13/MR14), or give an exact published statement and move it to §3.1 |
+| `PiYFIOpen` (MR13) | "every finite-index subgroup of `Π^tp_Y` is open" (`EtaleTheta/FISlimReduction.lean`); with `TempSlimPiX` it gives `FISlim Π^tp_Y` | no published source known, and possibly false (`Π^tp_Y` is not topologically finitely generated). **Remove** it by moving the `FISlim` consumers to the open-subgroup form of [EtTh] Prop 2.11 with continuous isomorphisms, or by a dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`) |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1 |
 
@@ -409,18 +410,25 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
   - *Status (PR #54, branch `wp-l-loglinks`, based on WP-H2a / PR #52, 2026-12-23): first step done.
     No hypotheses, no new debts; CI green.*
-    - **`logLink P` is built from `P`.** At `v ∈ V^non`, `log(†F)_v` is `log(C_v)` (the model Frobenioid of
+    - **`logLink P` is built over the `D`-strip of `P`.** It depends on `P` only through its
+      `D`-prime-strip plus the *chosen* identifications (`kummerIdNon`, `kummerIdArc`, `Classical.choice`);
+      `†C_v`, `†κ_v` are used only through the existence of an isomorphism.
+      At `v ∈ V^non`, `log(†F)_v` is `log(C_v)` (the model Frobenioid of
       `k∼^×`) rebuilt over the base `†D_v` of `†F_v` (`PrimeStrip/Rebase.lean`: `FrobCat.rebase`, the model
       Frobenioid of `Φ ∘ E`, `B ∘ E` for an equivalence `E : †D_v ≌ D_v`), along the base part of the Kummer
       identification `kummerIdNon : †F_v ≅ C_v`. At `v ∈ V^arc`, `log(†F)_v = (C_v, †D_v, κ_log)`
       (`LogLink/ArcFrob.lean`), `κ_log` reading `O^▷(C_v) ≅ O^▷_ℂ` in `A_{†D_v}` through
-      `kummerIdArc : †D_v ≅ E_{Λ₀}`; `logArcIso` proves it is isomorphic to `F_v`.
-    - **Prop 1.2 (i)**: `logLink_toD` (`log(†F)` and `†F` have the same `D`-prime-strip, by `rfl`),
+      the chosen `kummerIdArc : †D_v ≅ E_{Λ₀}` (not from `†κ_v`); `logArcIso` proves it is isomorphic to `F_v`.
+    - **Prop 1.2 (i)**: `logLink_toD` (`log(†F)` and `†F` have the same `D`-prime-strip, by `rfl`: true by
+      construction, the construction copies the `D`-strip of `P`; likewise `logFrobOf_D`, `logLink_arc_S`),
       `LogLinkHom.toD`, `logLinkKummerNon_D` (the Kummer iso of `log(†F)_v` lies over that of `†F_v`),
       `logIter_toD` (the whole vertical line has the `D`-prime-strip of `P`).
-      **(vii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v` up to `Gal(ℂ/ℝ)`), together with
-      `logLink_prop12_vii_kummer`. (ii)–(vi), (viii), (ix) carry over unchanged from `Local.lean`,
-      `Prop12.lean`: they are field-level statements in `k∼`, which is the model's field.
+      **Kummer part of (vii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v` up to `Gal(ℂ/ℝ)`),
+      together with `logLink_prop12_vii_kummer`. The `Gal(ℂ/ℝ)` ambiguity of `κ_log` comes from the *chosen*
+      `T` (`kummerIdArc`); it is **not** the indeterminacy of IUT III Prop 1.2 (vii) (mono-analytic
+      `k∼ ⊂ (†G_v)`, `{±1}`-poly-isomorphisms). (ii)–(vi), (viii), (ix) remain model-level: `P` is a dummy
+      argument of `logLinkField`, `logLinkUnits`, `logLinkShell`; they are field-level statements in `k∼`,
+      the model's field, not statements about `log(†F)` as constructed.
     - **#15 `AbsTopIIICor27` was not needed**: the field `A_{†D_v}` and its `Gal(ℂ/ℝ)`-indeterminacy are
       already proved (MR10, `Ell.EllField`, `Ell.ellEquiv_trans_eq`).
     - **Not done.**
@@ -434,6 +442,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         needs the same `KummerLift`; not done.
       - The archimedean log map on the universal covering of the units of `A_{†D_v}` is only available
         through readings `ψ` (`Complex.log ∘ kummerRead`).
+      - Prop 1.2 (ii)–(ix) for `log(†F)` as constructed are still open (see above: model-level only).
+      - `κ_log` at `V^arc` does not use `†κ_v`; it is built from the chosen `T`.
       - WP-H2b is not needed by this step.
 
 ### Stage 3

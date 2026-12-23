@@ -190,7 +190,7 @@ def proj (A : DCircCat D) : Mmod D A → MmodModel D :=
 
 /-- **Compatibility of `proj` with every isomorphism of `D^⊚`s, by construction**: the datum is
 the model's invariant set, on which `N(π₁(C̲_K))` acts trivially, so `[(e, x)] ↦ x` is unchanged
-by every transport. This is **not** a proof of the coricity of `F_mod^×` (IUT I, Example 5.1
+along every transport. This is **not** a proof of the coricity of `F_mod^×` (IUT I, Example 5.1
 (v); IUT III, Theorem 3.11 (iii)(d)) for the reconstructed `F_mod`; that needs the reconstruction
 algorithms ([AbsTopIII] Thm 1.9) on an abstract `π₁`. -/
 theorem proj_map {A B : DCircCat D} (a : A ⟶ B) (s : Mmod D A) :

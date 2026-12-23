@@ -31,7 +31,7 @@ Jacobian, [AbsTopIII] Prop 1.6 (ii) for `U_K`) are `jacDivFree_numberField'`,
   (`samePt_of_arithDecomp_conj`);
 * **`exists_kummerMapZHat_eq_of_isNFKummerTest_padic`**: [AbsTopIII] Prop 1.8 (i) and Thm 1.9 (d)
   at one stage over `k/ℚ_p` (a class of `P_U` passing the NF-Kummer test is, up to a positive
-  multiple and a scalar factor, the Kummer class of a nonconstant NF-rational unit).
+  multiple and up to constants, the Kummer class of a nonconstant NF-rational unit).
 -/
 
 open CategoryTheory AlgebraicGeometry Pi1 Pi1.Orbifold KummerTheory KummerTheory.Curve

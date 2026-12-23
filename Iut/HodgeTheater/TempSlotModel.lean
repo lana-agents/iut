@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.HodgeTheater.ThetaHT
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
+import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Frobenioid.Tempered
 
 /-!
@@ -60,7 +61,7 @@ namespace PrimeStrip
 
 open CategoryTheory
 
-/-! ### Conjugation in `CatIsom` (the groupoid laws are in `PrimeStrip/IsoClass.lean`) -/
+/-! ### Conjugation in `CatIsom` (the groupoid laws are in `PrimeStrip/VdashGroupoid.lean`) -/
 
 namespace CatIsom
 
