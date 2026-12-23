@@ -696,6 +696,11 @@ the MR15 plan.
   `Π^tp_Y` (`mem_range_inl_iff_piY`, `apply_mem_range_inl_iff_piY`) now take `FISlim Π^tp_Y`
   (finite `μ`) instead of `VerticialTempSlim`; discharge path `TempSlim.centralizer_eq_bot_of_
   denseRange` (tfg, MR13 D4) + `Π^tp_Y ↪ Π̂_Y` (M2-GEA) + slimness of `Π̂_Y` (MR2).
+* `FISlimReduction.lean` (MR13, 2026-12-23): `FISlim Π^tp_Y` ⇐ `TempSlimPiX` ([SemiAnbd] Ex. 3.10,
+  published) + `PiYFIOpen` (finite-index subgroups of `Π^tp_Y` are open; no published source)
+  (`fiSlim_piY_of_tempSlimPiX`). Also `tempSlim_piY_of_tempSlimPiX`, which gives `TempSlim Π^tp_Y`, the
+  hypothesis that [EtTh] Prop. 2.11 actually uses, and the generic `fiSlim_of_denseRange` and
+  `fiSlim_of_residuallyFinite`.
 * `Env/ThetaSystem.lean` (MR15 run 4, **Layer B**) — the abstract setting instantiated with the
   genuine tempered objects for `X = E_q ∖ {O}` (`Δ_Θ`, i.e. without the `l`-torsion level `X̲`):
   `PX = Π^tp_X`, `augT : Π^tp_X → G_k`, `psiMu` (cyclotomic character `G_k → Aut μ_n(Ω)`, open

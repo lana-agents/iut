@@ -8,7 +8,7 @@ import Iut.EtaleTheta.TempSlimPiY
 import TemperedFundamentalGroups.SemiAnbd.DenseSlim
 
 /-!
-# MR13: reductions of the debt `FISlim Π^tp_Y`
+# MR13: reductions of the debt `FISlim` for `Π^tp_Y`
 
 `Envelope.FISlim P` (every finite-index subgroup of `P` has trivial centralizer) is the
 finite-index form of temp-slimness used by the cyclotomic-envelope consumers (`Env/*`, shell #29).
@@ -24,19 +24,19 @@ The published statement is **temp-slimness** (open subgroups):
 
 Neither source states the finite-index form. This file proves everything between the two:
 
-* **`FISlim.of_tempSlim`**: `TempSlim P` and "every finite-index subgroup of `P` is open" give
-  `FISlim P`;
-* **`FISlim.of_denseRange`**: an injective homomorphism with dense image into a Hausdorff
-  temp-slim group gives `FISlim` (`tempered-fundamental-groups`,
+* **`fiSlim_of_tempSlim`**: `TempSlim P` and "every finite-index subgroup of `P` is open" give
+  finite-index slimness;
+* **`fiSlim_of_denseRange`**: an injective homomorphism with dense image into a Hausdorff
+  temp-slim group gives finite-index slimness (`tempered-fundamental-groups`,
   `TempSlim.centralizer_eq_bot_of_denseRange`; ROADMAP §5 row 29);
-* **`FISlim.of_residuallyFinite`**: the same with the (discrete) profinite completion of `P`
+* **`fiSlim_of_residuallyFinite`**: the same with the (discrete) profinite completion of `P`
   (Mathlib `ProfiniteCompletion`, whose dense range is proved): residual finiteness plus
-  temp-slimness of the completion give `FISlim P`;
+  temp-slimness of the completion give finite-index slimness;
 * for the Tate curve: **`TateObject.tempSlim_piY_of_tempSlimPiX`** (`Π^tp_Y` is open in `Π^tp_X`,
   so the debt `TempSlimPiX` = [SemiAnbd] Ex. 3.10 gives temp-slimness of `Π^tp_Y`, which is
   exactly the hypothesis of [EtTh] Prop. 2.11 for `Π = Π^tp_Y`), and
   **`TateObject.fiSlim_piY_of_tempSlimPiX`**: `TempSlimPiX` and `PiYFIOpen` (finite-index subgroups
-  of `Π^tp_Y` are open) give `FISlim Π^tp_Y`.
+  of `Π^tp_Y` are open) give finite-index slimness of `Π^tp_Y`.
 
 ## The two named inputs
 
@@ -47,7 +47,7 @@ Neither source states the finite-index form. This file proves everything between
 * `TateObject.PiYFIOpen`: every finite-index subgroup of `Π^tp_Y` is open. **Not a published
   statement** (we know no reference): it is the gap between [EtTh] Prop. 2.11 (open subgroups,
   isomorphisms of *topological* groups) and the finite-index form chosen by the shell
-  (isomorphisms of abstract groups). The route `FISlim.of_denseRange` avoids it but needs a dense
+  (isomorphisms of abstract groups). The route `fiSlim_of_denseRange` avoids it but needs a dense
   embedding of `Π^tp_Y` into a Hausdorff temp-slim group; the candidates (the profinite completion
   of `Π^tp_Y`, or the closure of `Π^tp_Y` in `Π̂_X`, which is the kernel of `Π̂_X → ℤ̂` and has
   infinite index) are not covered by a published slimness statement either: [SemiAnbd] Prop.
@@ -65,43 +65,30 @@ namespace Envelope
 
 variable {P : Type*} [Group P]
 
-/-- **`FISlim` from temp-slimness**, when every finite-index subgroup is open. -/
-theorem FISlim.of_tempSlim [TopologicalSpace P] (hP : TemperedFundamentalGroups.TempSlim P)
+/-- **Finite-index slimness from temp-slimness**, when every finite-index subgroup is open. -/
+theorem fiSlim_of_tempSlim [TopologicalSpace P] (hP : TemperedFundamentalGroups.TempSlim P)
     (hFI : ∀ H : Subgroup P, H.FiniteIndex → IsOpen (H : Set P)) : FISlim P :=
   fun H hH => hP H (hFI H hH)
 
-/-- **`FISlim` from a dense embedding into a Hausdorff temp-slim group** (e.g. a slim profinite
-group; `tempered-fundamental-groups`, `TempSlim.centralizer_eq_bot_of_denseRange`). -/
-theorem FISlim.of_denseRange {Q : Type*} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q]
+/-- **Finite-index slimness from a dense embedding into a Hausdorff temp-slim group** (e.g. a
+slim profinite group; `tempered-fundamental-groups`,
+`TempSlim.centralizer_eq_bot_of_denseRange`). -/
+theorem fiSlim_of_denseRange {Q : Type*} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q]
     [T2Space Q] (hQ : TemperedFundamentalGroups.TempSlim Q) (f : P →* Q)
     (hinj : Function.Injective f) (hd : DenseRange f) : FISlim P :=
   fun H hH => by
     haveI := hH
     exact hQ.centralizer_eq_bot_of_denseRange f hinj hd H
 
-/-- **`FISlim` from the profinite completion**: a residually finite group whose (discrete)
-profinite completion is temp-slim (= slim, `tempSlim_iff_isSlim`) is `FISlim`. -/
-theorem FISlim.of_residuallyFinite (G : GrpCat.{u}) (hG : Group.ResiduallyFinite G)
-    (hQ : TemperedFundamentalGroups.TempSlim (ProfiniteCompletion.completion G)) : FISlim G :=
-  FISlim.of_denseRange hQ (GrpCat.Hom.hom (ProfiniteCompletion.eta G))
-    ((ProfiniteCompletion.etaFn_injective_iff_residuallyFinite G).2 hG)
-    (ProfiniteCompletion.denseRange G)
-
-/-- `FISlim` is invariant under group isomorphisms. -/
-theorem FISlim.of_mulEquiv {P' : Type*} [Group P'] (e : P ≃* P') (h : FISlim P) : FISlim P' := by
-  intro H hH
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Subgroup.mem_bot]
-  have hH' : (H.comap e.toMonoidHom).FiniteIndex := by
-    exact Subgroup.finiteIndex_comap_of_surjective e.surjective
-  have hx' : e.symm x ∈ Subgroup.centralizer ((H.comap e.toMonoidHom : Subgroup P) : Set P) := by
-    rw [Subgroup.mem_centralizer_iff]
-    intro y hy
-    apply e.injective
-    simpa using Subgroup.mem_centralizer_iff.1 hx (e y) hy
-  rw [h _ hH', Subgroup.mem_bot] at hx'
-  simpa using congrArg e hx'
+/-- **Finite-index slimness from the profinite completion**: a residually finite group whose
+(discrete) profinite completion is temp-slim (= slim, `tempSlim_iff_isSlim`) is finite-index
+slim. -/
+theorem fiSlim_of_residuallyFinite (G : GrpCat.{u}) (hG : Group.ResiduallyFinite G)
+    (hQ : TemperedFundamentalGroups.TempSlim (ProfiniteGrp.ProfiniteCompletion.completion G)) :
+    FISlim G :=
+  fiSlim_of_denseRange hQ (GrpCat.Hom.hom (ProfiniteGrp.ProfiniteCompletion.eta G))
+    ((ProfiniteGrp.ProfiniteCompletion.etaFn_injective_iff_residuallyFinite G).2 hG)
+    (ProfiniteGrp.ProfiniteCompletion.denseRange G)
 
 end Envelope
 
@@ -120,21 +107,22 @@ def TempSlimPiX : Prop :=
   TemperedFundamentalGroups.TempSlim (temperedPi1 O R A V hV)
 
 /-- **Debt (no published source): every finite-index subgroup of `Π^tp_Y` is open.** The gap
-between [EtTh] Prop. 2.11 (open subgroups) and the finite-index form `FISlim` of the shell. -/
+between [EtTh] Prop. 2.11 (open subgroups) and the finite-index form of the shell. -/
 def PiYFIOpen : Prop :=
   ∀ H : Subgroup (piY (A := A) T V hV), H.FiniteIndex →
     IsOpen (H : Set (piY (A := A) T V hV))
 
 /-- **`Π^tp_Y` is temp-slim**, given `TempSlimPiX` ([SemiAnbd] Ex. 3.10): `Π^tp_Y` is an open
 subgroup of `Π^tp_X`. This is the hypothesis of [EtTh] Prop. 2.11 for `Π = Π^tp_Y`. -/
-theorem tempSlim_piY_of_tempSlimPiX (h : TempSlimPiX (A := A) V hV) :
+theorem tempSlim_piY_of_tempSlimPiX (h : TempSlimPiX (R := R) (A := A) V hV) :
     TemperedFundamentalGroups.TempSlim (piY (A := A) T V hV) :=
   TemperedFundamentalGroups.TempSlim.of_isOpen h (isOpen_piY T V hV)
 
-/-- **`FISlim Π^tp_Y`** from `TempSlimPiX` ([SemiAnbd] Ex. 3.10) and `PiYFIOpen`. -/
-theorem fiSlim_piY_of_tempSlimPiX (h : TempSlimPiX (A := A) V hV)
+/-- **Finite-index slimness of `Π^tp_Y`** from `TempSlimPiX` ([SemiAnbd] Ex. 3.10) and
+`PiYFIOpen`. -/
+theorem fiSlim_piY_of_tempSlimPiX (h : TempSlimPiX (R := R) (A := A) V hV)
     (hFI : PiYFIOpen (A := A) T V hV) : Envelope.FISlim (piY (A := A) T V hV) :=
-  Envelope.FISlim.of_tempSlim (tempSlim_piY_of_tempSlimPiX T V hV h) hFI
+  Envelope.fiSlim_of_tempSlim (tempSlim_piY_of_tempSlimPiX T V hV h) hFI
 
 end TateObject
 
