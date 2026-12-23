@@ -30,15 +30,19 @@ holds by construction. Here:
    construction of `Aut`, not by an anabelian theorem.
 2. **The transport along `a : A ⟶ B` is a map of cohomology groups computed from `a`.**
    `sigmaOf a : Π ≃ₜ* Π` is reconstructed from `a` and the chosen identifications
-   `A ≌ B(Π)⁰`, `B ≌ B(Π)⁰` (`chosenId`) by `orbitEquivRecon_profinite` ([Mzk2], Prop 3.2 for
-   profinite groups, **proved** in `Theater/OuterHom.lean`). `transport a` is the map on
+   `A ≌ B(Π)⁰`, `B ≌ B(Π)⁰` (`chosenId`; any identifications: `sigmaOfIds`) by
+   `orbitEquivRecon_profinite` ([Mzk2], Prop 3.2 for profinite groups, **proved**:
+   `Theater/OuterHom.lean`, `orbitEquivRecon_of_profinite`). `transport a` is the map on
    `H¹(π₁(†D^⊛), Ẑ(1))` induced by the automorphism `(autCongr σ, σ·)` of the pair
    `π₁(†D^⊛) ↷ Ẑ(1)`, i.e. `ContH1.conjSMul σ`, a genuine transport of cocycles
    `c ↦ (g ↦ σ • c(σ⁻¹ g σ))`.
-3. **Coricity is a theorem.** `transport_eq` says that `transport a` is the identity on `H¹`. It
-   follows from `ContH1.conjSMul_eq` (inner automorphisms act trivially on cohomology, proved in
-   `Global/InnerH1.lean`, Serre, *Galois Cohomology*, I.2.4). Hence `kumFmodStar_transport`: the
-   element of `F_mod^×` underlying a Kummer class is unchanged by every transport.
+3. **Coricity is a theorem about this transport.** `transport_eq` says that `transport a` is the
+   identity on `H¹`. That the transport comes from an *inner* automorphism of the pair holds by
+   construction (item 1); that inner automorphisms act trivially on `H¹` is the proved input
+   (`ContH1.conjSMul_eq`, a cocycle computation in `Global/InnerH1.lean`; Serre, *Galois
+   Cohomology*, I.2.4). Hence `kumFmodStar_transport`: the element of `F_mod^×` underlying a
+   Kummer class is unchanged by every transport. The Phase I inputs enter only through the action
+   `prStar` of `π₁(†D^⊛)` on `Ẑ(1)` (and the open image needed for injectivity).
 
 **What each construction depends on** (honesty requirement (1) of WP-C3).
 * `AutStar Π`, `innStar`, `autCongr`: only the topological group `Π`. Group theory, no
@@ -439,8 +443,9 @@ def transport {A B : DCircCat D} (a : A ⟶ B) : HStar pr →* HStar pr :=
   transportIds pr (chosenId D A) (chosenId D B) a
 
 /-- **The transport along every isomorphism of `D^⊚`s is the identity on `H¹(π₁(†D^⊛), Ẑ(1))`**:
-`σ_a` acts on the pair through an inner automorphism, and inner automorphisms act trivially on
-`H¹` (`ContH1.conjSMul_eq`, a cocycle computation). -/
+`σ_a` acts on the pair through an inner automorphism (by construction: `Aut(σ_a)` is conjugation
+by `σ_a ∈ Aut(Π)`, `autCongr_self`), and inner automorphisms act trivially on `H¹`
+(`ContH1.conjSMul_eq`, a cocycle computation). -/
 theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar pr) : transport pr a x = x :=
   transportIds_eq pr _ _ a x
 

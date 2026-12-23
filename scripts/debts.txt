@@ -269,6 +269,6 @@ PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published so
 # WP-C3 (2026-12-23, Multiradial/Global/AutStar.lean): hDGC +22, hEl +21, pass-through only: the Phase I
 # inputs of Theater.exists_normCK_eq (surjectivity of N(pi_1(C_K)) -> Aut(pi_1(C_K))) in autStarEquiv,
 # autToCmod, prStar, isOpen_range_prStar, the continuity lemmas continuous_autStarEquiv_symm /
-# continuous_autToCmod / continuous_prStar and the *_phase1 instances (367 + 22 = 389, 54 + 21 = 75). Transport, coricity
-# (transport_eq, kumFmodStar_transport) and Kummer injectivity (kummerStar_injective) are generic in
+# continuous_autToCmod / continuous_prStar and the *_phase1 instances (367 + 22 = 389, 54 + 21 = 75).
+# Transport, coricity (transport_eq, kumFmodStar_transport) and Kummer injectivity (kummerStar_injective) are generic in
 # the Galois action and use no named hypothesis. No new debt.
