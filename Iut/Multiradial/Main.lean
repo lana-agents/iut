@@ -51,8 +51,9 @@ Part by part:
   * the field-level ingredient of IUT III, Proposition 3.5 (ii)(a) at one place `v ∈ V^non`:
     the iterated `log` of the units stays in `ι(𝓘_{K_v}) ⊆ \bar{ℚ}_p`
     (`thm311_ii_a_upperSemi_non`, unconditional). This is `LogLink.logIterSet_subset_logShell`
-    at the tautological `F`-strip. The log-links do not depend on the strip yet
-    (`logIterLink P n := FStrip.Iso.refl _`, work package WP-L), and the (Ind3) clause of
+    at the tautological `F`-strip. Since WP-L the log-links are built from the strip (over its
+    bases `†D_v`), but their field `k∼` is read through the Kummer identifications, so this
+    statement does not depend on the strip; the (Ind3) clause of
     Theorem 3.11 (ii)(a), about the output region through the Kummer isomorphisms, is not
     stated yet;
   * the Kummer theory between the Frobenius-like `F`-prime-strips and the étale-like
@@ -167,8 +168,9 @@ the units `O^×_{K_v}` and all their images under the iterated `log` lie in the 
 
 This is `LogLink.logIterSet_subset_logShell` at the tautological `F`-prime-strip, restated. It
 is **not** the (Ind3) clause of Theorem 3.11 (ii)(a): that clause is about the output region,
-through the Kummer isomorphisms, which do not exist yet (work package WP-K). Also, the log-links
-do not depend on the strip yet (`logIterLink P n := FStrip.Iso.refl _`, work package WP-L). -/
+through the Kummer isomorphisms, which do not exist yet (work package WP-K). The log-links are
+built from the strip (WP-L), but the field `k∼` of each level is the model's, read through the
+Kummer identifications, so the statement does not depend on the strip. -/
 theorem thm311_ii_a_upperSemi_non (v : Vnon D) (m : ℕ) :
     UpperSemi (LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v))
       (LogLink.logIterSet (FStrip.ofThetaData D) v m) :=

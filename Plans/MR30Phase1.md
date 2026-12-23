@@ -168,7 +168,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | mono-theta environments `envD(Π_v)`, `envF` | II Prop 1.1–1.5, [EtTh] Cor 2.18 | ❌ computed from `D`: `MonoTheta/Env.lean` takes `T`, `Θ`, `η`, `aug` as parameters; PR #40 (open) adds `EtaleTheta/Env/Genuine.lean` `monoThetaEnvTemp`, transported from the model *by construction*, debt `TempThetaAutLift` | **WP-B0** (continues PR #40): `envD (Π_v)` from `Π^tp_Y[μ_N]` of the genuine `Piv D v` (`EtaleTheta/TemperedCovering.lean`, `ThetaTemperedClass.lean`); assume [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) as Phase I names |
 | `F_mod`, `M_MOD`, `M_mod`, global realified Frobenioids | III Ex 3.6, Prop 3.7, 3.10; IUT I Ex 5.1 | partial: `GlobalRealified`, `GlobalFrobenioid`, `Prime ≅ V` (`Frobenioid/Global*.lean`); κ-coric from [AbsTopIII] Thm 1.9: `Reconstruction/Thm19/RecFunctionField.lean`, `KappaCoric.lean` (with `hS`, `hDGC`) | **WP-C**: `M_MOD`/`M_mod` as functors of `n,∘D^⊚` (`DCircCat D`), via `recFunctionField` on `Π_{C_K}`; Prop 3.10 (ii) exists on fields (`LogLink/Global.lean` `nonInterference`) |
 | Θ^{±ell}NF-Hodge theaters with bridges | IUT I §4–6 (Def 6.13) | partial: étale-like `D^⊚`, `φ^NF`, `φ^Θell`, `Aut_ε(C_K)`, labels from cusps (`Theater/*.lean`); `ThetaPmEllNFHT` has no bridges (shell #9) | **WP-H1** (D-HT): bundle `phiNFStarEps`, `phiEllCsp`, `labCuspCirc` into `DHT D` with D-strips; **WP-H2** (HT): F-strips plus Kummer (`FStrip.ofThetaData`, `kummerLift`) over WP-H1 |
-| log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved; independent of `P`; `V^arc` passed through | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
+| log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved at model level. `logLink P` is built over the `D`-strip of `P` plus chosen Kummer identifications, and `V^arc` is constructed (`logArcCompOf`, with `κ_log` from the chosen `T`); Prop 1.2 (ii)–(ix) remain model-level and independent of `P` | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
 | F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | partial: `FRlfBlackStrip` (`FRlfBlack.lean`), `ρ_v`; link = shell (`ThetaLink/Link.lean` value BPS) | **WP-T**: the Θ-pilot and q-pilot `F^{⊩▶×μ}`-strips of an HT from WP-B2 / `qGen`; `ThetaLGPLink H H' :=` full poly-iso of these strips (a `Set` of isos, data-free) |
 | log-theta-lattice `ht`, `vert`, `horiz` | III Def 1.4, 3.8 (iii) | ❌ (model: `LogLink/Lattice.lean` `LogThetaLattice` takes all as data) | **WP-Λ**: the lattice of copies of the tautological HT (as for `coricProc`), `vert := logIterLink`, `horiz :=` the full poly-iso of WP-T. Cheap once WP-H2, WP-L, WP-T exist |
 | Kummer isos lattice → output (`kumRegion`, `kumSplit`, `kumMOD`) | II Cor 4.6 (iii), 4.8; III Prop 3.5 (i), 3.10 (i) | partial: Cor 5.3 (ii) ✅ conditional (`kummer_isoClassToD_bijective`); `MvStr`, `kummerLift` | **WP-K**: compose `Ψ_cns(F) ≅ Ψ_cns(D)` (II Cor 4.6) from WP-B and the strip Kummer isos, with Kummer on log-shells from `LogLink/Prop12.lean` |
@@ -500,6 +500,44 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
+  - *Status (PR #54, branch `wp-l-loglinks`, based on WP-H2a / PR #52, 2026-12-23): first step done.
+    No hypotheses, no new debts; CI green.*
+    - **`logLink P` is built over the `D`-strip of `P`.** It depends on `P` only through its
+      `D`-prime-strip plus the *chosen* identifications (`kummerIdNon`, `kummerIdArc`, `Classical.choice`);
+      `†C_v`, `†κ_v` are used only through the existence of an isomorphism.
+      At `v ∈ V^non`, `log(†F)_v` is `log(C_v)` (the model Frobenioid of
+      `k∼^×`) rebuilt over the base `†D_v` of `†F_v` (`PrimeStrip/Rebase.lean`: `FrobCat.rebase`, the model
+      Frobenioid of `Φ ∘ E`, `B ∘ E` for an equivalence `E : †D_v ≌ D_v`), along the base part of the Kummer
+      identification `kummerIdNon : †F_v ≅ C_v`. At `v ∈ V^arc`, `log(†F)_v = (C_v, †D_v, κ_log)`
+      (`LogLink/ArcFrob.lean`), `κ_log` reading `O^▷(C_v) ≅ O^▷_ℂ` in `A_{†D_v}` through
+      the chosen `kummerIdArc : †D_v ≅ E_{Λ₀}` (not from `†κ_v`); `logArcIso` proves it is isomorphic to `F_v`.
+    - **Prop 1.2 (i)**: `logLink_toD` (`log(†F)` and `†F` have the same `D`-prime-strip, by `rfl`: true by
+      construction, the construction copies the `D`-strip of `P`; likewise `logFrobOf_D`, `logLink_arc_S`),
+      `LogLinkHom.toD`, `logLinkKummerNon_D` (the Kummer iso of `log(†F)_v` lies over that of `†F_v`),
+      `logIter_toD` (the whole vertical line has the `D`-prime-strip of `P`).
+      **IUT III Def 1.1 (ii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v`, `v ∈ V^arc`, up to
+      `Gal(ℂ/ℝ)`). The `Gal(ℂ/ℝ)` ambiguity of `κ_log` comes from the *chosen* `T` (`kummerIdArc`); it is
+      **not** the indeterminacy of IUT III Prop 1.2 (vii) (mono-analytic `k∼ ⊂ (†G_v)`,
+      `{±1}`-poly-isomorphisms).
+      **Kummer part of (vii)**: `logLink_prop12_vii_kummer`. (ii)–(vi), (viii), (ix) remain model-level: `P` is a dummy
+      argument of `logLinkField`, `logLinkUnits`, `logLinkShell`; they are field-level statements in `k∼`,
+      the model's field, not statements about `log(†F)` as constructed.
+    - **#15 `AbsTopIIICor27` was not needed**: the field `A_{†D_v}` and its `Gal(ℂ/ℝ)`-indeterminacy are
+      already proved (MR10, `Ell.EllField`, `Ell.ellEquiv_trans_eq`).
+    - **Not done.**
+      - The Kummer identifications are *chosen* (a constituent records only that `†F_v ≅ C_v` exists). That
+        another choice gives `log(†F_v)` isomorphic over the identity of `†D_v` needs `KummerLift` for
+        `log(C_v)` (Cor 5.3 (ii)); not proved.
+      - The field `k∼` is not extracted from the monoid `O^▷(†C_v)` of the category `†C_v`; it is the model
+        field read through the Kummer identification. So the field-level statements, `logIterSet` and
+        `logColumnKv` still do not depend on `P`.
+      - Functoriality of `logLink` in isomorphisms `P ≅ Q` (a lift over the given `D`-strip isomorphism)
+        needs the same `KummerLift`; not done.
+      - The archimedean log map on the universal covering of the units of `A_{†D_v}` is only available
+        through readings `ψ` (`Complex.log ∘ kummerRead`).
+      - Prop 1.2 (ii)–(ix) for `log(†F)` as constructed are still open (see above: model-level only).
+      - `κ_log` at `V^arc` does not use `†κ_v`; it is built from the chosen `T`.
+      - WP-H2b is not needed by this step.
 
 ### Stage 3
 - **WP-B2** (after B1, H2) *Gaussian monoids and evaluation* (IUT II §2, Cor 3.5, 3.6, Prop 4.2, 4.4, Cor 4.5–4.8),

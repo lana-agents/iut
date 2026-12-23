@@ -466,6 +466,7 @@ import Iut.Multiradial.Global.KummerMod
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.LogLink.Arc
+import Iut.Multiradial.LogLink.ArcFrob
 import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
@@ -538,6 +539,7 @@ import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.PivTemp
 import Iut.Multiradial.PrimeStrip.QbarContinuity
 import Iut.Multiradial.PrimeStrip.QbarExtension
+import Iut.Multiradial.PrimeStrip.Rebase
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
 import Iut.Multiradial.PrimeStrip.Transport
