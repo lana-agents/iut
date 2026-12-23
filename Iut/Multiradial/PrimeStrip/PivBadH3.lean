@@ -42,12 +42,12 @@ reduces H3 at `v ∈ V^bad` to `PivCountable D v` and one further input (tempere
   `pi1EquivC`, `pi1Equiv` are never unfolded definitionally, see `GenuineRep`);
 * **`piTempToGX_quotient`** (and `piTempToGX_quotient_of_pm`, transport along `X.pm = false`),
   **`piToGQuotient_of_pivCountable`**: H3 at `v ∈ V^bad` from
-  `PivCountable D v` and `PivGalSurj D v`;
+  the two inputs named below;
 * **`pivRatPoint`** (proved, formerly the named input `PivRatPoint`): `X̲_v` has a
   `K_v`-rational point in the sense of tfg's `RatPoint` of its Galois data `DGv D v`, a place of `Ω`
   over the origin of the curve with generic point `Q_ℓ` (`Genuine.nonempty_ratPoint`,
   `Anabelian/Genuine/RatPoint.lean`; uses only that `K_v` has characteristic `0` and `E_v` is
-  elliptic).
+  elliptic); `tempPiv_quotient` is `tempPiv_quotient_of_ratPoint` applied to it.
 
 What remains for H3 at `V^bad`: `PivCountable D v` (MR18, `PrimeStrip/PivTemp.lean`) and
 `PivGalSurj D v` (tempered Galois theory, `GalFibreSurj` in `PrimeStrip/BasePoint.lean`).
