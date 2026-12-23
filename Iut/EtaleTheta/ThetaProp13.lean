@@ -31,11 +31,12 @@ onto `Δ_Θ ⊆ Δ_X^Θ`) the restriction to `Δ_Θ` is the restriction to the c
   `ClassAtCusp` at the level `j`, for every `σ ∈ I_W ∩ H_X` the class `classAt η j n` at the
   image of `σ` in `Π^tp_Ÿ` is the `n`-th component of `e(σ̄)`, `σ̄ ∈ Δ_Θ` the image of `σ`.
 * `classAt_cusp_surjective`: the class maps the cusp inertia of `Ÿ` onto `μ_n`.
-* Concrete: **`exists_thetaClassTemp_deltaTheta`** — for the system of `exists_thetaClassTemp`,
-  under `CuspInertiaWeil` for `X = E_q ∖ {O}`: there is `e : Δ_Θ ≃* Ẑ(1)` (the natural
-  isomorphism of the debt) such that at every cusp place `W`, the cusp inertia maps onto `Δ_Θ`,
-  `I_W ∩ H_X` fixes `L 0` (proved), and, for every base point `V ≤ W`, under C1, **the theta class
-  `thetaClassTemp η n` restricted to the cusp inertia `I_x ≅ Δ_Θ` is `proj_n ∘ e`** for every `n`.
+* The concrete statement **`exists_thetaClassTemp_deltaTheta`** (under `CuspInertiaWeil` for
+  `X = E_q ∖ {O}`: there is `e : Δ_Θ ≃* Ẑ(1)` such that at every cusp place `W`, the cusp inertia
+  maps onto `Δ_Θ`, `I_W ∩ H_X` fixes `L 0`, and, for every base point `V ≤ W`, **the theta class
+  `thetaClassTemp η n` restricted to the cusp inertia `I_x ≅ Δ_Θ` is `proj_n ∘ e`** for every `n`)
+  is in `ThetaKerTheta.lean`, downstream of `levelsDominated_tate`: its system exposes C1 as the
+  proved binder `hC1`.
 
 The other half of Prop. 1.3 (the class comes from `(Π^tp_Y)^Θ`, i.e. vanishes on
 `Ker(Π^tp_Ÿ ↠ (Π^tp_Ÿ)^Θ)`; MR15's `hη13`) is not proved here.

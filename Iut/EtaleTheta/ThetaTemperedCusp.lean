@@ -28,9 +28,10 @@ it maps to `Π^tp` by `inertiaToTempered` (Galois elements of `D_V`).
   `π` of `W ∩ F_j` (`ClassAtCusp`, a `Prop` def used only as a conclusion).
 * `ClassAtCusp.exists_inertiaZHatEquiv`: the same value is the `n`-th component of
   `inertiaZHatEquiv : I_W ∩ H_j ≃ₜ* Ẑ(1)` (continuous-kummer-theory, [AbsTopIII] Prop. 1.4(i)).
-* Concrete: **`exists_thetaClassTemp_cusps`** — for the system of `exists_thetaClassTemp`, at
-  every place `W ⊇ K` with `τ ∉ W` (over the cusp of `X`), for every base point `V ≤ W` over `O`
-  (such `V` exist), under C1 and for `n ∣ N_j`, `ClassAtCusp` holds.
+* The concrete statement **`exists_thetaClassTemp_cusps`** (at every place `W ⊇ K` with `τ ∉ W`,
+  for every base point `V ≤ W` over `O` and `n ∣ N_j`, `ClassAtCusp` holds) is in
+  `ThetaKerTheta.lean`, downstream of `levelsDominated_tate`: its system exposes C1 as the proved
+  binder `hC1`.
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold

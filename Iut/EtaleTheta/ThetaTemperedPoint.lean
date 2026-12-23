@@ -36,10 +36,10 @@ is the decomposition group of the point (for the base point `V`).
 * **`classAt_place`**, `classAt_place_mul`: if `η_j` is integral at `A` with residue `b ∈ k^×`,
   the class restricted to the decomposition group is the Kummer cocycle of `b`
   (`ClassAtPoint`, a `Prop` def used only as a conclusion).
-* Concrete: **`exists_thetaClassTemp_points`** — for the system of `exists_thetaClassTemp`, at
-  every Tate point `u` the class mod `n ∣ N_j` on the decomposition group is the Kummer cocycle
-  of `Θ̈(u^{N_j})` (C1 = `LevelsDominated` as a premise `∀ hC1`; it is satisfiable for this system:
-  `levelsDominated_tate`).
+* The concrete statement **`exists_thetaClassTemp_points`** (at every Tate point `u` the class
+  mod `n ∣ N_j` on the decomposition group is the Kummer cocycle of `Θ̈(u^{N_j})`) is in
+  `ThetaKerTheta.lean`, downstream of `levelsDominated_tate` (`TemperedNGonInput.lean`, which
+  imports this file): its system exposes C1 = `LevelsDominated` as the proved binder `hC1`.
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold

@@ -390,6 +390,9 @@ The model cocycle on a discrete group (`ThetaClass.lean`, shell #30) was deleted
   TFGD run 9: these statements (and `exists_thetaClassTemp_thetaKernel`, `exists_thetaEnv_rigidity`)
   carry C1 as a binder `hC1 : ∀ V hV, LevelsDominated …` of the existential; the inner
   `∀ hC1 : LevelsDominated …` premises are gone (classes taken at `hC1 V hV`).
+  P-LevelsDominated: the same for `exists_thetaClassTemp_points`, `exists_thetaClassTemp_cusps`,
+  `exists_thetaClassTemp_deltaTheta`, which moved to `ThetaKerTheta.lean` (downstream of
+  `levelsDominated_tate`) and expose `hC1`, proved by `levelsDominated_tate … hsup`.
 
 ### (12), (13) The arithmetic abelian model, automorphisms of the mod `N` models — deleted
 
