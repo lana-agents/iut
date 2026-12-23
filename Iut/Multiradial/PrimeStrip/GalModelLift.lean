@@ -29,6 +29,8 @@ conjugations in `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`); see `Theater/NFBridge.
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 namespace Iut
 
 namespace Multiradial

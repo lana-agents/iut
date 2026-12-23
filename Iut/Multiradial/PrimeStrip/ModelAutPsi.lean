@@ -149,7 +149,7 @@ lemma psi_natural {A A' : D} (f : A ⟶ A') (c : B.obj A') :
   exact psiX_pb h β φ rfl c
 
 /-- **`ψ` is injective.** -/
-lemma psi_injective (A : D) : Function.Injective (psi h β A) := fun c d hcd =>
+lemma psi_injective (A : D) : Function.Injective (psi h β A) := fun _ _ hcd =>
   Model.mapUnit_injective (autF h) (autF_hpre h β) (autF_hbe h β) _
     (B.pb_injective _ hcd)
 
@@ -201,6 +201,7 @@ lemma divB_psi (A : D) (b : B.obj A) :
     erw [← Φ.pb_comp, i2, Φ.pb_id]
   have R : ∀ w, Φ.pb (eps h β X).inv (Φ.pb (β.inv.app A) w) = Φ.pb (cP h X).base w := fun w => by
     erw [eps_inv, Φ.pb_comp, ← Φ.pb_comp (β.hom.app A), i3, Φ.pb_id]
+    rfl
   exact Φ.pb_injective _ ((L _).trans (R _).symm)
 
 /-- **`ψ = id` gives `FixesRat`.** -/
