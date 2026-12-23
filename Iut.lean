@@ -414,6 +414,7 @@ import Iut.Frobenioid.Wall
 import Iut.HodgeTheater.Bridge
 import Iut.HodgeTheater.DStar
 import Iut.HodgeTheater.DStarCKu
+import Iut.HodgeTheater.DStarCmodAut
 import Iut.HodgeTheater.DStarConj
 import Iut.HodgeTheater.DStarCore
 import Iut.HodgeTheater.DStarDescent
