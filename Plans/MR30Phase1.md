@@ -213,6 +213,7 @@ by the work package that first consumes it.
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
 | 18 | GEA / formal GAGA (**new** only if MR13 work is resumed) | EGA III 5.1.4 | in formal-schemes | classical; not needed for Phase I if 7, 8 are assumed |
+| 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`) | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
 
 Each of these appears in Lean as a `def … : Prop` about genuine objects, and `Phase1Hyp D` is their
 conjunction. `Phase1Hyp` is a debt alias, so it gets its own debts.txt line, as `Phase1StripHyp` does now.
@@ -225,7 +226,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
-| `Cor53i` → `Cor53iLift` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): the `AutRigid` half is **proved** (`fStarFrob_autRigid`, `fCircFrob_autRigid`, no named hypotheses); the debt is now `Cor53iLift` (`AutLift` only; IUT-internal, **prove**) |
+| ~~`Cor53i`~~ **proved** | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): **proved** (`cor53i_of_cmod`). `AutRigid`: no named hypotheses (`fStarFrob_autRigid`, `fCircFrob_autRigid`). `AutLift`: from the §3.1 inputs `hEl`, `hS`, `hDGC`, `hj` and #19 `CmodSemiAbsConj` (`fCircFrob_autLift`, `fStarFrob_autLift`). No longer a debt |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -397,10 +398,13 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
   - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
     and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
-  - *Status WP-H2c (PR #58, branch `wp-h2c-ht`, 2026-12-23): first part done.*
+  - *Status WP-H2c (PR #58, branch `wp-h2c-ht`, 2026-12-23): first part done — `Cor53i` is proved
+    (`cor53i_of_cmod`), so it is no longer a debt.*
     - Proved without named hypotheses: the rigidity half of `Cor53i`.
     - Proved from the named classical inputs of `piCKu_aut_eq_conj`: the lifting half for `F^⊚`.
-    - Remaining debt: `Cor53iLiftStar`, the lifting half for `F^⊛`.
+    - Proved from `hEl`, `hDGC`, `hj` and the new named classical input `CmodSemiAbsConj` (§3.1
+      #19): the lifting half for `F^⊛` (`fStarFrob_autLift`).
+    - IUT-internal debts left by this package: none new. `Cor53iLiftStar` is gone.
     - **Proved, no named hypotheses** (`fStarFrob_autRigid`, `fCircFrob_autRigid`,
       `Theater/NFBridge.lean`): every automorphism of `F^⊛`, resp. `F^⊚`, over the identity of the
       base is 2-isomorphic to the identity. So `F ↦ D` is injective on isomorphism classes; this
@@ -424,13 +428,26 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       by `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`, with its named classical inputs). The model is
       transported along `y ↦ g y` on the fields (`GalModel.liftIso`,
       `PrimeStrip/GalModelLift.lean`, via `FrobCat.Iso.ofTransport`).
-    - **Remaining debt `Cor53iLiftStar` = `AutLift(F^⊛)`** (IUT-internal, to be proved).
-      - It replaces `Cor53i` as the hypothesis of `NFGlobal.Iso.toD_bijective`,
-        `toDcirc_bijective` and `HT.isoToD_bijective` (`_phase1`, `nonempty_iso`), which now also
-        take the inputs of `piCKu_aut_eq_conj`.
-      - `fStarFrob_autLift_of_inner` reduces it to `Aut(π₁(C_{F_mod})) = Inn`. That statement is
-        not formalised; `piCmod_selfComm` needs the induced automorphism of `Gal(F̄/F_mod)` to be
-        inner, i.e. the semi-absoluteness of `π₁(C_{F_mod})`.
+    - **Lifting for `F^⊛`** (`fStarFrob_autLift`). A self-equivalence of `†D^⊛` is `α_*` for
+      `α ∈ Aut(π₁(C_{F_mod}))`. Every such `α` is inner (`piCmod_aut_inner`,
+      `HodgeTheater/DStarCmodAut.lean`), so `α_* ≅ id` lifts to the identity of `F^⊛`
+      (`fStarFrob_autLift_of_inner`). The inner-ness has three steps:
+      - `α` preserves `Δ_{C_{F_mod}}` (`cmodStrictSemiAbs`, proved from `hEl` as `ckStrictSemiAbs`);
+      - `α` acts on `Gal(F̄/F_mod)` by an inner automorphism (`CmodSemiAbsConj`, **named input**);
+      - `piCmod_selfComm` (from `hDGC`, `hj`) applied to `id` and `α`.
+    - **About `CmodSemiAbsConj`** (§3.1 #19, debts.txt). It follows from [AbsTopIII] §5
+      (`Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9) for
+      `X = C_{F_mod}`, together with the field of moduli of `C_F` being `F_mod`. That last step is
+      elementary but **not stated verbatim in the papers**. IUT I proves Cor 5.3 (i) from the same
+      Thm 1.9, through Ex 5.1 (v). The repository's proof of the `C_K` analogue (`ckSemiAbsConj`)
+      does not carry over: it needs `α(Π_{X_K}) = Π_{X_K}`, which uses `E_K[ℓ] ⊆ E(K)`. Over
+      `F_mod`, `α` may move `Π_{X_{F_mod}}` to the `π₁` of a quadratic twist. To prove it one would
+      need: the functoriality of Thm 1.9 for isomorphisms between a curve and its twist (the
+      generic `gkIso_eq_conj` allows two curves, but `σ(j) = j`, `nfConstEquiv_fix_j`, is proved
+      for automorphisms only), and an identification of the twisted subgroup with the `π₁` of the
+      twisted curve.
+    - Consumers: `NFGlobal.Iso.toD_bijective`, `toDcirc_bijective`, `HT.isoToD_bijective`
+      (`_phase1`, `nonempty_iso`) now take `CmodSemiAbsConj` in place of `Cor53iLiftStar`.
     - **Not started:** `ψ^NF`; Cor 5.3 (iv) for `tempFrobV`; the Θ-/Θ^±-bridges and the gluings;
       the procession of the HT's `D⊢`-strips vs `coricProc` (all as listed above).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the

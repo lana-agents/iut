@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	386	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	74	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	393	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	89	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	78	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
@@ -253,4 +253,9 @@ PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published so
 # statement (cor53iLift_of_star), its line is removed; the remaining debt is Cor53iLiftStar = AutLift of F^⊛. hEl 65 -> 74,
 # hDGC 377 -> 386: the signatures of fCircFrob_autLift, cor53iLift_of_star, cor53i_of_star, NFGlobal.Iso.toD_bijective
 # (recounted with shell_lint.sh --debts).
-Cor53iLiftStar	17	WP-H2c	IUT I Cor 5.3 (i), surjectivity (AutLift) for the model F^⊛ (IUT-internal, to be proved; reduced to inner-ness of Aut(pi_1(C_Fmod)), not formalised)
+# WP-H2c, lifting for F^⊛ (continuation, 2026-12-23): Cor53iLiftStar is PROVED from named classical inputs
+# (fStarFrob_autLift, Theater/NFBridge.lean, via piCmod_aut_inner, HodgeTheater/DStarCmodAut.lean: Aut(pi_1(C_Fmod)) = Inn
+# from cmodStrictSemiAbs (proved from hEl), piCmod_selfComm (hDGC, hj) and the new named input CmodSemiAbsConj). Its line
+# is removed; Cor 5.3 (i) for the models is now cor53i_of_cmod. hEl 74 -> 89, hDGC 386 -> 393: the new file and the
+# signatures of fStarFrob_autLift, cor53iLift_of_cmod, cor53i_of_cmod (recounted with shell_lint.sh --debts).
+CmodSemiAbsConj	23	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
