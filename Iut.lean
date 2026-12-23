@@ -188,6 +188,7 @@ import Iut.EtaleTheta.Env.CuspBasePoint
 import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
+import Iut.EtaleTheta.Env.EtThThm16
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -480,6 +481,7 @@ import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcLogShell
