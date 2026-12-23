@@ -47,12 +47,13 @@ Neither source states the finite-index form. This file proves everything between
 * `TateObject.PiYFIOpen`: every finite-index subgroup of `Π^tp_Y` is open. **Debt (no published
   source; possibly false: `Π^tp_Y` is neither compact nor topologically finitely generated)**: it
   is the gap between [EtTh] Prop. 2.11 (open subgroups, isomorphisms of *topological* groups)
-  and the finite-index form chosen by the shell (isomorphisms of abstract groups). The route `fiSlim_of_denseRange` avoids it but needs a dense
-  embedding of `Π^tp_Y` into a Hausdorff temp-slim group; the candidates (the profinite completion
-  of `Π^tp_Y`, or the closure of `Π^tp_Y` in `Π̂_X`, which is the kernel of `Π̂_X → ℤ̂` and has
-  infinite index) are not covered by a published slimness statement either: [SemiAnbd] Prop.
-  3.6(iii) gives the injectivity `π^temp → π̂₁` for semi-graphs of anabelioids, but `Y` is not of
-  finite type, so the slimness of `Π̂` of a hyperbolic curve does not apply.
+  and the finite-index form chosen by the shell (isomorphisms of abstract groups).
+  The route `fiSlim_of_denseRange` avoids it but needs a dense embedding of `Π^tp_Y` into a
+  Hausdorff temp-slim group; the candidates (the profinite completion of `Π^tp_Y`, or the
+  closure of `Π^tp_Y` in `Π̂_X`, which is the kernel of `Π̂_X → ℤ̂` and has infinite index) are not
+  covered by a published slimness statement either: [SemiAnbd] Prop. 3.6(iii) gives the
+  injectivity `π^temp → π̂₁` for semi-graphs of anabelioids, but `Y` is not of finite type, so the
+  slimness of `Π̂` of a hyperbolic curve does not apply.
 -/
 
 universe u
