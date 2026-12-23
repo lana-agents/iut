@@ -379,6 +379,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     models, §3.2). Ex 5.1 (i): every `D^⊚`-iso has a unique compatible `D^⊛`-iso
     (`exists_starIso` from `hEl`, `hS`, `hDGC`, `hj`; `starIso_unique` unconditional, via the new
     `Theater/MapRigid.lean`), so `NFGlobal.Iso.toDcirc_bijective`: `Isom(F^⊚ ⇢ F^⊛) ≅ Isom(D^⊚)`.
+    `HT` now records `NFGlobal` (`HT.Dcirc` = base category of `†F^⊚`), `HT.Iso` an `NFGlobal.Iso`;
+    `HT.isoToD_bijective` (Cor 5.6 (i), 6.12 (i) and the NF-bridge part of 5.6 (ii) for the data
+    recorded) takes `Cor53i`, `hEl`, `hS`, `hDGC`, `hj` in addition.
     Not done: `ψ^NF` (needs `F^⊚|δ`, Ex 5.4 (iv)), Cor 5.3 (i) itself.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.

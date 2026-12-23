@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	368	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	56	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	377	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	65	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	72	MR13	finite-index slimness of Pi^tp_Y
@@ -237,4 +237,6 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # New IUT-internal debt Cor53i (transient, like Cor53iv; Plans/MR30Phase1.md §3.2): the hypothesis of
 # NFGlobal.Iso.toD_bijective / toDcirc_bijective and docstrings. hEl +8, hDGC +8: NFGlobal.exists_starIso and
 # NFGlobal.Iso.toDcirc_bijective (Ex 5.1 (i) extension through piCKu_aut_eq_conj) and docstrings.
-Cor53i	9	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
+Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
+# WP-H2b, HT integration: Multiradial/Theater/HT.lean now records NFGlobal (Dcirc = base of F^⊚). Cor53i +6, hEl +9,
+# hDGC +9: the hypotheses of HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1 and docstrings.
