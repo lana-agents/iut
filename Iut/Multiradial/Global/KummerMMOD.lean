@@ -86,9 +86,9 @@ theorem MMODk_map {A B : DCircCat D} (a : A ⟶ B) : MMODk A = MMODk B := by
         MmodKum_map a (MmodKum_map (inv a) t.2)⟩ : MmodKum D B) = t := by
       apply Subtype.ext
       change HShell.map (X := A.C) (Y := B.C) a
-        (HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B)) = t
+        (HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B)) = (t : MmodEt D B)
       rw [← HShell.map_trans_apply]
-      change HShell.map (X := B.C) (Y := B.C) (inv a ≫ a) (t : MmodEt D B) = t
+      change HShell.map (X := B.C) (Y := B.C) (inv a ≫ a) (t : MmodEt D B) = (t : MmodEt D B)
       rw [IsIso.inv_hom_id]
       exact HShell.map_refl_apply _
     change locMod D (kumFmod A ⟨HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B),
