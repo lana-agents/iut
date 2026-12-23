@@ -227,7 +227,6 @@ variable [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0
   (hs : s ^ 2 = t.q) (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
   {i : Kˣ} (hi : i ^ 2 = -1)
 
-variable (h12 hs O hO) in
 /-- **The tempered theta class at the evaluation points is the Gaussian** (a `Prop` def used only
 as a conclusion, like `ClassAtPoint`; the statement of `exists_thetaClassTemp_evalPoints`): there
 is a system as in `exists_thetaClassTemp` such that `Θ̈(i) ≠ 0` and, for every label `a ∈ ℤ`,
