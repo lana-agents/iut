@@ -225,6 +225,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
+| `Cor53i` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`); **prove** (IUT I's proof: Ex 5.1 (v), the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`, from [AbsTopIII] Thm 1.9) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -370,6 +371,13 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - The procession of the HT's `D⊢`-strips and its comparison with `coricProc`. This needs an
       object-level `D ↦ D⊢` for prime-strips (only the model functor `PrimeStrip.toVdash` exists).
       Owner: WP-H2b or WP-Λ.
+  - *Status WP-H2b (branch `wp-h2b-ht`, 2026-12-23): in progress.* `Theater/NFBridge.lean`: the global
+    part `‡F^⊚ ⇢ ‡F^⊛` of the NF-bridge (Def 5.5 (i) (b), (c)), built from `D`: `fStarFrob D` (`F^⊛`
+    over `†D^⊛`), `fCircFrob D` (`F^⊛|D^⊚`, monoids pulled back along `dCircToStar`), `restrictStar`,
+    `FCircCat`/`FStarCat`/`NFArrow`/`NFGlobal`, `NFGlobal.Iso`, `nonempty_iso` (no hypotheses) and
+    `NFGlobal.Iso.toD_bijective` from the new IUT-internal debt `Cor53i` (Cor 5.3 (i) for the
+    models, §3.2). Not done: `ψ^NF` (needs `F^⊚|δ`, Ex 5.4 (iv)), the determination of the
+    `D^⊛`-iso by the `D^⊚`-iso (Ex 5.1 (i)), Cor 5.3 (i) itself.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global

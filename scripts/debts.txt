@@ -233,3 +233,7 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-H2b (MR30 Phase I, 2026-12-23): Multiradial/Theater/NFBridge.lean, the global part F^⊚ ⇢ F^⊛ of the NF-bridge.
+# New IUT-internal debt Cor53i (transient, like Cor53iv; Plans/MR30Phase1.md §3.2): the hypothesis of
+# NFGlobal.Iso.toD_bijective and its docstrings.
+Cor53i	6	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
