@@ -192,4 +192,102 @@ theorem thetaMonoid_mul_kummer (U : Subgroup (G → μ)) {η : PYdd → μ}
     congr 1
     rw [mul_left_comm (η ^ n), inv_mul_cancel_left]
 
+/-! ### The conjugation action of `Π_X` (IUT II, Prop. 3.1(i): "a natural conjugation action") -/
+
+section Conj
+
+variable [PYdd.Normal]
+
+variable (aug ψ PYdd) in
+/-- `g ↦ a⁻¹·g·a` on the normal subgroup `Π_Ÿ`. -/
+def conjDD (a : PX) (g : PYdd) : PYdd :=
+  ⟨a⁻¹ * g * a, by simpa using Subgroup.Normal.conj_mem inferInstance _ g.2 a⁻¹⟩
+
+variable (aug ψ PYdd) in
+/-- **The conjugation action of `a ∈ Π_X` on cochains of `Π_Ÿ`**: `(a·f)(g) = a·f(a⁻¹ g a)`. -/
+def conjCoc (a : PX) : (PYdd → μ) →* (PYdd → μ) where
+  toFun f g := act aug ψ a (f (conjDD PYdd a g))
+  map_one' := by funext g; simp
+  map_mul' f f' := by funext g; simp
+
+@[simp] lemma conjCoc_apply (a : PX) (f : PYdd → μ) (g : PYdd) :
+    conjCoc aug ψ PYdd a f g = act aug ψ a (f (conjDD PYdd a g)) := rfl
+
+omit [PYdd.Normal] in
+lemma psi_psi (a b : G) (m : μ) : ψ a (ψ b m) = ψ (a * b) m := by
+  rw [map_mul, MulAut.mul_apply]
+
+lemma act_conjDD (a : PX) (g : PYdd) (m : μ) :
+    ψ (aug a) (ψ (aug (conjDD PYdd a g : PX)) m) = ψ (aug (g : PX)) (ψ (aug a) m) := by
+  have hag : a * (conjDD PYdd a g : PX) = g * a := by simp [conjDD, mul_assoc]
+  rw [psi_psi, psi_psi, ← map_mul, ← map_mul, hag]
+
+/-- The conjugate of a cocycle is a cocycle. -/
+lemma isCocycle_conjCoc (a : PX) {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) :
+    IsCocycle (actDD aug ψ PYdd) (conjCoc aug ψ PYdd a η) := by
+  intro g h
+  have hgh : conjDD PYdd a (g * h) = conjDD PYdd a g * conjDD PYdd a h :=
+    Subtype.ext (by simp [conjDD, mul_assoc])
+  change ψ (aug a) (η (conjDD PYdd a (g * h))) =
+    ψ (aug a) (η (conjDD PYdd a g)) * ψ (aug (g : PX)) (ψ (aug a) (η (conjDD PYdd a h)))
+  rw [hgh, hη, map_mul]
+  exact congrArg _ (act_conjDD a g _)
+
+/-- **Conjugating a coboundary gives a coboundary**: `a·∂ζ = ∂(a·ζ)`. -/
+lemma conjCoc_cobDD (a : PX) (ζ : μ) :
+    conjCoc aug ψ PYdd a (cobDD aug ψ PYdd ζ) = cobDD aug ψ PYdd (act aug ψ a ζ) := by
+  funext g
+  change ψ (aug a) (ζ * (ψ (aug (conjDD PYdd a g : PX)) ζ)⁻¹) =
+    ψ (aug a) ζ * (ψ (aug (g : PX)) (ψ (aug a) ζ))⁻¹
+  rw [map_mul, map_inv, act_conjDD]
+
+/-- **Conjugating a restricted cocycle of `G` changes it by a coboundary**:
+`a·(κ ∘ aug) = (κ ∘ aug) · ∂(κ(aug a)⁻¹)` for a cocycle `κ` of `G`. -/
+lemma conjCoc_resAug (a : PX) {κ : G → μ} (hκ : IsCocycle ψ κ) :
+    conjCoc aug ψ PYdd a (resAug aug PYdd κ) =
+      resAug aug PYdd κ * cobDD aug ψ PYdd (κ (aug a))⁻¹ := by
+  funext g
+  have h1 : κ 1 = 1 := by
+    have := hκ 1 1
+    simp only [mul_one, map_one, MulAut.one_apply] at this
+    exact left_eq_mul.1 this
+  have hinv : ψ (aug a) (κ (aug a)⁻¹) = (κ (aug a))⁻¹ := by
+    have := hκ (aug a) (aug a)⁻¹
+    rw [mul_inv_cancel, h1] at this
+    exact eq_inv_of_mul_eq_one_right this.symm
+  have hconj : aug (conjDD PYdd a g : PX) = (aug a)⁻¹ * aug (g : PX) * aug a := by
+    simp [conjDD]
+  change ψ (aug a) (κ (aug (conjDD PYdd a g : PX))) =
+    κ (aug (g : PX)) * ((κ (aug a))⁻¹ * (ψ (aug (g : PX)) (κ (aug a))⁻¹)⁻¹)
+  rw [hconj, hκ, hκ, map_mul, map_mul, hinv, psi_psi, psi_psi, mul_inv_cancel,
+    mul_inv_cancel_left, map_one, MulAut.one_apply, map_inv, inv_inv,
+    mul_comm (κ (aug a))⁻¹ (κ (aug (g : PX))), mul_assoc]
+
+/-- **The theta monoid is conjugation-equivariant** (IUT II Prop. 3.1(i): the theta monoids carry
+"a natural conjugation action by `Π_X`"): conjugating the theta monoid of `η` by `a ∈ Π_X` gives
+the theta monoid of the conjugate class `a·η`. -/
+theorem map_conjCoc_thetaMonoid (U : Subgroup (G → μ)) (hU : ∀ κ ∈ U, IsCocycle ψ κ) (a : PX)
+    {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) :
+    (thetaMonoid aug ψ hle U (thetaSubgroups aug ψ hle hη)).map (conjCoc aug ψ PYdd a) =
+      thetaMonoid aug ψ hle U (thetaSubgroups aug ψ hle (isCocycle_conjCoc a hη)) := by
+  ext f
+  rw [Submonoid.mem_map, mem_thetaMonoid_iff]
+  constructor
+  · rintro ⟨f', hf', rfl⟩
+    obtain ⟨κ, hκ, n, ζ, rfl⟩ := (mem_thetaMonoid_iff U hη f').1 hf'
+    refine ⟨κ, hκ, n, (κ (aug a))⁻¹ * act aug ψ a ζ, ?_⟩
+    rw [map_mul, map_mul, map_pow, conjCoc_resAug a (hU κ hκ), conjCoc_cobDD, cobDD_mul]
+    ac_rfl
+  · rintro ⟨κ, hκ, n, ζ, rfl⟩
+    refine ⟨resAug aug PYdd κ * η ^ n *
+      cobDD aug ψ PYdd ((act aug ψ a).symm (κ (aug a) * ζ)), ?_, ?_⟩
+    · exact (mem_thetaMonoid_iff U hη _).2 ⟨κ, hκ, n, _, rfl⟩
+    · rw [map_mul, map_mul, map_pow, conjCoc_resAug a (hU κ hκ), conjCoc_cobDD,
+        MulEquiv.apply_symm_apply, cobDD_mul]
+      rw [show cobDD aug ψ PYdd (κ (aug a))⁻¹ = (cobDD aug ψ PYdd (κ (aug a)))⁻¹ from by
+        rw [eq_inv_iff_mul_eq_one, ← cobDD_mul, inv_mul_cancel, cobDD_one]]
+      simp only [mul_comm, mul_assoc, mul_inv_cancel_left]
+
+end Conj
+
 end Iut.EtaleTheta.Env
