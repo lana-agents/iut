@@ -51,9 +51,7 @@ theorem isFSM_functor_map {A B : D'} (f : A ⟶ B) (hf : IsFSM f) : IsFSM (E.fun
   have key : E.functor.map (E.unitInv.app B) = E.counit.app (E.functor.obj B) :=
     (E.counit_app_functor B).symm
   rw [h', Category.assoc, E.fun_inv_map]
-  erw [key]
-  simp only [Category.assoc]
-  erw [E.counitIso.inv_hom_id_app (E.functor.obj B), Category.comp_id]
+  erw [key, Category.assoc, Category.assoc, E.counitIso_inv_hom_id_app, Category.comp_id]
 
 variable (Φ : DivMonoid.{0} D) (B : GrpOn.{0} D) (divB : DivHom B Φ.toGrpOn)
 
@@ -85,7 +83,7 @@ theorem pbCounit_apply (B : GrpOn.{0} D) (A : D) (x : B.obj A) :
 theorem pb_counitInv_pb_counit (B : GrpOn.{0} D) (A : D) (x : B.obj A) :
     B.pb (E.counitInv.app A) (B.pb (E.counit.app A) x) = x := by
   refine (B.pb_comp _ _ x).symm.trans ?_
-  erw [E.counitIso.inv_hom_id_app A]
+  rw [E.counitIso_inv_hom_id_app]
   exact B.pb_id _ x
 
 /-- Naturality of `ε^*`. -/
@@ -111,7 +109,9 @@ def FrobCat.rebaseIso :
     (fun A => pbCounit E Φ.toGrpOn A)
     (fun A x => ⟨fun hx => Φ.pb_mem _ hx, fun hx => by
       have := Φ.pb_mem (E.counitInv.app A) hx
-      rwa [pbCounit_apply, pb_counitInv_pb_counit] at this⟩)
+      have h2 : Φ.pb (E.counitInv.app A) (pbCounit E Φ.toGrpOn A x) = x :=
+        pb_counitInv_pb_counit E Φ.toGrpOn A x
+      convert this using 1 <;> first | exact h2.symm | rfl⟩)
     (fun f x => pb_counit_natural E Φ.toGrpOn f x)
     (fun A => (pbCounit E B A).toAddMonoidHom)
     (fun f u => pb_counit_natural E B f u)

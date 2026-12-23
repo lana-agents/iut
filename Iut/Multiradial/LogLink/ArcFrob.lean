@@ -117,7 +117,7 @@ def logArcIso (S : EllSp) (T : S.Iso ellModel) : (logArcData S T).Iso fArcModel 
     congr 1
     exact ellTransport_ellEquiv_symm T.hol p _
   kappaInv p B hB e L ψ hψ := by
-    rw [Ell.ellEquiv_trans_apply]
+    rw [Ell.ellEquiv_trans_apply T.hol.symm hψ]
     congr 1
     exact ellTransport_symm_ellEquiv_symm T.hol p _
 
