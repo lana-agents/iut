@@ -46,6 +46,11 @@ algorithms themselves ([AbsTopII] Cor 3.3 (i), [AbsTopIII] Thm 1.9:
 `Reconstruction/Thm19/RecFunctionField.lean`) are not applied to an abstract profinite group.
 Their functoriality in automorphisms is exactly what the contracted product uses
 (`exists_normCK_eq`), so the result is the same set.
+
+**Coricity proved (WP-C2).** `Global/KummerMod.lean` realises `M^⊛_mod(†D^⊚)` as Kummer classes in
+`H¹(π₁(†D^⊛), Ẑ(1))` (IUT I, Example 5.1 (v)), with `N(π₁(C̲_K))` acting by the transport of
+cocycles, and proves the coricity `kumFmod_map` from the triviality of inner automorphisms on `H¹`
+(`ContH1.conjSMul_eq`); `Mmod.toKum` maps the present `Mmod` to it, naturally in the `D^⊚`.
 -/
 
 noncomputable section
