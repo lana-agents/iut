@@ -1998,6 +1998,28 @@ theorem zM (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
   · exact zM_zero h2 h12 hs O hO V hV
   · exact zM_succ h2 h12 hs j hj O hO V hV
 
+/-- **C1 (`LevelsDominated`) for the Tate curve, unconditionally** (P-LevelsDominated): for every
+base point `V` over `O` and every system of levels `L j ⊇ L_X` (étale over `X = E_q ∖ {O}`) with
+`L j ≤ L 0 ⊔ K(E_{q^{N_j}})`, `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j`.
+
+What it uses: `zM` (the `2N_j`-gon models of `E_{q^{N_j}}`, proved here and in
+`TemperedFourGonInput.lean` from tfg's `NGon.exists_object`, `FourGon`) and the tempered Galois
+correspondence of `levelsDominated_of` (`L j ≤ L 0 ⊔ L'_j ⇒ Π^tp_{L 0} ∩ Π^tp_{L'_j} ≤ Π^tp_{L j}`);
+no named hypothesis. It depends on the levels only through `hsup`, which the theta system of
+`exists_etaleThetaSystem` satisfies. Here `Π^tp_Ÿ` is `piYddotX` (`Π^tp_Y ∩ Π^tp_{L 0}`), whose
+agreement with [EtTh]'s `Π^tp_Ÿ` (`Ÿ := Y_2`, [EtTh] §1) is the argument recorded in the docstring
+of `piYddotX`, not a Lean proof. No published statement of C1 is used (none was found in
+`references/etth.txt`, `references/semianbd.txt`). -/
+theorem levelsDominated_tate (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+    (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
+    {L : ℕ → IntermediateField (K₀ K τ) Ω}
+    {hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω))}
+    [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+    [∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R]
+    (hsup : ∀ j, L j ≤ L 0 ⊔ levelQN h2 h12 hs j) :
+    LevelsDominated V hV (tateDataX O hO hs h12) hL :=
+  levelsDominated_of_zM h2 h12 O hO hs (zM h2 h12 hs O hO V hV) hsup
+
 end ZMN
 
 end Iut.EtaleTheta
