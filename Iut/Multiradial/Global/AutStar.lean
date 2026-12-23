@@ -207,58 +207,30 @@ lemma autStarHom_iotaCK (x : PiCK D) :
   change iotaCK D (conjCK D _ y) = iotaCK D (x * y * x⁻¹)
   rw [iotaCK_conjCK, map_mul, map_mul, map_inv]
 
-variable (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
-  (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
-  (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
-  (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F))
+/-! ### Transport along isomorphisms of `D^⊚`s, for any action on `Ẑ(1)` through `Gal(F̄/F_mod)`
 
-/-- **`N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))`** (model data through Phase I): injective with no hypothesis
-(`autStarHom_injective`); surjective by `Theater.exists_normCK_eq`, with the named Phase I inputs
-`hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS` (derived from `hDGC`) and the
-condition `hj` on `D`. -/
-def autStarEquiv : normCK D ≃* AutStar (PiCK D) :=
-  MulEquiv.ofBijective (autStarHom D) ⟨autStarHom_injective, fun β => by
-    obtain ⟨γ, hγ⟩ := exists_normCK_eq D hEl hS hDGC hj
-      ⟨(β.1 : PiCK D ≃* PiCK D), β.2.1, β.2.2⟩
-    exact ⟨γ, Subtype.ext (MulEquiv.ext hγ)⟩⟩
+The constructions and theorems of this part are stated for an arbitrary homomorphism
+`pr : Aut(π₁(C̲_K)) → Gal(F̄/F_mod)`, the action of `π₁(†D^⊛)` on `Ẑ(1) = lim μ_n(F̄)`. They use
+no hypothesis; injectivity of the Kummer map needs the image of `pr` to be open. The Phase I
+instance is `prStar` below. -/
 
-/-- **`π₁(†D^⊛) = Aut(π₁(C̲_K)) → Gal(F̄/F_mod)`** (model data through Phase I): the inverse of
-`autStarEquiv`, followed by `N(π₁(C̲_K)) ⊆ π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It gives the action of
-`π₁(†D^⊛)` on `Ẑ(1) = lim μ_n(F̄)`. -/
-def prStar : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar :=
-  (piCmodPr D).comp ((normCK D).subtype.comp (autStarEquiv hEl hS hDGC hj).symm.toMonoidHom)
+section Transport
 
-lemma continuous_prStar : Continuous (prStar hEl hS hDGC hj) := continuous_of_discreteTopology
+variable (pr : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar)
 
-lemma prStar_innStar (x : PiCK D) : prStar hEl hS hDGC hj (innStar x) = piCmodPr D (iotaCK D x) := by
-  rw [← autStarHom_iotaCK]
-  change piCmodPr D ((autStarEquiv hEl hS hDGC hj).symm (autStarEquiv hEl hS hDGC hj _) : piCmod D) = _
-  rw [MulEquiv.symm_apply_apply]
-
-/-- **The image of `π₁(†D^⊛)` in `Gal(F̄/F_mod)` is open**: it contains the image of the open
-subgroup `π₁(C̲_K)` of the compact group `π₁(C_{F_mod})`. -/
-theorem isOpen_range_prStar :
-    IsOpen ((prStar hEl hS hDGC hj).range : Set (GalG (Fmod D) D.Fbar)) := by
-  refine Subgroup.isOpen_mono (H₁ := ((iotaCK D).toMonoidHom.range).map (piCmodPr D)) ?_ ?_
-  · rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩
-    exact ⟨innStar x, prStar_innStar hEl hS hDGC hj x⟩
-  · exact isOpen_map_of_isOpen (piCmodPr D) (continuous_piCmodPr D) (piCmodPr_surjective D) _
-      (isOpenEmbedding_iotaCK D).isOpen_range
-
-/-- **`H¹(π₁(†D^⊛), Ẑ(1))`** with `π₁(†D^⊛) = Aut(π₁(C̲_K))` acting on `Ẑ(1) = lim μ_n(F̄)` through
-`prStar`. -/
-abbrev HStar : Type := HQ (prStar hEl hS hDGC hj)
+/-- **`H¹(π₁(†D^⊛), Ẑ(1))`**, `π₁(†D^⊛) = Aut(π₁(C̲_K))` acting on `Ẑ(1) = lim μ_n(F̄)` through
+`pr`. -/
+abbrev HStar : Type := HQ pr
 
 /-- **The Kummer map `F_mod^× → H¹(π₁(†D^⊛), Ẑ(1))`**: the Kummer class `kummerZHat`, inflated
-along `prStar` (model Kummer classes, see the module docstring). -/
-def kummerStar : (Fmod D)ˣ →* HStar hEl hS hDGC hj := kummerQ (continuous_prStar hEl hS hDGC hj)
+along `pr` (model Kummer classes, see the module docstring). -/
+def kummerStar : (Fmod D)ˣ →* HStar pr := kummerQ (pr := pr) continuous_of_discreteTopology
 
-/-- **The Kummer map into `H¹(Aut(π₁(C̲_K)), Ẑ(1))` is injective** (`F_mod` is a number field and
-the image of `prStar` is open, `kummerQ_injective_of_isOpen`). -/
-theorem kummerStar_injective : Function.Injective (kummerStar hEl hS hDGC hj) :=
-  kummerQ_injective_of_isOpen _ (isOpen_range_prStar hEl hS hDGC hj)
-
-/-! ### Transport along isomorphisms of `D^⊚`s -/
+/-- **The Kummer map into `H¹(Aut(π₁(C̲_K)), Ẑ(1))` is injective** if the image of `pr` is open
+(`F_mod` is a number field, `kummerQ_injective_of_isOpen`). -/
+theorem kummerStar_injective (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar))) :
+    Function.Injective (kummerStar pr) :=
+  kummerQ_injective_of_isOpen _ hpr
 
 variable (D) in
 /-- **The chosen identification `A ≌ B(π₁(C̲_K))⁰`** of a `D^⊚` (`Classical.choice`). The data of
@@ -288,84 +260,153 @@ induced by the automorphism of the pair `π₁(†D^⊛) ↷ Ẑ(1)` that extend
 `π₁(†D^⊛) = Aut(π₁(C̲_K))` it is `Aut(σ_a)`, which is conjugation by `σ_a` (`autCongr_self`); on
 `Ẑ(1)` it is the action of `σ_a ∈ π₁(†D^⊛)`. On cocycles: `c ↦ (g ↦ σ_a • c(σ_a⁻¹ g σ_a))`
 (`ContH1.conjSMul`). -/
-def transport {A B : DCircCat D} (a : A ⟶ B) : HStar hEl hS hDGC hj →* HStar hEl hS hDGC hj :=
+def transport {A B : DCircCat D} (a : A ⟶ B) : HStar pr →* HStar pr :=
   ContH1.conjSMul (AutStar.ofCont (sigmaOf a))
 
 /-- **The transport along every isomorphism of `D^⊚`s is the identity on `H¹(π₁(†D^⊛), Ẑ(1))`**:
 `σ_a` acts on the pair through an inner automorphism, and inner automorphisms act trivially on
 `H¹` (`ContH1.conjSMul_eq`, a cocycle computation). -/
-theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar hEl hS hDGC hj) :
-    transport hEl hS hDGC hj a x = x :=
+theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar pr) : transport pr a x = x :=
   ContH1.conjSMul_eq _ x
 
 /-- **Coricity of the Kummer classes of `F_mod^×`** (IUT I, Example 5.1 (v); IUT III, Theorem 3.11
 (iii)(d), at the level of `D^⊚`s): the transport along every isomorphism `a : A ⟶ B` maps the
 Kummer class of `f ∈ F_mod^×` read on `A` to the Kummer class of `f` read on `B`. -/
 theorem transport_kummerStar {A B : DCircCat D} (a : A ⟶ B) (f : (Fmod D)ˣ) :
-    transport hEl hS hDGC hj a (kummerStar hEl hS hDGC hj f) = kummerStar hEl hS hDGC hj f :=
-  transport_eq hEl hS hDGC hj a _
+    transport pr a (kummerStar pr f) = kummerStar pr f :=
+  transport_eq pr a _
 
 /-- **The étale-like `M^⊛_mod`** in `H¹(π₁(†D^⊛), Ẑ(1))`: the Kummer classes of `F_mod^×`
-(model data through `prStar`, see the module docstring). -/
-def MmodStar : Set (HStar hEl hS hDGC hj) := Set.range (kummerStar hEl hS hDGC hj)
+(model data through `pr`, see the module docstring). -/
+def MmodStar : Set (HStar pr) := Set.range (kummerStar pr)
 
-theorem transport_mem {A B : DCircCat D} (a : A ⟶ B) {x : HStar hEl hS hDGC hj}
-    (hx : x ∈ MmodStar hEl hS hDGC hj) : transport hEl hS hDGC hj a x ∈ MmodStar hEl hS hDGC hj := by
+theorem transport_mem {A B : DCircCat D} (a : A ⟶ B) {x : HStar pr} (hx : x ∈ MmodStar pr) :
+    transport pr a x ∈ MmodStar pr := by
   rwa [transport_eq]
 
+variable {pr} in
 /-- **The element of `F_mod^×` with a given Kummer class** (well defined by
-`kummerStar_injective`). -/
-def kumFmodStar : MmodStar hEl hS hDGC hj ≃ (Fmod D)ˣ :=
-  (Equiv.ofInjective _ (kummerStar_injective hEl hS hDGC hj)).symm
+`kummerStar_injective`, for `pr` with open image). -/
+def kumFmodStar (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar))) :
+    MmodStar pr ≃ (Fmod D)ˣ :=
+  (Equiv.ofInjective _ (kummerStar_injective pr hpr)).symm
 
-theorem kummerStar_kumFmodStar (s : MmodStar hEl hS hDGC hj) :
-    kummerStar hEl hS hDGC hj (kumFmodStar hEl hS hDGC hj s) = s := by
-  have := (Equiv.ofInjective _ (kummerStar_injective hEl hS hDGC hj)).apply_symm_apply s
+variable {pr} in
+theorem kummerStar_kumFmodStar (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar)))
+    (s : MmodStar pr) : kummerStar pr (kumFmodStar hpr s) = s := by
+  have := (Equiv.ofInjective _ (kummerStar_injective pr hpr)).apply_symm_apply s
   exact congrArg Subtype.val this
 
+variable {pr} in
 /-- **Coricity of `F_mod^×`**: the element of `F_mod^×` underlying a Kummer class is unchanged by
 the transport along every isomorphism of `D^⊚`s. Proved from `transport_eq`, i.e. from
 `ContH1.conjSMul_eq` for the transport computed from `a`. -/
-theorem kumFmodStar_transport {A B : DCircCat D} (a : A ⟶ B) (s : MmodStar hEl hS hDGC hj) :
-    kumFmodStar hEl hS hDGC hj ⟨transport hEl hS hDGC hj a s, transport_mem hEl hS hDGC hj a s.2⟩ =
-      kumFmodStar hEl hS hDGC hj s := by
+theorem kumFmodStar_transport (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar)))
+    {A B : DCircCat D} (a : A ⟶ B) (s : MmodStar pr) :
+    kumFmodStar hpr ⟨transport pr a s, transport_mem pr a s.2⟩ = kumFmodStar hpr s := by
   congr 1
-  exact Subtype.ext (transport_eq hEl hS hDGC hj a s)
+  exact Subtype.ext (transport_eq pr a s)
 
+variable (D) in
 /-- **`M^⊛_mod` with the transports as a functor of the `D^⊚`.** The objects are the reading on `A`
 through `chosenId A`. The functor laws hold because every transport is the identity
 (`transport_eq`, a theorem). -/
 def MmodStarFunctor : DCircCat D ⥤ Type where
-  obj _ := MmodStar hEl hS hDGC hj
-  map a := TypeCat.ofHom fun s => ⟨transport hEl hS hDGC hj a s, transport_mem hEl hS hDGC hj a s.2⟩
+  obj _ := MmodStar pr
+  map a := TypeCat.ofHom fun s => ⟨transport pr a s, transport_mem pr a s.2⟩
   map_id A := by
     apply ConcreteCategory.hom_ext
     intro s
-    exact Subtype.ext (transport_eq hEl hS hDGC hj _ _)
+    exact Subtype.ext (transport_eq pr _ _)
   map_comp a b := by
     apply ConcreteCategory.hom_ext
     intro s
     apply Subtype.ext
-    change transport hEl hS hDGC hj (a ≫ b) s =
-      transport hEl hS hDGC hj b (transport hEl hS hDGC hj a s)
+    change transport pr (a ≫ b) s = transport pr b (transport pr a s)
     rw [transport_eq, transport_eq, transport_eq]
 
-/-! ### Comparison with WP-C2 -/
-
-/-- **Restriction `H¹(π₁(C_{F_mod}), Ẑ(1)) → H¹(Aut(π₁(C̲_K)), Ẑ(1))`** along
-`Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})`. -/
-def resStar : HMod D →* HStar hEl hS hDGC hj :=
-  ContH1.map ((normCK D).subtype.comp (autStarEquiv hEl hS hDGC hj).symm.toMonoidHom)
-    continuous_of_discreteTopology (MonoidHom.id _) continuous_id fun _ _ => rfl
+/-- **Restriction `H¹(π₁(C_{F_mod}), Ẑ(1)) → H¹(Aut(π₁(C̲_K)), Ẑ(1))`** along a homomorphism
+`φ : Aut(π₁(C̲_K)) → π₁(C_{F_mod})` over `Gal(F̄/F_mod)` (`pr = π ∘ φ`). -/
+def resStar (φ : AutStar (PiCK D) →* piCmod D) (hφ : ∀ β, piCmodPr D (φ β) = pr β) :
+    HMod D →* HStar pr :=
+  ContH1.map φ continuous_of_discreteTopology (MonoidHom.id _) continuous_id fun β m => by
+    change piCmodPr D (φ β) • m = pr β • m
+    rw [hφ]
 
 /-- **The restriction maps the Kummer classes of WP-C2 to those of this file.** -/
-theorem resStar_kummerMod (f : (Fmod D)ˣ) :
-    resStar hEl hS hDGC hj (kummerMod D f) = kummerStar hEl hS hDGC hj f := by
+theorem resStar_kummerMod (φ : AutStar (PiCK D) →* piCmod D)
+    (hφ : ∀ β, piCmodPr D (φ β) = pr β) (f : (Fmod D)ˣ) :
+    resStar pr φ hφ (kummerMod D f) = kummerStar pr f := by
   obtain ⟨c, hc⟩ := ContH1.mk_surjective (kummerZHat (Fmod D) D.Fbar f)
-  change resStar hEl hS hDGC hj (infl (continuous_piCmodPr D) (kummerZHat (Fmod D) D.Fbar f)) =
-    infl (continuous_prStar hEl hS hDGC hj) (kummerZHat (Fmod D) D.Fbar f)
+  change resStar pr φ hφ (infl (continuous_piCmodPr D) (kummerZHat (Fmod D) D.Fbar f)) =
+    infl (pr := pr) continuous_of_discreteTopology (kummerZHat (Fmod D) D.Fbar f)
   rw [← hc]
   rfl
+
+end Transport
+
+/-! ### The Phase I instance: `Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K)) → Gal(F̄/F_mod)` -/
+
+section Phase1
+
+variable (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+  (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+  (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+  (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F))
+
+/-- **`N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))`** (model data through Phase I): injective with no hypothesis
+(`autStarHom_injective`); surjective by `Theater.exists_normCK_eq`, from the named Phase I inputs
+of plan §3.1 (rows 1, 2, 4) and the condition on `j`. -/
+def autStarEquiv : normCK D ≃* AutStar (PiCK D) :=
+  MulEquiv.ofBijective (autStarHom D) ⟨autStarHom_injective, fun β => by
+    obtain ⟨γ, hγ⟩ := exists_normCK_eq D hEl hS hDGC hj ⟨(β.1 : PiCK D ≃* PiCK D), β.2.1, β.2.2⟩
+    exact ⟨γ, Subtype.ext (MulEquiv.ext hγ)⟩⟩
+
+/-- **`Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})`.** -/
+def autToCmod : AutStar (PiCK D) →* piCmod D :=
+  (normCK D).subtype.comp (autStarEquiv hEl hS hDGC hj).symm.toMonoidHom
+
+/-- **`π₁(†D^⊛) = Aut(π₁(C̲_K)) → Gal(F̄/F_mod)`** (model data through Phase I): `autToCmod`
+followed by `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It gives the action of `π₁(†D^⊛)` on
+`Ẑ(1) = lim μ_n(F̄)`. -/
+def prStar : AutStar (PiCK D) →* GalG (Fmod D) D.Fbar :=
+  (piCmodPr D).comp (autToCmod hEl hS hDGC hj)
+
+lemma prStar_innStar (x : PiCK D) : prStar hEl hS hDGC hj (innStar x) = piCmodPr D (iotaCK D x) := by
+  rw [← autStarHom_iotaCK]
+  change piCmodPr D ((autStarEquiv hEl hS hDGC hj).symm (autStarEquiv hEl hS hDGC hj _) :
+    piCmod D) = _
+  rw [MulEquiv.symm_apply_apply]
+
+/-- **The image of `π₁(†D^⊛)` in `Gal(F̄/F_mod)` is open**: it contains the image of the open
+subgroup `π₁(C̲_K)` of the compact group `π₁(C_{F_mod})`. -/
+theorem isOpen_range_prStar :
+    IsOpen ((prStar hEl hS hDGC hj).range : Set (GalG (Fmod D) D.Fbar)) := by
+  refine Subgroup.isOpen_mono (H₁ := ((iotaCK D).toMonoidHom.range).map (piCmodPr D)) ?_ ?_
+  · rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩
+    exact ⟨innStar x, prStar_innStar hEl hS hDGC hj x⟩
+  · exact isOpen_map_of_isOpen (piCmodPr D) (continuous_piCmodPr D) (piCmodPr_surjective D) _
+      (isOpenEmbedding_iotaCK D).isOpen_range
+
+/-- **Coricity of `F_mod^×`, Phase I instance** (IUT I, Example 5.1 (v); IUT III, Theorem 3.11
+(iii)(d), at the level of `D^⊚`s): with `π₁(†D^⊛) = Aut(π₁(C̲_K))` acting on `Ẑ(1)` through
+`prStar`, the Kummer reading `M^⊛_mod ≅ F_mod^×` exists, and it is invariant under the transport
+along every isomorphism of `D^⊚`s. -/
+theorem kumFmodStar_transport_phase1 {A B : DCircCat D} (a : A ⟶ B)
+    (s : MmodStar (prStar hEl hS hDGC hj)) :
+    kumFmodStar (isOpen_range_prStar hEl hS hDGC hj)
+        ⟨transport _ a s, transport_mem _ a s.2⟩ =
+      kumFmodStar (isOpen_range_prStar hEl hS hDGC hj) s :=
+  kumFmodStar_transport _ a s
+
+/-- **The restriction from WP-C2's `H¹(π₁(C_{F_mod}), Ẑ(1))` maps Kummer classes to Kummer
+classes** (Phase I instance of `resStar_kummerMod`). -/
+theorem resStar_kummerMod_phase1 (f : (Fmod D)ˣ) :
+    resStar _ (autToCmod hEl hS hDGC hj) (fun _ => rfl) (kummerMod D f) =
+      kummerStar (prStar hEl hS hDGC hj) f :=
+  resStar_kummerMod _ _ _ f
+
+end Phase1
 
 end Theta
 
