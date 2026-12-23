@@ -3,10 +3,13 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.HodgeTheater.DStar
+import Iut.HodgeTheater.DStarCKu
+import Iut.HodgeTheater.TempSlotModel
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.Theater.Global
+import Iut.Multiradial.Theater.MapRigid
+import Iut.Multiradial.Theater.Semilinear
 
 /-!
 # The global part of an NF-bridge: `‡F^⊚ ⇢ ‡F^⊛` (MR30 Phase I, WP-H2b)
@@ -26,16 +29,18 @@ This file builds these from initial Θ-data `D` and records them at object level
 * **`fStarFrob D`**: `F^⊛` of Example 5.1 (ii), as a Frobenioid with base
   (`PrimeStrip.FrobCat`). It is the model Frobenioid `globalFrobenioidStar D`
   (`HodgeTheater/DStar.lean`) over `†D^⊛ = B(π₁(C_{F_mod}))⁰`.
+* **`circToStar D`**: the natural morphism `†D^⊚ → †D^⊛` of Example 5.1 (i), induced by the open
+  embedding `π₁(C̲_K) ↪ π₁(C_K) ↪ π₁(C_{F_mod})` (`piCKuCmod`).
 * **`fCircFrob D`**: `F^⊚ = F^⊛|D^⊚` of Example 5.1 (iii). It is the model Frobenioid of the
-  monoids of `F^⊛` pulled back along the natural morphism `dCircToStar D : †D^⊚ → †D^⊛`
+  monoids of `F^⊛` pulled back along `circToStar D`
   (`Frobenioid/OrbitMap.lean`: `DivMonoid.comap`). **`restrictStar D : F^⊚ ⥤ F^⊛`** is the
-  change-of-base functor (`Model.comapFunctor`) over `dCircToStar D`.
+  change-of-base functor (`Model.comapFunctor`) over `circToStar D`.
 * **`FCircCat D`**, **`FStarCat D`**: a `‡F^⊚` (resp. `‡F^⊛`) is a Frobenioid with base that is
   isomorphic (`FrobCat.Iso`) to `fCircFrob D` (resp. `fStarFrob D`), as in Definition 5.5 (i) (b).
   `FCircCat.toDCirc`: its base category `‡D^⊚` is a `D^⊚` (`DCircCat`).
 * **`NFArrow`**: the arrow `⇢` of Definition 5.5 (i) (c): a functor `‡D^⊚ ⥤ ‡D^⊛` and a functor
   `‡F^⊚ ⥤ ‡F^⊛`. The defining condition says that, through some identifications with the models,
-  they are the natural morphism `dCircToStar D` and the restriction functor `restrictStar D`. So
+  they are the natural morphism `circToStar D` and the restriction functor `restrictStar D`. So
   the isomorphism `‡F^⊚ ≅ ‡F^⊛|‡D^⊚` is encoded through the models: the functor `‡F^⊚ ⥤ ‡F^⊛`
   corresponds to the functor `F^⊛|D^⊚ ⥤ F^⊛` that defines the restriction.
 * **`NFGlobal D`**: the global part `‡F^⊚ ⇢ ‡F^⊛` of an NF-bridge; `NFGlobal.ofThetaData D`
@@ -48,6 +53,14 @@ This file builds these from initial Θ-data `D` and records them at object level
   `Cor53i D` is IUT I, Corollary 5.3 (i) for the models (`AutRigid`, `AutLift` of `fCircFrob D`
   and `fStarFrob D`). It is an IUT-internal claim and is **not** proved here (named debt;
   `Plans/MR30Phase1.md` §3.2).
+* **`NFGlobal.exists_starIso`**, **`NFGlobal.starIso_unique`**: every isomorphism `‡D^⊚ ≅ ‡D^⊚'`
+  has a unique compatible extension `‡D^⊛ ≅ ‡D^⊛'` (Example 5.1 (i): `D^⊛` is constructed
+  functorially from `D^⊚`). Existence: automorphisms of `π₁(C̲_K)` are conjugations in
+  `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`, inputs `hEl`, `hS`, `hDGC`, `hj`). Uniqueness, with no
+  inputs: rigidity of `mapFunctor` (`conj_of_mapFunctor_iso`, `Theater/MapRigid.lean`) and the
+  slimness of `π₁(C_{F_mod})`.
+* **`NFGlobal.Iso.toDcirc_bijective`**: hence `Isom(‡F^⊚ ⇢ ‡F^⊛, ‡F^⊚' ⇢ ‡F^⊛') → Isom(‡D^⊚, ‡D^⊚')`
+  is bijective, from `Cor53i D` and `hEl`, `hS`, `hDGC`, `hj`.
 
 ## Deviations and what is not done
 
@@ -60,25 +73,40 @@ This file builds these from initial Θ-data `D` and records them at object level
 * The lift `ψ^NF : ‡F_J → ‡F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)) is not here. Its
   target is defined through the localisations `‡F^⊚|δ` at the `δ`-valuations (Example 5.4 (iv)),
   and these need the decomposition groups and the local Frobenioids of `F^⊚`.
-* The determination of the `‡D^⊛`-isomorphism by the `‡D^⊚`-isomorphism (Example 5.1 (i): `D^⊛`
-  is constructed functorially from `D^⊚`) is not proved. So `toD_bijective` has compatible pairs as
-  its target, not isomorphisms of `‡D^⊚` alone (Corollary 5.6 (ii) needs the latter).
+* The model `†D^⊛` is `B(π₁(C_{F_mod}))⁰` with the genuine `π₁` of the algebro-geometric model
+  `C_{F_mod}` (`HodgeTheater/DStar.lean`), not the group reconstructed from `π₁(†D^⊚)`
+  ([AbsTopII] Cor. 3.3 (i); characterised in `HodgeTheater/DStarCore.lean`).
 -/
 
 noncomputable section
 
 namespace Iut.Multiradial.Theater
 
-open CategoryTheory Iut.HodgeTheater Iut.Frobenioid PrimeStrip
+open CategoryTheory NumberField Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19
+  Belyi.Anabelian Iut.HodgeTheater
+  Iut.Frobenioid PrimeStrip
 
 variable (D : InitialThetaData.{0})
 
 /-! ### The models `F^⊛`, `F^⊚ = F^⊛|D^⊚` -/
 
+/-- `π₁(C̲_K) ↪ π₁(C_K) ↪ π₁(C_{F_mod})` maps open subgroups to open subgroups. -/
+lemma isOpen_map_piCKuCmod (U : Subgroup (PiCK D)) (hU : IsOpen (U : Set (PiCK D))) :
+    IsOpen (U.map (piCKuCmod D).toMonoidHom : Set (piCmod D)) := by
+  rw [Subgroup.coe_map]
+  exact (isOpenEmbedding_piCKuCmod D).isOpenMap _ hU
+
+/-- **The natural morphism `†D^⊚ → †D^⊛`** (IUT I, Example 5.1 (i)) of the models, induced by
+`C̲_K → C_K → C_{F_mod}`, i.e. by the open embedding `piCKuCmod D : π₁(C̲_K) ↪ π₁(C_{F_mod})`
+(`HodgeTheater/DStarCKu.lean`). `HodgeTheater/DStar.lean` has the variant `dCircToStar D`, along a
+chosen embedding; `circToStar` is used here since `piCKu_aut_eq_conj` is stated for `piCKuCmod`. -/
+def circToStar : dCircModel D ⥤ DStar D :=
+  OrbitObj.mapFunctor (piCKuCmod D).toMonoidHom (isOpen_map_piCKuCmod D)
+
 /-- The natural morphism `†D^⊚ → †D^⊛` preserves FSM-morphisms (on `B(Π)⁰` these are the
 isomorphisms). -/
-lemma dCircToStar_isFSM {A B : dCircModel D} (f : A ⟶ B) (hf : IsFSM f) :
-    IsFSM ((dCircToStar D).map f) :=
+lemma circToStar_isFSM {A B : dCircModel D} (f : A ⟶ B) (hf : IsFSM f) :
+    IsFSM ((circToStar D).map f) :=
   isFSM_map_of_orbit _ f hf
 
 /-- **`F^⊛` as a Frobenioid with base** (IUT I, Example 5.1 (ii)): the model Frobenioid
@@ -87,15 +115,15 @@ abbrev fStarFrob : FrobCat := modelFrob (phiStar D) (bStar D) (divStar D)
 
 /-- The divisor monoid of `F^⊚`: `Φ^⊛` pulled back to `†D^⊚` along `†D^⊚ → †D^⊛`. -/
 abbrev phiCirc : DivMonoid.{0} (dCircModel D) :=
-  (phiStar D).comap (dCircToStar D) (dCircToStar_isFSM D)
+  (phiStar D).comap (circToStar D) (circToStar_isFSM D)
 
 /-- The rational functions of `F^⊚`: those of `F^⊛` pulled back to `†D^⊚`. -/
 abbrev bCirc : GrpOn.{0} (dCircModel D) :=
-  (bStar D).comap (dCircToStar D) (dCircToStar_isFSM D)
+  (bStar D).comap (circToStar D) (circToStar_isFSM D)
 
 /-- `Div_B` of `F^⊚`. -/
 abbrev divCirc : DivHom (bCirc D) (phiCirc D).toGrpOn :=
-  (divStar D).comap (dCircToStar D) (dCircToStar_isFSM D)
+  (divStar D).comap (circToStar D) (circToStar_isFSM D)
 
 /-- **`F^⊚ = F^⊛|D^⊚` as a Frobenioid with base** (IUT I, Example 5.1 (iii)): the model
 Frobenioid of the monoids of `F^⊛` pulled back to `†D^⊚ = B(π₁(C̲_K))⁰` along the natural
@@ -103,10 +131,10 @@ morphism `†D^⊚ → †D^⊛`. -/
 abbrev fCircFrob : FrobCat := modelFrob (phiCirc D) (bCirc D) (divCirc D)
 
 /-- **The restriction functor `F^⊛|D^⊚ ⥤ F^⊛`** over `†D^⊚ → †D^⊛` (`Model.comapFunctor`):
-`(A, α) ↦ (dCircToStar A, α)`. -/
+`(A, α) ↦ (circToStar A, α)`. -/
 def restrictStar : (fCircFrob D).C ⥤ (fStarFrob D).C :=
-  Model.comapFunctor (Φ := phiStar D) (B := bStar D) (divB := divStar D) (dCircToStar D)
-    (dCircToStar_isFSM D)
+  Model.comapFunctor (Φ := phiStar D) (B := bStar D) (divB := divStar D) (circToStar D)
+    (circToStar_isFSM D)
 
 /-! ### Abstract `F^⊚`, `F^⊛` and the arrow `⇢` -/
 
@@ -144,7 +172,7 @@ structure NFArrow (Fc : FCircCat D) (Fs : FStarCat D) where
   res : Fc.X.C ⥤ Fs.X.C
   /-- The defining condition: `base` and `res` are the models up to isomorphism. -/
   isArrow : ∃ (a : Fc.X.Iso (fCircFrob D)) (b : Fs.X.Iso (fStarFrob D)),
-    Nonempty (base ⋙ b.D.functor ≅ a.D.functor ⋙ dCircToStar D) ∧
+    Nonempty (base ⋙ b.D.functor ≅ a.D.functor ⋙ circToStar D) ∧
       Nonempty (res ⋙ b.C.functor ≅ a.C.functor ⋙ restrictStar D)
 
 variable (D) in
@@ -169,7 +197,7 @@ def NFGlobal.ofThetaData : NFGlobal D where
   Fcirc := ⟨fCircFrob D, ⟨FrobCat.Iso.refl _⟩⟩
   Fstar := ⟨fStarFrob D, ⟨FrobCat.Iso.refl _⟩⟩
   arrow :=
-    { base := dCircToStar D
+    { base := circToStar D
       res := restrictStar D
       isArrow := ⟨FrobCat.Iso.refl _, FrobCat.Iso.refl _, ⟨sqRefl _⟩, ⟨sqRefl _⟩⟩ }
 
@@ -269,5 +297,153 @@ theorem NFGlobal.Iso.toD_bijective (h : Cor53i D) (A B : NFGlobal D) :
     obtain ⟨x₁, rfl⟩ := hc.2 p₁
     obtain ⟨x₂, rfl⟩ := hs.2 p₂
     exact ⟨⟨x₁, x₂, hp⟩, rfl⟩
+
+/-! ### `‡D^⊛` is determined by `‡D^⊚` (IUT I, Example 5.1 (i)) -/
+
+section Functorial
+
+variable (D) in
+/-- Composites with `piCKuCmod` map open subgroups to open subgroups. -/
+lemma isOpen_map_comp_piCKuCmod (q : piCmod D →* piCmod D)
+    (hq : ∀ U : Subgroup (piCmod D), IsOpen (U : Set (piCmod D)) →
+      IsOpen (U.map q : Set (piCmod D)))
+    (U : Subgroup (PiCK D)) (hU : IsOpen (U : Set (PiCK D))) :
+    IsOpen (U.map (q.comp (piCKuCmod D).toMonoidHom) : Set (piCmod D)) := by
+  rw [← Subgroup.map_map]
+  exact hq _ (isOpen_map_piCKuCmod D U hU)
+
+variable (D) in
+/-- `circToStar ⋙ σ_* ≅ (σ ∘ piCKuCmod)_*`. -/
+def circToStarIso (σ : piCmod D ≃ₜ* piCmod D) :
+    circToStar D ⋙ OrbitObj.isoFunctor σ ≅
+      OrbitObj.mapFunctor ((σ : piCmod D →* piCmod D).comp (piCKuCmod D).toMonoidHom)
+        (isOpen_map_comp_piCKuCmod D _ (isOpen_map_of_continuousMulEquiv σ)) :=
+  (mapFunctorComp _ _ _ _ _).symm
+
+variable (D) in
+/-- **The model square of a conjugation**: if `piCKuCmod ∘ α = γ (piCKuCmod −) γ⁻¹`, then
+`circToStar ⋙ (conj γ)_* ≅ α_* ⋙ circToStar`. -/
+def circToStarConjSq (α : PiCK D ≃ₜ* PiCK D) (γ : piCmod D)
+    (h : ∀ x, piCKuCmod D (α x) = γ * piCKuCmod D x * γ⁻¹) :
+    circToStar D ⋙ OrbitObj.isoFunctor (conjCME γ) ≅ OrbitObj.isoFunctor α ⋙ circToStar D :=
+  circToStarIso D (conjCME γ) ≪≫
+    mapFunctorCongr ((piCKuCmod D).toMonoidHom.comp (α : PiCK D →* PiCK D)) _
+      (fun U hU => by
+        rw [← Subgroup.map_map]
+        exact isOpen_map_piCKuCmod D _ (isOpen_map_of_continuousMulEquiv α U hU)) _
+      (fun x => (h x).symm) ≪≫
+    mapFunctorComp _ _ _ _ _
+
+/-- `x (x⁻¹ e y) y⁻¹ = e` for classes of equivalences. -/
+lemma CatIsom.conj_cancel {C₁ C₂ M₁ M₂ : Type} [Category.{0} C₁] [Category.{0} C₂]
+    [Category.{0} M₁] [Category.{0} M₂] (x : CatIsom C₁ M₁) (y : CatIsom C₂ M₂)
+    (e : CatIsom C₁ C₂) : (x.trans ((x.symm.trans e).trans y)).trans y.symm = e := by
+  rw [CatIsom.trans_assoc, CatIsom.trans_assoc, CatIsom.trans_assoc, CatIsom.trans_symm,
+    CatIsom.trans_refl, ← CatIsom.trans_assoc, CatIsom.trans_symm, CatIsom.refl_trans]
+
+/-- **Every isomorphism `‡D^⊚ ≅ ‡D^⊚'` extends to `‡D^⊛ ≅ ‡D^⊛'` compatibly with the arrows**
+(IUT I, Example 5.1 (i): `†D^⊛` is constructed functorially from `†D^⊚`). Through the models,
+an automorphism `α` of `π₁(C̲_K)` is conjugation by some `γ ∈ π₁(C_{F_mod})`
+(`piCKu_aut_eq_conj`; inputs `hEl`, `hS`, `hDGC`, `hj`), and `conj γ` gives the extension. -/
+theorem NFGlobal.exists_starIso (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) {A B : NFGlobal D}
+    (a : CatIsom A.Fcirc.X.D B.Fcirc.X.D) :
+    ∃ b : CatIsom A.Fstar.X.D B.Fstar.X.D, ArrowCompat A.arrow.base B.arrow.base a b := by
+  obtain ⟨a₀, b₀, ⟨h₀⟩, -⟩ := A.arrow.isArrow
+  obtain ⟨a₁, b₁, ⟨h₁⟩, -⟩ := B.arrow.isArrow
+  obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
+  let ε : dCircModel D ≌ dCircModel D := (a₀.D.symm.trans e).trans a₁.D
+  obtain ⟨α, ⟨i⟩⟩ := (orbitEquivRecon_of_profinite : OrbitEquivRecon (PiCK D) (PiCK D)) ε
+  obtain ⟨γ, hγ, -⟩ := piCKu_aut_eq_conj D hEl hS hDGC hj α
+  let κ := OrbitObj.equivOfIso (conjCME γ)
+  let S₁ : CatCommSq A.arrow.base a₀.D.functor b₀.D.functor (circToStar D) := ⟨h₀⟩
+  let S₂ : CatCommSq (circToStar D) ε.functor κ.functor (circToStar D) :=
+    ⟨circToStarConjSq D α γ hγ ≪≫ Functor.isoWhiskerRight i.symm _⟩
+  let S₃ := CatCommSq.vInv B.arrow.base a₁.D b₁.D (circToStar D) ⟨h₁⟩
+  refine ⟨CatIsom.mk ((b₀.D.trans κ).trans b₁.D.symm), (a₀.D.trans ε).trans a₁.D.symm,
+    (b₀.D.trans κ).trans b₁.D.symm, ?_, rfl, ⟨(CatCommSq.vComp' S₁ (CatCommSq.vComp' S₂ S₃)).iso⟩⟩
+  exact CatIsom.conj_cancel (CatIsom.mk a₀.D) (CatIsom.mk a₁.D) (CatIsom.mk e)
+
+/-- **The extension `‡D^⊛ ≅ ‡D^⊛'` of an isomorphism `‡D^⊚ ≅ ‡D^⊚'` is unique** (IUT I,
+Example 5.1 (i)). Through the models, two extensions `σ`, `σ'` (automorphisms of
+`π₁(C_{F_mod})`, [Mzk2] Proposition 3.2 for profinite groups) satisfy
+`circToStar ⋙ σ_* ≅ circToStar ⋙ σ'_*`, so `σ' = r σ r⁻¹` on `π₁(C̲_K)` (rigidity,
+`conj_of_mapFunctor_iso`), hence everywhere since `π₁(C_{F_mod})` is slim (`isSlim_piCmod`,
+`eq_of_eqOn_open₄`). No named inputs. -/
+theorem NFGlobal.starIso_unique {A B : NFGlobal D} {a : CatIsom A.Fcirc.X.D B.Fcirc.X.D}
+    {b b' : CatIsom A.Fstar.X.D B.Fstar.X.D} (h : ArrowCompat A.arrow.base B.arrow.base a b)
+    (h' : ArrowCompat A.arrow.base B.arrow.base a b') : b = b' := by
+  obtain ⟨e₁, e₂, rfl, rfl, ⟨k⟩⟩ := h
+  obtain ⟨e₁', e₂', he, rfl, ⟨k'⟩⟩ := h'
+  obtain ⟨j⟩ := CatIsom.mk_eq_mk.1 he
+  obtain ⟨a₀, b₀, ⟨h₀⟩, -⟩ := A.arrow.isArrow
+  obtain ⟨a₁, b₁, ⟨h₁⟩, -⟩ := B.arrow.isArrow
+  let S₀ := CatCommSq.vInv A.arrow.base a₀.D b₀.D (circToStar D) ⟨h₀⟩
+  let S₁ : CatCommSq B.arrow.base a₁.D.functor b₁.D.functor (circToStar D) := ⟨h₁⟩
+  let T := CatCommSq.vComp' S₀ (CatCommSq.vComp' (⟨k⟩ : CatCommSq _ e₁.functor _ _) S₁)
+  let T' := CatCommSq.vComp' S₀ (CatCommSq.vComp' (⟨k'⟩ : CatCommSq _ e₁'.functor _ _) S₁)
+  let β : DStar D ≌ DStar D := (b₀.D.symm.trans e₂).trans b₁.D
+  let β' : DStar D ≌ DStar D := (b₀.D.symm.trans e₂').trans b₁.D
+  have hrec : OrbitEquivRecon (piCmod D) (piCmod D) := orbitEquivRecon_of_profinite
+  obtain ⟨σ, ⟨iσ⟩⟩ := hrec β
+  obtain ⟨σ', ⟨iσ'⟩⟩ := hrec β'
+  -- `circToStar ⋙ σ_* ≅ circToStar ⋙ β ≅ … ≅ circToStar ⋙ β' ≅ circToStar ⋙ σ'_*`
+  have η : circToStar D ⋙ OrbitObj.isoFunctor σ ≅ circToStar D ⋙ OrbitObj.isoFunctor σ' :=
+    Functor.isoWhiskerLeft _ iσ.symm ≪≫ T.iso ≪≫
+      Functor.isoWhiskerRight (Functor.isoWhiskerRight (Functor.isoWhiskerLeft _ j.symm) _) _ ≪≫
+      T'.iso.symm ≪≫ Functor.isoWhiskerLeft _ iσ'
+  obtain ⟨r, hr⟩ := conj_of_mapFunctor_iso _ _ _ _
+    ((circToStarIso D σ).symm ≪≫ η ≪≫ circToStarIso D σ')
+    (hasONSBasis_of_profinite) (isONSComplete_of_compact)
+    ((σ' : piCmod D →ₜ* piCmod D).comp (piCKuCmod D)).continuous
+  have hσ : ∀ m, σ' m = r * σ m * r⁻¹ := by
+    have := CurvesJacobian.Cusp.eq_of_eqOn_open₄ (isSlim_piCmod D)
+      (σ' : piCmod D →ₜ* piCmod D)
+      ((conjCME r : piCmod D →ₜ* piCmod D).comp (σ : piCmod D →ₜ* piCmod D))
+      (by
+        rw [show Set.range ⇑(σ' : piCmod D →ₜ* piCmod D) = Set.univ from
+          Set.range_eq_univ.2 fun y => ⟨σ'.symm y, σ'.apply_symm_apply y⟩]
+        exact isOpen_univ)
+      (U := (piCKuCmod D).toMonoidHom.range)
+      (by rw [MonoidHom.coe_range]; exact (isOpenEmbedding_piCKuCmod D).isOpen_range)
+      (by rintro _ ⟨x, rfl⟩; exact hr x)
+    exact this
+  have hβ : Nonempty (β.functor ≅ β'.functor) :=
+    ⟨iσ ≪≫ (OrbitObj.mapFunctorConjIso _ _ _ _ r hσ).symm ≪≫ iσ'.symm⟩
+  have hmk : CatIsom.mk β = CatIsom.mk β' := CatIsom.mk_eq_mk.2 hβ
+  have hc := (CatIsom.conj_bijective (CatIsom.mk b₀.D) (CatIsom.mk b₁.D)).1
+  apply hc
+  change (CatIsom.mk b₀.D).symm.trans ((CatIsom.mk e₂).trans (CatIsom.mk b₁.D)) =
+    (CatIsom.mk b₀.D).symm.trans ((CatIsom.mk e₂').trans (CatIsom.mk b₁.D))
+  rw [← CatIsom.trans_assoc, ← CatIsom.trans_assoc]
+  exact hmk
+
+/-- **IUT I, Corollary 5.3 (i) with Example 5.1 (i), for the global parts of NF-bridges**: the map
+`Isom((‡F^⊚ ⇢ ‡F^⊛), (‡F^⊚' ⇢ ‡F^⊛')) → Isom(‡D^⊚, ‡D^⊚')` is bijective. Inputs: `Cor53i D`
+(Corollary 5.3 (i) for the models, named IUT-internal debt) and `hEl`, `hS`, `hDGC`, `hj` (for
+the extension `exists_starIso`); the uniqueness of the extension (`starIso_unique`) needs none. -/
+theorem NFGlobal.Iso.toDcirc_bijective (hC : Cor53i D)
+    (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (A B : NFGlobal D) :
+    Function.Bijective (fun x : A.Iso B => x.Fcirc.toD) := by
+  have hb := NFGlobal.Iso.toD_bijective hC A B
+  constructor
+  · intro x y hxy
+    refine hb.1 (Subtype.ext (Prod.ext hxy ?_))
+    have hy : ArrowCompat A.arrow.base B.arrow.base x.Fcirc.toD y.Fstar.toD := by
+      have e : x.Fcirc.toD = y.Fcirc.toD := hxy
+      rw [e]
+      exact y.compat
+    exact NFGlobal.starIso_unique x.compat hy
+  · intro a
+    obtain ⟨b, hab⟩ := NFGlobal.exists_starIso hEl hS hDGC hj a
+    obtain ⟨x, hx⟩ := hb.2 ⟨(a, b), hab⟩
+    exact ⟨x, congrArg (fun p => p.1.1) hx⟩
+
+end Functorial
 
 end Iut.Multiradial.Theater

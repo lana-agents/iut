@@ -552,6 +552,7 @@ import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.HT
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
+import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.Pull

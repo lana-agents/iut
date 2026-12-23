@@ -376,8 +376,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     over `†D^⊛`), `fCircFrob D` (`F^⊛|D^⊚`, monoids pulled back along `dCircToStar`), `restrictStar`,
     `FCircCat`/`FStarCat`/`NFArrow`/`NFGlobal`, `NFGlobal.Iso`, `nonempty_iso` (no hypotheses) and
     `NFGlobal.Iso.toD_bijective` from the new IUT-internal debt `Cor53i` (Cor 5.3 (i) for the
-    models, §3.2). Not done: `ψ^NF` (needs `F^⊚|δ`, Ex 5.4 (iv)), the determination of the
-    `D^⊛`-iso by the `D^⊚`-iso (Ex 5.1 (i)), Cor 5.3 (i) itself.
+    models, §3.2). Ex 5.1 (i): every `D^⊚`-iso has a unique compatible `D^⊛`-iso
+    (`exists_starIso` from `hEl`, `hS`, `hDGC`, `hj`; `starIso_unique` unconditional, via the new
+    `Theater/MapRigid.lean`), so `NFGlobal.Iso.toDcirc_bijective`: `Isom(F^⊚ ⇢ F^⊛) ≅ Isom(D^⊚)`.
+    Not done: `ψ^NF` (needs `F^⊚|δ`, Ex 5.4 (iv)), Cor 5.3 (i) itself.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
