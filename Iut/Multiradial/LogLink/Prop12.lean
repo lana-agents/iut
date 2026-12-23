@@ -395,8 +395,8 @@ def logIterLink (P : FStrip D) (n : ℕ) : LogLinkHom (logIter P n) (logIter P (
   FStrip.Iso.refl _
 
 /-- **The `D`-prime-strip is the same at every level of the vertical line** (IUT III,
-Proposition 1.2 (i), iterated; the vertical coricity of `D` in Theorem 1.5 (i)): every level `logIter P n` has the
-`D`-prime-strip of `P`, on the nose. -/
+Proposition 1.2 (i), iterated; the vertical coricity of `D` in Theorem 1.5 (i)): every level
+`logIter P n` has the `D`-prime-strip of `P`, on the nose. -/
 theorem logIter_toD (P : FStrip D) : ∀ n, (logIter P n).toD = P.toD
   | 0 => rfl
   | n + 1 => (logLink_toD (logIter P n)).trans (logIter_toD P n)
