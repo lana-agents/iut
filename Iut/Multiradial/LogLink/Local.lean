@@ -404,7 +404,7 @@ theorem logLink_toD (P : FStrip D) : (logLink P).toD = P.toD := rfl
 /-- **The `D`-prime-strip isomorphism induced by a log-link** (IUT III, Proposition 1.2 (i)):
 a log-link `†F →log ‡F` induces an isomorphism `†D ≅ ‡D` of the associated `D`-prime-strips. -/
 def LogLinkHom.toD {P Q : FStrip D} (f : LogLinkHom P Q) : P.toD.Iso Q.toD :=
-  FStrip.isoToD f
+  FStrip.isoToD (P := logLink P) (Q := Q) f
 
 /-- **The Kummer isomorphism `log(†F)_v ≅ C_v`** at `v ∈ V^non`: `log(†F_v) ≅ log(C_v)` followed
 by `log_k`. -/
