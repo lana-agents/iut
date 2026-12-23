@@ -10,7 +10,7 @@ import Iut.Reconstruction.Cusp.CoverIsoDGC
 
 `Cusp/CoverIsoDGC.lean` proves Lemma G (`exists_ringIso_of_openSubgroup_iso`) for a hyperbolic
 curve over a number field `K`, from the existence half of the rel-isom-DGC over number fields.
-Its proof never uses that `K` is a number field except to know that the constant fields `k_i` of
+Its proof never uses that `K` is a number field except to know that the fields of constants `k_i` of
 the covers are number fields again (so that the number-field `hDGC` applies to them) and that
 `G_K` is slim. This file states the same results over any field `K` of characteristic `0` with
 slim `G_K` (`IsSlimGk K Ω`; e.g. a finite extension of `ℚ_p`, `isSlimGk_padic`), with the input
