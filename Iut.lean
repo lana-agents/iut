@@ -245,6 +245,7 @@ import Iut.EtaleTheta.ThetaCuspPoints
 import Iut.EtaleTheta.ThetaCuspTame
 import Iut.EtaleTheta.ThetaDelta
 import Iut.EtaleTheta.ThetaDivision
+import Iut.EtaleTheta.ThetaEvalPoints
 import Iut.EtaleTheta.ThetaIsogeny
 import Iut.EtaleTheta.ThetaKerTheta
 import Iut.EtaleTheta.ThetaLevel

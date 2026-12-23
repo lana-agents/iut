@@ -480,6 +480,13 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-B2** (after B1, H2) *Gaussian monoids and evaluation* (IUT II §2, Cor 3.5, 3.6, Prop 4.2, 4.4, Cor 4.5–4.8),
   including `Ψ_cns`. The values `q^{j²}` are *derived*, so `gaussGen` becomes a theorem. 2 k. **May need
   splitting** into evaluation points (§2) and the monoids (§3–4).
+  - *Status (WP-B2a, evaluation points and Gaussian values, branch `wp-b2a-gauss-eval`, 2026-12-23):
+    in progress.* `EtaleTheta/ThetaEvalPoints.lean`: the evaluation points `s^a·i` (IUT II
+    Cor. 2.4(ii)(c)), and `exists_thetaClassTemp_evalPoints`: MR14's tempered theta class of the
+    Tate curve `E_q` over `K` restricted to the decomposition group of the evaluation point
+    labelled `a` is the Kummer class of `s^{−a²}·Θ̈(i)` (IUT II Cor. 2.5(ii) + Rem. 2.5.1(i), for
+    this class; no new hypothesis beyond MR14's C1 `LevelsDominated`). Not the genuine `Π_v`
+    (WP-B0b, #55); instantiation at `envD` is a TODO after #55/#61.
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
