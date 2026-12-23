@@ -407,6 +407,33 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
+  - *Status (PR #54, branch `wp-l-loglinks`, based on WP-H2a / PR #52, 2026-12-23): first step done.
+    No hypotheses, no new debts.*
+    - **`logLink P` is built from `P`.** At `v ∈ V^non`, `log(†F)_v` is `log(C_v)` (the model Frobenioid of
+      `k∼^×`) rebuilt over the base `†D_v` of `†F_v` (`PrimeStrip/Rebase.lean`: `FrobCat.rebase`, the model
+      Frobenioid of `Φ ∘ E`, `B ∘ E` for an equivalence `E : †D_v ≌ D_v`), along the base part of the Kummer
+      identification `kummerIdNon : †F_v ≅ C_v`. At `v ∈ V^arc`, `log(†F)_v = (C_v, †D_v, κ_log)`
+      (`LogLink/ArcFrob.lean`), `κ_log` reading `O^▷(C_v) ≅ O^▷_ℂ` in `A_{†D_v}` through
+      `kummerIdArc : †D_v ≅ E_{Λ₀}`; `logArcIso` proves it is isomorphic to `F_v`.
+    - **Prop 1.2 (i)**: `logLink_toD` (`log(†F)` and `†F` have the same `D`-prime-strip, by `rfl`),
+      `LogLinkHom.toD`, `logLinkKummerNon_D` (the Kummer iso of `log(†F)_v` lies over that of `†F_v`).
+      **(vii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v` up to `Gal(ℂ/ℝ)`), together with
+      `logLink_prop12_vii_kummer`. (ii)–(vi), (viii), (ix) carry over unchanged from `Local.lean`,
+      `Prop12.lean`: they are field-level statements in `k∼`, which is the model's field.
+    - **#15 `AbsTopIIICor27` was not needed**: the field `A_{†D_v}` and its `Gal(ℂ/ℝ)`-indeterminacy are
+      already proved (MR10, `Ell.EllField`, `Ell.ellEquiv_trans_eq`).
+    - **Not done.**
+      - The Kummer identifications are *chosen* (a constituent records only that `†F_v ≅ C_v` exists). That
+        another choice gives `log(†F_v)` isomorphic over the identity of `†D_v` needs `KummerLift` for
+        `log(C_v)` (Cor 5.3 (ii)); not proved.
+      - The field `k∼` is not extracted from the monoid `O^▷(†C_v)` of the category `†C_v`; it is the model
+        field read through the Kummer identification. So the field-level statements, `logIterSet` and
+        `logColumnKv` still do not depend on `P`.
+      - Functoriality of `logLink` in isomorphisms `P ≅ Q` (a lift over the given `D`-strip isomorphism)
+        needs the same `KummerLift`; not done.
+      - The archimedean log map on the universal covering of the units of `A_{†D_v}` is only available
+        through readings `ψ` (`Complex.log ∘ kummerRead`).
+      - WP-H2b is not needed by this step.
 
 ### Stage 3
 - **WP-B2** (after B1, H2) *Gaussian monoids and evaluation* (IUT II §2, Cor 3.5, 3.6, Prop 4.2, 4.4, Cor 4.5–4.8),
