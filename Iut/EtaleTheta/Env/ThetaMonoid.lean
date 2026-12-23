@@ -53,13 +53,19 @@ applications `μ_N`), the subgroups `Π_Ÿ ⊆ Π_Y ⊆ Π_X`, the augmentation 
   "natural conjugation action by `Π_X`" of IUT II Prop. 3.1(i). It uses that conjugation maps
   coboundaries to coboundaries (`conjCoc_cobDD`) and changes restrictions of cocycles of `G` only by
   a coboundary (`conjCoc_resAug`).
+* **`map_thetaMonoid_le`**, **`map_thetaMonoid_le_of_cohomologous`**: a change of coefficients
+  `r : μ → μ'` compatible with the actions, with `r ∘ U ⊆ U'` and with the classes (`r ∘ η`
+  cohomologous to `η'`) maps `Ψ_env(η)` into `Ψ_env(η')`. In applications `r` is the reduction
+  `μ_{N'} ↠ μ_N`; these are the transition maps of the system over `N`.
 
 ## What is not done (honest scope)
 
 * **Finite level only.** IUT II works with `lim_J` over the open subgroups `J` and with the
   projective system over `N` (coefficients `Ẑ(1)`); at a finite level `N`, `η^N` is a coboundary
   (`μ = μ_N`), so the `ℕ`-grading of `Ψ_env` and the splittings up to torsion of Prop. 3.1(i) are
-  **not** available here. The system over `N` needs the compatible classes of WP-B0b.
+  **not** available here. Only the transition maps of the system over `N` are treated
+  (`map_thetaMonoid_le`); the limit is not formed, and the compatible system of genuine classes
+  is WP-B0b.
 * The inversion automorphisms `ι` (the index of `θ^ι_env`) and `∞Ψ_env` (exponents in `ℚ_{≥0}`)
   are not treated.
 * `U` is an input here; the genuine unit Kummer cocycles of `K_v` are defined in

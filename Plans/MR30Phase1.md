@@ -411,24 +411,31 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       Owner: WP-H2b or WP-Λ.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
-  - *Status (2026-12-23, branch `wp-b1-theta-monoids`, in progress):* `EtaleTheta/Env/ThetaMonoid.lean`
-    (generic, finite level `N`): the theta cocycles read off from datum (c) of a model environment
-    (`envThetaCocycles`; for `modelEnv … η` they are the class of `η`, `mem_envThetaCocycles_iff`), the
-    theta monoid `Ψ_env = U · θ^ℕ` as a monoid of cocycles (`thetaMonoid`, `mem_thetaMonoid_iff`), and its
-    independence of unit multiples of `η` (`thetaMonoid_mul_kummer`). `U` (unit Kummer cocycles) is an input
-    there. Not done: the system over `N` / `lim_J` (needed for the `ℕ`-grading and the splittings of IUT II
-    Prop. 3.1(i)), the inversion automorphisms `ι`, `∞Ψ_env`. Since the genuine theta class is not yet
-    constructed (WP-B0b), every statement at `envD` is for an input class `x`.
-    `Multiradial/MonoTheta/ThetaMonoid.lean` (genuine): `unitKummerV`, `constKummerV` (Kummer cocycles of
-    `O^×_{K_v}`, `O^▷_{K_v}` at level `N`, from `K_v ⊆ k̄ ⊆ Ω` only), `thetaMonoidV hv N x` (uses `envD hv N x`
-    only through its datum (c)), `mem_thetaMonoidV_iff` (`Ψ_env = U · x^ℕ` modulo coboundaries, `x` read on
-    `Π_Ÿ̲ ⊆ Π_v`), `thetaMonoidV_eq_of_cohomologous`. `EtaleTheta/Env/EtThThm16.lean`: debt #14 `EtThThm16` about
-    `thetaClassTemp`, and `tempThetaAutLift_of_etThThm16`, which reduces PR #40's `TempThetaAutLift` to #14 plus
-    `FISlim`. **Not done:** IUT II Prop 3.3, 3.4 (Frobenioid-theoretic theta monoids, the Kummer isomorphism; they
-    need the theta function on the genuine `tempFrobV`), IUT III Prop 2.1, and `TauLift` at `V^bad`, which does
-    not follow from these files (it needs the evaluation of the theta function on `tempFrobV`, [EtTh] Cor 2.8;
-    it stays an input, WP-H2b). `EtThThm16` concerns MR14's `X = E_q ∖ {O}`, not `X̲_v` of `D`. Transporting it to
-    `Π_v` needs WP-B0b's comparison.
+  - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
+    `EtaleTheta/Env/ThetaMonoid.lean` (generic, finite level `N`, model environment): the theta cocycles
+    read off from datum (c) (`envThetaCocycles`; for `modelEnv … η` they are the class of `η`,
+    `mem_envThetaCocycles_iff`), `Ψ_env = U · θ^ℕ` as a monoid of cocycles (`thetaMonoid`,
+    `mem_thetaMonoid_iff`), independence of unit multiples (`thetaMonoid_mul_kummer`), the conjugation action of
+    `Π_X` (`map_conjCoc_thetaMonoid`), and the transition maps for a change of coefficients `μ_{N'} ↠ μ_N`
+    (`map_thetaMonoid_le`, `…_of_cohomologous`). `U` is an input there.
+    `Multiradial/MonoTheta/ThetaMonoid.lean` (genuine, at `envD hv N x`): the unit/constant Kummer cocycles of
+    `O^×_{K_v}`, `O^▷_{K_v}` (`unitKummerV`, `constKummerV`; generic `kummerCocycleK`, `unitKummerGens` for any
+    field `k ⊆ k̄ ⊆ Ω`, evaluated at `K_v`), proved to be continuous `psiMu`-cocycles (`unitKummerV_le`) and
+    compatible with `μ_n ↠ μ_m` (`transition_kummerCocycleK`); `thetaMonoidV hv N x` (uses `envD hv N x` only
+    through datum (c)); `mem_thetaMonoidV_iff` (`Ψ_env = U · x^ℕ` modulo coboundaries);
+    `thetaMonoidV_eq_of_cohomologous`; `map_conjCoc_thetaMonoidV` (IUT II Prop 3.1(i) "natural conjugation
+    action by `Π_X`" at `envD`); `map_transition_thetaMonoidV` (`μ_n ↠ μ_m` maps `Ψ_env(envD n x)` into
+    `Ψ_env(envD m x')` when `x'` is the reduction of `x`, compatibility an input). All of these are finite-level
+    theorems about the model's datum (c), proved for every input class `x`: **the genuine theta class of `Π_v`
+    is not constructed (WP-B0b), so nothing here is yet about the étale theta function of `X̲_v`.**
+    `EtaleTheta/Env/EtThThm16.lean`: debt #14 `EtThThm16` about MR14's `thetaClassTemp` (for `X = E_q ∖ {O}`,
+    not `X̲_v` of `D`; transporting it to `Π_v` needs WP-B0b's comparison), and `tempThetaAutLift_of_etThThm16`
+    (PR #40's `TempThetaAutLift` ⇐ #14 + `FISlim`). **Not done:** the limit over `N` and `lim_J` (the
+    `ℕ`-grading and the splittings up to torsion of Prop 3.1(i)), `ι`, `∞Ψ_env`; Prop 3.1(ii) "naturally
+    isomorphic to `O^▷`" (not injective at a finite level); IUT II Prop 3.3, 3.4 (Frobenioid-theoretic theta
+    monoids, the Kummer isomorphism; they need the theta function on the genuine `tempFrobV`); IUT III Prop 2.1;
+    `TauLift` at `V^bad`, which does not follow from these files (it needs the evaluation of the theta function
+    on `tempFrobV`, [EtTh] Cor 2.8; it stays an input, WP-H2b).
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
   data (c).* **First** settle whether `Input` must include `n,∘D^⊚` (§1, (verify)); this must be done
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`

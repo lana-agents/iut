@@ -49,14 +49,18 @@ about `x`: nothing. The results below hold for every `x`.
 * `map_conjCoc_thetaMonoidV`: conjugation by `a ∈ Π_v` maps `Ψ_env(envD hv N x)` onto the theta
   monoid of the conjugated cocycle `a·x` (IUT II Prop. 3.1(i), "a natural conjugation action by
   `Π_X(M^Θ_*)`"), from the generic `map_conjCoc_thetaMonoid`.
+* `transition_kummerCocycleK`, `map_transition_thetaMonoidV`: the reductions `μ_n ↠ μ_m`
+  (`m ∣ n`) map Kummer cocycles to Kummer cocycles and `Ψ_env(envD hv n x)` into
+  `Ψ_env(envD hv m x')`, **provided** `x'` is the reduction of `x` (hypothesis `hx`, cocycle form).
+  These are transition maps of the system over `N`; the classes and their compatibility are inputs.
 
 ## Not done
 
-* Prop. 3.1(i) at the level of `lim_J` and of the system over `N` (the `ℕ`-grading, the splittings
-  up to torsion), `ι`, `∞Ψ`; Prop. 3.1(ii) "naturally isomorphic to `O^▷`" (at a finite level the
-  Kummer map of `O^▷` is not injective); Prop. 3.3, 3.4 (Frobenioid-theoretic theta monoids and the
-  Kummer isomorphism with `Ψ_env`; they need the genuine tempered Frobenioid with its theta
-  function, MR18/WP-H2); IUT III Prop. 2.1. These depend on WP-B0b's class.
+* Prop. 3.1(i) at the level of `lim_J` and of the limit over `N` (the `ℕ`-grading, the
+  splittings up to torsion), `ι`, `∞Ψ`; Prop. 3.1(ii) "naturally isomorphic to `O^▷`" (at a
+  finite level the Kummer map of `O^▷` is not injective); Prop. 3.3, 3.4 (Frobenioid-theoretic
+  theta monoids and the Kummer isomorphism with `Ψ_env`; they need the genuine tempered Frobenioid
+  with its theta function, MR18/WP-H2); IUT III Prop. 2.1. These depend on WP-B0b's class.
 * `TauLift` at `V^bad` (IUT I Ex. 3.2 (vi)(f)) does **not** follow from this file: it needs the
   theta function on the genuine `tempFrobV` and its evaluation ([EtTh] Cor. 2.8), see the plan.
 -/
