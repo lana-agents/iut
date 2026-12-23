@@ -397,6 +397,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
   - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
     and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
+  - *Status WP-H2c (PR, branch `wp-h2c-ht`, 2026-12-23): in progress.* First part: `Cor53i`
+    (rigidity of `F^⊛`, `F^⊚` over the identity, by a Kummer argument). Correction to the plan
+    above: `DivGen` with `π_c = id`, `π_n = 0` is **false** for these models (the archimedean
+    coordinates of `Φ^gp` are real, so no positive multiple of a general divisor is principal);
+    the divisor step is done instead through the effective cones and weak approximation at the
+    archimedean places.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
