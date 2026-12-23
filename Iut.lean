@@ -350,6 +350,7 @@ import Iut.Frobenioid.Tempered.EllGal
 import Iut.Frobenioid.Tempered.EllRad
 import Iut.Frobenioid.Tempered.EllTate
 import Iut.Frobenioid.Tempered.EllTateAn
+import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.EllTheta
 import Iut.Frobenioid.Tempered.EnvChoice
 import Iut.Frobenioid.Tempered.EnvTransport

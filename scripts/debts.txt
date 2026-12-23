@@ -13,8 +13,7 @@ hEl	48	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	83	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
-CuspDecompFix	15	MR18	CuspSet = geometric cusps
-ActCompat	26	MR18	generic action compatibility
+CuspDecompFix	31	MR18	CuspSet = geometric cusps (NOT a published statement; FALSE for arbitrary places W, see EllTateCusp.lean; for the Tate action equivalent to cuspDecomp i <= ker tateDeck; remaining input N(I^tp_W) <= Pi^tp_Ydd for W over the origin, no source in this form, possibly false at the zero of x - e)
 PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
 PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	14	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
@@ -258,3 +257,12 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
 TempSlimPiX	8	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form
+# P-CuspDecompFix-ActCompat (2026-12-23): `ActCompat` (26 lines) is discharged and its line removed: it is
+# a property of an action, a theorem for every action through GalDeck t / ExtGalDeck t R / Deck t
+# (actCompat_galDeck, actCompat_galDeckRad, actCompat_deck), every use supplies one of these proofs,
+# and at the genuine Pi_v (v in V^bad) it is PrimeStrip.actCompat_tempFrobV (a specialisation of
+# actCompat_galDeck). It remains a hypothesis only of the generic constructions radB/radDiv/radData.
+# `CuspDecompFix` rose from 15 to 31 by the new module Frobenioid/Tempered/EllTateCusp.lean (exact
+# reduction for the Tate action, `cuspDecompFix_tateGalDeck_iff`, and the counterexample at W i = top,
+# `not_cuspDecompFix_tateGalDeck_top`); no new consumer: it is still consumed only by cuspMap /
+# tatePrimeMap in EllTate.lean, which are unused downstream.

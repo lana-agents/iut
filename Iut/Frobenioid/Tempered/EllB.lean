@@ -28,11 +28,13 @@ with the divisor `rEllDiv` (`EllDiv.lean`) transported to `Φ^gp(G/H)` =
 * `[MulSemiringAction G R]`: the action of `G` on the radical layer (Galois and deck
   transformations; its extension from `Mero K` to the algebraic closure is not canonical);
 * `hact : ActCompat t s π R`: the two actions are compatible — `G` maps log-meromorphic radicals
-  to log-meromorphic radicals and transports divisors along `π`. This is a hypothesis on the
-  input data, to be discharged when the actions are constructed (T7c). For the deck action
-  `deckAction ρ` of `G` on the unramified layer `R = Mero K` it is a theorem
-  (`actCompat_deck`, from `ellDiv_scale`), and for the Galois × deck action as well
-  (`actCompat_galDeck`, `EllGal.lean`).
+  to log-meromorphic radicals and transports divisors along `π`. It is a hypothesis only of the
+  generic constructions of this file (an arbitrary `[MulSemiringAction G R]` need not satisfy
+  it). Every instance in the repository supplies a proof: for the deck action `deckAction ρ` on
+  `R = Mero K` (`actCompat_deck`, from `ellDiv_scale`), for the Galois × deck action through any
+  `γ : G →* GalDeck t` (`actCompat_galDeck`, `EllGal.lean`), on the radical layer through any
+  `γ : G →* ExtGalDeck t R` (`actCompat_galDeckRad`, `EllRad.lean`), and at the genuine `Π_v`,
+  `v ∈ V^bad` (`PrimeStrip.actCompat_tempFrobV`, a specialisation of `actCompat_galDeck`).
 
 ## Main definitions and results
 
@@ -67,8 +69,9 @@ variable {R} in
 def IsLogRad (y : R) : Prop :=
   ∀ α : Kˣ, (¬ ∃ k : ℤ, (α : K) ^ 2 = (t.q : K) ^ k) → Mero.rord y α = 0
 
-/-- **The compatibility of the actions of `G` on `R` and on `P = PrimeAct π`** (explicit input):
-`g` maps nonzero log-meromorphic radicals to such, and `div(g • y) = div(y) ∘ g⁻¹`. -/
+/-- **The compatibility of the actions of `G` on `R` and on `P = PrimeAct π`** (a property of the
+input actions; a theorem for every action through `GalDeck t` or `ExtGalDeck t R`, see the module
+docstring): `g` maps nonzero log-meromorphic radicals to such, and `div(g • y) = div(y) ∘ g⁻¹`. -/
 def ActCompat : Prop :=
   ∀ (g : G) (y : R), y ≠ 0 → Mero.IsRad K y → IsLogRad t y →
     Mero.IsRad K (g • y) ∧ IsLogRad t (g • y) ∧
