@@ -39,10 +39,12 @@ with `D₁.H ≤ D₂.H` and `D₁.H_L ≤ D₂.H_L` (for the model orbicurves: 
   over `G_k` (`piToGk_coverPiMap`); `coverDeltaMap : Δ_X̲ → Δ_X`.
 * `coverThetaSub`: **`l·Δ_Θ = [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ Δ_X^Θ`**, `Δ_X̲^Θ` the image of `Δ_X̲` in `Δ_X^Θ`.
 * `coverThetaSubTemp`, `coverDeltaThetaSubTemp`, `coverThetaKernelTemp`: the preimages in
-  `Π^tp_X̲` of `l·Δ_Θ`, of `Δ_Θ` and of `Ker(Δ_X ↠ Δ_X^Θ)` (through `Π^tp_X̲ → Π_X̲ → Π_X`). Which
-  cyclotome is the right one depends on the class: `l·Δ_Θ` for the `l`-th root of the theta
-  class on a cover of type `(1, (ℤ/lℤ)^Θ)` ([EtTh] §2), `Δ_Θ` for the theta class of `X` itself
-  restricted to a cover through which `Ÿ → X` factors (the case `l = 1`).
+  `Π^tp_X̲` of `l·Δ_Θ`, of `Δ_Θ` and of `Ker(Δ_X ↠ Δ_X^Θ)` (through `Π^tp_X̲ → Π_X̲ → Π_X`). With
+  the ambient group `Π^tp_X̲`, the cyclotome seen by the cyclotomic rigidity algorithm
+  (commutators of `Δ_X̲`) is `l·Δ_Θ`, whatever the class: the `l`-th root of the theta class
+  ([EtTh] §2) or the theta class of `X` itself restricted to a cover through which `Ÿ → X`
+  factors (then the pairing is `l` times an isomorphism). `Δ_Θ` (the case `l = 1`) is the
+  cyclotome only for the ambient group `Π_X`.
 
 ## Main results
 
@@ -146,9 +148,10 @@ def coverThetaSubTemp : Subgroup (TempPi D₁ O V hV) :=
     ((coverPiMap hH hHL).comp (tempToPi D₁ O V hV))
 
 /-- **`Π^tp_X̲|_{Δ_Θ}`**: the elements of `Π^tp_X̲` whose image in `Π_X` lies in `Δ_X` and maps
-into `Δ_Θ ⊆ Δ_X^Θ` (`thetaSubD`, the cyclotome of the base). For a cover through which the
-`ℤ`-covering `Y → X` factors, `Π^tp_Ÿ ⊆ Π^tp_X̲`, and this is the input `Π|_{Δ_Θ}` of [EtTh]
-Cor. 2.19(i) for the theta class of `X` itself (the case `l = 1`). -/
+into `Δ_Θ ⊆ Δ_X^Θ` (`thetaSubD`, the cyclotome of the base). **Not** an input of the cyclotomic
+rigidity algorithm on `Π^tp_X̲` unless `l = 1`: commutators of `Δ_X̲` only reach `l·Δ_Θ`
+(`coverThetaSubTemp`), while e.g. a cusp-inertia generator lies here and maps to a generator of
+`Δ_Θ`. -/
 def coverDeltaThetaSubTemp : Subgroup (TempPi D₁ O V hV) :=
   (((thetaSubD D₂).comap (toDeltaTheta D₂)).map (deltaPi D₂).subtype).comap
     ((coverPiMap hH hHL).comp (tempToPi D₁ O V hV))
