@@ -10,7 +10,7 @@ import Iut.EtaleTheta.Env.Model
 
 This file states, at the level of environments, the normalisation condition of [EtTh], Thm. 1.10
 (restriction of the theta class to the decomposition group of an evaluation point), towards
-constant multiple rigidity ([EtTh], Cor. 2.19(iii)).
+scalar multiple rigidity ([EtTh], Cor. 2.19(iii)).
 
 Let `M` be a mono-theta environment. To speak of normalisation we need three further data
 that are **not** part of `M` (see "Not done" below):

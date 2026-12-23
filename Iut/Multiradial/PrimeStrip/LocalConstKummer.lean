@@ -7,7 +7,7 @@ import Iut.Multiradial.PrimeStrip.LocalNFConstKummer
 import Iut.Reconstruction.Thm19.ConstStageKummer
 
 /-!
-# The local NF-stage debt from the constant stages (MR9 wave 9)
+# The local NF-stage debt from the base-change stages (MR9 wave 9)
 
 `LocalNFConstKummer` (`LocalNFConstKummer.lean`, wave 8) asks, for every `Δ`-preserving,
 NF-point permuting automorphism `αX` of the Galois model of `(E₀ ∖ {O})_k` (`k/ℚ_p` finite), for a
@@ -16,14 +16,14 @@ map `H` of the **whole** colimit `lim→_V H¹(Π_V, Ẑ(1))` intertwining the s
 algebraic numbers. Locally the stages `V` that remove non-NF points carry no Belyi
 cuspidalisation ([AbsTopII] Cor 3.8 only lifts to opens defined over a number field), so the
 `H` part of that debt was not reachable by the lift data of the global chain. The proof of the
-conjugation property only uses `H` at the constant stages `U_K` (`Thm19/ConstStageKummer.lean`):
+conjugation property only uses `H` at the base-change stages `U_K` (`Thm19/ConstStageKummer.lean`):
 
 * **`LocalConstKummer p k E₀`** (new named debt): the same premise; the conclusion asks only
-  for a family `H_K` of maps of the constant stages with the stage-conjugation property there
+  for a family `H_K` of maps of the base-change stages with the stage-conjugation property there
   (`ConstStageConjEquivariant`) and `σ` with `κ(σ c) = H_K (κ_K(c))` for the algebraic
   numbers `c ∈ K^×` (`KummerConstCompatConst`).
 * **`localConstKummer_of_localNFConstKummer`** (proved): `LocalNFConstKummer → LocalConstKummer`
-  (restriction to the constant stages), i.e. the new debt is **formally weaker**.
+  (restriction to the base-change stages), i.e. the new debt is **formally weaker**.
 * **`localNFStageConj_of_localConstKummer`** (proved): the new debt still implies the local
   NF-stage debt (`exists_qbarConj_of_kummerConstCompatConst`).
 * **`localConstKummer_of_constStageMap`** (proved): the `H` part is no longer an input. For the
@@ -35,8 +35,8 @@ conjugation property only uses `H` at the constant stages `U_K` (`Thm19/ConstSta
   `localConstKummerAt_of_localNFConstKummerAt`.
 
 **Honest scope.** What remains in `LocalConstKummer` is the `σ` part: an automorphism of
-`\bar{ℚ}` compatible, on the Kummer classes of the algebraic numbers at the constant stages,
-with a family of constant-stage maps (for instance the canonical one). This is the content of
+`\bar{ℚ}` compatible, on the Kummer classes of the algebraic numbers at the base-change stages,
+with a family of base-change-stage maps (for instance the canonical one). This is the content of
 the local `RecTripleIso` chain restricted to the constants ([AbsTopIII] Thm 1.9 (e) for the NF
 constants); it did not shrink. Nothing is discharged.
 -/
@@ -55,10 +55,10 @@ namespace PrimeStrip
 
 section Generic
 
-/-- **The local NF-stage chain on the constant stages (named debt)**: for every automorphism
+/-- **The local NF-stage chain on the base-change stages (named debt)**: for every automorphism
 `αX` of the Galois model of `(E₀ ∖ {O})_k` (`k/ℚ_p` finite, `E₀` over a number field `K₀ ⊆ k`)
 preserving the geometric subgroup and permuting the NF-points (the premise of the local NF-stage
-debt), there are maps `H_K` of the constant stages `U_K` (`K / k` finite) into
+debt), there are maps `H_K` of the base-change stages `U_K` (`K / k` finite) into
 `lim→_V H¹(Π_V, Ẑ(1))` intertwining the stage conjugations along `αX` there, and an automorphism
 `σ` of `\bar{ℚ}` with `κ(σ c) = H_K (κ_K(c))` for the algebraic numbers `c ∈ K^×` (NF-model
 `\bar{ℚ}(x, y)`, `nfModelEMap`). Formally weaker than the wave 8 debt (it only restricts its
@@ -91,7 +91,7 @@ variable (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [Algebra ℚ
   [FiniteDimensional ℚ_[p] k] {K₀ : Type} [Field K₀] [NumberField K₀] [Algebra K₀ k]
   (E₀ : WeierstrassCurve K₀) [E₀.IsElliptic]
 
-/-- **The new debt is formally weaker than the wave 8 debt**: restrict `H` to the constant
+/-- **The new debt is formally weaker than the wave 8 debt**: restrict `H` to the base-change
 stages (`constStageConjEquivariant_restrictConst`, `kummerConstCompatConst_restrictConst`). -/
 theorem localConstKummer_of_localNFConstKummer (h : LocalNFConstKummer p k E₀) :
     LocalConstKummer p k E₀ := by
@@ -101,7 +101,7 @@ theorem localConstKummer_of_localNFConstKummer (h : LocalNFConstKummer p k E₀)
   exact ⟨restrictConst H, σ, constStageConjEquivariant_restrictConst hH,
     kummerConstCompatConst_restrictConst _ H σ hσ⟩
 
-/-- **The local NF-stage debt from the constant stages**: the Galois equivariance on `\bar{ℚ}`
+/-- **The local NF-stage debt from the base-change stages**: the Galois equivariance on `\bar{ℚ}`
 and the conjugation property follow (`exists_qbarConj_of_kummerConstCompatConst`; `k/ℚ_p` finite
 is torally Kummer-faithful). -/
 theorem localNFStageConj_of_localConstKummer (h : LocalConstKummer p k E₀) :
@@ -170,7 +170,7 @@ abbrev LocalConstKummerAt : Prop :=
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic statement with `K_v`, `E_K` unfolds the completion `K_v`
-/-- **The debt of the local NF-stage chain at `v` from the constant stages at `v`.** -/
+/-- **The debt of the local NF-stage chain at `v` from the base-change stages at `v`.** -/
 theorem localNFStageConjAt_of_localConstKummerAt (h : LocalConstKummerAt D v) :
     LocalNFStageConjAt D v := by
   letI := padicAlg D v

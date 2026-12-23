@@ -8,7 +8,7 @@ import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.ThetaValues
 
 /-!
-# Normalised constant multiples at a fixed evaluation splitting
+# Normalised scalar multiples at a fixed evaluation splitting
 (MR23, step 3; **not** [EtTh], Cor. 2.19(iii))
 
 The third step of MR23 (`Iut/Multiradial/ROADMAP.md` §6.4), after `MonoTheta/Env.lean` and
@@ -25,7 +25,7 @@ Frobenius-like environments `envD`, `envF` of `MonoTheta/Env.lean`.
 * `isNormalizedEnv_envD_iff`: for the étale-like environment `envD η` and the evaluation
   splitting `s^alg(x(G_K))` of an evaluation section `x`, normalisation is `IsNormalizedAt`
   (`Rigidity.lean`: `x^*η` is cohomologous to an element of `Kμ`).
-* **`isNormalizedEnv_envD_mul_kummer_iff`** (normalised constant multiples of `envD` with the
+* **`isNormalizedEnv_envD_mul_kummer_iff`** (normalised scalar multiples of `envD` with the
   evaluation splitting fixed; not Cor. 2.19(iii)): if `envD η` is normalised at `E = s^alg(x(G_K))`
   (`hn`), then the `K^×`-multiple `envD (η·(κ∘aug))` (isomorphic to `envD η` by
   `Env.kummerIso`) is normalised at
@@ -106,7 +106,7 @@ theorem isNormalizedEnv_envD_iff {η : PYdd → μ} (hη : IsCocycle (actDD aug 
   isNormalizedEnv_modelEnv_iff aug ψ hle Kum hψ hKum hx hxs Kμ hη
 
 include hxs in
-/-- **Normalised constant multiples for `envD` at a fixed evaluation splitting** (not
+/-- **Normalised scalar multiples for `envD` at a fixed evaluation splitting** (not
 [EtTh], Cor. 2.19(iii)): if the theta datum of `envD η` is normalised at the evaluation
 splitting `E = s^alg(x(G_K))` (hypothesis `hn`), then for a Kummer cocycle `κ ∈ Kum` the theta
 datum of the `K^×`-multiple `envD (η·(κ∘aug))` (isomorphic to `envD η`, `Env.kummerIso`) is
@@ -254,7 +254,7 @@ theorem isNormalizedAt_mul_kummer_rootOfUnity (m : ℕ) {ζ : Kˣ} (hζ : (ζ : 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 include hxs hEvalKummer in
 /-- **Characterisation of the normalised multiples under `hEvalKummer`** (coset algebra; not
-constant multiple rigidity): under `hEvalKummer`, `η·kum(c)` is normalised at `x`
+scalar multiple rigidity): under `hEvalKummer`, `η·kum(c)` is normalised at `x`
 with respect to `kum(μ_m)` iff `kum(c·Θ̈(i))` is cohomologous to an element of `kum(μ_m)`. -/
 theorem isNormalizedAt_mul_kummer_iff_of_evalKummer (m : ℕ) (c : Kˣ) :
     IsNormalizedAt ψ x hx ((rootsOfUnity m K).map kum) (fun g => η g * kum c (aug g)) ↔
