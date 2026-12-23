@@ -63,8 +63,8 @@ holds by construction. Here:
   (`π₁(C_{F_mod})` is slim, `autStarHom_injective`). Surjectivity is `Theater.exists_normCK_eq`,
   i.e. the named Phase I inputs `hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS`
   (derived from `hDGC`, plan §3.1 row 4) and the condition `hj` on `D`.
-  `prStar : Aut(Π) → Gal(F̄/F_mod)` is the composite with `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It defines the action of `π₁(†D^⊛)` on
-  `Ẑ(1) = lim μ_n(F̄)`.
+  `prStar : Aut(Π) → Gal(F̄/F_mod)` is the composite with `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It
+  defines the action of `π₁(†D^⊛)` on `Ẑ(1) = lim μ_n(F̄)`.
 * **Not reconstructed (not done):** the cyclotome. The paper uses `μ^Θ_Ẑ(π₁(†D^⊚))` of [AbsTopIII]
   Thm 1.9 (b). Here the coefficients are the model `Ẑ(1)` of `F̄`, with the action through `prStar`
   (model data). The group-theoretic cyclotome `M_X = Hom(H²(Δ_X, Ẑ), Ẑ)` exists generically in
@@ -145,8 +145,8 @@ def autCongr {P' : Type} [Group P'] [TopologicalSpace P'] (φ : P ≃ₜ* P') :
   left_inv β := Subtype.ext (MulEquiv.ext fun x => by simp)
   right_inv β := Subtype.ext (MulEquiv.ext fun x => by simp)
   map_mul' β γ := Subtype.ext (MulEquiv.ext fun x => by
-    change φ ((β.1 : P ≃* P) ((γ.1 : P ≃* P) x)) =
-      φ ((β.1 : P ≃* P) (φ.symm (φ ((γ.1 : P ≃* P) (φ.symm (φ x))))))
+    change φ ((β.1 : P ≃* P) ((γ.1 : P ≃* P) (φ.symm x))) =
+      φ ((β.1 : P ≃* P) (φ.symm (φ ((γ.1 : P ≃* P) (φ.symm x)))))
     simp)
 
 /-- **For an automorphism `σ` of `Π`, `Aut(σ)` is conjugation by `σ ∈ Aut(Π)`** — the extension of
@@ -258,14 +258,14 @@ l.1854–1863: "one can reconstruct [...] the topological group `Π`, up to inne
 category-theoretically from [...] `B^temp(Π)⁰`"). -/
 def sigmaOfIds {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
     (a : A ⟶ B) : PiCK D ≃ₜ* PiCK D :=
-  (orbitEquivRecon_profinite (PiCK D) (PiCK D)
+  (orbitEquivRecon_profinite D.orb.CKu.genuinePi1 D.orb.CKu.genuinePi1
     ((eA.symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans eB)).choose
 
 lemma sigmaOfIds_spec {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
     (a : A ⟶ B) :
     Nonempty (((eA.symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans eB).functor ≅
       OrbitObj.isoFunctor (sigmaOfIds eA eB a)) :=
-  (orbitEquivRecon_profinite (PiCK D) (PiCK D)
+  (orbitEquivRecon_profinite D.orb.CKu.genuinePi1 D.orb.CKu.genuinePi1
     ((eA.symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans eB)).choose_spec
 
 /-- **The automorphism `σ_a` of `π₁(C̲_K)` induced by an isomorphism `a : A ⟶ B` of `D^⊚`s**,
@@ -369,9 +369,8 @@ def MmodStarFunctor : DCircCat D ⥤ Type where
 `φ : Aut(π₁(C̲_K)) → π₁(C_{F_mod})` over `Gal(F̄/F_mod)` (`pr = π ∘ φ`). -/
 def resStar (φ : AutStar (PiCK D) →* piCmod D) (hφ : ∀ β, piCmodPr D (φ β) = pr β) :
     HMod D →* HStar pr :=
-  ContH1.map φ continuous_of_discreteTopology (MonoidHom.id _) continuous_id fun β m => by
-    change piCmodPr D (φ β) • m = pr β • m
-    rw [hφ]
+  ContH1.map φ continuous_of_discreteTopology (MonoidHom.id _) continuous_id fun β m =>
+    congrArg (fun g : GalG (Fmod D) D.Fbar => g • (show ZHatOne (Fmod D) D.Fbar from m)) (hφ β)
 
 /-- **The restriction maps the Kummer classes of WP-C2 to those of this file.** -/
 theorem resStar_kummerMod (φ : AutStar (PiCK D) →* piCmod D)
@@ -381,6 +380,12 @@ theorem resStar_kummerMod (φ : AutStar (PiCK D) →* piCmod D)
   change resStar pr φ hφ (infl (continuous_piCmodPr D) (kummerZHat (Fmod D) D.Fbar f)) =
     infl (pr := pr) continuous_of_discreteTopology (kummerZHat (Fmod D) D.Fbar f)
   rw [← hc]
+  simp only [resStar, infl, ContH1.map_mk]
+  congr 1
+  apply Subtype.ext
+  funext β
+  simp only [ContH1.cocyclesMap_apply]
+  rw [hφ]
   rfl
 
 end Transport
