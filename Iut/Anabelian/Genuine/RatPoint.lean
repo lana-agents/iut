@@ -8,6 +8,7 @@ import CurvesJacobian.Kummer.JacobianPi1
 import CurvesJacobian.LocAn.SectionBridgePlace
 import EllipticCurves.FunctionField.MulByNPullback
 import EllipticCurves.FunctionField.PlaceAtInfinity
+import EllipticCurves.FunctionField.ValuationAtInfinity
 import TemperedFundamentalGroups.Tempered.GaloisSurjective
 
 /-!
@@ -49,7 +50,7 @@ namespace Iut.Anabelian.Genuine
 universe u
 
 open WeierstrassCurve Polynomial AffOrbicurve Pi1.Orbifold IsLocalRing CurvesJacobian.Kummer
-  KummerTheory.Curve WeierstrassCurve.Affine
+  KummerTheory.Curve WeierstrassCurve.Affine CurvesJacobian.LocAn.SectionBridge
 
 noncomputable section
 
@@ -70,10 +71,13 @@ lemma exists_some_eq_Qpt (ℓ : ℕ) :
     ∃ (x y : Ω E) (h : (E⁄(Ω E)).toAffine.Nonsingular x y), Qpt E ℓ = .some x y h := by
   have hG := effLevel_nsmul_Qpt E ℓ
   rcases hQ : Qpt E ℓ with _ | ⟨x, y, h⟩
-  · rw [hQ, smul_zero] at hG
-    exact absurd hG.symm (by simp [genericPoint])
+  · rw [hQ] at hG
+    have h0 : genericPoint E = 0 := hG.symm.trans (by exact nsmul_zero _)
+    rw [genericPoint] at h0
+    cases h0
   · exact ⟨x, y, h, rfl⟩
 
+omit [CharZero k] in
 /-- **The generic `x` lies in `k(x_Q, y_Q)`** for any `n`-division point `(x_Q, y_Q)` of the generic
 point: `n • Q = G` is computed in `E(k(x_Q, y_Q))`. -/
 lemma xG_mem_adjoin {n : ℕ} {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y)
@@ -84,16 +88,19 @@ lemma xG_mem_adjoin {n : ℕ} {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingula
   have hy : y ∈ L := IntermediateField.subset_adjoin k _ (by simp)
   have hinj : Function.Injective (L.val) := L.val.injective
   have h' : (E⁄L).toAffine.Nonsingular (⟨x, hx⟩ : L) ⟨y, hy⟩ :=
-    (E.baseChange_nonsingular (f := L.val) hinj _ _).mp h
+    (Affine.baseChange_nonsingular (W := E) (f := L.val) hinj ⟨x, hx⟩ ⟨y, hy⟩).mp h
   have hmap : Affine.Point.map (W' := E) L.val (n • Affine.Point.some _ _ h') = genericPoint E := by
     rw [map_nsmul, ← hn]
     rfl
   rcases hQ' : n • Affine.Point.some _ _ h' with _ | ⟨x', y', h''⟩
   · rw [hQ'] at hmap
-    exact absurd hmap (by simp [genericPoint, Affine.Point.map_zero])
+    change (0 : Pt E) = _ at hmap
+    rw [genericPoint] at hmap
+    cases hmap
   · rw [hQ', Affine.Point.map_some] at hmap
     simp only [genericPoint, Affine.Point.some.injEq] at hmap
-    rw [xG, ← hmap.1]
+    change xG E ∈ L
+    rw [← hmap.1]
     exact x'.2
 
 /-! ### `F_X ⊆ k(x_Q, y_Q)` -/
@@ -114,13 +121,15 @@ lemma mem_adjoin_of_mem_F (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : B
     have hσ : galEquiv E σ ∈ (galoisData E ℓ M pm).H :=
       (mem_galoisData_H E (σ : Gal E)).mpr (QField_fixing_le E ℓ M pm σ.2)
     have := a.2 ⟨galEquiv E σ, hσ⟩
-    simpa using this
-  have hle : QField E ℓ ≤ L.extendScalars hPL := by
+    change (galEquiv E σ) (a : Ω E) = a at this
+    change (σ : Gal E) (a : Ω E) = a
+    rwa [galEquiv_apply] at this
+  have hle : QField E ℓ ≤ IntermediateField.extendScalars hPL := by
     refine IntermediateField.adjoin_le_iff.mpr ?_
     rintro z (rfl | rfl)
     · rw [hQ]
       exact IntermediateField.subset_adjoin k _ (by simp [ptX])
-    · rw [Set.mem_singleton_iff.mp ‹_›, hQ]
+    · rw [hQ]
       exact IntermediateField.subset_adjoin k _ (by simp [ptY])
   exact hle hQF
 
@@ -130,25 +139,36 @@ section PtHom
 
 variable {E} {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y)
 
+omit [CharZero k] [E.IsElliptic] in
+include h in
+lemma ptEq : (E.toAffine.polynomial).eval₂ (eval₂RingHom (algebraMap k (Ω E)) x) y = 0 := by
+  rw [eval₂_eval₂RingHom_apply, ← map_polynomial]
+  exact h.1
+
+/-- The ring homomorphism `k[E] → Ω` sending the generic point to `(x, y)`. -/
+def ptRingHom : E.toAffine.CoordinateRing →+* Ω E :=
+  AdjoinRoot.lift (eval₂RingHom (algebraMap k (Ω E)) x) y (ptEq h)
+
 /-- The coordinate ring `k[E] → Ω` sending the generic point to `(x, y)`. -/
 def ptCoordHom : E.toAffine.CoordinateRing →ₐ[k] Ω E :=
-  { AdjoinRoot.lift (eval₂RingHom (algebraMap k (Ω E)) x) y
-      (by rw [eval₂_eval₂RingHom_apply, ← map_polynomial]; exact h.1) with
+  { ptRingHom h with
     commutes' := fun c => by
       have h1 : (algebraMap k E.toAffine.CoordinateRing c) =
           AdjoinRoot.of E.toAffine.polynomial (C c) := by
         rw [IsScalarTower.algebraMap_apply k k[X] E.toAffine.CoordinateRing,
           AdjoinRoot.algebraMap_eq, ← Polynomial.C_eq_algebraMap]
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe, h1, AdjoinRoot.lift_of, coe_eval₂RingHom, eval₂_C] }
+        MonoidHom.coe_coe, h1, ptRingHom, AdjoinRoot.lift_of, coe_eval₂RingHom, eval₂_C] }
 
+omit [CharZero k] [E.IsElliptic] in
 lemma ptCoordHom_X : ptCoordHom h (AdjoinRoot.of E.toAffine.polynomial Polynomial.X) = x := by
-  change AdjoinRoot.lift _ _ _ _ = _
-  rw [AdjoinRoot.lift_of, coe_eval₂RingHom, eval₂_X]
+  change ptRingHom h _ = _
+  rw [ptRingHom, AdjoinRoot.lift_of, coe_eval₂RingHom, eval₂_X]
 
+omit [CharZero k] [E.IsElliptic] in
 lemma ptCoordHom_root : ptCoordHom h (AdjoinRoot.root E.toAffine.polynomial) = y := by
-  change AdjoinRoot.lift _ _ _ _ = _
-  rw [AdjoinRoot.lift_root]
+  change ptRingHom h _ = _
+  rw [ptRingHom, AdjoinRoot.lift_root]
 
 /-- **Dominance**: `k[E] → Ω` at `(x, y)` is injective if `x ∈ k(x_Q, y_Q)` forces nothing
 algebraic, i.e. as soon as the generic `x` lies in `k(x, y)`: otherwise its kernel is maximal
@@ -171,7 +191,7 @@ lemma ptCoordHom_injective (hG : xG E ∈ IntermediateField.adjoin k ({x, y} : S
     IntermediateField.isAlgebraic_adjoin (by
       rintro z (rfl | rfl)
       · exact hxa.isIntegral
-      · rw [Set.mem_singleton_iff.mp ‹_›]; exact hya.isIntegral)
+      · exact hya.isIntegral)
   have := (Algebra.IsAlgebraic.isAlgebraic (R := k)
     (⟨xG E, hG⟩ : IntermediateField.adjoin k ({x, y} : Set (Ω E))))
   exact transcendental_xG E ((isAlgebraic_algHom_iff
@@ -199,12 +219,17 @@ lemma adjoin_le_fieldRange :
   refine IntermediateField.adjoin_le_iff.mpr ?_
   rintro z (rfl | rfl)
   · exact ⟨_, (ptHom_algebraMap h hG _).trans (ptCoordHom_X h)⟩
-  · rw [Set.mem_singleton_iff.mp ‹_›]
-    exact ⟨_, (ptHom_algebraMap h hG _).trans (ptCoordHom_root h)⟩
+  · exact ⟨_, (ptHom_algebraMap h hG _).trans (ptCoordHom_root h)⟩
 
 end PtHom
 
 /-! ### The rational point -/
+
+omit [CharZero k] [E.IsElliptic] in
+lemma valuation_lt_one_iff_inv_notMem' (W : ValuationSubring (Ω E)) {z : Ω E} (hz : z ≠ 0) :
+    W.valuation z < 1 ↔ z⁻¹ ∉ W := by
+  rw [← ValuationSubring.valuation_le_one_iff, map_inv₀,
+    inv_le_one₀ ((Valuation.pos_iff _).mpr hz), not_le]
 
 section Place
 
@@ -213,39 +238,40 @@ variable {E} {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y)
 
 /-- **Places over the origin at `(x, y)` exist**: a Chevalley extension to `Ω` of the place at
 infinity of `k(E)` along `ptHom`. -/
-lemma exists_place_ptHom : ∃ A : ValuationSubring (Ω E),
-    A.comap (ptHom h hG : E.toAffine.FunctionField →+* Ω E) =
+lemma exists_place_ptHom : ∃ W : ValuationSubring (Ω E),
+    W.comap (ptHom h hG : E.toAffine.FunctionField →+* Ω E) =
       ordInftyValuationSubring E.toAffine := by
   letI : Algebra E.toAffine.FunctionField (Ω E) :=
     (ptHom h hG : E.toAffine.FunctionField →+* Ω E).toAlgebra
   exact ValuationSubring.exists_comap_eq (ordInftyValuationSubring E.toAffine) (L := Ω E)
 
-variable {A : ValuationSubring (Ω E)}
-  (hA : A.comap (ptHom h hG : E.toAffine.FunctionField →+* Ω E) =
+variable {W : ValuationSubring (Ω E)}
+  (hA : W.comap (ptHom h hG : E.toAffine.FunctionField →+* Ω E) =
     ordInftyValuationSubring E.toAffine)
 
 include hA in
-lemma hk_place (c : k) : algebraMap k (Ω E) c ∈ A := by
+lemma hk_place (c : k) : algebraMap k (Ω E) c ∈ W := by
   have h1 : algebraMap k E.toAffine.FunctionField c ∈
-      A.comap (ptHom h hG : E.toAffine.FunctionField →+* Ω E) :=
+      W.comap (ptHom h hG : E.toAffine.FunctionField →+* Ω E) :=
     hA ▸ algebraMap_mem_ordInftyValuationSubring c
   rw [ValuationSubring.mem_comap] at h1
   simpa using h1
 
 /-- **Residues at a place over the origin are rational** on the image of `ptHom`. -/
-lemma hrat_place (b : Ω E) (hb : b ∈ (ptHom h hG).fieldRange) (ha : b ∈ A) :
-    letI := resAlg A (hk_place h hG hA)
-    ∃ c : k, residue A ⟨b, ha⟩ = algebraMap k (ResidueField A) c := by
-  letI := resAlg A (hk_place h hG hA)
+lemma hrat_place (b : Ω E) (hb : b ∈ (ptHom h hG).fieldRange) (ha : b ∈ W) :
+    letI := resAlg W (hk_place h hG hA)
+    ∃ c : k, residue W ⟨b, ha⟩ = algebraMap k (ResidueField W) c := by
+  letI := resAlg W (hk_place h hG hA)
   obtain ⟨g, hg⟩ := hb
+  replace hg : ptHom h hG g = b := hg
   have hgO : g ∈ ordInftyValuationSubring E.toAffine := by
     rw [← hA, ValuationSubring.mem_comap]
-    change ptHom h hG g ∈ A
+    change ptHom h hG g ∈ W
     rw [hg]
     exact ha
   obtain ⟨c, hc⟩ := exists_const_ordInfty_sub_pos (mem_ordInftyValuationSubring.1 hgO)
   refine ⟨c, ?_⟩
-  change residue A ⟨b, ha⟩ = residue A ⟨algebraMap k (Ω E) c, hk_place h hG hA c⟩
+  change residue W ⟨b, ha⟩ = residue W ⟨algebraMap k (Ω E) c, hk_place h hG hA c⟩
   rcases hc with hc | hc
   · congr 1
     apply Subtype.ext
@@ -264,15 +290,15 @@ lemma hrat_place (b : Ω E) (hb : b ∈ (ptHom h hG).fieldRange) (ha : b ∈ A) 
       rw [hd, map_sub, hg, AlgHom.commutes]
     have hne : ptHom h hG d ≠ 0 :=
       (map_ne_zero_iff _ (ptHom h hG).toRingHom.injective).2 hd0
-    have hnot : (ptHom h hG d)⁻¹ ∉ A := by
+    have hnot : (ptHom h hG d)⁻¹ ∉ W := by
       rw [← map_inv₀]
       intro h'
       apply hdinv
       rw [← hA]
       exact h'
-    change A.valuation (b - algebraMap k (Ω E) c) < 1
+    change W.valuation (b - algebraMap k (Ω E) c) < 1
     rw [← himg]
-    exact (valuation_lt_one_iff_inv_notMem A hne).2 hnot
+    exact (valuation_lt_one_iff_inv_notMem' E W hne).2 hnot
 
 end Place
 
@@ -281,22 +307,22 @@ over the place at infinity of `k(E)` along `ptHom` at `Q_ℓ`, as a `RatPoint` o
 `(E, ℓ, M, ±)`. -/
 def ratPointQ (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool) {x y : Ω E}
     (h : (E⁄(Ω E)).toAffine.Nonsingular x y) (hQ : Qpt E ℓ = .some x y h)
-    {A : ValuationSubring (Ω E)}
-    (hA : A.comap (ptHom h (xG_mem_adjoin E h (hQ ▸ effLevel_nsmul_Qpt E ℓ)) :
+    {W : ValuationSubring (Ω E)}
+    (hA : W.comap (ptHom h (xG_mem_adjoin E h (hQ ▸ effLevel_nsmul_Qpt E ℓ)) :
       E.toAffine.FunctionField →+* Ω E) = ordInftyValuationSubring E.toAffine) :
     RatPoint (galoisData E ℓ M pm) :=
   have hG := xG_mem_adjoin E h (hQ ▸ effLevel_nsmul_Qpt E ℓ)
-  have hrat : letI := resAlg A (hk_place h hG hA)
-      ∀ (a : F (galoisData E ℓ M pm)) (ha : (a : Ω E) ∈ A),
-        ∃ c : k, residue A ⟨_, ha⟩ = algebraMap k (ResidueField A) c := fun a ha =>
+  have hrat : letI := resAlg W (hk_place h hG hA)
+      ∀ (a : F (galoisData E ℓ M pm)) (ha : (a : Ω E) ∈ W),
+        ∃ c : k, residue W ⟨_, ha⟩ = algebraMap k (ResidueField W) c := fun a ha =>
     hrat_place h hG hA _ (adjoin_le_fieldRange h hG (mem_adjoin_of_mem_F E ℓ M pm h hQ a)) ha
-  { A := A
+  { A := W
     hk := hk_place h hG hA
     isIntegral := by
-      letI := resAlg A (hk_place h hG hA)
+      letI := resAlg W (hk_place h hG hA)
       haveI : Algebra.IsAlgebraic (F (galoisData E ℓ M pm)) (Ω E) :=
         Algebra.IsAlgebraic.tower_top (K := K₀ k (xG E)) _
-      exact isIntegral_residueField_of_rational (E := F (galoisData E ℓ M pm)) A hrat
+      exact isIntegral_residueField_of_rational (E := F (galoisData E ℓ M pm)) W hrat
     hrat := hrat }
 
 /-- **The model curve `(E, ℓ, M, ±)` has a rational point** (in the sense of tfg's `RatPoint` of
@@ -304,7 +330,7 @@ its Galois data). Proved, no hypotheses beyond `CharZero k` and `E.IsElliptic`. 
 theorem nonempty_ratPoint (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool) :
     Nonempty (RatPoint (galoisData E ℓ M pm)) := by
   obtain ⟨x, y, h, hQ⟩ := exists_some_eq_Qpt E ℓ
-  obtain ⟨A, hA⟩ := exists_place_ptHom h (xG_mem_adjoin E h (hQ ▸ effLevel_nsmul_Qpt E ℓ))
+  obtain ⟨W, hA⟩ := exists_place_ptHom h (xG_mem_adjoin E h (hQ ▸ effLevel_nsmul_Qpt E ℓ))
   exact ⟨ratPointQ E ℓ M pm h hQ hA⟩
 
 end
