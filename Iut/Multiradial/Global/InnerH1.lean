@@ -13,8 +13,9 @@ element `γ ∈ G` acts on the pair `G ↷ M` by the "inner automorphism of the 
 `(g, m) ↦ (γ g γ⁻¹, γ • m)`, hence on the continuous first cohomology: on cocycles,
 `(γ • c)(g) = γ • c(γ⁻¹ g γ)` (`ContH1.conjSMul`, via `ContH1.map`). This file:
 
-* `ContH1.conjSMul γ : ContH1 G M →* ContH1 G M` and the action **`ContH1.conjAction`** of `G`
-  on `ContH1 G M` (`one_smul`, `mul_smul` on cocycles);
+* `ContH1.conjSMul γ : ContH1 G M →* ContH1 G M`, the action **`ContH1.conjAction`** of `G`
+  on `ContH1 G M` and the instance `ContH1.conjActionOf` for subgroups `N ≤ G` (the action
+  axioms are deduced from `conjSMul_eq`);
 * **`ContH1.conjSMul_eq`**: this action is **trivial**. On cocycles,
   `γ • c(γ⁻¹ g γ) = c(g) · (g • c(γ) / c(γ))`, by the cocycle identity applied to
   `γ · (γ⁻¹ g γ) = g · γ`, so `γ • c` and `c` differ by the coboundary of `c(γ)`
@@ -100,7 +101,7 @@ theorem conjSMul_eq (γ : G) (x : ContH1 G M) : conjSMul γ x = x := by
       exact h1.symm
     rw [h4, mul_div_right_comm, mul_div_cancel_right]
 
-/-- `1` acts trivially (on the nose, on cocycles). -/
+/-- `1` acts trivially (a special case of `conjSMul_eq`). -/
 lemma conjSMul_one (x : ContH1 G M) : conjSMul (1 : G) x = x := conjSMul_eq 1 x
 
 lemma conjSMul_mul (γ δ : G) (x : ContH1 G M) :
@@ -115,7 +116,7 @@ abbrev conjAction : MulAction G (ContH1 G M) where
   mul_smul := conjSMul_mul
 
 /-- The conjugation action of a subgroup `N ≤ G` on `H¹_cont(G, M)`. -/
-abbrev conjActionOf (N : Subgroup G) : MulAction N (ContH1 G M) where
+instance conjActionOf (N : Subgroup G) : MulAction N (ContH1 G M) where
   smul γ x := conjSMul (γ : G) x
   one_smul := conjSMul_one
   mul_smul γ δ := conjSMul_mul (γ : G) (δ : G)

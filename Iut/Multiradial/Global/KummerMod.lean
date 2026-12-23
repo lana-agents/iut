@@ -79,7 +79,6 @@ set_option linter.unusedSectionVars false
 
 namespace Iut.Multiradial.Global
 
-attribute [local instance] ContH1.conjActionOf
 
 /-! ### `Ẑ(1)` as a `Q`-module through `Q → Gal(Ω/K)` -/
 
