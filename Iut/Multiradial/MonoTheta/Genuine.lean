@@ -348,8 +348,9 @@ theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h 
 /-- **`EtThCor219Cyc` reduces to the (undischarged) hypotheses of `cyclotomicRigidity_env`** (MR15)
 for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`), `G_{K_v}` center-free,
 `Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` ([EtTh] Prop. 2.12(i)-type) and the
-vanishing `hx13` of the class on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class, WP-B0b
-via MR14 Prop. 1.3). None of these is discharged here; this does not show the debt is satisfiable. -/
+vanishing `hx13` of the class on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class,
+WP-B0b via MR14 Prop. 1.3). None of these is discharged here; this does not show the debt is
+satisfiable. -/
 theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPY : Envelope.FISlim (piYTemp hv)) (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : GKV D v, ∃ h ∈ piYTemp hv, (augTemp D v) h = σ)
