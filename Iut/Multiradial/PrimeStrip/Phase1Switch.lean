@@ -40,7 +40,7 @@ The reductions below are proved; they only re-wire existing ones.
 étale theta function, [EtTh] Cor 2.8), an IUT-internal claim, not a consequence of the field
 statement (a field automorphism of `\bar{ℚ}_p` need not fix `q̲_v`). It stays a hypothesis of
 `resInputs_of_bad`, to be proved in WP-B1/WP-H2 (plan §3.2). The other inputs at `V^bad`
-(`PivCountable`, `PivGalSurj`, `PivRatPoint`, `TempAutExtends`) are rows #7, #8 of plan §3.1.
+(`PivCountable`, `PivGalSurj`, `TempAutExtends`) are rows #7, #8 of plan §3.1.
 -/
 
 noncomputable section
@@ -174,23 +174,23 @@ theorem resInputs_of_absTopIIICor110h_good (hv : v ∉ D.VBad) (h : AbsTopIIICor
     (piToGQuotient_of_not_mem_VBad D v hv) (pFixedLift_of_absTopIIICor110h D v (absurd · hv) h)
 
 /-- **`ResInputs` at `v ∈ V^bad`** from `DeltaCharacteristicEt`, `TempAutExtends`, the inputs
-`PivCountable`, `PivGalSurj`, `PivRatPoint` of H3, and `TauLift` (IUT I, Ex 3.2 (vi)(f); still
+`PivCountable`, `PivGalSurj` of H3, and `TauLift` (IUT I, Ex 3.2 (vi)(f); still
 an input here, see the module docstring). -/
 theorem resInputs_of_bad (hv : v ∈ D.VBad) (hΔ : DeltaCharacteristicEt D v)
     (hext : TempAutExtends (Xv D v)) (hc : PivCountable D v) (hs : PivGalSurj D v)
-    (hr : PivRatPoint D v) (ht : TauLift D v) : ResInputs D v :=
+    (ht : TauLift D v) : ResInputs D v :=
   ⟨deltaCharacteristic_of_deltaCharacteristicEt D v (fun _ => hext) hΔ,
-    piToGQuotient_of_pivCountable D v hv hc hs hr, fun _ => hc, ht⟩
+    piToGQuotient_of_pivCountable D v hv hc hs, fun _ => hc, ht⟩
 
 /-- **`ResInputs` at every `v ∈ V^non`** in Phase I form: the assumption `AbsTopIIICor110h`,
 [AbsAnab] Lemma 1.3.8 for `π₁(X̲_v)` (`DeltaCharacteristicEt`), and at `v ∈ V^bad` the tempered
 inputs and `TauLift`. -/
 theorem resInputs_phase1 (h : AbsTopIIICor110h D v) (hΔ : DeltaCharacteristicEt D v)
     (hbad : v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧ PivGalSurj D v ∧
-      PivRatPoint D v ∧ TauLift D v) : ResInputs D v := by
+      TauLift D v) : ResInputs D v := by
   by_cases hv : v ∈ D.VBad
-  · obtain ⟨hext, hc, hs, hr, ht⟩ := hbad hv
-    exact resInputs_of_bad D v hv hΔ hext hc hs hr ht
+  · obtain ⟨hext, hc, hs, ht⟩ := hbad hv
+    exact resInputs_of_bad D v hv hΔ hext hc hs ht
   · exact resInputs_of_absTopIIICor110h_good D v hv h hΔ
 
 /-- `resInputs_phase1` with `DeltaCharacteristicEt` replaced by its arithmetic inputs
@@ -198,7 +198,7 @@ theorem resInputs_phase1 (h : AbsTopIIICor110h D v) (hΔ : DeltaCharacteristicEt
 theorem resInputs_phase1_of_homRank (h : AbsTopIIICor110h D v) (hG : GkHomRankAt D v)
     (hP : DeltaHomRankEt D v)
     (hbad : v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧ PivGalSurj D v ∧
-      PivRatPoint D v ∧ TauLift D v) : ResInputs D v :=
+      TauLift D v) : ResInputs D v :=
   resInputs_phase1 D v h (deltaCharacteristicEt_of_homRank D v hG hP) hbad
 
 /-- **The input of `FStrip.vdashClass`, `FStrip.rlfClass` and `ThetaHT.isoToD_bijective`** at all
@@ -206,7 +206,7 @@ theorem resInputs_phase1_of_homRank (h : AbsTopIIICor110h D v) (hG : GkHomRankAt
 theorem resInputs_phase1_all (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (hΔ : ∀ v : Vnon D, DeltaCharacteristicEt D v)
     (hbad : ∀ v : Vnon D, v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧
-      PivGalSurj D v ∧ PivRatPoint D v ∧ TauLift D v) (v : Vnon D) : ResInputs D v :=
+      PivGalSurj D v ∧ TauLift D v) (v : Vnon D) : ResInputs D v :=
   resInputs_phase1 D v (h v) (hΔ v) (hbad v)
 
 variable {D v}

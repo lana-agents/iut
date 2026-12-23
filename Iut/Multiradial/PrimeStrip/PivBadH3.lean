@@ -6,13 +6,14 @@ Authors: LANA Project
 import Iut.Multiradial.PrimeStrip.PivBadTransfer
 import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.PivTate
+import Iut.Anabelian.Genuine.RatPoint
 
 /-!
 # H3 at `V^bad` from the countability input (MR20, MR18)
 
 `PrimeStrip/PivBad.lean` reduced H3 (`PiToGQuotient D v`, `Π_v ↠ G_v` a quotient map) at
 `v ∈ V^bad` to a compact lift. This file builds the compact lift by a change of base point and
-reduces H3 at `v ∈ V^bad` to `PivCountable D v` and two further inputs.
+reduces H3 at `v ∈ V^bad` to `PivCountable D v` and one further input (tempered Galois theory).
 
 **No orbifold case.** `X̲_v` has `± = false` (`Xv_pm`), so its Galois data `DGv D v` has
 `H_L = H` by definition (both are `Hgp … false`): tfg's `Kummer.galA` applies as it is
@@ -41,12 +42,15 @@ reduces H3 at `v ∈ V^bad` to `PivCountable D v` and two further inputs.
   `pi1EquivC`, `pi1Equiv` are never unfolded definitionally, see `GenuineRep`);
 * **`piTempToGX_quotient`** (and `piTempToGX_quotient_of_pm`, transport along `X.pm = false`),
   **`piToGQuotient_of_pivCountable`**: H3 at `v ∈ V^bad` from
-  `PivCountable D v`, `PivGalSurj D v` and `PivRatPoint D v`.
+  `PivCountable D v` and `PivGalSurj D v`;
+* **`pivRatPoint`** (proved, formerly the named input `PivRatPoint`): `X̲_v` has a
+  `K_v`-rational point in the sense of tfg's `RatPoint` of its Galois data `DGv D v`, a place of `Ω`
+  over the origin of the curve with generic point `Q_ℓ` (`Genuine.nonempty_ratPoint`,
+  `Anabelian/Genuine/RatPoint.lean`; uses only that `K_v` has characteristic `0` and `E_v` is
+  elliptic).
 
-What remains for H3 at `V^bad`: `PivCountable D v` (MR18, `PrimeStrip/PivTemp.lean`),
-`PivGalSurj D v` (tempered Galois theory, `GalFibreSurj` in `PrimeStrip/BasePoint.lean`) and
-`PivRatPoint D v` (a place of `Ω` over a `K_v`-rational point of the curve `X̲_v`, e.g. over the
-origin of `E_v / M`).
+What remains for H3 at `V^bad`: `PivCountable D v` (MR18, `PrimeStrip/PivTemp.lean`) and
+`PivGalSurj D v` (tempered Galois theory, `GalFibreSurj` in `PrimeStrip/BasePoint.lean`).
 -/
 
 noncomputable section
@@ -216,12 +220,13 @@ def PivGalSurj : Prop :=
   GalFibreSurj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
     (Genuine.Ω (Xv D v).E)
 
--- TODO(MR20): prove `PivRatPoint D v`: a place of `Ω` over a `K_v`-rational point of `X̲_v`, e.g.
--- over the origin of `E_v / M` (a cusp, as in `Iut/EtaleTheta/Env/CuspBasePoint.lean` for the Tate
--- model), with rational residues on the function field `L_X` of `X̲_v`.
-/-- **Input: a rational point** of `X̲_v` (a `RatPoint` of its Galois data: a place of `Ω`
-containing `K_v` whose residues on the function field of `X̲_v` lie in `K_v`). -/
-def PivRatPoint : Prop := Nonempty (RatPoint (DGv D v))
+/-- **`X̲_v` has a rational point** (a `RatPoint` of its Galois data: a place of `Ω` containing
+`K_v` whose residues on the function field of `X̲_v` lie in `K_v`). Proved
+(`Genuine.nonempty_ratPoint`: a place over the origin of the curve with generic point `Q_ℓ`); it
+depends on `D` only through the curve `X̲_v = (E_v, ℓ, M, false)` over `K_v`. Formerly the named
+input `PivRatPoint` (MR20). -/
+theorem pivRatPoint : Nonempty (RatPoint (DGv D v)) :=
+  Genuine.nonempty_ratPoint (Xv D v).E (Xv D v).level (Xv D v).M false
 
 /-- `PivCountable D v` as the hypothesis `hctbl` for the Galois data `DGv D v`. -/
 lemma hctbl_of_pivCountable (hc : PivCountable D v) :
@@ -245,8 +250,9 @@ lemma hctbl_of_pivCountable (hc : PivCountable D v) :
     exact hX
   exact key (Xv D v) (Xv_pm D v) hc
 
-/-- **`Π_v → G_v` in tfg's form at `V^bad`**, from the three inputs. -/
-theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) (hr : PivRatPoint D v) :
+/-- **`Π_v → G_v` in tfg's form at `V^bad`**, from the two inputs (and the proved
+`pivRatPoint`). -/
+theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) :
     Function.Surjective ((piToGk (DGv D v)).comp
         (TemperedFundamentalGroups.Kummer.tempToPi (DGv D v) (canonicalValuationSubring (Kv D v))
           (Vv D v) (Vv_comap D v))) ∧
@@ -258,19 +264,19 @@ theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) (hr : Piv
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   haveI : Finite (DGv D v).A := inferInstanceAs (Finite (Genuine.galoisData _ _ _ false).A)
-  obtain ⟨x⟩ := hr
+  obtain ⟨x⟩ := pivRatPoint D v
   exact tempQuotient_of_ratPoint (DGv D v) _ (Vv D v) (Vv_comap D v)
     (AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal)
     (Pi1.Orbifold.GaloisData.ringKrullDim_R _) (DGv_HL D v) x (hctbl_of_pivCountable D v hc) hs
 
-/-- **H3 at `v ∈ V^bad` from `PivCountable`** (and `PivGalSurj`, `PivRatPoint`): `Π_v → G_v` is
-surjective and maps open subgroups to open subgroups. -/
+/-- **H3 at `v ∈ V^bad` from `PivCountable`** (and `PivGalSurj`): `Π_v → G_v` is surjective and
+maps open subgroups to open subgroups. -/
 theorem piToGQuotient_of_pivCountable (hv : v ∈ D.VBad) (hc : PivCountable D v)
-    (hs : PivGalSurj D v) (hr : PivRatPoint D v) : PiToGQuotient D v := by
+    (hs : PivGalSurj D v) : PiToGQuotient D v := by
   letI := padicAlg D v
   haveI := isAlgebraic_padicAlg D v
   have key := piTempToGX_quotient_of_pm (pv D v) (Xv D v) (Xv_pm D v)
-    (tempPiv_quotient D v hc hs hr)
+    (tempPiv_quotient D v hc hs)
   unfold PiToGQuotient piToG Piv piData
   rw [if_pos hv]
   exact key
