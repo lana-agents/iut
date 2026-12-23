@@ -427,8 +427,8 @@ theorem thetaTower_model (n : ℕ) :
 system of mod-`N_n` mono-theta environments levelwise isomorphic to the model environments of
 the classes `x n` is isomorphic to the model system. Obligation 10 (the tower data `hred`,
 `hs`, `hker`, `hKumRed`, `hηred`) is discharged; the named hypotheses are `hPY`
-(`TempSlim Π^tp_Y`; from `TempSlimPiX`), the index `[Π^tp_Y : Π^tp_Ÿ] < ∞` and `hlift` (the surjectivity half of
-Cor. 2.18(iv), Layer-B obligation 9). -/
+(`TempSlim Π^tp_Y`; from `TempSlimPiX`), the index `[Π^tp_Y : Π^tp_Ÿ] < ∞` and `hlift` (the
+surjectivity half of Cor. 2.18(iv), Layer-B obligation 9). -/
 theorem discreteRigidity_thetaEnv [((piYddotX V hV T hL).subgroupOf
       (Iut.EtaleTheta.TateObject.piY (A := (fieldData ht LX hLX).A) T V hV)).FiniteIndex]
     (hlift : ∀ n, (thetaAutPYN x hx hPY 0).range ≤ (thetaAutPYN x hx hPY n).range)

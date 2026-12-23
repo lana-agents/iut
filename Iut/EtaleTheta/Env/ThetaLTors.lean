@@ -329,7 +329,8 @@ theorem range_piYUtoPiY : (piYUtoPiY hcX).range = (piXu hcX).subgroupOf PYg := b
 
 /-- `Π^tp_Y̲ = Π^tp_Y ∩ Π^tp_X̲` is open in `Π^tp_X̲`. -/
 theorem isOpen_piYU : IsOpen ((piYU hcX : Subgroup (piXu hcX)) : Set (piXu hcX)) :=
-  (isOpen_piY T V hV).preimage continuous_subtype_val
+  (Iut.EtaleTheta.TateObject.isOpen_piY (A := (fieldData ht LX hLX).A) T V hV).preimage
+    continuous_subtype_val
 
 /-- **`Π^tp_Y̲` is temp-slim if `Π^tp_X` is** ([SemiAnbd] Ex. 3.10 for `Π^tp_X`, debt
 `TempSlimPiX`): `Π^tp_X̲` is open in `Π^tp_X` (for `cX` continuous) and `Π^tp_Y̲` is open in

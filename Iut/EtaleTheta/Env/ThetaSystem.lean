@@ -48,8 +48,8 @@ the form in which MR14 provides the étale theta class). The transport to `X̲, 
 
 Remaining hypotheses (Layer-B debts, `MR15-plan.md`): C1 (`LevelsDominated`, MR14/MR12),
 `TempSlim (piY …)` (obligation 1; follows from the published `TempSlimPiX`, [SemiAnbd]
-Ex. 3.10, by `TateObject.tempSlim_piY_of_tempSlimPiX`), center-freeness of `G_k` (`hG`; for `k` a finite
-extension of `ℚ_p` this is `PAdicGalois.isSlimGroup`, once `Gk k Ω` is identified with
+Ex. 3.10, by `TateObject.tempSlim_piY_of_tempSlimPiX`), center-freeness of `G_k` (`hG`; for `k`
+a finite extension of `ℚ_p` this is `PAdicGalois.isSlimGroup`, once `Gk k Ω` is identified with
 `GK p E`), the Prop. 2.12(i)-type generation `hL`, and, for `hηL`, the debt `CuspInertiaWeil`
 (G5c+G5d) (MR14 run 16 discharged `InertiaFixesLevel (L 0)`). `Π^tp_Y ↠ G_k` (`hsurj`,
 obligation 5) is discharged at base points over a `k`-rational point (`surj_augT_of_ratPoint`,

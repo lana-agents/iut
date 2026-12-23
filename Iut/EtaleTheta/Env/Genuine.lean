@@ -308,7 +308,7 @@ theorem autLiftsToEnv_of_thetaAutLift [Finite μ] [PY.Normal]
   obtain ⟨a, ha⟩ := exists_aut_autPY_eq α σ u haug hu hPYdd hKum hKc hle hψ hη hPYfi hPY hKumMap
     hκ hδY hδc hconj hcoh
   refine ⟨MonoThetaEnv.homIso a.hom, fun w => ?_⟩
-  rw [rightPY_apply aug ψ hPYfi]
+  rw [rightPY_apply aug ψ (apply_mem_range_inlY_iff aug ψ hψ hPYfi (MonoThetaEnv.homIso a.hom).e)]
   exact ha (rightPY aug ψ PY w)
 
 end Functorial
