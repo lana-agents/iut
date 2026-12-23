@@ -57,12 +57,12 @@ isomorphism `log(†F)_v ≅ C_v` of the codomain (`logRingEquiv`, induced by `l
 
 ## Remaining debts (`TODO(MR26)`)
 
-* `logLink P` is still independent of `P` at `V^non` (MR21 `KummerLift`, see `Local.lean`); so
-  are `logIterSet P v n` and every statement here. The Kummer isomorphism of a level `log(†F)_v`
-  with `C_v` is the canonical `logFrobIso` only because of this.
-* Proposition 1.2 (vii) (archimedean log-shells, the order-2 automorphisms `{±1} × Gal(ℂ/ℝ)`)
-  needs the archimedean log-link of Definition 1.1 (ii) on the Aut-holomorphic constituents
-  (MR10); `logLink` still passes the archimedean constituents through.
+* `logLink P` is built from `P` (WP-L, `Local.lean`), but its field `k∼` is the model's, read
+  through the Kummer identification of `†F_v`; so `logIterSet P v n` and the statements here do not
+  depend on `P`. The Kummer isomorphism of a level `log(†F)_v ≅ C_v` used to read them is
+  `logLinkKummerNon`, whose field part is `log_k`.
+* Proposition 1.2 (vii) is in `Arc.lean` (Kummer part, on the readings `ψ`); the archimedean log
+  map on the universal covering of the units is not constructed.
 * (iii) is proved for closed balls of deep units (which generate the Borel sets); measure
   preservation for all Borel subsets of the deep units is not formalised.
 * Shells #15 (`LocalLogLink`) and #16 (`LogColumn`) still stand: the model takes the

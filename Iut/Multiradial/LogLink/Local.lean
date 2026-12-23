@@ -37,11 +37,17 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
 * `logFrob D v`: **`log(C_v)`**, the model Frobenioid of the `Π_v`-module `LogField^×`;
   `logFrobIso D v : log(C_v) ≅ C_v` (through `log_k`, `GaloisModel.isoOf`), lying over the
   identity of `D_v` (`logFrobIso_D`, the coricity of `Π_v` of Proposition 1.2 (i));
-* **`logLink : FStrip D → FStrip D`**, `†F ↦ log(†F)`, and `LogLinkHom P Q := (logLink P).Iso Q`
-  (Definition 1.1 (iii)), `nonempty_logLinkHom`. **At `V^non`, `logLink P` does not depend on
-  `P`** (`(logLink P).non.comp v = logFrob D v`): a stand-in until MR21, see the debts below;
-* `logLinkField P v`: the `Π_v`-field underlying `(logLink P).non.comp v` (`logLink_ratFun`),
-  with the `Π_v`-action `logLinkFieldAct`; `logLinkUnits P v`, the log-link on the units of the
+* **`logLink : FStrip D → FStrip D`**, `†F ↦ log(†F)`, built from the strip (WP-L): at
+  `v ∈ V^non`, `log(†F)_v = logFrobOf (†F_v)` is `log(C_v)` rebuilt over the base `†D_v` of `†F_v`
+  (`FrobCat.rebase`) along the base part of the Kummer identification `kummerIdNon : †F_v ≅ C_v`;
+  at `v ∈ V^arc`, `log(†F)_v = (C_v, †D_v, κ_log)` (`ArcFrob.lean`, `logArcCompOf`, through
+  `kummerIdArc : †D_v ≅ E_{Λ₀}`). `LogLinkHom P Q := (logLink P).Iso Q` (Definition 1.1 (iii)),
+  `nonempty_logLinkHom`;
+* **`logLink_toD`** (Proposition 1.2 (i)): `log(†F)` and `†F` have the same `D`-prime-strip, on
+  the nose; `LogLinkHom.toD`; `logLinkKummerNon P v : log(†F)_v ≅ C_v`, lying over the Kummer
+  identification of `†F_v` (`logLinkKummerNon_D`);
+* `logLinkField P v`: the field `k∼` whose units are the rational functions of `log(C_v)`, with
+  the `Π_v`-action `logLinkFieldAct`; `logLinkUnits P v`, the log-link on the units of the
   domain with values in it; `logLinkShell P v`, its log-shell `𝓘_{K_v}`.
 
 ## Main results (IUT III, Proposition 1.2 at `V^non`)
@@ -67,14 +73,16 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
 
 ## Remaining debts (`TODO(MR26)`)
 
-* **`logLink P` does not depend on `P` at `V^non`** (it is the same for all `P` there, and so is
-  `logLinkField P v`): `FStrip` records its constituents only as
-  Frobenioids isomorphic to `C_v`, and the passage from `†F_v` to its `Π_v`-field (its Kummer
-  structure) is MR21 (`KummerLift`). Up to isomorphism nothing is lost (all `F`-prime-strips are
-  isomorphic, `FStrip.nonempty_iso`, and `log(†F_v) ≅ C_v ≅ †F_v`), but the log-link should be
-  defined from the Kummer data of `†F_v` once MR21 provides them.
-* At `V^arc` the constituents are passed through unchanged (Definition 1.1 (ii), the archimedean
-  log-link on Aut-holomorphic orbispaces, needs MR10).
+* **Kummer identifications are chosen.** A constituent `†F_v` records only that an isomorphism
+  `†F_v ≅ C_v` exists; `kummerIdNon`, `kummerIdArc` choose one. Only its base part enters
+  `log(†F)` (the base `†D_v` and the way `π₁(†D_v)` acts on `k∼`). That a different choice
+  gives an isomorphic `log(†F_v)` *over the identity of `†D_v`* needs the lifting of
+  automorphisms of `D_v` to `log(C_v)` (`KummerLift`, Corollary 5.3 (ii)); it is not proved here.
+* **The field `k∼` is the model's.** The monoid `O^▷(†C_v)` is not extracted from the category
+  `†C_v`: through the Kummer identification it is `O^▷_{\bar{ℚ}_p}` (canonically, given the
+  group part: `mvAut_eq_refl`), and `logLinkField P v` is the field `k∼` built from it, the same
+  type for every `P`. Accordingly the field-level statements below (Proposition 1.2 (ii)–(vi))
+  do not depend on `P`.
 * Shells #15 (`LogLink.LocalLogLink`) and #16 (`LogLink.LogColumn`) are not yet retired: their
   consumers (`Iut/LogLink/*`) still use the local-field model; switching them to `logLink` is
   the next MR26 step.
@@ -428,13 +436,11 @@ open scoped Iut.Reconstruction.PadicSub
 
 attribute [local instance] finiteDimensional_Lv_rigid
 
-/-- **The `Π_v`-field underlying `(logLink P).non.comp v`**: the constituent `log(†F)_v` is
-`logFrob D v` (`logLink_non_comp`), the model Frobenioid of the `Π_v`-module
-`LogPiMul D v = (logLinkField P v)^×`; `logLinkField P v` is the field `k∼ = ℚ ⊗ O^{×μ}` of IUT
-III, Definition 1.1 (i), with the field structure transported along `log_k` (`LogField`).
-
-At `V^non` it does not depend on `P`, since `logLink` is the same for all `P` there: the Kummer
-data of `†F_v` from which `log(†F_v)` should be built are MR21 (`TODO(MR26)` in `logLink`). -/
+/-- **The field `k∼` of `log(†F)_v`**: the constituent `log(†F)_v` is `log(C_v)` (the model
+Frobenioid of the `Π_v`-module `LogPiMul D v = (logLinkField P v)^×`) rebuilt over `†D_v`
+(`logLink_non_comp`); `logLinkField P v` is the field `k∼ = ℚ ⊗ O^{×μ}` of IUT III, Definition
+1.1 (i), with the field structure transported along `log_k` (`LogField`). It is the same type
+for every `P` (see the module docstring: the field is read through the Kummer identification). -/
 abbrev logLinkField (_P : FStrip D) (v : Vnon D) : Type := LogField (pv D v)
 
 /-- **The rational functions of `log(†F)_v` are the units of `logLinkField P v`.** -/

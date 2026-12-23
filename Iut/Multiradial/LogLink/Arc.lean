@@ -46,16 +46,19 @@ units.
   `P : FStrip D` and `v ∈ V^arc`): the readings of the log-shell of `(P.arc v)` through any two
   `ψ, ψ'` differ by an element of `{±1} × Gal(ℂ/ℝ)` which preserves the log-shell;
 * **`exp_neg_log_kummerRead`**: the order-two automorphism `−1` of the log-shell is induced by the
-  inversion of the units (`z ↦ z⁻¹` on the Kummer images).
+  inversion of the units (`z ↦ z⁻¹` on the Kummer images);
+* **`logLink_arc_kummerRead`** (Proposition 1.2 (vii) for the codomain): the Kummer structure of
+  the constituent `log(†F)_v` read through any `ψ` is `O^▷(C_v) ≅ O^▷_ℂ` or its conjugate.
 
 ## Remaining debts (`TODO(MR26)`, `TODO(MR10)`)
 
-* `logLink P` still passes the archimedean constituents through (`(logLink P).arc = P.arc`): the
-  Frobenioid `log(†F_v)` of Definition 1.1 (ii) (built from the universal covering of the units
-  of `A_{†D_v}` and transported along the exponential) is not constructed, so the statements here
-  are about the Kummer structure of `†F_v` (equivalently, since `logLink` passes it through, of
-  `log(†F)_v`), not about a constructed archimedean log-link. Constructing it needs the
-  Aut-holomorphic side of MR10 (the orbispace `X→_v` of `E_v`, deviation H5 of `Arc.lean`).
+* The constituent `log(†F)_v = (C_v, †D_v, κ_log)` is constructed in `ArcFrob.lean`
+  (`logLink_arc_kummerRead` below: its Kummer structure is determined up to `Gal(ℂ/ℝ)`). The
+  archimedean log map itself, `u ↦ log κ(u)` on the units of `†F_v`, is only available through a
+  reading `ψ` (`Complex.log ∘ kummerRead`, well defined modulo `2πiℤ` and `Gal(ℂ/ℝ)`); the
+  universal covering of the units of `A_{†D_v}` is not constructed.
+* Deviation H5 of `PrimeStrip/Arc.lean` (`†D_v` modelled on `E_{Λ₀}`, not the orbispace of
+  `E_v`) is unchanged.
 * Shell #18 (`Iut.LogLink.ArchLogLink`, `ArchColumn`) still stands for the same reason.
 -/
 
@@ -177,8 +180,8 @@ section Strip
 variable {D : InitialThetaData.{0}}
 
 /-- **The Kummer part of IUT III, Proposition 1.2 (vii)** at `v ∈ V^arc`, for every genuine
-`F`-prime-strip `P` (and for its log-link `logLink P`, which has the same archimedean
-constituents, `logLink_arc`): for any two isomorphisms `ψ, ψ'` of `‡D_v` with once-punctured
+`F`-prime-strip `P` (in particular for `logLink P`, whose Aut-holomorphic spaces are those of `P`,
+`logLink_arc_S`): for any two isomorphisms `ψ, ψ'` of `‡D_v` with once-punctured
 complex tori and any point `p`, there is an element `T` of the poly-isomorphism `{±1} × Gal(ℂ/ℝ)`
 (`ArchPolyIso`) preserving the log-shell `closedBall 0 π`, such that for every unit `e` of
 `O^▷(A)` (`A` isotropic) the Kummer image read through `ψ'` is `T` of the one read through `ψ`,
@@ -207,9 +210,17 @@ theorem logLink_prop12_vii_kummer (P : FStrip D) (v : Varc D) {L L' : PeriodPair
   rw [hT]
   exact log_kummerRead_transition hψ hψ' p A hA e he0
 
-/-- The log-link passes the archimedean constituents through (`TODO(MR26)`, `TODO(MR10)`: the
-archimedean log-link of Definition 1.1 (ii) is not constructed). -/
-theorem logLink_arc (P : FStrip D) : (logLink P).arc = P.arc := rfl
+/-- **The Kummer structure of `log(†F)_v`, `v ∈ V^arc`, up to `Gal(ℂ/ℝ)`** (IUT III,
+Definition 1.1 (ii), Proposition 1.2 (vii)): read through any isomorphism `ψ` of
+`†D_v = ((logLink P).arc v).X.S` with a once-punctured torus, the Kummer structure of the
+constituent `log(†F)_v` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate. -/
+theorem logLink_arc_kummerRead (P : FStrip D) (v : Varc D) {L : PeriodPair}
+    {ψ : ((logLink P).arc v).X.S.X ≃ₜ Ell.punct L}
+    (hψ : AutHol.IsIso ((logLink P).arc v).X.S.A (Ell.ellStr L) ψ)
+    (p : ((logLink P).arc v).X.S.X) (A : fArcModel.F.C) (hA : IsIsotropic fArcModel.F.P A) :
+    (∀ e, kummerRead ((logLink P).arc v).X hψ p A hA e = Angular.val e.1) ∨
+      ∀ e, kummerRead ((logLink P).arc v).X hψ p A hA e = conj (Angular.val e.1) :=
+  logArcKappa_indet _ _ hψ p A hA
 
 end Strip
 
