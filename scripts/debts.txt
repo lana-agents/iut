@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	367	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	54	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	384	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	71	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	83	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
@@ -257,6 +257,14 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-H2b (MR30 Phase I, 2026-12-23): Multiradial/Theater/NFBridge.lean, the global part F^⊚ ⇢ F^⊛ of the NF-bridge.
+# New IUT-internal debt Cor53i (transient, like Cor53iv; Plans/MR30Phase1.md §3.2): the hypothesis of
+# NFGlobal.Iso.toD_bijective / toDcirc_bijective and docstrings. hEl +8, hDGC +8: NFGlobal.exists_starIso and
+# NFGlobal.Iso.toDcirc_bijective (Ex 5.1 (i) extension through piCKu_aut_eq_conj) and docstrings.
+Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
+# WP-H2b, HT integration: Multiradial/Theater/HT.lean now records NFGlobal (Dcirc = base of F^⊚). Cor53i +6, hEl +9,
+# hDGC +9: the hypotheses of HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1 and docstrings.
+# Merge with main (WP-C2): hDGC 377 + 7 = 384, hEl 65 + 6 = 71 (recounted with shell_lint.sh --debts).
 # WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
 # (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
 # Theater.exists_normCK_eq). The transport invariance kumFmod_map itself uses no named hypothesis.

@@ -227,6 +227,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
+| `Cor53i` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`); **prove** (IUT I's proof: Ex 5.1 (v), the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`, from [AbsTopIII] Thm 1.9) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -386,10 +387,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       genuine `tempFrobV`, so `ThetaHT` no longer needs an abstract slot at the genuine instance.
       `thetaHTOfThetaData D` is the Θ-HT built from `D`.
     - `HT D` contains a Θ-HT, the capsules `†F_T`, `†F_J` of `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the
-      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)). The bridges are `D`-bridges on the associated
+      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)) *(superseded by the WP-H2b status below)*. The bridges are `D`-bridges on the associated
       `D`-strips (`HT.toDHT`); `HT.ofThetaData D` has the model bridges of `DHT.ofThetaData D`.
     - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
-    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii)) from `ResInputs` (whose
+    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii); *superseded by the WP-H2b status below*) from `ResInputs` (whose
       Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
       gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`. `HT.nonempty_iso`: any two `HT`s
       are isomorphic (same inputs).
@@ -401,7 +402,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - `TauLift` at `V^bad` (IUT I Ex 3.2 (vi)(f): `q̲_v` up to `μ_{2l}` from the étale theta function,
       [EtTh] Cor 2.8). It needs WP-B1's theta classes, so it stays an input of `resInputs_phase1_all`.
     - The global part of the NF-bridge (Def 5.5 (i)): `F^⊚`, `F^⊛`, `⇢` and the lift `ψ^NF` of the
-      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C.
+      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C. *(Superseded: the global part is done in WP-H2b, `ψ^NF` is in WP-H2c.)*
     - The Θ-bridge `†F_J → †HT^Θ` and the Θ^±-bridge `†F_T → †F_≻` (Def 5.5 (ii), 6.11 (i)), and the
       gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). These need the `D`-Θ- and `D`-Θ^±-bridges, which
       are missing in `DHT` (WP-H1 remainder). Until then `theta` and the capsules of an `HT` are not
@@ -409,6 +410,36 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - The procession of the HT's `D⊢`-strips and its comparison with `coricProc`. This needs an
       object-level `D ↦ D⊢` for prime-strips (only the model functor `PrimeStrip.toVdash` exists).
       Owner: WP-H2b or WP-Λ.
+  - *Status WP-H2b (PR #57, branch `wp-h2b-ht`, 2026-12-23): the NF-bridge part done; the rest
+    is split off as WP-H2c (below).* `Theater/NFBridge.lean`: the global part `‡F^⊚ ⇢ ‡F^⊛` of the
+    NF-bridge (Def 5.5 (i) (b), (c)), built from `D`: `fStarFrob D` (`F^⊛` over `†D^⊛`),
+    `fCircFrob D` (`F^⊛|D^⊚`, monoids pulled back along `circToStar`, i.e. along
+    `π₁(C̲_K) ↪ π₁(C_K) ↪ π₁(C_{F_mod})`), `restrictStar`, `FCircCat`/`FStarCat`/`NFArrow`/`NFGlobal`,
+    `NFGlobal.Iso`, `nonempty_iso` (no hypotheses), `NFGlobal.Iso.toD_bijective` from the new
+    IUT-internal debt `Cor53i` (Cor 5.3 (i) for the models, §3.2). Ex 5.1 (i): every `D^⊚`-iso has a
+    unique compatible `D^⊛`-iso (`exists_starIso` from `hEl`, `hS`, `hDGC`, `hj`; `starIso_unique`
+    without inputs, via the new `Theater/MapRigid.lean`), so `NFGlobal.Iso.toDcirc_bijective`:
+    `Isom(F^⊚ ⇢ F^⊛) ≅ Isom(D^⊚)`. `HT` records `NFGlobal` (`HT.Dcirc` = base category of `†F^⊚`),
+    `HT.Iso` an `NFGlobal.Iso`; `HT.isoToD_bijective` (Cor 5.6 (i), 6.12 (i) and the NF-bridge part
+    of 5.6 (ii) for the data recorded) takes `Cor53i`, `hEl`, `hS`, `hDGC`, `hj` in addition.
+    Deviation: Cor 5.6 (ii) is covered for isomorphisms compatible with `⇢` on the base categories
+    only (not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`), and without `ψ^NF`. The uniqueness of `‡D^⊛` is IUT I
+    Ex 5.1 (i) together with (iii).
+- **WP-H2c** (after WP-H2b; multi-session) *Rest of the Θ^{±ell}NF-Hodge theater.*
+  - Frobenioid-level compatibility of isomorphisms with `⇢` (the `res` functors): the lifts given by
+    `Cor53i` must be compatible with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`. Then `HT.isoToD_bijective` covers Cor 5.6 (ii)
+    for isomorphisms compatible with `⇢` on the Frobenioids, not only on the base categories.
+  - Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
+    to `FixesRat` (the Kummer step, IUT I Ex 5.1 (v): `M^⊛(†D^⊚) ≅ †M^⊛`), `DivGen` (finite class
+    groups) and torsion-freeness. The surjectivity needs automorphisms of the model Frobenioids
+    over `isoFunctor α` (for `F^⊚`: from `piCKu_aut_eq_conj`).
+  - `ψ^NF : ‡F_J → ‡F^⊚` (Def 5.5 (i) (d)); it needs the localisations `‡F^⊚|δ` (Ex 5.4 (iv)).
+  - Cor 5.3 (iv) for `tempFrobV` (`AutRigid`: `FixesRat`, `CuspCompat`, `DivGen`; `TempAutLift`)
+    and `TauLift` at `V^bad` (needs WP-B1).
+  - The Θ- and Θ^±-bridges and the gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). They need the
+    genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
+  - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
+    and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
