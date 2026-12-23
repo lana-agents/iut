@@ -8,7 +8,8 @@ of PR #38 (`reviews/iut-pr38`).*
 started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
 (`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 WP-B0 was split (2026-12-22): WP-B0a (genuine theta setting of `Π_v`, `envD` up to the theta class, debts #13) is done; WP-B0b (the
-theta class of the genuine `Π_v`) is open, see §4.
+theta class of the genuine `Π_v`) is open, see §4 (2026-12-23: the inputs `l·Δ_Θ`/`Δ_Θ` are fixed and #13 consolidated in PR #55;
+the class itself is still open).
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -209,7 +210,7 @@ transiently.
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
-| `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
+| `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands. **Consequence (WP-B0b, 2026-12-23):** with the record model, `Π_v` at `V^bad` is `Π^tp` of the curve of type `(1, ℤ/ℓℤ)`, not of `X̿_v` of type `(1, (ℤ/ℓℤ)^Θ)` (IUT I Def 3.1 (e)); see §4 WP-B0b |
 | `CuspDecompFix` | modelling input (`Frobenioid/Tempered/EllTate.lean:419–425`, "T7c debt 'CuspSet = geometric cusps'", TODO(MR18)) | not an [EtTh] result: **prove** for the genuine action (MR18), or replace by an exact published statement about genuine objects |
 | `ActCompat` | modelling input (`EllB.lean:70–72`, "explicit input" for an arbitrary group `G` acting on a field `R`) | **prove** at the genuine instance (MR18) |
 | `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | elementary (`E_v(K_v)` is infinite; e.g. over the origin of `E_v/M`, TODO(MR20) in `PivBadH3.lean`): **prove**, not tempered Galois theory. It is still a conjunct of `Phase1StripHyp` until proved |
@@ -311,12 +312,49 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
        `EtThCor219`; discharge `hx13` from MR14's Prop 1.3 (`exists_thetaClassTemp_prop13`);
     4. **open check (verify):** the `Δ_Θ` of `X̲_v` itself (used by `thetaLV`) equals [EtTh]'s
        `l·Δ_Θ` of `X_v`; `EtThCor219`/`EtThCor219Cyc` are about `thetaLV`, so a wrong identification
-       would make the debt about the wrong subgroup;
+       would make the debt about the wrong subgroup (**settled 2026-12-23: it does not; fixed**, see
+       the status below);
     5. overlap: for the theta class, `ThetaAutLift` is essentially [EtTh] Thm 1.6(iii) = debt #14
        `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count.
     The comparison in step 1 is the hard part (two presentations of the same curve); about
     1–1.5 k lines.
-  - *Status (2026-12-23, branch `wp-b0b-theta-class`, based on `wp-b0-genuine-env`): started.*
+  - *Status (2026-12-23, PR #55, branch `wp-b0b-theta-class`, based on `wp-b0-genuine-env`): steps 4 and 5
+    done, steps 1–3 (the class itself) open.*
+    - **Step 4 settled (the "(verify)" was negative).** [EtTh] (l.2318–2335, Prop 2.12) takes the
+      `Θ`-quotient of the coverings by `Ker(Δ_X ↠ Δ_X^Θ)` of the once-punctured `X = X_v`; the
+      theta quotient of `Δ_X̲` itself, used by WP-B0a, is a different object (`X̲_v` has `ℓ` cusps:
+      `[Δ_X̲, Δ_X̲]/[Δ_X̲, [Δ_X̲, Δ_X̲]] ≅ ∧² Ẑ^{ℓ+1}`, not a cyclotome). New generic file
+      `EtaleTheta/Env/ThetaCover.lean`: `Π_X̲ → Π_X` for a cover of Galois data (`coverPiMap`),
+      `l·Δ_Θ := [Δ_X̲^Θ, Δ_X̲^Θ]`, and the preimages in `Π^tp_X̲` of `l·Δ_Θ`, `Δ_Θ` and
+      `Ker(Δ_X ↠ Δ_X^Θ)`. `thetaLV`, `thetaKV` (now in `MonoTheta/GenuineRigidity.lean`) are
+      computed through `X_v = Genuine.galoisData E_v 1 ⊥ false` (`DGv_H_le`); the WP-B0a subgroups
+      are contained in them (`intrinsicThetaLV_le_thetaLV`, `intrinsicThetaKV_le_thetaKV`).
+    - **Model caveat found (affects steps 2, 3 and #13).** `Π_v` is the tempered group of the record
+      model `X̲_v = (E_v, ℓ, μ_ℓ-graph line, false)`, i.e. [EtTh]'s curve of type `(1, ℤ/ℓℤ)`
+      (`IsThetaRootModel` is the weakened definition, §3.2), **not** the curve `X̿_v` of type
+      `(1, (ℤ/ℓℤ)^Θ)` that IUT I Def 3.1 (e) uses (`Π_v := Π^tp_{X̿_v}`; `X̿_v` is not of the record
+      form `(E/M) ∖ (E[ℓ]/M)`). Since the `ℤ`-covering `Y → X_v` factors through `X̲_v`,
+      `Ker χ_v`, `Ker (χ_v, ε_v)` are [EtTh]'s `Π_Y`, `Π_Ÿ` of `X_v`, the class to be inserted is
+      `η̈^Θ` mod `N` itself (no `ℓ`-th root, no splitting cocycle `cX`), and the cyclotome is `Δ_Θ`
+      (the case `l = 1`). So `thetaLV = Π_Ÿ ∩ (preimage of Δ_Θ)`; `l·Δ_Θ` and `rootClass`
+      (`Env/ThetaLTors.lean`) only become relevant once `Π_v = Π^tp_{X̿_v}` (MR1, PR #39). This
+      simplifies step 2 (no `l`-th root) but means that the environment is that of IUT II Prop 1.1
+      only up to this model change.
+    - **Step 5 done (consolidation).** The only debt is `EtThCor219` (with the helper
+      `EtThCor219Cyc`). `EtThCor218i` (Cor 2.18 (i)) is proved from its class-level conjunct
+      (`etThCor218i_of_etThCor219`), `EtThCor218` (Cor 2.18 (iv)) from it and `FISlim`
+      (`etThCor218_of_etThCor219`); their debt lines are deleted. Overlap with #14 recorded in §3.1.
+    - **Open (steps 1–3).** The class is not constructed. Obstacle: MR14's class lives in
+      `Ω = FFClosure (curveE E_q)`, `Π_v` in `Genuine.Ω E_v`, and tempered-fundamental-groups has no
+      transport of `temperedPi1` along an isomorphism of `(R, Ω, V)`. Two routes: (a) build that
+      transport in tfg (then transport `thetaClassTemp`); (b) étale-level: transport only the
+      *levels* `L_j` and *units* `η_j` of `exists_thetaClassTemp` along a field isomorphism
+      `Ω_v ≃ FFClosure (curveE E_q)` (the generic point of `E_v`, pushed by the Tate variable change
+      `C`, embeds `K_v(E_q)` in `Ω_v`; `IsAlgClosure.equiv`), take the Kummer classes in `Ω_v`
+      directly, and reuse the generic part of `ThetaTemperedClass.lean` for the Galois data of
+      `X_v`; this needs `Π^tp_{X̲_v} → Π^tp_{X_v}` (tempered map of the cover) and the comparison of
+      `Ker (χ_v, ε_v)` with `piYddotX`. Cor 2.19 (ii), `hx13` (MR14 Prop 1.3 through
+      `coverThetaKernelTemp`) and the restatement of `EtThCor219` without `x` follow the class.
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.

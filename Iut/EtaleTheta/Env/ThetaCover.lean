@@ -38,12 +38,16 @@ with `D₁.H ≤ D₂.H` and `D₁.H_L ≤ D₂.H_L` (for the model orbicurves: 
 * `coverPiMap : Π_X̲ → Π_X` (the map induced by the inclusions `H₁ ≤ H₂`, `S₁ ⊆ S₂`), continuous,
   over `G_k` (`piToGk_coverPiMap`); `coverDeltaMap : Δ_X̲ → Δ_X`.
 * `coverThetaSub`: **`l·Δ_Θ = [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ Δ_X^Θ`**, `Δ_X̲^Θ` the image of `Δ_X̲` in `Δ_X^Θ`.
-* `coverThetaSubTemp`, `coverThetaKernelTemp`: the preimages in `Π^tp_X̲` of `l·Δ_Θ` and of
-  `Ker(Δ_X ↠ Δ_X^Θ)` (through `Π^tp_X̲ → Π_X̲ → Π_X`).
+* `coverThetaSubTemp`, `coverDeltaThetaSubTemp`, `coverThetaKernelTemp`: the preimages in
+  `Π^tp_X̲` of `l·Δ_Θ`, of `Δ_Θ` and of `Ker(Δ_X ↠ Δ_X^Θ)` (through `Π^tp_X̲ → Π_X̲ → Π_X`). Which
+  cyclotome is the right one depends on the class: `l·Δ_Θ` for the `l`-th root of the theta
+  class on a cover of type `(1, (ℤ/lℤ)^Θ)` ([EtTh] §2), `Δ_Θ` for the theta class of `X` itself
+  restricted to a cover through which `Ÿ → X` factors (the case `l = 1`).
 
 ## Main results
 
-* `coverThetaKernelTemp_le_coverThetaSubTemp`, `augT_eq_one_of_mem_coverThetaSubTemp`;
+* `coverThetaKernelTemp_le_coverThetaSubTemp`, `coverThetaSubTemp_le_coverDeltaThetaSubTemp`,
+  `augT_eq_one_of_mem_coverDeltaThetaSubTemp`;
 * `coverThetaSub_le_thetaSubD`: `l·Δ_Θ ⊆ Δ_Θ`;
 * `thetaKernelTemp_le_coverThetaKernelTemp`, `thetaSubTemp_le_coverThetaSubTemp`: the intrinsic
   subgroups of `X̲` are contained in the [EtTh] ones.
@@ -159,8 +163,9 @@ def coverThetaKernelTemp : Subgroup (TempPi D₁ O V hV) :=
 variable {hH hHL O V hV}
 
 theorem mem_coverThetaSubTemp_iff {γ : TempPi D₁ O V hV} :
-    γ ∈ coverThetaSubTemp hH hHL O V hV ↔ ∃ x : deltaPi D₂, toDeltaTheta D₂ x ∈ coverThetaSub hH hHL ∧
-      (x : Pi D₂) = coverPiMap hH hHL (tempToPi D₁ O V hV γ) := Iff.rfl
+    γ ∈ coverThetaSubTemp hH hHL O V hV ↔
+      ∃ x : deltaPi D₂, toDeltaTheta D₂ x ∈ coverThetaSub hH hHL ∧
+        (x : Pi D₂) = coverPiMap hH hHL (tempToPi D₁ O V hV γ) := Iff.rfl
 
 theorem coverThetaKernelTemp_le_coverThetaSubTemp :
     coverThetaKernelTemp hH hHL O V hV ≤ coverThetaSubTemp hH hHL O V hV := by

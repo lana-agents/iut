@@ -52,7 +52,8 @@ environment ([EtTh] Cor. 2.18, 2.19) and the named debt `EtThCor219` are in
 type `(1, (ℤ/ℓℤ)^Θ)` of IUT I, Def. 3.1(e). The `ℤ`-covering `Y → X_v` of the once-punctured
 curve factors through `X̲_v`, so `Π^tp_Y̲ = Ker χ_v` and `Π^tp_Ÿ̲ = Ker (χ_v, ε_v)` below are
 [EtTh]'s `Π^tp_Y`, `Π^tp_Ÿ` of `X_v` (the names `Y̲`, `Ÿ̲` follow the plan), and the class to be
-inserted is the theta class `η̈^Θ` mod `N` itself, not its `ℓ`-th root (the case `l = 1` of [EtTh] §2).
+inserted is the theta class `η̈^Θ` mod `N` itself, not its `ℓ`-th root (the case `l = 1` of
+[EtTh] §2).
 
 ## Main definitions
 

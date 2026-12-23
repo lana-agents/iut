@@ -7,7 +7,7 @@ import Iut.EtaleTheta.Env.ThetaCover
 import Iut.Multiradial.MonoTheta.Genuine
 
 /-!
-# [EtTh] Cor. 2.18, 2.19 for the genuine `Π_v`: the cyclotome `l·Δ_Θ` and the named debts
+# [EtTh] Cor. 2.18, 2.19 for the genuine `Π_v`: the inputs `Π|_{Δ_Θ}`, `Kθ` and the named debts
 (MR30 Phase I, WP-B0a/WP-B0b)
 
 `MonoTheta/Genuine.lean` builds the étale-like mono-theta environment `envD hv N x` of the
@@ -15,20 +15,32 @@ genuine `Π_v` (`v ∈ V^bad`) up to the theta class `x`. This file states the r
 of [EtTh] Cor. 2.18, 2.19 for it as named Phase I debts (plan §3.1 #13), with the **intrinsic
 inputs of the cyclotomic rigidity algorithm computed as in [EtTh]**.
 
-## The cyclotome `l·Δ_Θ` (the "(verify)" of WP-B0a, settled)
+## The inputs of the cyclotomic rigidity algorithm (the "(verify)" of WP-B0a, settled)
 
-[EtTh] Cor. 2.18(i), 2.19(i) use the subgroups `Π|_{(l·Δ_Θ)}` and `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)` of
-`Π^tp_Ÿ̲`. Here the superscript `Θ` is the quotient by `Ker(Δ_X ↠ Δ_X^Θ)` for the
-**once-punctured curve `X_v = E_v ∖ {O}` under `X̲_v`** ([EtTh] l.2318–2335), and `l·Δ_Θ` is the
-commutator subgroup of the image of `Δ_X̲` in `Δ_X^Θ` ([EtTh] Prop. 2.12(i)). WP-B0a used the
-theta quotient of `Δ_X̲` itself; that is not the same object (`X̲_v` has `l` cusps, so
-`[Δ_X̲, Δ_X̲]/[Δ_X̲, [Δ_X̲, Δ_X̲]] ≅ ∧² Ẑ^{l+1}` is not a cyclotome; see
-`EtaleTheta/Env/ThetaCover.lean`). The inputs are now:
+[EtTh] Cor. 2.18(i), 2.19(i) use the subgroups `Π|_{(l·Δ_Θ)}` and `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)`. In
+[EtTh] the superscript `Θ` is the quotient by `Ker(Δ_X ↠ Δ_X^Θ)` for the **once-punctured curve
+`X = X_v = E_v ∖ {O}`** (l.2318–2335), and `l·Δ_Θ ⊆ Δ_Θ ⊆ Δ_X^Θ` is the commutator subgroup of the
+image of the fundamental group of the cover (Prop. 2.12(i)). WP-B0a used the theta quotient of
+`Δ_X̲` itself instead. That is a different object (`X̲_v` has `ℓ` cusps, so
+`[Δ_X̲, Δ_X̲]/[Δ_X̲, [Δ_X̲, Δ_X̲]] ≅ ∧² Ẑ^{ℓ+1}` is not a cyclotome;
+`EtaleTheta/Env/ThetaCover.lean`).
+
+**Model caveat.** `Π_v` is the tempered group of the record model `X̲_v` of type `(1, ℤ/ℓℤ)` (the
+theta-root-model condition of the Θ-data is a weakened definition, debts.txt), not of the curve
+`X̿_v` of type `(1, (ℤ/ℓℤ)^Θ)` of IUT I, Def. 3.1(e). Since the quotient defining `X̲_v → X_v`
+factors through the graph character ([EtTh] Def. 2.5(i)), the `ℤ`-covering `Y → X_v` factors through
+`X̲_v`, so `Π^tp_Y̲ = Ker χ_v` and `Π^tp_Ÿ̲ = Ker (χ_v, ε_v)` of `MonoTheta/Genuine.lean` are
+[EtTh]'s `Π^tp_Y`, `Π^tp_Ÿ` of `X_v`. The class to be inserted is then the theta class `η̈^Θ` mod
+`N` itself (not its `ℓ`-th root), and its cyclotome is `Δ_Θ` (the case `l = 1` of [EtTh] §2, as in
+MR15's `Env/ThetaSystem.lean` for `X`). `l·Δ_Θ` (`coverThetaSub`) and the `ℓ`-th root
+(`Env/ThetaLTors.lean`) belong to `X̿_v`; they become relevant once `Π_v` is `Π^tp_{X̿_v}`.
+
+The inputs are therefore:
 
 * `DGXv D v`: the Galois data of `X_v = E_v ∖ {O}` (`Orbicurve.oncePunctured`), in the same `Ω`
   and over the same `x`-line as `X̲_v`; `DGv_H_le`, `DGv_HL_le`: the cover `X̲_v → X_v`;
-* **`thetaLV hv`** `= Π^tp_Ÿ̲ ∩ (preimage of l·Δ_Θ)` and **`thetaKV hv`**
-  `= Π^tp_Ÿ̲ ∩ (preimage of Ker(Δ_X ↠ Δ_X^Θ))` (`coverThetaSubTemp`, `coverThetaKernelTemp`);
+* **`thetaLV hv`** `= Π^tp_Ÿ̲ ∩ (preimage of Δ_Θ ⊆ Δ_X^Θ)` and **`thetaKV hv`**
+  `= Π^tp_Ÿ̲ ∩ (preimage of Ker(Δ_X ↠ Δ_X^Θ))` (`coverDeltaThetaSubTemp`, `coverThetaKernelTemp`);
 * `intrinsicThetaLV_le_thetaLV`, `intrinsicThetaKV_le_thetaKV`: the subgroups of WP-B0a are
   contained in these.
 
@@ -38,21 +50,21 @@ theta quotient of `Δ_X̲` itself; that is not the same object (`X̲_v` has `l` 
   rigidity of `envD hv N x` with the inputs `thetaLV`, `thetaKV`) and the class-level constant
   multiple rigidity `ThetaAutLift` (PR #40). **The only debt of this file**, with the helper
   `EtThCor219Cyc` (its first conjunct). Per class: intended (expected true) only for the theta
-  class mod `N`, which is still an input.
+  class `η̈^Θ` mod `N` (see the model caveat), which is still an input.
 
 The other statements of WP-B0a are **no longer debts**; they are conclusions:
 
 * `EtThCor218i hv` ([EtTh] Cor. 2.18(i), `Π_Y̲`, `Π_Ÿ̲` characteristic in `Π_v`) follows from
-  the `ThetaAutLift` conjunct of `EtThCor219` (`etThCor218i_of_etThCor219`; the class-level
-  rigidity includes the preservation of `Π_Y̲`, `Π_Ÿ̲`);
-* `EtThCor218 hv N x` ([EtTh] Cor. 2.18(iv)) follows from `EtThCor219` and the existing debt
-  `FISlim` (`etThCor218_of_etThCor219`, MR15's `autLiftsToEnv_of_thetaAutLift`); its consumer
-  `exists_iso_envD` takes these.
+  the class-level conjunct of `EtThCor219` (`etThCor218i_of_etThCor219`; it includes the
+  preservation of `Π_Y̲`, `Π_Ÿ̲`);
+* `EtThCor218 hv N x` ([EtTh] Cor. 2.18(iv)) follows from `EtThCor219` and the existing
+  finite-index slimness debt (`etThCor218_of_etThCor219`, MR15's
+  `autLiftsToEnv_of_thetaAutLift`); its consumer `exists_iso_envD` takes these.
 
 Overlap with the planned debt #14 `EtThThm16` (WP-B1): [EtTh] Thm. 1.6(iii) is the rigidity of
-the theta class of the curve `X_v` of type `(1, 1)`; the `ThetaAutLift` conjunct of `EtThCor219`
-is its form for `X̲_v` and the `l`-th root of the class mod `N` ([EtTh] Cor. 2.19(iii), via
-Prop. 2.4, 2.6). WP-B1 must derive this conjunct from `EtThThm16` (and [EtTh] Prop. 2.6) rather
+the theta class of the curve `X_v` of type `(1, 1)`; the class-level conjunct of `EtThCor219`
+is its form for the cover `X̲_v` and the class mod `N` ([EtTh] Cor. 2.19(iii), via Prop. 2.4,
+2.6). WP-B1 must derive this conjunct from `EtThThm16` (and [EtTh] Prop. 2.6) rather
 than add a parallel debt. Cor. 2.19(ii) (discrete rigidity) is about the system of classes over
 `N` and is not stated here (the classes are not constructed yet).
 
@@ -88,7 +100,7 @@ variable (D v) in
 /-- **The Galois data of `X_v = E_v ∖ {O}`** (`Orbicurve.oncePunctured (Xv D v).E`, the curve of
 type `(1, 1)` under `X̲_v`), in the same `Ω` and over the same `x`-line as the Galois data `DGv`
 of `X̲_v`. -/
-abbrev DGXv : GaloisData (Kv D v) (Anabelian.Genuine.xG (Xv D v).E) :=
+noncomputable abbrev DGXv : GaloisData (Kv D v) (Anabelian.Genuine.xG (Xv D v).E) :=
   Anabelian.Genuine.galoisData (Xv D v).E 1 ⊥ false
 
 /-- `0 < ℓ` for the level of `X̲_v`. -/
@@ -99,11 +111,12 @@ lemma level_pos_Xv : 0 < (Xv D v).level := by
   exact hℓ.pos
 
 /-- `[ℓ] M = 0` for the subgroup `M ⊆ E_v[ℓ]` of `X̲_v`. -/
-lemma nsmul_M_Xv : ∀ P ∈ (Xv D v).M, (Xv D v).level • P ∈ (⊥ : AddSubgroup (Xv D v).E.toAffine.Point) := by
+lemma nsmul_M_Xv :
+    ∀ P ∈ (Xv D v).M, (Xv D v).level • P ∈ (⊥ : AddSubgroup (Xv D v).E.toAffine.Point) := by
   obtain ⟨-, -, -, hM, -⟩ := D.orb.XKu_type
   rintro _ ⟨P, hP, rfl⟩
-  exact (AddSubgroup.mem_bot).2
-    (AddSubgroup.torsionBy.nsmul_iff.1 (Orbicurve.pointMap_mem_torsion _ D.orb.XKu (hM hP)))
+  exact (AddSubgroup.mem_bot).2 (AddSubgroup.torsionBy.nsmul_iff.1
+    (Anabelian.Orbicurve.pointMap_mem_torsion _ D.orb.XKu (hM hP)))
 
 /-- **The cover `X̲_v → X_v`** (induced by `[ℓ]`): `Aut(Ω / L_X̲) ⊆ Aut(Ω / L_X)`. -/
 lemma hgp_Xv_le : Anabelian.Genuine.Hgp (Xv D v).E (Xv D v).level (Xv D v).M false ≤
@@ -117,24 +130,25 @@ lemma DGv_HL_le : (DGv D v).HL ≤ (DGXv D v).HL := Subgroup.comap_mono hgp_Xv_l
 
 end Cover
 
-/-! ### The inputs `Π|_{(l·Δ_Θ)}` and `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)` -/
+/-! ### The inputs `Π|_{Δ_Θ}` and `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)` -/
 
 section Inputs
 
 variable (hv : v ∈ D.VBad)
 
-/-- **The input `Π|_{(l·Δ_Θ)}` of the cyclotomic rigidity algorithm** ([EtTh] Cor. 2.18(i),
-2.19(i); Galois presentation): `Π^tp_Ÿ̲ ∩ (preimage of l·Δ_Θ)`, where `l·Δ_Θ ⊆ Δ_X^Θ` is the
-commutator subgroup of the image of `Δ_X̲` in the theta quotient of `Δ_X`, `X = X_v` the
-once-punctured curve under `X̲_v` ([EtTh] Prop. 2.12(i); `coverThetaSubTemp`). -/
-abbrev thetaLV : Subgroup (TempPiv D v) :=
+/-- **The input `Π|_{Δ_Θ}` of the cyclotomic rigidity algorithm** ([EtTh] Cor. 2.18(i), 2.19(i);
+Galois presentation): `Π^tp_Ÿ̲ ∩ (preimage of Δ_Θ)`, `Δ_Θ ⊆ Δ_X^Θ` the cyclotome of the theta
+quotient of `Δ_X`, `X = X_v` the once-punctured curve under `X̲_v` (`coverDeltaThetaSubTemp`).
+[EtTh] writes `Π|_{(l·Δ_Θ)}` for the curve `X̿_v` and the `ℓ`-th root of the class; for the model
+`X̲_v` of `Π_v` and the class `η̈^Θ` itself the cyclotome is `Δ_Θ` (module doc, model caveat). -/
+noncomputable abbrev thetaLV : Subgroup (TempPiv D v) :=
   piYddTemp hv ⊓ coverDeltaThetaSubTemp (DGv_H_le (D := D) (v := v)) DGv_HL_le
     (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
 
 /-- **The input `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)`** ([EtTh] Cor. 2.19(i); Galois presentation):
 `Π^tp_Ÿ̲ ∩ (preimage of Ker(Δ_X ↠ Δ_X^Θ))`, the kernel taken in `Δ_X` of the once-punctured curve
 `X = X_v` ([EtTh] l.2318–2335; `coverThetaKernelTemp`). -/
-abbrev thetaKV : Subgroup (TempPiv D v) :=
+noncomputable abbrev thetaKV : Subgroup (TempPiv D v) :=
   piYddTemp hv ⊓ coverThetaKernelTemp (DGv_H_le (D := D) (v := v)) DGv_HL_le
     (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
 
@@ -146,7 +160,8 @@ itself) is contained in `thetaLV`. -/
 lemma intrinsicThetaLV_le_thetaLV :
     piYddTemp hv ⊓ thetaSubTemp (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
       (Vv_comap D v) ≤ thetaLV hv :=
-  inf_le_inf_left _ (thetaSubTemp_le_coverThetaSubTemp.trans coverThetaSubTemp_le_coverDeltaThetaSubTemp)
+  inf_le_inf_left _
+    (thetaSubTemp_le_coverThetaSubTemp.trans coverThetaSubTemp_le_coverDeltaThetaSubTemp)
 
 /-- The subgroup used in WP-B0a (`Π^tp_Ÿ̲` ∩ the preimage of `[Δ_X̲, [Δ_X̲, Δ_X̲]]`) is contained
 in `thetaKV`. -/
@@ -172,7 +187,7 @@ only for `x` = the theta class mod `N`, not for a general `x`: its only justific
 `etThCor219Cyc_of`, needs the vanishing `hx13` of the class on `thetaKV`, [EtTh] Prop. 1.3, which
 holds only for the theta class): for every mono-theta environment `M` with an isomorphism
 `f : M ≅ envD hv N x` and input subgroups of `M` corresponding to the intrinsic inputs `thetaLV`
-(`Π|_{(l·Δ_Θ)}`), `thetaKV`, `Δ_Y̲` of `Π_v`, the algorithmic isomorphism of cyclotomes of `M`
+(`Π|_{Δ_Θ}`), `thetaKV`, `Δ_Y̲` of `Π_v`, the algorithmic isomorphism of cyclotomes of `M`
 (`MonoThetaEnv.IsCyc`, [EtTh] Cor. 2.19(i)) is carried to `s^alg(l) ↦ x(l)⁻¹`. -/
 def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   ∀ (M : MonoThetaEnv.{0}) (f : MonoThetaEnv.Iso M (envD hv N x)) (Lsub Ksub Dsub : Subgroup M.G),
@@ -200,8 +215,9 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
 Cor. 2.18(i), (iv) are consequences (`etThCor218i_of_etThCor219`, `etThCor218_of_etThCor219`),
 not separate debts. Cor. 2.19(ii) (discrete rigidity) is about the system of classes over `N`
 and is not included. **Scope:** a statement about a given class `x`, intended (expected true)
-only for `x` = the theta class `η̈^{Θ,l·ℤ×μ₂}` mod `N` (of standard type, [EtTh] Def. 1.9(ii),
-2.7), which is still an input of `envD` (WP-B0b); expected false for a general `x`. For the theta
+only for `x` = the theta class mod `N` (of standard type, [EtTh] Def. 1.9(ii), 2.7; for the model
+`X̲_v` of `Π_v` this is `η̈^Θ` mod `N` itself, module doc), which is still an input of `envD`
+(WP-B0b); expected false for a general `x`. For the theta
 class, the second conjunct is to be derived from the planned debt #14 `EtThThm16` (WP-B1), not
 counted twice. -/
 def EtThCor219 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
@@ -229,8 +245,8 @@ variable (N : ℕ) [NeZero N]
 topological group `Π_v` (in its Galois presentation `TempPiv D v`) lifts to an automorphism of the
 environment `envDTemp hv N x` lying over it. By `autLiftsToEnv_iff_functorial` this is the
 functoriality ([EtTh] Cor. 2.18(ii)) of `envD`, see `exists_iso_envD`. Not a debt: a conclusion
-of `EtThCor219` and `FISlim` (`etThCor218_of_etThCor219`). Per class; intended for the theta
-class mod `N`. -/
+of `EtThCor219` and finite-index slimness (`etThCor218_of_etThCor219`). Per class; intended
+for the theta class mod `N`. -/
 def EtThCor218 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   AutLiftsToEnv (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
     (isOpen_ker_actTemp N) (isCocycle_of_mem_contCocycles _) (isCocycle_repV hv N x)
@@ -248,17 +264,21 @@ lemma isCharacteristicT_of_forall_iff {P : Type*} [Group P] [TopologicalSpace P]
     refine ⟨α.symm y, (h α _).1 ?_, α.apply_symm_apply y⟩
     rwa [α.apply_symm_apply]
 
-/-- **`EtThCor219` gives [EtTh] Cor. 2.18(i)**: the `ThetaAutLift` conjunct includes the
+/-- **`EtThCor219` gives [EtTh] Cor. 2.18(i)**: the class-level conjunct includes the
 preservation of `Π^tp_Y̲`, `Π^tp_Ÿ̲` by every automorphism of `TempPiv D v`; transport along the
 canonical `pivEquivTemp`. -/
 theorem etThCor218i_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (h : EtThCor219 hv N x) : EtThCor218i hv := by
-  refine ⟨isCharacteristicT_transportSub (isCharacteristicT_of_forall_iff fun α y => ?_) _,
-    isCharacteristicT_transportSub (isCharacteristicT_of_forall_iff fun α y => ?_) _⟩
-  · obtain ⟨-, -, -, -, -, hPY, -⟩ := h.2 α
-    exact hPY y
-  · obtain ⟨-, -, -, -, hPYdd, -⟩ := h.2 α
-    exact hPYdd y
+  -- `Exists.elim` instead of `obtain`: destructuring the instantiated existential with `rcases`
+  -- times out at this concrete instance.
+  have h1 : IsCharacteristicT (piYTemp hv) := isCharacteristicT_of_forall_iff fun α y =>
+    (h.2 α).elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 =>
+      h0.elim fun _ h0 => h0.1 y
+  have h2 : IsCharacteristicT (piYddTemp hv) := isCharacteristicT_of_forall_iff fun α y =>
+    (h.2 α).elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 =>
+      h0.elim fun hPYdd _ => hPYdd y
+  exact ⟨isCharacteristicT_transportSub h1 (pivEquivTemp D v hv),
+    isCharacteristicT_transportSub h2 (pivEquivTemp D v hv)⟩
 
 /-- **Constant multiple rigidity gives the lifting**: `EtThCor219` implies `EtThCor218` under
 `FISlim Π^tp_Y̲` (via `autLiftsToEnv_of_thetaAutLift`, MR15's `exists_aut_autPY_eq`). -/

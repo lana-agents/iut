@@ -12,7 +12,7 @@ hDGC	352	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	41	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
-FISlim	77	MR13	finite-index slimness of Pi^tp_Y
+FISlim	78	MR13	finite-index slimness of Pi^tp_Y
 CuspDecompFix	15	MR18	CuspSet = geometric cusps
 ActCompat	26	MR18	generic action compatibility
 PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
@@ -28,7 +28,7 @@ TauLift	26	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
 hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
-IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
+IsThetaRootModel	5	MR1	[EtTh] Def 2.5 (weakened def)
 # Wave 2 R8b (2026-12-15): the local Belyi input at K_v (Reconstruction/Cusp/BelyiSpecPadic.lean,
 # Thm19/DecompIsoPadic.lean) and the reduction of PFixedLift (PrimeStrip/PFixedField.lean). The
 # PFixedLift/TauLift lines there are conclusions of reductions (pFixedLift_of_fieldLift,
@@ -226,7 +226,13 @@ AbsTopIIICor110h	18	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # EtThCor219 (+ helper EtThCor219Cyc). AutLiftsToEnv +1 (body of EtThCor218), ThetaAutLift +3 (body of EtThCor219 and
 # docstrings), FISlim +5 (hypothesis hPY of etThCor219Cyc_of, etThCor218_of_etThCor219 and docstrings: pass-through),
 # DeltaCharacteristic +1 and TempThetaAutLift +1 (docstring mentions only, not new consumers).
-EtThCor218i	4	WP-B0b/Phase II	[EtTh] Cor. 2.18(i) for the genuine Pi_v (v in V^bad): Pi_Y = Ker chi_v and Pi_Ydd = Ker (chi_v, eps_v) are preserved by every automorphism of the topological group Pi_v (no class involved; the G_K part is DeltaCharacteristic)
-EtThCor218	12	WP-B0b/Phase II	[EtTh] Cor. 2.18(iv) surjectivity for the genuine Pi_v: every automorphism of Pi_v lifts to envD hv N x over it (per class x: intended, expected true, only for x = the theta class mod N of WP-B0b; expected false for general x)
-EtThCor219	10	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the intrinsic inputs thetaLV, thetaKV, and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.19(ii) to be added in WP-B0b)
-EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env)
+# MR30 Phase I WP-B0b (2026-12-23, Iut/EtaleTheta/Env/ThetaCover.lean, Iut/Multiradial/MonoTheta/GenuineRigidity.lean): the
+# inputs thetaLV, thetaKV are recomputed as in [EtTh] (theta quotient of the once-punctured X_v under X_v-underline, not
+# of Delta of X_v-underline itself); the debts moved from MonoTheta/Genuine.lean to GenuineRigidity.lean and were
+# consolidated: EtThCor218i (Cor. 2.18(i)) and EtThCor218 (Cor. 2.18(iv)) are now proved from EtThCor219 (+ FISlim) and
+# their lines are deleted. EtThCor219 +9, EtThCor219Cyc +1 (docstring mentions in the new file and module docs; the
+# consumers are unchanged: cyclotomicRigidity_envD, etThCor218i_of_etThCor219, etThCor218_of_etThCor219, exists_iso_envD).
+# FISlim +1 (exists_iso_envD now takes FISlim + EtThCor219 instead of EtThCor218: pass-through). IsThetaRootModel +1
+# (docstring mention of the model caveat in MonoTheta/Genuine.lean: Pi_v is the record model of type (1, Z/lZ)).
+EtThCor219	19	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of Delta_Theta of the once-punctured X_v) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)), and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.18(i), (iv) are proved from it (+ FISlim); Cor. 2.19(ii) not included; the class-level conjunct is to be derived from the planned #14 EtThThm16 in WP-B1, not counted twice)
+EtThCor219Cyc	8	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env)
