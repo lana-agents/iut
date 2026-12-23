@@ -22,8 +22,8 @@ evaluation points labelled `j` (IUT II, Cor. 2.5(ii)), gives the `μ_{2l}`-orbit
   the inverse of this factor: `ξ^ℓ·s^{−a²} = 1 ⟺ ξ = ζ·gaussGen D v j` with `ζ^ℓ = 1`; and
   `isValueProfile_iff_evalFactor`: the value profiles of `Gauss.lean` are exactly the families of
   such roots.
-* **`exists_thetaClassTemp_gaussGen`**: at `K_v`, with `i ∈ K_v` the image of `√−1 ∈ F`
-  (IUT I, Def. 3.1(a), `IsInitialThetaGlobalData.sqrt_neg_one`), and `‖2‖ = 1` from the odd residue
+* **`thetaClassAtEvalPoints_badPlace`** (with `evalValue_eq_gaussGen`): at `K_v`, with
+  `i ∈ K_v` the image of `√−1 ∈ F` (IUT I, Def. 3.1(a), `IsInitialThetaGlobalData.sqrt_neg_one`), and `‖2‖ = 1` from the odd residue
   characteristic of `V^bad` (`tameResidueChar_of_isBadPlace`): for MR14's tempered theta class of
   the Tate curve `E_{q_v}` over `K_v`, the restriction to the decomposition group of the
   evaluation point labelled `j + 1` is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`.
@@ -121,55 +121,35 @@ theorem exists_sqrt_neg_one (v : FinitePlace D.Kt) :
     exact one_ne_zero (neg_eq_zero.1 hf.symm)
   exact ⟨Units.mk0 _ h0, Units.ext (by simp [sq, hf])⟩
 
-set_option hygiene false in
-local notation "K_v" => completionAt D.Kt v
-set_option hygiene false in
-local notation "Ωv" => FFClosure (curveE (D.tate.S v hv).t.tateCurve)
-set_option hygiene false in
-local notation "τv" => CurvesJacobian.Cusp.coordT (CurvesJacobian.Cusp.xN (D.tate.S v hv).t.tateCurve)
+/-- **The Gaussian values at a bad place, from the evaluated theta class** (IUT II, Cor. 2.5(ii),
+Remark 2.5.1(i), for MR14's class of the Tate curve `E_{q_v}` over `K_v`): the statement
+`EtaleTheta.ThetaClassAtEvalPoints` at `K = K_v`, `q = q_v^{2ℓ}` (`D.tate.S v hv`), `s = q_v^ℓ`
+(`EtaleTheta.sqrtQ`), `i ∈ K_v` with `i² = −1` (e.g. from `exists_sqrt_neg_one`), and `O` the
+unit ball of `K_v` (passed with its characterising property). It says that the class restricted
+to the decomposition group of the evaluation point labelled `a` is the Kummer class of
+`s^{−a²}·Θ̈(i)`; at the label `a = j + 1` this factor is `(gaussGen D v j)^{−ℓ}·Θ̈(i)`
+(`sqrtQ_zpow_neg_sq`). Under C1, as in MR14. A direct instance of
+`EtaleTheta.exists_thetaClassTemp_evalPoints` (no new content beyond the generic theorem). -/
+theorem thetaClassAtEvalPoints_badPlace {v : FinitePlace D.Kt} (hv : IsBadK D v)
+    (O : ValuationSubring (completionAt D.Kt v))
+    (hO : ∀ x : completionAt D.Kt v, x ∈ O ↔ ‖x‖ ≤ 1)
+    {i : (completionAt D.Kt v)ˣ} (hi : i ^ 2 = -1) :
+    haveI : (D.tate.S v hv).t.tateCurve.IsElliptic :=
+      (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
+    EtaleTheta.ThetaClassAtEvalPoints (tame_of_isBadK D hv).2 (EtaleTheta.sqrtQ_sq D hv) O hO i :=
+  haveI : (D.tate.S v hv).t.tateCurve.IsElliptic :=
+    (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
+  EtaleTheta.exists_thetaClassTemp_evalPoints (tame_of_isBadK D hv).1 _ _ O hO hi
 
-set_option maxHeartbeats 1000000 in
--- instantiating `exists_thetaClassTemp_evalPoints` at the completion `K_v`
-/-- **The Gaussian values at a bad place, derived from the evaluated theta class** (IUT II,
-Cor. 2.5(ii), Remark 2.5.1(i), for MR14's class of the Tate curve `E_{q_v}` over `K_v`): for the
-system of `exists_thetaClassTemp` over `K_v` and `i ∈ K_v` with `i² = −1`, at every label
-`j + 1` (`j : Fin ℓ*`), every level `N = 2(m+1)` and every `K_v`-point `u` of `Ÿ'_N` over the
-evaluation point `s^{j+1}·i` (`s = q_v^ℓ`), the class mod `n ∣ N` restricted to the decomposition
-group of a rational point `x` over `u` is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`.
-`O` is the unit ball of `K_v` (passed with its characterising property). Under C1, as in MR14. -/
-theorem exists_thetaClassTemp_gaussGen {v : FinitePlace D.Kt} (hv : IsBadK D v)
-    (O : ValuationSubring K_v) (hO : ∀ x : K_v, x ∈ O ↔ ‖x‖ ≤ 1)
-    {i : K_vˣ} (hi : i ^ 2 = -1) :
-    haveI : (D.tate.S v hv).t.tateCurve.IsElliptic := (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
-    ∃ (L : ℕ → IntermediateField (K₀ K_v τv) Ωv)
-      (hL : ∀ m, IsOpen ((L m).fixingSubgroup : Set (Ωv ≃ₐ[K₀ K_v τv] Ωv)))
-      (_ : ∀ m, Fact ((CurvesJacobian.Cusp.hemiData (D.tate.S v hv).t.tateCurve).L ≤ L m))
-      (_ : ∀ m, Algebra.Etale (EtaleTheta.DX (D.tate.S v hv).t).R
-        (fieldData (CurvesJacobian.Cusp.transcendental_tau (D.tate.S v hv).t.tateCurve) (L m) (hL m)).R)
-      (η : ∀ m, units
-        (fieldData (CurvesJacobian.Cusp.transcendental_tau (D.tate.S v hv).t.tateCurve) (L m) (hL m))),
-      EtaleTheta.etaleTheta (D.tate.S v hv).t i ≠ 0 ∧
-      ∀ (j : Fin (Wall.nC D)) (m : ℕ) (u : K_vˣ),
-        u ^ (2 * (m + 1)) = EtaleTheta.evalPoint (EtaleTheta.sqrtQ D v) i (j.1 + 1 : ℕ) →
-        ∃ x : RatPoint
-            (fieldData (CurvesJacobian.Cusp.transcendental_tau (D.tate.S v hv).t.tateCurve) (L m) (hL m)),
-          (∃ V : ValuationSubring Ωv, V ≤ x.A ∧ V.comap (algebraMap K_v Ωv) = O) ∧
-          ∀ (V : ValuationSubring Ωv) (hV : V.comap (algebraMap K_v Ωv) = O), V ≤ x.A →
-          ∀ (hC1 : EtaleTheta.LevelsDominated V hV
-              (EtaleTheta.tateDataX O hO (EtaleTheta.sqrtQ_sq D hv) (tame_of_isBadK D hv).2) hL)
-            (n : ℕ) [NeZero n], n ∣ 2 * (m + 1) →
-            EtaleTheta.ClassAtPoint V hV
-              (EtaleTheta.tateDataX O hO (EtaleTheta.sqrtQ_sq D hv) (tame_of_isBadK D hv).2)
-              hL η hC1 m n ((gaussGen D v j ^ D.ℓ)⁻¹ * EtaleTheta.etaleTheta (D.tate.S v hv).t i) := by
-  haveI : (D.tate.S v hv).t.tateCurve.IsElliptic := (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
-  obtain ⟨L, hL, hX, het, η, -, -, hi0, hev⟩ :=
-    EtaleTheta.exists_thetaClassTemp_evalPoints (tame_of_isBadK D hv).1
-      (tame_of_isBadK D hv).2 (EtaleTheta.sqrtQ_sq D hv) O hO hi
-  refine ⟨L, hL, hX, het, η, hi0, fun j m u hu => ?_⟩
-  obtain ⟨x, hV, hcls⟩ := hev _ m u hu
-  refine ⟨x, hV, fun V hV' hVA hC1 n _ hn => ?_⟩
-  have h := hcls V hV' hVA hC1 n hn
-  rwa [sqrtQ_zpow_neg_sq] at h
+/-- **The evaluated value at the label `j + 1` is `(gaussGen D v j)^{−ℓ}·Θ̈(i)`**: the value in
+`thetaClassAtEvalPoints_badPlace` at the evaluation point labelled `j + 1`, rewritten with
+`sqrtQ_zpow_neg_sq`. -/
+theorem evalValue_eq_gaussGen {v : FinitePlace D.Kt} (hv : IsBadK D v)
+    (i : (completionAt D.Kt v)ˣ) (j : Fin (Wall.nC D)) :
+    ((EtaleTheta.sqrtQ D v : (completionAt D.Kt v)ˣ) : completionAt D.Kt v) ^
+        (-((j.1 + 1 : ℕ) : ℤ) ^ 2) * EtaleTheta.etaleTheta (D.tate.S v hv).t i =
+      (gaussGen D v j ^ D.ℓ)⁻¹ * EtaleTheta.etaleTheta (D.tate.S v hv).t i := by
+  rw [sqrtQ_zpow_neg_sq]
 
 end ThetaLink
 

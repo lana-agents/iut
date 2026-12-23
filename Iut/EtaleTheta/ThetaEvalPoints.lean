@@ -227,40 +227,49 @@ variable [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0
   (hs : s ^ 2 = t.q) (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
   {i : Kˣ} (hi : i ^ 2 = -1)
 
+variable (h12 hs O hO) in
+/-- **The tempered theta class at the evaluation points is the Gaussian** (a `Prop` def used only
+as a conclusion, like `ClassAtPoint`; the statement of `exists_thetaClassTemp_evalPoints`): there
+is a system as in `exists_thetaClassTemp` such that `Θ̈(i) ≠ 0` and, for every label `a ∈ ℤ`,
+every level `N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation point `s^a·i`
+(`u^N = s^a·i`), there is a `K`-rational point `x` of the level over `u` (with a base point
+`V ≤ x.A` over `O`), and for every such base point and every `n ∣ N` the class mod `n`
+restricted to the decomposition group of `x` is the Kummer class of `s^{−a²}·Θ̈(i)`. -/
+def ThetaClassAtEvalPoints (i : Kˣ) : Prop :=
+  ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
+    (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
+    (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
+    (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
+    (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))),
+    ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
+    (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+      ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
+        (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
+    etaleTheta t i ≠ 0 ∧
+    ∀ (a : ℤ) (j : ℕ) (u : Kˣ), u ^ (2 * (j + 1)) = evalPoint s i a →
+      ∃ x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)),
+        (∃ V : ValuationSubring Ω, V ≤ x.A ∧ V.comap (algebraMap K Ω) = O) ∧
+        ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O), V ≤ x.A →
+        ∀ (hC1 : LevelsDominated V hV (tateDataX O hO hs h12) hL) (n : ℕ) [NeZero n],
+          n ∣ 2 * (j + 1) →
+          ClassAtPoint V hV (tateDataX O hO hs h12) hL η hC1 j n
+            ((s : K) ^ (-a ^ 2) * etaleTheta t i)
+
 set_option maxHeartbeats 2000000 in
 -- destructuring `exists_thetaClassTemp_points` (concrete Tate-curve levels) is slow to unify
 include h2 hi in
 /-- **The tempered étale theta class at the evaluation points is the Gaussian** (IUT II,
 Cor. 2.5(ii) with Remark 2.5.1(i), for MR14's class of the Tate curve; [EtTh] Prop. 1.4(ii),
-(iii)): for the system of `exists_thetaClassTemp`, every label `a ∈ ℤ`, every level
-`N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation point `s^a·i` (`u^N = s^a·i`),
-there is a `K`-rational point `x` of the level over `u`, and for every base point `V ≤ x.A` over
-`O` and every `n ∣ N`, the class mod `n` (`classAt η j n = thetaClassTemp η n`) restricted to the
-decomposition group of `x` is the Kummer class of `s^{−a²}·Θ̈(i)` (`ClassAtPoint`).
+(iii)): `ThetaClassAtEvalPoints`. For the system of `exists_thetaClassTemp`, every label `a`,
+every level `N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation point `s^a·i`, the
+class mod `n ∣ N` restricted to the decomposition group of a rational point over `u` is the
+Kummer class of `s^{−a²}·Θ̈(i)`.
 
 The label enters only through the Gaussian factor `s^{−a²} = q^{−a²/2}`; the constant `Θ̈(i)`
 (`≠ 0`) is the same for all labels and levels (the scalar-multiple indeterminacy of the theta
 class, [EtTh] Prop. 1.3, fixed in IUT by the normalisation at the label `0`). Under C1
 (`LevelsDominated`) as hypothesis, as everywhere on `Π^tp_Ÿ`. -/
-theorem exists_thetaClassTemp_evalPoints :
-    ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
-      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
-      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
-      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
-      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))),
-      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
-      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
-        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
-          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
-      etaleTheta t i ≠ 0 ∧
-      ∀ (a : ℤ) (j : ℕ) (u : Kˣ), u ^ (2 * (j + 1)) = evalPoint s i a →
-        ∃ x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)),
-          (∃ V : ValuationSubring Ω, V ≤ x.A ∧ V.comap (algebraMap K Ω) = O) ∧
-          ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O), V ≤ x.A →
-          ∀ (hC1 : LevelsDominated V hV (tateDataX O hO hs h12) hL) (n : ℕ) [NeZero n],
-            n ∣ 2 * (j + 1) →
-            ClassAtPoint V hV (tateDataX O hO hs h12) hL η hC1 j n
-              ((s : K) ^ (-a ^ 2) * etaleTheta t i) := by
+theorem exists_thetaClassTemp_evalPoints : ThetaClassAtEvalPoints h12 hs O hO i := by
   have h2' : (2 : K) ≠ 0 := two_ne_zero
   obtain ⟨L, hL, hX, het, η, htr, hcomp, hpts⟩ := exists_thetaClassTemp_points h2 h12 hs O hO
   refine ⟨L, hL, hX, het, η, htr, hcomp,

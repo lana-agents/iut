@@ -495,7 +495,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       group of (a rational point of a level over) the evaluation point labelled `a` is the Kummer
       class of `s^{−a²}·Θ̈(i)` — IUT II Cor. 2.5(ii) + Rem. 2.5.1(i) for this class.
     - `ThetaLink/GaussEval.lean`: at a bad place of `D` (with `√−1 ∈ F`, odd residue
-      characteristic), `exists_thetaClassTemp_gaussGen`: the evaluated class at the label `j + 1`
+      characteristic), `thetaClassAtEvalPoints_badPlace` + `evalValue_eq_gaussGen`: the evaluated class at the label `j + 1`
       is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`; `isValueProfile_iff_evalFactor`. So the
       `ℓ`-th powers of `q_v^{j²}` are derived; `q_v^{j²}` itself only up to `μ_ℓ` (elementary root
       extraction; the `l`-th root class of `X̿_v` is not evaluated). `gaussGen` remains a `def`.

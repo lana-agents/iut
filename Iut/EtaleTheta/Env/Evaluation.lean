@@ -73,6 +73,7 @@ theorem cohomologous_evalCoc {η η' : PYdd → μ}
 @[simp] lemma evalCoc_mul (η η' : PYdd → μ) (s : G →* PYdd) :
     evalCoc (η * η') s = evalCoc η s * evalCoc η' s := rfl
 
+omit [CommGroup μ] in
 /-- **A unit multiple of the theta class evaluates to the unit**: the restriction `κ ∘ aug` of a
 cochain `κ` of `G` evaluates to `κ` along a section. -/
 theorem evalCoc_resAug (κ : G → μ) {s : G →* PYdd} (hs : ∀ g, aug (s g) = g) :
