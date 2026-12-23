@@ -73,7 +73,9 @@ characterisation: the action of the automorphisms on the whole `H¹` is trivial.
 
 noncomputable section
 
-open CategoryTheory KummerTheory Iut.Multiradial.Theater
+open CategoryTheory KummerTheory Iut.Frobenioid Iut.Multiradial.Theater Iut.Multiradial.PrimeStrip
+
+set_option linter.unusedSectionVars false
 
 namespace Iut.Multiradial.Global
 
@@ -98,14 +100,11 @@ instance : IsTopologicalGroup (Coef pr) := inferInstanceAs (IsTopologicalGroup (
 
 instance : MulDistribMulAction Q (Coef pr) := MulDistribMulAction.compHom (ZHatOne K Ω) pr
 
-lemma Coef.smul_def (q : Q) (x : Coef pr) :
-    q • x = (pr q • (x : ZHatOne K Ω) : ZHatOne K Ω) := rfl
-
 instance : ContinuousConstSMul Q (Coef pr) where
   continuous_const_smul q := by
     change Continuous fun x : ZHatOne K Ω => (pr q • x : ZHatOne K Ω)
     apply continuous_induced_rng.2
-    change Continuous fun x : ZHatOne K Ω => fun i => pr q • (x : ∀ i, Mu i.n Ω) i
+    change Continuous fun x : ZHatOne K Ω => fun i => pr q • (x : ∀ i : KummerIndex K, Mu i.n Ω) i
     exact continuous_pi fun i =>
       continuous_of_discreteTopology.comp ((continuous_apply i).comp continuous_subtype_val)
 
@@ -194,7 +193,8 @@ theorem mem_kumSet_iff (hpr : Continuous pr) (s : HShell ρ hρ (HQ pr) X) :
     exact ⟨a, rfl⟩
   · rintro ⟨a, ha⟩
     obtain ⟨e, x, rfl⟩ := HShell.mk_surjective s
-    exact ⟨e, a, by rw [projH_mk] at ha; rw [ha]⟩
+    obtain rfl : x = kummerQ hpr a := ha.symm
+    exact ⟨e, a, rfl⟩
 
 /-- **The transport along every class of equivalences preserves the Kummer classes.** -/
 theorem kumSet_map (hpr : Continuous pr) (c : CatIsom X Y) {s : HShell ρ hρ (HQ pr) X}
