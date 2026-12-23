@@ -310,6 +310,22 @@ description of `Aut(π₁(C_{F_mod}))` at all. -/
 def Cor53iLift : Prop :=
   (fCircFrob D).AutLift ∧ (fStarFrob D).AutLift
 
+/-- **A reduction of the `F^⊛` part of `Cor53iLift`** (not a discharge): if every continuous
+automorphism of `π₁(C_{F_mod})` is inner (`hinn`), then `F^⊛` has `AutLift`. A self-equivalence
+of `†D^⊛` is `α_*` for an automorphism `α` ([Mzk2] Prop 3.2, `orbitEquivRecon_of_profinite`); for
+`α` inner, `α_* ≅ id`, which the identity of `F^⊛` lifts. `hinn` (an anabelian statement about
+`π₁(C_{F_mod})`) is **not** proved in the repository and is not used as a hypothesis elsewhere;
+no published reference for it in this form is recorded here, so it is not a named debt. -/
+theorem fStarFrob_autLift_of_inner
+    (hinn : ∀ α : piCmod D ≃ₜ* piCmod D, ∃ γ : piCmod D, ∀ x, α x = γ * x * γ⁻¹) :
+    (fStarFrob D).AutLift := by
+  intro e
+  obtain ⟨α, ⟨i⟩⟩ := (orbitEquivRecon_of_profinite : OrbitEquivRecon (piCmod D) (piCmod D)) e
+  obtain ⟨γ, hγ⟩ := hinn α
+  refine ⟨FrobCat.Iso.refl _, ⟨?_⟩⟩
+  exact isoFunctorRefl.symm ≪≫
+    (OrbitObj.mapFunctorConjIso _ _ _ _ γ (fun x => by simpa using hγ x)).symm ≪≫ i.symm
+
 /-- **Corollary 5.3 (i) for the models from its lifting half** (the rigidity half is proved). -/
 theorem cor53i_of_lift (h : Cor53iLift D) : Cor53i D :=
   ⟨fCircFrob_autRigid D, h.1, fStarFrob_autRigid D, h.2⟩

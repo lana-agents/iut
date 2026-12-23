@@ -221,29 +221,33 @@ lemma exists_unit_of_valuation_eq_one {z : L} (hz : z ≠ 0)
 /-- In the unit group, an element that is an `m`-th power for every `m` is `1`. -/
 lemma unit_eq_one_of_forall_pow {u : (𝓞 L)ˣ} (h : ∀ m : ℕ, 0 < m → ∃ w : (𝓞 L)ˣ, u = w ^ m) :
     u = 1 := by
-  -- the image of `u` in the free `ℤ`-module `U / torsion` is divisible by every `m`
-  have htors : u ∈ Units.torsion L := by
-    let b := Units.basisModTorsion L
-    let f : (𝓞 L)ˣ → Additive ((𝓞 L)ˣ ⧸ Units.torsion L) :=
-      fun x => Additive.ofMul (QuotientGroup.mk x)
-    have hf : ∀ (x : (𝓞 L)ˣ) (m : ℕ), f (x ^ m) = m • f x := fun x m => by
-      simp only [f, QuotientGroup.mk_pow, ofMul_pow]
-    have hzero : f u = 0 := by
-      refine b.ext_elem fun i => ?_
-      rw [map_zero, Finsupp.zero_apply]
-      set c := b.repr (f u) i
-      obtain ⟨w, hw⟩ := h (c.natAbs + 1) (Nat.succ_pos _)
-      refine int_eq_zero_of_eq_mul (t := b.repr (f w) i) ?_
-      change b.repr (f u) i = _
-      rw [hw, hf, map_nsmul, Finsupp.smul_apply, nsmul_eq_mul]
-    simpa [f, QuotientGroup.eq_one_iff] using hzero
+  -- in `u = ζ ∏ fᵢ^{eᵢ}` (Dirichlet), every exponent `eᵢ` is divisible by every `m`
+  have htors : u ∈ NumberField.Units.torsion L := by
+    obtain ⟨⟨ζ, e⟩, hu, huniq⟩ := NumberField.Units.exist_unique_eq_mul_prod L u
+    have he : ∀ i, e i = 0 := fun i => by
+      set n : ℕ := (e i).natAbs + 1
+      obtain ⟨w, hw⟩ := h n (Nat.succ_pos _)
+      obtain ⟨⟨ζ', e'⟩, hw', -⟩ := NumberField.Units.exist_unique_eq_mul_prod L w
+      have hmem : (ζ' : (𝓞 L)ˣ) ^ n ∈ NumberField.Units.torsion L := pow_mem ζ'.2 n
+      have key := huniq (⟨⟨_, hmem⟩, fun j => (n : ℤ) * e' j⟩) (by
+        change u = (ζ' : (𝓞 L)ˣ) ^ n * ∏ j, NumberField.Units.fundSystem L j ^ ((n : ℤ) * e' j)
+        rw [hw, hw', mul_pow, ← Finset.prod_pow]
+        congr 1
+        refine Finset.prod_congr rfl fun j _ => ?_
+        rw [← zpow_natCast, ← zpow_mul, mul_comm])
+      have hi := congrFun (congrArg Prod.snd key) i
+      exact int_eq_zero_of_eq_mul (t := e' i) hi.symm
+    have hprod : ∏ i, NumberField.Units.fundSystem L i ^ e i = 1 :=
+      Finset.prod_eq_one fun i _ => by rw [he i, zpow_zero]
+    rw [hu, hprod, mul_one]
+    exact ζ.2
   -- `u = w^n` with `n` the order of the torsion group; then `w` is torsion and `w^n = 1`
-  haveI : Fintype (Units.torsion L) := Fintype.ofFinite _
-  obtain ⟨w, hw⟩ := h (Nat.card (Units.torsion L)) Nat.card_pos
-  have hwt : w ∈ Units.torsion L := by
-    have h1 : IsOfFinOrder (w ^ Nat.card (Units.torsion L)) := hw ▸ htors
+  haveI : Fintype (NumberField.Units.torsion L) := Fintype.ofFinite _
+  obtain ⟨w, hw⟩ := h (Nat.card (NumberField.Units.torsion L)) Nat.card_pos
+  have hwt : w ∈ NumberField.Units.torsion L := by
+    have h1 : IsOfFinOrder (w ^ Nat.card (NumberField.Units.torsion L)) := hw ▸ htors
     exact h1.of_pow Nat.card_pos.ne'
-  have := pow_card_eq_one' (G := Units.torsion L) (x := ⟨w, hwt⟩)
+  have := pow_card_eq_one' (G := NumberField.Units.torsion L) (x := ⟨w, hwt⟩)
   rw [hw]
   exact congrArg Subtype.val this
 
