@@ -371,18 +371,31 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - The procession of the HT's `D⊢`-strips and its comparison with `coricProc`. This needs an
       object-level `D ↦ D⊢` for prime-strips (only the model functor `PrimeStrip.toVdash` exists).
       Owner: WP-H2b or WP-Λ.
-  - *Status WP-H2b (branch `wp-h2b-ht`, 2026-12-23): in progress.* `Theater/NFBridge.lean`: the global
-    part `‡F^⊚ ⇢ ‡F^⊛` of the NF-bridge (Def 5.5 (i) (b), (c)), built from `D`: `fStarFrob D` (`F^⊛`
-    over `†D^⊛`), `fCircFrob D` (`F^⊛|D^⊚`, monoids pulled back along `dCircToStar`), `restrictStar`,
-    `FCircCat`/`FStarCat`/`NFArrow`/`NFGlobal`, `NFGlobal.Iso`, `nonempty_iso` (no hypotheses) and
-    `NFGlobal.Iso.toD_bijective` from the new IUT-internal debt `Cor53i` (Cor 5.3 (i) for the
-    models, §3.2). Ex 5.1 (i): every `D^⊚`-iso has a unique compatible `D^⊛`-iso
-    (`exists_starIso` from `hEl`, `hS`, `hDGC`, `hj`; `starIso_unique` unconditional, via the new
-    `Theater/MapRigid.lean`), so `NFGlobal.Iso.toDcirc_bijective`: `Isom(F^⊚ ⇢ F^⊛) ≅ Isom(D^⊚)`.
-    `HT` now records `NFGlobal` (`HT.Dcirc` = base category of `†F^⊚`), `HT.Iso` an `NFGlobal.Iso`;
-    `HT.isoToD_bijective` (Cor 5.6 (i), 6.12 (i) and the NF-bridge part of 5.6 (ii) for the data
-    recorded) takes `Cor53i`, `hEl`, `hS`, `hDGC`, `hj` in addition.
-    Not done: `ψ^NF` (needs `F^⊚|δ`, Ex 5.4 (iv)), Cor 5.3 (i) itself.
+  - *Status WP-H2b (PR #57, branch `wp-h2b-ht`, 2026-12-23): the NF-bridge part done; the rest
+    is split off as WP-H2c (below).* `Theater/NFBridge.lean`: the global part `‡F^⊚ ⇢ ‡F^⊛` of the
+    NF-bridge (Def 5.5 (i) (b), (c)), built from `D`: `fStarFrob D` (`F^⊛` over `†D^⊛`),
+    `fCircFrob D` (`F^⊛|D^⊚`, monoids pulled back along `circToStar`, i.e. along
+    `π₁(C̲_K) ↪ π₁(C_K) ↪ π₁(C_{F_mod})`), `restrictStar`, `FCircCat`/`FStarCat`/`NFArrow`/`NFGlobal`,
+    `NFGlobal.Iso`, `nonempty_iso` (no hypotheses), `NFGlobal.Iso.toD_bijective` from the new
+    IUT-internal debt `Cor53i` (Cor 5.3 (i) for the models, §3.2). Ex 5.1 (i): every `D^⊚`-iso has a
+    unique compatible `D^⊛`-iso (`exists_starIso` from `hEl`, `hS`, `hDGC`, `hj`; `starIso_unique`
+    without inputs, via the new `Theater/MapRigid.lean`), so `NFGlobal.Iso.toDcirc_bijective`:
+    `Isom(F^⊚ ⇢ F^⊛) ≅ Isom(D^⊚)`. `HT` records `NFGlobal` (`HT.Dcirc` = base category of `†F^⊚`),
+    `HT.Iso` an `NFGlobal.Iso`; `HT.isoToD_bijective` (Cor 5.6 (i), 6.12 (i) and the NF-bridge part
+    of 5.6 (ii) for the data recorded) takes `Cor53i`, `hEl`, `hS`, `hDGC`, `hj` in addition.
+    Deviation: isomorphisms need to be compatible with `⇢` on the base categories only.
+- **WP-H2c** (after WP-H2b; multi-session) *Rest of the Θ^{±ell}NF-Hodge theater.*
+  - Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
+    to `FixesRat` (the Kummer step, IUT I Ex 5.1 (v): `M^⊛(†D^⊚) ≅ †M^⊛`), `DivGen` (finite class
+    groups) and torsion-freeness. The surjectivity needs automorphisms of the model Frobenioids
+    over `isoFunctor α` (for `F^⊚`: from `piCKu_aut_eq_conj`).
+  - `ψ^NF : ‡F_J → ‡F^⊚` (Def 5.5 (i) (d)); it needs the localisations `‡F^⊚|δ` (Ex 5.4 (iv)).
+  - Cor 5.3 (iv) for `tempFrobV` (`AutRigid`: `FixesRat`, `CuspCompat`, `DivGen`; `TempAutLift`)
+    and `TauLift` at `V^bad` (needs WP-B1).
+  - The Θ- and Θ^±-bridges and the gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). They need the
+    genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
+  - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
+    and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
