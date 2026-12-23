@@ -253,7 +253,8 @@ lemma exists_logv_near (t : InfinitePlace K → ℝ) {ε : ℝ} (hε : 0 < ε) :
   have hU : IsOpen U := isOpen_iInter_of_finite fun v =>
     isOpen_Ioo.preimage ((continuous_apply v).norm)
   have hne : U.Nonempty := by
-    have hq : ∀ v : InfinitePlace K, ∃ q : ℚ, Real.exp (t v - ε) < q ∧ (q : ℝ) < Real.exp (t v + ε) :=
+    have hq : ∀ v : InfinitePlace K,
+        ∃ q : ℚ, Real.exp (t v - ε) < q ∧ (q : ℝ) < Real.exp (t v + ε) :=
       fun v => exists_rat_btwn (Real.exp_lt_exp.2 (by linarith))
     choose q hq using hq
     refine ⟨(fun v => WithAbs.toAbs v.1 ((q v : ℚ) : K) : (v : InfinitePlace K) → WithAbs v.1),

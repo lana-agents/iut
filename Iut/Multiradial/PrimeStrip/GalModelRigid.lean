@@ -207,7 +207,8 @@ lemma fix_objK (hpc : Continuous p) (K : IntermediateField F E) [FiniteDimension
   rw [hobj, objK]
   simp only
   rw [Subgroup.map_comap_eq, ← fixingSubgroup_K₀ hobj,
-    inf_eq_right.2 (IntermediateField.fixingSubgroup_le hK), InfiniteGalois.fixedField_fixingSubgroup]
+    inf_eq_right.2 (IntermediateField.fixingSubgroup_le hK),
+    InfiniteGalois.fixedField_fixingSubgroup]
 
 /-- The finite extension `K₀(y)`. -/
 abbrev Ky (y : E) : IntermediateField F E := K₀ (P := P) ⊔ IntermediateField.adjoin F {y}
@@ -221,7 +222,8 @@ lemma mem_Ky (y : E) : y ∈ Ky (P := P) y :=
   le_sup_right (a := K₀ (P := P)) (IntermediateField.subset_adjoin F {y} (Set.mem_singleton y))
 
 include hobj in
-lemma mem_fix_objK_Ky (hpc : Continuous p) (y : E) : y ∈ Fix (P.obj (objK hpc (Ky (P := P) y))) := by
+lemma mem_fix_objK_Ky (hpc : Continuous p) (y : E) :
+    y ∈ Fix (P.obj (objK hpc (Ky (P := P) y))) := by
   rw [fix_objK hobj hpc _ le_sup_left]
   exact mem_Ky y
 
