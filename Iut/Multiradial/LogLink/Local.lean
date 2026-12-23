@@ -405,7 +405,7 @@ theorem nonempty_logLinkHom (P Q : FStrip D) : Nonempty (LogLinkHom P Q) :=
 
 /-- **IUT III, Proposition 1.2 (i): the log-link does not change the `D`-prime-strip**:
 `log(†F)` and `†F` have the same associated `D`-prime-strip (the bases `†D_v` at `V^non`, the
-Aut-holomorphic spaces at `V^arc`), on the nose. -/
+Aut-holomorphic spaces at `V^arc`), on the nose: true by construction (`rfl`): the construction copies the `D`-strip of `P`. -/
 theorem logLink_toD (P : FStrip D) : (logLink P).toD = P.toD := rfl
 
 /-- **The `D`-prime-strip isomorphism induced by a log-link** (IUT III, Proposition 1.2 (i)):

@@ -470,12 +470,12 @@ def LogCondLeHyp : Prop :=
       logConductorDegOf (P.curve x).F (P.curve x).E ((P.curve x).VBadOf ℓ) + Real.log (2 * ℓ)
 
 /-- **[CanLift], Proposition 2.7**: only finitely many points of bounded degree in `K` have
-a once-punctured elliptic curve `X_λ` that fails to have the `F_λ`-core `C_λ = X_λ/{±1}`
-(the four exceptional `j`-invariants), for the genuine cores. Proved in
-`Iut.Tripod.coreFiniteness`. -/
+a curve `E_λ` with one of the four exceptional `j`-invariants; for all other points
+`C_λ = X_λ/{±1}` is the genuine `F_λ`-core of `X_λ` (`Iut.Anabelian.hasCoreUniversally_of_j`).
+Proved in `Iut.Tripod.coreFiniteness`. -/
 def CoreFinitenessHyp : Prop :=
   {x | ∃ _ : x ∈ tripodTheory.cbsSet K ∩ tripodTheory.ptLE tripodTheory.tripod d,
-    ¬ OrbicurveDataSection.HasCoreUniversally (P.curve x).F (P.curve x).E}.Finite
+    ∃ c ∈ AffOrbicurve.excJ, (P.curve x).E.j = (c : (P.curve x).F)}.Finite
 
 /-- **The facts about the curves of the points not proved in this file**, collected: exactly
 the fields of `Iut.CurveInputs` for `curveOf` that are not proved here or in `TwoAdic.lean`,
@@ -491,7 +491,7 @@ finiteness `CoreFinitenessHyp` (a theorem, `Iut.Tripod.coreFiniteness`),
 the height comparison `LegendreHeightHyp` (proved in `Height.lean`), the `2`-adic and conductor
 bounds (proved in `TwoAdic.lean`, `LogCond.lean`), and the Northcott property `NorthcottHyp`. -/
 noncomputable def curveInputs {TK : ℝ}
-    (CF : CurveFactsProp P K d TK) (hcore : CoreFinitenessHyp P K d) (hN : NorthcottHyp)
+    (CF : CurveFactsProp P K d TK) (hexc : CoreFinitenessHyp P K d) (hN : NorthcottHyp)
     (hdeg3 : ∀ x : Pt, TorsionDegreeBound x.1 3) (hdeg5 : ∀ x : Pt, TorsionDegreeBound x.1 5)
     (hh : LegendreHeightHyp P K) (hB : TwoAdicBoundHyp P K (max (4 * K.c) 0))
     (hge : LogCondGeHyp P) (hle : LogCondLeHyp P) :
@@ -516,7 +516,7 @@ noncomputable def curveInputs {TK : ℝ}
   cyclic_bound := CF.cyclic
   sl2_of x _ ℓ hℓ := sl2Image P x ℓ hℓ
   logDiff_eq x _ := logDiff_eq x _ _
-  excCore_finite := hcore
+  excCore_finite := hexc
   logCond_ge x _ := hge x
   logCond_le x _ := hle x
 

@@ -7,6 +7,8 @@ of PR #38 (`reviews/iut-pr38`).*
 **Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1, WP-S and WP-H2 (§4) have been
 started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
 (`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
+WP-B0 was split (2026-12-22): WP-B0a (genuine theta setting of `Π_v`, `envD` up to the theta class, debts #13) is done; WP-B0b (the
+theta class of the genuine `Π_v`) is open, see §4.
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -166,7 +168,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | mono-theta environments `envD(Π_v)`, `envF` | II Prop 1.1–1.5, [EtTh] Cor 2.18 | ❌ computed from `D`: `MonoTheta/Env.lean` takes `T`, `Θ`, `η`, `aug` as parameters; PR #40 (open) adds `EtaleTheta/Env/Genuine.lean` `monoThetaEnvTemp`, transported from the model *by construction*, debt `TempThetaAutLift` | **WP-B0** (continues PR #40): `envD (Π_v)` from `Π^tp_Y[μ_N]` of the genuine `Piv D v` (`EtaleTheta/TemperedCovering.lean`, `ThetaTemperedClass.lean`); assume [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) as Phase I names |
 | `F_mod`, `M_MOD`, `M_mod`, global realified Frobenioids | III Ex 3.6, Prop 3.7, 3.10; IUT I Ex 5.1 | partial: `GlobalRealified`, `GlobalFrobenioid`, `Prime ≅ V` (`Frobenioid/Global*.lean`); κ-coric from [AbsTopIII] Thm 1.9: `Reconstruction/Thm19/RecFunctionField.lean`, `KappaCoric.lean` (with `hS`, `hDGC`) | **WP-C**: `M_MOD`/`M_mod` as functors of `n,∘D^⊚` (`DCircCat D`), via `recFunctionField` on `Π_{C_K}`; Prop 3.10 (ii) exists on fields (`LogLink/Global.lean` `nonInterference`) |
 | Θ^{±ell}NF-Hodge theaters with bridges | IUT I §4–6 (Def 6.13) | partial: étale-like `D^⊚`, `φ^NF`, `φ^Θell`, `Aut_ε(C_K)`, labels from cusps (`Theater/*.lean`); `ThetaPmEllNFHT` has no bridges (shell #9) | **WP-H1** (D-HT): bundle `phiNFStarEps`, `phiEllCsp`, `labCuspCirc` into `DHT D` with D-strips; **WP-H2** (HT): F-strips plus Kummer (`FStrip.ofThetaData`, `kummerLift`) over WP-H1 |
-| log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved; independent of `P`; `V^arc` passed through | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
+| log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved at model level. `logLink P` is built over the `D`-strip of `P` plus chosen Kummer identifications, and `V^arc` is constructed (`logArcCompOf`, with `κ_log` from the chosen `T`); Prop 1.2 (ii)–(ix) remain model-level and independent of `P` | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
 | F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | partial: `FRlfBlackStrip` (`FRlfBlack.lean`), `ρ_v`; link = shell (`ThetaLink/Link.lean` value BPS) | **WP-T**: the Θ-pilot and q-pilot `F^{⊩▶×μ}`-strips of an HT from WP-B2 / `qGen`; `ThetaLGPLink H H' :=` full poly-iso of these strips (a `Set` of isos, data-free) |
 | log-theta-lattice `ht`, `vert`, `horiz` | III Def 1.4, 3.8 (iii) | ❌ (model: `LogLink/Lattice.lean` `LogThetaLattice` takes all as data) | **WP-Λ**: the lattice of copies of the tautological HT (as for `coricProc`), `vert := logIterLink`, `horiz :=` the full poly-iso of WP-T. Cheap once WP-H2, WP-L, WP-T exist |
 | Kummer isos lattice → output (`kumRegion`, `kumSplit`, `kumMOD`) | II Cor 4.6 (iii), 4.8; III Prop 3.5 (i), 3.10 (i) | partial: Cor 5.3 (ii) ✅ conditional (`kummer_isoClassToD_bijective`); `MvStr`, `kummerLift` | **WP-K**: compose `Ψ_cns(F) ≅ Ψ_cns(D)` (II Cor 4.6) from WP-B and the strip Kummer isos, with Kummer on log-shells from `LogLink/Prop12.lean` |
@@ -207,7 +209,7 @@ by the work package that first consumes it.
 | 10 | `hKummer` | [EtTh] Prop 5.2 (iii) | as in debts.txt | tempered Frobenioids of [EtTh]. (`CuspDecompFix`, `ActCompat` moved to §3.2: modelling inputs) |
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
 | 12 | `AbsTopIIICor110h` (**new**, replaces the FieldLift family, §5) | [AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) (J. Math. Sci. Univ. Tokyo 22, 2015) | `FieldLiftEtAlg D v` (existing def, `PrimeStrip/FieldLiftNF.lean:234`), stated for each `v ∈ V^non` | mono-anabelian reconstruction of `\bar{ℚ}` from `π₁(X_v)`; pre-IUT |
-| 13 | `EtThCor218`, `EtThCor219` (**new**, WP-B0) | [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) **(verify)** | `envD (Piv D v)` (to be constructed) satisfies discrete, cyclotomic and constant multiple rigidity (`MonoTheta/Rigidity.lean`, `ConstMult.lean` forms) | group-theoretic theta environments, pre-IUT |
+| 13 | `EtThCor218i`, `EtThCor218`, `EtThCor219` (**introduced**, WP-B0a, `MonoTheta/Genuine.lean`) | [EtTh] Cor 2.18 (i), (iv); 2.19 (i), (iii) (text checked 2026-12-22: [EtTh] pp. 54–60; Cor 2.19 (ii) to be added in WP-B0b) | `EtThCor218i hv`: `Π_Y̲`, `Π_Ÿ̲ ⊆ Π_v` characteristic; `EtThCor218 hv N x`: automorphisms of `Π_v` lift to `envD hv N x`; `EtThCor219 hv N x`: cyclotomic rigidity of `envD hv N x` + class-level constant multiple rigidity (`ThetaAutLift`). The last two are per class `x`, intended for the theta class mod `N` (WP-B0b) | group-theoretic theta environments, pre-IUT |
 | 14 | `EtThThm16` (**new**, WP-B1) | [EtTh] Thm 1.6 (uses [SemiAnbd] Thm 6.x, [GalSect]) **(verify)** | tempered rigidity of the étale theta class `thetaClassTemp` under `Aut(Π^tp_v)` | pre-IUT |
 | 15 | `AbsTopIIICor27` (**new**, WP-A2/WP-L) | [AbsTopIII] Cor 2.7 (Aut-holomorphic linear structure) | on `EllSp` (`PrimeStrip/Arc.lean`), MR10 | pre-IUT |
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
@@ -299,6 +301,42 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - Introduce `EtThCor218`, `EtThCor219` (#13) as named `Prop`s about `envD D v`.
   - 1.5–2 k lines. Removes the parameters `T`, `Θ`, `aug` of `MonoTheta/Env.lean` at the genuine instance.
   - **May need splitting** (multi-session: #40 alone already carries a new debt, `TempThetaAutLift`).
+  - *Status (2026-12-22, branch `wp-b0-genuine-env`): split; **WP-B0a done**, WP-B0b open.*
+    `Iut/Multiradial/MonoTheta/Genuine.lean`. The theta setting is built from the genuine `Piv D v`
+    alone: `augV : Π_v → G_{K_v}` (through the canonical `pivEquivTemp`), `μ_N` with the cyclotomic
+    character, all continuous Kummer cocycles, `Π^tp_Y̲ = Ker χ_v`, `Π^tp_Ÿ̲ = Ker (χ_v, ε_v)` (the
+    characters of `PrimeStrip/PivTate.lean`); the side conditions are proved. `envDTemp hv N x` is
+    `MonoTheta/Env.lean`'s `envD` at this setting (`rfl`), so `G`, `aug`, `ψ`, `Kum`, `PY`, `PYdd`
+    (and `T`, `Θ`, which only concern `envF`) are no longer parameters. `envD hv N x` is the
+    environment of `Π_v` itself (transport along `pivEquivTemp`, no *chosen* isomorphism, unlike
+    `monoThetaEnvTemp` of PR #40). New Phase I debts (#13): `EtThCor218i` (Cor 2.18 (i): `Π_Y̲`,
+    `Π_Ÿ̲` characteristic; no class), `EtThCor218 hv N x` (Cor 2.18 (iv)), `EtThCor219 hv N x`
+    (Cor 2.19 (i) cyclotomic + (iii) constant multiple rigidity in the class-level form
+    `ThetaAutLift`), with the helper `EtThCor219Cyc`. Proved: functoriality `exists_iso_envD` from
+    `EtThCor218`; `EtThCor218` from `EtThCor219` + `FISlim`; the cyclotomic part from the
+    hypotheses of MR15's `cyclotomicRigidity_env` (`etThCor219Cyc_of`, a reduction to the undischarged hypotheses of `cyclotomicRigidity_env`; `hx13` is WP-B0b).
+    **Still an input (by construction): the theta class** `x ∈ H¹(Π^tp_Ÿ̲, μ_N)`. The debts are
+    stated per class and are intended only for the theta class mod `N`.
+  - **WP-B0b** (next): construct the class `x` for the genuine `Π_v`, so that `envD D v N` has no
+    argument left. Steps:
+    1. compare `X̲_v` (Galois data `DGv D v` over `K_v`, coordinates of `Genuine.galoisData`) with
+       the Tate curve `E_{q_v} ∖ {O}` of MR14 (`ThetaTemperedClass.lean`, `DX t`, `tateDataX`) via
+       the Tate structure `D.localData.tateX v hv` (`C • E_v = E_{q_v}`): an isomorphism of the
+       function fields extended to `Ω`, giving `Π^tp_{X̲_v} ⊆ Π^tp_{X_v} ≅ Π^tp_X` (open, index `l`)
+       compatible with `χ`, `ε` and the augmentations;
+    2. transport the theta system of `exists_thetaClassTemp` (levels `Ÿ'_{N_j}`, debt
+       `LevelsDominated`) and its `l`-th root (`Env/ThetaLTors.lean`: `rootClass`, the splitting
+       cocycle `cX`, obligation 13) to `Π^tp_Ÿ̲`; define `thetaClassV D v N`;
+    3. `envD D v N := envD hv N (thetaClassV D v N)`, restate `EtThCor218/219` without `x`, and
+       add Cor 2.19 (ii) (`discreteRigidity` for the system over `N`, `Env/Tower.lean`) to
+       `EtThCor219`; discharge `hx13` from MR14's Prop 1.3 (`exists_thetaClassTemp_prop13`);
+    4. **open check (verify):** the `Δ_Θ` of `X̲_v` itself (used by `thetaLV`) equals [EtTh]'s
+       `l·Δ_Θ` of `X_v`; `EtThCor219`/`EtThCor219Cyc` are about `thetaLV`, so a wrong identification
+       would make the debt about the wrong subgroup;
+    5. overlap: for the theta class, `ThetaAutLift` is essentially [EtTh] Thm 1.6(iii) = debt #14
+       `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count.
+    The comparison in step 1 is the hard part (two presentations of the same curve); about
+    1–1.5 k lines.
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.
@@ -405,6 +443,35 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
   the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
   reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
+  - *Status (WP-C2, PR #53, branch `wp-c2-reconstructed-fmod`, 2026-12-23):* partly done; no new
+    debts (hDGC +7, hEl +6 pass-through). Files `Iut/Multiradial/Global/{InnerH1,KummerMod,KummerMMOD}.lean`.
+    - **Done.** The étale-like `M^⊛_mod(†D^⊚)` of IUT I Ex 5.1 (v), as Kummer classes of
+      `F_mod^×` in `H¹(π₁(†D^⊛), Ẑ(1))` (`π₁(†D^⊛) = π₁(C_{F_mod})`), read on an abstract `D^⊚`
+      (`MmodEt`, `MmodKum`, functors of `DCircCat D`). `N(π₁(C̲_K))` acts on `H¹` by the cohomological
+      transport of the inner automorphisms of the pair `π₁(C_{F_mod}) ↷ Ẑ(1)`.
+      **Transport invariance, by construction:** `kumFmod_map` (cf. IUT I Ex 5.1 (v), III Thm 3.11
+      (iii)(d) at the level of `D^⊚`s) holds by construction of the transport (`HShell.map` leaves
+      the datum unchanged; `HMod D` is the model's `H¹`), as `Mmod.proj_map`. Proved content:
+      the Kummer reading is independent of the identification (`ContH1.conjSMul_eq`, inner
+      automorphisms act trivially, makes `projH` well defined). Coricity for a `π₁(†D^⊛)`
+      reconstructed from the abstract `D^⊚` is NOT proved (not done). `kumFmodEquiv : MmodKum A ≃ F_mod^×` and
+      `aut_trivial` use the Phase I inputs of `exists_normCK_eq` (every automorphism of `π₁(C̲_K)`
+      extends to an inner automorphism of `π₁(†D^⊛)`). The Kummer map is injective with no
+      hypothesis (number field, inflation along a surjection). `Mmod.toKum` compares with WP-C's
+      `Mmod`, naturally in `A`.
+    - `M^⊛_MOD` with the **`V^arc` components** (`embArc` into `Karc D w = K_v`), `MMODk_map` (proved
+      through the transport and `kumFmod_map`), and Prop 3.10 (ii) at all places (`nonInterference`).
+    - **Not done.** The *subset* of Kummer classes is the model's (the image of `kummerZHat` of
+      `F_mod ⊆ F̄`). Its group-theoretic characterisation ([AbsTopIII] Thm 1.9 (d), (e), i.e.
+      `recFunctionField` applied to an abstract `π₁`) is not formalised. `recFunctionField` is
+      built from a Galois model of the curve, not from a profinite group, so it cannot be applied to
+      an abstract `D^⊚` as it is. Also not done: the field structure on `MmodKum A ∪ {0}`,
+      `F^⊩_mod` and `Prime ≅ V` read on an abstract `D^⊚`, and `π₁(†D^⊛)` reconstructed from
+      `π₁(†D^⊚)` (the model `piCmod` is used, with `dStar_reconstruct` as its characterisation).
+    - **Main fixes made in this PR** (so that `.orchestra/validation.sh` passes): prose `constant`
+      reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
+      `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
+      Prop fields allowlisted as `def` (shell lint).
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
@@ -423,10 +490,11 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       construction, the construction copies the `D`-strip of `P`; likewise `logFrobOf_D`, `logLink_arc_S`),
       `LogLinkHom.toD`, `logLinkKummerNon_D` (the Kummer iso of `log(†F)_v` lies over that of `†F_v`),
       `logIter_toD` (the whole vertical line has the `D`-prime-strip of `P`).
-      **Kummer part of (vii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v` up to `Gal(ℂ/ℝ)`),
-      together with `logLink_prop12_vii_kummer`. The `Gal(ℂ/ℝ)` ambiguity of `κ_log` comes from the *chosen*
-      `T` (`kummerIdArc`); it is **not** the indeterminacy of IUT III Prop 1.2 (vii) (mono-analytic
-      `k∼ ⊂ (†G_v)`, `{±1}`-poly-isomorphisms). (ii)–(vi), (viii), (ix) remain model-level: `P` is a dummy
+      **IUT III Def 1.1 (ii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v`, `v ∈ V^arc`, up to
+      `Gal(ℂ/ℝ)`). The `Gal(ℂ/ℝ)` ambiguity of `κ_log` comes from the *chosen* `T` (`kummerIdArc`); it is
+      **not** the indeterminacy of IUT III Prop 1.2 (vii) (mono-analytic `k∼ ⊂ (†G_v)`,
+      `{±1}`-poly-isomorphisms).
+      **Kummer part of (vii)**: `logLink_prop12_vii_kummer`. (ii)–(vi), (viii), (ix) remain model-level: `P` is a dummy
       argument of `logLinkField`, `logLinkUnits`, `logLinkShell`; they are field-level statements in `k∼`,
       the model's field, not statements about `log(†F)` as constructed.
     - **#15 `AbsTopIIICor27` was not needed**: the field `A_{†D_v}` and its `Gal(ℂ/ℝ)`-indeterminacy are

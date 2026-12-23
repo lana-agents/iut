@@ -25,8 +25,9 @@ before MR1 it was an arbitrary closed subgroup given as a structure field). This
   `InitialThetaData.decomp_eq : D.localData.decomp v = decompGroup D.Kt D.Fbar v`.
 
 The core condition of Definition 3.1(d) is derived from [CanLift], Proposition 2.7 in
-`Iut.Anabelian.CoreOfJ`; `EllipticCurveData.thetaDataOfJ` is the existence construction with that
-derivation built in.
+`Iut.Anabelian.CoreOfJ`; since MR1 the existence construction `EllipticCurveData.thetaData` itself
+takes only the condition `j(E) ∉ excJ` (`EllipticCurveData.thetaDataOfJ` is the same construction,
+kept as a name).
 -/
 
 namespace Iut
@@ -157,7 +158,7 @@ variable (C : EllipticCurveData.{0}) (CA : C.CurveArithmetic) (TI : C.TateInputs
 arithmetic of `E` is that `j(E)` is not exceptional. -/
 noncomputable def thetaDataOfJ (hj : ∀ c ∈ AffOrbicurve.excJ, C.E.j ≠ (c : C.F)) :
     InitialThetaData.{0} :=
-  C.thetaData CA TI hℓ h7 R hsl hP2 hP5 (Anabelian.hasCoreUniversally_of_j C.E hj)
+  C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hj
 
 end EllipticCurveData
 

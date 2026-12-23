@@ -13,7 +13,7 @@ import Iut.Reconstruction.Cusp.GaloisConj
 # IUT III, Proposition 1.2 (iii), (iv), (viii), (ix) for the log-link at `V^non` (MR26, step 2)
 
 Continuation of `Iut/Multiradial/LogLink/Local.lean` (MR26, step 1: `logLink`, Proposition 1.2
-(i), (ii), (vi)). Everything here is about the genuine log-link `logLink : FStrip D → FStrip D`
+(i), (ii), (vi)). The statements here are model-level (about `K_v` and `k∼`, independent of `P`); they are stated for the log-link `logLink : FStrip D → FStrip D`
 at `v ∈ V^non`, read in `K_v = Kv D v` (the completion of `K` with its own valuation) through
 the embedding `ι : K_v → \bar{ℚ}_p` (`PrimeStrip.iota`, `ι(K_v) = L_v`) and the Kummer
 isomorphism `log(†F)_v ≅ C_v` of the codomain (`logRingEquiv`, induced by `log_k`).

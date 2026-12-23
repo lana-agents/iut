@@ -93,14 +93,14 @@ end Curve
 
 /-- **The core finiteness for the tripod** ([CanLift], Proposition 2.7): only finitely many
 points of bounded degree in a compactly bounded subset have a once-punctured Legendre curve
-without the genuine core `X_λ/{±1}` — they lie among the roots of the finitely many nonzero
+with exceptional `j`-invariant (outside them `X_λ/{±1}` is the genuine core,
+`Iut.Anabelian.hasCoreUniversally_of_j`) — they lie among the roots of the finitely many nonzero
 polynomials `256 (X² − X + 1)³ − c·X² (X − 1)²`, `c ∈ AffOrbicurve.excJ`. -/
 theorem coreFiniteness (P : CurveProviders) (K : CompactlyBounded)
     (d : ℕ) : CoreFinitenessHyp P K d := by
   have hinj : Function.Injective (fun x : Pt => x.1) := Subtype.val_injective
   refine (excLam_finite.preimage hinj.injOn).subset ?_
-  rintro x ⟨_, hx⟩
-  obtain ⟨c, hc, hj⟩ := exists_excJ_of_not_hasCore x _ _ hx
+  rintro x ⟨_, c, hc, hj⟩
   exact Set.mem_iUnion₂.mpr ⟨c, hc, isRoot_jPoly_of_j_eq x _ _ hj⟩
 
 end Iut.Tripod

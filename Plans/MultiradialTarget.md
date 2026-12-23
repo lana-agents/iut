@@ -104,9 +104,15 @@ trusted import closure of the comparator challenge (`Comparator/Challenge.lean` 
   closure (`IsDecompositionGroup`, closed: `IsDecompositionGroup.isClosed`) and
   `LocalThetaData.isDecompositionGroup_decomp`, `InitialThetaData.decomp_eq`.
 
+* (2026-12-21) Shell #39 (`hcore`) discharged: the existence construction takes `j(E) ∉ excJ`
+  and derives the core condition (`hasCoreUniversally_of_j`, universe-polymorphic via
+  `OrbicurveCores.canLift27`). Shell #37 refined: `IsThetaRootModel` is [EtTh] Def 2.5(i) + Def 2.1
+  in the record model (`IsTypeOneEllTors ∧ M = graphLine`, `isThetaRootModel_iff_resid_ker` with the
+  graph character `TateStructure.resid`), proved for the existence data (`localThetaRoot`).
+
 Left:
 
-1. Shell #37: `IsThetaRootModel` as [EtTh] Definition 2.5 / 2.1 on the genuine objects: a quotient
+1. Shell #37 (refined in the record model, see above; the genuine-π₁ form is open): `IsThetaRootModel` as [EtTh] Definition 2.5 / 2.1 on the genuine objects: a quotient
    `Π^ell_X ↠ Q` of the genuine fundamental group of rank one over `ℤ/ℓ`, surjective on
    `Δ^ell_X`, trivial on the cuspidal decomposition group, factoring through the tempered graph
    quotient `Π^tp_X ↠ ℤ`, with the splitting compatible with the `{±1}`-structure of [EtTh],
