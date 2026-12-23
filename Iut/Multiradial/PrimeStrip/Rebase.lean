@@ -42,19 +42,16 @@ variable {D' D : Type} [Category.{0} D'] [Category.{0} D] (E : D' ≌ D)
 /-- **The functor of an equivalence maps FSM-morphisms to FSM-morphisms** (monomorphisms are
 preserved by equivalences; fibrewise surjectivity is transported through the inverse). -/
 theorem isFSM_functor_map {A B : D'} (f : A ⟶ B) (hf : IsFSM f) : IsFSM (E.functor.map f) := by
-  refine ⟨E.functor.map_mono f (hf := hf.1), fun Z γ => ?_⟩
+  haveI := hf.1
+  refine ⟨E.functor.map_mono f, fun Z γ => ?_⟩
   obtain ⟨Y, δB, δX, h⟩ := hf.2 (E.inverse.map γ ≫ E.unitInv.app B)
   refine ⟨E.functor.obj Y, E.functor.map δB, E.functor.map δX ≫ E.counit.app Z, ?_⟩
   have h' := congrArg E.functor.map h
   simp only [Functor.map_comp] at h'
-  rw [← Functor.map_comp, h, Functor.map_comp, Functor.map_comp, Category.assoc,
-    Category.assoc]
-  congr 1
-  rw [← E.counit_naturality γ]
-  congr 1
-  have := E.functor_unit_comp B
-  rw [← cancel_epi (E.functor.map (E.unit.app B)), this, ← Functor.map_comp,
-    Iso.hom_inv_id_app, Functor.map_id]
+  rw [h', Category.assoc, E.fun_inv_map,
+    show E.functor.map (E.unitInv.app B) = E.counit.app (E.functor.obj B) from
+      (E.counit_app_functor B).symm]
+  simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
 
 variable (Φ : DivMonoid.{0} D) (B : GrpOn.{0} D) (divB : DivHom B Φ.toGrpOn)
 
@@ -85,19 +82,23 @@ theorem pbCounit_apply (B : GrpOn.{0} D) (A : D) (x : B.obj A) :
 /-- `ε⁻¹^* ∘ ε^* = id`. -/
 theorem pb_counitInv_pb_counit (B : GrpOn.{0} D) (A : D) (x : B.obj A) :
     B.pb (E.counitInv.app A) (B.pb (E.counit.app A) x) = x := by
-  rw [← B.pb_comp, Iso.inv_hom_id_app, B.pb_id]
+  refine (B.pb_comp _ _ x).symm.trans ?_
+  rw [show E.counitInv.app A ≫ E.counit.app A = 𝟙 A from E.counitIso.inv_hom_id_app A]
+  exact B.pb_id _ x
 
 /-- Naturality of `ε^*`. -/
 theorem pb_counit_natural (B : GrpOn.{0} D) {A A' : D} (f : A ⟶ A') (x : B.obj A') :
     B.pb (E.counit.app A) (B.pb f x) =
       B.pb (E.functor.map (E.inverse.map f)) (B.pb (E.counit.app A') x) := by
-  rw [← B.pb_comp, ← B.pb_comp, E.counit_naturality]
-  rfl
+  refine (B.pb_comp _ _ x).symm.trans (Eq.trans ?_ (B.pb_comp _ _ x))
+  exact congrArg (fun g => B.pb g x) (E.counit.naturality f).symm
 
 /-- The triangle identity, pulled back: `(E η_A)^* ∘ ε_{E A}^* = id`. -/
 theorem pb_unit_pb_counit (B : GrpOn.{0} D) (A : D') (x : B.obj (E.functor.obj A)) :
     B.pb (E.functor.map (E.unit.app A)) (B.pb (E.counit.app (E.functor.obj A)) x) = x := by
-  rw [← B.pb_comp, E.functor_unit_comp, B.pb_id]
+  refine (B.pb_comp _ _ x).symm.trans ?_
+  rw [E.functor_unit_comp]
+  exact B.pb_id _ x
 
 /-- **The rebuilt Frobenioid is isomorphic to the model Frobenioid over `D`**, with base
 equivalence `E` (identity on divisors and rational functions; `ε^*` in the other direction). -/
