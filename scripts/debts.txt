@@ -258,11 +258,16 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
-TempSlimPiX	8	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
+TempSlimPiX	22	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 # P-PiYFIOpen (2026-12-23, MR30 Phase I plan section 3.2): FISlim and PiYFIOpen are DELETED (lines removed). The consumers
 # of [EtTh] Prop 2.11(ii) (Env/*, MonoTheta/*, HodgeTheater/TempEnv, Frobenioid/Tempered/ThetaEnvModel,
 # LogLink/Thm311Rest) now recover mu as the union of the centralizers of OPEN subgroups (openCentralizers,
 # MonoThetaEnv.mu) and only use isomorphisms of topological groups (MonoThetaEnv.Iso.e is already a ContinuousMulEquiv);
 # their hypothesis is hPY : TempSlim PY, which for PY = Pi^tp_Y follows from the published TempSlimPiX
 # (tempSlim_piY_of_tempSlimPiX, EtaleTheta/TempSlimPiX.lean; for Pi^tp_Y-underline: Env.tempSlim_piYU).
-# TempSlimPiX recounted with shell_lint.sh --debts.
+# TempSlimPiX 8 -> 22 (recounted with shell_lint.sh --debts): EtaleTheta/TempSlimPiX.lean (the renamed
+# FISlimReduction.lean) has two new consumers derived from it (mem_range_inl_iff_piY_of_tempSlimPiX,
+# apply_mem_range_inl_iff_piY_of_tempSlimPiX: [EtTh] Prop 2.11(ii) / Cor 2.19(i) first step for Pi^tp_Y[mu]) and
+# docstrings; the other +10 are docstrings of ThetaSystem/ThetaTower/ThetaLTors/TempSlimPiY/MonoTheta.Genuine saying
+# that their hypothesis hPY : TempSlim PY follows from TempSlimPiX (replacing the former FISlim mentions). No new
+# hypothesis-level consumer outside TempSlimPiX.lean.

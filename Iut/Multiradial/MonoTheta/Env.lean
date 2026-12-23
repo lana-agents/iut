@@ -57,8 +57,8 @@ MR15's model environments (`Env.modelEnv`, `Env/Model.lean`), MR15's cyclotomic 
 ## Debts (MR23)
 
 The hypotheses of `kummer` and of the rigidity theorems are not new:
-* `STATUS` §2c debts: `hKummer` ([EtTh], Prop. 5.2(iii), MR18) and `TempSlim Θ.PY` (`hPY`; formerly the
-  unpublished `FISlim`, MR13, replaced by P-PiYFIOpen);
+* `STATUS` §2c debts: `hKummer` ([EtTh], Prop. 5.2(iii), MR18) and `TempSlim Θ.PY` (`hPY`;
+  formerly the unpublished `FISlim`, MR13, replaced by P-PiYFIOpen);
 * pre-existing hypotheses of `Model.frobEnvIso` (MR18), not §2c rows: `hact` (Galois
   compatibility of `ι`) and `hKumF`, `hKumF'` (Kummer theory of `(K^×)^{1/N}`);
 * pre-existing hypotheses of `Env.cyclotomicRigidity_env` (MR15's Layer-B obligations), not §2c
