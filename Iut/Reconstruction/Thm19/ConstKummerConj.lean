@@ -9,7 +9,7 @@ import Iut.Reconstruction.Thm19.ConstStageKummer
 # Kummer classes of constants along a field automorphism of `k̄` (MR9 wave 10)
 
 `Thm19/ConstStageKummer.lean` reduces the conjugation property on `\bar{ℚ}` to an automorphism
-`σ` of `\bar{ℚ}` compatible with a family of maps of the constant stages `U_K` on the Kummer
+`σ` of `\bar{ℚ}` compatible with a family of maps of the stages of constants `U_K` on the Kummer
 classes of the algebraic numbers (`KummerConstCompatConst`), and shows that the canonical family
 `constStageMap αX ψ χ` has the stage-conjugation property. Here both are produced from a **field
 automorphism `s` of `k̄`** compatible with `αX` (`s (g · z) = αX(g) · s z`):
