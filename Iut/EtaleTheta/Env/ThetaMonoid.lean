@@ -48,6 +48,11 @@ applications `μ_N`), the subgroups `Π_Ÿ ⊆ Π_Y ⊆ Π_X`, the augmentation 
 * **`thetaMonoid_mul_kummer`**: replacing `η` by `η · (κ ∘ aug)` with `κ ∈ U` (a unit multiple of
   the theta function) does not change `Ψ_env`. This is the reason the theta monoid, unlike the
   theta class, is insensitive to the `O^×`-indeterminacy of [EtTh] Thm. 1.6(iii).
+* **`map_conjCoc_thetaMonoid`** (`Π_Ÿ` normal in `Π_X`): conjugating the theta monoid of `η` by
+  `a ∈ Π_X` (`conjCoc`, `(a·f)(g) = a·f(a⁻¹ga)`) gives the theta monoid of `a·η`. This is the
+  "natural conjugation action by `Π_X`" of IUT II Prop. 3.1(i). It uses that conjugation maps
+  coboundaries to coboundaries (`conjCoc_cobDD`) and changes restrictions of cocycles of `G` only by
+  a coboundary (`conjCoc_resAug`).
 
 ## What is not done (honest scope)
 
