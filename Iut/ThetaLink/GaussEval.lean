@@ -124,11 +124,9 @@ theorem exists_sqrt_neg_one (v : FinitePlace D.Kt) :
 set_option hygiene false in
 local notation "K_v" => completionAt D.Kt v
 set_option hygiene false in
-local notation "tq" => (D.tate.S v hv).t
-set_option hygiene false in
 local notation "Ωv" => FFClosure (curveE (D.tate.S v hv).t.tateCurve)
 set_option hygiene false in
-local notation "τv" => CurvesJacobian.Cusp.coordT (CurvesJacobian.Cusp.xN tq.tateCurve)
+local notation "τv" => CurvesJacobian.Cusp.coordT (CurvesJacobian.Cusp.xN (D.tate.S v hv).t.tateCurve)
 
 set_option maxHeartbeats 1000000 in
 -- instantiating `exists_thetaClassTemp_evalPoints` at the completion `K_v`
@@ -142,19 +140,19 @@ group of a rational point `x` over `u` is the Kummer class of `(gaussGen D v j)^
 theorem exists_thetaClassTemp_gaussGen {v : FinitePlace D.Kt} (hv : IsBadK D v)
     (O : ValuationSubring K_v) (hO : ∀ x : K_v, x ∈ O ↔ ‖x‖ ≤ 1)
     {i : K_vˣ} (hi : i ^ 2 = -1) :
-    haveI : tq.tateCurve.IsElliptic := tq.tateCurve_isElliptic (tame_of_isBadK D hv).2
+    haveI : (D.tate.S v hv).t.tateCurve.IsElliptic := (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
     ∃ (L : ℕ → IntermediateField (K₀ K_v τv) Ωv)
       (hL : ∀ m, IsOpen ((L m).fixingSubgroup : Set (Ωv ≃ₐ[K₀ K_v τv] Ωv)))
-      (_ : ∀ m, Fact ((CurvesJacobian.Cusp.hemiData tq.tateCurve).L ≤ L m))
-      (_ : ∀ m, Algebra.Etale (EtaleTheta.DX tq).R
-        (fieldData (CurvesJacobian.Cusp.transcendental_tau tq.tateCurve) (L m) (hL m)).R)
+      (_ : ∀ m, Fact ((CurvesJacobian.Cusp.hemiData (D.tate.S v hv).t.tateCurve).L ≤ L m))
+      (_ : ∀ m, Algebra.Etale (EtaleTheta.DX (D.tate.S v hv).t).R
+        (fieldData (CurvesJacobian.Cusp.transcendental_tau (D.tate.S v hv).t.tateCurve) (L m) (hL m)).R)
       (η : ∀ m, units
-        (fieldData (CurvesJacobian.Cusp.transcendental_tau tq.tateCurve) (L m) (hL m))),
-      EtaleTheta.etaleTheta tq i ≠ 0 ∧
+        (fieldData (CurvesJacobian.Cusp.transcendental_tau (D.tate.S v hv).t.tateCurve) (L m) (hL m))),
+      EtaleTheta.etaleTheta (D.tate.S v hv).t i ≠ 0 ∧
       ∀ (j : Fin (Wall.nC D)) (m : ℕ) (u : K_vˣ),
         u ^ (2 * (m + 1)) = EtaleTheta.evalPoint (EtaleTheta.sqrtQ D v) i (j.1 + 1 : ℕ) →
         ∃ x : RatPoint
-            (fieldData (CurvesJacobian.Cusp.transcendental_tau tq.tateCurve) (L m) (hL m)),
+            (fieldData (CurvesJacobian.Cusp.transcendental_tau (D.tate.S v hv).t.tateCurve) (L m) (hL m)),
           (∃ V : ValuationSubring Ωv, V ≤ x.A ∧ V.comap (algebraMap K_v Ωv) = O) ∧
           ∀ (V : ValuationSubring Ωv) (hV : V.comap (algebraMap K_v Ωv) = O), V ≤ x.A →
           ∀ (hC1 : EtaleTheta.LevelsDominated V hV
@@ -162,8 +160,8 @@ theorem exists_thetaClassTemp_gaussGen {v : FinitePlace D.Kt} (hv : IsBadK D v)
             (n : ℕ) [NeZero n], n ∣ 2 * (m + 1) →
             EtaleTheta.ClassAtPoint V hV
               (EtaleTheta.tateDataX O hO (EtaleTheta.sqrtQ_sq D hv) (tame_of_isBadK D hv).2)
-              hL η hC1 m n ((gaussGen D v j ^ D.ℓ)⁻¹ * EtaleTheta.etaleTheta tq i) := by
-  haveI : tq.tateCurve.IsElliptic := tq.tateCurve_isElliptic (tame_of_isBadK D hv).2
+              hL η hC1 m n ((gaussGen D v j ^ D.ℓ)⁻¹ * EtaleTheta.etaleTheta (D.tate.S v hv).t i) := by
+  haveI : (D.tate.S v hv).t.tateCurve.IsElliptic := (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
   obtain ⟨L, hL, hX, het, η, -, -, hi0, hev⟩ :=
     EtaleTheta.exists_thetaClassTemp_evalPoints (tame_of_isBadK D hv).1
       (tame_of_isBadK D hv).2 (EtaleTheta.sqrtQ_sq D hv) O hO hi
