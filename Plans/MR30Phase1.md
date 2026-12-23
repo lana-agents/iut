@@ -411,6 +411,14 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       Owner: WP-H2b or WP-Λ.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
+  - *Status (2026-12-23, branch `wp-b1-theta-monoids`, in progress):* `EtaleTheta/Env/ThetaMonoid.lean`
+    (generic, finite level `N`): the theta cocycles read off from datum (c) of a model environment
+    (`envThetaCocycles`; for `modelEnv … η` they are the class of `η`, `mem_envThetaCocycles_iff`), the
+    theta monoid `Ψ_env = U · θ^ℕ` as a monoid of cocycles (`thetaMonoid`, `mem_thetaMonoid_iff`), and its
+    independence of unit multiples of `η` (`thetaMonoid_mul_kummer`). `U` (unit Kummer cocycles) is an input
+    there. Not done: the system over `N` / `lim_J` (needed for the `ℕ`-grading and the splittings of IUT II
+    Prop. 3.1(i)), the inversion automorphisms `ι`, `∞Ψ_env`. Since the genuine theta class is not yet
+    constructed (WP-B0b), every statement at `envD` is for an input class `x`.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
   data (c).* **First** settle whether `Input` must include `n,∘D^⊚` (§1, (verify)); this must be done
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
