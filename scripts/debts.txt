@@ -12,7 +12,7 @@ hDGC	377	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	65	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
-FISlim	72	MR13	finite-index slimness of Pi^tp_Y
+FISlim	78	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
 CuspDecompFix	15	MR18	CuspSet = geometric cusps
 ActCompat	26	MR18	generic action compatibility
 PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
@@ -240,3 +240,8 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
 # WP-H2b, HT integration: Multiradial/Theater/HT.lean now records NFGlobal (Dcirc = base of F^⊚). Cor53i +6, hEl +9,
 # hDGC +9: the hypotheses of HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1 and docstrings.
+# MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
+# published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
+# FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
+TempSlimPiX	8	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
+PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form

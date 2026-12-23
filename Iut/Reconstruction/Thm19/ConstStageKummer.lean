@@ -7,19 +7,19 @@ import Iut.Reconstruction.Thm19.NFConjAssembly
 import Iut.Reconstruction.Thm19.StageIso
 
 /-!
-# The conjugation property on `\bar{ℚ}` from the stages of constants (MR9 wave 9)
+# The conjugation property on `\bar{ℚ}` from the const stages (MR9 wave 9)
 
 `Thm19/NFConjAssembly.lean` proves the conjugation property on `\bar{ℚ}` from a map `H` of the
 whole colimit `lim→_V H¹(Π_V, Ẑ(1))` that intertwines the stage conjugations at **every** stage,
 and an automorphism `σ` of `\bar{ℚ}` compatible with `H` on the Kummer classes of the algebraic
-numbers. The proof (`coe_galois_of_kummerConstCompat`) only evaluates `H` at the **stages of
-constants** `U_K` (`K / k` finite, the open `U` itself), on Kummer classes of constants. Here the
+numbers. The proof (`coe_galois_of_kummerConstCompat`) only evaluates `H` at the **const
+stages** `U_K` (`K / k` finite, the open `U` itself), on Kummer classes of constants. Here the
 hypotheses are weakened accordingly, and the part about `H` is shown to hold for a canonical
 family built from the automorphism alone:
 
 * `constStage hτ K`: the stage `(K, τ)`, i.e. `U_K`; `ConstStageMaps hτ`: families of maps
   `H_K : H¹(Π_{U_K}, Ẑ(1)) →* lim→_V H¹(Π_V, Ẑ(1))`, one for each finite `K / k`;
-* `ConstStageConjEquivariant αX H`: `StageConjEquivariant` asked only at the stages of constants;
+* `ConstStageConjEquivariant αX H`: `StageConjEquivariant` asked only at the const stages;
   `KummerConstCompatConst N H σ`: `κ(σ c) = H_K (κ_K(c))` for the algebraic numbers `c ∈ K^×`;
 * `restrictConst H`, **`constStageConjEquivariant_restrictConst`**,
   **`kummerConstCompatConst_restrictConst`**: a map `H` of the whole colimit with the properties
@@ -27,7 +27,7 @@ family built from the automorphism alone:
 * **`constStageConjEquivariant_constStageMap`**: for an automorphism `αX` of `Π_U` over an
   automorphism `ψ` of `G_k` and any `αX`-equivariant automorphism `χ` of `Ẑ(1)`, the family
   `constStageMap` (`H_K = constH1Iso αX ψ χ K`, followed by the class map of the stage
-  `U_{ψ(K)}`) has the stage-conjugation property at the stages of constants (`h1Congr_stageConj`
+  `U_{ψ(K)}`) has the stage-conjugation property at the const stages (`h1Congr_stageConj`
   with a lift of `αX(q)`; no Belyi cuspidalisation, no lift data);
 * **`coe_galois_of_kummerConstCompatConst`**, **`exists_qbarConj_of_kummerConstCompatConst`**:
   the conclusions of `coe_galois_of_kummerConstCompat`, `exists_qbarConj_of_kummerConstCompat`
@@ -67,22 +67,21 @@ variable {k : Type u} [Field k] [CharZero k] {X : Scheme.{u}} [X.Over (Spec (.of
   [IsAlgClosed (FFClosure X)]
 
 variable (hτ) in
-/-- **The stage of constants `(K, τ)`**: the open `U` itself, over the finite extension `K / k`. -/
+/-- **The const stage `(K, τ)`**: the open `U` itself, over the finite extension `K / k`. -/
 abbrev constStage (K : IntermediateField k (FFClosure X)) [FiniteDimensional k K] :
     GStage k hτ :=
   ⟨K, τ, hτ, self_mem_chartRing k _⟩
 
 variable (hτ) in
-/-- Families of maps `H_K : H¹(Π_{U_K}, Ẑ(1)) →* lim→_V H¹(Π_V, Ẑ(1))` of the stages of
-constants. -/
+/-- Families of maps `H_K : H¹(Π_{U_K}, Ẑ(1)) →* lim→_V H¹(Π_V, Ẑ(1))` of the const stages. -/
 abbrev ConstStageMaps : Type u :=
   ∀ (K : IntermediateField k (FFClosure X)) [FiniteDimensional k K],
     H1G (constStage hτ K) →* H1Lim (curveGaloisData k hτ)
 
 variable (hτ) in
-/-- **`H` intertwines the stage conjugations along `αX` at the stages of constants**: as
+/-- **`H` intertwines the stage conjugations along `αX` at the const stages**: as
 `StageConjEquivariant`, but only for the stages `U_K` (the source stage of a conjugation is a
-stage of constants; the target stage is arbitrary). -/
+const stage; the target stage is arbitrary). -/
 def ConstStageConjEquivariant (αX : Pi (curveGaloisData k hτ) ≃* Pi (curveGaloisData k hτ))
     (H : ConstStageMaps hτ) : Prop :=
   ∀ (q : Pi (curveGaloisData k hτ)) (a : FFClosure X ≃+* FFClosure X)
@@ -97,8 +96,8 @@ def ConstStageConjEquivariant (αX : Pi (curveGaloisData k hτ) ≃* Pi (curveGa
           H K w = ofG g' w' ∧
           H K ((constStage hτ K).conj a hfix hK w) = ofG g' (g'.conj a₂ hfix₂ hK₂ w')
 
-/-- **`σ` is compatible with the maps of the stages of constants on the Kummer classes of the
-algebraic numbers**: for `c ∈ K^×` algebraic and an NF-rational unit `u'` equal to `σ c`,
+/-- **`σ` is compatible with the const-stage maps on the Kummer classes of the algebraic
+numbers**: for `c ∈ K^×` algebraic and an NF-rational unit `u'` equal to `σ c`,
 `κ(u') = H_K (κ_K(c))`. -/
 def KummerConstCompatConst (N : NFModel (curveGaloisData k hτ)) (H : ConstStageMaps hτ)
     (σ : algebraicClosure ℚ (FFClosure X) ≃+* algebraicClosure ℚ (FFClosure X)) : Prop :=
@@ -111,12 +110,12 @@ def KummerConstCompatConst (N : NFModel (curveGaloisData k hτ)) (H : ConstStage
 
 /-! ### The weaker hypotheses follow from those of `NFConjAssembly.lean` -/
 
-/-- The restriction of a map of the colimit to the stages of constants. -/
+/-- The restriction of a map of the colimit to the const stages. -/
 def restrictConst (H : H1Lim (curveGaloisData k hτ) →* H1Lim (curveGaloisData k hτ)) :
     ConstStageMaps hτ :=
   fun K [FiniteDimensional k K] => H.comp (ofG (constStage hτ K))
 
-/-- **The stage-conjugation property restricts to the stages of constants.** -/
+/-- **The stage-conjugation property restricts to the const stages.** -/
 theorem constStageConjEquivariant_restrictConst
     {αX : Pi (curveGaloisData k hτ) ≃* Pi (curveGaloisData k hτ)}
     {H : H1Lim (curveGaloisData k hτ) →* H1Lim (curveGaloisData k hτ)}
@@ -124,7 +123,7 @@ theorem constStageConjEquivariant_restrictConst
   intro q a hfix hag K _ hK w
   exact hH q a hfix hag (constStage hτ K) hK w
 
-/-- **Kummer compatibility restricts to the stages of constants** (`kummerNF_eq_ofG_const`). -/
+/-- **Kummer compatibility restricts to the const stages** (`kummerNF_eq_ofG_const`). -/
 theorem kummerConstCompatConst_restrictConst [Fact (IsTorallyKummerFaithful k)]
     (N : NFModel (curveGaloisData k hτ))
     (H : H1Lim (curveGaloisData k hτ) →* H1Lim (curveGaloisData k hτ))
@@ -144,7 +143,7 @@ lemma piToGk_surjective_galois : Function.Surjective (piToGk (curveGaloisData k 
   obtain ⟨h, rfl⟩ := hToGk_surjective (curveGaloisData k hτ) (mem_range_of_isAlgebraic_F k hτ) g
   exact ⟨h, piToGk_mk _ h⟩
 
-/-! ### The canonical family of the stages of constants -/
+/-! ### The canonical family of the const stages -/
 
 section Canonical
 
@@ -155,7 +154,7 @@ variable (αX : Pi (curveGaloisData k hτ) ≃ₜ* Pi (curveGaloisData k hτ))
     ZHatOne (F (curveGaloisData k hτ)) (FFClosure X))
   (hχ : ∀ p z, χ (p • z) = αX p • χ z)
 
-/-- **The canonical maps of the stages of constants**: `H_K = constH1Iso αX ψ χ K` (the restriction
+/-- **The canonical maps of the const stages**: `H_K = constH1Iso αX ψ χ K` (the restriction
 of `αX` to `Π_{U_K} ≃ Π_{U_{ψ(K)}}`, coefficients `χ`), followed by the class map of the stage
 `U_{ψ(K)}`, `G_{ψ(K)} = ψ(G_K)`. -/
 def constStageMap : ConstStageMaps hτ := fun K [FiniteDimensional k K] =>
@@ -167,7 +166,7 @@ set_option maxHeartbeats 1600000 in
 -- the coefficients and the conjugations at the stages unify slowly (as in `nfConst_galois`)
 set_option synthInstance.maxHeartbeats 400000 in
 -- the group structures on the quotients `Π_{U_K}` and their actions are found slowly
-/-- **The canonical family has the stage-conjugation property at the stages of constants.** For a
+/-- **The canonical family has the stage-conjugation property at the const stages.** For a
 lift `a` of `q` with `a(K) ⊆ K`, a lift `a₂` of `αX(piOf a)` maps `ψ(K)` into itself (`ψ(q)`
 normalises `ψ(G_K)`), acts on `k̄` as `αX(q)`, and the stage isomorphisms intertwine the
 conjugations by `a` and `a₂` (`h1Congr_stageConj`). -/
@@ -241,15 +240,14 @@ theorem constStageConjEquivariant_constStageMap :
 
 end Canonical
 
-/-! ### The conjugation property from the stages of constants -/
+/-! ### The conjugation property from the const stages -/
 
 set_option maxHeartbeats 1600000 in
 -- the stages, their conjugations and the colimit unify slowly (as in `nfConst_galois`)
-/-- **Galois equivariance on `\bar{ℚ}` from the stages of constants**
-(`coe_galois_of_kummerConstCompat` with the weaker hypotheses): if the family `H` intertwines the
-stage conjugations along `αX` at the stages of constants and `σ` is compatible with `H` on the
-Kummer classes of the algebraic numbers, then `σ (q · y) = αX(q) · σ y` for `q ∈ Π_U` and
-`y ∈ \bar{ℚ}`. -/
+/-- **Galois equivariance on `\bar{ℚ}` from the const stages** (`coe_galois_of_kummerConstCompat`
+with the weaker hypotheses): if the family `H` intertwines the stage conjugations along `αX` at
+the const stages and `σ` is compatible with `H` on the Kummer classes of the algebraic
+numbers, then `σ (q · y) = αX(q) · σ y` for `q ∈ Π_U` and `y ∈ \bar{ℚ}`. -/
 theorem coe_galois_of_kummerConstCompatConst [Fact (IsTorallyKummerFaithful k)]
     (N : NFModel (curveGaloisData k hτ))
     (αX : Pi (curveGaloisData k hτ) ≃* Pi (curveGaloisData k hτ)) (H : ConstStageMaps hτ)
@@ -282,7 +280,7 @@ theorem coe_galois_of_kummerConstCompatConst [Fact (IsTorallyKummerFaithful k)]
       a w = piToGk (curveGaloisData k hτ) (ã : Pi (curveGaloisData k hτ)) w := fun w => by
     rw [piToGk_mk]
     exact (algebraMap_hToGk_apply _ ã w).symm
-  -- the stage of constants `U_{K₁}`, `K₁ = fieldOf N₁ ∋ y` Galois over `k`
+  -- the const stage `U_{K₁}`, `K₁ = fieldOf N₁ ∋ y` Galois over `k`
   have hya : IsAlgebraic k (y : FFClosure X) := mem_algebraicClosure_iff.1 hy
   obtain ⟨N₁, hN₁n, hN₁o, -, hyN₁⟩ :=
     (⟨⊥, τ, hτ, self_mem_chartRing k _⟩ : GStage k hτ).exists_fieldOf _ hya
@@ -306,7 +304,7 @@ theorem coe_galois_of_kummerConstCompatConst [Fact (IsTorallyKummerFaithful k)]
   let c₁' : (fieldOf N₁)ˣ := Units.mk0 ⟨y', hy'N₁⟩ fun h0 => hy'ne (congrArg Subtype.val h0 :)
   let w₁ : H1G (constStage hτ (fieldOf N₁)) :=
     kummerMapZHat (constStage hτ (fieldOf N₁)).data (constUnit _ c₁)
-  -- conjugation by `a` at the stage of constants is the Kummer class of `a(y) = y'`
+  -- conjugation by `a` at the const stage is the Kummer class of `a(y) = y'`
   have hconj : (constStage hτ (fieldOf N₁)).conj a hfix hK₁ w₁ =
       kummerMapZHat (constStage hτ (fieldOf N₁)).data (constUnit _ c₁') :=
     conjPiH1_kummerMapZHat _ _ _ _ _ _ _ _ (by exact hya'.symm)
@@ -334,7 +332,7 @@ theorem coe_galois_of_kummerConstCompatConst [Fact (IsTorallyKummerFaithful k)]
   refine e3.trans ?_
   exact hag₂ ⟨((σ y : algebraicClosure ℚ (FFClosure X)) : FFClosure X), hz⟩
 
-/-- **The conjugation property on `\bar{ℚ}` from the stages of constants** (the shape of `NFConj`,
+/-- **The conjugation property on `\bar{ℚ}` from the const stages** (the shape of `NFConj`,
 `PrimeStrip/LocalArithBridge.lean`; `exists_qbarConj_of_kummerConstCompat` with the weaker
 hypotheses). -/
 theorem exists_qbarConj_of_kummerConstCompatConst [Fact (IsTorallyKummerFaithful k)]

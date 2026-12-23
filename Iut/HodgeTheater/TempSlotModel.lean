@@ -61,7 +61,7 @@ namespace PrimeStrip
 
 open CategoryTheory
 
-/-! ### Conjugation of `CatIsom`s (the groupoid laws are in `PrimeStrip/VdashGroupoid.lean`) -/
+/-! ### Conjugation in `CatIsom` (the groupoid laws are in `PrimeStrip/VdashGroupoid.lean`) -/
 
 namespace CatIsom
 
