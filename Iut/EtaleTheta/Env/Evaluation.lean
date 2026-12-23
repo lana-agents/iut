@@ -46,6 +46,7 @@ variable {PX G μ : Type u} [Group PX] [Group G] [CommGroup μ] {aug : PX →* G
 `η ↦ η ∘ s`. -/
 def evalCoc (η : PYdd → μ) (s : G →* PYdd) : G → μ := fun g => η (s g)
 
+omit [CommGroup μ] in
 @[simp] lemma evalCoc_apply (η : PYdd → μ) (s : G →* PYdd) (g : G) :
     evalCoc η s g = η (s g) := rfl
 
@@ -98,6 +99,7 @@ theorem aug_conjSec {a : PX} (ha : aug a = 1) {s : G →* PYdd} (hs : ∀ g, aug
 /-- The cochain `h ↦ η(a·h·a⁻¹)` (conjugation of the argument). -/
 def conjArg (a : PX) (η : PYdd → μ) : PYdd → μ := fun h => η (MulAut.conjNormal a h)
 
+omit [CommGroup μ] in
 /-- **Changing the label by conjugation** (formal): evaluating `η` along `a·s·a⁻¹` is evaluating
 `η(a · a⁻¹)` along `s`. -/
 theorem evalCoc_conjSec (a : PX) (η : PYdd → μ) (s : G →* PYdd) :

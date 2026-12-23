@@ -55,6 +55,10 @@ namespace Iut
 namespace ThetaLink
 
 open NumberField TateCurvesTheta
+open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
+open AffOrbicurve IsLocalRing KummerTheory KummerTheory.Curve CurvesJacobian.Kummer
+open CurvesJacobian.Cusp TateParameter WeierstrassCurve.Affine
+open TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 
 variable (D : InitialThetaData.{0})
 
@@ -117,9 +121,13 @@ theorem exists_sqrt_neg_one (v : FinitePlace D.Kt) :
     exact one_ne_zero (neg_eq_zero.1 hf.symm)
   exact ⟨Units.mk0 _ h0, Units.ext (by simp [sq, hf])⟩
 
+set_option hygiene false in
 local notation "K_v" => completionAt D.Kt v
+set_option hygiene false in
 local notation "tq" => (D.tate.S v hv).t
+set_option hygiene false in
 local notation "Ωv" => FFClosure (curveE (D.tate.S v hv).t.tateCurve)
+set_option hygiene false in
 local notation "τv" => CurvesJacobian.Cusp.coordT (CurvesJacobian.Cusp.xN tq.tateCurve)
 
 set_option maxHeartbeats 1000000 in
@@ -140,12 +148,12 @@ theorem exists_thetaClassTemp_gaussGen {v : FinitePlace D.Kt} (hv : IsBadK D v)
       (_ : ∀ m, Fact ((CurvesJacobian.Cusp.hemiData tq.tateCurve).L ≤ L m))
       (_ : ∀ m, Algebra.Etale (EtaleTheta.DX tq).R
         (fieldData (CurvesJacobian.Cusp.transcendental_tau tq.tateCurve) (L m) (hL m)).R)
-      (η : ∀ m, CurvesJacobian.Kummer.units
+      (η : ∀ m, units
         (fieldData (CurvesJacobian.Cusp.transcendental_tau tq.tateCurve) (L m) (hL m))),
       EtaleTheta.etaleTheta tq i ≠ 0 ∧
       ∀ (j : Fin (Wall.nC D)) (m : ℕ) (u : K_vˣ),
         u ^ (2 * (m + 1)) = EtaleTheta.evalPoint (EtaleTheta.sqrtQ D v) i (j.1 + 1 : ℕ) →
-        ∃ x : TemperedFundamentalGroups.RatPoint
+        ∃ x : RatPoint
             (fieldData (CurvesJacobian.Cusp.transcendental_tau tq.tateCurve) (L m) (hL m)),
           (∃ V : ValuationSubring Ωv, V ≤ x.A ∧ V.comap (algebraMap K_v Ωv) = O) ∧
           ∀ (V : ValuationSubring Ωv) (hV : V.comap (algebraMap K_v Ωv) = O), V ≤ x.A →
