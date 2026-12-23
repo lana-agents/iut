@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	360	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	48	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	367	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	54	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	56	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	87	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
@@ -71,7 +71,11 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
 PivGalSurj	18	MR13	GalFibreSurj for the presentation of X_v
-PivRatPoint	19	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
+# P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
+# Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
+# point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
+# piToGQuotient_of_pivCountable, tempPiv_quotient, resInputs_of_bad, resInputs_phase1(_of_homRank,_all),
+# HT.isoToD_bijective_phase1 and Phase1StripHyp. The remaining mentions of the name are historical comments.
 # Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
 # isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
 # its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.
@@ -210,7 +214,7 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # DeltaCharacteristic +3, PivCountable +3, PivGalSurj +3, PivRatPoint +3 there: the definition of the bundle and
 # docstrings (pass-through, not new consumers). Phase1StripHyp is an alias wrapping these debts, so it has its own line.
 # Merge with main after #36/#37 (both 40 at DeltaCharacteristic): 40 + 3 = 43 (recounted with shell_lint.sh --debts).
-Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj, PivRatPoint (v in V^bad), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -253,6 +257,9 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
+# (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
+# Theater.exists_normCK_eq). The transport invariance kumFmod_map itself uses no named hypothesis.
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.

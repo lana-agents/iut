@@ -27,6 +27,7 @@ import Iut.Anabelian.Genuine.Inertia
 import Iut.Anabelian.Genuine.Orbifold
 import Iut.Anabelian.Genuine.Pi1
 import Iut.Anabelian.Genuine.Punctured
+import Iut.Anabelian.Genuine.RatPoint
 import Iut.Anabelian.Genuine.Realize
 import Iut.Anabelian.Genuine.TateChar
 import Iut.Anabelian.Genuine.Theory
@@ -459,6 +460,9 @@ import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.Global.Contracted
 import Iut.Multiradial.Global.DCirc
+import Iut.Multiradial.Global.InnerH1
+import Iut.Multiradial.Global.KummerMMOD
+import Iut.Multiradial.Global.KummerMod
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.LogLink.Arc
