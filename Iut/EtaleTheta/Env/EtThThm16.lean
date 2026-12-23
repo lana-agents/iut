@@ -64,7 +64,10 @@ Thm. 1.6 if the encoding is right:
   [EtTh] Prop. 1.4(iii)).
 -/
 
-open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold KummerTheory KummerTheory.Curve
+open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
+open AffOrbicurve IsLocalRing KummerTheory KummerTheory.Curve CurvesJacobian.Kummer
+open CurvesJacobian.Cusp TateCurvesTheta TateParameter WeierstrassCurve.Affine
+open TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 
 noncomputable section
 
