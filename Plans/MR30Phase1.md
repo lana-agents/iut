@@ -4,7 +4,7 @@
 no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`). Revised 2026-12-22 after the independent review
 of PR #38 (`reviews/iut-pr38`).*
 
-**Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1 and WP-S (§4) have been
+**Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1, WP-S and WP-H2 (§4) have been
 started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
 (`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 WP-B0 was split (2026-12-22): WP-B0a (genuine theta setting of `Π_v`, `envD` up to the theta class, debts #13) is done; WP-B0b (the
@@ -127,6 +127,26 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
   pairs `(Prc(n,∘D⊢_T), n,∘D^⊚)`? If so, `Input` becomes `Procession … × DCircCat D` with the product
   groupoid (`DCircCat` is genuine, `Theater/Global.lean`), and the change is mechanical. **Owner: WP-C**,
   which must settle this question (and change `Input` in `Main.lean` if needed) before WP-RAW starts.
+
+  **Settled by WP-C (2026-12-22, PR #47): `Input` stays `Prc(n,∘D⊢_T)`; no change to `Main.lean`.**
+  - *The text* (IUT III pp. 153–155, read from the PDF): Thm 3.11 (i) says "`n,∘R^LGP` may be constructed
+    via an algorithm in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)` that is functorial with
+    respect to isomorphisms of processions". The data (c) are *written* as functions of the D-Hodge
+    theater, `M̄^⊛_MOD(n,∘HT^{D-Θ±ellNF})_j ⊆ I^ℚ(S±_{j+1};n,∘D⊢_{V_ℚ})`, through Prop 3.10 (i).
+  - *Why the procession is enough.*
+    - The text: (c) is a datum of the algorithm on `Prc(n,∘D⊢_T)`, and Thm 3.11 (i) places the whole
+      algorithm "in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)`". That text suffices; it
+      does not ask for `n,∘D^⊚` as a separate input. (The compatibilities `Mmod.proj_map` and
+      `MMOD_eq_MMOD` of `Global/Mod.lean`, `Global/NumberField.lean` hold *by construction*, since the
+      datum is the model's invariant set with trivial `N`-action. They are not evidence for the
+      coricity of `F_mod` and are not used in this argument.)
+    - The only dependence on `P` is the position of the field inside `∏_v I^ℚ(P_v)`. Read through
+      identifications `P_v ≌ B(G_v)⁰` (the contracted product of WP-A1), it is defined up to
+      `Aut(G_v)`. That indeterminacy is absorbed by (Ind2) (`Ism`), which is the sense in which
+      Mochizuki's algorithm runs "in `Prc`".
+  - *If a reviewer still wants `n,∘D^⊚` in the input:* `DCircCat D` is now a groupoid
+    (`Global/DCirc.lean`), so `Input := Procession … × DCircCat D` with Mathlib's `groupoidProd`, and
+    `coricProc n := (⟨…⟩, DCircCat.ofThetaData D)`. This is a 5-line change to `Main.lean`.
 - Is the coric region of (a) at `V^arc` the closed unit ball / disc of radius π (`Thm311LGP.arcUpperSemi`,
   `arcSurj`)?
 
@@ -185,7 +205,7 @@ by the work package that first consumes it.
 | 5 | `DeltaCharacteristic`, `DeltaCharacteristicEt` | [AbsAnab] Lemma 1.3.8 (Mochizuki 2004) | `∀ α : Π_v ≃ₜ* Π_v, Δ_v.map α = Δ_v` | `Δ_X` characteristic in `Π_X` over p-adic fields |
 | 6 | `IsQCyclotomic` | Weil RH for curves; [AbsTopI] Lemma 4.5 | weights | Weil 1948 |
 | 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 **(verify)** | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics. (`PivRatPoint` moved to §3.2: elementary) |
-| 8 | `FISlim`, `TempAutExtends` | [SemiAnbd] §3 (Mochizuki 2006); [EtTh] §1 (2009) **(verify)** the exact numbers | as in debts.txt | tempered anabelian geometry, pre-IUT. (`LevelsDominated` moved to §3.2: no citation) |
+| 8 | `TempSlimPiX` (with §3.2 `PiYFIOpen`, implies `FISlim`), `TempAutExtends` | `TempSlimPiX`: [SemiAnbd] Example 3.10, last sentence ("both Δ and Π are temp-slim"), checked against `references/semianbd.txt`; it is the input of [EtTh] Prop 2.11 (stated for open subgroups of tempered groups; the proof cites [Mzk14] Ex. 3.10), checked against `references/etth.txt`. `TempAutExtends`: [SemiAnbd] §3 / [EtTh] §1 **(verify)** | as in debts.txt | tempered anabelian geometry, pre-IUT. **`FISlim` is not a published statement**: neither source has the finite-index form. `FISlim Π^tp_Y` ⇐ `TempSlimPiX` + `PiYFIOpen` (`fiSlim_piY_of_tempSlimPiX`, `EtaleTheta/FISlimReduction.lean`); `PiYFIOpen` (finite-index subgroups of `Π^tp_Y` are open) has no source and goes to §3.2. To drop it, move the consumers to the open-subgroup form (`CyclotomicEnvelope.mem_range_inl_iff`, which needs continuous isomorphisms). (`LevelsDominated` moved to §3.2: no citation) |
 | 9 | `PreservesBase`, `PreservesFrobeniusStructure` | [FrdI] Thm 3.4 (Mochizuki, Publ. RIMS 2008) | `Frobenioid/Theoreticity.lean` | category-theoreticity of Frobenioids |
 | 10 | `hKummer` | [EtTh] Prop 5.2 (iii) | as in debts.txt | tempered Frobenioids of [EtTh]. (`CuspDecompFix`, `ActCompat` moved to §3.2: modelling inputs) |
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
@@ -207,7 +227,7 @@ transiently.
 
 | Name | Paper | Status / plan |
 |---|---|---|
-| `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed) |
+| `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands. **Consequence (WP-B0b, 2026-12-23):** with the record model, `Π_v` at `V^bad` is `Π^tp` of the curve of type `(1, ℤ/ℓℤ)`, not of `X̿_v` of type `(1, (ℤ/ℓℤ)^Θ)` (IUT I Def 3.1 (e)); see §4 WP-B0b |
@@ -215,6 +235,7 @@ transiently.
 | `ActCompat` | modelling input (`EllB.lean:70–72`, "explicit input" for an arbitrary group `G` acting on a field `R`) | **prove** at the genuine instance (MR18) |
 | `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | elementary (`E_v(K_v)` is infinite; e.g. over the origin of `E_v/M`, TODO(MR20) in `PivBadH3.lean`): **prove**, not tempered Galois theory. It is still a conjunct of `Phase1StripHyp` until proved |
 | `LevelsDominated` | "C1: `Π^tp_Y ≤ Π^tp_{Y'_N}`" (debts.txt), a structural fact about the coverings | no exact citation found: **prove** (MR13/MR14), or give an exact published statement and move it to §3.1 |
+| `PiYFIOpen` (MR13) | "every finite-index subgroup of `Π^tp_Y` is open" (`EtaleTheta/FISlimReduction.lean`); with `TempSlimPiX` it gives `FISlim Π^tp_Y` | no published source known, and possibly false (`Π^tp_Y` is not topologically finitely generated). **Remove** it by moving the `FISlim` consumers to the open-subgroup form of [EtTh] Prop 2.11 with continuous isomorphisms, or by a dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`) |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1 |
 
@@ -371,11 +392,67 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-A3** (after A1, A2) *Tensor packets and the raw output (a).* For a procession `P`, the `j`-th capsule
   gives `⊗_{t ≤ j} ⊕_v I(P_{j,t,v})`. The (Ind2)-action, the volume from `Concrete/LocalConstruct/Volume`
   `componentVol`, and the functor `Input D ⥤ Type`. 1–2 k lines.
+  - *Status (PR #50, branch `wp-a3-tensor-packets`, 2026-12-22): done at `V^non`, no hypotheses, no
+    debts.* Files `Iut/Multiradial/LogShell/{Packet,PadicLinear,KummerAction,TensorFrame,TensorPacket}.lean`.
+    - **Factors.** `capsuleShells D : Input D ⥤ Type`, `P ↦ ∏_{j,t,v} 𝓘(P_{j,t,v})` at all places
+      (WP-A1 at `V^non`, WP-A2 at `V^arc`; label permutations included).
+    - **(Ind2).** `Ind2At P`: independent copies of `Ism(P_{j,t,v})` (`IsmOn`) and `ℤ/2`, one for
+      every component. They are transported along isomorphisms, and the transport of log-shells is
+      equivariant (`capsuleShells_map_smul`). *By construction* at `V^non`: `IsmFull.map` / `ismOnMap`
+      is defined as conjugation by the transport of log-shells, so the equivariance is
+      `coe_ismOnMap_apply` + `Shell.map_symm_map`. The real inputs are `IsmOn.permCongr_mem` (WP-A1:
+      the conjugate stays in `Ism`) and, at `V^arc`, `arcLogShellFunctor_map_smul` (WP-A2).
+    - **Packets.** `tensorPacketFunctor D : Input D ⥤ Type`, `P ↦ ∏_{j,p} ⊗_{ℚ_p, t ≤ j} ⊕_{v ∣ p} K_v`,
+      read on `P` through the identifications `P_{j,t,v} ≌ B(G_v)⁰`. `Aut(G_v)` acts on `K_v`
+      through the Kummer identification `𝒪^×(G_v) ⊗ ℚ ≅ K_v` (`kvAct`). This action is `ℚ_p`-linear
+      because it preserves the log-shell (`PadicLinear.lean`); it is not induced by `Aut(K_v)` in
+      general.
+    - **Bijectivity.** `TensorPacket.modelEquiv` shows that reading through any identifications is a
+      bijection with the model packet.
+    - **Volumes.** `packetVol` is `componentVol` of the concrete packet `⊗_t K_{c t}`. It is
+      independent of the identifications (`packetVol_eq`, the invariance of IUT III Prop 3.9 (i) under
+      all of `Aut(G_v)`) and natural in isomorphisms of processions (`packetVol_map`).
+    - **The fixed `Ind2 D` of `Main.lean` cannot act naturally.** `IsmV` does not commute with
+      `Aut(G_v)`, and isomorphisms of processions permute the labels. WP-RAW must adapt `RawOutput`
+      to the input-dependent `Ind2At P` (module docstring of `Packet.lean`).
+    - **Not done.**
+      - The action of `Ism(P_{j,t,v})` on the packets: `IsmOn` lives in `k∼ = ℚ ⊗ O^{×μ}`, so it needs
+        the comparison `monoShell' ≅ monoLogShell` left open by WP-A1.
+      - Archimedean packets.
+      - The weighted sum over the summands `c` (`processionVol`).
 - **WP-H2** (after H1, S) *Θ^{±ell}NF-Hodge theater with F-strips.* `HT D` over `DHT D`; Kummer through
   `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10 (and with
   `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is
   isomorphic to `coricProc` (§2). 1.5–2.5 k. **May need splitting** (proving Cor 5.3 (iv) at `V^bad` is
   multi-session on its own).
+  - *Status (PR #52, `Theater/HT.lean`, 2026-12-22): first half done (WP-H2a).*
+    - `TempSlotModel` now takes tempered data at `v ∈ V^bad` only. `tempSlotV D` is the slot at the
+      genuine `tempFrobV`, so `ThetaHT` no longer needs an abstract slot at the genuine instance.
+      `thetaHTOfThetaData D` is the Θ-HT built from `D`.
+    - `HT D` contains a Θ-HT, the capsules `†F_T`, `†F_J` of `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the
+      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)). The bridges are `D`-bridges on the associated
+      `D`-strips (`HT.toDHT`); `HT.ofThetaData D` has the model bridges of `DHT.ofThetaData D`.
+    - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
+    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii)) from `ResInputs` (whose
+      Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
+      gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`. `HT.nonempty_iso`: any two `HT`s
+      are isomorphic (same inputs).
+    - `Cor53iv` for `tempSlotV` is reduced (`cor53iv_tempSlotV`) to `AutRigid` and `TempAutLift` of
+      `tempFrobV`. It is **not proved**.
+  - *Remaining (WP-H2b):*
+    - Prove `AutRigid(tempFrobV)` (via `tempSlot_cor53iv_of_fixes`: `FixesRat`, `CuspCompat`, `DivGen`,
+      with `CuspDecompFix`, `ActCompat` proved) and `TempAutLift` (#9, #10), i.e. `Cor53iv`.
+    - `TauLift` at `V^bad` (IUT I Ex 3.2 (vi)(f): `q̲_v` up to `μ_{2l}` from the étale theta function,
+      [EtTh] Cor 2.8). It needs WP-B1's theta classes, so it stays an input of `resInputs_phase1_all`.
+    - The global part of the NF-bridge (Def 5.5 (i)): `F^⊚`, `F^⊛`, `⇢` and the lift `ψ^NF` of the
+      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C.
+    - The Θ-bridge `†F_J → †HT^Θ` and the Θ^±-bridge `†F_T → †F_≻` (Def 5.5 (ii), 6.11 (i)), and the
+      gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). These need the `D`-Θ- and `D`-Θ^±-bridges, which
+      are missing in `DHT` (WP-H1 remainder). Until then `theta` and the capsules of an `HT` are not
+      linked, and `HT.isoToD_bijective` is a product statement.
+    - The procession of the HT's `D⊢`-strips and its comparison with `coricProc`. This needs an
+      object-level `D ↦ D⊢` for prime-strips (only the model functor `PrimeStrip.toVdash` exists).
+      Owner: WP-H2b or WP-Λ.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
@@ -383,6 +460,33 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
   (`Reconstruction/Thm19`), `F^⊩_mod`, `Prime ≅ V`; Prop 3.7; Prop 3.10 transported from `LogLink/Global.lean`.
   1.5–2 k.
+  - **Status (WP-C, PR #47, branch `wp-c-global-data`):** partly done (without WP-H1). The
+  deliverables "via `recFunctionField`", `F^⊩_mod` and `Prime ≅ V` on an abstract `D^⊚` are **open**;
+  they are the follow-up package **WP-C2** (§4). Files in
+    `Iut/Multiradial/Global/`:
+    - `DCirc.lean`: the groupoid of `D^⊚`s.
+    - `Contracted.lean`: `HShell`, a contracted product over a group `N` acting through `N →* Aut(G)`.
+    - `Mod.lean`: `M^⊛_mod(†D^⊚)` (IUT I Ex 5.1 (i), (iii)) as a functor `DCircCat D ⥤ Type`. It is
+      the `π₁(C_{F_mod})`-invariants of `F̄^×`, read through `†D^⊚ ≌ B(π₁(C̲_K))⁰` over
+      `N(π₁(C̲_K))`. `Mmod.proj_map` holds by construction (model invariant set, trivial `N`-action); it is not a
+      proof of the coricity of IUT I Ex 5.1 (v) / Thm 3.11 (iii)(d) for the reconstructed `F_mod`.
+      `≅ F_mod^×` holds under `hEl`, `hDGC`, `hS`, `hj`.
+    - `NumberField.lean`: `M^⊛_MOD(†D^⊚) ⊆ ∏_{V^non} K_v` (the same set for every `A`, by construction; not a proof
+      of Prop 3.10 (i)); Prop 3.10 (ii)
+      for it (transported from `LogLink/Global.lean`); Prop 3.7 (i) `F^⊛_mod ≌ F^⊛_MOD` over `†D^⊛`.
+    - The `Input` question is answered in §1: no change.
+    - **Not done:**
+      - the reconstruction algorithms are not applied to an abstract `π₁` (transport of structure,
+        as in WP-A1);
+      - `F^⊩_mod`, `Prime ≅ V` and `F^⊛_MOD` are not yet read on an abstract `D^⊚` (the model versions
+        exist: `FRlfGlobal.ofGlobalFrobenioid`, `FRlfGlobal.prime`, `TorsorFrob`);
+      - the `V^arc` components of `M_MOD`;
+      - the embedding of `M_MOD` into `∏ I^ℚ(P_v)`, which belongs to WP-A3/RAW.
+- **WP-C2** (same dependencies as WP-C) *Global data (c), reconstruction on an abstract `D^⊚`.* The
+  open part of WP-C: `M_mod`, `M_MOD` from an abstract `n,∘D^⊚` via `recFunctionField`
+  (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
+  the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
+  reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
@@ -394,7 +498,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
-- **WP-RAW** (after A3, B2, C) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
+- **WP-RAW** (after A3, B2, C, C2) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
   `run`, `alg`, `reg`. **`Pending` is deleted** and `thm311_i` holds for the real output. 0.5–1 k.
   **← From here the real 3.11 (i) is stated over genuine objects.**
 
@@ -442,7 +546,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
 
 ## 6. What blocks the full statement now (precisely)
 
-1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C → WP-RAW.
+1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C, C2 → WP-RAW.
 2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K). The *types* of `kumRegion` etc. depend on
    WP-RAW's raw-output type. Writing them now would mean inventing an abstract interface (a new shell), so
    the skeleton does not do it.
