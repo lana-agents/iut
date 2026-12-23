@@ -426,6 +426,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       an abstract `D^⊚` as it is. Also not done: the field structure on `MmodKum A ∪ {0}`,
       `F^⊩_mod` and `Prime ≅ V` read on an abstract `D^⊚`, and `π₁(†D^⊛)` reconstructed from
       `π₁(†D^⊚)` (the model `piCmod` is used, with `dStar_reconstruct` as its characterisation).
+    - **Main fixes made in this PR** (so that `.orchestra/validation.sh` passes): prose `constant`
+      reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
+      `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
+      Prop fields allowlisted as `def` (shell lint).
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
