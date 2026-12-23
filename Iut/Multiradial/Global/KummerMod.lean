@@ -236,7 +236,8 @@ theorem kumOf_eq_iff (hpr : Continuous pr) (hsurj : Function.Surjective pr)
 equivalences. -/
 theorem kumOf_map (hpr : Continuous pr) (hsurj : Function.Surjective pr)
     (hK : IsKummerFaithfulGm K) (c : CatIsom X Y) (s : kumSet ρ hρ X hpr) :
-    kumOf hpr hsurj hK ⟨HShell.map c s, kumSet_map hpr c s.2⟩ = kumOf hpr hsurj hK s := by
+    kumOf hpr hsurj hK ⟨HShell.map c s, kumSet_map (ρ := ρ) (hρ := hρ) hpr c s.2⟩ =
+      kumOf hpr hsurj hK s := by
   rw [kumOf_eq_iff]
   change projH ρ hρ (HShell.map c (s : HShell ρ hρ (HQ pr) X)) = _
   rw [projH_map, kummerQ_kumOf]
@@ -348,14 +349,14 @@ def MmodKum (A : DCircCat D) : Set (MmodEt D A) :=
 variable {D}
 
 theorem MmodKum_map {A B : DCircCat D} (a : A ⟶ B) {s : MmodEt D A} (hs : s ∈ MmodKum D A) :
-    (MmodEtFunctor D).map a s ∈ MmodKum D B :=
+    HShell.map (X := A.C) (Y := B.C) a s ∈ MmodKum D B :=
   kumSet_map (X := A.C) (Y := B.C) _ a hs
 
 variable (D) in
 /-- **The étale-like `M^⊛_mod` as a functor of the `D^⊚`.** -/
 def MmodKumFunctor : DCircCat D ⥤ Type where
   obj A := MmodKum D A
-  map {A B} a := TypeCat.ofHom fun s => ⟨(MmodEtFunctor D).map a s, MmodKum_map a s.2⟩
+  map {A B} a := TypeCat.ofHom fun s => ⟨HShell.map (X := A.C) (Y := B.C) a s, MmodKum_map a s.2⟩
   map_id A := by
     apply ConcreteCategory.hom_ext
     intro s
@@ -379,7 +380,8 @@ level of `D^⊚`s)**: for every isomorphism `a : A ⟶ B` of `D^⊚`s, the eleme
 underlying a Kummer class is unchanged by the transport along `a`. The proof rests on the
 triviality of inner automorphisms on `H¹` (`ContH1.conjSMul_eq`); no Phase I input is used. -/
 theorem kumFmod_map {A B : DCircCat D} (a : A ⟶ B) (s : MmodKum D A) :
-    kumFmod B ((MmodKumFunctor D).map a s) = kumFmod A s :=
+    kumFmod B ⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A), MmodKum_map a s.2⟩ =
+      kumFmod A s :=
   kumOf_map (X := A.C) (Y := B.C) _ _ _ a s
 
 /-- Every element of `F_mod^×` has its Kummer class in `M^⊛_mod(†D^⊚)` (unconditional). -/
@@ -404,7 +406,8 @@ theorem aut_trivial (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) {A : DCircCat D} (a : A ⟶ A)
-    (s : MmodKum D A) : (MmodKumFunctor D).map a s = s :=
+    (s : MmodKum D A) :
+    (⟨HShell.map (X := A.C) (Y := A.C) a (s : MmodEt D A), MmodKum_map a s.2⟩ : MmodKum D A) = s :=
   (kumFmodEquiv hEl hS hDGC hj A).injective (kumFmod_map a s)
 
 /-! ### Comparison with the invariant model `M^⊛_mod(†D^⊚)` of `Global/Mod.lean` -/
@@ -416,7 +419,7 @@ def kumDatum (x : MmodModel D) : HMod D := kummerMod D ((mmodModelEquiv D).symm 
 
 lemma kumDatum_equivariant (γ : normCK D) (x : MmodModel D) :
     kumDatum (γ • x) = γ • kumDatum x := by
-  rw [invUnits.smul_eq]
+  rw [show γ • x = x from invUnits.smul_eq (piCmodPr D) (γ : piCmod D) x]
   exact (trivialAction_HQ (normCK D) γ _).symm
 
 /-- **The Kummer map `M^⊛_mod(†D^⊚) → H¹(π₁(†D^⊛), Ẑ(1))` read on `A`.** -/
@@ -432,7 +435,8 @@ def toKum (A : DCircCat D) (s : Mmod D A) : MmodKum D A := ⟨toEt A s, toEt_mem
 
 /-- `toKum` is natural in the isomorphisms of `D^⊚`s. -/
 theorem toKum_map {A B : DCircCat D} (a : A ⟶ B) (s : Mmod D A) :
-    toKum B ((MmodFunctor D).map a s) = (MmodKumFunctor D).map a (toKum A s) :=
+    toKum B (HShell.map (X := A.C) (Y := B.C) a s) =
+      ⟨HShell.map (X := A.C) (Y := B.C) a (toKum A s : MmodEt D A), MmodKum_map a (toKum A s).2⟩ :=
   Subtype.ext (HShell.mapDatum_map (X := A.C) (Y := B.C) _ _ a s)
 
 /-- `toKum` is compatible with the identifications with `F_mod^×`. -/

@@ -59,7 +59,8 @@ variable {D}
 /-- **The local components of a Kummer class are coric**: unchanged by the transport along every
 isomorphism of `D^⊚`s (IUT III, Proposition 3.10 (i), Theorem 3.11 (iii)(d)). -/
 theorem locMod_map {A B : DCircCat D} (a : A ⟶ B) (s : MmodKum D A) :
-    locMod D (kumFmod B ((MmodKumFunctor D).map a s) : Fmod D) =
+    locMod D (kumFmod B ⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A),
+      MmodKum_map a s.2⟩ : Fmod D) =
       locMod D (kumFmod A s : Fmod D) := by
   rw [kumFmod_map]
 
@@ -75,12 +76,25 @@ theorem MMODk_map {A B : DCircCat D} (a : A ⟶ B) : MMODk A = MMODk B := by
   ext y
   constructor
   · rintro ⟨s, rfl⟩
-    exact ⟨(MmodKumFunctor D).map a s, locMod_map a s⟩
+    exact ⟨⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A), MmodKum_map a s.2⟩,
+      locMod_map a s⟩
   · rintro ⟨t, rfl⟩
-    refine ⟨(MmodKumFunctor D).map (inv a) t, ?_⟩
-    rw [← locMod_map a, ← types_comp_apply ((MmodKumFunctor D).map (inv a))
-      ((MmodKumFunctor D).map a), ← Functor.map_comp, IsIso.inv_hom_id, CategoryTheory.Functor.map_id,
-      types_id_apply]
+    refine ⟨⟨HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B), MmodKum_map (inv a) t.2⟩,
+      ?_⟩
+    have heq : (⟨HShell.map (X := A.C) (Y := B.C) a
+        (HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B)),
+        MmodKum_map a (MmodKum_map (inv a) t.2)⟩ : MmodKum D B) = t := by
+      apply Subtype.ext
+      change HShell.map (X := A.C) (Y := B.C) a
+        (HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B)) = t
+      rw [← HShell.map_trans_apply]
+      change HShell.map (X := B.C) (Y := B.C) (inv a ≫ a) (t : MmodEt D B) = t
+      rw [IsIso.inv_hom_id]
+      exact HShell.map_refl_apply _
+    change locMod D (kumFmod A ⟨HShell.map (X := B.C) (Y := A.C) (inv a) (t : MmodEt D B),
+      MmodKum_map (inv a) t.2⟩ : Fmod D) = _
+    rw [← locMod_map a]
+    exact congrArg (fun u => locMod D (kumFmod B u : Fmod D)) heq
 
 /-- `M^⊛_MOD(†D^⊚)` is the image of `F_mod^×` (unconditional: `kumFmod_surjective`). -/
 theorem MMODk_eq (A : DCircCat D) :
