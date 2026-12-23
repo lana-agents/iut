@@ -108,8 +108,8 @@ lemma psiX_pb {X Y : Model Φ B divB} (φ : X ⟶ Y) (hφ : φ.deg = 1) (c : B.o
   unfold psiX
   rw [Model.mapUnit_pb_of_deg (autF h) (autF_hpre h β) (autF_hbe h β) φ hφ
     ((autF_map_deg h φ).trans hφ), autF_map_base h β φ, ← GrpOn.pb_comp', ← GrpOn.pb_comp']
-  congr 1
-  exact (eps h β X).hom_inv_id_assoc _
+  have e := (eps h β X).hom_inv_id_assoc (φ.base ≫ (eps h β Y).hom)
+  erw [e]
 
 /-- `ψ_X` does not depend on the divisor of `X`: compare `(A, α)`, `(A, α')` with `(A, γ)`,
 `γ ≥ α, α'`, through degree-`1` morphisms over the identity. -/
@@ -153,17 +153,6 @@ lemma psi_injective (A : D) : Function.Injective (psi h β A) := fun c d hcd =>
   Model.mapUnit_injective (autF h) (autF_hpre h β) (autF_hbe h β) _
     (B.pb_injective _ hcd)
 
-/-- `ε_X ∘ P(F X) ≅ h.D(X_D)` is `β⁻¹`. -/
-lemma eps_hom_comp_cP (X : Model Φ B divB) :
-    (eps h β X).hom ≫ (cP h X).base = β.inv.app X.base := by
-  have e : (eps h β X).hom ≫ (eps h β X).inv = 𝟙 _ := (eps h β X).hom_inv_id
-  rw [eps_inv] at e
-  have e' := congrArg (· ≫ β.inv.app X.base) e
-  have hi : β.hom.app X.base ≫ β.inv.app X.base = 𝟙 _ := β.hom_inv_id_app X.base
-  simp only [Category.assoc, Category.id_comp] at e'
-  erw [hi, Category.comp_id] at e'
-  exact e'
-
 /-- **`ψ` is compatible with the divisor map**: `Div(ψ_A b) = ρ_A(Div b)`. Proof as in
 `fixesDiv_divB`, without assuming `FixesRat`. -/
 lemma divB_psi (A : D) (b : B.obj A) :
@@ -205,9 +194,14 @@ lemma divB_psi (A : D) (b : B.obj A) :
     change Model.mapUnit (autF h) (autF_hpre h β) (b - 0) = _
     rw [sub_zero]
   rw [e2] at e1
-  rw [psi_apply, psiX, divB.natural, ← e1]
-  erw [← Φ.pb_comp, eps_hom_comp_cP]
-  rfl
+  rw [psi_apply, psiX, divB.natural, ← e1, rho_apply]
+  have i2 : (eps h β X).inv ≫ (eps h β X).hom = 𝟙 _ := (eps h β X).inv_hom_id
+  have i3 : β.hom.app A ≫ β.inv.app A = 𝟙 _ := β.hom_inv_id_app A
+  have L : ∀ z, Φ.pb (eps h β X).inv (Φ.pb (eps h β X).hom z) = z := fun z => by
+    erw [← Φ.pb_comp, i2, Φ.pb_id]
+  have R : ∀ w, Φ.pb (eps h β X).inv (Φ.pb (β.inv.app A) w) = Φ.pb (cP h X).base w := fun w => by
+    erw [eps_inv, Φ.pb_comp, ← Φ.pb_comp (β.hom.app A), i3, Φ.pb_id]
+  exact Φ.pb_injective _ ((L _).trans (R _).symm)
 
 /-- **`ψ = id` gives `FixesRat`.** -/
 lemma fixesRat_of_psi (hψ : ∀ (A : D) (c : B.obj A), psi h β A c = c) : FixesRat h β := by
