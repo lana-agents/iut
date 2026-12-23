@@ -55,7 +55,8 @@ theorem isFSM_functor_map {A B : D'} (f : A ⟶ B) (hf : IsFSM f) : IsFSM (E.fun
     exact E.counit.naturality γ
   have h' := congrArg E.functor.map h
   simp only [Functor.map_comp] at h'
-  rw [h', key, Category.assoc]
+  rw [h', key]
+  exact (Category.assoc _ _ _).symm
 
 variable (Φ : DivMonoid.{0} D) (B : GrpOn.{0} D) (divB : DivHom B Φ.toGrpOn)
 
