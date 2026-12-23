@@ -433,6 +433,13 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
       `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
       Prop fields allowlisted as `def` (shell lint).
+- **WP-C3** (after WP-C2; recorded by the review of PR #53) *Genuine coricity of the global data (c).*
+  Reconstruct `π₁(†D^⊛)` and its `H¹(−, Ẑ(1))` from the *abstract* `D^⊚` (not from the model
+  `piCmod`), so that the Kummer reading `kumFmod` and the coricity of IUT I, Ex 5.1 (v) / IUT III,
+  Thm 3.11 (iii)(d) are theorems about the transport induced by an isomorphism of `D^⊚`s (today
+  `kumFmod_map` holds by construction of `HShell.map`). Route: [AbsTopIII] Thm 1.9 / Cor 1.10 style
+  group-theoretic reconstruction; Phase I inputs only from §3.1.
+  - *Status (PR open, branch `wp-c3-genuine-coricity`, 2026-12-23):* in progress.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
