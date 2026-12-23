@@ -47,8 +47,8 @@ The inputs are therefore:
 ## Named debts (Phase I, plan §3.1 #13), consolidated
 
 * **`EtThCor219 hv N x`** ([EtTh] Cor. 2.19(i), (iii)): `EtThCor219Cyc hv N x` (cyclotomic
-  rigidity of `envD hv N x` with the inputs `thetaLV`, `thetaKV`) and the class-level constant
-  multiple rigidity `ThetaAutLift` (PR #40). **The only debt of this file**, with the helper
+  rigidity of `envD hv N x` with the inputs `thetaLV`, `thetaKV`) and the class-level
+  rigidity of multiples by constants `ThetaAutLift` (PR #40). **The only debt of this file**, with the helper
   `EtThCor219Cyc` (its first conjunct). Per class: intended (expected true) only for the theta
   class `η̈^Θ` mod `N` (see the model caveat), which is still an input.
 
@@ -205,7 +205,7 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
 
 * (i) cyclotomic rigidity of `envD hv N x` (`EtThCor219Cyc`, with the inputs `thetaLV`,
   `thetaKV` computed as in [EtTh], through the once-punctured curve `X_v`);
-* (iii) constant multiple rigidity, in the class-level form `ThetaAutLift` (PR #40): every
+* (iii) rigidity of multiples by constants, in the class-level form `ThetaAutLift` (PR #40): every
   automorphism of `Π_v` (Galois presentation), with compatible automorphisms of `G_{K_v}` and
   `μ_N`, preserves `Π^tp_Y̲`, `Π^tp_Ÿ̲` and the Kummer cocycles, and maps the class `x` to `x` times
   a Kummer class and an admissible shift ([EtTh] Cor. 2.19(iii), resting on Thm. 1.6 and
