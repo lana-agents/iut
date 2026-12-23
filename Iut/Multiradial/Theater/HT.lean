@@ -340,7 +340,7 @@ Corollary 5.3 (iv) for `tempFrobV` from its rigidity and `TempAutLift` (`cor53iv
 theorem isoToD_bijective_phase1 (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (hΔ : ∀ v : Vnon D, DeltaCharacteristicEt D v)
     (hbad : ∀ v : Vnon D, v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧
-      PivGalSurj D v ∧ PivRatPoint D v ∧ TauLift D v)
+      PivGalSurj D v ∧ TauLift D v)
     (hrig : ∀ (v : Vnon D) (hv : v ∈ D.VBad), (tempFrob (tempDataV D) v hv).AutRigid)
     (hlift : ∀ (v : Vnon D) (hv : v ∈ D.VBad), TempAutLift (tempDataV D) v hv) (A B : HT D) :
     Function.Bijective (Iso.toD : A.Iso (resInputs_phase1_all D h hΔ hbad) B → _) :=
