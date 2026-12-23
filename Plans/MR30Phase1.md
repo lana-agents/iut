@@ -4,7 +4,7 @@
 no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`). Revised 2026-12-22 after the independent review
 of PR #38 (`reviews/iut-pr38`).*
 
-**Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1 and WP-S (§4) have been
+**Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1, WP-S and WP-H2 (§4) have been
 started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
 (`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 
@@ -224,7 +224,7 @@ transiently.
 
 | Name | Paper | Status / plan |
 |---|---|---|
-| `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed) |
+| `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -342,6 +342,34 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is
   isomorphic to `coricProc` (§2). 1.5–2.5 k. **May need splitting** (proving Cor 5.3 (iv) at `V^bad` is
   multi-session on its own).
+  - *Status (PR #52, `Theater/HT.lean`, 2026-12-22): first half done (WP-H2a).*
+    - `TempSlotModel` now takes tempered data at `v ∈ V^bad` only. `tempSlotV D` is the slot at the
+      genuine `tempFrobV`, so `ThetaHT` no longer needs an abstract slot at the genuine instance.
+      `thetaHTOfThetaData D` is the Θ-HT built from `D`.
+    - `HT D` contains a Θ-HT, the capsules `†F_T`, `†F_J` of `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the
+      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)). The bridges are `D`-bridges on the associated
+      `D`-strips (`HT.toDHT`); `HT.ofThetaData D` has the model bridges of `DHT.ofThetaData D`.
+    - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
+    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii)) from `ResInputs` (whose
+      Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
+      gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`. `HT.nonempty_iso`: any two `HT`s
+      are isomorphic (same inputs).
+    - `Cor53iv` for `tempSlotV` is reduced (`cor53iv_tempSlotV`) to `AutRigid` and `TempAutLift` of
+      `tempFrobV`. It is **not proved**.
+  - *Remaining (WP-H2b):*
+    - Prove `AutRigid(tempFrobV)` (via `tempSlot_cor53iv_of_fixes`: `FixesRat`, `CuspCompat`, `DivGen`,
+      with `CuspDecompFix`, `ActCompat` proved) and `TempAutLift` (#9, #10), i.e. `Cor53iv`.
+    - `TauLift` at `V^bad` (IUT I Ex 3.2 (vi)(f): `q̲_v` up to `μ_{2l}` from the étale theta function,
+      [EtTh] Cor 2.8). It needs WP-B1's theta classes, so it stays an input of `resInputs_phase1_all`.
+    - The global part of the NF-bridge (Def 5.5 (i)): `F^⊚`, `F^⊛`, `⇢` and the lift `ψ^NF` of the
+      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C.
+    - The Θ-bridge `†F_J → †HT^Θ` and the Θ^±-bridge `†F_T → †F_≻` (Def 5.5 (ii), 6.11 (i)), and the
+      gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). These need the `D`-Θ- and `D`-Θ^±-bridges, which
+      are missing in `DHT` (WP-H1 remainder). Until then `theta` and the capsules of an `HT` are not
+      linked, and `HT.isoToD_bijective` is a product statement.
+    - The procession of the HT's `D⊢`-strips and its comparison with `coricProc`. This needs an
+      object-level `D ↦ D⊢` for prime-strips (only the model functor `PrimeStrip.toVdash` exists).
+      Owner: WP-H2b or WP-Λ.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
