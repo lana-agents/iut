@@ -210,7 +210,7 @@ by the work package that first consumes it.
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
 | 12 | `AbsTopIIICor110h` (**new**, replaces the FieldLift family, §5) | [AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) (J. Math. Sci. Univ. Tokyo 22, 2015) | `FieldLiftEtAlg D v` (existing def, `PrimeStrip/FieldLiftNF.lean:234`), stated for each `v ∈ V^non` | mono-anabelian reconstruction of `\bar{ℚ}` from `π₁(X_v)`; pre-IUT |
 | 13 | `EtThCor218i`, `EtThCor218`, `EtThCor219` (**introduced**, WP-B0a, `MonoTheta/Genuine.lean`) | [EtTh] Cor 2.18 (i), (iv); 2.19 (i), (iii) (text checked 2026-12-22: [EtTh] pp. 54–60; Cor 2.19 (ii) to be added in WP-B0b) | `EtThCor218i hv`: `Π_Y̲`, `Π_Ÿ̲ ⊆ Π_v` characteristic; `EtThCor218 hv N x`: automorphisms of `Π_v` lift to `envD hv N x`; `EtThCor219 hv N x`: cyclotomic rigidity of `envD hv N x` + class-level constant multiple rigidity (`ThetaAutLift`). The last two are per class `x`, intended for the theta class mod `N` (WP-B0b) | group-theoretic theta environments, pre-IUT |
-| 14 | `EtThThm16` (**new**, WP-B1) | [EtTh] Thm 1.6 (uses [SemiAnbd] Thm 6.x, [GalSect]) **(verify)** | tempered rigidity of the étale theta class `thetaClassTemp` under `Aut(Π^tp_v)` | pre-IUT |
+| 14 | `EtThThm16` (**introduced**, WP-B1, `EtaleTheta/Env/EtThThm16.lean`) | [EtTh] Thm 1.6 (i), (iii), Publ. RIMS 45 (2009) pp. 22–23 (text checked 2026-12-23; its proof uses [Mzk14] = [SemiAnbd] Thm 6.5 (iii), 6.8 (ii), 6.12, Cor 6.11 and [AbsAnab] Lemma 1.3.8) | `EtThThm16 η hC1 n`: MR14's class `thetaClassTemp η hC1 n` on `Π^tp_Ÿ ⊆ Π^tp_X` satisfies the class-level rigidity `ThetaAutLift` (weaker than Thm 1.6 (iii): constants `K^×` instead of `O^×`, the `ℤ`-conjugate as an admissible shift, the cyclotome automorphism only asserted to exist). **(verify)** Thm 1.6 is for `K` finite over `ℚ_p`, so the debt is possibly false for MR14's more general `k`. It is expected false for an arbitrary system `η`. Consumer: `tempThetaAutLift_of_etThThm16` (`TempThetaAutLift` ⇐ `EtThThm16` + `FISlim`) | pre-IUT |
 | 15 | `AbsTopIIICor27` (**new**, WP-A2/WP-L) | [AbsTopIII] Cor 2.7 (Aut-holomorphic linear structure) | on `EllSp` (`PrimeStrip/Arc.lean`), MR10 | pre-IUT |
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
@@ -419,6 +419,16 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     there. Not done: the system over `N` / `lim_J` (needed for the `ℕ`-grading and the splittings of IUT II
     Prop. 3.1(i)), the inversion automorphisms `ι`, `∞Ψ_env`. Since the genuine theta class is not yet
     constructed (WP-B0b), every statement at `envD` is for an input class `x`.
+    `Multiradial/MonoTheta/ThetaMonoid.lean` (genuine): `unitKummerV`, `constKummerV` (Kummer cocycles of
+    `O^×_{K_v}`, `O^▷_{K_v}` at level `N`, from `K_v ⊆ k̄ ⊆ Ω` only), `thetaMonoidV hv N x` (uses `envD hv N x`
+    only through its datum (c)), `mem_thetaMonoidV_iff` (`Ψ_env = U · x^ℕ` modulo coboundaries, `x` read on
+    `Π_Ÿ̲ ⊆ Π_v`), `thetaMonoidV_eq_of_cohomologous`. `EtaleTheta/Env/EtThThm16.lean`: debt #14 `EtThThm16` about
+    `thetaClassTemp`, and `tempThetaAutLift_of_etThThm16`, which reduces PR #40's `TempThetaAutLift` to #14 plus
+    `FISlim`. **Not done:** IUT II Prop 3.3, 3.4 (Frobenioid-theoretic theta monoids, the Kummer isomorphism; they
+    need the theta function on the genuine `tempFrobV`), IUT III Prop 2.1, and `TauLift` at `V^bad`, which does
+    not follow from these files (it needs the evaluation of the theta function on `tempFrobV`, [EtTh] Cor 2.8;
+    it stays an input, WP-H2b). `EtThThm16` concerns MR14's `X = E_q ∖ {O}`, not `X̲_v` of `D`. Transporting it to
+    `Π_v` needs WP-B0b's comparison.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
   data (c).* **First** settle whether `Input` must include `n,∘D^⊚` (§1, (verify)); this must be done
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`

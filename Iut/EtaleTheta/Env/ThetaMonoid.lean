@@ -115,7 +115,8 @@ def cobDD (ζ : μ) : PYdd → μ := fun g => ζ * (actDD aug ψ PYdd g ζ)⁻¹
 
 variable {aug ψ PYdd}
 
-lemma cobDD_mul (ζ ζ' : μ) : cobDD aug ψ PYdd (ζ * ζ') = cobDD aug ψ PYdd ζ * cobDD aug ψ PYdd ζ' := by
+lemma cobDD_mul (ζ ζ' : μ) :
+    cobDD aug ψ PYdd (ζ * ζ') = cobDD aug ψ PYdd ζ * cobDD aug ψ PYdd ζ' := by
   funext g
   simp only [cobDD, map_mul, mul_inv, Pi.mul_apply]
   rw [mul_mul_mul_comm]
