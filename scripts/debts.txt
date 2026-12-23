@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	360	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	48	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	367	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	54	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	72	MR13	finite-index slimness of Pi^tp_Y
@@ -227,3 +227,6 @@ AbsTopIIICor110h	18	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # transported from `actStar_comp`; same named inputs as `exists_normCK_eq`) and its docstring. No new debt.
 # Merge with main after #38 (hDGC 348 there): 348 + 4 = 352 (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
+# (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
+# Theater.exists_normCK_eq). The coricity kumFmod_map itself uses no named hypothesis.
