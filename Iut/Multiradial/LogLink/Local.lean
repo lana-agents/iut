@@ -360,7 +360,9 @@ def logFrobOf {v : Vnon D} (X : FComp D v) : FrobCat :=
 
 /-- `log(†F_v) ≅ log(C_v)`, over the base equivalence of the Kummer identification of `†F_v`. -/
 def logFrobOfIso {v : Vnon D} (X : FComp D v) : (logFrobOf X).Iso (logFrob D v) :=
-  FrobCat.rebaseIso _ _ _ _
+  FrobCat.rebaseIso (kummerIdNon X).D (constPhi (Dv D v) PAdicGalois.gammaQ)
+    (bGal (Piv D v).carrier (ordLog D v) (ordLog_smul D v) PAdicGalois.gammaQ)
+    (divGal (Piv D v).carrier (ordLog D v) (ordLog_smul D v) PAdicGalois.gammaQ)
 
 /-- **The base of `log(†F_v)` is the base `†D_v` of `†F_v`** (IUT III, Proposition 1.2 (i)). -/
 theorem logFrobOf_D {v : Vnon D} (X : FComp D v) : (logFrobOf X).D = X.F.D := rfl
