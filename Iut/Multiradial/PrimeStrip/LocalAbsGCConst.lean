@@ -44,7 +44,7 @@ named debt:
 
 **Honest scope.** The content of `LocalConstKummer` / `LocalNFStageConj` (that `αX` induces a
 *field* automorphism on the constants) is now the published Cor 2.12 of [Mzk 2007], in the weak
-form "constant field part, for the automorphisms in the premise". It is **not** proved from the
+form "field-of-constants part, for the automorphisms in the premise". It is **not** proved from the
 group-theoretic data here; it is a reduction to a published, refereed theorem (the same paper
 series as the rel-isom-DGC, [LocAn] Thm A, on which its proof rests).
 -/
@@ -63,7 +63,7 @@ namespace PrimeStrip
 
 section Generic
 
-/-- **The constant field part of the absolute `p`-adic Grothendieck conjecture for
+/-- **The field-of-constants part of the absolute `p`-adic Grothendieck conjecture for
 `(E₀ ∖ {O})_k` (named debt)**: for every automorphism `αX` of the Galois model of `(E₀ ∖ {O})_k`
 (`k/ℚ_p` finite, `E₀` over a number field `K₀ ⊆ k`) preserving the geometric subgroup and
 permuting the NF-points (the premise of `LocalConstKummer`), there is a field automorphism `s` of
