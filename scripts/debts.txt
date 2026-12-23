@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	352	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	41	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	360	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	48	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	72	MR13	finite-index slimness of Pi^tp_Y
@@ -201,6 +201,12 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # docstrings (pass-through, not new consumers). Phase1StripHyp is an alias wrapping these debts, so it has its own line.
 # Merge with main after #36/#37 (both 40 at DeltaCharacteristic): 40 + 3 = 43 (recounted with shell_lint.sh --debts).
 Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj, PivRatPoint (v in V^bad), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+# MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
+# hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
+# Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
+# Mmod.proj_map, MMOD_eq and Mmod.nonInterference hold BY CONSTRUCTION (model invariant set, trivial N-action);
+# they are NOT proofs of the coricity of IUT I Ex 5.1 (v), IUT III Thm 3.11 (iii)(d) or Prop 3.10 (i) for the
+# reconstructed F_mod.
 GkHomRankAt	8	MR13/MR2	instance of the debt GkHomRankPadic at K_v, Gal(kbar/K_v) (same statement)
 DeltaHomRankEt	8	MR13/MR2	[AbsAnab] Lemma 1.1.5 (hypothesis (*) of Lemma 1.1.4) with Tate duality H^2(G_k', Q_l) = 0, for pi_1(X_v): for open H of pi_1(X_v) and primes l != p_v, dim Hom(H, Q_p) - dim Hom(piConstX H, Q_p) = dim Hom(H, Q_l) - dim Hom(piConstX H, Q_l) (both = dim Hom(Delta_H, -)^{G_H}; equal by weights of Tate modules of semi-abelian varieties, Faltings-Chai)
 # WP-S (2026-12-22, Plans/MR30Phase1.md §3.1 #12, §5): Phase I switch for the MR9 FieldLift chain
@@ -226,3 +232,4 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # docstrings, plus the split signature lines of TempSlotModel. AbsTopIIICor110h +3, TauLift +4, TempAutExtends,
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
+# Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
