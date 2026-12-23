@@ -48,9 +48,9 @@ The inputs are therefore:
 
 * **`EtThCor219 hv N x`** ([EtTh] Cor. 2.19(i), (iii)): `EtThCor219Cyc hv N x` (cyclotomic
   rigidity of `envD hv N x` with the inputs `thetaLV`, `thetaKV`) and the class-level
-  rigidity of multiples by constants `ThetaAutLift` (PR #40). **The only debt of this file**, with the helper
-  `EtThCor219Cyc` (its first conjunct). Per class: intended (expected true) only for the theta
-  class `η̈^Θ` mod `N` (see the model caveat), which is still an input.
+  rigidity of multiples by constants `ThetaAutLift` (PR #40). **The only debt of this file**, with
+  the helper `EtThCor219Cyc` (its first conjunct). Per class: intended (expected true) only for the
+  theta class `η̈^Θ` mod `N` (see the model caveat), which is still an input.
 
 The other statements of WP-B0a are **no longer debts**; they are conclusions:
 
