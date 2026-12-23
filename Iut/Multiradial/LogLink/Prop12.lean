@@ -47,6 +47,8 @@ isomorphism `log(†F)_v ≅ C_v` of the codomain (`logRingEquiv`, induced by `l
 * **`logLink_prop12_ix`** (Proposition 1.2 (ix), mono-analytic log-volumes): the normalised Haar
   log-volume of the log-shell of `log(†F)_v`, read in `K_v`, is the number `monoLogVol G_v`
   computed from the topological group `G_v` alone ([AbsTopIII], Proposition 5.8 (iii));
+* **`logIter_toD`** (Proposition 1.2 (i), iterated): every level of the vertical line has the
+  `D`-prime-strip of `P`;
 * **`logIterSet_subset_logShell`** (upper semi-compatibility, IUT III, Proposition 3.5 (ii)(a),
   on the genuine log-links): the units of `K_v` and all their iterated log-link images lie in
   `ι(𝓘_{K_v})`;
@@ -391,6 +393,13 @@ def logIter (P : FStrip D) : ℕ → FStrip D
 /-- The log-link `F_n →log F_{n+1}` of the vertical line (the identity of `log(F_n)`). -/
 def logIterLink (P : FStrip D) (n : ℕ) : LogLinkHom (logIter P n) (logIter P (n + 1)) :=
   FStrip.Iso.refl _
+
+/-- **The `D`-prime-strip is constant along the vertical line** (IUT III, Proposition 1.2 (i),
+iterated; the vertical coricity of `D` in Theorem 1.5 (i)): every level `logIter P n` has the
+`D`-prime-strip of `P`, on the nose. -/
+theorem logIter_toD (P : FStrip D) : ∀ n, (logIter P n).toD = P.toD
+  | 0 => rfl
+  | n + 1 => (logLink_toD (logIter P n)).trans (logIter_toD P n)
 
 attribute [local instance] padicAlg finiteDimensional_Kv isAlgebraic_padicAlg
 

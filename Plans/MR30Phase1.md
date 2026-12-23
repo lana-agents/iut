@@ -408,7 +408,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
   - *Status (PR #54, branch `wp-l-loglinks`, based on WP-H2a / PR #52, 2026-12-23): first step done.
-    No hypotheses, no new debts.*
+    No hypotheses, no new debts; CI green.*
     - **`logLink P` is built from `P`.** At `v ∈ V^non`, `log(†F)_v` is `log(C_v)` (the model Frobenioid of
       `k∼^×`) rebuilt over the base `†D_v` of `†F_v` (`PrimeStrip/Rebase.lean`: `FrobCat.rebase`, the model
       Frobenioid of `Φ ∘ E`, `B ∘ E` for an equivalence `E : †D_v ≌ D_v`), along the base part of the Kummer
@@ -416,7 +416,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (`LogLink/ArcFrob.lean`), `κ_log` reading `O^▷(C_v) ≅ O^▷_ℂ` in `A_{†D_v}` through
       `kummerIdArc : †D_v ≅ E_{Λ₀}`; `logArcIso` proves it is isomorphic to `F_v`.
     - **Prop 1.2 (i)**: `logLink_toD` (`log(†F)` and `†F` have the same `D`-prime-strip, by `rfl`),
-      `LogLinkHom.toD`, `logLinkKummerNon_D` (the Kummer iso of `log(†F)_v` lies over that of `†F_v`).
+      `LogLinkHom.toD`, `logLinkKummerNon_D` (the Kummer iso of `log(†F)_v` lies over that of `†F_v`),
+      `logIter_toD` (the whole vertical line has the `D`-prime-strip of `P`).
       **(vii)**: `logLink_arc_kummerRead` (Kummer structure of `log(†F)_v` up to `Gal(ℂ/ℝ)`), together with
       `logLink_prop12_vii_kummer`. (ii)–(vi), (viii), (ix) carry over unchanged from `Local.lean`,
       `Prop12.lean`: they are field-level statements in `k∼`, which is the model's field.
