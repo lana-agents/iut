@@ -134,7 +134,7 @@ lemma tauInv_comp_tau (A : OrbitObj Γ) :
 
 lemma tau_comp_tauInv (A : OrbitObj Γ) :
     (tau hobj α g hαg A).comp (tauInv hobj α g hαg A) = RingHom.id _ :=
-  ringHom_eq_id_fix fun y => by simp [algEquiv_apply_inv]
+  ringHom_eq_id_fix fun y => by simp
 
 include hrep in
 /-- **Naturality of `τ`**: `τ_A ∘ σ_f = σ_{α_* f} ∘ τ_{A'}`. -/
@@ -165,10 +165,8 @@ def divEquiv (A : OrbitObj Γ) :
   toFun := pbDiv (tau hobj α g hαg A)
   invFun := pbDiv (tauInv hobj α g hαg A)
   left_inv x := by
-    change pbDiv (tauInv hobj α g hαg A) (pbDiv (tau hobj α g hαg A) x) = x
     rw [pbDiv_comp, tauInv_comp_tau, pbDiv_id]
   right_inv x := by
-    change pbDiv (tau hobj α g hαg A) (pbDiv (tauInv hobj α g hαg A) x) = x
     rw [pbDiv_comp, tau_comp_tauInv, pbDiv_id]
   map_add' := map_add _
 
@@ -190,18 +188,21 @@ lemma hαg_symm : ∀ x, p (α.symm x) = g⁻¹ * p x * g⁻¹⁻¹ := fun x => 
   rw [inv_inv, this]
   group
 
-include hobj hrep in
-/-- The composite of the two transports with a unit `A → α⁻¹(α A)` is the identity of `L_A`. -/
-lemma unit_comp (α' : Γ ≃ₜ* Γ) (g' : GalG F E) (hα'g' : ∀ x, p (α' x) = g' * p x * g'⁻¹)
-    (A : OrbitObj Γ) (u : A ⟶ (OrbitObj.isoFunctor α.symm).obj ((OrbitObj.isoFunctor α).obj A))
-    (hu : OrbitHom.rep u ∈ ((OrbitObj.isoFunctor α.symm).obj ((OrbitObj.isoFunctor α).obj A)).H)
-    (hg : g' = g⁻¹) (hα' : α' = α.symm) :
-    ((sigma (P.map u)).comp (tau hobj α' g' hα'g' ((OrbitObj.isoFunctor α).obj A))).comp
-      (tau hobj α g hαg A) = RingHom.id _ := by
-  subst hg hα'
-  refine ringHom_eq_id_fix fun y => ?_
-  rw [RingHom.comp_apply, RingHom.comp_apply, sigma_apply_of_mem hobj hrep u hu]
-  simp [inv_apply_apply]
+/-- `pbDiv` along a composite that is the identity on elements is the identity. -/
+lemma pbDiv3_eq_self {A B C : OrbitObj Γ} (φ₁ : Fix (P.obj A) →+* Fix (P.obj B))
+    (φ₂ : Fix (P.obj B) →+* Fix (P.obj C)) (φ₃ : Fix (P.obj C) →+* Fix (P.obj A))
+    (h : ∀ y, ((φ₃ (φ₂ (φ₁ y)) : Fix (P.obj A)) : E) = y) (x : ArithDivG (Fix (P.obj A))) :
+    pbDiv φ₃ (pbDiv φ₂ (pbDiv φ₁ x)) = x := by
+  rw [pbDiv_comp, pbDiv_comp, show (φ₃.comp φ₂).comp φ₁ = RingHom.id _ from
+    ringHom_eq_id_fix fun y => h y, pbDiv_id]
+
+/-- `pbU` along a composite that is the identity on elements is the identity. -/
+lemma pbU3_eq_self {A B C : OrbitObj Γ} (φ₁ : Fix (P.obj A) →+* Fix (P.obj B))
+    (φ₂ : Fix (P.obj B) →+* Fix (P.obj C)) (φ₃ : Fix (P.obj C) →+* Fix (P.obj A))
+    (h : ∀ y, ((φ₃ (φ₂ (φ₁ y)) : Fix (P.obj A)) : E) = y) (u : Additive (Fix (P.obj A))ˣ) :
+    pbU φ₃ (pbU φ₂ (pbU φ₁ u)) = u := by
+  rw [pbU_comp, pbU_comp, show (φ₃.comp φ₂).comp φ₁ = RingHom.id _ from
+    ringHom_eq_id_fix fun y => h y, pbU_id]
 
 /-- **The automorphism of the model Frobenioid lifting `α_*`** (for `p ∘ α = g p(−) g⁻¹`). -/
 def liftIso : (modelFrob (Φ P) (B P) (divB P)).Iso (modelFrob (Φ P) (B P) (divB P)) :=
@@ -235,25 +236,31 @@ def liftIso : (modelFrob (Φ P) (B P) (divB P)).Iso (modelFrob (Φ P) (B P) (div
     (fun A x => by
       change pbDiv (sigma (P.map ((OrbitObj.isoUnitApp α A).hom)))
         (pbDiv (tau hobj α.symm g⁻¹ (hαg_symm α g hαg) _) (pbDiv (tau hobj α g hαg A) x)) = x
-      rw [pbDiv_comp, pbDiv_comp, unit_comp hobj hrep α g hαg α.symm g⁻¹ (hαg_symm α g hαg) A _
-        (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α A 1)) rfl rfl, pbDiv_id])
+      exact pbDiv3_eq_self _ _ _ (fun y => by
+        rw [sigma_apply_of_mem hobj hrep _
+          (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α A 1))]
+        simp [inv_apply_apply]) x)
     (fun A u => by
       change pbU (sigma (P.map ((OrbitObj.isoUnitApp α A).hom)))
         (pbU (tau hobj α.symm g⁻¹ (hαg_symm α g hαg) _) (pbU (tau hobj α g hαg A) u)) = u
-      rw [pbU_comp, pbU_comp, unit_comp hobj hrep α g hαg α.symm g⁻¹ (hαg_symm α g hαg) A _
-        (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α A 1)) rfl rfl, pbU_id])
+      exact pbU3_eq_self _ _ _ (fun y => by
+        rw [sigma_apply_of_mem hobj hrep _
+          (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α A 1))]
+        simp [inv_apply_apply]) u)
     (fun A x => by
       change pbDiv (sigma (P.map ((OrbitObj.isoUnitApp α.symm A).hom)))
         (pbDiv (tau hobj α g hαg _) (pbDiv (tau hobj α.symm g⁻¹ (hαg_symm α g hαg) A) x)) = x
-      rw [pbDiv_comp, pbDiv_comp, unit_comp hobj hrep α.symm g⁻¹ (hαg_symm α g hαg) α g hαg A _
-        (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α.symm A 1)) (inv_inv g).symm rfl,
-        pbDiv_id])
+      exact pbDiv3_eq_self _ _ _ (fun y => by
+        rw [sigma_apply_of_mem hobj hrep _
+          (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α.symm A 1))]
+        exact algEquiv_apply_inv g (y : E)) x)
     (fun A u => by
       change pbU (sigma (P.map ((OrbitObj.isoUnitApp α.symm A).hom)))
         (pbU (tau hobj α g hαg _) (pbU (tau hobj α.symm g⁻¹ (hαg_symm α g hαg) A) u)) = u
-      rw [pbU_comp, pbU_comp, unit_comp hobj hrep α.symm g⁻¹ (hαg_symm α g hαg) α g hαg A _
-        (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α.symm A 1)) (inv_inv g).symm rfl,
-        pbU_id])
+      exact pbU3_eq_self _ _ _ (fun y => by
+        rw [sigma_apply_of_mem hobj hrep _
+          (OrbitHom.rep_mem_of_mk_one (OrbitObj.isoUnitApp_mk α.symm A 1))]
+        exact algEquiv_apply_inv g (y : E)) u)
 
 lemma liftIso_D_functor :
     (liftIso hobj hrep α g hαg).D.functor = OrbitObj.isoFunctor α := rfl
