@@ -356,7 +356,8 @@ variable (D) in
 /-- **The étale-like `M^⊛_mod` as a functor of the `D^⊚`.** -/
 def MmodKumFunctor : DCircCat D ⥤ Type where
   obj A := MmodKum D A
-  map {A B} a := TypeCat.ofHom fun s => ⟨HShell.map (X := A.C) (Y := B.C) a s, MmodKum_map a s.2⟩
+  map {A B} a := TypeCat.ofHom fun s =>
+    ⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A), MmodKum_map a s.2⟩
   map_id A := by
     apply ConcreteCategory.hom_ext
     intro s
@@ -382,11 +383,13 @@ triviality of inner automorphisms on `H¹` (`ContH1.conjSMul_eq`); no Phase I in
 theorem kumFmod_map {A B : DCircCat D} (a : A ⟶ B) (s : MmodKum D A) :
     kumFmod B ⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A), MmodKum_map a s.2⟩ =
       kumFmod A s :=
-  kumOf_map (X := A.C) (Y := B.C) _ _ _ a s
+  kumOf_map (X := A.C) (Y := B.C) (continuous_piCmodPr D)
+    (piCmodPr_surjective D) (isKummerFaithfulGm_Fmod D) a s
 
 /-- Every element of `F_mod^×` has its Kummer class in `M^⊛_mod(†D^⊚)` (unconditional). -/
 theorem kumFmod_surjective (A : DCircCat D) : Function.Surjective (kumFmod A) :=
-  kumOf_surjective (X := A.C) _ _ _ A.equiv_model
+  kumOf_surjective (X := A.C) (continuous_piCmodPr D)
+    (piCmodPr_surjective D) (isKummerFaithfulGm_Fmod D) A.equiv_model
 
 /-- **`M^⊛_mod(†D^⊚) ≅ F_mod^×` through Kummer classes**, given the named Phase I inputs of
 `Mmod.allRelated` (`hEl` = [AbsTopI] Thm 1.7 (iii), `hDGC` = [LocAn] Thm A, `hS` derived from
@@ -398,7 +401,8 @@ def kumFmodEquiv (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (A : DCircCat D) :
     MmodKum D A ≃ (Fmod D)ˣ :=
   Equiv.ofBijective (kumFmod A)
-    (kumOf_bijective _ _ _ (Mmod.allRelated hEl hS hDGC hj A) A.equiv_model)
+    (kumOf_bijective (continuous_piCmodPr D) (piCmodPr_surjective D)
+      (isKummerFaithfulGm_Fmod D) (Mmod.allRelated hEl hS hDGC hj A) A.equiv_model)
 
 /-- **Every automorphism of a `D^⊚` acts trivially on `M^⊛_mod(†D^⊚)`** (given the Phase I inputs
 of `kumFmodEquiv`). -/
@@ -408,7 +412,9 @@ theorem aut_trivial (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) {A : DCircCat D} (a : A ⟶ A)
     (s : MmodKum D A) :
     (⟨HShell.map (X := A.C) (Y := A.C) a (s : MmodEt D A), MmodKum_map a s.2⟩ : MmodKum D A) = s :=
-  (kumFmodEquiv hEl hS hDGC hj A).injective (kumFmod_map a s)
+  (kumOf_bijective (X := A.C) (continuous_piCmodPr D) (piCmodPr_surjective D)
+    (isKummerFaithfulGm_Fmod D) (Mmod.allRelated hEl hS hDGC hj A) A.equiv_model).1
+    (kumFmod_map a s)
 
 /-! ### Comparison with the invariant model `M^⊛_mod(†D^⊚)` of `Global/Mod.lean` -/
 
@@ -437,7 +443,7 @@ def toKum (A : DCircCat D) (s : Mmod D A) : MmodKum D A := ⟨toEt A s, toEt_mem
 theorem toKum_map {A B : DCircCat D} (a : A ⟶ B) (s : Mmod D A) :
     toKum B (HShell.map (X := A.C) (Y := B.C) a s) =
       ⟨HShell.map (X := A.C) (Y := B.C) a (toKum A s : MmodEt D A), MmodKum_map a (toKum A s).2⟩ :=
-  Subtype.ext (HShell.mapDatum_map (X := A.C) (Y := B.C) _ _ a s)
+  Subtype.ext (HShell.mapDatum_map (X := A.C) (Y := B.C) kumDatum kumDatum_equivariant a s)
 
 /-- `toKum` is compatible with the identifications with `F_mod^×`. -/
 theorem kumFmod_toKum (A : DCircCat D) (s : Mmod D A) : kumFmod A (toKum A s) = toFmod A s := by
