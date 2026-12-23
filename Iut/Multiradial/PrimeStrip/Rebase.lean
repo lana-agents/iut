@@ -48,8 +48,11 @@ theorem isFSM_functor_map {A B : D'} (f : A ⟶ B) (hf : IsFSM f) : IsFSM (E.fun
   refine ⟨E.functor.obj Y, E.functor.map δB, E.functor.map δX ≫ E.counit.app Z, ?_⟩
   have h' := congrArg E.functor.map h
   simp only [Functor.map_comp] at h'
-  rw [h']
-  simp
+  have key : E.functor.map (E.inverse.map γ) ≫ E.functor.map (E.unitInv.app B) =
+      E.counit.app Z ≫ γ := by
+    rw [← E.counit_app_functor]
+    exact E.counit.naturality γ
+  rw [h', key, Category.assoc]
 
 variable (Φ : DivMonoid.{0} D) (B : GrpOn.{0} D) (divB : DivHom B Φ.toGrpOn)
 

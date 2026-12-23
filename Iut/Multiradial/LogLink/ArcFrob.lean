@@ -113,9 +113,8 @@ def logArcIso (S : EllSp) (T : S.Iso ellModel) : (logArcData S T).Iso fArcModel 
   inv_iso _ h := h
   inv_orhd _ _ h := h
   kappa p A hA e L ψ hψ := by
-    rw [Ell.ellEquiv_trans_apply]
-    congr 1
-    exact ellTransport_ellEquiv_symm T.hol p _
+    exact (Ell.ellEquiv_trans_apply T.hol hψ p _).trans
+      (congrArg (Ell.ellEquiv hψ (T.e p)) (ellTransport_ellEquiv_symm T.hol p _))
   kappaInv p B hB e L ψ hψ := by
     exact (Ell.ellEquiv_trans_apply T.hol.symm hψ p _).trans
       (congrArg (Ell.ellEquiv hψ (T.e.symm p)) (ellTransport_symm_ellEquiv_symm T.hol p _))
