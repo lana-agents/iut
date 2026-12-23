@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	360	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	48	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	367	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	54	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -261,6 +261,9 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
+# (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
+# Theater.exists_normCK_eq). The transport invariance kumFmod_map itself uses no named hypothesis.
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.

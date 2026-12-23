@@ -46,6 +46,13 @@ algorithms themselves ([AbsTopII] Cor 3.3 (i), [AbsTopIII] Thm 1.9:
 `Reconstruction/Thm19/RecFunctionField.lean`) are not applied to an abstract profinite group.
 Their functoriality in automorphisms is exactly what the contracted product uses
 (`exists_normCK_eq`), so the result is the same set.
+
+**Kummer reading (WP-C2).** `Global/KummerMod.lean` realises `M^⊛_mod(†D^⊚)` as Kummer classes in
+`H¹(π₁(†D^⊛), Ẑ(1))` (IUT I, Example 5.1 (v)), with `N(π₁(C̲_K))` acting by the transport of
+cocycles. `kumFmod_map` (transport invariance) holds by construction, as `proj_map` below; the
+proved content is independence of the identification (`ContH1.conjSMul_eq`). Coricity for a
+reconstructed `π₁(†D^⊛)` is not proved. `Mmod.toKum` maps the present `Mmod` to it, naturally in
+the `D^⊚`.
 -/
 
 noncomputable section
@@ -189,7 +196,7 @@ def proj (A : DCircCat D) : Mmod D A → MmodModel D :=
   HShell.proj (invUnits.trivialAction (piCmodPr D) (normCK D))
 
 /-- **Compatibility of `proj` with every isomorphism of `D^⊚`s, by construction**: the datum is
-the model's invariant set, on which `N(π₁(C̲_K))` acts trivially, so `[(e, x)] ↦ x` is unchanged
+the model's invariant set, on which `N(π₁(C̲_K))` acts trivially, so `[(e, x)] ↦ x` is invariant
 along every transport. This is **not** a proof of the coricity of `F_mod^×` (IUT I, Example 5.1
 (v); IUT III, Theorem 3.11 (iii)(d)) for the reconstructed `F_mod`; that needs the reconstruction
 algorithms ([AbsTopIII] Thm 1.9) on an abstract `π₁`. -/
