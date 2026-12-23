@@ -1803,6 +1803,12 @@ Iut.Multiradial.Theater.DHT.isNF	def
 Iut.Multiradial.Theater.DHT.isEll	def
 Iut.Multiradial.Theater.DHT.Iso.compat_NF	def
 Iut.Multiradial.Theater.DHT.Iso.compat_Ell	def
+Iut.Multiradial.Theater.DHT.IsoClass.compat_NF	def
+Iut.Multiradial.Theater.DHT.IsoClass.compat_Ell	def
+Iut.Multiradial.Theater.HT.isNF	def
+Iut.Multiradial.Theater.HT.isEll	def
+Iut.Multiradial.Theater.HT.Iso.compat_NF	def
+Iut.Multiradial.Theater.HT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DCircPmCat.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackComp.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackArcComp.equiv_model	def
@@ -1918,13 +1924,3 @@ Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hle	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.htfix	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hFN	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hKfix	def
-# 2026-12-23 (merge of WP-H2 #52 with the CI shell lint of #49, fixed in WP-C2 #53): the model conditions
-# `HT.isNF`, `HT.isEll` and the bridge compatibilities of `HT.Iso`, `DHT.IsoClass` are the defining
-# conditions of the object-level Hodge theaters and their isomorphisms (IUT I Def 6.13), the same as the
-# `DHT.isNF`, `DHT.isEll`, `DHT.Iso.compat_*` entries above.
-Iut.Multiradial.Theater.DHT.IsoClass.compat_NF	def
-Iut.Multiradial.Theater.DHT.IsoClass.compat_Ell	def
-Iut.Multiradial.Theater.HT.isNF	def
-Iut.Multiradial.Theater.HT.isEll	def
-Iut.Multiradial.Theater.HT.Iso.compat_NF	def
-Iut.Multiradial.Theater.HT.Iso.compat_Ell	def

@@ -61,10 +61,7 @@ namespace PrimeStrip
 
 open CategoryTheory
 
-/-! ### Groupoid laws for `CatIsom`
-
-The laws `trans_assoc`, `refl_trans`, `trans_refl`, `trans_symm`, `symm_trans` are those of
-`PrimeStrip/VdashGroupoid.lean`. -/
+/-! ### Conjugation in `CatIsom` (the groupoid laws are in `PrimeStrip/VdashGroupoid.lean`) -/
 
 namespace CatIsom
 
