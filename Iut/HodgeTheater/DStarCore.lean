@@ -135,9 +135,9 @@ theorem j_notMem_excJ (h27a : AffOrbicurve.CanLift27ArithNonCM.{0}) :
       Orbicurve.oncePunctured (D.E.map (algebraMap D.F D.Kt)) := by
     rw [OrbicurveDataSection.XK, Orbicurve.baseChange_oncePunctured]
   rw [hXK] at h1
-  obtain ⟨_, hcore⟩ := h1
+  obtain ⟨_, hisCore⟩ := h1
   refine h27a D.Kt (D.E.map (algebraMap D.F D.Kt)) ?_
-    ⟨_, hcore.congr_left (Genuine.isoPunctured (D.E.map (algebraMap D.F D.Kt)))⟩
+    ⟨_, hisCore.congr_left (Genuine.isoPunctured (D.E.map (algebraMap D.F D.Kt)))⟩
   refine ⟨c, ?_, ?_⟩
   · rcases hc' with rfl | rfl <;> simp [AffOrbicurve.excJNonCM]
   · rw [WeierstrassCurve.map_j, hjc, map_ratCast]

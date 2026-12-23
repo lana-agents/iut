@@ -33,7 +33,9 @@ inputs, each a structure with a precise target statement, and the anabelian cons
 * `EllipticCurveData.ModEllRepData ℓ`: the mod-`ℓ` Galois representation on `E[ℓ]` with
   a basis, its characterizing property, and the openness of its kernel (taxis #277).
 * the anabelian part of Definition 3.1: the orbicurve data `C̲_K`, `ε` and the local theta
-  data `V` are constructed from the admissible prime datum and the genuine core of `X_F`
+  data `V` are constructed from the admissible prime datum, for `j(E)` not exceptional (the
+  genuine core condition is then derived from [CanLift], Proposition 2.7,
+  `Iut.Anabelian.hasCoreUniversally_of_j`)
   (`AdmissiblePrimeData.orbicurveData`, `AdmissiblePrimeData.localThetaData`,
   `Iut.Anabelian.Existence`; taxis #276, #279).
 
@@ -285,7 +287,7 @@ variable (C : EllipticCurveData.{u}) (CA : C.CurveArithmetic) (TI : C.TateInputs
   (hsl : ∀ A : Matrix.SpecialLinearGroup (Fin 2) (ZMod ℓ), A.toGL ∈ R.rep.range)
   (hP2 : ∀ w (hw : w ∈ C.badAll), ¬ ℓ ∣ TI.qOrder w hw)
   (hP5 : ∃ w ∈ C.badAll, residueChar w ≠ 2 ∧ residueChar w ≠ ℓ)
-  (hcore : OrbicurveDataSection.HasCoreUniversally C.F C.E)
+  (hj : ∀ c ∈ AffOrbicurve.excJ, C.E.j ≠ (c : C.F))
 
 include CA TI hℓ h7 R hsl hP2 in
 /-- **The Tate family of `E` over its ℓ-torsion field** (IUT I, Definition 3.1(f)): Tate's
@@ -307,29 +309,29 @@ noncomputable def thetaData : InitialThetaData.{u} :=
     VBad := C.VBadOf ℓ
     global := C.globalData CA hP5
     prime := C.primeData CA TI hℓ h7 R hsl hP2
-    orb := (C.primeData CA TI hℓ h7 R hsl hP2).orbicurveData hcore
+    orb := (C.primeData CA TI hℓ h7 R hsl hP2).orbicurveData hj
     localData := (C.primeData CA TI hℓ h7 R hsl hP2).localThetaData
-      (C.tateFamily CA TI hℓ h7 R hsl hP2) hcore }
+      (C.tateFamily CA TI hℓ h7 R hsl hP2) hj }
 
 /-- The derived order `ord_w(q_w)` of the constructed Θ-data is the order of the Tate input
 (uniqueness of the Tate parameter with given `j`-invariant, independence of the uniformizer). -/
 theorem thetaData_qOrder (w : FinitePlace C.F) (hw : w ∈ badPlacesOver C.F C.E (C.VBadOf ℓ)) :
-    (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore).qOrder w hw =
+    (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hj).qOrder w hw =
       TI.qOrder w (C.mem_badAll_of_mem_badPlacesOver hw) :=
-  ((C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore).orderNat_eq_qOrder hw
+  ((C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hj).orderNat_eq_qOrder hw
     (TI.tateJ_eq w _) (TI.unif_isUniformizer w _)).symm
 
 open scoped Classical in
 /-- **`log(q)` of the constructed Θ-data is the part of `log(q_∀)` away from `2` and
 `ℓ`.** -/
 theorem logQ_eq :
-    (concreteVariantData.{u} (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore)).qPilot.logQ =
+    (concreteVariantData.{u} (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hj)).qPilot.logQ =
       (C.localHeightData CA TI).heightOther 2 ℓ := by
   have hfin : (badPlacesOver C.F C.E (C.VBadOf ℓ)).Finite :=
     CA.badAll_finite.subset fun _ hw => C.mem_badAll_of_mem_badPlacesOver hw
   change ∑ w ∈ hfin.toFinset.attach,
       ((inertDeg C.F w.1 : ℝ) / Module.finrank ℚ C.F) *
-        (((C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore).qOrder w.1 (hfin.mem_toFinset.mp w.2) :
+        (((C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hj).qOrder w.1 (hfin.mem_toFinset.mp w.2) :
           ℕ) : ℝ) *
         Real.log (residueChar w.1) =
     (∑ w ∈ CA.badAll_finite.toFinset.filter (fun w => residueChar w ≠ 2 ∧ residueChar w ≠ ℓ),
@@ -418,10 +420,10 @@ structure CurveInputs (K : T.CBS) (d : ℕ) where
       ((curve x hx).localHeightData (arith x hx) (tate x hx)).p w ≠ ℓ) →
     ∀ A : Matrix.SpecialLinearGroup (Fin 2) (ZMod ℓ), A.toGL ∈ (modRep x hx ℓ hℓ).rep.range
   /-- **[CanLift], Proposition 2.7** (taxis #10): only finitely many points of bounded
-  degree have a once-punctured elliptic curve `X_x` that fails to have the `F_x`-core
-  `C_x = X_x/{±1}`. -/
+  degree have a curve `E_x` with exceptional `j`-invariant (`AffOrbicurve.excJ`); for the other
+  points, `C_x = X_x/{±1}` is the `F_x`-core of `X_x` (`Iut.Anabelian.hasCoreUniversally_of_j`). -/
   excCore_finite : {x | ∃ hx : x ∈ T.cbsSet K ∩ T.ptLE T.tripod d,
-    ¬ OrbicurveDataSection.HasCoreUniversally (curve x hx).F (curve x hx).E}.Finite
+    ∃ c ∈ AffOrbicurve.excJ, (curve x hx).E.j = (c : (curve x hx).F)}.Finite
   /-- `log-diff_X(x)` is the normalized degree of the different of `F_tpd`. -/
   logDiff_eq : ∀ x hx,
     T.logDiff T.tripod x = logDifferentDeg ↥(tripodalFieldOf (curve x hx).F (curve x hx).E)
@@ -442,10 +444,11 @@ namespace CurveInputs
 
 variable {K : T.CBS} {d : ℕ} (CI : CurveInputs.{u} T K d)
 
-/-- The points whose once-punctured elliptic curve fails to have an `F`-core. -/
+/-- The points whose curve has an exceptional `j`-invariant (`AffOrbicurve.excJ`): outside
+them, `C = X/{±1}` is the `F`-core of `X` by [CanLift], Proposition 2.7. -/
 def excCore : Set (T.Pt T.tripod) :=
   {x | ∃ hx : x ∈ T.cbsSet K ∩ T.ptLE T.tripod d,
-    ¬ OrbicurveDataSection.HasCoreUniversally (CI.curve x hx).F (CI.curve x hx).E}
+    ∃ c ∈ AffOrbicurve.excJ, (CI.curve x hx).E.j = (c : (CI.curve x hx).F)}
 
 /-- The inputs of Corollary 2.2 derived from the curves. -/
 noncomputable def toCorollary22Inputs : Corollary22Inputs T K d where

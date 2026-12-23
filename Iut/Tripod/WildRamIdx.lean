@@ -131,7 +131,9 @@ theorem lift_tpd : IntermediateField.lift (tpd P x) = fieldOf x.1 := by
   have hemb : IntermediateField.lift (tpd P x) =
       (tpd P x).map (embC x (P.torsionFinite3 x.1) (P.torsionFinite5 x.1)) := rfl
   rw [hemb]
-  change IntermediateField.map _ (tripodalFieldOf (curveOf x _ _).F (curveOf x _ _).E) = _
+  change IntermediateField.map _
+    (tripodalFieldOf (curveOf x (P.torsionFinite3 x.1) (P.torsionFinite5 x.1)).F
+      (curveOf x (P.torsionFinite3 x.1) (P.torsionFinite5 x.1)).E) = _
   rw [tripodalFieldOf_eq, IntermediateField.adjoin_map, Set.image_singleton, embC_apply]
   rfl
 

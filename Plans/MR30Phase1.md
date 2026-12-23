@@ -487,6 +487,35 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
   the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
   reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
+  - *Status (WP-C2, PR #53, branch `wp-c2-reconstructed-fmod`, 2026-12-23):* partly done; no new
+    debts (hDGC +7, hEl +6 pass-through). Files `Iut/Multiradial/Global/{InnerH1,KummerMod,KummerMMOD}.lean`.
+    - **Done.** The étale-like `M^⊛_mod(†D^⊚)` of IUT I Ex 5.1 (v), as Kummer classes of
+      `F_mod^×` in `H¹(π₁(†D^⊛), Ẑ(1))` (`π₁(†D^⊛) = π₁(C_{F_mod})`), read on an abstract `D^⊚`
+      (`MmodEt`, `MmodKum`, functors of `DCircCat D`). `N(π₁(C̲_K))` acts on `H¹` by the cohomological
+      transport of the inner automorphisms of the pair `π₁(C_{F_mod}) ↷ Ẑ(1)`.
+      **Transport invariance, by construction:** `kumFmod_map` (cf. IUT I Ex 5.1 (v), III Thm 3.11
+      (iii)(d) at the level of `D^⊚`s) holds by construction of the transport (`HShell.map` leaves
+      the datum unchanged; `HMod D` is the model's `H¹`), as `Mmod.proj_map`. Proved content:
+      the Kummer reading is independent of the identification (`ContH1.conjSMul_eq`, inner
+      automorphisms act trivially, makes `projH` well defined). Coricity for a `π₁(†D^⊛)`
+      reconstructed from the abstract `D^⊚` is NOT proved (not done). `kumFmodEquiv : MmodKum A ≃ F_mod^×` and
+      `aut_trivial` use the Phase I inputs of `exists_normCK_eq` (every automorphism of `π₁(C̲_K)`
+      extends to an inner automorphism of `π₁(†D^⊛)`). The Kummer map is injective with no
+      hypothesis (number field, inflation along a surjection). `Mmod.toKum` compares with WP-C's
+      `Mmod`, naturally in `A`.
+    - `M^⊛_MOD` with the **`V^arc` components** (`embArc` into `Karc D w = K_v`), `MMODk_map` (proved
+      through the transport and `kumFmod_map`), and Prop 3.10 (ii) at all places (`nonInterference`).
+    - **Not done.** The *subset* of Kummer classes is the model's (the image of `kummerZHat` of
+      `F_mod ⊆ F̄`). Its group-theoretic characterisation ([AbsTopIII] Thm 1.9 (d), (e), i.e.
+      `recFunctionField` applied to an abstract `π₁`) is not formalised. `recFunctionField` is
+      built from a Galois model of the curve, not from a profinite group, so it cannot be applied to
+      an abstract `D^⊚` as it is. Also not done: the field structure on `MmodKum A ∪ {0}`,
+      `F^⊩_mod` and `Prime ≅ V` read on an abstract `D^⊚`, and `π₁(†D^⊛)` reconstructed from
+      `π₁(†D^⊚)` (the model `piCmod` is used, with `dStar_reconstruct` as its characterisation).
+    - **Main fixes made in this PR** (so that `.orchestra/validation.sh` passes): prose `constant`
+      reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
+      `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
+      Prop fields allowlisted as `def` (shell lint).
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
