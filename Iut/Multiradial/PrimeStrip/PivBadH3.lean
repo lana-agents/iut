@@ -250,9 +250,9 @@ lemma hctbl_of_pivCountable (hc : PivCountable D v) :
     exact hX
   exact key (Xv D v) (Xv_pm D v) hc
 
-/-- **`Π_v → G_v` in tfg's form at `V^bad`**, from the two inputs (and the proved
-`pivRatPoint`). -/
-theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) :
+/-- **`Π_v → G_v` in tfg's form at `V^bad`**, from the two inputs and a rational point of `X̲_v`. -/
+theorem tempPiv_quotient_of_ratPoint (hc : PivCountable D v) (hs : PivGalSurj D v)
+    (hr : Nonempty (RatPoint (DGv D v))) :
     Function.Surjective ((piToGk (DGv D v)).comp
         (TemperedFundamentalGroups.Kummer.tempToPi (DGv D v) (canonicalValuationSubring (Kv D v))
           (Vv D v) (Vv_comap D v))) ∧
@@ -264,10 +264,23 @@ theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) :
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   haveI : Finite (DGv D v).A := inferInstanceAs (Finite (Genuine.galoisData _ _ _ false).A)
-  obtain ⟨x⟩ := pivRatPoint D v
+  obtain ⟨x⟩ := hr
   exact tempQuotient_of_ratPoint (DGv D v) _ (Vv D v) (Vv_comap D v)
     (AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal)
     (Pi1.Orbifold.GaloisData.ringKrullDim_R _) (DGv_HL D v) x (hctbl_of_pivCountable D v hc) hs
+
+/-- **`Π_v → G_v` in tfg's form at `V^bad`**, from the two inputs (the rational point is
+`pivRatPoint`, proved). -/
+theorem tempPiv_quotient (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    Function.Surjective ((piToGk (DGv D v)).comp
+        (TemperedFundamentalGroups.Kummer.tempToPi (DGv D v) (canonicalValuationSubring (Kv D v))
+          (Vv D v) (Vv_comap D v))) ∧
+      ∀ U : Subgroup (TempPiv D v), IsOpen (U : Set (TempPiv D v)) →
+        IsOpen (U.map ((piToGk (DGv D v)).comp
+          (TemperedFundamentalGroups.Kummer.tempToPi (DGv D v)
+            (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v))) :
+          Set (Gk (Kv D v) (Genuine.Ω (Xv D v).E))) :=
+  tempPiv_quotient_of_ratPoint D v hc hs (pivRatPoint D v)
 
 /-- **H3 at `v ∈ V^bad` from `PivCountable`** (and `PivGalSurj`): `Π_v → G_v` is surjective and
 maps open subgroups to open subgroups. -/

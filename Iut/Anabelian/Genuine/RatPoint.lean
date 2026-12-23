@@ -30,7 +30,8 @@ The place is a place of `Ω` **over the origin of the curve with generic point `
 * `exists_some_eq_Qpt`, `xG_mem_adjoin`: `Q_ℓ = (x_Q, y_Q)` is affine and `x ∈ k(x_Q, y_Q)`
   (`n • Q_ℓ = G` is computed in `E(k(x_Q, y_Q))`; Mathlib's `Point.map` is additive);
 * `mem_adjoin_of_mem_F`: `F_X ⊆ k(x_Q, y_Q)` (the automorphisms fixing `x_Q, y_Q` lie in `H`,
-  `QField_fixing_le`; infinite Galois theory for `Ω / k(x)`, `InfiniteGalois.fixedField_fixingSubgroup`);
+  `QField_fixing_le`; infinite Galois theory for `Ω / k(x)`,
+  `InfiniteGalois.fixedField_fixingSubgroup`);
 * `ptHom`: the embedding `k(E) → Ω` sending the generic point to `Q_ℓ` (injective on the
   coordinate ring by Zariski's lemma, as `x` is transcendental over `k`; cf. `elliptic-curves`'
   `pointCoordHom_injective`), with image containing `k(x_Q, y_Q)`;
@@ -170,10 +171,10 @@ lemma ptCoordHom_root : ptCoordHom h (AdjoinRoot.root E.toAffine.polynomial) = y
   change ptRingHom h _ = _
   rw [ptRingHom, AdjoinRoot.lift_root]
 
-/-- **Dominance**: `k[E] → Ω` at `(x, y)` is injective if `x ∈ k(x_Q, y_Q)` forces nothing
-algebraic, i.e. as soon as the generic `x` lies in `k(x, y)`: otherwise its kernel is maximal
-(`k[E]` has dimension `1`), so `x, y` are algebraic over `k` (Zariski, `isAlgebraic_of_ker_maximal`),
-hence so is `k(x, y) ∋ xG`, contradicting `transcendental_xG`. -/
+/-- **Dominance**: `k[E] → Ω` at `(x, y)` is injective as soon as the generic `x` lies in
+`k(x, y)`: otherwise its kernel is maximal (`k[E]` has dimension `1`), so `x, y` are algebraic over
+`k` (Zariski, `isAlgebraic_of_ker_maximal`), hence so is `k(x, y) ∋ xG`, contradicting
+`transcendental_xG`. -/
 lemma ptCoordHom_injective (hG : xG E ∈ IntermediateField.adjoin k ({x, y} : Set (Ω E))) :
     Function.Injective (ptCoordHom h) := by
   by_contra hni
