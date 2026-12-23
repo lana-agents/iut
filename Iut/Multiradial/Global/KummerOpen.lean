@@ -42,12 +42,10 @@ theorem isOpen_map_of_isOpen {G Γ : Type*} [Group G] [TopologicalSpace G] [IsTo
     [CompactSpace G] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [T2Space Γ]
     (f : G →* Γ) (hf : Continuous f) (hs : Function.Surjective f) (U : Subgroup G)
     (hU : IsOpen (U : Set G)) : IsOpen (U.map f : Set Γ) := by
-  have hfin : Finite (G ⧸ U) := by
-    have : DiscreteTopology (G ⧸ U) := QuotientGroup.discreteTopology_iff.2 hU
-    exact finite_of_compact_of_discrete
+  have hfin : Finite (G ⧸ U) := Subgroup.quotient_finite_of_isOpen U hU
   have hUi : U.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   have : (U.map f).FiniteIndex :=
-    ⟨ne_zero_of_dvd_ne_zero hUi.index_ne_zero (Subgroup.index_map_dvd hs U)⟩
+    ⟨ne_zero_of_dvd_ne_zero hUi.index_ne_zero (Subgroup.index_map_dvd (H := U) hs)⟩
   apply Subgroup.isOpen_of_isClosed_of_finiteIndex
   rw [Subgroup.coe_map]
   exact ((Subgroup.isClosed_of_isOpen U hU).isCompact.image hf).isClosed
@@ -83,21 +81,24 @@ theorem exists_root_fixed_of_kummerQ_eq_one (hpr : Continuous pr) {a : Kˣ}
   · -- at `σ = pr q`: `σ α / α = (σ m / m) / (σ ζ / ζ)`
     have e1 : ZHatOne.proj i (c (pr q)) = pr q • μm / μm := by
       have := congrArg (ZHatOne.proj (Ω := Ω) i) (hm q)
-      rw [map_div] at this
-      rw [← this]
-      rfl
+      exact this.symm.trans (map_div (ZHatOne.proj (Ω := Ω) i) (q • m : ZHatOne K Ω) m)
     have e2 := hζ (pr q)
-    change pr q • ζ / ζ = ZHatOne.proj i (c (pr q)) / kummerFun α _ (pr q) at e2
+    change pr q • ζ / ζ = ZHatOne.proj i (c (pr q)) /
+      kummerFun (n := i.n) α (smul_pow_of_pow_eq hα) (pr q) at e2
     rw [e1] at e2
     have e3 := congrArg Mu.val e2
     simp only [map_div, Mu.val_smul, val_kummerFun] at e3
     rw [smul_div', smul_mul']
     -- `e3 : σζ/ζ = (σm/m) / (σα/α)` in `Ωˣ`
     have e4 : pr q • α = α * (pr q • Mu.val μm / Mu.val μm) / (pr q • Mu.val ζ / Mu.val ζ) := by
-      rw [eq_div_iff_mul_eq', e3]
-      group
+      apply Additive.ofMul.injective
+      rw [e3]
+      simp only [ofMul_mul, ofMul_div]
+      abel
     rw [e4]
-    group
+    apply Additive.ofMul.injective
+    simp only [ofMul_mul, ofMul_div]
+    abel
   · rw [div_pow, mul_pow, hα, Mu.val_pow_n, Mu.val_pow_n, mul_one, div_one]
 
 /-- **The Kummer map `K^× → H¹(Q, Ẑ(1))` is injective if `K` is a number field and the image of
@@ -135,7 +136,7 @@ theorem kummerQ_injective_of_isOpen [NumberField K] (hpr : Continuous pr)
     rfl
   have := congrArg Units.val hx
   simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_one] at this
-  exact Units.ext ((algebraMap K L).injective (by rw [this, map_one]))
+  exact Units.ext ((algebraMap K L).injective (by rw [this, Units.val_one, map_one]))
 
 end Abstract
 

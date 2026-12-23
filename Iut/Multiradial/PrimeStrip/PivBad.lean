@@ -37,7 +37,7 @@ closed subgroup that is not open. What is missing:
 
 `PrimeStrip/PivBadH3.lean` builds the compact lift from the change of base point of
 `PrimeStrip/BasePoint.lean` and reduces H3 at `V^bad` to `PivCountable D v` together with
-`PivGalSurj D v` and `PivRatPoint D v` (`piToGQuotient_of_pivCountable`).
+`PivGalSurj D v` (`piToGQuotient_of_pivCountable`; the rational point is proved, `pivRatPoint`).
 
 **`PivCountable`.** By the Galois property, a dominating sequence of *pointed Galois objects*
 follows from a sequence of *pointed objects* in which every Galois object receives a morphism
@@ -99,7 +99,7 @@ section Theta
 variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 
 -- H3 at `v ∈ V^bad`: the compact lift is built in `PrimeStrip/PivBadH3.lean`
--- (`piToGQuotient_of_pivCountable`) from `PivCountable`, `PivGalSurj` and `PivRatPoint`.
+-- (`piToGQuotient_of_pivCountable`) from `PivCountable` and `PivGalSurj`.
 /-- **H3 from a compact lift**: `PiToGQuotient D v` holds as soon as some compact group maps
 continuously to `Π_v` with surjective composite `P → Π_v → G_v`. -/
 theorem piToGQuotient_of_compact_lift {P : Type*} [Group P] [TopologicalSpace P]

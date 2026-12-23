@@ -53,8 +53,8 @@ holds by construction. Here:
 * `autStarEquiv`, `prStar` (**model data through Phase I**): the comparison
   `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` by conjugation. Injectivity holds with no hypothesis
   (`π₁(C_{F_mod})` is slim, `autStarHom_injective`). Surjectivity is `Theater.exists_normCK_eq`,
-  i.e. the named Phase I inputs `hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS` (derived from
-  `hDGC`, plan §3.1 row 4) and the condition `hj` on `D`. `prStar : Aut(Π) → Gal(F̄/F_mod)` is the
+  i.e. the named Phase I inputs `hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS`
+  (derived from `hDGC`, plan §3.1 row 4) and the condition `hj` on `D`. `prStar : Aut(Π) → Gal(F̄/F_mod)` is the
   composite with `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It defines the action of `π₁(†D^⊛)` on
   `Ẑ(1) = lim μ_n(F̄)`.
 * **Not reconstructed (not done):** the cyclotome. The paper uses `μ^Θ_Ẑ(π₁(†D^⊚))` of [AbsTopIII]

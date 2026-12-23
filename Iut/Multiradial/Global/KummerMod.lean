@@ -8,8 +8,8 @@ import Iut.Multiradial.Global.InnerH1
 import Iut.Multiradial.Global.NumberField
 
 /-!
-# The étale-like `M^⊛_mod(†D^⊚)` as Kummer classes in `H¹(π₁(†D^⊛), μ_Ẑ)`, and its coricity
-(IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d); MR30 WP-C2)
+# The étale-like `M^⊛_mod(†D^⊚)` as Kummer classes in `H¹(π₁(†D^⊛), μ_Ẑ)`, and its
+transport invariance (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d); MR30 WP-C2)
 
 IUT I, Example 5.1 (v) (`references/iut1.txt` l.7774–7785): the isomorphism between direct limits
 of cohomology modules induces `M^⊛_mod(†D^⊚) ≅ †M^⊛_mod`, i.e. the Kummer classes give the
@@ -71,8 +71,9 @@ The ambient `H¹(π₁(†D^⊛), Ẑ(1))`, the transport along `†D^⊚ ≌ B(
 `N(π₁(C̲_K))` are group-theoretic. The **subset** of Kummer classes of `F_mod^×` is the model's
 (the image of `kummerZHat` of `F_mod ⊆ F̄`); its group-theoretic characterisation is [AbsTopIII]
 Thm 1.9 (d), (e) (for the function field: `Reconstruction/Thm19/RecFunctionField.lean`), which is
-not applied to an abstract profinite group here. The coricity theorem does not depend on that
-characterisation: the action of the automorphisms on the whole `H¹` is trivial.
+not applied to an abstract profinite group here. The transport invariance `kumFmod_map` does not
+depend on that characterisation (it holds by construction); `conjSMul_eq` makes the reading
+independent of the identification.
 -/
 
 noncomputable section
@@ -235,8 +236,8 @@ theorem kumOf_eq_iff (hpr : Continuous pr) (hsurj : Function.Surjective pr)
     kumOf hpr hsurj hK (⟨HShell.mk e (kummerQ hpr a), e, a, rfl⟩ : kumSet ρ hρ X hpr) = a :=
   (kumOf_eq_iff hpr hsurj hK _ a).2 rfl
 
-/-- **Coricity of the Kummer reading**: compatible with the transport along every class of
-equivalences. -/
+/-- **Transport invariance of the Kummer reading** (by construction; `projH` well defined by
+`conjSMul_eq`): compatible with the transport along every class of equivalences. -/
 theorem kumOf_map (hpr : Continuous pr) (hsurj : Function.Surjective pr)
     (hK : IsKummerFaithfulGm K) (c : CatIsom X Y) (s : kumSet ρ hρ X hpr) :
     kumOf hpr hsurj hK ⟨HShell.map c s, kumSet_map (ρ := ρ) (hρ := hρ) hpr c s.2⟩ =

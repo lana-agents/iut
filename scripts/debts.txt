@@ -71,7 +71,11 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
 PivGalSurj	18	MR13	GalFibreSurj for the presentation of X_v
-PivRatPoint	19	MR20	a place of Omega over a K_v-rational point of X_v (RatPoint of DGv)
+# P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
+# Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
+# point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
+# piToGQuotient_of_pivCountable, tempPiv_quotient, resInputs_of_bad, resInputs_phase1(_of_homRank,_all),
+# HT.isoToD_bijective_phase1 and Phase1StripHyp. The remaining mentions of the name are historical comments.
 # Wave 3 MR23c (2026-12-16): MonoTheta/ConstMult.lean. hKummer is passed through by
 # isNormalizedEnv_envF_iff and kummer_map_evalSplitF (consumers of `kummer`, not new debts);
 # its maximum above is raised accordingly. hEvalKummer is `hn` restated (abstract eta, arbitrary kum and i); needs MR15 Layer B.
@@ -210,7 +214,7 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # DeltaCharacteristic +3, PivCountable +3, PivGalSurj +3, PivRatPoint +3 there: the definition of the bundle and
 # docstrings (pass-through, not new consumers). Phase1StripHyp is an alias wrapping these debts, so it has its own line.
 # Merge with main after #36/#37 (both 40 at DeltaCharacteristic): 40 + 3 = 43 (recounted with shell_lint.sh --debts).
-Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj, PivRatPoint (v in V^bad), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+Phase1StripHyp	7	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -255,15 +259,15 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
 # WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
 # (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
-# Theater.exists_normCK_eq). The coricity kumFmod_map itself uses no named hypothesis.
+# Theater.exists_normCK_eq). The transport invariance kumFmod_map itself uses no named hypothesis.
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
 TempSlimPiX	8	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form
-# Merge with main (#56, #51, #39) on the WP-C3 branch: hDGC 360 (main) + 7 (WP-C2) = 367, hEl 48 + 6 = 54.
+# Merge with main (#56, #51, #39, then #53, #60) on the WP-C3 branch: main has hDGC 367, hEl 54 (incl. WP-C2).
 # WP-C3 (2026-12-23, Multiradial/Global/AutStar.lean): hDGC +15, hEl +14, pass-through only: the Phase I
 # inputs of Theater.exists_normCK_eq (surjectivity of N(pi_1(C_K)) -> Aut(pi_1(C_K))) in autStarEquiv,
-# autToCmod, prStar, isOpen_range_prStar and the *_phase1 instances. Transport, coricity
+# autToCmod, prStar, isOpen_range_prStar and the *_phase1 instances (367 + 15 = 382, 54 + 14 = 68). Transport, coricity
 # (transport_eq, kumFmodStar_transport) and Kummer injectivity (kummerStar_injective) are generic in
 # the Galois action and use no named hypothesis. No new debt.
