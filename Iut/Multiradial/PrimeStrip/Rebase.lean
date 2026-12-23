@@ -48,10 +48,12 @@ theorem isFSM_functor_map {A B : D'} (f : A ⟶ B) (hf : IsFSM f) : IsFSM (E.fun
   refine ⟨E.functor.obj Y, E.functor.map δB, E.functor.map δX ≫ E.counit.app Z, ?_⟩
   have h' := congrArg E.functor.map h
   simp only [Functor.map_comp] at h'
-  rw [h', Category.assoc, E.fun_inv_map,
-    show E.functor.map (E.unitInv.app B) = E.counit.app (E.functor.obj B) from
-      (E.counit_app_functor B).symm]
-  simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
+  have key : E.functor.map (E.unitInv.app B) = E.counit.app (E.functor.obj B) :=
+    (E.counit_app_functor B).symm
+  rw [h', Category.assoc, E.fun_inv_map]
+  erw [key]
+  simp only [Category.assoc]
+  erw [E.counitIso.inv_hom_id_app (E.functor.obj B), Category.comp_id]
 
 variable (Φ : DivMonoid.{0} D) (B : GrpOn.{0} D) (divB : DivHom B Φ.toGrpOn)
 
@@ -83,7 +85,7 @@ theorem pbCounit_apply (B : GrpOn.{0} D) (A : D) (x : B.obj A) :
 theorem pb_counitInv_pb_counit (B : GrpOn.{0} D) (A : D) (x : B.obj A) :
     B.pb (E.counitInv.app A) (B.pb (E.counit.app A) x) = x := by
   refine (B.pb_comp _ _ x).symm.trans ?_
-  rw [show E.counitInv.app A ≫ E.counit.app A = 𝟙 A from E.counitIso.inv_hom_id_app A]
+  erw [E.counitIso.inv_hom_id_app A]
   exact B.pb_id _ x
 
 /-- Naturality of `ε^*`. -/
@@ -97,7 +99,7 @@ theorem pb_counit_natural (B : GrpOn.{0} D) {A A' : D} (f : A ⟶ A') (x : B.obj
 theorem pb_unit_pb_counit (B : GrpOn.{0} D) (A : D') (x : B.obj (E.functor.obj A)) :
     B.pb (E.functor.map (E.unit.app A)) (B.pb (E.counit.app (E.functor.obj A)) x) = x := by
   refine (B.pb_comp _ _ x).symm.trans ?_
-  rw [E.functor_unit_comp]
+  erw [E.functor_unit_comp]
   exact B.pb_id _ x
 
 /-- **The rebuilt Frobenioid is isomorphic to the model Frobenioid over `D`**, with base
