@@ -8,11 +8,11 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	377	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	65	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	384	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	71	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
-FISlim	78	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
+FISlim	83	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
 CuspDecompFix	15	MR18	CuspSet = geometric cusps
 ActCompat	26	MR18	generic action compatibility
 PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
@@ -20,15 +20,25 @@ PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	14	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
 TempAutLift	15	MR21	lifting of Aut(Pi_v) to F_v
 KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
-DeltaCharacteristic	45	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	47	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	55	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	30	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
-hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
-IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
+# MR1 (2026-12-21): `hcore` (HasCoreUniversally as a hypothesis of the existence of Θ-data,
+# 28 lines) is discharged: `orbicurveData`/`localThetaData`/`thetaData`/`thetaDataOf` take the
+# elementary condition `j(E) ∉ excJ` and derive the core condition from [CanLift] Prop 2.7
+# (`hasCoreUniversally_of_j`, via `OrbicurveCores.canLift27`, a theorem). (Four of the 28 lines
+# were unrelated local names `hcore` in HemiCoreRing/DStarCore/CurveFacts, renamed.)
+# MR1 (2026-12-21): `IsThetaRootModel` is now [EtTh] Def 2.5(i) + Def 2.1 in the record model
+# (type (1, l-tors) and M = graph line; `isThetaRootModel_iff_resid_ker` with the graph character),
+# no longer an alias of IsTypeOneZModPM. What is still missing is the form on the genuine
+# tempered pi_1 (graph quotient Pi^tp_X ->> Z, Delta_X ~ E[l]): MR13/MR14. The count rose from 4
+# to 8 by the definition's own module (docstring, iff theorem, bridge lemma) and the existence
+# proof `localThetaRoot`; no new consumer.
+IsThetaRootModel	8	MR13/MR14	[EtTh] Def 2.5 on the genuine tempered pi_1 (record-model def)
 # Wave 2 R8b (2026-12-15): the local Belyi input at K_v (Reconstruction/Cusp/BelyiSpecPadic.lean,
 # Thm19/DecompIsoPadic.lean) and the reduction of PFixedLift (PrimeStrip/PFixedField.lean). The
 # PFixedLift/TauLift lines there are conclusions of reductions (pFixedLift_of_fieldLift,
@@ -180,9 +190,9 @@ LocalAbsGCConstAt	4	MR9	instance of the debt LocalAbsGCConst at K_v, E_K (same s
 # (isCharacteristicT_piY_of_tempThetaAutLift). FISlim 68 -> 72: hypotheses of the pass-throughs
 # autLiftsToEnv_of_thetaAutLift, cyclotomicRigidity_monoThetaEnvTemp, discreteRigidity_monoThetaEnvTemp (section
 # variable) and a docstring; not new consumers of a new kind. Nothing discharged.
-TempThetaAutLift	10	MR15	[EtTh] Cor. 2.18(iv) surjectivity (equivalently Cor. 2.18(ii) functoriality) for the genuine Pi^tp_X (X = E_q \ {O}, Delta_Theta): every automorphism of the topological group Pi^tp_X lifts to an automorphism of the model environment thetaEnv lying over it (statement about a given class x: intended, expected true, only for x = thetaClassTemp, the etale theta class; expected false for general x, which makes the conditional theorems vacuous; [EtTh] Cor. 2.18 is stated for X-underline / l*Delta_Theta, so the X / Delta_Theta form is an adaptation) (rests on Cor. 2.18(i) / Prop. 2.4 / [SemiAnbd], [AbsAnab] Lemma 1.3.8 and the rigidity of the etale theta class, Thm. 1.6 / Cor. 2.19(iii))
-AutLiftsToEnv	20	MR15	generic form of TempThetaAutLift for an abstract theta setting (Env/Genuine.lean); only a hypothesis of the generic functoriality theorems and the body of TempThetaAutLift, never assumed for a concrete setting other than through TempThetaAutLift
-ThetaAutLift	5	MR15	class-level sufficient condition for AutLiftsToEnv (automorphisms of PX preserve Pi_Y, Pi_Ydd, the Kummer cocycles and the class of eta up to a Kummer class and an admissible shift); only the premise of the reduction autLiftsToEnv_of_thetaAutLift, not assumed anywhere
+TempThetaAutLift	11	MR15	[EtTh] Cor. 2.18(iv) surjectivity (equivalently Cor. 2.18(ii) functoriality) for the genuine Pi^tp_X (X = E_q \ {O}, Delta_Theta): every automorphism of the topological group Pi^tp_X lifts to an automorphism of the model environment thetaEnv lying over it (statement about a given class x: intended, expected true, only for x = thetaClassTemp, the etale theta class; expected false for general x, which makes the conditional theorems vacuous; [EtTh] Cor. 2.18 is stated for X-underline / l*Delta_Theta, so the X / Delta_Theta form is an adaptation) (rests on Cor. 2.18(i) / Prop. 2.4 / [SemiAnbd], [AbsAnab] Lemma 1.3.8 and the rigidity of the etale theta class, Thm. 1.6 / Cor. 2.19(iii))
+AutLiftsToEnv	21	MR15	generic form of TempThetaAutLift for an abstract theta setting (Env/Genuine.lean); only a hypothesis of the generic functoriality theorems and the body of TempThetaAutLift, never assumed for a concrete setting other than through TempThetaAutLift
+ThetaAutLift	9	MR15	class-level sufficient condition for AutLiftsToEnv (automorphisms of PX preserve Pi_Y, Pi_Ydd, the Kummer cocycles and the class of eta up to a Kummer class and an admissible shift); only the premise of the reduction autLiftsToEnv_of_thetaAutLift, not assumed anywhere
 # Wave 10 track C (2026-12-21): DeltaCharacteristicEt PROVED at every v (in particular at v in V^bad) from two
 # arithmetic inputs, the inputs of the published proof of [AbsAnab] Lemma 1.3.8 (PrimeStrip/DeltaCharEt.lean,
 # deltaCharacteristicEt_of_homRank). The group theory ([AbsAnab] Lemma 1.1.4 (ii): an open H contains Delta iff
@@ -226,6 +236,16 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # `DHT.phiNF_equivariant` (F_l^*-equivariance of the D-NF-bridge of any object-level D-Hodge theater,
 # transported from `actStar_comp`; same named inputs as `exists_normCK_eq`) and its docstring. No new debt.
 # Merge with main after #38 (hDGC 348 there): 348 + 4 = 352 (recounted with shell_lint.sh --debts).
+# MR30 Phase I WP-B0a (2026-12-22, Iut/Multiradial/MonoTheta/Genuine.lean, plan §3.1 #13): the genuine theta setting
+# of Pi_v at v in V^bad (augmentation, mu_N, Kummer cocycles, Pi_Y = Ker chi_v, Pi_Ydd = Ker (chi_v, eps_v)), envD up to
+# the theta class x (still an explicit argument; WP-B0b constructs it). New Phase I debts EtThCor218i, EtThCor218,
+# EtThCor219 (+ helper EtThCor219Cyc). AutLiftsToEnv +1 (body of EtThCor218), ThetaAutLift +3 (body of EtThCor219 and
+# docstrings), FISlim +5 (hypothesis hPY of etThCor219Cyc_of, etThCor218_of_etThCor219 and docstrings: pass-through),
+# DeltaCharacteristic +1 and TempThetaAutLift +1 (docstring mentions only, not new consumers).
+EtThCor218i	4	WP-B0b/Phase II	[EtTh] Cor. 2.18(i) for the genuine Pi_v (v in V^bad): Pi_Y = Ker chi_v and Pi_Ydd = Ker (chi_v, eps_v) are preserved by every automorphism of the topological group Pi_v (no class involved; the G_K part is DeltaCharacteristic)
+EtThCor218	12	WP-B0b/Phase II	[EtTh] Cor. 2.18(iv) surjectivity for the genuine Pi_v: every automorphism of Pi_v lifts to envD hv N x over it (per class x: intended, expected true, only for x = the theta class mod N of WP-B0b; expected false for general x)
+EtThCor219	10	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the intrinsic inputs thetaLV, thetaKV, and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.19(ii) to be added in WP-B0b)
+EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env)
 # WP-H2a (MR30 Phase I, 2026-12-22): HodgeTheater/TempSlotModel.lean (tempered data only at v in V^bad, so the
 # slot takes the genuine tempFrobV) and Multiradial/Theater/HT.lean (tempSlotV, HT, Cor 5.6 (i)/6.12 (i)). No new
 # debt. Cor53iv +3, TempAutLift +7: the hypothesis of cor53iv_tempSlotV / HT.isoToD_bijective(_phase1) / HT.nonempty_iso and
@@ -240,6 +260,10 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
 # WP-H2b, HT integration: Multiradial/Theater/HT.lean now records NFGlobal (Dcirc = base of F^⊚). Cor53i +6, hEl +9,
 # hDGC +9: the hypotheses of HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1 and docstrings.
+# Merge with main (WP-C2): hDGC 377 + 7 = 384, hEl 65 + 6 = 71 (recounted with shell_lint.sh --debts).
+# WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
+# (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
+# Theater.exists_normCK_eq). The transport invariance kumFmod_map itself uses no named hypothesis.
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.

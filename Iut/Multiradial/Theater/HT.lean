@@ -54,7 +54,8 @@ categories that induce an isomorphism of the associated `D`-bridges.
   `†F^⊚ ⇢ †F^⊛` (`NFGlobal.Iso`) and a class `†D^⊚± ≅ ‡D^⊚±`, compatible with the bridges through
   the associated `D`-prime-strips (relative to `ResInputs`, as `ThetaHT.Iso`).
 * **`HT.isoToD_bijective`: IUT I, Corollary 5.6 (i) and Corollary 6.12 (i) for `HT`**, with the
-  NF-bridge part of Corollary 5.6 (ii) for the data recorded (without `ψ^NF`):
+  NF-bridge part of Corollary 5.6 (ii) for the data recorded (without `ψ^NF`, and for
+  isomorphisms compatible with `⇢` on the base categories only, not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`):
   `Isom(†HT, ‡HT) → Isom(†D_>, ‡D_>) × Isom(†D-HT, ‡D-HT)` is bijective, from `ResInputs` (whose
   surjectivity part is `kummerLift`), Corollary 5.3 (iv) for `tempSlotV`, and for the global part
   `Cor53i` (Corollary 5.3 (i) for the models, named IUT-internal debt) with `hEl`, `hS`, `hDGC`,
@@ -300,7 +301,9 @@ def Iso.toD {A B : HT D} (x : A.Iso h B) : A.theta.toD.IsoClass B.theta.toD × D
   (x.theta.toD, x.toDHT)
 
 /-- **IUT I, Corollary 5.6 (i) and Corollary 6.12 (i)** for object-level `Θ^{±ell}NF`-Hodge
-theaters (without `ψ^NF` and without the `Θ`- and `Θ^±`-bridges, see the module docstring): the
+theaters (without `ψ^NF` and without the `Θ`- and `Θ^±`-bridges, see the module docstring; the
+isomorphisms are compatible with `⇢` on the base categories only, not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`,
+which is WP-H2c): the
 map from isomorphisms of `HT`s to isomorphisms of the associated `D`-prime-strip `†D_>` and of the
 associated `D-Θ^{±ell}NF`-Hodge theaters is bijective. Inputs: `ResInputs` at `V^non` (`h`; they
 give Corollary 5.3 (ii), whose surjectivity is `kummerLift`), Corollary 5.3 (iv) for the

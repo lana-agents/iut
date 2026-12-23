@@ -54,7 +54,7 @@ This file builds these from initial Θ-data `D` and records them at object level
   and `fStarFrob D`). It is an IUT-internal claim and is **not** proved here (named debt;
   `Plans/MR30Phase1.md` §3.2).
 * **`NFGlobal.exists_starIso`**, **`NFGlobal.starIso_unique`**: every isomorphism `‡D^⊚ ≅ ‡D^⊚'`
-  has a unique compatible extension `‡D^⊛ ≅ ‡D^⊛'` (Example 5.1 (i): `D^⊛` is constructed
+  has a unique compatible extension `‡D^⊛ ≅ ‡D^⊛'` (Example 5.1 (i) and (iii): `D^⊛` is constructed
   functorially from `D^⊚`). Existence: automorphisms of `π₁(C̲_K)` are conjugations in
   `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`, inputs `hEl`, `hS`, `hDGC`, `hj`). Uniqueness, with no
   inputs: rigidity of `mapFunctor` (`conj_of_mapFunctor_iso`, `Theater/MapRigid.lean`) and the
@@ -367,7 +367,7 @@ theorem NFGlobal.exists_starIso (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fb
   exact CatIsom.conj_cancel (CatIsom.mk a₀.D) (CatIsom.mk a₁.D) (CatIsom.mk e)
 
 /-- **The extension `‡D^⊛ ≅ ‡D^⊛'` of an isomorphism `‡D^⊚ ≅ ‡D^⊚'` is unique** (IUT I,
-Example 5.1 (i)). Through the models, two extensions `σ`, `σ'` (automorphisms of
+Example 5.1 (i), (iii)). Through the models, two extensions `σ`, `σ'` (automorphisms of
 `π₁(C_{F_mod})`, [Mzk2] Proposition 3.2 for profinite groups) satisfy
 `circToStar ⋙ σ_* ≅ circToStar ⋙ σ'_*`, so `σ' = r σ r⁻¹` on `π₁(C̲_K)` (rigidity,
 `conj_of_mapFunctor_iso`), hence everywhere since `π₁(C_{F_mod})` is slim (`isSlim_piCmod`,
