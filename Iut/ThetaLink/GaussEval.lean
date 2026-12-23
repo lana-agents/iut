@@ -23,7 +23,8 @@ evaluation points labelled `j` (IUT II, Cor. 2.5(ii)), gives the `μ_{2l}`-orbit
   `isValueProfile_iff_evalFactor`: the value profiles of `Gauss.lean` are exactly the families of
   such roots.
 * **`thetaClassAtEvalPoints_badPlace`** (with `evalValue_eq_gaussGen`): at `K_v`, with
-  `i ∈ K_v` the image of `√−1 ∈ F` (IUT I, Def. 3.1(a), `IsInitialThetaGlobalData.sqrt_neg_one`), and `‖2‖ = 1` from the odd residue
+  `i ∈ K_v` the image of `√−1 ∈ F` (IUT I, Def. 3.1(a), `IsInitialThetaGlobalData.sqrt_neg_one`),
+  and `‖2‖ = 1` from the odd residue
   characteristic of `V^bad` (`tameResidueChar_of_isBadPlace`): for MR14's tempered theta class of
   the Tate curve `E_{q_v}` over `K_v`, the restriction to the decomposition group of the
   evaluation point labelled `j + 1` is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`.
@@ -44,8 +45,8 @@ characteristic of `v`; the unit ball `O ⊆ K_v` is passed with its characterisi
   which is elementary algebra, not an evaluation of the root class.
 * Evaluation points need a `K_v`-point of the level over them; if `K_v` has none, the statement
   at that level is vacuous over `K_v` (see `ThetaEvalPoints.lean`).
-* Which constant normalises the class (`Θ̈(i)`, IUT's `Θ_v = Θ̈(i)/Θ̈`) is visible but not
-  removed: the constant is the same for every label.
+* Which scalar normalises the class (`Θ̈(i)`, IUT's `Θ_v = Θ̈(i)/Θ̈`) is visible but not
+  removed: the scalar is the same for every label.
 -/
 
 noncomputable section

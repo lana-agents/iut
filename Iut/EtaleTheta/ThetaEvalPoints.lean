@@ -264,7 +264,7 @@ every level `N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation 
 class mod `n ∣ N` restricted to the decomposition group of a rational point over `u` is the
 Kummer class of `s^{−a²}·Θ̈(i)`.
 
-The label enters only through the Gaussian factor `s^{−a²} = q^{−a²/2}`; the constant `Θ̈(i)`
+The label enters only through the Gaussian factor `s^{−a²} = q^{−a²/2}`; the factor `Θ̈(i)`
 (`≠ 0`) is the same for all labels and levels (the scalar-multiple indeterminacy of the theta
 class, [EtTh] Prop. 1.3, fixed in IUT by the normalisation at the label `0`). Under C1
 (`LevelsDominated`) as hypothesis, as everywhere on `Π^tp_Ÿ`. -/
