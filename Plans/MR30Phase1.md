@@ -316,6 +316,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
        `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count.
     The comparison in step 1 is the hard part (two presentations of the same curve); about
     1–1.5 k lines.
+  - *Status (2026-12-23, branch `wp-b0b-theta-class`, based on `wp-b0-genuine-env`): started.*
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.
