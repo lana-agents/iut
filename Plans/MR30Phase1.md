@@ -376,6 +376,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
   the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
   reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
+  - *Status (WP-C2, branch `wp-c2-reconstructed-fmod`, 2026-12-23):* in progress.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
