@@ -272,10 +272,10 @@ theorem hemiCore_apply_x (hj : ∀ c ∈ excJ, E.j ≠ (c : K)) {B : Type} [Comm
     finite_comp_equiv₃ b.toRingHom (coordPuncturedEquivK E).symm.toRingEquiv hbf
   have hbe' : (b.comp (coordPuncturedEquivK E).symm.toAlgHom).toRingHom.Etale :=
     etale_comp_equiv₃ b.toRingHom (coordPuncturedEquivK E).symm.toRingEquiv hbe
-  have hcore := f_comp_eq_of_isCoreOf₃ (Iut.Anabelian.canLift27 K E hj) (hemiHom₃ E)
+  have hcomp := f_comp_eq_of_isCoreOf₃ (Iut.Anabelian.canLift27 K E hj) (hemiHom₃ E)
     (homOfFiniteEtale₃ (punctured E) (fun _ _ => rfl) _ haf' hae' _ haf' hae')
     (homOfFiniteEtale₃ (punctured E) (fun _ _ => rfl) _ haf' hae' _ hbf' hbe')
-  have h1 := DFunLike.congr_fun hcore X
+  have h1 := DFunLike.congr_fun hcomp X
   have h2 : (coordPuncturedEquivK E).symm (algebraMap K[X] (puncturedRing E) X) =
       algebraMap K[X] E.toAffine.CoordinateRing X :=
     (coordPuncturedEquiv E).symm.commutes X

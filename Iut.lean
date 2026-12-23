@@ -206,6 +206,7 @@ import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.EtaleTheta.Env.ThetaTower
 import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
+import Iut.EtaleTheta.FISlimReduction
 import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
@@ -481,6 +482,7 @@ import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
+import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
