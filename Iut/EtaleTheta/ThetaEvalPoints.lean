@@ -185,6 +185,7 @@ theorem thetaV_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ} (hs : s ^ 2 = t.q) (hi
     (a : ℤ) : thetaV t i (evalPoint s i a) = (s : K) ^ (a ^ 2) :=
   thetaV_value t hs hi (by simpa [evalPoint] using etaleTheta_evalPoint_ne_zero h2 hs hi 0) a
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- A point `u` of the level `Ÿ'_N` over the evaluation point (`u^N = s^a·i`) is off the orbit
 `q^ℤ`. -/
 theorem offOrbit_of_pow_eq_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ} (hs : s ^ 2 = t.q)
@@ -200,6 +201,7 @@ theorem offOrbit_of_pow_eq_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ} (hs : s ^ 
     rw [zpow_sub₀ (Units.ne_zero _), h, neg_div, div_self (zpow_ne_zero _ (Units.ne_zero _))]
   exact zpow_q_ne_neg_one h2 _ this
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- The image `u^{2N}` of such a point is off the orbit `q^ℤ` (it is `−q^a`). -/
 theorem offOrbit_pow_two_mul_of_pow_eq_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ}
     (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) {a : ℤ} {N : ℕ} {u : Kˣ}
