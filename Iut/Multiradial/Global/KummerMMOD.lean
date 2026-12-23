@@ -19,8 +19,9 @@ archimedean components:
 * `locMod D x = ((x_v)_{v ∈ V^non}, (x_v)_{v ∈ V^arc})`;
 * **`MMODk A`**: the image of `MmodKum A` in `∏_{v ∈ V^non} K_v × ∏_{v ∈ V^arc} K_v`;
   **`locMod_map`**: the local components of a Kummer class are unchanged by the transport along
-  every isomorphism of `D^⊚`s (from the coricity `kumFmod_map`, which rests on the triviality of
-  inner automorphisms on `H¹`), hence **`MMODk_map`**: `MMODk A = MMODk B` for every
+  every isomorphism of `D^⊚`s (from the transport invariance `kumFmod_map`, which holds by
+  construction of the transport; not a proof of coricity),
+  hence **`MMODk_map`**: `MMODk A = MMODk B` for every
   isomorphism `A ⟶ B`, proved through the transport, and `MMODk_eq` (`= ` the image of `F_mod^×`,
   unconditional, `kumFmod_surjective`);
 * **`nonInterference`** (IUT III, Proposition 3.10 (ii), with the archimedean components in
@@ -56,8 +57,9 @@ def locMod (x : Fmod D) :
 
 variable {D}
 
-/-- **The local components of a Kummer class are coric**: unchanged by the transport along every
-isomorphism of `D^⊚`s (IUT III, Proposition 3.10 (i), Theorem 3.11 (iii)(d)). -/
+/-- **The local components of a Kummer class are unchanged by the transport** along every
+isomorphism of `D^⊚`s, by construction of the transport (cf. IUT III, Proposition 3.10 (i),
+Theorem 3.11 (iii)(d); not a proof of coricity). -/
 theorem locMod_map {A B : DCircCat D} (a : A ⟶ B) (s : MmodKum D A) :
     locMod D (kumFmod B ⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A),
       MmodKum_map a s.2⟩ : Fmod D) =

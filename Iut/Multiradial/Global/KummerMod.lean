@@ -11,16 +11,19 @@ import Iut.Multiradial.Global.NumberField
 # The étale-like `M^⊛_mod(†D^⊚)` as Kummer classes in `H¹(π₁(†D^⊛), μ_Ẑ)`, and its coricity
 (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d); MR30 WP-C2)
 
-IUT I, Example 5.1 (v) (`references/iut1.txt` l.7698–7760): `M^⊛_mod(†D^⊚)` "is, in effect,
-constructed [cf. [AbsTopIII], Theorem 1.9, (d)] as a subset of `lim→_H H¹(H, μ^Θ_Ẑ(π₁(†D^⊚)))`",
-and consideration of Kummer classes gives the comparison with the Frobenius-like `†M^⊛_mod`.
-The coricity of `F_mod` (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d)) is the fact
-that an automorphism of `†D^⊚` acts on these data through an *inner* automorphism of the pair
-`π₁(†D^⊛) ↷ μ_Ẑ`.
+IUT I, Example 5.1 (v) (`references/iut1.txt` l.7774–7785): the isomorphism between direct limits
+of cohomology modules induces `M^⊛_mod(†D^⊚) ≅ †M^⊛_mod`, i.e. the Kummer classes give the
+comparison with the Frobenius-like `†M^⊛_mod`. The coricity of `F_mod` (IUT I, Example 5.1 (v);
+IUT III, Theorem 3.11 (iii)(d)) rests on the fact that an automorphism of `†D^⊚` acts on these
+data through an *inner* automorphism of the pair `π₁(†D^⊛) ↷ μ_Ẑ`.
 
 This file builds this étale-like realisation on an abstract `D^⊚` `A`, at the terminal object
-of `†D^⊛` (i.e. `H = π₁(†D^⊛)` itself), and proves its coricity **from the triviality of inner
-automorphisms on `H¹`** (`ContH1.conjSMul_eq`, `Global/InnerH1.lean`), not by construction.
+of `†D^⊛` (i.e. `H = π₁(†D^⊛)` itself). The transport invariance `kumFmod_map` holds **by
+construction** of the transport (`HShell.map` leaves the datum unchanged; `HMod D` is the model's
+`H¹`), exactly as `Mmod.proj_map`. The proved content is that the Kummer reading is independent
+of the chosen identification (`ContH1.conjSMul_eq`, `Global/InnerH1.lean`: inner automorphisms
+act trivially on `H¹`, so `projH` is well defined). Coricity for a `π₁(†D^⊛)` reconstructed
+from the abstract `D^⊚` is **not** proved (it needs `π₁(†D^⊛)` and its `H¹` built from `D^⊚`).
 
 ## Abstract part (a profinite group `Q ↠ Gal(Ω/K)`, a subgroup `N ≤ Q` acting on `G`)
 
@@ -49,10 +52,11 @@ automorphisms on `H¹`** (`ContH1.conjSMul_eq`, `Global/InnerH1.lean`), not by c
 * **`MmodEt D A`**: `H¹(π₁(†D^⊛), Ẑ(1))` read on the `D^⊚` `A`; **`MmodEtFunctor`**;
 * **`MmodKum A ⊆ MmodEt D A`**: the étale-like `M^⊛_mod(†D^⊚)`, the Kummer classes of `F_mod^×`;
   **`MmodKumFunctor : DCircCat D ⥤ Type`**;
-* **`kumFmod A : MmodKum A → F_mod^×`** and **`kumFmod_map`**: **coricity** — for every
+* **`kumFmod A : MmodKum A → F_mod^×`** and **`kumFmod_map`**: **transport invariance** — for every
   isomorphism `a : A ⟶ B` of `D^⊚`s (e.g. the one induced by a Θ-link, IUT III, Theorem 3.11
-  (iii)(d)), `kumFmod B (a s) = kumFmod A s`. The proof uses `conjSMul_eq`; it holds without any
-  Phase I input;
+  (iii)(d)), `kumFmod B (a s) = kumFmod A s`. This holds by construction of the transport (as
+  `Mmod.proj_map`); `conjSMul_eq` gives independence of the identification. It is not a proof of
+  coricity for a reconstructed `π₁(†D^⊛)`;
 * **`kumFmodEquiv`**: `kumFmod` is a bijection, given the named Phase I inputs of
   `Mmod.allRelated` (`hEl`, `hS`, `hDGC`, `hj`: every automorphism of `π₁(C̲_K)` is conjugation
   by `N(π₁(C̲_K))`, i.e. extends to an *inner* automorphism of `π₁(†D^⊛)`);
@@ -375,10 +379,12 @@ theorem kummerMod_kumFmod (A : DCircCat D) (s : MmodKum D A) :
       projH (conjCK D) (continuous_conjCK D) (X := A.C) (s : MmodEt D A) :=
   kummerQ_kumOf _ _ _ s
 
-/-- **Coricity of `F_mod^×` (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d), at the
-level of `D^⊚`s)**: for every isomorphism `a : A ⟶ B` of `D^⊚`s, the element of `F_mod^×`
-underlying a Kummer class is unchanged by the transport along `a`. The proof rests on the
-triviality of inner automorphisms on `H¹` (`ContH1.conjSMul_eq`); no Phase I input is used. -/
+/-- **Transport invariance of `F_mod^×` (cf. IUT I, Example 5.1 (v); IUT III, Theorem 3.11
+(iii)(d), at the level of `D^⊚`s)**: for every isomorphism `a : A ⟶ B` of `D^⊚`s, the element of
+`F_mod^×` underlying a Kummer class is unchanged by the transport along `a`. This holds by
+construction (`HShell.map` leaves the datum unchanged), as `Mmod.proj_map`; `ContH1.conjSMul_eq`
+(inner automorphisms act trivially on `H¹`) only makes `projH` well defined. It is not a proof of
+coricity for a `π₁(†D^⊛)` reconstructed from the abstract `D^⊚`. -/
 theorem kumFmod_map {A B : DCircCat D} (a : A ⟶ B) (s : MmodKum D A) :
     kumFmod B ⟨HShell.map (X := A.C) (Y := B.C) a (s : MmodEt D A), MmodKum_map a s.2⟩ =
       kumFmod A s :=

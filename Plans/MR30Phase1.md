@@ -410,9 +410,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `F_mod^×` in `H¹(π₁(†D^⊛), Ẑ(1))` (`π₁(†D^⊛) = π₁(C_{F_mod})`), read on an abstract `D^⊚`
       (`MmodEt`, `MmodKum`, functors of `DCircCat D`). `N(π₁(C̲_K))` acts on `H¹` by the cohomological
       transport of the inner automorphisms of the pair `π₁(C_{F_mod}) ↷ Ẑ(1)`.
-      **Coricity, not by construction:** `kumFmod_map` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d) at
-      the level of `D^⊚`s) rests on `ContH1.conjSMul_eq` (inner automorphisms act trivially on `H¹`,
-      proved), and it uses no Phase I input. `kumFmodEquiv : MmodKum A ≃ F_mod^×` and
+      **Transport invariance, by construction:** `kumFmod_map` (cf. IUT I Ex 5.1 (v), III Thm 3.11
+      (iii)(d) at the level of `D^⊚`s) holds by construction of the transport (`HShell.map` leaves
+      the datum unchanged; `HMod D` is the model's `H¹`), as `Mmod.proj_map`. Proved content:
+      the Kummer reading is independent of the identification (`ContH1.conjSMul_eq`, inner
+      automorphisms act trivially, makes `projH` well defined). Coricity for a `π₁(†D^⊛)`
+      reconstructed from the abstract `D^⊚` is NOT proved (not done). `kumFmodEquiv : MmodKum A ≃ F_mod^×` and
       `aut_trivial` use the Phase I inputs of `exists_normCK_eq` (every automorphism of `π₁(C̲_K)`
       extends to an inner automorphism of `π₁(†D^⊛)`). The Kummer map is injective with no
       hypothesis (number field, inflation along a surjection). `Mmod.toKum` compares with WP-C's
