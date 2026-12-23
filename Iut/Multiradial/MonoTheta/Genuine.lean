@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.ThetaSystem
+import Iut.EtaleTheta.TempSlimPiX
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.PrimeStrip.PivTate
 
@@ -64,7 +65,7 @@ class and its `l`-th root for the abstract Tate curve). That comparison is **WP-
   - `EtThCor218 hv N x` ([EtTh] Cor. 2.18(iv), surjectivity): every automorphism of `Π_v` lifts to
     an automorphism of `envD hv N x` over it;
   - `EtThCor219 hv N x` ([EtTh] Cor. 2.19(i), (iii)): cyclotomic rigidity of `envD hv N x` with the
-    intrinsic inputs `thetaLV`, `thetaKV`, and constant multiple rigidity (class level:
+    intrinsic inputs `thetaLV`, `thetaKV`, and the rigidity of multiples by constants (class level:
     `ThetaAutLift`, automorphisms of `Π_v` map the class to itself up to a Kummer class and an
     admissible shift).
 * Consequences: `exists_iso_envD` (functoriality of `envD` in automorphisms of `Π_v`, from
@@ -288,7 +289,7 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
 /-- **Named debt (Phase I, plan §3.1 #13): [EtTh] Cor. 2.19(i), (iii) for the genuine `Π_v`**:
 
 * (i) cyclotomic rigidity of `envD hv N x` (`EtThCor219Cyc`);
-* (iii) constant multiple rigidity, in the class-level form `ThetaAutLift` (PR #40): every
+* (iii) rigidity of multiples by constants, in the class-level form `ThetaAutLift` (PR #40): every
   automorphism of `Π_v`, with compatible automorphisms of `G_{K_v}` and `μ_N`, preserves
   `Π^tp_Y̲`, `Π^tp_Ÿ̲` and the Kummer cocycles, and maps the class `x` to `x` times a Kummer class
   and an admissible shift ([EtTh] Cor. 2.19(iii), resting on Thm. 1.6; the `μ_l`-indeterminacy
@@ -345,10 +346,20 @@ theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h 
         inlY (augTemp D v) (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹ :=
   h.1 M f Lsub Ksub Dsub hLs hKs hDs t m
 
+/-- **`TempSlim Π^tp_Y̲` for the genuine `Π_v`**, from `TempSlimPiX` at `X̲_v` ([SemiAnbd] Ex. 3.10,
+published; debt `TempSlimPiX`, here instantiated at the Galois data `DGv D v` of `X̲_v`, a
+hyperbolic curve over `K_v`, `[K_v : ℚ_p] < ∞`). `TempPiv D v` is by definition tfg's
+`temperedPi1` of `DGv D v`, and `piYTemp hv` is by definition the kernel of the graph character of
+`tateDataV hv`, i.e. `piY (tateDataV hv)`. The proof is `tempSlim_piY_of_tempSlimPiX`
+(`Π^tp_Y̲` is open, temp-slimness passes to open subgroups); no other input. -/
+theorem tempSlim_piYTemp (hv : v ∈ D.VBad)
+    (h : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v)) :
+    Iut.EtaleTheta.TempSlim (piYTemp hv) :=
+  TateObject.tempSlim_piY_of_tempSlimPiX (tateDataV hv) (Vv D v) (Vv_comap D v) h
+
 /-- **`EtThCor219Cyc` reduces to the (undischarged) hypotheses of `cyclotomicRigidity_env`** (MR15)
-for the genuine setting: `TempSlim Π^tp_Y̲` (not derived here for `piYTemp hv`; the published
-input is [SemiAnbd] Ex. 3.10 for the ambient tempered group, cf. `TempSlimPiX`, plus openness),
-`G_{K_v}` center-free,
+for the genuine setting: `TempSlim Π^tp_Y̲` (follows from the published `TempSlimPiX` at `X̲_v` by
+`tempSlim_piYTemp`), `G_{K_v}` center-free,
 `Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` ([EtTh] Prop. 2.12(i)-type) and the
 vanishing `hx13` of the class on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class,
 WP-B0b via MR14 Prop. 1.3). None of these is discharged here; this does not show the debt is
@@ -367,6 +378,18 @@ theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (fun _ hl => augT_eq_one_of_mem_thetaSubTemp hl.2) hx13 hLgen (f.trans (envDIso hv N x))
     hLs hKs hDs t m
 
+/-- `etThCor219Cyc_of` with `TempSlim Π^tp_Y̲` replaced by the published `TempSlimPiX` at `X̲_v`
+([SemiAnbd] Ex. 3.10), via `tempSlim_piYTemp`. The other hypotheses are not discharged. -/
+theorem etThCor219Cyc_of_tempSlimPiX {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
+    (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
+    (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
+    (hsurj : ∀ σ : GKV D v, ∃ h ∈ piYTemp hv, (augTemp D v) h = σ)
+    (hLgen : Subgroup.closure {c | c ∈ thetaLV hv ∧ ∃ a b, augTemp D v a = 1 ∧
+      b ∈ piYTemp hv ∧ augTemp D v b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKV hv = thetaLV hv)
+    (hx13 : ∀ k (hk : k ∈ piYddTemp hv), k ∈ thetaKV hv → repCocycle x ⟨k, hk⟩ = 1) :
+    EtThCor219Cyc hv N x :=
+  etThCor219Cyc_of (tempSlim_piYTemp hv hPX) hG hsurj hLgen hx13
+
 /-- **Constant multiple rigidity gives the lifting**: `EtThCor219` implies `EtThCor218` under
 `TempSlim Π^tp_Y̲` (via `autLiftsToEnv_of_thetaAutLift`, MR15's `exists_aut_autPY_eq`). -/
 theorem etThCor218_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
@@ -374,6 +397,13 @@ theorem etThCor218_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
   autLiftsToEnv_of_thetaAutLift hPY
     (fun _ hκ => hκ.2.comp (continuous_augT (DGv D v) (canonicalValuationSubring (Kv D v))
       (Vv D v) (Vv_comap D v))) h.2
+
+/-- `etThCor218_of_etThCor219` with `TempSlim Π^tp_Y̲` replaced by the published `TempSlimPiX` at
+`X̲_v` ([SemiAnbd] Ex. 3.10), via `tempSlim_piYTemp`. `EtThCor219` itself is not discharged. -/
+theorem etThCor218_of_etThCor219_of_tempSlimPiX {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
+    (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
+    (h : EtThCor219 hv N x) : EtThCor218 hv N x :=
+  etThCor218_of_etThCor219 (tempSlim_piYTemp hv hPX) h
 
 end Debts
 

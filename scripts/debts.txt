@@ -246,9 +246,9 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # docstrings), FISlim +5 (hypothesis hPY of etThCor219Cyc_of, etThCor218_of_etThCor219 and docstrings: pass-through),
 # DeltaCharacteristic +1 and TempThetaAutLift +1 (docstring mentions only, not new consumers).
 EtThCor218i	4	WP-B0b/Phase II	[EtTh] Cor. 2.18(i) for the genuine Pi_v (v in V^bad): Pi_Y = Ker chi_v and Pi_Ydd = Ker (chi_v, eps_v) are preserved by every automorphism of the topological group Pi_v (no class involved; the G_K part is DeltaCharacteristic)
-EtThCor218	12	WP-B0b/Phase II	[EtTh] Cor. 2.18(iv) surjectivity for the genuine Pi_v: every automorphism of Pi_v lifts to envD hv N x over it (per class x: intended, expected true, only for x = the theta class mod N of WP-B0b; expected false for general x)
-EtThCor219	10	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the intrinsic inputs thetaLV, thetaKV, and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.19(ii) to be added in WP-B0b)
-EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env)
+EtThCor218	13	WP-B0b/Phase II	[EtTh] Cor. 2.18(iv) surjectivity for the genuine Pi_v: every automorphism of Pi_v lifts to envD hv N x over it (per class x: intended, expected true, only for x = the theta class mod N of WP-B0b; expected false for general x)
+EtThCor219	12	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the intrinsic inputs thetaLV, thetaKV, and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.19(ii) to be added in WP-B0b)
+EtThCor219Cyc	8	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env)
 # WP-H2a (MR30 Phase I, 2026-12-22): HodgeTheater/TempSlotModel.lean (tempered data only at v in V^bad, so the
 # slot takes the genuine tempFrobV) and Multiradial/Theater/HT.lean (tempSlotV, HT, Cor 5.6 (i)/6.12 (i)). No new
 # debt. Cor53iv +3, TempAutLift +7: the hypothesis of cor53iv_tempSlotV / HT.isoToD_bijective(_phase1) / HT.nonempty_iso and
@@ -262,7 +262,7 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
-TempSlimPiX	22	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
+TempSlimPiX	30	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin, and X-underline_v of the initial Theta-data at v in V^bad (tempSlim_piYTemp); a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 # P-PiYFIOpen (2026-12-23, MR30 Phase I plan section 3.2): FISlim and PiYFIOpen are DELETED (lines removed). The consumers
 # of [EtTh] Prop 2.11(ii) (Env/*, MonoTheta/*, HodgeTheater/TempEnv, Frobenioid/Tempered/ThetaEnvModel,
 # LogLink/Thm311Rest) now recover mu as the union of the centralizers of OPEN subgroups (openCentralizers,
@@ -275,3 +275,9 @@ TempSlimPiX	22	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIM
 # docstrings; the other +10 are docstrings of ThetaSystem/ThetaTower/ThetaLTors/TempSlimPiY/MonoTheta.Genuine saying
 # that their hypothesis hPY : TempSlim PY follows from TempSlimPiX (replacing the former FISlim mentions). No new
 # hypothesis-level consumer outside TempSlimPiX.lean.
+# P-PiYFIOpen, final step (2026-12-23): MonoTheta/Genuine.lean derives TempSlim (piYTemp hv) for the genuine Pi_v at
+# v in V^bad from TempSlimPiX instantiated at the Galois data of X-underline_v (tempSlim_piYTemp: TempPiv is by definition
+# tfg's temperedPi1 of X-underline_v, piYTemp hv is by definition piY (tateDataV hv)), and restates the reductions
+# etThCor219Cyc_of / etThCor218_of_etThCor219 with TempSlimPiX in place of TempSlim (..._of_tempSlimPiX).
+# TempSlimPiX 22 -> 30, EtThCor218 12 -> 13, EtThCor219 10 -> 12, EtThCor219Cyc 7 -> 8: these new statements and
+# docstrings (pass-through; recounted with shell_lint.sh --debts). Nothing new assumed; no debt discharged.
