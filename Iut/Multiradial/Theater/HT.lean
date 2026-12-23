@@ -371,7 +371,7 @@ the inputs of the global part of the NF-bridge (`Cor53i`, IUT-internal; `hEl`, `
 theorem isoToD_bijective_phase1 (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (hΔ : ∀ v : Vnon D, DeltaCharacteristicEt D v)
     (hbad : ∀ v : Vnon D, v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧
-      PivGalSurj D v ∧ PivRatPoint D v ∧ TauLift D v)
+      PivGalSurj D v ∧ TauLift D v)
     (hrig : ∀ (v : Vnon D) (hv : v ∈ D.VBad), (tempFrob (tempDataV D) v hv).AutRigid)
     (hlift : ∀ (v : Vnon D) (hv : v ∈ D.VBad), TempAutLift (tempDataV D) v hv) (hC : Cor53i D)
     (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
