@@ -1479,7 +1479,8 @@ CurvesJacobian.Cusp.GeomModel.hY	def
 CurvesJacobian.Cusp.GeomModel.inj	def
 CurvesJacobian.Cusp.GeomModel.isOpen_range	def
 CurvesJacobian.Cusp.GeomModel.normal	def
-CurvesJacobian.Cusp.GeomModel.numberField	def
+CurvesJacobian.Cusp.GeomModel.charZero	def
+CurvesJacobian.Cusp.BelyiData.finDim	def
 CurvesJacobian.Cusp.GeomModel.toG_eq	def
 CurvesJacobian.Cusp.GeomModel.tower	def
 CurvesJacobian.Cusp.PBranch.etale	def
@@ -1798,9 +1799,24 @@ Iut.Multiradial.PrimeStrip.FRlfBlackData.Iso.rhoNon	def
 Iut.Multiradial.PrimeStrip.FRlfBlackData.Iso.rhoArc	def
 Iut.Multiradial.PrimeStrip.FRlfBlackStrip.equiv_model	def
 Iut.Multiradial.Theater.DCircCat.equiv_model	def
+Iut.Multiradial.Theater.DHT.isNF	def
+Iut.Multiradial.Theater.DHT.isEll	def
+Iut.Multiradial.Theater.DHT.Iso.compat_NF	def
+Iut.Multiradial.Theater.DHT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DCircPmCat.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackComp.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackArcComp.equiv_model	def
+# 2026-12-22 (MR30 WP-A1/WP-A3): the functoriality laws of the actions of Aut(G) used by the
+# contracted products of LogShell/Frame.lean and LogShell/TensorFrame.lean (defining conditions of data
+# constructed in LogShell/{NonArch,Ism,KummerAction,TensorPacket}.lean): `def`.
+Iut.Multiradial.LogShell.AutAction.act_refl	def
+Iut.Multiradial.LogShell.AutAction.act_trans	def
+Iut.Multiradial.LogShell.LinAutFamily.act_refl	def
+Iut.Multiradial.LogShell.LinAutFamily.act_trans	def
+# 2026-12-22 (MR30 WP-A2, PrimeStrip/ArcLogShell.lean): a one-parameter subgroup R -> M^x is a continuous
+# homomorphism; defining conditions of the notion: `def`.
+Iut.Multiradial.PrimeStrip.OneParam.continuous	def
+Iut.Multiradial.PrimeStrip.OneParam.map_add	def
 # 2026-11-21 (MR13 run 17b, iut tfg pin 80bbc80): Prop fields of tfg construction data reaching the Iut import
 # closure via P1ThreeCuspStab (Algebraization/Hom of adic chart-algebra systems, Overlap.BaseMap, Piece0.Bottom,
 # the special covers P1Three.CuspChart.Special and their morphisms HomG): defining conditions of data constructed in tfg: `def`.
