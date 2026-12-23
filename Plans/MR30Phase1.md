@@ -355,6 +355,11 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `X_v`; this needs `Π^tp_{X̲_v} → Π^tp_{X_v}` (tempered map of the cover) and the comparison of
       `Ker (χ_v, ε_v)` with `piYddotX`. Cor 2.19 (ii), `hx13` (MR14 Prop 1.3 through
       `coverThetaKernelTemp`) and the restatement of `EtThCor219` without `x` follow the class.
+    - **Build cost.** `MonoTheta/GenuineRigidity.lean` takes about 50 min in CI (as the debt section
+      of WP-B0a's `Genuine.lean` did; `Genuine.lean` itself now builds in about 7 min). The time is
+      spent writing the `.olean` (`lake env lean` without `-o` takes about 1 min), on the theorems
+      whose statements involve `envD`/`envDIso`. The pure restatement `cyclotomicRigidity_envD`
+      (= `h.1`) was dropped for this reason.
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.

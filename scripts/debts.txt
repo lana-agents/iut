@@ -230,9 +230,10 @@ AbsTopIIICor110h	18	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # inputs thetaLV, thetaKV are recomputed as in [EtTh] (theta quotient of the once-punctured X_v under X_v-underline, not
 # of Delta of X_v-underline itself); the debts moved from MonoTheta/Genuine.lean to GenuineRigidity.lean and were
 # consolidated: EtThCor218i (Cor. 2.18(i)) and EtThCor218 (Cor. 2.18(iv)) are now proved from EtThCor219 (+ FISlim) and
-# their lines are deleted. EtThCor219 +9, EtThCor219Cyc +1 (docstring mentions in the new file and module docs; the
-# consumers are unchanged: cyclotomicRigidity_envD, etThCor218i_of_etThCor219, etThCor218_of_etThCor219, exists_iso_envD).
+# their lines are deleted. EtThCor219 +6, EtThCor219Cyc +1 (docstring mentions in the new file and module docs; the
+# consumers: etThCor218i_of_etThCor219, etThCor218_of_etThCor219, exists_iso_envD; the restatement cyclotomicRigidity_envD
+# (= h.1) was dropped).
 # FISlim +1 (exists_iso_envD now takes FISlim + EtThCor219 instead of EtThCor218: pass-through). IsThetaRootModel +1
 # (docstring mention of the model caveat in MonoTheta/Genuine.lean: Pi_v is the record model of type (1, Z/lZ)).
-EtThCor219	19	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of Delta_Theta of the once-punctured X_v) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)), and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.18(i), (iv) are proved from it (+ FISlim); Cor. 2.19(ii) not included; the class-level conjunct is to be derived from the planned #14 EtThThm16 in WP-B1, not counted twice)
+EtThCor219	16	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of Delta_Theta of the once-punctured X_v) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)), and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift (per class x, intended only for the theta class mod N; Cor. 2.18(i), (iv) are proved from it (+ FISlim); Cor. 2.19(ii) not included; the class-level conjunct is to be derived from the planned #14 EtThThm16 in WP-B1, not counted twice)
 EtThCor219Cyc	8	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env)

@@ -71,11 +71,12 @@ than add a parallel debt. Cor. 2.19(ii) (discrete rigidity) is about the system 
 ## Consequences
 
 `exists_iso_envD` (functoriality of `envD`; its content is `EtThCor218`, transported along the
-canonical `pivEquivTemp`), `cyclotomicRigidity_envD` (a restatement of the first conjunct of
-`EtThCor219`), and `etThCor219Cyc_of` (a *reduction*: `EtThCor219Cyc` follows from the hypotheses
-of MR15's `cyclotomicRigidity_env`, which are listed there and **not discharged here**; among
-them `hx13`, the vanishing of the class on `thetaKV`, [EtTh] Prop. 1.3, which holds only for the
-theta class).
+canonical `pivEquivTemp`) and `etThCor219Cyc_of` (a *reduction*: `EtThCor219Cyc` follows from the
+hypotheses of MR15's `cyclotomicRigidity_env`, which are listed there and **not discharged here**;
+among them `hx13`, the vanishing of the class on `thetaKV`, [EtTh] Prop. 1.3, which holds only for
+the theta class). Cyclotomic rigidity of `envD` itself is the first conjunct `h.1` of the debt
+(WP-B0a's restatement `cyclotomicRigidity_envD` was dropped: building its statement into an
+`.olean` took about 20 minutes).
 -/
 
 open scoped commutatorElement
@@ -313,22 +314,6 @@ end Cor218
 section Cor219
 
 variable {hv : v ∈ D.VBad} {N : ℕ} [NeZero N]
-
-/-- **Cyclotomic rigidity of `envD`** ([EtTh] Cor. 2.19(i)) under `EtThCor219`: a restatement of
-the cyclotomic conjunct of the debt (`h.1`). -/
-theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h : EtThCor219 hv N x)
-    {M : MonoThetaEnv.{0}} (f : MonoThetaEnv.Iso M (envD hv N x)) {Lsub Ksub Dsub : Subgroup M.G}
-    (hLs : Lsub.map (f.trans (envDIso hv N x)).hom =
-      rightSub (augTemp D v) (psiMu N) (piYTemp hv) (thetaLV hv))
-    (hKs : Ksub.map (f.trans (envDIso hv N x)).hom =
-      rightSub (augTemp D v) (psiMu N) (piYTemp hv) (thetaKV hv))
-    (hDs : Dsub.map (f.trans (envDIso hv N x)).hom = geomSub (augTemp D v) (psiMu N) (piYTemp hv))
-    (t m : M.G) :
-    M.IsCyc Lsub Ksub Dsub t m ↔ ∃ l : piYddTemp hv, (l : TempPiv D v) ∈ thetaLV hv ∧
-      (f.trans (envDIso hv N x)).e t = algSection (augTemp D v) (psiMu N) (piYddTemp_le hv) l ∧
-      (f.trans (envDIso hv N x)).e m =
-        inlY (augTemp D v) (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹ :=
-  h.1 M f Lsub Ksub Dsub hLs hKs hDs t m
 
 /-- **`EtThCor219Cyc` reduces to the (undischarged) hypotheses of `cyclotomicRigidity_env`** (MR15)
 for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`), `G_{K_v}` center-free,
