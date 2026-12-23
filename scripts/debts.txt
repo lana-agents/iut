@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	377	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	65	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	386	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	74	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
 FISlim	78	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
@@ -247,8 +247,10 @@ PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published so
 # WP-H2c (MR30 Phase I, 2026-12-23): the rigidity half of Cor53i is PROVED (no named hypotheses):
 # Multiradial/PrimeStrip/GalModelRigid.lean galModel_autRigid (Kummer argument Frobenioid/NFKummerRigid.lean, divisor
 # step Frobenioid/ArithDivRigid.lean), instantiated as fStarFrob_autRigid / fCircFrob_autRigid (Theater/NFBridge.lean).
-# Cor53i is now only the statement (cor53i_of_lift), no longer a hypothesis: its line is removed. The remaining debt is
-# the lifting half Cor53iLift (IUT-internal, IUT I Cor 5.3 (i) surjectivity; to be proved; the F^⊛ part needs a
-# description of Aut(pi_1(C_Fmod)) that the repository does not have): hypothesis of NFGlobal.Iso.toD_bijective /
-# toDcirc_bijective, HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1, and docstrings.
-Cor53iLift	17	WP-H2c	IUT I Cor 5.3 (i), surjectivity (AutLift) for the models F^⊚, F^⊛ (IUT-internal, to be proved)
+# Cor53i is now only the statement (cor53i_of_lift), no longer a hypothesis: its line is removed.
+# WP-H2c, lifting: the F^⊚ part of the lifting half is proved from the named classical inputs of piCKu_aut_eq_conj
+# (fCircFrob_autLift, PrimeStrip/GalModelLift.lean: transport of the model along y ↦ g y). Cor53iLift is then only a
+# statement (cor53iLift_of_star), its line is removed; the remaining debt is Cor53iLiftStar = AutLift of F^⊛. hEl 65 -> 74,
+# hDGC 377 -> 386: the signatures of fCircFrob_autLift, cor53iLift_of_star, cor53i_of_star, NFGlobal.Iso.toD_bijective
+# (recounted with shell_lint.sh --debts).
+Cor53iLiftStar	17	WP-H2c	IUT I Cor 5.3 (i), surjectivity (AutLift) for the model F^⊛ (IUT-internal, to be proved; reduced to inner-ness of Aut(pi_1(C_Fmod)), not formalised)

@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.HodgeTheater.DStarCKu
 import Iut.HodgeTheater.TempSlotModel
+import Iut.Multiradial.PrimeStrip.GalModelLift
 import Iut.Multiradial.PrimeStrip.GalModelRigid
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.Transport
@@ -50,11 +51,13 @@ This file builds these from initial Θ-data `D` and records them at object level
   compatible with the arrows on the base categories (`ArrowCompat`).
 * **`NFGlobal.nonempty_iso`**: any two `NFGlobal`s are isomorphic (no hypotheses).
 * **`NFGlobal.Iso.toD_bijective`**: the map from isomorphisms of `NFGlobal`s to compatible pairs
-  of isomorphisms of the base categories `‡D^⊚`, `‡D^⊛` is bijective, from `Cor53iLift D`.
+  of isomorphisms of the base categories `‡D^⊚`, `‡D^⊛` is bijective, from `Cor53iLiftStar D`.
   `Cor53i D` is IUT I, Corollary 5.3 (i) for the models (`AutRigid`, `AutLift` of `fCircFrob D`
   and `fStarFrob D`). **The rigidity half is proved** (WP-H2c: `fStarFrob_autRigid`,
   `fCircFrob_autRigid`, from `PrimeStrip/GalModelRigid.lean`, no named hypotheses). The lifting
-  half `Cor53iLift D` is an IUT-internal named debt (`Plans/MR30Phase1.md` §3.2, §4 WP-H2c).
+  half for `F^⊚` is proved from the named classical inputs of `piCKu_aut_eq_conj`
+  (`fCircFrob_autLift`, `PrimeStrip/GalModelLift.lean`). The lifting half for `F^⊛`,
+  `Cor53iLiftStar D`, is an IUT-internal named debt (`Plans/MR30Phase1.md` §3.2, §4 WP-H2c).
 * **`NFGlobal.exists_starIso`**, **`NFGlobal.starIso_unique`**: every isomorphism `‡D^⊚ ≅ ‡D^⊚'`
   has a unique compatible extension `‡D^⊛ ≅ ‡D^⊛'` (Example 5.1 (i): `D^⊛` is constructed
   functorially from `D^⊚`). Existence: automorphisms of `π₁(C̲_K)` are conjugations in
@@ -62,7 +65,7 @@ This file builds these from initial Θ-data `D` and records them at object level
   inputs: rigidity of `mapFunctor` (`conj_of_mapFunctor_iso`, `Theater/MapRigid.lean`) and the
   slimness of `π₁(C_{F_mod})`.
 * **`NFGlobal.Iso.toDcirc_bijective`**: hence `Isom(‡F^⊚ ⇢ ‡F^⊛, ‡F^⊚' ⇢ ‡F^⊛') → Isom(‡D^⊚, ‡D^⊚')`
-  is bijective, from `Cor53iLift D` and `hEl`, `hS`, `hDGC`, `hj`.
+  is bijective, from `Cor53iLiftStar D` and `hEl`, `hS`, `hDGC`, `hj`.
 
 ## Deviations and what is not done
 
@@ -73,7 +76,8 @@ This file builds these from initial Θ-data `D` and records them at object level
   IUT I proves it from the category-theoreticity of the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛` of
   Example 5.1 (v) ([AbsTopIII], Theorem 1.9). That isomorphism is not formalised. The rigidity
   proof here is a direct Kummer argument in `F̄^×` (`Frobenioid/NFKummerRigid.lean`).
-  The lifting half (`Cor53iLift`) is not proved.
+  The lifting half is proved for `F^⊚` only (`fCircFrob_autLift`); for `F^⊛`
+  (`Cor53iLiftStar`) it is not proved.
 * The lift `ψ^NF : ‡F_J → ‡F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)) is not here. Its
   target is defined through the localisations `‡F^⊚|δ` at the `δ`-valuations (Example 5.4 (iv)),
   and these need the decomposition groups and the local Frobenioids of `F^⊚`.
@@ -330,6 +334,54 @@ theorem fStarFrob_autLift_of_inner
 theorem cor53i_of_lift (h : Cor53iLift D) : Cor53i D :=
   ⟨fCircFrob_autRigid D, h.1, fStarFrob_autRigid D, h.2⟩
 
+/-- **IUT I, Corollary 5.3 (i), surjectivity, for `F^⊚`** (proved from the named classical inputs
+of `piCKu_aut_eq_conj`). A self-equivalence of `†D^⊚` is `α_*` for an automorphism `α` of
+`π₁(C̲_K)` ([Mzk2] Prop 3.2, `orbitEquivRecon_of_profinite`); `α` is conjugation by some
+`γ ∈ π₁(C_{F_mod})` (`piCKu_aut_eq_conj`), so `p ∘ α = g p(−) g⁻¹` for `g` the image of `γ` in
+`Gal(F̄/F_mod)`; the model is transported along `y ↦ g y` (`GalModel.liftIso`,
+`PrimeStrip/GalModelLift.lean`). -/
+theorem fCircFrob_autLift (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) :
+    (fCircFrob D).AutLift := by
+  intro e
+  obtain ⟨α, ⟨i⟩⟩ := (orbitEquivRecon_of_profinite : OrbitEquivRecon (PiCK D) (PiCK D)) e
+  obtain ⟨γ, hγ, -⟩ := piCKu_aut_eq_conj D hEl hS hDGC hj α
+  refine ⟨GalModel.liftIso
+    (P := OrbitObj.mapFunctor (piCKuCmod D).toMonoidHom (isOpen_map_piCKuCmod D) ⋙ toGalBase D)
+    (p := (piCmodPr D).comp (piCKuCmod D).toMonoidHom)
+    (GalModel.hobj_comp _ _ (fun _ => rfl))
+    (GalModel.hrep_comp _ _ (fun _ => rfl)
+      (fun f => GalModel.rep_map_mem (piCmodPr D) (isOpen_map_piCmodPr D) f))
+    α (piCmodPr D γ) (fun x => by
+      change piCmodPr D (piCKuCmod D (α x)) =
+        piCmodPr D γ * piCmodPr D (piCKuCmod D x) * (piCmodPr D γ)⁻¹
+      rw [hγ, map_mul, map_mul, map_inv]), ⟨i.symm⟩⟩
+
+variable (D) in
+/-- **Named debt (IUT-internal): IUT I, Corollary 5.3 (i), surjectivity, for `F^⊛`**: every
+self-equivalence of `†D^⊛` is, up to isomorphism, the base equivalence of an automorphism of
+`F^⊛` (`FrobCat.AutLift`). Not proved here. `fStarFrob_autLift_of_inner` reduces it to the
+inner-ness of the continuous automorphisms of `π₁(C_{F_mod})`, which is not formalised either.
+This is the only remaining part of `Cor53i` (`cor53i_of_star`). -/
+def Cor53iLiftStar : Prop := (fStarFrob D).AutLift
+
+/-- **`Cor53iLift` from its `F^⊛` part** (the `F^⊚` part is `fCircFrob_autLift`). -/
+theorem cor53iLift_of_star (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (h : Cor53iLiftStar D) : Cor53iLift D :=
+  ⟨fCircFrob_autLift hEl hS hDGC hj, h⟩
+
+/-- **IUT I, Corollary 5.3 (i) for the models, from its `F^⊛`-lifting part** and the named
+classical inputs of `piCKu_aut_eq_conj`. -/
+theorem cor53i_of_star (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (h : Cor53iLiftStar D) : Cor53i D :=
+  cor53i_of_lift (cor53iLift_of_star hEl hS hDGC hj h)
+
 /-- `F ↦ D` is bijective on isomorphism classes between two Frobenioids isomorphic to a model
 with `AutRigid` and `AutLift`. -/
 theorem FrobCat.IsoClass.toD_bijective_of_model {X Y M : FrobCat} (a : X.Iso M) (b : Y.Iso M)
@@ -340,11 +392,16 @@ theorem FrobCat.IsoClass.toD_bijective_of_model {X Y M : FrobCat} (a : X.Iso M) 
 
 /-- **IUT I, Corollary 5.3 (i), for the global parts of NF-bridges**: the map from isomorphisms
 `(‡F^⊚ ⇢ ‡F^⊛) ≅ (‡F^⊚' ⇢ ‡F^⊛')` to compatible pairs of isomorphisms `‡D^⊚ ≅ ‡D^⊚'`,
-`‡D^⊛ ≅ ‡D^⊛'` is bijective, from `Cor53iLift D` (the lifting half of Corollary 5.3 (i) for the
-models; the rigidity half is proved, `cor53i_of_lift`). -/
-theorem NFGlobal.Iso.toD_bijective (hL : Cor53iLift D) (A B : NFGlobal D) :
+`‡D^⊛ ≅ ‡D^⊛'` is bijective, from `Cor53iLiftStar D` (the `F^⊛`-lifting part of Corollary 5.3 (i)
+for the models; the rest is proved, `cor53i_of_star`, from the named classical inputs of
+`piCKu_aut_eq_conj`). -/
+theorem NFGlobal.Iso.toD_bijective (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
+    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (hL : Cor53iLiftStar D)
+    (A B : NFGlobal D) :
     Function.Bijective (NFGlobal.Iso.toD : A.Iso B → _) := by
-  have h := cor53i_of_lift hL
+  have h := cor53i_of_star hEl hS hDGC hj hL
   obtain ⟨a⟩ := A.Fcirc.iso_model
   obtain ⟨a'⟩ := B.Fcirc.iso_model
   obtain ⟨b⟩ := A.Fstar.iso_model
@@ -483,16 +540,16 @@ theorem NFGlobal.starIso_unique {A B : NFGlobal D} {a : CatIsom A.Fcirc.X.D B.Fc
   exact hmk
 
 /-- **IUT I, Corollary 5.3 (i) with Example 5.1 (i), for the global parts of NF-bridges**: the map
-`Isom((‡F^⊚ ⇢ ‡F^⊛), (‡F^⊚' ⇢ ‡F^⊛')) → Isom(‡D^⊚, ‡D^⊚')` is bijective. Inputs: `Cor53iLift D`
+`Isom((‡F^⊚ ⇢ ‡F^⊛), (‡F^⊚' ⇢ ‡F^⊛')) → Isom(‡D^⊚, ‡D^⊚')` is bijective. Inputs: `Cor53iLiftStar D`
 (Corollary 5.3 (i) for the models, named IUT-internal debt) and `hEl`, `hS`, `hDGC`, `hj` (for
 the extension `exists_starIso`); the uniqueness of the extension (`starIso_unique`) needs none. -/
-theorem NFGlobal.Iso.toDcirc_bijective (hC : Cor53iLift D)
+theorem NFGlobal.Iso.toDcirc_bijective (hC : Cor53iLiftStar D)
     (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (A B : NFGlobal D) :
     Function.Bijective (fun x : A.Iso B => x.Fcirc.toD) := by
-  have hb := NFGlobal.Iso.toD_bijective hC A B
+  have hb := NFGlobal.Iso.toD_bijective hEl hS hDGC hj hC A B
   constructor
   · intro x y hxy
     refine hb.1 (Subtype.ext (Prod.ext hxy ?_))
