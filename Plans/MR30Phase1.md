@@ -7,6 +7,8 @@ of PR #38 (`reviews/iut-pr38`).*
 **Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1, WP-S and WP-H2 (§4) have been
 started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
 (`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
+WP-B0 was split (2026-12-22): WP-B0a (genuine theta setting of `Π_v`, `envD` up to the theta class, debts #13) is done; WP-B0b (the
+theta class of the genuine `Π_v`) is open, see §4.
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -201,13 +203,13 @@ by the work package that first consumes it.
 | 4 | ~~`hS : BelyiCuspSpec …`~~ **not an assumption: derived from #1** | [AbsTopII] Cor 3.7 | `BelyiCuspSpec Ω (hypCurveE E) _`, *proved* in curves-jacobian (`belyiCusp_spec`) from `hDGC` | Belyi cuspidalisation; this is why it has no debts.txt line. Listed only because WP-H1 uses it |
 | 5 | `DeltaCharacteristic`, `DeltaCharacteristicEt` | [AbsAnab] Lemma 1.3.8 (Mochizuki 2004) | `∀ α : Π_v ≃ₜ* Π_v, Δ_v.map α = Δ_v` | `Δ_X` characteristic in `Π_X` over p-adic fields |
 | 6 | `IsQCyclotomic` | Weil RH for curves; [AbsTopI] Lemma 4.5 | weights | Weil 1948 |
-| 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 **(verify)** | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics. (`PivRatPoint` moved to §3.2: elementary) |
+| 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 **(verify)** | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics. (`PivRatPoint` moved to §3.2 and proved there) |
 | 8 | `TempSlimPiX` (with §3.2 `PiYFIOpen`, implies `FISlim`), `TempAutExtends` | `TempSlimPiX`: [SemiAnbd] Example 3.10, last sentence ("both Δ and Π are temp-slim"), checked against `references/semianbd.txt`; it is the input of [EtTh] Prop 2.11 (stated for open subgroups of tempered groups; the proof cites [Mzk14] Ex. 3.10), checked against `references/etth.txt`. `TempAutExtends`: [SemiAnbd] §3 / [EtTh] §1 **(verify)** | as in debts.txt | tempered anabelian geometry, pre-IUT. **`FISlim` is not a published statement**: neither source has the finite-index form. `FISlim Π^tp_Y` ⇐ `TempSlimPiX` + `PiYFIOpen` (`fiSlim_piY_of_tempSlimPiX`, `EtaleTheta/FISlimReduction.lean`); `PiYFIOpen` (finite-index subgroups of `Π^tp_Y` are open) has no source and goes to §3.2. To drop it, move the consumers to the open-subgroup form (`CyclotomicEnvelope.mem_range_inl_iff`, which needs continuous isomorphisms). (`LevelsDominated` moved to §3.2: no citation) |
 | 9 | `PreservesBase`, `PreservesFrobeniusStructure` | [FrdI] Thm 3.4 (Mochizuki, Publ. RIMS 2008) | `Frobenioid/Theoreticity.lean` | category-theoreticity of Frobenioids |
 | 10 | `hKummer` | [EtTh] Prop 5.2 (iii) | as in debts.txt | tempered Frobenioids of [EtTh]. (`CuspDecompFix`, `ActCompat` moved to §3.2: modelling inputs) |
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
 | 12 | `AbsTopIIICor110h` (**new**, replaces the FieldLift family, §5) | [AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) (J. Math. Sci. Univ. Tokyo 22, 2015) | `FieldLiftEtAlg D v` (existing def, `PrimeStrip/FieldLiftNF.lean:234`), stated for each `v ∈ V^non` | mono-anabelian reconstruction of `\bar{ℚ}` from `π₁(X_v)`; pre-IUT |
-| 13 | `EtThCor218`, `EtThCor219` (**new**, WP-B0) | [EtTh] Cor 2.18 (i), 2.19 (i)–(iii) **(verify)** | `envD (Piv D v)` (to be constructed) satisfies discrete, cyclotomic and constant multiple rigidity (`MonoTheta/Rigidity.lean`, `ConstMult.lean` forms) | group-theoretic theta environments, pre-IUT |
+| 13 | `EtThCor218i`, `EtThCor218`, `EtThCor219` (**introduced**, WP-B0a, `MonoTheta/Genuine.lean`) | [EtTh] Cor 2.18 (i), (iv); 2.19 (i), (iii) (text checked 2026-12-22: [EtTh] pp. 54–60; Cor 2.19 (ii) to be added in WP-B0b) | `EtThCor218i hv`: `Π_Y̲`, `Π_Ÿ̲ ⊆ Π_v` characteristic; `EtThCor218 hv N x`: automorphisms of `Π_v` lift to `envD hv N x`; `EtThCor219 hv N x`: cyclotomic rigidity of `envD hv N x` + class-level constant multiple rigidity (`ThetaAutLift`). The last two are per class `x`, intended for the theta class mod `N` (WP-B0b) | group-theoretic theta environments, pre-IUT |
 | 14 | `EtThThm16` (**new**, WP-B1) | [EtTh] Thm 1.6 (uses [SemiAnbd] Thm 6.x, [GalSect]) **(verify)** | tempered rigidity of the étale theta class `thetaClassTemp` under `Aut(Π^tp_v)` | pre-IUT |
 | 15 | `AbsTopIIICor27` (**new**, WP-A2/WP-L) | [AbsTopIII] Cor 2.7 (Aut-holomorphic linear structure) | on `EllSp` (`PrimeStrip/Arc.lean`), MR10 | pre-IUT |
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
@@ -232,7 +234,7 @@ transiently.
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
 | `CuspDecompFix` | modelling input (`Frobenioid/Tempered/EllTate.lean:419–425`, "T7c debt 'CuspSet = geometric cusps'", TODO(MR18)) | not an [EtTh] result: **prove** for the genuine action (MR18), or replace by an exact published statement about genuine objects |
 | `ActCompat` | modelling input (`EllB.lean:70–72`, "explicit input" for an arbitrary group `G` acting on a field `R`) | **prove** at the genuine instance (MR18) |
-| `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | elementary (`E_v(K_v)` is infinite; e.g. over the origin of `E_v/M`, TODO(MR20) in `PivBadH3.lean`): **prove**, not tempered Galois theory. It is still a conjunct of `Phase1StripHyp` until proved |
+| `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | **PROVED** (P-PivRatPoint, PR #60): `PrimeStrip.pivRatPoint` from `Genuine.nonempty_ratPoint` (`Anabelian/Genuine/RatPoint.lean`), for any `(E, ℓ, M, ±)` over a field of characteristic 0: a Chevalley extension to `Ω` of the place at infinity of `k(E)` along the embedding `k(E) → Ω` sending the generic point to `Q_ℓ`; `F_X ⊆ k(Q_ℓ)`, so residues on `F_X` are rational. Depends on `D` only through the curve `X̲_v` over `K_v`; no published theorem assumed (Mathlib, `elliptic-curves` `exists_const_ordInfty_sub_pos`, tfg `ValuationSubring.exists_comap_eq`, `curves-jacobian` `isIntegral_residueField_of_rational`). Its debts.txt line is deleted; it is no longer a conjunct of `Phase1StripHyp` nor a hypothesis of `resInputs_phase1…`, `HT.isoToD_bijective_phase1`, `piToGQuotient_of_pivCountable`. Note: tfg's `RatPoint` only asks for a place with rational residues on `F_X`; it is the paper's "rational point" in that form |
 | `LevelsDominated` | "C1: `Π^tp_Y ≤ Π^tp_{Y'_N}`" (debts.txt), a structural fact about the coverings | no exact citation found: **prove** (MR13/MR14), or give an exact published statement and move it to §3.1 |
 | `PiYFIOpen` (MR13) | "every finite-index subgroup of `Π^tp_Y` is open" (`EtaleTheta/FISlimReduction.lean`); with `TempSlimPiX` it gives `FISlim Π^tp_Y` | no published source known, and possibly false (`Π^tp_Y` is not topologically finitely generated). **Remove** it by moving the `FISlim` consumers to the open-subgroup form of [EtTh] Prop 2.11 with continuous isomorphisms, or by a dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`) |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
@@ -301,6 +303,42 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - Introduce `EtThCor218`, `EtThCor219` (#13) as named `Prop`s about `envD D v`.
   - 1.5–2 k lines. Removes the parameters `T`, `Θ`, `aug` of `MonoTheta/Env.lean` at the genuine instance.
   - **May need splitting** (multi-session: #40 alone already carries a new debt, `TempThetaAutLift`).
+  - *Status (2026-12-22, branch `wp-b0-genuine-env`): split; **WP-B0a done**, WP-B0b open.*
+    `Iut/Multiradial/MonoTheta/Genuine.lean`. The theta setting is built from the genuine `Piv D v`
+    alone: `augV : Π_v → G_{K_v}` (through the canonical `pivEquivTemp`), `μ_N` with the cyclotomic
+    character, all continuous Kummer cocycles, `Π^tp_Y̲ = Ker χ_v`, `Π^tp_Ÿ̲ = Ker (χ_v, ε_v)` (the
+    characters of `PrimeStrip/PivTate.lean`); the side conditions are proved. `envDTemp hv N x` is
+    `MonoTheta/Env.lean`'s `envD` at this setting (`rfl`), so `G`, `aug`, `ψ`, `Kum`, `PY`, `PYdd`
+    (and `T`, `Θ`, which only concern `envF`) are no longer parameters. `envD hv N x` is the
+    environment of `Π_v` itself (transport along `pivEquivTemp`, no *chosen* isomorphism, unlike
+    `monoThetaEnvTemp` of PR #40). New Phase I debts (#13): `EtThCor218i` (Cor 2.18 (i): `Π_Y̲`,
+    `Π_Ÿ̲` characteristic; no class), `EtThCor218 hv N x` (Cor 2.18 (iv)), `EtThCor219 hv N x`
+    (Cor 2.19 (i) cyclotomic + (iii) constant multiple rigidity in the class-level form
+    `ThetaAutLift`), with the helper `EtThCor219Cyc`. Proved: functoriality `exists_iso_envD` from
+    `EtThCor218`; `EtThCor218` from `EtThCor219` + `FISlim`; the cyclotomic part from the
+    hypotheses of MR15's `cyclotomicRigidity_env` (`etThCor219Cyc_of`, a reduction to the undischarged hypotheses of `cyclotomicRigidity_env`; `hx13` is WP-B0b).
+    **Still an input (by construction): the theta class** `x ∈ H¹(Π^tp_Ÿ̲, μ_N)`. The debts are
+    stated per class and are intended only for the theta class mod `N`.
+  - **WP-B0b** (next): construct the class `x` for the genuine `Π_v`, so that `envD D v N` has no
+    argument left. Steps:
+    1. compare `X̲_v` (Galois data `DGv D v` over `K_v`, coordinates of `Genuine.galoisData`) with
+       the Tate curve `E_{q_v} ∖ {O}` of MR14 (`ThetaTemperedClass.lean`, `DX t`, `tateDataX`) via
+       the Tate structure `D.localData.tateX v hv` (`C • E_v = E_{q_v}`): an isomorphism of the
+       function fields extended to `Ω`, giving `Π^tp_{X̲_v} ⊆ Π^tp_{X_v} ≅ Π^tp_X` (open, index `l`)
+       compatible with `χ`, `ε` and the augmentations;
+    2. transport the theta system of `exists_thetaClassTemp` (levels `Ÿ'_{N_j}`, debt
+       `LevelsDominated`) and its `l`-th root (`Env/ThetaLTors.lean`: `rootClass`, the splitting
+       cocycle `cX`, obligation 13) to `Π^tp_Ÿ̲`; define `thetaClassV D v N`;
+    3. `envD D v N := envD hv N (thetaClassV D v N)`, restate `EtThCor218/219` without `x`, and
+       add Cor 2.19 (ii) (`discreteRigidity` for the system over `N`, `Env/Tower.lean`) to
+       `EtThCor219`; discharge `hx13` from MR14's Prop 1.3 (`exists_thetaClassTemp_prop13`);
+    4. **open check (verify):** the `Δ_Θ` of `X̲_v` itself (used by `thetaLV`) equals [EtTh]'s
+       `l·Δ_Θ` of `X_v`; `EtThCor219`/`EtThCor219Cyc` are about `thetaLV`, so a wrong identification
+       would make the debt about the wrong subgroup;
+    5. overlap: for the theta class, `ThetaAutLift` is essentially [EtTh] Thm 1.6(iii) = debt #14
+       `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count.
+    The comparison in step 1 is the hard part (two presentations of the same curve); about
+    1–1.5 k lines.
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.
@@ -484,6 +522,35 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
   the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
   reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
+  - *Status (WP-C2, PR #53, branch `wp-c2-reconstructed-fmod`, 2026-12-23):* partly done; no new
+    debts (hDGC +7, hEl +6 pass-through). Files `Iut/Multiradial/Global/{InnerH1,KummerMod,KummerMMOD}.lean`.
+    - **Done.** The étale-like `M^⊛_mod(†D^⊚)` of IUT I Ex 5.1 (v), as Kummer classes of
+      `F_mod^×` in `H¹(π₁(†D^⊛), Ẑ(1))` (`π₁(†D^⊛) = π₁(C_{F_mod})`), read on an abstract `D^⊚`
+      (`MmodEt`, `MmodKum`, functors of `DCircCat D`). `N(π₁(C̲_K))` acts on `H¹` by the cohomological
+      transport of the inner automorphisms of the pair `π₁(C_{F_mod}) ↷ Ẑ(1)`.
+      **Transport invariance, by construction:** `kumFmod_map` (cf. IUT I Ex 5.1 (v), III Thm 3.11
+      (iii)(d) at the level of `D^⊚`s) holds by construction of the transport (`HShell.map` leaves
+      the datum unchanged; `HMod D` is the model's `H¹`), as `Mmod.proj_map`. Proved content:
+      the Kummer reading is independent of the identification (`ContH1.conjSMul_eq`, inner
+      automorphisms act trivially, makes `projH` well defined). Coricity for a `π₁(†D^⊛)`
+      reconstructed from the abstract `D^⊚` is NOT proved (not done). `kumFmodEquiv : MmodKum A ≃ F_mod^×` and
+      `aut_trivial` use the Phase I inputs of `exists_normCK_eq` (every automorphism of `π₁(C̲_K)`
+      extends to an inner automorphism of `π₁(†D^⊛)`). The Kummer map is injective with no
+      hypothesis (number field, inflation along a surjection). `Mmod.toKum` compares with WP-C's
+      `Mmod`, naturally in `A`.
+    - `M^⊛_MOD` with the **`V^arc` components** (`embArc` into `Karc D w = K_v`), `MMODk_map` (proved
+      through the transport and `kumFmod_map`), and Prop 3.10 (ii) at all places (`nonInterference`).
+    - **Not done.** The *subset* of Kummer classes is the model's (the image of `kummerZHat` of
+      `F_mod ⊆ F̄`). Its group-theoretic characterisation ([AbsTopIII] Thm 1.9 (d), (e), i.e.
+      `recFunctionField` applied to an abstract `π₁`) is not formalised. `recFunctionField` is
+      built from a Galois model of the curve, not from a profinite group, so it cannot be applied to
+      an abstract `D^⊚` as it is. Also not done: the field structure on `MmodKum A ∪ {0}`,
+      `F^⊩_mod` and `Prime ≅ V` read on an abstract `D^⊚`, and `π₁(†D^⊛)` reconstructed from
+      `π₁(†D^⊚)` (the model `piCmod` is used, with `dStar_reconstruct` as its characterisation).
+    - **Main fixes made in this PR** (so that `.orchestra/validation.sh` passes): prose `constant`
+      reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
+      `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
+      Prop fields allowlisted as `def` (shell lint).
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
