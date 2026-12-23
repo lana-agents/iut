@@ -92,9 +92,8 @@ theorem concreteThetaDataExistence' {K : CompactlyBounded} {d : ℕ} {TK : ℝ}
     torsionDegreeBound_three' torsionDegreeBound_five'
     (legendreHeight _ K) (twoAdicBound _ K) (logCondGe _) (logCondLe _) with hCI
   intro x hx hxe ℓ hℓ h7 hP2 hP3 hP5 hsl
-  have hcore : OrbicurveDataSection.HasCoreUniversally (CI.curve x hx).F (CI.curve x hx).E := by
-    by_contra h
-    exact hxe ⟨hx, h⟩
+  have hj : ∀ c ∈ AffOrbicurve.excJ, (CI.curve x hx).E.j ≠ (c : (CI.curve x hx).F) :=
+    fun c hc h => hxe ⟨hx, c, hc, h⟩
   have hP2' : ∀ w (hw : w ∈ (CI.curve x hx).badAll), ¬ ℓ ∣ (CI.tate x hx).qOrder w hw := by
     intro w hw
     have := hP2 w ((CI.arith x hx).badAll_finite.mem_toFinset.mpr hw)
@@ -105,15 +104,15 @@ theorem concreteThetaDataExistence' {K : CompactlyBounded} {d : ℕ} {TK : ℝ}
     obtain ⟨w, hw, h⟩ := hP5
     exact ⟨w, (CI.arith x hx).badAll_finite.mem_toFinset.mp hw, h⟩
   let D := (CI.curve x hx).thetaData (CI.arith x hx) (CI.tate x hx) hℓ h7 (CI.modRep x hx ℓ hℓ)
-    (hsl hx hℓ) hP2' hP5' hcore
+    (hsl hx hℓ) hP2' hP5' hj
   refine ⟨D,
     towerArithmetic_of_towerLocalHyp (tripodProviders) x hℓ h7 (hsl hx hℓ) hP2' hP5'
-      hcore (towerLocalHyp _)
+      hj (towerLocalHyp _)
       torsionDegreeBound_three' torsionDegreeBound_five', rfl,
     CI.dmod_le x hx, ?_, CI.logDiff_eq x hx, CI.logCond_ge x hx ℓ hℓ h7,
     CI.logCond_le x hx ℓ hℓ h7⟩
   exact (CI.curve x hx).logQ_eq (CI.arith x hx) (CI.tate x hx) hℓ h7 (CI.modRep x hx ℓ hℓ)
-    (hsl hx hℓ) hP2' hP5' hcore
+    (hsl hx hℓ) hP2' hP5' hj
 
 open scoped Classical in
 /-- **The Corollary 3.12 variant implies ABC on the tripod**, with propositional inputs. -/

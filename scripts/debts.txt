@@ -26,9 +26,19 @@ PivCountable	55	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 TauLift	30	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
-hcore	28	MR1	HasCoreUniversally
 IsQCyclotomic	15	MR3	weights (Weil RH)
-IsThetaRootModel	4	MR1	[EtTh] Def 2.5 (weakened def)
+# MR1 (2026-12-21): `hcore` (HasCoreUniversally as a hypothesis of the existence of Θ-data,
+# 28 lines) is discharged: `orbicurveData`/`localThetaData`/`thetaData`/`thetaDataOf` take the
+# elementary condition `j(E) ∉ excJ` and derive the core condition from [CanLift] Prop 2.7
+# (`hasCoreUniversally_of_j`, via `OrbicurveCores.canLift27`, a theorem). (Four of the 28 lines
+# were unrelated local names `hcore` in HemiCoreRing/DStarCore/CurveFacts, renamed.)
+# MR1 (2026-12-21): `IsThetaRootModel` is now [EtTh] Def 2.5(i) + Def 2.1 in the record model
+# (type (1, l-tors) and M = graph line; `isThetaRootModel_iff_resid_ker` with the graph character),
+# no longer an alias of IsTypeOneZModPM. What is still missing is the form on the genuine
+# tempered pi_1 (graph quotient Pi^tp_X ->> Z, Delta_X ~ E[l]): MR13/MR14. The count rose from 4
+# to 8 by the definition's own module (docstring, iff theorem, bridge lemma) and the existence
+# proof `localThetaRoot`; no new consumer.
+IsThetaRootModel	8	MR13/MR14	[EtTh] Def 2.5 on the genuine tempered pi_1 (record-model def)
 # Wave 2 R8b (2026-12-15): the local Belyi input at K_v (Reconstruction/Cusp/BelyiSpecPadic.lean,
 # Thm19/DecompIsoPadic.lean) and the reduction of PFixedLift (PrimeStrip/PFixedField.lean). The
 # PFixedLift/TauLift lines there are conclusions of reductions (pFixedLift_of_fieldLift,
