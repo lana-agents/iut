@@ -109,7 +109,7 @@ lemma psiX_pb {X Y : Model Φ B divB} (φ : X ⟶ Y) (hφ : φ.deg = 1) (c : B.o
   rw [Model.mapUnit_pb_of_deg (autF h) (autF_hpre h β) (autF_hbe h β) φ hφ
     ((autF_map_deg h φ).trans hφ), autF_map_base h β φ, ← GrpOn.pb_comp', ← GrpOn.pb_comp']
   congr 1
-  exact Iso.hom_inv_id_assoc _ _
+  exact (eps h β X).hom_inv_id_assoc _
 
 /-- `ψ_X` does not depend on the divisor of `X`: compare `(A, α)`, `(A, α')` with `(A, γ)`,
 `γ ≥ α, α'`, through degree-`1` morphisms over the identity. -/
@@ -136,7 +136,7 @@ lemma psiX_congr (A : D) (α α' : Φ.obj A) :
 /-- **The automorphism `ψ_A` of the rational functions `B(A)`** induced by `h` through `β`:
 `ψ_A = (ε_X)^* ∘ F^birat` at `X = (A, 0)`. -/
 def psi (A : D) : B.obj A →+ B.obj A :=
-  AddMonoidHom.mk' (psiX h β ⟨A, 0⟩) psiX_add h β (⟨A, 0⟩ : Model Φ B divB)
+  AddMonoidHom.mk' (psiX h β ⟨A, 0⟩) (psiX_add h β (⟨A, 0⟩ : Model Φ B divB))
 
 lemma psi_apply (A : D) (c : B.obj A) : psi h β A c = psiX h β ⟨A, 0⟩ c := rfl
 

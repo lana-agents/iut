@@ -262,7 +262,7 @@ lemma exists_logv_near (t : InfinitePlace K → ℝ) {ε : ℝ} (hε : 0 < ε) :
     change ‖WithAbs.toAbs v.1 ((q v : ℚ) : K)‖ ∈ Set.Ioo (Real.exp (t v - ε)) (Real.exp (t v + ε))
     rw [WithAbs.norm_toAbs_eq]
     change v ((q v : ℚ) : K) ∈ _
-    rw [InfinitePlace.map_ratCast, Rat.norm_eq_abs,
+    rw [InfinitePlace.map_ratCast, ← Rat.norm_cast_real, Real.norm_eq_abs,
       abs_of_pos ((Real.exp_pos _).trans (hq v).1)]
     exact hq v
   obtain ⟨x, hx⟩ := (InfinitePlace.denseRange_algebraMap_pi K).exists_mem_open hU hne
