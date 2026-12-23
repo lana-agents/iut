@@ -498,6 +498,7 @@ import Iut.Multiradial.PrimeStrip.FRlfBlack
 import Iut.Multiradial.PrimeStrip.FibreIso
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
+import Iut.Multiradial.PrimeStrip.GalModelLift
 import Iut.Multiradial.PrimeStrip.GalModelRigid
 import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.IsoClass
