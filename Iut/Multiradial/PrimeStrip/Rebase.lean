@@ -44,14 +44,17 @@ preserved by equivalences; fibrewise surjectivity is transported through the inv
 theorem isFSM_functor_map {A B : D'} (f : A ⟶ B) (hf : IsFSM f) : IsFSM (E.functor.map f) := by
   haveI := hf.1
   refine ⟨E.functor.map_mono f, fun Z γ => ?_⟩
-  obtain ⟨Y, δB, δX, h⟩ := hf.2 (E.inverse.map γ ≫ E.unitInv.app B)
+  obtain ⟨u, hu⟩ : ∃ u : E.inverse.obj (E.functor.obj B) ⟶ B, u = E.unitInv.app B := ⟨_, rfl⟩
+  have hFu : E.functor.map u = E.counit.app (E.functor.obj B) := by
+    rw [hu]
+    exact (E.counit_app_functor B).symm
+  obtain ⟨Y, δB, δX, h⟩ := hf.2 (E.inverse.map γ ≫ u)
   refine ⟨E.functor.obj Y, E.functor.map δB, E.functor.map δX ≫ E.counit.app Z, ?_⟩
+  have key : E.functor.map (E.inverse.map γ) ≫ E.functor.map u = E.counit.app Z ≫ γ := by
+    rw [hFu]
+    exact E.counit.naturality γ
   have h' := congrArg E.functor.map h
   simp only [Functor.map_comp] at h'
-  have key : E.functor.map (E.inverse.map γ) ≫ E.functor.map (E.unitInv.app B) =
-      E.counit.app Z ≫ γ := by
-    rw [← E.counit_app_functor]
-    exact E.counit.naturality γ
   rw [h', key, Category.assoc]
 
 variable (Φ : DivMonoid.{0} D) (B : GrpOn.{0} D) (divB : DivHom B Φ.toGrpOn)
