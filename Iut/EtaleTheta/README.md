@@ -694,10 +694,11 @@ the MR15 plan.
   bi-theta isomorphisms).
 * `TempSlimPiY.lean` (shell #29, lead decision 2026-10-26): the consumers of Prop. 2.11(ii) for
   `Π^tp_Y` (`mem_range_inl_iff_piY`, `apply_mem_range_inl_iff_piY`) now take `FISlim Π^tp_Y`
-  (finite `μ`) instead of `VerticialTempSlim`; discharge path `TempSlim.centralizer_eq_bot_of_
-  denseRange` (tfg, MR13 D4) + `Π^tp_Y ↪ Π̂_Y` (M2-GEA) + slimness of `Π̂_Y` (MR2).
+  (finite `μ`) instead of `VerticialTempSlim`; discharge path (see ROADMAP row 29): `FISlim Π^tp_Y` ⇐
+  `TempSlimPiX` + `PiYFIOpen` (no published source, possibly false; `FISlimReduction.lean`), or a
+  dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`).
 * `FISlimReduction.lean` (MR13, 2026-12-23): `FISlim Π^tp_Y` ⇐ `TempSlimPiX` ([SemiAnbd] Ex. 3.10,
-  published) + `PiYFIOpen` (finite-index subgroups of `Π^tp_Y` are open; no published source)
+  published) + `PiYFIOpen` (finite-index subgroups of `Π^tp_Y` are open; no published source, possibly false)
   (`fiSlim_piY_of_tempSlimPiX`). Also `tempSlim_piY_of_tempSlimPiX`, which gives `TempSlim Π^tp_Y`, the
   hypothesis that [EtTh] Prop. 2.11 actually uses, and the generic `fiSlim_of_denseRange` and
   `fiSlim_of_residuallyFinite`.

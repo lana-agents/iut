@@ -44,10 +44,10 @@ Neither source states the finite-index form. This file proves everything between
   sentence; `X` = the Tate curve minus the origin, a hyperbolic curve over `K`, `[K : ℚ_p] < ∞`).
   The identification of `temperedPi1` (`tempered-fundamental-groups`) with André's `π₁^temp` is
   the one of that dependency (its Theorem A).
-* `TateObject.PiYFIOpen`: every finite-index subgroup of `Π^tp_Y` is open. **Not a published
-  statement** (we know no reference): it is the gap between [EtTh] Prop. 2.11 (open subgroups,
-  isomorphisms of *topological* groups) and the finite-index form chosen by the shell
-  (isomorphisms of abstract groups). The route `fiSlim_of_denseRange` avoids it but needs a dense
+* `TateObject.PiYFIOpen`: every finite-index subgroup of `Π^tp_Y` is open. **Debt (no published
+  source; possibly false: `Π^tp_Y` is neither compact nor topologically finitely generated)**: it
+  is the gap between [EtTh] Prop. 2.11 (open subgroups, isomorphisms of *topological* groups)
+  and the finite-index form chosen by the shell (isomorphisms of abstract groups). The route `fiSlim_of_denseRange` avoids it but needs a dense
   embedding of `Π^tp_Y` into a Hausdorff temp-slim group; the candidates (the profinite completion
   of `Π^tp_Y`, or the closure of `Π^tp_Y` in `Π̂_X`, which is the kernel of `Π̂_X → ℤ̂` and has
   infinite index) are not covered by a published slimness statement either: [SemiAnbd] Prop.
@@ -106,8 +106,9 @@ finite extension of `ℚ_p`); for `X` the Tate curve minus the origin. -/
 def TempSlimPiX : Prop :=
   TemperedFundamentalGroups.TempSlim (temperedPi1 O R A V hV)
 
-/-- **Debt (no published source): every finite-index subgroup of `Π^tp_Y` is open.** The gap
-between [EtTh] Prop. 2.11 (open subgroups) and the finite-index form of the shell. -/
+/-- **Debt (no published source; possibly false: `Π^tp_Y` is neither compact nor topologically
+finitely generated): every finite-index subgroup of `Π^tp_Y` is open.** The gap between [EtTh]
+Prop. 2.11 (open subgroups) and the finite-index form of the shell. -/
 def PiYFIOpen : Prop :=
   ∀ H : Subgroup (piY (A := A) T V hV), H.FiniteIndex →
     IsOpen (H : Set (piY (A := A) T V hV))
