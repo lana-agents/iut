@@ -36,12 +36,19 @@ about `x`: nothing. The results below hold for every `x`.
 ## Results
 
 * `mem_thetaMonoidV_iff` (from the generic `mem_thetaMonoid_iff`): `Ψ_env(envD hv N x)` is
-  `U · x^ℕ` modulo coboundaries, with `x` read on `Π_Ÿ̲ ⊆ Π_v` along `pivEquivTemp`. This is the
-  sense in which "`θ_env` is the class of the theta section" (IUT II Prop. 3.1(i), "follow
-  immediately from the definitions") holds here. It is a theorem about the model's datum (c), not
-  a reconstruction of the cyclotome from the abstract environment.
+  `U · x^ℕ` modulo coboundaries, with `x` read on `Π_Ÿ̲ ⊆ Π_v` along `pivEquivTemp`. This is a
+  finite-level form of the construction `θ_env`, `Ψ_env = M^×_TM · θ_env^ℕ` of IUT II Prop. 3.1(i)
+  (whose proof reads: "Assertions (i) and (ii) follow immediately from the definitions and the
+  references quoted in the statements of these assertions."). It is a theorem about the model's
+  datum (c), not a reconstruction of the cyclotome from the abstract environment.
 * `thetaMonoidV_eq_of_cohomologous`: unit multiples of the class give the same theta monoid (from
   `thetaMonoid_mul_kummer`).
+* `isCocycle_kummerCocycleK`, `continuous_kummerCocycleK`, `unitKummerV_le`: the unit Kummer
+  cocycles are continuous cocycles for the cyclotomic character `psiMu N` (generic `k`, from ckt's
+  `isMulCocycle₁_kummerFun`, `continuous_kummerFun`).
+* `map_conjCoc_thetaMonoidV`: conjugation by `a ∈ Π_v` maps `Ψ_env(envD hv N x)` onto the theta
+  monoid of the conjugated cocycle `a·x` (IUT II Prop. 3.1(i), "a natural conjugation action by
+  `Π_X(M^Θ_*)`"), from the generic `map_conjCoc_thetaMonoid`.
 
 ## Not done
 
@@ -101,6 +108,70 @@ lemma unitKummerGens_subset (O : ValuationSubring k) :
     unitKummerGens k Ω N O ⊆ constKummerGens k Ω N O := by
   rintro κ ⟨a, ha, α, h, rfl⟩
   exact ⟨a, ha.1, α, h, rfl⟩
+
+/-- **The Kummer cocycles are cocycles** for the cyclotomic character `psiMu N` (from ckt's
+`isMulCocycle₁_kummerFun`). -/
+lemma isCocycle_kummerCocycleK [NeZero N] (a : kˣ) (α : (kbar k Ω)ˣ)
+    (h : α ^ N = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a) :
+    IsCocycle (psiMu N) (kummerCocycleK N a α h) := by
+  intro σ τ
+  change muEquiv N (kummerFun α (smul_pow_of_pow_eq h) (σ * τ)) =
+    muEquiv N (kummerFun α (smul_pow_of_pow_eq h) σ) *
+      psiMu N σ (muEquiv N (kummerFun α (smul_pow_of_pow_eq h) τ))
+  rw [isMulCocycle₁_kummerFun α _ σ τ, map_mul, psiMu_muEquiv]
+  exact mul_comm _ _
+
+/-- **The Kummer cocycles are continuous** (ckt's `continuous_kummerFun`; `μ_N` is discrete). -/
+lemma continuous_kummerCocycleK (a : kˣ) (α : (kbar k Ω)ˣ)
+    (h : α ^ N = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a) :
+    Continuous (kummerCocycleK N a α h) :=
+  (continuous_of_discreteTopology (f := muMap N (kbar k Ω) Ω)).comp
+    (continuous_kummerFun α (smul_pow_of_pow_eq h))
+
+/-- The unit Kummer cocycles generate a subgroup of the continuous cocycles `contCocycles`. -/
+lemma closure_unitKummerGens_le [NeZero N] (O : ValuationSubring k) :
+    Subgroup.closure (unitKummerGens k Ω N O) ≤ contCocycles (psiMu N) :=
+  (Subgroup.closure_le _).2 (by
+    rintro κ ⟨a, -, α, h, rfl⟩
+    exact ⟨isCocycle_kummerCocycleK N a α h, continuous_kummerCocycleK N a α h⟩)
+
+/-- `(α^{n/m})^m = a` if `α^n = a` and `m ∣ n`. -/
+lemma pow_div_pow_eq {m n : ℕ} (hmn : m ∣ n) {a : kˣ} {α : (kbar k Ω)ˣ}
+    (h : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a) :
+    (α ^ (n / m)) ^ m = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a := by
+  rw [← pow_mul, Nat.div_mul_cancel hmn, h]
+
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of `G_k` on `k̄^×` and on `μ_n(k̄)` are found slowly
+/-- **Kummer cocycles are compatible with the reductions** `μ_n ↠ μ_m`, `ζ ↦ ζ^{n/m}`: the
+reduction of the Kummer cocycle of the `n`-th root `α` of `a` is the Kummer cocycle of the `m`-th
+root `α^{n/m}` of `a`. -/
+lemma transition_kummerCocycleK {m n : ℕ} (hmn : m ∣ n) (a : kˣ) (α : (kbar k Ω)ˣ)
+    (h : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a) :
+    MonoidHom.compLeft (Mu.transition hmn) (Gk k Ω) (kummerCocycleK n a α h) =
+      kummerCocycleK m a (α ^ (n / m)) (pow_div_pow_eq hmn h) := by
+  funext σ
+  change Mu.transition hmn (muMap n (kbar k Ω) Ω (kummerFun α (smul_pow_of_pow_eq h) σ)) =
+    muMap m (kbar k Ω) Ω (kummerFun (α ^ (n / m)) (smul_pow_of_pow_eq (pow_div_pow_eq hmn h)) σ)
+  rw [← muMap_transition]
+  congr 1
+  apply Mu.ext
+  simp [smul_pow', div_pow]
+
+/-- The reductions `μ_n ↠ μ_m` map the unit Kummer cocycles at level `n` into those at level `m`
+(on the generated subgroups). -/
+lemma transition_mem_closure_unitKummerGens {m n : ℕ} (hmn : m ∣ n) (O : ValuationSubring k)
+    {κ : Gk k Ω → Mu n Ω} (hκ : κ ∈ Subgroup.closure (unitKummerGens k Ω n O)) :
+    MonoidHom.compLeft (Mu.transition hmn) (Gk k Ω) κ ∈
+      Subgroup.closure (unitKummerGens k Ω m O) := by
+  have hle : (Subgroup.closure (unitKummerGens k Ω n O)).map
+      (MonoidHom.compLeft (Mu.transition hmn) (Gk k Ω)) ≤
+        Subgroup.closure (unitKummerGens k Ω m O) := by
+    rw [MonoidHom.map_closure]
+    refine Subgroup.closure_mono ?_
+    rintro _ ⟨_, ⟨a, ha, α, h, rfl⟩, rfl⟩
+    exact ⟨a, ha, α ^ (n / m), pow_div_pow_eq hmn h, transition_kummerCocycleK hmn a α h⟩
+  exact hle ⟨κ, hκ, rfl⟩
 
 end Generic
 
@@ -180,6 +251,52 @@ theorem thetaMonoidV_eq_of_cohomologous {x x' : ContH1 (piYddTemp hv) (Mu N (OmV
   unfold thetaMonoidV
   rw [e]
   exact thetaMonoid_mul_kummer (unitKummerV D v N) hη hκ hκU
+
+/-- `Π_Ÿ̲` is normal in the genuine `Π_v` (the preimage of the kernel of `(χ_v, ε_v)`). -/
+instance piYddV_normal : (piYddV hv).Normal :=
+  Subgroup.Normal.comap (MonoidHom.normal_ker _) _
+
+/-- The unit Kummer cocycles of `K_v` are continuous cocycles (`closure_unitKummerGens_le`). -/
+lemma unitKummerV_le : unitKummerV D v N ≤ contCocycles (psiMu N) :=
+  closure_unitKummerGens_le N _
+
+/-- **The conjugation action of `Π_v` on the theta monoid of `envD hv N x`** (IUT II
+Prop. 3.1(i): the theta monoids are "equipped with a natural conjugation action by `Π_X`"):
+conjugating `Ψ_env(envD hv N x)` by `a ∈ Π_v` (`conjCoc`, `(a·f)(g) = a·f(a⁻¹ga)`) gives the theta
+monoid of the conjugated theta cocycle `a·x`. This is the generic `map_conjCoc_thetaMonoid`; the
+input it needs at `envD` is that the generators of `unitKummerV` are cocycles
+(`unitKummerV_le`). The class `x` is still an input (see the module docstring). -/
+theorem map_conjCoc_thetaMonoidV (x : ContH1 (piYddTemp hv) (Mu N (OmV D v)))
+    (a : (Piv D v).carrier) :
+    (thetaMonoidV hv N x).map (conjCoc (augV hv) (psiMu N) (piYddV hv) a) =
+      thetaMonoid (augV hv) (psiMu N) (piYddV_le hv) (unitKummerV D v N)
+        (thetaSubgroups (augV hv) (psiMu N) (piYddV_le hv) (isCocycle_conjCoc a
+          (isCocycle_pullEtaT (augTemp D v) (psiMu N) (isCocycle_repV hv N x)
+            (pivEquivTemp D v hv)))) :=
+  map_conjCoc_thetaMonoid (unitKummerV D v N) (fun _ hκ => (unitKummerV_le N hκ).1) a
+    (isCocycle_pullEtaT (augTemp D v) (psiMu N) (isCocycle_repV hv N x) (pivEquivTemp D v hv))
+
+/-- **The reductions `μ_n ↠ μ_m` map theta monoids to theta monoids** (`m ∣ n`; a transition map
+of the system over `N` of IUT II Prop. 3.1(i)): if the class `x'` at level `m` is the reduction of
+the class `x` at level `n`, in the cocycle form `hx` (the reduction of the pulled-back
+representative of `x` is cohomologous to that of `x'`), then `ζ ↦ ζ^{n/m}` maps
+`Ψ_env(envD hv n x)` into `Ψ_env(envD hv m x')`. From the generic
+`map_thetaMonoid_le_of_cohomologous`, `transition_psiMu` and `transition_kummerCocycleK`. The
+classes `x`, `x'` and their compatibility `hx` are inputs (the compatible system of genuine theta
+classes is WP-B0b); the limit over `N` is not formed. -/
+theorem map_transition_thetaMonoidV {m n : ℕ} [NeZero m] [NeZero n] (hmn : m ∣ n)
+    (x : ContH1 (piYddTemp hv) (Mu n (OmV D v))) (x' : ContH1 (piYddTemp hv) (Mu m (OmV D v)))
+    (hx : Cohomologous (actDD (augV hv) (psiMu m) (piYddV hv))
+      (fun g => Mu.transition hmn (pullEtaT (pivEquivTemp D v hv) (repCocycle x) g))
+      (pullEtaT (pivEquivTemp D v hv) (repCocycle x'))) :
+    (thetaMonoidV hv n x).map (MonoidHom.compLeft (Mu.transition hmn) (piYddV hv)) ≤
+      thetaMonoidV hv m x' :=
+  map_thetaMonoid_le_of_cohomologous (Mu.transition hmn) (fun σ ζ => transition_psiMu hmn σ ζ)
+    (unitKummerV D v n) (unitKummerV D v m)
+    (fun _ hκ => transition_mem_closure_unitKummerGens hmn _ hκ)
+    (isCocycle_pullEtaT (augTemp D v) (psiMu n) (isCocycle_repV hv n x) (pivEquivTemp D v hv))
+    (isCocycle_pullEtaT (augTemp D v) (psiMu m) (isCocycle_repV hv m x') (pivEquivTemp D v hv))
+    hx
 
 end Monoid
 

@@ -295,4 +295,47 @@ theorem map_conjCoc_thetaMonoid (U : Subgroup (G → μ)) (hU : ∀ κ ∈ U, Is
 
 end Conj
 
+/-! ### Change of coefficients (towards the system over `N` of IUT II, Prop. 3.1(i)) -/
+
+section Coeff
+
+variable {μ' : Type u} [CommGroup μ'] {ψ' : G →* MulAut μ'}
+
+/-- **Theta monoids are compatible with a change of coefficients** `r : μ → μ'` (in applications
+the reduction `μ_{N'} ↠ μ_N`, `N ∣ N'`): if `r` is compatible with the actions, maps the unit
+cocycles `U` into `U'`, and maps the theta cocycle `η` to `η'`, then `r ∘ -` maps
+`Ψ_env(η) = U · η^ℕ` into `Ψ_env(η') = U' · η'^ℕ`. This is only the transition map of a system;
+the limit over `N` is not formed here. -/
+theorem map_thetaMonoid_le (r : μ →* μ') (hr : ∀ g m, r (ψ g m) = ψ' g (r m))
+    (U : Subgroup (G → μ)) (U' : Subgroup (G → μ')) (hU : ∀ κ ∈ U, MonoidHom.compLeft r G κ ∈ U')
+    {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) {η' : PYdd → μ'}
+    (hη' : IsCocycle (actDD aug ψ' PYdd) η') (hrη : ∀ g, r (η g) = η' g) :
+    (thetaMonoid aug ψ hle U (thetaSubgroups aug ψ hle hη)).map (MonoidHom.compLeft r PYdd) ≤
+      thetaMonoid aug ψ' hle U' (thetaSubgroups aug ψ' hle hη') := by
+  rintro _ ⟨f, hf, rfl⟩
+  obtain ⟨κ, hκ, n, ζ, rfl⟩ := (mem_thetaMonoid_iff U hη f).1 hf
+  refine (mem_thetaMonoid_iff U' hη' _).2 ⟨MonoidHom.compLeft r G κ, hU κ hκ, n, r ζ, ?_⟩
+  funext g
+  change r (κ (aug (g : PX)) * η g ^ n * (ζ * (ψ (aug (g : PX)) ζ)⁻¹)) =
+    r (κ (aug (g : PX))) * η' g ^ n * (r ζ * (ψ' (aug (g : PX)) (r ζ))⁻¹)
+  rw [map_mul, map_mul, map_pow, map_mul, map_inv, hr, hrη]
+
+/-- **`map_thetaMonoid_le` up to coboundaries**: it suffices that `r ∘ η` is cohomologous to `η'`
+(the cocycle form of "the class of `η'` is the image of the class of `η`"). -/
+theorem map_thetaMonoid_le_of_cohomologous (r : μ →* μ') (hr : ∀ g m, r (ψ g m) = ψ' g (r m))
+    (U : Subgroup (G → μ)) (U' : Subgroup (G → μ')) (hU : ∀ κ ∈ U, MonoidHom.compLeft r G κ ∈ U')
+    {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) {η' : PYdd → μ'}
+    (hη' : IsCocycle (actDD aug ψ' PYdd) η')
+    (hc : Cohomologous (actDD aug ψ' PYdd) (fun g => r (η g)) η') :
+    (thetaMonoid aug ψ hle U (thetaSubgroups aug ψ hle hη)).map (MonoidHom.compLeft r PYdd) ≤
+      thetaMonoid aug ψ' hle U' (thetaSubgroups aug ψ' hle hη') := by
+  have hrη : IsCocycle (actDD aug ψ' PYdd) (fun g => r (η g)) := fun g h => by
+    change r (η (g * h)) = r (η g) * ψ' (aug (g : PX)) (r (η h))
+    rw [hη g h, map_mul, ← hr]
+    rfl
+  rw [← (thetaSubgroups_eq_iff aug ψ' hle hrη hη').2 hc]
+  exact map_thetaMonoid_le r hr U U' hU hη hrη fun _ => rfl
+
+end Coeff
+
 end Iut.EtaleTheta.Env
