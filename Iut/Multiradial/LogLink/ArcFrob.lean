@@ -137,7 +137,8 @@ theorem ellEquiv_logArcKappa (S : EllSp) (T : S.Iso ellModel) (p : S.X) (A : fAr
 
 /-- **The `Gal(ℂ/ℝ)`-ambiguity of `κ_log` from the chosen `T`** (not the indeterminacy of IUT III,
 Proposition 1.2 (vii)): read through any isomorphism `ψ : S ≅ E_Λ`, the Kummer structure of
-`log(†F_v)` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate, uniformly on `O^▷(A)`. -/
+`log(†F_v)` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate, uniformly on
+`O^▷(A)`. -/
 theorem logArcKappa_indet (S : EllSp) (T : S.Iso ellModel) {L : PeriodPair}
     {ψ : S.X ≃ₜ Ell.punct L} (hψ : IsIso S.A (Ell.ellStr L) ψ) (p : S.X) (A : fArcModel.F.C)
     (hA : IsIsotropic fArcModel.F.P A) :

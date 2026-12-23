@@ -213,8 +213,8 @@ theorem logLink_prop12_vii_kummer (P : FStrip D) (v : Varc D) {L L' : PeriodPair
 
 /-- **The Kummer structure of `log(†F)_v`, `v ∈ V^arc`, up to `Gal(ℂ/ℝ)`** (IUT III,
 Definition 1.1 (ii)); the ambiguity comes from the chosen `T`, not from Proposition 1.2 (vii):
-read through any isomorphism `ψ` of `†D_v = ((logLink P).arc v).X.S` with a once-punctured torus, the Kummer structure of the
-constituent `log(†F)_v` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate. -/
+read through any isomorphism `ψ` of `†D_v = ((logLink P).arc v).X.S` with a once-punctured
+torus, the Kummer structure of the constituent `log(†F)_v` is the identification `O^▷(C_v) ≅ O^▷_ℂ` or its complex conjugate. -/
 theorem logLink_arc_kummerRead (P : FStrip D) (v : Varc D) {L : PeriodPair}
     {ψ : ((logLink P).arc v).X.S.X ≃ₜ Ell.punct L}
     (hψ : AutHol.IsIso ((logLink P).arc v).X.S.A (Ell.ellStr L) ψ)
