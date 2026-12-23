@@ -66,9 +66,9 @@ Part by part:
 
 `Phase1StripHyp D` bundles classical inputs that are already named debts of `scripts/debts.txt`:
 `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivCountable` (countability in [SemiAnbd]
-Prop 3.2), `PivGalSurj` (tempered Galois theory, [André]) and `PivRatPoint` (a place over a
-rational point; elementary, to be proved, see `Plans/MR30Phase1.md` §3.2). It has a line of its
-own in `scripts/debts.txt`.
+Prop 3.2) and `PivGalSurj` (tempered Galois theory, [André]). It has a line of its own in
+`scripts/debts.txt`. (The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`,
+is proved: `PrimeStrip.pivRatPoint`, see `Plans/MR30Phase1.md` §3.2.)
 -/
 
 noncomputable section
@@ -177,17 +177,17 @@ theorem thm311_ii_a_upperSemi_non (v : Vnon D) (m : ℕ) :
 variable (D) in
 /-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
 `scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
-`PivCountable` ([SemiAnbd] Prop 3.2), `PivGalSurj` (tempered Galois theory) and `PivRatPoint`. -/
+`PivCountable` ([SemiAnbd] Prop 3.2) and `PivGalSurj` (tempered Galois theory). -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
-    ∀ v : Vnon D, v ∈ D.VBad → PivCountable D v ∧ PivGalSurj D v ∧ PivRatPoint D v
+    ∀ v : Vnon D, v ∈ D.VBad → PivCountable D v ∧ PivGalSurj D v
 
 /-- The quotient `Π_v ↠ G_v` (debt H3) at every `v ∈ V^non`, from `Phase1StripHyp`. -/
 theorem Phase1StripHyp.piToGQuotient (h : Phase1StripHyp D) (v : Vnon D) :
     PiToGQuotient D v := by
   by_cases hv : v ∈ D.VBad
-  · obtain ⟨hc, hs, hr⟩ := h.2 v hv
-    exact piToGQuotient_of_pivCountable D v hv hc hs hr
+  · obtain ⟨hc, hs⟩ := h.2 v hv
+    exact piToGQuotient_of_pivCountable D v hv hc hs
   · exact piToGQuotient_of_not_mem_VBad D v hv
 
 /-- **Kummer theory of prime-strips** (IUT I, Corollary 5.3 (ii) over all of `V`; used in IUT III,

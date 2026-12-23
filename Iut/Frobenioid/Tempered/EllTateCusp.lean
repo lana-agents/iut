@@ -46,7 +46,7 @@ commensurably terminal"); for the tempered group cf. [SemiAnbd] Example 3.10's p
 decomposition groups of cusps in `Δ[□]_Σ` are commensurably terminal [cf. [Mzk3], Lemma
 1.3.7]") — the tempered `Π^tp_X` and tfg's fibre-functor presentation of it are not covered
 verbatim by either; (2) the origin splits completely in `Ÿ → X` over the base field (the fibre
-`±s^ℤ` of `Ÿ_∞ = 𝔾_m^an` over `U ∈ q^ℤ`, [EtTh] Prop 1.4(i)), so the stabilizer of a cusp of the
+`±s^ℤ` of `Ÿ_∞ = 𝔾_m^an` over `U ∈ q^ℤ`, cf. [EtTh] Prop 1.4 (i)), so the stabilizer of a cusp of the
 universal covering lies in `Π^tp_Ÿ`. Step (1) also needs tfg's `inertiaTempered` to be the
 genuine cuspidal inertia (nontrivial), which is not proved in tfg. **Possibly false as stated**
 at places `W` over the zero of `x − e` (tfg's `DoubleData` removes it from `X`, so it is a cusp
