@@ -19,7 +19,7 @@ PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
 PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	14	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
 TempAutLift	15	MR21	lifting of Aut(Pi_v) to F_v
-KummerLift	21	MR21	[AbsTopIII] Prop 3.2 (iv)
+KummerLift	19	MR21	[AbsTopIII] Prop 3.2 (iv)
 DeltaCharacteristic	45	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	55	MR18	countability in [SemiAnbd] Prop 3.2
@@ -233,3 +233,6 @@ AbsTopIIICor110h	21	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-L (MR30 Phase I, 2026-12-23): log-links built from the strip (PrimeStrip/Rebase.lean, LogLink/ArcFrob.lean,
+# LogLink/Local.lean). No new debt. KummerLift 21 -> 19: two docstring mentions in LogLink/Local.lean removed
+# (recounted with shell_lint.sh --debts).
