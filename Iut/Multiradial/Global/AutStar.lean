@@ -46,16 +46,24 @@ holds by construction. Here:
   cohomology of the abstract group `Aut(Π)` (all cocycles are continuous). The paper uses the
   profinite topology and the direct limit over open subgroups. The Kummer classes inject in both
   cases. The congruence topology on `Aut(Π)` is **not done**.
-* `sigmaOf a`: `a` and the chosen identifications `chosenId A`, `chosenId B`
-  (`Classical.choice` of `A.equiv_model`). It is determined up to an inner automorphism of `Π`.
-  The induced map on `H¹` does not depend on that choice, because it is the identity
-  (`transport_eq`).
+* `π₁(†D^⊚)` itself: represented by the profinite group `Π = π₁(C̲_K)` together with an
+  identification `A ≌ B(Π)⁰`. This is how IUT I, §0 (`references/iut1.txt` l.1854–1863) defines
+  `π₁(C⁰)`: a group with `C ≌ B(Π)⁰`, "up to inner automorphism", by [Mzk2]-type reconstruction.
+  Here the comparison of two identifications is `orbitEquivRecon_profinite` (proved), and the
+  ambiguity is an automorphism of `Π`, which acts trivially on `H¹(Aut(Π), Ẑ(1))`
+  (`transportIds_eq`). *Not done:* a construction of `Π` from the category `A` alone, without a
+  given identification (e.g. as the automorphism group of a fibre functor).
+* `sigmaOfIds eA eB a`: `a` (through a representative equivalence) and the identifications
+  `eA`, `eB`. It is determined up to an inner automorphism of `Π`. `sigmaOf a` is the instance at
+  the chosen identifications `chosenId A`, `chosenId B` (`Classical.choice` of `A.equiv_model`).
+  The induced map on `H¹` does not depend on these choices, because it is the identity for all of
+  them (`transportIds_eq`, `transport_eq`).
 * `autStarEquiv`, `prStar` (**model data through Phase I**): the comparison
   `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` by conjugation. Injectivity holds with no hypothesis
   (`π₁(C_{F_mod})` is slim, `autStarHom_injective`). Surjectivity is `Theater.exists_normCK_eq`,
   i.e. the named Phase I inputs `hEl` ([AbsTopI] Thm 1.7 (iii)), `hDGC` ([LocAn] Thm A), `hS`
-  (derived from `hDGC`, plan §3.1 row 4) and the condition `hj` on `D`. `prStar : Aut(Π) → Gal(F̄/F_mod)` is the
-  composite with `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It defines the action of `π₁(†D^⊛)` on
+  (derived from `hDGC`, plan §3.1 row 4) and the condition `hj` on `D`.
+  `prStar : Aut(Π) → Gal(F̄/F_mod)` is the composite with `π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`. It defines the action of `π₁(†D^⊛)` on
   `Ẑ(1) = lim μ_n(F̄)`.
 * **Not reconstructed (not done):** the cyclotome. The paper uses `μ^Θ_Ẑ(π₁(†D^⊚))` of [AbsTopIII]
   Thm 1.9 (b). Here the coefficients are the model `Ẑ(1)` of `F̄`, with the action through `prStar`
@@ -239,22 +247,53 @@ this file are read on `A` through it. Any other identification differs from it b
 of `π₁(C̲_K)` (`orbitEquivRecon_profinite`), which acts trivially on `H¹` (`transport_eq`). -/
 def chosenId (A : DCircCat D) : A.C ≌ dCircModel D := A.equiv_model.some
 
-/-- **The automorphism `σ_a` of `π₁(C̲_K)` induced by an isomorphism `a : A ⟶ B` of `D^⊚`s**:
-`chosenId B ∘ a ∘ (chosenId A)⁻¹` is a self-equivalence of `B(π₁(C̲_K))⁰`, hence isomorphic to
-`σ_*` for some continuous automorphism `σ` (`orbitEquivRecon_profinite`, [Mzk2] Prop 3.2,
-**proved**). `σ_a` is determined up to an inner automorphism (`conj_of_isoFunctor_iso`). Depends on
-`a` (through a representative equivalence) and on `chosenId A`, `chosenId B`. -/
-def sigmaOf {A B : DCircCat D} (a : A ⟶ B) : PiCK D ≃ₜ* PiCK D :=
+/-- **The automorphism of `π₁(C̲_K)` induced by an isomorphism `a : A ⟶ B` of `D^⊚`s, read
+through arbitrary identifications** `eA : A ≌ B(π₁(C̲_K))⁰`, `eB : B ≌ B(π₁(C̲_K))⁰`:
+`eB ∘ a ∘ eA⁻¹` is a self-equivalence of `B(π₁(C̲_K))⁰`, hence isomorphic to `σ_*` for some
+continuous automorphism `σ` (`orbitEquivRecon_profinite`, [Mzk2] Prop 3.2, **proved**). `σ` is
+determined up to an inner automorphism (`conj_of_isoFunctor_iso`). Depends on `a` (through a
+representative equivalence, `Quotient.out`), `eA` and `eB` only. This is the group-theoretic
+content of "`π₁(†D^⊚)`, up to inner automorphism" (IUT I, §0, `references/iut1.txt`
+l.1854–1863: "one can reconstruct [...] the topological group `Π`, up to inner automorphism,
+category-theoretically from [...] `B^temp(Π)⁰`"). -/
+def sigmaOfIds {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
+    (a : A ⟶ B) : PiCK D ≃ₜ* PiCK D :=
   (orbitEquivRecon_profinite (PiCK D) (PiCK D)
-    (((chosenId D A).symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans
-      (chosenId D B))).choose
+    ((eA.symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans eB)).choose
+
+lemma sigmaOfIds_spec {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
+    (a : A ⟶ B) :
+    Nonempty (((eA.symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans eB).functor ≅
+      OrbitObj.isoFunctor (sigmaOfIds eA eB a)) :=
+  (orbitEquivRecon_profinite (PiCK D) (PiCK D)
+    ((eA.symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans eB)).choose_spec
+
+/-- **The automorphism `σ_a` of `π₁(C̲_K)` induced by an isomorphism `a : A ⟶ B` of `D^⊚`s**,
+read through the chosen identifications: `sigmaOfIds (chosenId A) (chosenId B) a` (by
+definition). -/
+def sigmaOf {A B : DCircCat D} (a : A ⟶ B) : PiCK D ≃ₜ* PiCK D :=
+  sigmaOfIds (chosenId D A) (chosenId D B) a
 
 lemma sigmaOf_spec {A B : DCircCat D} (a : A ⟶ B) :
     Nonempty ((((chosenId D A).symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans
       (chosenId D B)).functor ≅ OrbitObj.isoFunctor (sigmaOf a)) :=
-  (orbitEquivRecon_profinite (PiCK D) (PiCK D)
-    (((chosenId D A).symm.trans (Quotient.out (s := equivSetoid A.C B.C) a)).trans
-      (chosenId D B))).choose_spec
+  sigmaOfIds_spec _ _ a
+
+/-- **The transport along `a : A ⟶ B`, read through arbitrary identifications `eA`, `eB`**: the
+map on `H¹(π₁(†D^⊛), Ẑ(1))` induced by the automorphism `(Aut(σ), σ·)` of the pair
+`π₁(†D^⊛) ↷ Ẑ(1)` for `σ = sigmaOfIds eA eB a` (`ContH1.conjSMul`; `Aut(σ)` is conjugation by
+`σ`, `autCongr_self`). -/
+def transportIds {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
+    (a : A ⟶ B) : HStar pr →* HStar pr :=
+  ContH1.conjSMul (AutStar.ofCont (sigmaOfIds eA eB a))
+
+/-- **The transport is the identity for every choice of identifications** (`ContH1.conjSMul_eq`).
+In particular the Kummer classes and `kumFmodStar` below do not depend on the identifications
+`A ≌ B(π₁(C̲_K))⁰` used to read them, i.e. on the choice of `π₁(†D^⊚)` within its class up to
+inner automorphism. -/
+theorem transportIds_eq {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
+    (a : A ⟶ B) (x : HStar pr) : transportIds pr eA eB a x = x :=
+  ContH1.conjSMul_eq _ x
 
 /-- **The transport `H¹(π₁(†D^⊛)(A), Ẑ(1)) → H¹(π₁(†D^⊛)(B), Ẑ(1))` along `a : A ⟶ B`**: the map
 induced by the automorphism of the pair `π₁(†D^⊛) ↷ Ẑ(1)` that extends `σ_a`. On
@@ -262,13 +301,13 @@ induced by the automorphism of the pair `π₁(†D^⊛) ↷ Ẑ(1)` that extend
 `Ẑ(1)` it is the action of `σ_a ∈ π₁(†D^⊛)`. On cocycles: `c ↦ (g ↦ σ_a • c(σ_a⁻¹ g σ_a))`
 (`ContH1.conjSMul`). -/
 def transport {A B : DCircCat D} (a : A ⟶ B) : HStar pr →* HStar pr :=
-  ContH1.conjSMul (AutStar.ofCont (sigmaOf a))
+  transportIds pr (chosenId D A) (chosenId D B) a
 
 /-- **The transport along every isomorphism of `D^⊚`s is the identity on `H¹(π₁(†D^⊛), Ẑ(1))`**:
 `σ_a` acts on the pair through an inner automorphism, and inner automorphisms act trivially on
 `H¹` (`ContH1.conjSMul_eq`, a cocycle computation). -/
 theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar pr) : transport pr a x = x :=
-  ContH1.conjSMul_eq _ x
+  transportIds_eq pr _ _ a x
 
 /-- **Coricity of the Kummer classes of `F_mod^×`** (IUT I, Example 5.1 (v); IUT III, Theorem 3.11
 (iii)(d), at the level of `D^⊚`s): the transport along every isomorphism `a : A ⟶ B` maps the

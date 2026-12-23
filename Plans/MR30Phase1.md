@@ -478,7 +478,37 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   Thm 3.11 (iii)(d) are theorems about the transport induced by an isomorphism of `D^⊚`s (today
   `kumFmod_map` holds by construction of `HShell.map`). Route: [AbsTopIII] Thm 1.9 / Cor 1.10 style
   group-theoretic reconstruction; Phase I inputs only from §3.1.
-  - *Status (PR open, branch `wp-c3-genuine-coricity`, 2026-12-23):* in progress.
+  - *Status (PR #59, branch `wp-c3-genuine-coricity`, 2026-12-23): partial.* Files
+    `Global/AutStar.lean`, `Global/KummerOpen.lean`.
+    **Done (proved):** `π₁(†D^⊛) := Aut(Π)`, the continuous automorphisms of `Π = π₁(C̲_K)`
+    (`AutStar`, group theory only); `Π` represents `π₁(†D^⊚)` with an identification
+    `A ≌ B(Π)⁰`, as in IUT I §0 (l.1854–1863, "up to inner automorphism"). The automorphism
+    `σ = sigmaOfIds eA eB a` of `Π` induced by `a : A ⟶ B` is computed from `a` and *arbitrary*
+    identifications `eA`, `eB` by `orbitEquivRecon_profinite` ([Mzk2] Prop 3.2, proved). The
+    transport on `H¹(Aut(Π), Ẑ(1))` is the map of cocycles induced by `(Aut(σ), σ·)`; it is the
+    identity for every choice (`transportIds_eq`, `transport_eq`, from `ContH1.conjSMul_eq`). That
+    `Aut(σ)` is conjugation by `σ ∈ Aut(Π)` holds **by definition** of `Aut` (`autCongr_self`),
+    so the extension of automorphisms of `π₁(†D^⊚)` to inner automorphisms of `π₁(†D^⊛)` is by
+    construction in this model of `π₁(†D^⊛)`, not an anabelian theorem. Kummer map
+    `F_mod^× ↪ H¹(Aut(Π), Ẑ(1))` injective for any action through `pr : Aut(Π) → Gal(F̄/F_mod)` with
+    open image (`kummerStar_injective`, via `kummerQ_injective_of_isOpen`: open image ⇒ finite
+    fixed field ⇒ number field ⇒ Kummer-faithful). Coricity of the Kummer reading
+    `kumFmodStar_transport` (IUT I Ex 5.1 (v); IUT III Thm 3.11 (iii)(d) at the level of `D^⊚`s),
+    generic in `pr`, no named hypothesis. Phase I instance `prStar` via
+    `Aut(Π) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})` (`autStarEquiv`; surjectivity is
+    `Theater.exists_normCK_eq`: `hEl`, `hDGC`, `hS` (derived), `hj`); `isOpen_range_prStar`;
+    `resStar_kummerMod` compares with WP-C2's classes. Debts: pass-through only (hDGC +15, hEl +14),
+    no new debt.
+    **Not done:** (1) `Π` from the category `A` alone, without a given identification (e.g. as
+    `Aut` of a fibre functor); (2) the full `π₁(C_{F_mod})`: `Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K))` is only
+    an open subgroup of it (needs `π₁(C_K)` from `π₁(C̲_K)`, then `piCmodAutEquiv`); (3) the
+    profinite (congruence) topology on `Aut(Π)` — the `H¹` here is that of the discrete group;
+    (4) the cyclotome `μ^Θ_Ẑ(π₁(†D^⊚))` ([AbsTopIII] Thm 1.9 (b)) — the coefficients are the model
+    `Ẑ(1)` of `F̄`, with the action through `prStar` (model data via Phase I); (5) the
+    group-theoretic characterisation of the *set* of Kummer classes ([AbsTopIII] Thm 1.9 (d), (e));
+    `MmodStar` is the image of the model Kummer map. WP-C2's `kumFmod_map` remains
+    by construction; this package adds the parallel reading `kumFmodStar` with a proved
+    transport invariance.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
