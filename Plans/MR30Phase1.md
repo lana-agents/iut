@@ -5,7 +5,8 @@ no `sorry`/`axiom`; one new debt alias `Phase1StripHyp`). Revised 2026-12-22 aft
 of PR #38 (`reviews/iut-pr38`).*
 
 **Status of the work packages (orchestra, 2026-12-21).** WP-A1, WP-A2, WP-H1 and WP-S (§4) have been
-started. WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
+started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with the deviation noted in §3.2/§4/§5
+(`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -123,6 +124,26 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
   pairs `(Prc(n,∘D⊢_T), n,∘D^⊚)`? If so, `Input` becomes `Procession … × DCircCat D` with the product
   groupoid (`DCircCat` is genuine, `Theater/Global.lean`), and the change is mechanical. **Owner: WP-C**,
   which must settle this question (and change `Input` in `Main.lean` if needed) before WP-RAW starts.
+
+  **Settled by WP-C (2026-12-22, PR #47): `Input` stays `Prc(n,∘D⊢_T)`; no change to `Main.lean`.**
+  - *The text* (IUT III pp. 153–155, read from the PDF): Thm 3.11 (i) says "`n,∘R^LGP` may be constructed
+    via an algorithm in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)` that is functorial with
+    respect to isomorphisms of processions". The data (c) are *written* as functions of the D-Hodge
+    theater, `M̄^⊛_MOD(n,∘HT^{D-Θ±ellNF})_j ⊆ I^ℚ(S±_{j+1};n,∘D⊢_{V_ℚ})`, through Prop 3.10 (i).
+  - *Why the procession is enough.*
+    - The text: (c) is a datum of the algorithm on `Prc(n,∘D⊢_T)`, and Thm 3.11 (i) places the whole
+      algorithm "in the procession of `D⊢`-prime-strips `Prc(n,∘D⊢_T)`". That text suffices; it
+      does not ask for `n,∘D^⊚` as a separate input. (The compatibilities `Mmod.proj_map` and
+      `MMOD_eq_MMOD` of `Global/Mod.lean`, `Global/NumberField.lean` hold *by construction*, since the
+      datum is the model's invariant set with trivial `N`-action. They are not evidence for the
+      coricity of `F_mod` and are not used in this argument.)
+    - The only dependence on `P` is the position of the field inside `∏_v I^ℚ(P_v)`. Read through
+      identifications `P_v ≌ B(G_v)⁰` (the contracted product of WP-A1), it is defined up to
+      `Aut(G_v)`. That indeterminacy is absorbed by (Ind2) (`Ism`), which is the sense in which
+      Mochizuki's algorithm runs "in `Prc`".
+  - *If a reviewer still wants `n,∘D^⊚` in the input:* `DCircCat D` is now a groupoid
+    (`Global/DCirc.lean`), so `Input := Procession … × DCircCat D` with Mathlib's `groupoidProd`, and
+    `coricProc n := (⟨…⟩, DCircCat.ofThetaData D)`. This is a 5-line change to `Main.lean`.
 - Is the coric region of (a) at `V^arc` the closed unit ball / disc of radius π (`Thm311LGP.arcUpperSemi`,
   `arcSurj`)?
 
@@ -204,7 +225,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed) |
-| `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems |
+| `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
 | `CuspDecompFix` | modelling input (`Frobenioid/Tempered/EllTate.lean:419–425`, "T7c debt 'CuspSet = geometric cusps'", TODO(MR18)) | not an [EtTh] result: **prove** for the genuine action (MR18), or replace by an exact published statement about genuine objects |
@@ -259,6 +280,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - Hypotheses `hEl`, `hDGC` (#1–#3, #11); `hS` is derived from `hDGC` (row 4), and `hj` is a condition on
     `D` (§3.2), not a theorem.
   - 1.5–2.5 k lines. Removes shell #9 for the D-part.
+  - *Status (PR #44, 2026-12-22):* `Theater/Pull.lean`, `Theater/DHT.lean`: `DHT D` with both bridges at
+    `V^non`, `DHT.Iso`, `ofThetaData`, `nonempty_iso`, cusp labels. Equivariance of the bridges:
+    `phiNF_equivariant` (with `hEl`, `hS`, `hDGC`, `hj`; an equality for some action, built as the
+    transport of `actStar`) and `phiEll_equivariant` (unconditional; an equality for the explicit
+    transport of `actEll` along the `E` of `isEll`, via `actEll_comp`, `phiEllT_comp`). Remaining: `V^arc`, the D-Θ^±-bridge, the gluing `†D_J`/`†D_T`
+    (Prop 6.7), chart independence and automorphism groups (Prop 6.6 (iii)); the F-part is WP-H2.
 - **WP-B0** ∥ *Genuine mono-theta environment of `Π_v`* at `v ∈ V^bad`. **Continues PR #40** (MR15 Layer B),
   do not start fresh.
   - PR #40 adds `EtaleTheta/Env/Genuine.lean`: `monoThetaEnv`, `monoThetaEnvTemp` and the debt
@@ -274,11 +301,42 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
   debts.txt line. Derive `ResInputs`, `vdashRes`, `PFixedLift` and `TauLift` from it plus #5, #7, #8
   (`TempAutExtends`). About 300 lines, mostly re-wiring existing reductions.
+  *Status (PR #42):* done with one deviation. `PFixedLift` (all `v`) and `TauLift` (`v ∉ V^bad`) follow from #12;
+  `TauLift` at `V^bad` is **not** a consequence of assumption #12 and `resInputs_phase1` takes it as an explicit
+  hypothesis (IUT I Ex 3.2 (vi)(f), IUT-internal), to be proved in WP-B1/WP-H2.
 
 ### Stage 2
 - **WP-A3** (after A1, A2) *Tensor packets and the raw output (a).* For a procession `P`, the `j`-th capsule
   gives `⊗_{t ≤ j} ⊕_v I(P_{j,t,v})`. The (Ind2)-action, the volume from `Concrete/LocalConstruct/Volume`
   `componentVol`, and the functor `Input D ⥤ Type`. 1–2 k lines.
+  - *Status (PR #50, branch `wp-a3-tensor-packets`, 2026-12-22): done at `V^non`, no hypotheses, no
+    debts.* Files `Iut/Multiradial/LogShell/{Packet,PadicLinear,KummerAction,TensorFrame,TensorPacket}.lean`.
+    - **Factors.** `capsuleShells D : Input D ⥤ Type`, `P ↦ ∏_{j,t,v} 𝓘(P_{j,t,v})` at all places
+      (WP-A1 at `V^non`, WP-A2 at `V^arc`; label permutations included).
+    - **(Ind2).** `Ind2At P`: independent copies of `Ism(P_{j,t,v})` (`IsmOn`) and `ℤ/2`, one for
+      every component. They are transported along isomorphisms, and the transport of log-shells is
+      equivariant (`capsuleShells_map_smul`). *By construction* at `V^non`: `IsmFull.map` / `ismOnMap`
+      is defined as conjugation by the transport of log-shells, so the equivariance is
+      `coe_ismOnMap_apply` + `Shell.map_symm_map`. The real inputs are `IsmOn.permCongr_mem` (WP-A1:
+      the conjugate stays in `Ism`) and, at `V^arc`, `arcLogShellFunctor_map_smul` (WP-A2).
+    - **Packets.** `tensorPacketFunctor D : Input D ⥤ Type`, `P ↦ ∏_{j,p} ⊗_{ℚ_p, t ≤ j} ⊕_{v ∣ p} K_v`,
+      read on `P` through the identifications `P_{j,t,v} ≌ B(G_v)⁰`. `Aut(G_v)` acts on `K_v`
+      through the Kummer identification `𝒪^×(G_v) ⊗ ℚ ≅ K_v` (`kvAct`). This action is `ℚ_p`-linear
+      because it preserves the log-shell (`PadicLinear.lean`); it is not induced by `Aut(K_v)` in
+      general.
+    - **Bijectivity.** `TensorPacket.modelEquiv` shows that reading through any identifications is a
+      bijection with the model packet.
+    - **Volumes.** `packetVol` is `componentVol` of the concrete packet `⊗_t K_{c t}`. It is
+      independent of the identifications (`packetVol_eq`, the invariance of IUT III Prop 3.9 (i) under
+      all of `Aut(G_v)`) and natural in isomorphisms of processions (`packetVol_map`).
+    - **The fixed `Ind2 D` of `Main.lean` cannot act naturally.** `IsmV` does not commute with
+      `Aut(G_v)`, and isomorphisms of processions permute the labels. WP-RAW must adapt `RawOutput`
+      to the input-dependent `Ind2At P` (module docstring of `Packet.lean`).
+    - **Not done.**
+      - The action of `Ism(P_{j,t,v})` on the packets: `IsmOn` lives in `k∼ = ℚ ⊗ O^{×μ}`, so it needs
+        the comparison `monoShell' ≅ monoLogShell` left open by WP-A1.
+      - Archimedean packets.
+      - The weighted sum over the summands `c` (`processionVol`).
 - **WP-H2** (after H1, S) *Θ^{±ell}NF-Hodge theater with F-strips.* `HT D` over `DHT D`; Kummer through
   `kummerLift`; Cor 5.6 (i) from `ThetaHT.isoToD_bijective`; prove `Cor53iv` (§3.2) with #9, #10 (and with
   `CuspDecompFix`, `ActCompat` *proved*, §3.2). Prove that the procession of the HT's `D⊢`-strips is
@@ -291,6 +349,33 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
   (`Reconstruction/Thm19`), `F^⊩_mod`, `Prime ≅ V`; Prop 3.7; Prop 3.10 transported from `LogLink/Global.lean`.
   1.5–2 k.
+  - **Status (WP-C, PR #47, branch `wp-c-global-data`):** partly done (without WP-H1). The
+  deliverables "via `recFunctionField`", `F^⊩_mod` and `Prime ≅ V` on an abstract `D^⊚` are **open**;
+  they are the follow-up package **WP-C2** (§4). Files in
+    `Iut/Multiradial/Global/`:
+    - `DCirc.lean`: the groupoid of `D^⊚`s.
+    - `Contracted.lean`: `HShell`, a contracted product over a group `N` acting through `N →* Aut(G)`.
+    - `Mod.lean`: `M^⊛_mod(†D^⊚)` (IUT I Ex 5.1 (i), (iii)) as a functor `DCircCat D ⥤ Type`. It is
+      the `π₁(C_{F_mod})`-invariants of `F̄^×`, read through `†D^⊚ ≌ B(π₁(C̲_K))⁰` over
+      `N(π₁(C̲_K))`. `Mmod.proj_map` holds by construction (model invariant set, trivial `N`-action); it is not a
+      proof of the coricity of IUT I Ex 5.1 (v) / Thm 3.11 (iii)(d) for the reconstructed `F_mod`.
+      `≅ F_mod^×` holds under `hEl`, `hDGC`, `hS`, `hj`.
+    - `NumberField.lean`: `M^⊛_MOD(†D^⊚) ⊆ ∏_{V^non} K_v` (the same set for every `A`, by construction; not a proof
+      of Prop 3.10 (i)); Prop 3.10 (ii)
+      for it (transported from `LogLink/Global.lean`); Prop 3.7 (i) `F^⊛_mod ≌ F^⊛_MOD` over `†D^⊛`.
+    - The `Input` question is answered in §1: no change.
+    - **Not done:**
+      - the reconstruction algorithms are not applied to an abstract `π₁` (transport of structure,
+        as in WP-A1);
+      - `F^⊩_mod`, `Prime ≅ V` and `F^⊛_MOD` are not yet read on an abstract `D^⊚` (the model versions
+        exist: `FRlfGlobal.ofGlobalFrobenioid`, `FRlfGlobal.prime`, `TorsorFrob`);
+      - the `V^arc` components of `M_MOD`;
+      - the embedding of `M_MOD` into `∏ I^ℚ(P_v)`, which belongs to WP-A3/RAW.
+- **WP-C2** (same dependencies as WP-C) *Global data (c), reconstruction on an abstract `D^⊚`.* The
+  open part of WP-C: `M_mod`, `M_MOD` from an abstract `n,∘D^⊚` via `recFunctionField`
+  (`Reconstruction/Thm19`), `F^⊩_mod` and `Prime ≅ V` and `F^⊛_MOD` read on an abstract `D^⊚`, and
+  the actual coricity of `F_mod^×` (IUT I Ex 5.1 (v), III Thm 3.11 (iii)(d), Prop 3.10 (i)) for the
+  reconstructed `F_mod`; also the `V^arc` components of `M_MOD`. 1–1.5 k. WP-RAW depends on WP-C2.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
@@ -302,7 +387,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
-- **WP-RAW** (after A3, B2, C) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
+- **WP-RAW** (after A3, B2, C, C2) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
   `run`, `alg`, `reg`. **`Pending` is deleted** and `thm311_i` holds for the real output. 0.5–1 k.
   **← From here the real 3.11 (i) is stated over genuine objects.**
 
@@ -333,7 +418,8 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
   `V^bad`); `FieldLiftEt` ⇔ `FieldLiftEtAlg`; `FieldLiftEtAlg` ⇐ (`AutPreservesNFPoints` + `LocalNFStageConj`,
   given `hDGCp`, `hj`, `DeltaCharacteristic(Et)`, `PivAutExtends` ⇐ `hDGCp` + `hj`); `LocalNFStageConj` ⇐
   `LocalConstKummer` (wave 9).
-- **Consumers.** `FieldLift…` ⇒ `PFixedLift` ⇒ `TauLift` ⇒ `ResInputs` ⇒ `vdashRes`, `FStrip.vdashClass`,
+- **Consumers.** `FieldLift…` ⇒ `PFixedLift` ⇒ `TauLift` (except at `V^bad`, where `TauLift` is NOT a consequence
+  of #12 but an IUT-internal input, IUT I Ex 3.2 (vi)(f), to be proved in WP-B1/WP-H2) ⇒ `ResInputs` ⇒ `vdashRes`, `FStrip.vdashClass`,
   `FStrip.rlfClass` (`F ↦ F^⊢`, `F ↦ F^⊩` on classes), `ThetaHT` / Cor 5.6. In the plan above, these feed
   **WP-H2** (the F-part of the Hodge theaters) and through it WP-L, WP-T and WP-Λ.
 - **Mathematical content.** All of it is the *local* [AbsTopIII] Thm 1.9 (e) / Cor 1.10 (h) for `π₁(X_v)`.
@@ -349,7 +435,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
 
 ## 6. What blocks the full statement now (precisely)
 
-1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C → WP-RAW.
+1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C, C2 → WP-RAW.
 2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K). The *types* of `kumRegion` etc. depend on
    WP-RAW's raw-output type. Writing them now would mean inventing an abstract interface (a new shell), so
    the skeleton does not do it.

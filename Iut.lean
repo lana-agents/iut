@@ -454,6 +454,10 @@ import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
+import Iut.Multiradial.Global.Contracted
+import Iut.Multiradial.Global.DCirc
+import Iut.Multiradial.Global.Mod
+import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.LogLink.Arc
 import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
@@ -463,7 +467,12 @@ import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
 import Iut.Multiradial.LogShell.Kummer
+import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch
+import Iut.Multiradial.LogShell.Packet
+import Iut.Multiradial.LogShell.PadicLinear
+import Iut.Multiradial.LogShell.TensorFrame
+import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
@@ -510,6 +519,7 @@ import Iut.Multiradial.PrimeStrip.MvStr
 import Iut.Multiradial.PrimeStrip.OrbitInner
 import Iut.Multiradial.PrimeStrip.OrbitIsoRecon
 import Iut.Multiradial.PrimeStrip.PFixedField
+import Iut.Multiradial.PrimeStrip.Phase1Switch
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivBadH3
@@ -535,12 +545,14 @@ import Iut.Multiradial.Theater.CuspConj
 import Iut.Multiradial.Theater.CuspGalConst
 import Iut.Multiradial.Theater.CuspPlaces
 import Iut.Multiradial.Theater.CuspSep
+import Iut.Multiradial.Theater.DHT
 import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.OuterHom
+import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
 import Iut.Multiradial.ThetaData

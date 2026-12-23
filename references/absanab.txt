@@ -1,0 +1,2520 @@
+             The Absolute Anabelian Geometry of
+                              Hyperbolic Curves
+
+                                  Shinichi Mochizuki
+
+Contents:
+§0. Notations and Conventions
+§1. Review of Anabelian Geometry
+    §1.1. The Anabelian Geometry of Number Fields
+    §1.2. The Anabelian Geometry of p-adic Local Fields
+    §1.3. The Anabelian Geometry of Hyperbolic Curves
+§2. Reconstruction of the Logarithmic Special Fiber
+Appendix: Terminology of Graph Theory
+
+                                       Introduction
+
+    Let XK be a hyperbolic curve (cf. §0 below) over a ﬁeld K of characteristic 0.
+Denote its algebraic fundamental group by ΠXK. Thus, we have a natural surjection
+
+                                        ΠXK ↠GK
+of ΠXK onto the absolute Galois group GK of K.
+    When K is a ﬁnite extension of Q or Qp, and one holds GK ﬁxed, then it is known
+(cf. [Tama1], [Mzk6]; Theorem 1.3.4 of the present manuscript) that one may recover
+the curve XK in a functorial fashion from ΠXK. This sort of result may be thought of
+as a “relative result” (i.e., over GK). Then the question naturally arises:
+
+    To what extent are the “absolute analogues” of this result valid — i.e., what
+    if one does not hold GK ﬁxed?
+
+If K is a number ﬁeld, then it is still possible to recover XK from ΠXK (cf. Corollary
+1.3.5), by applying the theorem of Neukirch-Uchida (cf. Theorem 1.1.3). On the other
+                                             1
+2                                       SHINICHI MOCHIZUKI
+
+hand, when K is a p-adic local ﬁeld (i.e., a ﬁnite extension of Qp), the analogue of the
+theorem of Neukirch-Uchida fails to hold, and indeed, it is the opinion of the author at
+the time of writing that it is unlikely (in the p-adic local case) that one can recover XK
+in general (i.e., in the fashion of Corollary 1.3.5) from ΠXK.
+     In the present manuscript, we begin by reviewing/surveying in §1 the anabelian
+geometry of number ﬁelds, p-adic local ﬁelds, and hyperbolic curves from the point of
+view of the goal of understanding to what extent the anabelian geometry of hyperbolic
+curves over p-adic local ﬁelds can be made “absolute”. Our main result (Theorem
+2.7), given in §2, states that when K is a p-adic local ﬁeld, (although we may be unable
+to recover XK itself) one may recover (in a functorial fashion) the special ﬁber of
+XK, together with its natural log structure, in an absolute fashion, i.e., solely from
+the isomorphism class of the proﬁnite group ΠXK.
+
+Acknowledgements: I would like to thank A. Tamagawa for the time that he so gen-
+erously shared with me in numerous stimulating discussions, and especially for the
+following: (i) informing me of the arguments used to prove Lemma 1.1.4 in §1.1; (ii) ex-
+plaining to me the utility of a theorem of Raynaud in the context of §2 (cf. Lemma 2.4).
+Also, I would like to thank F. Oort, as well as the referee, for various useful remarks.
+
+
+                         Section 0: Notations and Conventions
+
+Numbers:
+
+     We will denote by N the set of natural numbers, by which we mean the set of
+integers n ≥   0. A number ﬁeld is deﬁned to be a ﬁnite extension of the ﬁeld of rational
+numbers Q.
+
+Topological Groups:
+
+     Let G be a Hausdorﬀ        topological group, and H ⊆        G a closed subgroup. Let us write
+                                    def
+                           ZG(H)     = {g ∈   G | g · h = h · g, ∀    h ∈  H}
+
+for the centralizer of H in G;
+                                        def
+                              NG(H)     = {g ∈    G | g · H · g−1 = H}
+
+for the normalizer of H in G; and
+                                                
+                  def
+         CG(H)     = {g ∈   G | (g · H · g−1)       H has ﬁnite index in H, g · H · g−1}
+                               ABSOLUTE ANABELIAN GEOMETRY                                               3
+
+for the commensurator of H in G.              Note that: (i) ZG(H), NG(H) and CG(H) are
+subgroups of G; (ii) we have inclusions
+
+                                  H, ZG(H) ⊆       NG(H) ⊆     CG(H)
+
+and (iii) H is normal in NG(H).
+
+     Note that ZG(H), NG(H) are always closed in G, while CG(H) is not necessarily
+closed in G. Indeed, one may construct such an example as follows: Let
+
+                                                     
+                                                 def
+                                             M   =        Zp
+                                                      N
+
+endowed with the product topology (of the various copies of Zp equipped with their usual
+topology). Thus, M is a Hausdorﬀ             topological group. For n ∈        N, write F n(M) ⊆       M
+for the sub-topological group given by the product of the copies of Zp indexed by
+m ≥    n.   Write AutF (M) for the set of automorphisms of the topological group M
+that preserve the ﬁltration F ∗(M) on M.              If α ∈    AutF (M), then for every n ∈           N,
+α induces a continuous homomorphism αn : M/F n(M) →                      M/F n(M) which is clearly
+surjective, hence an isomorphism (since M/F n(M) is proﬁnite and topologically ﬁnitely
+generated — cf. [FJ], Proposition 15.3). It thus follows that α induces an isomorphism
+          ∼
+F n(M)   →   F n(M), hence that the inverse of α also lies in AutF (M). In particular, we
+conclude that AutF (M) is a group. Equip AutF (M) with the coarsest topology for which
+all of the homomorphisms AutF (M) →                Aut(M/F n(M)) (where Aut(M/F n(M)) ∼=
+GLn(Zp) is equipped with its usual topology) are continuous. Note that relative to
+this topology, AutF (M) forms a Hausdorﬀ              topological group. Now deﬁne G to be the
+semi-direct product of M with AutF (M) (so G is a Hausdorﬀ                   topological group), and
+H to be
+                                                     
+                                          pn · Zp ⊆        Zp = M
+                                     n∈N               N
+
+(so H ⊆    G is a closed subgroup). Then CG(H) is not closed in G. For instance, if one
+denotes by en ∈     N Zp the vector with a 1 in the n-th place and zeroes elsewhere, then
+the limit A∞    (where
+                                                  def
+                                        A∞(en)     = en + en+1
+                                                                               def
+for all n ∈N) of the automorphisms Am ∈            CG(H) (where Am(en)          = en+en+1 if n ≤       m,
+          def
+Am(en)    = en if n > m) is not contained in CG(H).
+
+Deﬁnition 0.1.
+
+     (i) Let G be a proﬁnite group. Then we shall say that G is slim if the centralizer
+ZG(H) of any open subgroup H ⊆             G in G is trivial.
+4                                   SHINICHI MOCHIZUKI
+
+     (ii) We shall say that a continuous homomorphism of proﬁnite groups G →               H is
+relatively slim if the centralizer in H of the image of every open subgroup of G is trivial.
+     (iii) We shall say that a closed subgroup H ⊆      G of a proﬁnite group G is commen-
+surably (respectively, normally) terminal if the commensurator CG(H) (respectively,
+normalizer NG(H)) is equal to H.
+
+Remark 0.1.1.       Thus, a proﬁnite group G is slim if and only if the identity morphism
+G →    G is relatively slim.   Moreover, if H ⊆      G is a closed subgroup such that the
+inclusion H →   G is relatively slim, then both H and G are slim.
+
+Remark 0.1.2.       It is a formal consequence of the deﬁnitions that:
+
+                    commensurably terminal =⇒          normally terminal
+
+and that (if H ⊆   G is a closed subgroup of a proﬁnite group G, then):
+
+   H ⊆G commensurably terminal, H slim             =⇒
+                                                  the inclusion H →G is relatively slim
+
+Remark 0.1.3.       It was pointed out to the author by F. Oort that a proﬁnite group is
+slim if and only if every open subgroup of G has trivial center. (Indeed, the necessity
+of this condition is clear. Its suﬃciency may be shown as follows: If H ⊆G is an open
+subgroup, then for any h ∈      ZG(H), let H′ ⊆      G by the (necessarily open) subgroup
+generated by H and h. Thus, h lies in the center of H′, which is trivial by assumption.)
+This property of a proﬁnite group — i.e., that every open subgroup be center-free —
+was investigated in detail in [Naka1](cf., e.g., Corollaries 1.3.3, 1.3.4).
+
+Curves:
+
+     Suppose that g ≥    0 is an integer. Then a family of curves of genus g
+
+                                            X →S
+
+is deﬁned to be a smooth, proper, geometrically connected morphism X →                 S whose
+geometric ﬁbers are curves of genus g.
+     Suppose that g, r ≥    0 are integers such that 2g −    2 + r > 0. We shall denote the
+moduli stack of r-pointed stable curves of genus g (where we assume the points to be
+unordered) by Mg,r (cf. [DM], [Knud] for an exposition of the theory of such curves;
+strictly speaking, [Knud] treats the ﬁnite ´etale covering of Mg,r determined by ordering
+                            ABSOLUTE ANABELIAN GEOMETRY                                       5
+
+the marked points). The open substack Mg,r ⊆         Mg,r of smooth curves will be referred
+to as the moduli stack of smooth r-pointed stable curves of genus g or, alternatively, as
+the moduli stack of hyperbolic curves of type (g, r).
+     A family of hyperbolic curves of type (g, r)
+
+                                           X →S
+
+is deﬁned to be a morphism which factors X →          Y →   S as the composite of an open
+immersion X →    Y onto the complement Y \D of a relative divisor D ⊆       Y which is ﬁnite
+´etale over S of relative degree r, and a family Y →     S of curves of genus g. One checks
+easily that, if S is normal, then the pair (Y, D) is unique up to canonical isomorphism.
+(Indeed, when S is the spectrum of a ﬁeld, this fact is well-known from the elementary
+theory of algebraic curves. Next, we consider an arbitrary connected normal S on which
+a prime l is invertible (which, by Zariski localization, we may assume without loss of
+generality). Denote by S′ →     S the ﬁnite ´etale covering parametrizing orderings of the
+marked points and trivializations of the l-torsion points of the Jacobian of Y . Note that
+S′ →  S is independent of the choice of (Y, D), since (by the normality of S), S′ may be
+constructed as the normalization of S in the function ﬁeld of S′ (which is independent
+of the choice of (Y, D) since the restriction of (Y, D) to the generic point of S has
+already been shown to be unique). Thus, the uniqueness of (Y, D) follows by considering
+the classifying morphism (associated to (Y, D)) from S′ to the ﬁnite ´etale covering of
+(Mg,r)Z[ 1l ] parametrizing orderings of the marked points and trivializations of the l-
+torsion points of the Jacobian [since this covering is well-known to be a scheme, for l
+suﬃciently large].) We shall refer to Y (respectively, D; D; D) as the compactiﬁcation
+(respectively, divisor at inﬁnity; divisor of cusps; divisor of marked points) of X. A
+family of hyperbolic curves X →     S is deﬁned to be a morphism X →          S such that the
+restriction of this morphism to each connected component of S is a family of hyperbolic
+curves of type (g, r) for some integers (g, r) as above.
+
+                    Section 1: Review of Anabelian Geometry
+
+
+§1.1. The Anabelian Geometry of Number Fields
+
+     In this §, we review well-known anabelian (and related) properties of the Galois
+groups of number ﬁelds and (mainly p-adic) local ﬁelds.
+
+     Let F be a number ﬁeld. Fix an algebraic closure F of F and denote the resulting
+absolute Galois group of F by GF . Let p be a (not necessarily nonarchimedean!) prime
+of F.   Write Gp ⊆     GF for the decomposition group (well-deﬁned up to conjugacy)
+6                                       SHINICHI MOCHIZUKI
+
+associated to p and Fp for the completion of F at p. Then we have the following result
+(cf. also Corollary 1.3.3 below for a generalization of the slimness of Gp, GF ):
+
+Theorem 1.1.1.           (Slimness and Commensurable Terminality) Suppose that p
+is nonarchimedean. Then:
+
+     (i) The closed subgroup Gp ⊆          GF is commensurably terminal.
+
+     (ii) The inclusion Gp →        GF is relatively slim. In particular, Gp, GF are slim.
+
+Proof.    Assertion (i) is a formal consequence of [NSW], Corollary 12.1.3. As for assertion
+(ii), the slimness of Gp follows from local class ﬁeld theory (cf., e.g., [Serre2]). (That is,
+if σ ∈  Gp commutes with an open subgroup H ⊆                 Gp, then σ induces the trivial action
+on the abelianization Hab. But, by local class ﬁeld theory, Hab may be identiﬁed with
+the proﬁnite completion of K×, where K is the ﬁnite extension of Fp determined by
+H. Thus, σ acts trivially on all suﬃciently large ﬁnite extensions K of Fp, so σ = 1,
+as desired.) Relative slimness thus follows formally from the slimness of Gp and (i) (cf.
+Remark 0.1.2). ⃝
+
+Theorem 1.1.2.             (Topologically Finitely Generated Closed Normal Sub-
+groups) Every topologically ﬁnitely generated closed normal subgroup of GF is trivial.
+
+Proof.    This follows from [FJ], Theorem 15.10. ⃝
+
+Theorem 1.1.3.           (The Neukirch-Uchida Theorem on the Anabelian Nature
+of Number Fields) Let F1, F2 be number ﬁelds.                       Let F 1 (respectively, F 2) be an
+algebraic closure of F1 (respectively, F2). Write Isom(F 2/F2, F 1/F1) for the set of ﬁeld
+                       ∼
+isomorphisms F 2      →   F 1 that map F2 onto F1. Then the natural map
+
+                   Isom(F 2/F2, F 1/F1) →        Isom(Gal(F 1/F1), Gal(F 2/F2))
+
+is bijective.
+
+Proof.    This is the content of [NSW], Theorem 12.2.1. ⃝
+
+Remark 1.1.3.1.           It is important to note, however, that the analogue of Theorem
+1.1.3 for ﬁnite extensions of Qp is false (cf. [NSW], p. 674). Nevertheless, by considering
+isomorphisms of Galois groups that preserve the higher ramiﬁcation ﬁltration, one may
+obtain a partial analogue of this theorem for p-adic local ﬁelds (cf. [Mzk5]).
+                                       ABSOLUTE ANABELIAN GEOMETRY                                                                    7
+
+       Next, we would like to consider a situation that arises frequently in anabelian
+geometry.         Suppose that G is equal to GF or Gp (where we assume now that p is
+nonarchimedean!), and that we are given an exact sequence of proﬁnite groups:
+
+                                                  1 →Δ →Π →G →                     1
+
+Suppose, moreover, that this sequence splits over some open subgroup of G, and that Δ
+is topologically ﬁnitely generated. The following result was related to the author by A.
+Tamagawa:
+
+Lemma 1.1.4.                   (Intrinsic Characterization of Arithmetic Quotients)
+
+       (i) Suppose that G = GF . Let Π′ ⊆                          Π be an open subgroup. Then the kernel of
+the homomorphism Π′ →                   G may be characterized as the unique maximal closed normal
+subgroup of Π′ which is topologically ﬁnitely generated.
+
+       (ii) Suppose that G = Gp. Assume further that for every open subgroup Π′′ ⊆                                                  Π,
+the abelianization (Δ′′)ab of Δ′′ (where Δ′′ d=ef Π′′  Δ) satisﬁes the following property:
+
+       (∗) The maximal torsion-free quotient (Δ′′)ab ↠                                Q′′ of (Δ′′)ab on which the
+       action of G′′ d=ef Π′′/Δ′′ (by conjugation) is trivial is a ﬁnitely generated free
+       Z-module.
+
+Let Π′ ⊆      Π be an arbitrary open subgroup. Then:
+
+                 [G : G′] · [Fp : Qp] = dimQp((Π′)ab ⊗
+                                                                          Z Qp) −dimQl((Π′)ab ⊗Z Ql)
+
+(where Δ′ d=ef Δ  Π′; G′ d=ef Π′/Δ′; p is the rational prime that p divides; and l is
+any prime number distinct from p). (In fact, p may also be characterized as the unique
+prime number for which the diﬀerence on the right is nonzero for inﬁnitely many prime
+numbers l.) In particular, the subgroup Δ ⊆                           Π may be characterized as the intersection
+of those open subgroups Π′ ⊆                  Π such that:
+
+                                                      [G : G′] = [Π : Π′]
+
+(i.e., such that [G : G′] · [Fp : Qp] = [Π : Π′] · ([G : G] · [Fp : Qp])).
+
+Proof.      Assertion (i) is a formal consequence of Theorem 1.1.2.
+       Now we turn to assertion (ii). Denote by K′ the ﬁnite extension of Fp determined
+by G′. Then:
+                                             [G : G′] · [Fp : Qp] = [K′ : Qp]
+8                                       SHINICHI MOCHIZUKI
+
+Next, let us observe that we have an exact sequence
+
+                               0 →  Im(Δ′) →      (Π′)ab →   (G′)ab →     0
+
+(where Im(Δ′) is the image of Δ′ in (Π′)ab) of ﬁnitely generated Z-modules. Note,
+moreover, that we have a natural surjection Q′ ↠                 Im(Δ′)/(torsion) (where Q′ is as
+in (∗)). On the other hand, it follows formally from our assumption that Π′ ↠                          G′
+splits over an open subgroup of G′ (together with the well-known fact that the group
+cohomology of a ﬁnite group is always annihilated by the order to the group) that this
+natural surjection is, in fact, an isomorphism. In particular, it follows formally from (∗)
+that:
+
+dimQp((Π′)ab⊗ZQp)−dimQl((Π′)ab⊗ZQl) = dimQp((G′)ab⊗ZQp)−dimQl((G′)ab⊗ZQl)
+
+Thus, to complete the proof of Lemma 1.1.4, it suﬃces to prove that:
+
+                  [K′ : Qp] = dimQp((G′)ab ⊗
+                                                    Z Qp) −   dimQl((G′)ab ⊗Z Ql)
+
+But this is a formal consequence of local class ﬁeld theory (cf., e.g., [Serre2]; §1.2 below),
+i.e., the fact that (G′)ab is isomorphic to the proﬁnite completion of (K′)×. ⃝
+
+     Typically, in applications involving hyperbolic curves, one shows that the condition
+(∗) of Lemma 1.1.4 is satisﬁed by applying the following:
+
+Lemma 1.1.5.             (Tate Modules of Semi-abelian Varieties) Let K be a ﬁnite
+                                                                          def
+extension of Qp. Fix an algebraic closure K of K; write GK                 = Gal(K/K). Let A be a
+semi-abelian variety over K. Denote the resulting (proﬁnite) Tate module of A by:
+
+                                            def
+                                     T(A)   = Hom(Q/Z, A(K))
+
+Then the maximal torsion-free quotient T(A) ↠                 Q on which GK acts trivially is a
+ﬁnitely generated free Z-module.
+
+Proof.    A semi-abelian variety is an extension of an abelian variety by a torus. Thus,
+T(A) is the extension of the Tate module of an abelian variety by the Tate module of a
+torus. Moreover, since (after restricting to some open subgroup of GK) the Tate module
+of a torus is isomorphic to the direct sum of a ﬁnite number of copies of Z(1), we thus
+conclude that the image of the Tate module of the torus in Q is necessarily zero. In
+particular, we may assume for the remainder of the proof without loss of generality that
+A is an abelian variety.
+                               ABSOLUTE ANABELIAN GEOMETRY                                               9
+
+     Now it follows from the theory of [FC](cf., in particular, [FC], Chapter III, Corollary
+7.3), that T(A) ﬁts into exact sequences (of GK-modules)
+
+                                 0 →   Tgood →    T(A) →     Tcom →    0
+
+                                  0 →   Ttrc →   Tgood →    T(B) →    0
+
+where T(B) is the Tate module of an abelian variety B over K with potentially good
+reduction; and Tcom = Mcom ⊗Z Z, Ttrc = Mtrc ⊗Z Z(1) for ﬁnitely generated free Z-
+modules Mcom, Mtrc on which GK acts via a ﬁnite quotient. [Here, “com” (respectively,
+“trc”) stands for “combinatorial” (respectively, “toric”).] It is thus evident that Ttrc
+maps to 0 in Q.        Moreover, by [Mzk4], Lemma 8.1 (the proof of which is valid for
+arbitrary B, even though in loc. cit., this result is only stated in the case of a Jacobian),
+and the Riemann Hypothesis for abelian varieties over ﬁnite ﬁelds (cf., e.g., [Mumf], p.
+206), it follows that T(B) also maps to 0 in Q. Thus, we conclude that Q is equal to
+the maximal torsion-free quotient of Tcom on which GK acts trivially. Since Z is Z-ﬂat,
+however, this implies that Q is equal to the result of applying ⊗ZZ to the maximal
+torsion-free quotient of Mcom on which GK acts trivially.                  But this last quotient is
+manifestly ﬁnitely generated and free over Z. This completes the proof. ⃝
+
+
+§1.2. The Anabelian Geometry of p-adic Local Fields
+
+     In this §, we review certain well-known “group-theoretic” properties of Galois groups
+of p-adic local ﬁelds, i.e., properties preserved by arbitrary isomorphisms between such
+Galois groups.
+
+     For i = 1, 2, let pi be a prime number. Let Ki be a ﬁnite extension of Qpi. We
+denote the ring of integers (respectively, maximal ideal; residue ﬁeld) of Ki by OKi
+(respectively, mKi; ki). Also, we assume that we have chosen an algebraic closures Ki
+of Ki and write
+                                               def
+                                         GKi   = Gal(Ki/Ki)
+
+for the corresponding absolute Galois group of Ki. Thus, by local class ﬁeld theory (cf.,
+e.g., [Serre2]), we have a natural isomorphism
+
+                                                      ∼
+                                            (K×      →   GaKbi
+                                               i )∧
+
+(where the “∧” denotes the proﬁnite completion of an abelian group; “×” denotes the
+group of units of a ring; and “ab” denotes the maximal abelian quotient of a topological
+group). In particular, Gab
+                             Ki ﬁts into an exact sequence
+
+                                     0 →  O×
+                                             Ki →   GaKbi →  Z →   0
+10                                      SHINICHI MOCHIZUKI
+
+(arising from a similar exact sequence for (K×
+                                                       i )∧). Moreover, we obtain natural inclu-
+sions
+                                     k×
+                                       i →OK×i ⊆Ki× →        GaKbi
+                                              ∼
+                                 K×          →   Z →  Gab              )
+                                   i /OK×i                Ki/Im(OK×i
+           ∼
+(where “   →  ” denotes the morphism induced by the valuation on K×
+                                                                                i ) by considering the
+Teichmu¨ller representatives of elements of k×
+                                                      i and the Frobenius element, respectively.
+Also, in the following discussion we shall write:
+
+                            def                 ×                 def
+                  μ          = Hom(Q/Z, K              μ          = μ               Z′;
+                    Z(Ki)                       i );     Z′(Ki)         Z(Ki) ⊗Z
+                                                def
+                                   μQ/Z(Ki)     = μ
+                                                     Z(Ki) ⊗Z Q/Z
+
+(where Z′ def
+             = Z/Zp). Finally, we denote the cyclotomic character of GKi by:
+
+                                            χi : GKi →Z×
+
+
+
+Proposition 1.2.1.          (Invariants of Arbitrary Isomorphisms of Galois Groups
+of Local Fields) Suppose that we are given an isomorphism of proﬁnite groups:
+
+                                                      ∼
+                                           α : GK1    →  GK2
+
+Then:
+
+     (i) We have: p1 = p2. Thus, (in the remainder of this proposition and its proof)
+                    def
+we shall write p    = p1 = p2.
+
+                                                    ∼
+     (ii) α induces an isomorphism IK1             →   IK2 between the respective inertia sub-
+groups of GK1, GK2.
+
+                                                   ∼
+     (iii) The isomorphism αab : Gab              →    Gab
+                                              K1         K2 induced by α preserves the images
+Im(O×
+      Ki), Im(ki×), Im(Ki×) of the natural morphisms discussed above.
+
+     (iv) The morphism induced by α between the respective quotients Gab
+                                                                                           Ki/Im(OK×i)
+preserves the respective Frobenius elements.
+
+     (v) [K1 : Qp] = [K2 : Qp]; [k1 : Fp] = [k2 : Fp]. In particular, the ramiﬁcation
+indices of K1, K2 over Qp coincide.
+
+     (vi) The morphisms induced by α on the abelianizations of the various open sub-
+
+groups of the GKi induce an isomorphism
+
+                                                    ∼
+                                      μQ/Z(K1)→μQ/Z(K2)
+                                       ABSOLUTE ANABELIAN GEOMETRY                                                                   11
+
+
+which is Galois-equivariant with respect to α. In particular, α preserves the cyclotomic
+
+characters χi.
+
+                                                                        ∼
+       (vii) The morphism H2(K1, μQ/Z(K1))                             →     H2(K2, μQ/Z(K2)) induced by α (cf.
+
+(vi)) preserves the “residue map”
+
+                                                                             ∼
+                                               H2(Ki, μQ/Z(Ki))              →    Q/Z
+
+of local class ﬁeld theory (cf. [Serre2], §1.1).
+
+
+Proof.      Property (i) follows by considering the ranks of Gab
+                                                                                         Ki over various Zl (cf. Lemma
+1.1.4, (ii)). Property (iii) for Im(k×
+                                                    i ) follows from the fact that Im(ki×) may be recovered
+as the prime-to-p torsion subgroup of Gab                                 Property (v) follows for [Ki : Qp] by
+                                                                  Ki.
+considering the Zp-rank of Gab
+                                            Ki (minus 1) and for [ki : Fp] by considering the cardinality
+of Im(k×
+           i ) (plus 1) — cf. (i), (iii). Property (ii) follows from the fact that whether or not
+a ﬁnite extension is unramiﬁed may be determined group-theoretically by considering
+
+the variation of the ramiﬁcation index over Qp (cf. (v)). Property (iii) for Im(O×                                                     )
+                                                                                                                                   Ki
+follows formally from (ii) (since this image is equal to the image in Gab
+                                                                                                        Ki of IKi). Property
+(iv) follows by applying (iii) for Im(k×
+                                                            i ) to the various open subgroups of GKi that
+correspond to unramiﬁed extensions of Ki and using the fact the Frobenius element
+                                                           ×
+is the unique element that acts on ki                          (where ki denotes the algebraic closure of ki
+
+induced by Ki) as multiplication by |k1| = |k2| [where, relative to our use of the term
+                                                                             ×
+“multiplication”, we think of the abelian group k
+                                                                             i additively]. Here, we note that if Li
+is a ﬁnite extension of Ki, then the inclusion
+
+                                                   ∼                               ∼
+                                          Gab     →(K×                            →Gab
+                                             Ki            i )∧   →(L×i )∧               Li
+
+may be reconstructed group-theoretically by considering the Verlagerung, or transfer,
+
+map (cf. [Serre2], §2.4). Property (iii) for Im(K×
+                                                                          i ) follows formally from (iv). Property
+(vi) follows formally from (iii). Finally, property (vii) follows (cf. the theory of the
+
+Brauer group of a local ﬁeld, as exposed, for instance, in [Serre2], §1) from the fact that
+                                                      ∼
+the morphism H2(Ki, μQ/Z(Ki))                        →    Q/Z may be constructed as the composite of the
+
+natural isomorphism
+
+                                                                                        ∼                     ×
+                      H2(Ki, μQ/Z(Ki)) = H2(GKi, μQ/Z(Ki))                             →    H2(GKi, Ki )
+
+— which is group-theoretic, by (iii) — with the inverse of the isomorphism
+
+                                                                              ∼                     ×
+                                H2(Gal(Kunr/Ki), (Kunr)×)                    →    H2(GKi, K
+                                                i                 i                                 i )
+
+(where Kiunr          denotes the maximal unramiﬁed extension of Ki) — which is group-
+
+theoretic, by (ii), (iii) — followed by the natural isomorphism
+
+                                                         ∼
+          H2(Gal(Kunr/Ki), (Kunr)×)                     →    H2(Gal(Kunr/Ki), Z) = H2(Z, Z) = Q/Z
+                          i                  i                               i
+12                                                 SHINICHI MOCHIZUKI
+
+— which is group-theoretic, by (ii), (iii), (iv). ⃝
+
+
+       Before proceeding, we observe that Proposition 1.2.1, (i), may be extended as
+follows: Write
+                                                                           
+                                                      def
+                                                AQ    = |Spec(Z)|               {∞}
+
+(where “| −        |” denotes the underlying set of a scheme) for the set of “all arithmetic
+                                                                                                                              def
+primes of Q”. If v ∈               AQ is equal to (0) ∈              |Spec(Z)| (respectively, ∞), set Gv                      = GQ
+                           def
+(respectively, Gv          = Gal(C/R)). If v ∈              |Spec(Z)| ⊆AQ is equal to the prime determined
+                                              def
+by a prime number p, set Gv                   = GQp.
+
+Proposition 1.2.2.                  (Intrinsicity of Arithmetic Types) For i = 1, 2, let vi ∈                                     AQ.
+Suppose that Hi is an open subgroup of Gvi. Then H1 ∼= H2 implies v1 = v2.
+
+Proof.        Indeed, open subgroups of GQ may be distinguished by the fact that their
+abelianizations fail to be topologically ﬁnitely generated. (Indeed, consider the abelian
+extensions arising from adjoining roots of unity.) By contrast, abelianizations of open
+subgroups of GR or GQp (cf. the above discussion) are topologically ﬁnitely generated.
+Next, open subgroups of GR may be distinguished from those of any GQp by the fact
+they are ﬁnite. The remainder of Proposition 1.2.2 follows from Proposition 1.2.1, (i).
+⃝
+
+
+       Next, let us write Spec(OKi)log for the log scheme obtained by equipping the scheme
+Spec(OKi) with the log structure deﬁned by the divisor V (mKi). Thus, by pulling back
+this log structure via the natural morphism Spec(ki) →                                     Spec(OKi), we obtain a log
+scheme Spec(ki)log, which we denote by
+
+                                                                 klog
+                                                                   i
+
+for short. Note that the “´etale monoid” that deﬁnes the log structure on klog                                           “admits a
+                                                                                                                    i
+global chart” in the sense that it is deﬁned by a single constant monoid (in the Zariski
+                                           , which ﬁts into a natural exact sequence (of monoids):
+topology of Spec(ki)) Mkilog
+
+                                               1 →    k×                  →    N →     0
+                                                        i →     Mkilog
+
+Thus, the k×
+                  i -torsor Ui determined by considering the inverse image of 1 ∈                                         N in this
+sequence may be identiﬁed with the k×
+                                                          i -torsor of uniformizers ∈               mKi considered modulo
+m2
+  Ki.
+
+       Next, let us write
+                                                          GKi ↠       Glkoig
+                                       ABSOLUTE ANABELIAN GEOMETRY                                                                 13
+
+
+for the quotient deﬁned by the maximal tamely ramiﬁed extension Ktame                                             of Ki. Thus,
+                                                                                                          i
+
+Glog   may also be thought of as the “logarithmic fundamental group” π1(klog) of the log
+  ki                                                                                                             i
+
+scheme kilog. Moreover, Glog                ﬁts into a natural exact sequence:
+                                       ki
+
+                                            1 →     μ                      →   Z →    1
+                                                      Z(ki) →      Glkoig
+
+where, just as in the case of Ki, we write:
+                                                                  def                     ×
+                                       μ                          = Hom(Q/Z, k
+                                         Z(ki) = μZ′(ki)                                  i );
+
+                                                            def
+                                             μQ/Z(ki)       = μ
+                                                                   Z(ki) ⊗Z Q/Z
+
+The “abelianization” of this exact sequence yields an exact sequence:
+
+
+                                            1 →k×                    )ab →Z →         1
+                                                     i →     (Glkoig
+
+Now we have the following:
+
+
+Proposition 1.2.3.
+
+                                                      ∼
+       (i) Any isomorphism α : GK1                   →    GK2 (as in Proposition 1.2.1) induces an isomor-
+                  ∼
+phism Glog        →   Glog    between the respective quotients.
+             k1          k2
+
+       (ii) There is a natural isomorphism of k×
+                                                                         i -torsors between the torsor of uni-
+
+formizers Ui discussed above and the H1(Z, μ                                                                        , μ
+                                                                         Z(ki)) = ki×-torsor H1(Glkoig                   Z(ki))[1]
+
+of elements of H1(Glog, μ
+                              ki      Z(ki)) that map to the identity element in H1(μZ(ki), μZ(ki)) =
+
+Hom
+       Z′(μZ(ki), μZ(ki)). This isomorphism is deﬁned by associating to a uniformizer
+
+π ∈   Ui the μ                                         determined by the roots π1/N, as N ranges (multi-
+                    Z(ki)-torsor over kilog
+
+plicatively) over the positive integers prime to pi.
+
+       (iii) The proﬁnite group Glog                 is slim.
+                                                ki
+
+
+Proof.       Property (i) follows from Proposition 1.2.1, (ii), together with the fact that
+
+the quotient GKi ↠              Glkoig  may be identiﬁed with the quotient of GKi by the (unique)
+
+maximal pro-p subgroup of IKi. Next, since any morphism of ki×-torsors is necessarily an
+
+isomorphism, property (ii) follows by observing that the stated association of coverings
+
+to uniformizers is indeed a morphism of k×
+                                                              i -torsors — a tautology, which may by veriﬁed
+
+by considering the case N = qi −1 (where qi is the cardinality of ki), in which case
+
+this tautology amounts to the computation: (ζ1/N)qi = ζ · (ζ1/N) (for ζ ∈                                         k×
+                                                                                                                    i ). Finally,
+
+property (iii) follows formally from the fact that the quotient Glog/Im(μ
+                                                                                                ki           Z(ki)) is inﬁnite
+
+and acts faithfully on all open subgroups of the closed subgroup Im(μ                                                           . ⃝
+                                                                                                           Z(ki)) ⊆      Glkoig
+
+
+       In the following, let us denote by (kilog)∼                      →    kilog  the “universal covering” of kilog
+
+deﬁned by the extension Kitame                  of Ki. Thus, Glog           acts naturally as the group of covering
+                                                                       ki
+
+transformations of (klog)∼               →   klog.
+                                i              i
+14                                                SHINICHI MOCHIZUKI
+
+
+Proposition 1.2.4.                   (The “Grothendieck Conjecture” for the Logarithmic
+
+Point) Suppose that we are given an isomorphism of proﬁnite groups:
+
+                                                                    ∼
+                                                      λ : Glog     →    Glog
+                                                              k1           k2
+
+Then:
+
+       (i) We have: |k1| = |k2|; p1 = p2. Thus, (in the remainder of this proposition and
+                                        def
+its proof) we shall write p              = p1 = p2.
+
+       (ii) λ preserves the subgroups Im(μ                                         as well as the Frobenius elements
+                                                             Z(ki)) ⊆      Glkoig
+
+in the quotients Glog/Im(μ
+                            ki           Z(ki)).
+
+       (iii) Assume further that the morphism
+
+                                                             ×∼         ×
+                                                           k1    →k2
+
+                                               ×
+induced by λ (by thinking of k
+                                               i as μQ/Z(ki)) arises from an isomorphism of ﬁelds
+          ∼
+σ : k1   →    k2. Then there exists a unique commutative diagram
+
+                                                              (σlog)∼
+                                               (klog            −→         (klog
+                                                   1 )∼                       2 )∼
+
+                                                    ⏐	                         ⏐
+
+                                                                σlog
+                                                  klog          −→           klog
+                                                    1                          2
+
+of log schemes, compatible with the natural action of Glog                                 on (klog)∼       (for i = 1, 2), in
+                                                                                     ki            i
+which the vertical morphisms are the natural morphisms, and the horizontal morphisms
+
+are isomorphisms for which the morphisms on the underlying schemes are those in-
+
+duced by σ.
+
+
+Proof.       Property (i) follows by observing that pi is the unique prime number such
+
+that 1 plus the cardinality of the torsion subgroup of (Glog)ab — i.e., the cardinality
+                                                                                         ki
+of ki — is equal to a power of pi. Property (ii) follows by thinking of the quotients
+
+Glog/Im(μ                                                       obtained by forming the quotient of (Glog)ab
+  ki            Z(ki)) as the quotients of Glkoig                                                                            ki
+by its torsion subgroup, and then using that the Frobenius element is the unique element
+
+that acts on the abelian group Im(μ
+                                                       Z(ki)) via multiplication by |k1| = |k2|. As for (iii),
+the morphism σlog is the unique logarithmic extension of σ whose induced morphism
+      ∼
+U1   →    U2 is the morphism obtained (cf.                         Proposition 1.2.3, (ii)) by considering the
+
+morphism induced by λ between the H1(Z, μ                                                                           , μ
+                                                                       Z(ki)) = ki×-torsors H1(Glkoig                    Z(ki))[1]
+(for i = 1, 2) — which are preserved by λ, by (ii). Note that here we also use (cf. (ii))
+
+that the Frobenius element ∈                  Z is preserved, since this element is necessary to ensure
+
+the compatibility of the identiﬁcations
+
+                                                   H1(Z, μ
+                                                                Z(ki)) = ki×
+                                ABSOLUTE ANABELIAN GEOMETRY                                                15
+
+(cf. Proposition 1.2.3, (ii)). The morphism (σlog)∼                is obtained by applying this con-
+struction of “σlog” to the various ﬁnite log ´etale coverings of klog           obtained by considering
+                                                                            i
+various open subgroups of Glog. Here, the transition morphisms among coverings are
+                                    ki
+induced by the Verlagerung, as in the proof of Proposition 1.2.1. Finally, the uniqueness
+of the lifting (σlog)∼    of σlog is a formal consequence of the fact that Glog              is center-free
+                                                                                         ki
+(cf. Proposition 1.2.3, (iii)). ⃝
+
+
+§1.3. The Anabelian Geometry of Hyperbolic Curves
+
+Characteristic Zero:
+
+     Let K be a ﬁeld of characteristic 0 whose absolute Galois group is slim. Let X be
+                                                  def
+a hyperbolic curve of type (g, r) over S           = Spec(K). Fix an algebraic closure K of K
+                                         def
+and write s : Spec(K) →         S; GK     = Gal(K/K). Let x ∈          X(K) be a K-valued point of
+                                           def
+X lying over s. Then, setting ΠX           = π1(X, x), we obtain an exact sequence
+
+                                     1 →ΔX →ΠX →             GK →     1
+
+which determines a well-deﬁned continous homomorphism
+
+                                            GK →Out(ΔX)
+
+to the group of outer automorphisms Out(ΔX) of ΔX.
+
+Lemma 1.3.1.                 (Slimness of Geometric and Arithmetic Fundamental
+Groups) The proﬁnite groups ΔX, ΠX are slim.
+
+Proof.     The slimness of ΠX is a formal consequence of the slimness of ΔX and our
+assumption that GK is slim. Thus, it remains to prove that ΔX is slim. One approach
+to proving this fact is given in [Naka1], Corollary 1.3.4. Another approach is the fol-
+lowing: Let H ⊆        ΔX be an open normal subgroup for which the associated covering
+               def
+XH →     XK    = X ×K K is such that XH is a curve of genus ≥                    2. Thus, Hab may be
+thought of as the proﬁnite Tate module associated to the generalized Jacobian of the
+singular curve obtained from the unique smooth compactiﬁcation of XH by identifying
+the various cusps (i.e., points of the compactiﬁcation not lying in XH) to a single point.
+In particular, if conjugation by an element δ ∈             ΔX induces the trivial action on Hab,
+then we conclude that the image of δ in ΔX/H induces the trivial action on the gen-
+eralized Jacobian just discussed, hence on XH itself. But this implies that δ ∈                      H. By
+taking H to be suﬃciently small, we thus conclude that δ = 1. ⃝
+16                                      SHINICHI MOCHIZUKI
+
+     In particular, it follows formally from Lemma 1.3.1 that:
+
+Corollary 1.3.2.          (A Natural Exact Sequence) We have a natural exact sequence
+of proﬁnite groups:
+                              1 →ΔX →Aut(ΔX) →Out(ΔX) →                      1
+In particular, by pulling back this exact sequence, one may recover the exact sequence
+1 →  ΔX →     ΠX →     GK →     1 entirely group-theoretically from the outer Galois represen-
+tation GK →Out(ΔX).
+
+     One example of the sort of “K” under consideration is the case of a “sub-p-adic
+ﬁeld”:
+
+Corollary 1.3.3.          (Slimness of Sub-p-adic Fields) The absolute Galois group of
+a sub-p-adic ﬁeld (i.e., a ﬁeld isomorphic to a subﬁeld of a ﬁnitely generated ﬁeld
+extension of Qp, for some prime number p) is slim.
+
+Proof.    This fact is implied by the argument of the proof of [Mzk6], Lemma 15.8. ⃝
+
+     In [Mzk6], the author (essentially) proved the following result (cf. [Mzk6], Theorem
+A, for a stronger version that treats arbitrary dominant morphisms and open group
+homomorphisms [i.e., which are not necessarily isomorphisms]):
+
+Theorem 1.3.4.           (“Sub-p-adic Proﬁnite Grothendieck Conjecture”) Suppose
+that K is a sub-p-adic ﬁeld, and that X and Y are hyperbolic curves over K. Denote
+                                                             ∼
+by IsomK(X, Y ) the set of K-isomorphisms X                 →   Y ; by IsomOut
+                                                                               GK (ΔX, ΔY ) the set of
+outer isomorphisms between the two proﬁnite groups in parentheses that are compatible
+with the respective outer actions of GK. Then the natural map
+
+                                IsomK(X, Y ) →       IsomOut
+                                                           GK (ΔX, ΔY )
+
+is bijective.
+
+     Thus, by combining Theorems 1.1.3; 1.3.4; Lemma 1.1.4, (i), we obtain the follow-
+ing:
+
+Corollary 1.3.5.          (Absolute Grothendieck Conjecture over Number Fields)
+Let K, L be number ﬁelds; X (respectively, Y ) a hyperbolic curve over K (re-
+                                                                                                 ∼
+spectively, L).     Denote by Isom(X, Y ) the set of scheme isomorphisms X                       →   Y ; by
+                               ABSOLUTE ANABELIAN GEOMETRY                                                17
+
+IsomOut(ΠX, ΠY ) the set of outer isomorphisms between the two proﬁnite groups in
+parentheses. Then the natural map
+
+                                  Isom(X, Y ) →     IsomOut(ΠX, ΠY )
+
+is bijective.
+
+Remark 1.3.5.1.          Since the analogue of Theorem 1.1.3 in the p-adic local case is false,
+it seems unlikely to the author at the time of writing that the analogue of Corollary
+1.3.5 should hold over p-adic local ﬁelds.
+
+Remark 1.3.5.2.           In fact, the statement of Corollary 1.3.5 holds when K is taken
+to be an arbitrary ﬁnitely generated ﬁeld extension of Q. This follows by applying a
+theorem of F. Pop (in place of the Neukirch-Uchida theorem) — cf. the discussion on
+[NSW], p. 677, for more details.
+
+     One interesting result in the present context is the following, due to M. Matsumoto
+(cf. [Mtmo], Theorems 2.1, 2.2):
+
+Theorem 1.3.6.              (Kernels of Outer Galois Representations) Let X be an
+aﬃne hyperbolic curve over a sub-complex ﬁeld K — i.e., a ﬁeld isomorphic to
+a subﬁeld of the ﬁeld of complex numbers. Then the kernel of the resulting outer Galois
+representation
+                                            GK →Out(ΔX)
+is contained in the kernel of the natural homomorphism GK →                    GQ.
+
+Remark 1.3.6.1.          Thus, in particular, when K is a number ﬁeld, the homomorphism
+GK →     Out(ΔX) is injective. This injectivity was ﬁrst proven by Belyi in the case of
+hyperbolic curves of type (g, r) = (0, 3). It was then conjectured by Voevodskii to be
+true for all (hyperbolic) (g, r) and proven by Voevodskii to be true for g = 1. Finally,
+it was proven by Matsumoto to hold for all (g, r) such that r > 0. To the knowledge
+of the author, the proper case remains open at the time of writing. We refer to the
+discussion surrounding [Mtmo], Theorem 2.1, for more details on this history.
+
+Remark 1.3.6.2.          One interesting aspect of the homomorphism appearing in Theorem
+1.3.6 is that it allows one to interpret Theorem 1.3.4 (when X = Y ) as a computation
+of the centralizer of the image of this homomorphism GK →                    Out(ΔX). This point of
+view is surveyed in detail in [Naka2].
+18                                      SHINICHI MOCHIZUKI
+
+     Next, we would like to discuss various properties of the inertia groups of the cusps
+                                                          def
+of a hyperbolic curve. For every cusp x of XK             = X ×K K — i.e., point of the unique
+smooth compactiﬁcation of XK over K that does not lie in XK — we have an associated
+inertia group (abstractly isomorphic to Z)
+
+                                               Ix ⊆ΔX
+
+(well-deﬁned, up to conjugation).           If l is any prime number, then let us denote the
+maximal pro-l quotient of a proﬁnite group by means of a superscript “(l)”. Thus, we
+also obtain an inertia group Ix(l)      ⊆  Δ(l)
+                                             X (abstractly isomorphic to Zl).
+
+Lemma 1.3.7.             (Commensurable Terminality of Inertia Groups) The sub-
+groups Ix(l)⊆   Δ(l)
+                   X , Ix ⊆  ΔX are commensurably terminal.
+
+Proof.    Indeed, let σ be an element of the commensurator. If the asserted commensu-
+rable terminality is false, then by projecting to a ﬁnite quotient, we may assume that
+we have a ﬁnite Galois covering
+                                               Z →XK
+
+(of degree a power of l in the pro-l case), together with a cusp z of Z such that: (i) z
+maps to x; (ii) z = zσ; (iii) z, zσ have conjugate inertia groups in ΔZ. We may also
+assume (by taking ΔZ ⊆         ΔX to be suﬃciently small) that Z has genus ≥              2 and admits
+a cusp z′ = z, zσ. Then it is easy to see that Z admits an inﬁnite abelian (pro-l, in the
+pro-l case) covering which is totally ramiﬁed at z, z′, but not at zσ. But this contradicts
+property (iii). ⃝
+
+Remark 1.3.7.1.         As was pointed out to the author by the referee, in the case r ≥                2,
+the assertion of Lemma 1.3.7 is a formal consequence of Theorem B′ of [HR].
+
+     Now, let us assume that we are given two hyperbolic curves (Xi)Ki (for i = 1, 2),
+each deﬁned over a ﬁnite extension Ki of Qpi. Let us write qi for the cardinality of
+the residue ﬁeld of Ki.        Choose basepoints for the (Xi)Ki and denote the resulting
+                                       . Also, let us denote the unique proper smooth curve
+fundamental groups by Π(Xi)Ki
+over Ki that compactiﬁes (Xi)Ki by (Yi)Ki. Suppose, moreover, that we are given an
+isomorphism
+                                                       ∼
+                                      αX : Π(X1)K1     →  Π(X2)K2
+of proﬁnite groups.
+
+Lemma 1.3.8.             (Group-Theoreticity of Arithmetic Quotients) The isomor-
+                                                                            ↠GKi.
+phism αX is necessarily compatible with the quotients Π(Xi)Ki
+                               ABSOLUTE ANABELIAN GEOMETRY                                              19
+
+Proof.    This follows formally from Lemmas 1.1.4, 1.1.5. ⃝
+
+
+     Thus, Lemma 1.3.8, Proposition 1.2.1, (v), imply that q1 = q2.
+
+Lemma 1.3.9.              (Group-Theoreticity of the Cusps) The types (gi, ri) of the
+hyperbolic curves (Xi)Ki coincide. In particular, for any prime number l, αX maps
+inertia groups of cusps in ΔX1 (respectively, Δ(Xl)1) to inertia groups of cusps in ΔX2
+(respectively, Δ(l)).
+                   X2
+
+Proof.    Whether or not ri = 0 may be determined by considering whether or not ΔXi
+is free as a proﬁnite group. When ri > 0, one may compute ri by considering the weight
+— i.e., the number w such that the eigenvalues of the action are algebraic numbers of
+archimedean absolute value qiw
+                                       — of the action of the Frobenius element ∈                Gki (cf.
+Proposition 1.2.1, (iv)) as follows: First, we observe that (as is well-known) the weights
+of the action of Frobenius on Δab
+                                       Xi ⊗   Ql (where l is a prime number distinct from p1,
+p2) belong to the set {0, 1, 1
+                                 2}. (Here, we compute weights by choosing a lifting of the
+Frobenius element ∈        Gki to GKi. Since (as is well-known) the action of the inertia
+subgroup of GKi on ΔaXbi ⊗Ql is quasi-unipotent (i.e., unipotent on an open subgroup of
+this inertia subgroup), it follows immediately that the weights are independent of the
+choice of lifting.) Now if M is a Ql-vector space on which Frobenius acts, let us write
+
+                                                 Mwt w
+
+for the Ql-subspace of M on which Frobenius acts with eigenvalues of weight w. Then,
+            def
+setting Ii  = Ker(Δab
+                       Xi ⊗Ql ↠      ΔaYbi ⊗Ql), we have:
+
+                    ri −1 = dimQl(Ii) = dimQl(Iiwt 1)
+
+                            = dimQl(ΔaXbi ⊗Ql)wt 1 −dimQl(ΔaYbi ⊗Ql)wt 1
+
+                            = dimQl(Δab
+                                          Xi ⊗Ql)wt 1 −dimQl(ΔaYbi ⊗Ql)wt 0
+                            = dimQl(ΔaXbi ⊗Ql)wt 1 −dimQl(ΔaXbi ⊗Ql)wt 0
+
+(where the fourth equality follows from the auto-duality (up to a Tate twist) of Δab
+                                                                                                     Yi ⊗
+Ql; and the second and ﬁfth equalities follow from the fact that Frobenius acts on Ii
+with weight 1). On the other hand, the quantities appearing in the ﬁnal line of this
+sequence of equalities are all “group-theoretic”. Thus, we conclude that r1 = r2. Since
+dimQl(Δab
+          Xi ⊗Ql) = 2gi −1 + ri (respectively, = 2gi) when ri > 0 (respectively, when
+ri = 0), this implies that g1 = g2, as desired.
+
+     Finally, the statement concerning preservation of inertia groups follows formally
+from the fact that “ri is group-theoretic” (by applying this fact to coverings of Xi).
+20                                      SHINICHI MOCHIZUKI
+
+Indeed, let l be a prime number (possibly equal to p1 or p2). Since ri may be recovered
+group-theoretically, given any ﬁnite ´etale coverings
+
+                                            Zi →Vi →      Xi
+
+such that Zi is Galois, of degree a power of l, over Vi, one may determine group-
+theoretically whether or not Zi →           Vi is “totally ramiﬁed at a single point of Zi and
+unramiﬁed elsewhere”, since this condition is easily veriﬁed to be equivalent to the
+equality:
+                                  rZi = deg(Zi/Vi) · (rVi −      1) + 1
+Moreover, the group-theoreticity of this condition extends immediately to the case of
+pro-l coverings Zi →      Vi. Thus, by Lemma 1.3.7, we conclude that the inertia groups of
+cusps in (ΔXi)(l) (i.e., the maximal pro-l quotient of ΔXi) may be characterized (group-
+theoretically!)    as the maximal subgroups of (ΔXi)(l) that correspond to (proﬁnite)
+coverings satisfying this condition.
+
+     In particular, (by Lemma 1.3.7) the set of cusps of Xi may be reconstructed (group-
+theoretically!) as the set of (ΔXi)(l)-orbits (relative to the action via conjugation) of
+such inertia groups in (ΔXi)(l). Thus, by applying this observation to arbitrary ﬁnite
+´etale coverings of Xi, we recover the inertia subgroups of the cusps of ΔXi as the
+subgroups that ﬁx some cusp of the universal covering X
+i →                  Xi of Xi determined by
+the basepoint in question. This completes the proof. ⃝
+
+Remark 1.3.9.1.           As was pointed out to the author by the referee, the argument
+given in the second paragraph of the proof of Lemma 1.3.9 may be replaced by the
+more group-theoretic argument of [Tama2], Proposition 2.4.
+
+Positive Characteristic:
+
+     For i = 1, 2, let ki be a ﬁnite ﬁeld of characteristic p; Xi a hyperbolic curve over ki.
+Choose a universal tamely ramiﬁed (i.e., at the punctures of Xi) covering X
+i →                     Xi of
+Xi; write
+                                                def
+                                        Πtame   = Gal(X
+i/Xi)
+                                          Xi
+for the corresponding fundamental groups. Thus, we obtain exact sequences:
+
+                                 1 →Δtame      →   Πtame
+                                         Xi          Xi    →  Gki →    1
+
+(where Gki is the absolute Galois group of ki determined by X
+i). As is well-known, the
+Frobenius element determines a natural isomorphism Z ∼= Gki.
+
+Lemma 1.3.10.             (Slimness of Fundamental Groups) For i = 1, 2, the proﬁnite
+groups Δtame, Πtame       are slim.
+           Xi       Xi
+                               ABSOLUTE ANABELIAN GEOMETRY                                              21
+
+Proof.    The slimness of Δtame       follows by exactly the same argument — i.e., by consid-
+                                Xi
+ering the action of Δtame       on abelianizations of open subgroups — as that given in the
+                          Xi
+proof of Lemma 1.3.1. [Alternatively, as was pointed out to the author by the referee,
+the slimness of Δtame      follows from [Tama1], Proposition 1.11 (cf. Remark 0.1.3).]
+                     Xi
+
+     By a similar argument, the slimness of Πtame             follows formally from:
+                                                        Xi
+
+  (i) the slimness of Δtame;
+                             Xi
+
+(ii) some positive power of the character of Gki arising from the determinant of
+     the prime-to-p portion of (Δtame)ab coincides with some positive power of the
+                                        Xi
+     cyclotomic character.
+
+(Here, we note (ii) is suﬃcient to deal with both the “l-primary portion” of Z ∼= Gki
+(for l = p) and the “p-primary portion” of Z ∼= Gki.) ⃝
+
+Remark 1.3.10.1.             Property (ii) in the proof of Lemma 1.3.10 was substantially
+simpliﬁed by a suggestion made to the author by the referee.
+
+     The following fundamental result is due to A. Tamagawa (cf. [Tama1], Theorem
+4.3):
+
+
+Theorem 1.3.11.              (The Grothendieck Conjecture for Aﬃne Hyperbolic
+Curves over Finite Fields) Assume, for i = 1, 2, that Xi is aﬃne. Then the natural
+map
+                          Isom( X
+1/X1, X
+2/X2) →        Isom(Πtame
+                                                                  X1 , ΠtXa2m e)
+                                                    ∼                                              ∼
+(from scheme-theoretic isomorphisms X
+1            →   X
+2 lying over an isomorphism X1            →   X2
+                                                     ∼
+to isomorphisms of proﬁnite groups Πtame            →   Πtame
+                                              X1          X2 ) is bijective.
+
+     Finally, we observe that, just as in the characteristic zero case, inertia groups of
+                                                                         def
+cusps are commensurably terminal: If xi is a cusp of (Xi)ki               = Xi ×ki ki, then we have
+an associated inertia group (abstractly isomorphic to Z′)
+
+                                              Ixi ⊆  ΔtXaime
+
+(well-deﬁned, up to conjugation). If l is any prime number distinct from p, then we also
+obtain an inertia group I(l)                 )(l) (abstractly isomorphic to Zl).
+                              xi ⊆   (ΔtXaime
+
+Lemma 1.3.12.                 (Commensurable Terminality of Inertia Groups) The
+subgroups I(l)                                    are commensurably terminal.
+             xi ⊆   (ΔtXaime)(l), Ixi ⊆  ΔtXaime
+22                                       SHINICHI MOCHIZUKI
+
+Proof.     The proof is entirely similar to that of Lemma 1.3.7. [Alternatively, as was
+                                                                                                      follows
+pointed out to the author by the referee, the assertion concerning Ixi ⊆                      ΔtXaime
+from [Tama2], Lemma 2.1, while the assertion concerning I(l)                                 )(l) follows, at
+                                                                             xi ⊆   (ΔtXaime
+least in the case r ≥     2, formally from Theorem B′ of [HR].] ⃝
+
+
+           Section 2: Reconstruction of the Logarithmic Special Fiber
+
+
+     For i = 1, 2, let Ki be a ﬁnite extension of Qpi (cf. §1.2), and suppose that we are
+given a hyperbolic curve (Xi)Ki over Ki. Let us ﬁx a Ki-valued basepoint for (Xi)Ki
+                                                                                    . Suppose, moreover,
+and denote the resulting fundamental group π1((Xi)Ki) by Π(Xi)Ki
+                                                                ∼
+                                                                              , which, by Lemma 1.3.8,
+that we are given an isomorphism αX : Π(X1)K1                  →    Π(X2)K2
+necessarily ﬁts into a commutative diagram
+
+                                                      αX
+                                                     −→
+                                        Π(X1)K1              Π(X2)K2
+
+                                            ⏐	                   ⏐
+                                                      αK
+                                          GK1        −→        GK2
+
+where the vertical morphisms are the natural ones, and the horizontal morphisms are
+assumed to be isomorphisms. Note that by Proposition 1.2.1, (i), this already implies
+                        def
+that p1 = p2; set p      = p1 = p2. That such a diagram necessarily arises “geometrically”
+follows from the main theorem of [Mzk6] (cf. Theorem 1.3.4) — if one assumes that αK
+                                                                            ∼
+arises geometrically (i.e., from an isomorphism of ﬁelds K1                 →   K2). In this §, we would
+like to investigate what one can say in general (i.e., without assuming that αK arises
+geometrically) concerning this sort of commutative diagram.                       In some sense, all the
+key arguments that we use here are already present in [Mzk4], except that there, these
+arguments were applied to prove diﬀerent theorems. Thus, in the following discussion,
+we explain how the same arguments may be used to prove Theorem 2.7 below.
+
+     Let us denote the type of the hyperbolic curve (Xi)Ki by (gi, ri). Also, we shall
+denote the geometric fundamental group by
+
+                                           def
+                                     ΔXi                       →GKi)
+                                           = Ker(Π(Xi)Ki
+
+and the unique proper smooth curve over Ki that compactiﬁes (Xi)Ki by (Yi)Ki.
+
+Lemma 2.1.             (Group-Theoreticity of Stability) (X1)K1 has stable reduction if
+and only if (X2)K2 does.
+
+Proof.    This follows (essentially) from the well-known stable reduction criterion: That
+is to say, (Xi)Ki has stable reduction if and only if the inertia subgroup of GKi acts
+                                   ABSOLUTE ANABELIAN GEOMETRY                                                        23
+
+unipotently on Δab
+                       Yi ⊗   Z′ and trivially on the (ﬁnite) set of conjugacy classes of inertia
+groups of cusps in ΔXi (i.e., the set of cusps of (Xi)Ki ⊗Ki Ki — cf. Lemma 1.3.9).
+[Note that this condition is group-theoretic, by Proposition 1.2.1, (ii).] ⃝
+
+
+      Now let us assume that (Xi)Ki has stable reduction over OKi. Denote the stable
+model of (Xi)Ki over OKi by:
+
+                                             (Xi)OKi     →   Spec(OKi)
+
+Here, in the case where ri > 0, we mean by the term “stable model” the complement of
+the marked points in the unique stable pointed curve over OKi that extends the pointed
+curve over Ki determined by (Xi)Ki. Then, by the theory of [Mzk4], §2, 8, there exists
+a well-deﬁned quotient
+                                                           ↠Πadm
+                                               Π(Xi)Ki           (Xi)Ki
+
+whose ﬁnite quotients correspond to (subcoverings of) admissible coverings of the result
+                                    to rings of integers of tamely ramiﬁed extensions of Ki. In
+of base-changing (Xi)OKi
+particular, we have a natural exact sequence:
+
+                                     1 →   ΔaXdim   →   Πadm       →   Glog   →   1
+                                                          (Xi)Ki          ki
+
+(where Δadm        is deﬁned so as to make the sequence exact). Moreover, Πadm                                    itself
+             Xi                                                                                          (Xi)Ki
+admits a natural quotient (cf. [Mzk4], §3)
+
+                                                   ↠Πadm           ↠Πet
+                                       Π(Xi)Ki           (Xi)Ki          (Xi)Ki
+
+whose ﬁnite quotients correspond to coverings of (Xi)Ki that extend to ﬁnite ´etale
+                              which are tamely ramiﬁed at the cusps. In particular, we have a
+coverings of (Xi)OKi
+natural exact sequence:
+
+                                      1 →   Δet                    →Gki →1
+                                               Xi →    Πe(Xti)Ki
+
+(where Δet
+             Xi is deﬁned so as to make the sequence exact).
+
+Lemma 2.2.              (Admissible and E´tale Quotients)
+
+                                                   , Πadm       , and Δadm       are all slim.
+      (i) The proﬁnite groups Π(Xi)Ki                                      Xi
+                                                       (Xi)Ki
+
+      (ii) The morphism αX is compatible with the quotients
+
+                                                   ↠Πadm           ↠Πet
+                                       Π(Xi)Ki           (Xi)Ki          (Xi)Ki
+
+              .
+of Π(Xi)Ki
+24                                                 SHINICHI MOCHIZUKI
+
+Proof.                                                                                                follows formally from
+             We begin with assertion (i). The slimness of Π(Xi)Ki
+Theorem 1.1.1, (ii); Lemma 1.3.1. Next, let us assume that Δadm                                               has already been
+                                                                                                       Xi
+shown to be slim. Then it follows formally from Proposition 1.2.3, (iii), that Πadm                                                   is
+                                                                                                                           (Xi)Ki
+slim.
+
+       Thus, to complete the proof of assertion (i), it suﬃces to show that Δadm                                             is slim.
+                                                                                                                      Xi
+We argue as in Lemma 1.3.1, i.e., we consider the covering associated to an open normal
+subgroup H ⊆Δadm
+                          Xi . To simplify notation, we assume that (Xi)ki is “that covering”;
+then it suﬃces to show (cf. the proof of Lemma 1.3.1) that any automorphism (ki-linear)
+
+σ of (Xi)ki which acts trivially on (ΔaXdim)ab is itself trivial. We may assume without
+loss of generality [i.e., by taking H to be suﬃciently small] that (Xi)ki is sturdy (cf.
+[Mzk4], Deﬁnition 1.1) — i.e., that the normalizations of all the geometric irreducible
+
+components of (Xi)ki have genus ≥                       2. Then by [Mzk4], Proposition 1.3, it follows that
+σ acts trivially on the set of geometric irreducible components of (Xi)ki. In particular,
+σ acts on each such geometric irreducible component individually. Thus, by considering
+the action of σ on the torsion points of the Jacobians of each these geometric irreducible
+
+components of (Xi)ki (cf. the proof of Lemma 1.3.1), we conclude that σ acts as the
+identity on each of these geometric irreducible components, as desired.
+
+       Next, we turn to assertion (ii). For Πadm                           , this follows (essentially) from Propo-
+                                                                  (Xi)Ki
+sition 8.4 of [Mzk4] (together with Lemma 1.3.9, which shows that αX preserves the
+pro-p inertia groups associated to the cusps in Π(Xi)Ki). Of course, in [Mzk4], K1 = K2
+and αK is the identity, but in fact, the only property of αK necessary for the proof of
+[Mzk4], Proposition 8.4 — which is, in essence, a formal consequence of [Mzk4], Lemma
+8.1 (concerning unramiﬁed quotients of the p-adic Tate module of a semi-abelian vari-
+
+ety over a p-adic local ﬁeld) — is that αK preserve the inertia and wild inertia groups
+(which we know, by Proposition 1.2.1, (ii); Proposition 1.2.3, (i), of the present paper).
+
+       Similarly, the portion of assertion (ii) concerning Πet                                   follows (essentially) from
+                                                                                       (Xi)Ki
+[Mzk4], Proposition 3.2, at least in the case ri = 0. That is to say, even though αK is
+not necessarily the identity in the present discussion, the only properties of αK that are
+necessary for the proof of [Mzk4], Proposition 3.2, are Proposition 1.2.3, (i); Proposition
+1.2.4, (ii) (of the present paper).
+
+       Finally, to treat the case of arbitrary ri > 0, we argue as follows: Consider an
+open normal subgroup H ⊆                     Πadm        . Then observe that there exists an open normal
+                                                (Xi)Ki
+subgroup H′ ⊆          Πadm         such that the orders of the ﬁnite groups Πadm                              /H, Πadm           /H′
+                          (Xi)Ki                                                                     (Xi)Ki              (Xi)Ki
+are relatively prime and such that the covering of (Xi)ki determined by H′ is sturdy.
+Moreover, [by the assumption of relative primeness] it follows easily that the covering
+determined by H is “of ´etale type” (i.e., arises from a quotient of Πet                                            ) if and only
+                                                                                                           (Xi)Ki
+if it becomes a covering “of ´etale type” after base-change via the covering determined
+
+by H′. Thus, we conclude that we may assume without loss of generality that (Xi)ki is
+sturdy.
+                                   ABSOLUTE ANABELIAN GEOMETRY                                                        25
+
+      Now, let us observe that since (Xi)ki is sturdy, it admits admissible coverings “of
+´etale type” with arbitrarily large prime-to-p ramiﬁcation at the cusps. Thus, [since the
+condition that an admissible covering be “of ´etale type” amounts to the condition that
+there be no ramiﬁcation at the nodes or at the prime of OKi] we conclude that the
+covering of (Xi)ki determined by H is of ´etale type if and only if, for every open normal
+H′′ ⊆    Πadm        which has ramiﬁcation index divisible by the prime-to-p portion of the
+            (Xi)Ki
+order of the ﬁnite group Πadm                /H at all of the cusps, it becomes a covering of ´etale
+                                     (Xi)Ki
+type after base-change by the covering determined by H′′. [Indeed, the necessity
+of this condition is clear; the suﬃciency of this condition follows from the existence of
+coverings of ´etale type with arbitrarily large prime-to-p ramiﬁcation at the cusps. Also,
+we note that by Lemma 1.3.9, this condition is preserved by αX.] On the other hand,
+such base-changed coverings are [by construction] necessarily unramiﬁed at the cusps.
+Thus, the issue of whether or not this base-changed covering is of ´etale type reduces
+
+— by Lemma 1.3.9, which shows that αX preserves the quotient Π(Xi)Ki                                      ↠    Π(Yi)Ki
+— to the “ri = 0” case, which has already been resolved. This completes the proof of
+assertion (ii) in the case ri > 0. ⃝
+
+
+Lemma 2.3.                  (Group-Theoreticity of Dual Semi-Graphs of the Special
+
+Fiber) The morphism αX induces an isomorphism
+
+                                                                 ∼
+                                          αX,Γc : Γc            →   Γc
+                                                       (X1)k1         (X2)k2
+
+between the “dual semi-graphs with compact structure” (i.e., the usual dual graphs
+         , together with extra edges corresponding to the cusps — cf. the Appendix) of
+Γ(Xi)ki
+                                                . Moreover, αX,Γc is functorial with respect to pas-
+the special ﬁbers (Xi)ki of (Xi)OKi
+sage to ﬁnite ´etale coverings of the (Xi)Ki.
+
+
+Proof.      Indeed, if one forgets about the “compact structure”, then this is a formal
+                                                                                                                      ↠
+consequence of Lemma 1.3.9 [which shows that αX preserves the quotient Π(Xi)Ki
+          ]; Lemma 2.2, (ii), and the theory [concerning the ri = 0 case] of [Mzk4], §1 – 5,
+Π(Yi)Ki
+summarized in [Mzk4], Corollary 5.3. Even though αK is not necessarily the identity
+in the present discussion, the only properties of αK that are necessary for the proof of
+[Mzk4], Corollary 5.3 are Proposition 1.2.3, (i); Proposition 1.2.4, (ii) (of the present
+paper). That is to say, the point is that the Frobenius element is preserved, which means
+that the weight ﬁltrations on l-adic cohomology (where l is a prime distinct from p) are,
+as well.
+
+      The compatibility with the “compact structure” follows from the pro-l (where l = p)
+portion of Lemma 1.3.9, together with the easily veriﬁed fact (cf. the proof of Lemma
+1.3.7) that the inertia group of a cusp in Πadm                      is contained (up to conjugacy) in the
+                                                            (Xi)Ki
+decomposition group of a unique irreducible component of (Xi)ki. ⃝
+26                                                 SHINICHI MOCHIZUKI
+
+
+       Next, we would like to show that αX is necessarily “of degree 1”. This is essentially
+the argument of [Mzk4], Lemma 9.1, but we present this argument in detail below since
+
+we are working here under the assumption that αK is arbitrary.                                             For simplicity, we
+
+assume until further notice is given that:
+
+
+       (∗CSSN)        ri = 0 [i.e., the curves are compact] and, moreover, the special ﬁber
+
+                                    is singular and sturdy (cf. [Mzk4], Deﬁnition 1.1) — i.e.,
+       (Xi)ki of (Xi)OKi
+
+       the normalizations of all the geometric irreducible components of (Xi)ki have
+       genus ≥       2 — and has a noncontractible dual semi-graph Γc                                          — i.e., this
+                                                                                                     (Xi)ki
+       semi-graph is not a tree.
+
+
+(These conditions may always be achieved by replacing (Xi)Ki by a ﬁnite ´etale covering
+
+of (Xi)Ki — cf. [Mzk4], Lemma 2.9; [Mzk4], the ﬁrst two paragraphs of the proof of
+Theorem 9.2.)
+
+       We begin by introducing some notation. Write:
+                                                                def
+                                                           Vi   = Δab
+                                                                       Xi;
+                                        def
+                                   Hi   = H1sing(Γc              , Z) = H1sing                 , Z)
+                                                         (Xi)ki                     (Γ(Xi)ki
+
+(where “Hsing” denotes the ﬁrst singular homology group). Thus, by considering the
+                1
+                                                                                                                      , we obtain
+coverings of (Xi)OKi             induced by unramiﬁed coverings of the graph Γ(Xi)ki
+natural (group-theoretic!) “combinatorial quotients”:
+
+                                                                     def
+                                                  Vi ↠(Hi)Z           = Hi ⊗Z
+
+
+Lemma 2.4.                       (Ordinary New Parts, after Raynaud) For a “suﬃciently
+
+large prime number l” (where “suﬃciently large” depends only on p, gi), and after
+
+possibly replacing Ki by a ﬁnite unramiﬁed extension of Ki, there exists a cyclic ´etale
+                                                                                                                                    def
+                                                                of degree l such that the “new part” Vinew                           =
+covering (Zi)OKi            →   (Xi)OKi       of (Xi)OKi
+Δab        /Δab
+                           of the abelianized geometric fundamental group of (Zi)Ki satisﬁes the
+   (Zi)Ki       (Xi)Ki
+following:
+
+
+   (i) We have an exact sequence:
+
+                                                                def
+                             0 →    Vimlt    →   (Vinew)Zp       = Vinew      ⊗                i    →    0
+                                                                                 Z Zp →      V etl
+
+       — where Vietl          is an unramiﬁed GKi-module, and Vimlt                              is the Cartier dual
+
+       of an unramiﬁed GKi-module.
+
+  (ii)     The “combinatorial quotient” of Δab                                 (arising from the coverings of
+                                                                    (Zi)Ki
+                    induced by unramiﬁed coverings of the dual semi-graph of the special
+       (Zi)OKi
+                               ) induces a nonzero quotient V new                       ↠    (Hnew)                    .
+       ﬁber of (Zi)OKi                                                           i               i      Z of Vinew
+                                   ABSOLUTE ANABELIAN GEOMETRY                                                        27
+
+Here, the injection Δab               →  Δab
+                                                      is the injection induced by pull-back via (Zi)Ki →
+                             (Xi)Ki          (Zi)Ki
+(Xi)Ki and Poincar´e duality (or, alternatively, by the “Verlagerung”).
+
+
+Proof.     Note that since both conditions (i), (ii) are group-theoretic, they may be realized
+simultaneously for i = 1, 2.             Now to satisfy condition (i), it suﬃces — cf., e.g., the
+
+discussion in [Mzk4], §8, of “VG”, “VGord” — to choose the covering so that the “new
+                                                                                                                     are
+parts” of the Jacobians of the irreducible components of the special ﬁber of (Zi)OKi
+all ordinary. That this is possible for l suﬃciently large is a consequence of a theorem of
+Raynaud (as formulated, for instance, in [Tama1], Lemma 1.9). Then let us observe that,
+                                                                                   so that it is nontrivial over
+so long as we choose the ´etale covering (Zi)OKi                   →   (Xi)OKi
+every irreducible component of (Xi)ki, condition (ii) is automatically satisﬁed: Indeed,
+                   def
+if we write hi     = rkZ(Hi) — so hi > 0 since Γc                      is assumed to be noncontractible —
+                                                               (Xi)ki
+then to assert that condition (ii) fails to hold — i.e., that there are “no new cycles in
+the dual graph” — is to assert that we have an equality of Euler characteristics:
+
+                                                                                    
+                                    gZ,j    + hi −    1 = l            gX,j     + hi −1
+                               j                                   j
+
+(where the ﬁrst (respectively, second) sum is the sum of the genera of the irreducible
+                                                                                                       )). But, since
+components of the geometric special ﬁber of (Zi)OKi                     (respectively, (Xi)OKi
+
+
+                                            (gZ,j −1) =             l(gX,j −1)
+                                        j                      j
+
+                                                              
+                                              
+we thus conclude that (l −1) =                                   + hi(l −1), hence that 1 = (
+                                                   j (l −  1)                                               j 1) + hi
+— which is absurd, since both the sum and hi are ≥1. This completes the proof. ⃝
+
+
+Remark 2.4.1.            The author would like to thank A. Tamagawa for explaining to him
+the utility of Raynaud’s theorem in this sort of situation.
+
+
+      In the following discussion, to keep the notation simple, we shall replace (Xi)Ki by
+some (Zi)Ki as in Lemma 2.4. Thus, Vinew                     is a GKi-quotient module of Vi. Moreover,
+we have a surjection
+
+                                                Vinew   ↠    (Hinew)
+                                                                      Z
+
+such that the quotient (Hi)                         i    )
+                                        Z ↠     (Hnew     Z is deﬁned over Z, i.e., arises from a quo-
+tient Hi ↠       Hinew. (Indeed, this last assertion follows from the fact that the quotient
+Hi ↠    Hinew   arises as the cokernel (modulo torsion) of the morphism induced on ﬁrst sin-
+gular cohomology modules by a ﬁnite (ramiﬁed) covering of graphs — i.e., the covering
+                                                                                    of Lemma 2.4.)
+induced on dual graphs by the covering (Zi)OKi                      →   (Xi)OKi
+28                                                SHINICHI MOCHIZUKI
+
+       On the other hand, the cup product on group cohomology gives rise to a nondegen-
+
+erate (group-theoretic!) pairing
+
+                                                                    def
+                       V ∨                                          = H2(ΔXi, μ
+                         i ⊗Z Vi∨ ⊗Z μZ(Ki) →                 Mi                          Z(Ki)) (∼= Z)
+
+                                         def
+(where we think of Vi∨                   =     Hom(Vi, Z) as H1(ΔXi, Z)), hence, by restriction to
+
+(V new)∨     →   V ∨
+   i                i , a pairing
+
+                                                                            def
+               (Vinew)∨      ⊗        i     )∨  ⊗                           = H2(ΔXi, μ
+                                Z (V new           Z μZ(Ki) →         Mi                         Z(Ki)) (∼= Z)
+
+which is still nondegenerate (over Q), since it arises from an ample line bundle — namely,
+
+the restriction of the polarization determined by the theta divisor on the Jacobian of
+
+                                                              This pairing determines an “isogeny” (i.e., a
+(Xi)Ki to the “new part” of (Xi)Ki.
+morphism which is an isomorphism over Q):
+
+                                      (Vinew)∨      ⊗                                    i
+                                                       Z μZ(Ki) ⊗Z Mi∨ →              V new
+
+Thus, if we take the dual of the surjection discussed in the preceding paragraph, then
+
+we obtain an inclusion
+
+                  (Hnew)∨                                               )∨⊗μ
+                      i               Z(Ki) ⊗      Mi∨ →      (Vinew             Z(Ki) ⊗       Mi∨ →     Vinew
+                             Z ⊗μ
+
+which (as one sees, for instance, by applying the fact that μ
+                                                                                              Z(Ki)GKi = 0) maps into
+the kernel of the surjection V new                 ↠    (Hnew)
+                                            i               i      Z.
+
+       Next, let us observe that the kernel Ni of the surjection of unramiﬁed GKi-modules
+
+(i.e., Gki-modules)
+                                                      Vietl  ↠   (Hinew)Zp
+
+satisﬁes:
+
+                                  H0(Gki, Ni ⊗         Qp) = H1(Gki, Ni ⊗              Qp) = 0
+
+(Indeed, Ni arises as a submodule of the module of p-power torsion points of an abelian
+
+variety over ki, so the vanishing of these cohomology groups follows from the Riemann
+
+Hypothesis for abelian varieties over ﬁnite ﬁelds (cf., e.g., [Mumf], p. 206), i.e., the
+
+fact that (some power of) the Frobenius element of Gki acts on Ni with eigenvalues
+which are algebraic numbers with complex absolute values equal to a nonzero rational
+
+power of p.)          In particular, we conclude that the above surjection admits a unique
+
+GKi-equivariant splitting (Hinew)Zp →                       (Vietl)Qp. Similarly, (by taking Cartier duals)
+the injection (Hnew)∨                                                       also admits a unique GKi-equivariant
+                        i      Zp ⊗μZp(Ki) ⊗Mi∨ →                 Vimlt
+
+splitting over Qp. Thus, by applying these splittings, we see that the GKi-action on
+(Vinew
+         )Zp determines a p-adic extension class
+
+                   i    )∨                                                                                     i    )∨               i
+(ηi)Zp ∈     {(Hnew       Qp}⊗2⊗Mi∨⊗(H1(Ki, μZ(Ki))/Hf1 (Ki, μZ(Ki))) = {(Hnew                                        Qp}⊗2⊗M∨
+                               ABSOLUTE ANABELIAN GEOMETRY                                              29
+
+
+where (by Proposition 1.2.1, (vii)) H1(Ki, μ
+                                                      Z(Ki)) may be identiﬁed with (Ki×)∧, and
+we deﬁne
+                                        def                    ∼
+                    H1                   = O×     ⊆  (K×      →   H1(Ki, μ
+                      f (Ki, μZ(Ki))          Ki        i )∧                  Z(Ki))
+
+so the quotient group (H1(Ki, μZ(Ki))/Hf1 (Ki, μZ(Ki))) may be identiﬁed with Z.
+
+     Next, let us observe that the kernel N′                      )               )
+                                                     i of (Vinew   Z′ ↠   (Hinew   Z′ is an unramiﬁed
+
+representation of GKi (since it arises from the module of prime-to-p-power torsion points
+
+of a semi-abelian variety over ki). Moreover, the injection of unramiﬁed GKi-modules
+
+                                 (Hinew)∨                               i
+                                         Z′ ⊗  μZ′(Ki) ⊗    Mi∨ →    N′
+
+splits uniquely over Q, since (by the Riemann Hypothesis for abelian varieties over ﬁnite
+
+ﬁelds — cf., e.g., [Mumf], p. 206) the Frobenius element of Gki acts on the smaller
+module (respectively, quotient by this smaller module) with weight 1 (respectively, 1
+                                                                                                       2).
+Thus, just as in the p-adic case, we may construct a prime-to-p-adic extension class
+
+(ηi)                                        )
+    Z′ from the GKi-action on (Vinew         Z′, which, together with (ηi)Zp, yields an extension
+class (cf. [FC], Chapter III, Corollary 7.3):
+
+
+ηi ∈{(Hinew)∨                                                                           i    )∨
+               Z}⊗2⊗Mi∨⊗{H1(Ki, μZ(Ki))/Hf1 (Ki, μZ(Ki))} ⊗                   Q = {(Hnew      Z}⊗2⊗Mi∨ ⊗      Q
+
+That is to say, ηi may be thought of as a (group-theoretically reconstructible!) bilinear
+
+form:
+                                                               def
+                           ⟨−, −⟩i : (Hinew)⊗2    →   (M∨       = Mi∨    ⊗   Q
+                                                          i )Q
+                                              Z
+
+Moreover:
+
+
+Lemma 2.5.                                                                       ” as in Lemma 2.4.
+                       Assume that (Xi)OKi         arises as some “(Zi)OKi
+Then:
+
+     (i) (Positive Rational Structures) The image of (Hinew)⊗2 under the morphism
+
+(Hnew)⊗2    →(M∨
+   i                i )Q forms a rank one Z-submodule of (Mi∨)Q. Moreover, for any two
+        Z
+nonzero elements a, b ∈      Hi, ⟨a, a⟩i diﬀers from ⟨b,b⟩i by a factor in Q>0 (i.e., a positive
+
+rational number). In particular, this image determines a “Q>0-structure” on (Mi∨)Q,
+
+i.e., a Q-rational structure on (M∨
+                                          i )Q, together with a collection of generators of this
+
+Q-rational structure that diﬀer from one another by factors in Q>0. Finally, this Q>0-
+
+structure is the same as the Q>0-structure on Mi∨              determined by the ﬁrst Chern class
+
+of an ample line bundle on (Xi)Ki in Mi = H2(ΔXi, μZ(Ki)).
+
+     (ii) (Preservation of Degree) The isomorphism
+
+                                                    ∼
+                     M1 = H2(ΔX1, μZ(K1))          →   H2(ΔX2, μZ(K2)) = M2
+
+
+induced by αX preserves the elements on both sides determined by the ﬁrst Chern class
+
+of a line bundle on (Xi)Ki of degree 1.
+30                                           SHINICHI MOCHIZUKI
+
+Proof.      Indeed, assertion (i), follows formally from [FC], Chapter III, Corollary 7.3,
+
+and Theorem 10.1, (iii) (by considering “new part” of the Jacobian of (Xi)Ki equipped
+with the polarization induced by the theta polarization on the Jacobian).
+
+      As for assertion (ii), the elements in question are the unique elements that, on the
+one hand, are rational and positive with respect to the structures discussed in assertion
+(i), and, on the other hand, generate Mi as a Z-module. ⃝
+
+Remark 2.5.1.              Note that the conclusion of Lemma 2.5, (ii), is valid not just for
+(Xi)Ki, but for any ﬁnite ´etale cover of the original (Xi)Ki, i.e., even if this cover does
+                                      ” as in Lemma 2.4. Indeed, this follows from the fact that
+not arise as some “(Zi)OKi
+the crucial “Q>0-structure” of Lemma 2.5, (i), is preserved by pull-back to such a cover,
+which just multiplies the Chern class at issue in Lemma 2.5, (ii), by the degree of the
+cover (an element of Q>0!).
+
+Remark 2.5.2.            In the discussion of [Mzk4], §9, it was not necessary to be as careful
+
+as we were in the discussion above in constructing the p-adic class (ηi)Zp (i.e., “μp” in
+the notation of loc. cit.). This is because in loc. cit., we were working over a single
+
+p-adic base-ﬁeld “K”. In this more restricted context, the extension class (ηi)Zp may be
+extracted much more easily from Vi by simply forming the quotient by the submodule
+of H1(Ki, Ker((Vi)Zp ↠             (Hi)Zp)) generated by the elements which are “crystalline”,
+or, more simply, of “geometric origin” (i.e., arise from OK-rational points of the for-
+mal group associated to the p-divisible group determined — via “Tate’s theorem” (cf.
+
+Theorem 4 of [Tate]) — by the GKi-module Ker((Vi)Zp ↠                            (Hi)Zp)). Unfortunately, the
+author omitted a detailed discussion of this aspect of the argument in the discussion of
+[Mzk4], §9.
+
+Remark 2.5.3.               Relative to Remark 2.5.2, we note nevertheless that even in the
+discussion of [Mzk4], §9, it is still necessary to work (at least until one recovers the
+
+“Q>0-structure” — cf. Remark 2.5.1) with (Xi)Ki such that the dual graph of the
+special ﬁber (Xi)ki is noncontractible. This minor technical point was omitted in the
+discussion of [Mzk4], §9.
+
+
+      Next, let us write (X ilog
+                                         )OKi   for the log scheme obtained by equipping (Xi)OKi
+                                                                                                                 which
+with the log structure determined by the monoid of regular functions ∈                             O(Xi)OKi
+                                                                               . Thus, in the terminology of
+are invertible on the open subscheme (Xi)Ki ⊆                       (Xi)OKi
+[Kato2], (X ilog           is log regular. Also, let us write (X ilog
+                   )OKi                                                       )ki for the log scheme obtained
+by equipping (Xi)ki with the log structure determined by restricting the log structure
+of (X log                                                ↠   Πadm        determines a “universal admissible
+       i  )OKi. Thus, the quotient Π(Xi)Ki
+                                                                (Xi)Ki
+covering”
+                                               (X
+log                 )ki
+                                                  i   )ki →    (X ilog
+                                   ABSOLUTE ANABELIAN GEOMETRY                                                        31
+
+of (X log)ki.
+       i
+
+      Now let us choose a connected component I
+i of the ki-smooth locus (i.e., the com-
+plement of the nodes) of (X
+log
+                                        i   )ki. Write Ii ⊆          (Xi)ki for the image of I
+i in (Xi)ki.
+Thus,
+                                                       I
+i →   Ii
+
+is a “tame universal covering” of Ii (i.e., a universal covering of the hyperbolic curve
+Ii among those ﬁnite ´etale coverings that are tamely ramiﬁed at the “cusps” of this
+hyperbolic curve).          In the following discussion, we shall also assume, for simplicity,
+
+that Ii is geometrically connected over ki (a condition that may always be achieved by
+replacing Ki by a ﬁnite unramiﬁed extension of Ki).
+
+      Now the Galois group ΠIi of this covering may also be thought of as the quotient
+of the decomposition group in Πadm                     of I
+i by its inertia group. In particular, since
+                                             (Xi)Ki
+ΠIi is formed by taking the quotient by this inertia group, it follows that the surjection
+Πadm       ↠   Glog   induces a natural surjection
+  (Xi)Ki          ki
+
+                                                     ΠIi ↠Gki
+
+whose kernel is the geometric (tame) fundamental group π1tame                                   ) of Ii.
+                                                                                       ((Ii)ki
+
+      Finally, we observe that it makes sense to speak of I
+1 and I
+2 as corresponding
+via αX. Indeed, by Lemma 2.3, αX induces an isomorphism between the pro-graphs
+determined by the (X
+ilog)ki. Thus, the I
+i may be said to correspond via αX when the
+vertices that they determine in these pro-graphs correspond. Moreover, when the I
+i
+correspond via αX, it follows (by considering the stabilizer of the vertex determined
+by I
+i) that αX induces a bijection between the respective decomposition groups Di in
+Πadm       of I
+i, as well as between the respective inertia subgroups of these decomposi-
+  (Xi)Ki
+tion groups Di (which may be characterized group-theoretically as the centers of the
+subgroups Di        Ker(Πadm            ↠   Gki), since π1tame                ) is center-free — cf. Lemma
+                               (Xi)Ki                                 ((Ii)ki
+1.3.10). Thus, in summary, αX induces a commutative diagram:
+                                                           ∼
+                                                 ΠI1       →      ΠI2
+
+                                                   ⏐	               ⏐
+                                                           ∼
+                                                 Gk1       →      Gk2
+
+We are now ready (cf. [Mzk4], §7) to apply the main result of [Tama1]. This result
+states that commutative diagrams as above are in natural bijective correspondence with
+commutative diagrams
+                                                           ∼
+                                                   I
+1     →      I
+2
+
+                                                    ⏐	             ⏐
+                                                           ∼
+                                                   I1      →      I2
+32                                                 SHINICHI MOCHIZUKI
+
+
+lying over commutative diagrams
+
+                                                                   ∼
+                                                          k1      →       k2
+
+                                                          ⏐	               ⏐
+
+                                                                   ∼
+                                                          k1      →       k2
+
+(cf. Theorem 1.3.11). In particular, these commutative diagrams induce an isomorphism
+
+                                                                   ∼
+                       (Z′ ∼=) H2                , μ             →    H2              , μ
+                                     c ((I1)k1        Z′(k1))             c ((I2)k2        Z′(k2)) (∼= Z′)
+
+(where “H2
+                c ” denotes ´etale cohomology with compact supports — cf. [Milne], Chapter
+III, Proposition 1.29; Remark 1.30) which maps the element “1” (i.e., the element
+
+determined by the ﬁrst Chern class of a line bundle of degree 1) on the left to the
+                                                                                                                                ∼
+element “1” on the right. (Indeed, this follows from the fact that the morphism I1                                              →   I2
+
+appearing in the above commutative diagram is an isomorphism, hence of degree 1.)
+                                                         ∼
+Note that the isomorphism μ                              →    μ
+                                              Z′(k1)            Z′(k2) that we use here is that obtained from
+the commutative diagram above, i.e., that provided by Theorem 1.3.11.
+
+
+Lemma 2.6.                    (Compatibility of Isomorphisms Between Roots of Unity)
+
+                                                                         ” as in Lemma 2.4. Then the following
+Assume that (Xi)OKi               arises as some “(Zi)OKi
+diagram
+                                                                   ∼
+                                                 μ                →        μ
+                                                   Z′(k1)                     Z′(k2)
+
+                                                     ⏐	                         ⏐
+
+                                                                   ∼
+                                                μ                 →        μ
+                                                  Z′(K1)                     Z′(K2)
+
+— in which the vertical morphisms are the natural ones (obtained by considering Te-
+
+ichmu¨ller representatives); the upper horizontal morphism is the morphism determined
+
+by Theorem 1.3.11; and the lower horizontal morphism is the morphism determined by
+
+Proposition 1.2.1, (vi) — commutes.
+
+
+Proof.      Indeed, the diagram in the statement of Lemma 2.6 induces a diagram:
+
+                                                         ∼
+                    H2              , μ                  →        H2             , μ
+                       c ((I1)k1        Z′(k1))                      c ((I2)k2        Z′(k2))
+
+                                   ⏐	                                           ⏐	                       . . . (∗1)
+
+                                                         ∼
+                    H2              , μ                  →       H2              , μ
+                       c ((I1)k1        Z′(K1))                     c ((I2)k2        Z′(K2))
+
+Moreover, we have a diagram
+
+                                                         ∼
+                   H2              , μ                   →        H2              , μ
+                      c ((I1)k1        Z′(K1))                       c ((I2)k2        Z′(K2))
+
+                                  ⏐	                                             ⏐	                        . . . (∗2)
+
+                                                         ∼
+                                    , μ                  →                         , μ
+                  H2((X1)K1             Z′(K1))                  H2((X2)K2             Z′(K2))
+                                       ABSOLUTE ANABELIAN GEOMETRY                                                                   33
+
+where the horizontal morphisms are induced by αK (cf. Proposition 1.2.1, (vi)), and
+the vertical morphisms are induced “group-theoretically” as follows: First, observe that
+[since we continue to operate under the assumption (∗CSSN)]
+
+                                  , μ
+                 H2((Xi)Ki            Z′(Ki)) ∼= H2(ΔXi, μZ′(Ki)) ∼= H2(ΔaXdim, μZ′(Ki))
+
+while
+
+             H2             , μ                                 , μ                                      ), μ
+                c ((Ii)ki       Z′(Ki)) ∼= H2((Ii)ki                Z′(Ki)) ∼= H2(π1((Ii)ki                    Z′(Ki))
+
+(where we write Ii for the unique nonsingular compactiﬁcation of Ii). Moreover, since
+we continue to operate under the assumption (∗CSSN), it follows (cf.                                              the discussion
+of “Second Cohomology Groups” in the Appendix) that the natural “push-forward”
+morphism in ´etale cohomology
+
+                          ), μ                                  , μ
+    (H2(π1((Ii)ki              Z′(Ki)) ∼=) Hc2 ((Ii)ki              Z′(Ki))
+
+                                                 →    H2((Xi)ki ⊗ki ki, μZ′(Ki)) (∼= H2(ΔeXti, μZ′(Ki)))
+
+may be reconstructed group-theoretically (by using the various natural homomorphisms
+              ) →    Δet
+π1((Ii)ki               Xi [well-deﬁned up to composite with an inner automorphism]). Thus,
+the desired vertical morphisms of diagram (∗2) may be obtained by composing these
+“push-forward” morphisms with the morphisms
+
+                                   H2(Δet
+                                             Xi, μZ′(Ki)) →           H2(ΔaXdim, μZ′(Ki))
+
+induced by the surjections Δadm                       ↠    Δet
+                                               Xi             Xi [which are group-theoretic by Lemma 2.2,
+(ii)]. In particular, we thus see that the vertical morphisms of diagram (∗2) are group-
+theoretic, i.e., (in other words) diagram (∗2) commutes.
+
+       Now let us compose the above two diagrams (∗1), (∗2) to form a single diagram:
+
+                                                         ∼
+                   H2              , μ                   →         H2             , μ
+                      c ((I1)k1        Z′(k1))                        c ((I2)k2        Z′(k2))
+
+                                  ⏐	                                             ⏐	                        . . . (∗3)
+                                                         ∼
+                                    , μ                  →                         , μ
+                  H2((X1)K1             Z′(K1))                  H2((X2)K2             Z′(K2))
+
+Note that this diagram (∗3) commutes, since, by Lemma 2.5, (ii) [applied to the lower
+horizontal morphism of (∗3)]; the discussion immediately preceding the present Lemma
+2.6 [applied to the upper horizontal morphism of (∗3)]; and the discussion of “Second
+Cohomology Groups” in the Appendix [applied to the vertical morphisms of (∗3)], all
+of the morphisms of this diagram are compatible with the elements “1” determined
+by the ﬁrst Chern class of a line bundle of degree 1. But this implies that diagram
+
+(∗1) commutes (since diagram (∗2) has already been shown to be commutative, and
+all the arrows in both of these diagrams (∗1), (∗2) are isomorphisms between rank one
+34                                        SHINICHI MOCHIZUKI
+
+free Z′-modules). On the other hand, since diagram (∗1) was obtained by applying
+the functors H2               , −) (which are manifestly faithful, at least when restricted to
+                   c ((Ii)ki
+constant coeﬃcient modules which are ﬁnitely generated and free over Z′ — as in the
+present situation) to the diagram appearing in the statement of Lemma 2.6, we thus
+conclude that the diagram appearing in the statement of Lemma 2.6 is commutative,
+as desired. ⃝
+
+
+      The signiﬁcance of Lemma 2.6 from our point of view is the following: Lemma 2.6
+
+implies that αK induces an isomorphism
+
+                                                            ∼
+                                                   : Glog   →  Glog
+                                            αGlog      k1         k2
+                                               k
+
+which satisﬁes the hypothesis of Proposition 1.2.4, (iii). Thus, we conclude from Propo-
+                                     arises geometrically. In particular, it follows that we may
+sition 1.2.4, (iii), that αGlog
+                                 k
+apply [Mzk4], Theorem 7.2, to the commutative diagram
+
+                                                       ∼
+                                        Πadm           →      Πadm
+                                           (X1)K1               (X2)K2
+
+                                             ⏐	                   ⏐
+                                                       ∼
+                                           Glog        →        Glog
+                                             k1                    k2
+
+(where we note that Lemma 2.6 also implies — when translated into the terminology
+of [Mzk4], §7 — that the “RT-degree” associated to this commutative diagram is 1, as
+is necessary for the application of [Mzk4], Theorem 7.2). In particular, we conclude
+that the above commutative diagram of fundamental groups arises geometrically from
+a commutative diagram:
+                                                       ∼
+                                        (X log)k1      →      (X log)k2
+                                           1                     2
+
+                                             ⏐	                   ⏐
+                                                       ∼
+                                           klog        →         klog
+                                             1                    2
+
+Moreover, the isomorphism exhibited in the upper horizontal arrow of this commutative
+diagram is easily seen to be functorial with respect to arbitrary ﬁnite ´etale coverings of
+                                                                                                               ).
+the (Xi)Ki (i.e., not just coverings that arise from ﬁnite ´etale coverings of the (Xi)OKi
+Indeed, this functoriality follows formally from the uniqueness assertion in Proposition
+1.2.4, (iii), and the fact that dominant (i.e., not just ﬁnite ´etale) morphisms between
+proper hyperbolic curves in characteristic p may be distinguished by considering the
+morphisms that they induce between the respective Jacobians, hence, in particular, by
+the morphisms that they induce between the l-power torsion points (where l = p) of
+the respective Jacobians. [Note also that the morphisms between log structures at the
+nodes are uniquely determined by the morphisms between the various normal bundles
+on the branches at the nodes — cf. [Mzk3], §3.7, 3.8, 3.10.] Thus, in summary:
+                                       ABSOLUTE ANABELIAN GEOMETRY                                                                 35
+
+Theorem 2.7.               (Group-Theoretic Reconstruction of the Logarithmic Special
+
+Fiber of a p-adic Hyperbolic Curve) Let p be a prime number. For i = 1, 2, let Ki
+
+be a ﬁnite extension of Qp, and (Xi)Ki a hyperbolic curve over Ki whose associated
+pointed stable curve has stable reduction over OKi. Denote the resulting “stable model”
+
+of (Xi)Ki over OKi by (Xi)OKi. Assume that we have chosen basepoints of the (Xi)Ki
+(which thus induce basepoints of the Ki). Then every isomorphism of proﬁnite groups
+              ∼
+                               induces commutative diagrams:
+Π(X1)K1      →    Π(X2)K2
+
+                                       ∼                                                    ∼
+                                      →                                   Πadm              →       Πadm
+                     Π(X1)K1                  Π(X2)K2                        (X1)K1                    (X2)K2
+
+                          ⏐	                       ⏐	                          ⏐	                        ⏐
+                                       ∼                                                    ∼
+                        GK1           →          GK2                         Glog           →          Glog
+                                                                                k1                        k2
+
+Moreover, the latter commutative diagram (of admissible quotients Πadm                                                      of the
+                                                                                                                 (Xi)Ki
+            lying over the tame Galois groups Glog                      of the Ki) necessarily arises from unique
+Π(Xi)Ki                                                            ki
+commutative diagrams of log schemes
+
+                                        ∼                                                    ∼
+                      (X
+1log)k1       →        (X
+1log)k1                  (klog           →       (klog
+                                                                               1 )∼                    2 )∼
+
+                           ⏐	                        ⏐	                         ⏐	                       ⏐
+
+                                        ∼                                                    ∼
+                      (X log)k1        →        (X log)k2                      klog         →          klog
+                          1                         2                            1                       2
+
+where the commutative diagram on the left lies over the commutative diagram on the
+
+right (which is as in Proposition 1.2.4, (iii)). Here, we equip Spec(OKi) (respectively,
+
+Spec(ki); (Xi)OKi; (Xi)ki) with the log structure determined by the closed point (re-
+spectively, determined by restricting the log structure on Spec(OKi); determined by the
+
+monoid of functions invertible on the open subscheme (Xi)Ki; determined by restricting
+                                           ) and denote the resulting log scheme by Olog                          (respectively,
+the log structure on (Xi)OKi                                                                                 Ki
+klog; (X log           ; (X log)ki); the vertical morphisms in the above commutative diagrams
+i           i   )OKi          i
+of log schemes are the universal coverings induced by the various basepoints chosen.
+
+
+Proof.       First, note that the additional assumptions that were used in the course of
+
+                                                                                                                arise as some
+the above discussion — e.g., “(∗CSSN)”; the assumption that (Xi)OKi
+             ” as in Lemma 2.4 — were applied only to show that the hypotheses of Propo-
+“(Zi)OKi
+sition 1.2.4, (iii) (and [Mzk4], Theorem 7.2) are satisﬁed. Moreover, we observe that
+
+although [Mzk4], Theorem 7.2, is only stated in the proper singular case, it extends im-
+
+mediately to the aﬃne singular, as well as aﬃne nonsingular, cases. Thus, (cf. Remark
+
+2.5.1; the discussion surrounding “(∗CSSN)”) one concludes that — except when (Xi)Ki
+is proper, with good reduction — one may reconstruct the logarithmic special ﬁber in a
+
+functorial fashion (i.e., with respect to ﬁnite ´etale coverings of the (Xi)Ki), as desired.
+
+       In the case that (Xi)Ki is proper, but has good reduction over OKi, we may still
+reconstruct its logarithmic special ﬁber (despite the fact that [Tama1], Theorem 4.3,
+36                                           SHINICHI MOCHIZUKI
+
+is only stated in [Tama1] for aﬃne hyperbolic curves!) by arguing as follows: First
+of all, we observe that in the case of good reduction, the log structure of the special
+ﬁber of the curve is obtained by simply pulling back the log structure of klog. Thus,
+                                                                                                           i
+it suﬃces to construct the (non-logarithmic, scheme-theoretic) special ﬁber. Next, we
+observe that (after possibly enlarging Ki) there exist — cf., e.g., [Mzk4], the ﬁrst two
+paragraphs of the proof of Theorem 9.2 — corresponding ﬁnite Galois ´etale coverings
+(Zi)Ki →      (Xi)Ki (for i = 1, 2), where (Zi)Ki is a hyperbolic curve over Ki with bad
+stable reduction (Zi)OKi           over OKi. Thus, by applying Theorem 2.7 to (Zi)Ki allows
+us to reconstruct the logarithmic special ﬁber (Zilog)ki, together with the action of the
+                        def
+Galois group Gi         = Gal((Zi)Ki/(Xi)Ki). Note that irreducible components of (Zi)ki
+that dominate (Xi)ki may be distinguished (group-theoretically!) by the fact that their
+geometric fundamental groups map surjectively onto open subgroups of the geometric
+fundamental group of (Xi)ki. Let us choose corresponding (closed, proper) irreducible
+components
+                                                    Ci ⊆    (Zi)ki
+
+that dominate (hence surject onto) (Xi)ki. Denote the decomposition (respectively, in-
+ertia) group associated to Ci by Di ⊆                   Gi (respectively, Ii ⊆          Di ⊆     Gi). Thus, Di/Ii
+acts faithfully on Ci, and the order |Ii| of Ii is a power of p, equal to the degree of
+inseparability of the function ﬁeld of Ci over the function ﬁeld of (Xi)ki. Then we may
+reconstruct (Xi)ki as a ﬁnite ﬂat quotient of Ci by considering the subsheaf
+
+                                                 (O|Ii|
+                                                     Ci )Di ⊆     OCi
+
+(i.e., the Di-invariants of the subalgebra O|Ii|
+                                                            Ci ⊆    OCi, where we use that |Ii| is a power
+of p). By applying the functoriality with respect to ﬁnite ´etale coverings of (Xi)Ki
+observed in the discussion immediately preceding the statement of Theorem 2.7, we
+conclude that this construction of (Xi)ki is independent of the choice of (Zi)Ki, Ci, and
+itself functorial with respect to ﬁnite ´etale coverings of (Xi)Ki.
+
+      This completes our reconstruction of the logarithmic special ﬁbers of the (Xi)Ki, in
+a fashion that is functorial with respect to ﬁnite ´etale coverings of the (Xi)Ki. Thus,
+we conclude, in particular, (from this functoriality, applied to covering transformations;
+the slimness of Lemma 2.2, (i)) that the morphism induced on admissible fundamental
+groups by the isomorphism constructed between logarithmic special ﬁbers coincides with
+the original given morphism between admissible fundamental groups. This completes
+the proof of Theorem 2.7. ⃝
+
+
+Remark 2.7.1.              Given data as in Theorem 2.7, one may consider the outer Galois
+representation
+
+                                                GKi →      Out(ΔXi)
+                            ABSOLUTE ANABELIAN GEOMETRY                                        37
+
+which is known to be injective if ri > 0 (cf. Theorem 1.3.6). Thus, at least in the case
+ri > 0, it is natural to ask:
+
+                 What is the commensurator of Im(GKi) in Out(ΔXi)?
+
+Although Theorem 2.7 does not give a complete explicit answer to this question, it
+tells us that, at any rate, elements of this commensurator (which deﬁne isomorphisms
+of the sort that are treated in Theorem 2.7) preserve the logarithmic special ﬁber. In
+particular, (although one does not know whether or not elements of this commensurator
+induce “self-isogenies” of Ki, i.e., are “geometric”) one obtains that elements of this
+commensurator do induce “self-isogenies” of kilog. [Here, by a “self-isogeny of an object”,
+we mean an isomorphism between two ﬁnite ´etale coverings of the object.] Moreover,
+since it follows from Theorem A of [Mzk6] (cf. Theorem 1.3.4, Remark 1.3.6.2) that
+the centralizer of Im(GKi) in Out(ΔXi) consists precisely of those (ﬁnitely many) au-
+tomorphisms that arise geometrically (i.e., from automorphisms of (Xi)Ki), it follows
+that a “self-isogeny” of GKi induced by an element of this commensurator corresponds
+to (up to ﬁnitely many well-understood possibilities) an essentially unique element of
+this commensurator. This motivates the point of view that:
+
+     The “self-isogenies” of GKi deﬁned by elements of this commensurator —
+     which we shall refer to as quasi-conformal self-isogenies of GKi — are
+     natural objects to study in their own right.
+
+The reason for the choice of the terminology “quasi-conformal” is that those self-
+isogenies that are “of geometric origin” — i.e., “conformal” — are (by the main theo-
+rem of [Mzk5]) precisely those which preserve the higher ramiﬁcation ﬁltration, which
+is closely related to the “canonical p-adic metric” on the local ﬁeld in question. Thus,
+quasi-conformal self-isogenies do not preserve the “metric (or conformal) structure” but
+do preserve the “logarithmic special ﬁber” which one may think of as a sort of p-adic
+analogue of the “topological type” of the objects in question.
+
+Remark 2.7.2.       Note that isomorphisms
+
+                                               ∼
+                                          klog→   klog
+                                           1        2
+                                                                         ∼
+(such as those arising from “quasi-conformal isomorphisms” GK1          →   GK2 as in Theorem
+2.7) need not be “geometric” from the point of view of characteristic zero (i.e., induced
+                                    ∼
+by an isomorphism of ﬁelds K1      →   K2). For instance, such an isomorphism might take
+the section of the log structure corresponding to p to some multiple of this section by
+a root of unity (a situation which could never occur if the isomorphism arose from an
+                   ∼
+isomorphism K1     →   K2). Whether or not, however, this sort of phenomenon actually
+38                                  SHINICHI MOCHIZUKI
+
+takes place in the case of “quasi-conformal isomorphisms” as in Theorem 2.7 is not clear
+to the author at the time of writing.
+
+Remark 2.7.3.       The theory of the present § prompts the question:
+
+                                    ∼
+                                                 as in Theorem 2.7 only preserve the
+     Do isomorphisms Π(X1)K1        →  Π(X2)K2
+     logarithmic special ﬁber or do they preserve other information as well con-
+     cerning the liftings (Xi)Ki of the respective logarithmic special ﬁbers?
+
+Although the author is unable to give a complete answer to this question at the time of
+writing, it does appear that when the lifting in question is in some sense “canonical”,
+then this canonicality is preserved by isomorphisms as in Theorem 2.7. In a future paper,
+we hope to discuss this sort of phenomenon — which may be observed, for instance, in
+the following cases:
+
+       (1) Serre-Tate canonical liftings;
+
+       (2) “arithmetic hyperbolic curves”, i.e., hyperbolic curves isogenous to
+          a Shimura curve [that is to say, curves which admit a ﬁnite ´etale
+          covering which is isomorphic to a ﬁnite ´etale covering of some Shimura
+          curve];
+
+       (3) canonical liftings in the sense of “p-adic Teichmu¨ller theory” (cf.
+          [Mzk1], [Mzk2])
+
+— in more detail. Perhaps this phenomenon should be regarded as a natural extension
+of the phenomenon of preservation of the logarithmic ﬁber in the sense that canonical
+liftings are, in some sense, liftings that are “deﬁned over F1” — i.e., a hypothetical (but,
+of course, ﬁctional!) absolute ﬁeld of constants sitting inside Zp.
+
+                     Appendix: Terminology of Graph Theory
+
+The Notion of a Semi-Graph:
+
+     We shall refer to as a semi-graph Γ the following collection of data:
+
+(1) a set V — whose elements we refer to as “vertices”;
+(2) a set E — whose elements we refer to as “edges” — each of whose elements
+     e is a set of cardinality 2 satisfying the property “e = e′ ∈     E =⇒   e  e′ = ∅”;
+(3)    a collection ζ of maps ζe [one for each edge e] — which we refer to as
+     the “coincidence maps” — such that ζe : e →           V {V} [where we note that
+     V {V} = ∅    since V ∈/V] is a map from the set e to the set V {V}.
+                                    ABSOLUTE ANABELIAN GEOMETRY                                                         39
+
+We shall refer to the subset ζ−1
+                                        e (V) ⊆      e [i.e., the inverse image of the subset V ⊆               V {V}
+of elements = V] as the verticial portion of an edge e; to the restriction of ζe to the
+verticial portion of e as the verticial restriction of ζe; and to the cardinality of the
+verticial portion of e as the verticial cardinality of e. A graph Γ is a semi-graph Γ for
+which every e ∈       E has verticial cardinality precisely 2. We will say that a graph or semi-
+graph is ﬁnite if its sets of vertices and edges are ﬁnite. We shall refer to an element
+b ∈  e as a branch of the edge e.
+      Let Γ = {V, E, ζ} be a semi-graph. If e ∈                  E is an edge of Γ of verticial cardinality 2
+whose image via ζe consists of two (not necessarily distinct) elements v1, v2 of V, then
+we shall say that e joins v1 to v2. If v is any vertex in the image of ζe, then we shall
+say that e meets or abuts to v. Thus, an edge of a graph always abuts to at least one
+vertex, while an edge of a semi-graph may abut to no vertices at all.
+      By thinking of vertices as points and edges as line segments that join points to
+points or are “open” at one or both ends, we may think of semi-graphs as deﬁning
+topological spaces. Thus, it makes sense to speak of a semi-graph as being contractible
+(in the sense of algebraic topology). Such a semi-graph will be referred to as a tree.
+      Finally, a morphism between semi-graphs
+
+                                      Γ = {V, E, ζ} →         Γ′ = {V′, E′, ζ′}
+
+is a collection of maps V →             V′; E →     E′; and for each e ∈         E mapping to e′, an injection
+e →   e′ — all of which are compatible with the verticial restrictions of the respective
+coincidence maps. Thus, here, we allow an edge that abuts to no (respectively, precisely
+one) vertex to map to an edge that abuts to any number ≥                                 0 (respectively, ≥         1) of
+vertices.
+
+Semi-Graphs of Proﬁnite Groups:
+
+      We shall refer to the following data G:
+
+   (i) a ﬁnite semi-graph Γ;
+
+  (ii) for each vertex v of Γ, a proﬁnite group Gv;
+(iii)    for each edge e of Γ, a proﬁnite group Ge, together with, for each branch
+      b ∈  e mapping to a vertex v via ζe, a continuous homomorphism b∗                               : Ge →    Gv
+
+as a semi-graph of proﬁnite groups. When Γ is a graph, we shall refer to this data G as
+a graph of proﬁnite groups.
+      Suppose that we are given a semi-graph of proﬁnite groups G. Then to G, one
+may associate (in a natural, functorial fashion) a proﬁnite group ΠG — namely, the
+40                                      SHINICHI MOCHIZUKI
+
+proﬁnite analogue of the well-known construction of the fundamental group associated
+to a (semi-)graph of groups (cf. [Serre1], I, §5.1). One way to describe this proﬁnite
+analogue is via Galois categories (cf., e.g., [SGA1] for an exposition of the theory of
+Galois categories) as follows: If H is an arbitrary proﬁnite group, then let us write
+
+                                                  B(H)
+
+for the category of ﬁnite sets with continuous H-action. Then H may be recovered as the
+“fundamental group” of the Galois category B(H). Also, we note that any continuous
+homomorphism of proﬁnite groups H →              H′ determines a natural functor B(H′) →           B(H)
+[in the reverse direction]. In particular, the homomorphisms b∗               determine functors:
+
+                                          def                def
+                                 b∗  : Cv= B(Gv) →        Ce= B(Ge)
+
+At any rate, to deﬁne ΠG, it suﬃces to deﬁne a Galois category CG [which we would
+like to think of as “B(ΠG)”]. We deﬁne CG to be the category of collections of data:
+
+                                                {Sv; αe}
+
+Here, “v” (respectively, “e”) ranges over the vertices (respectively, edges of verticial
+cardinality 2) of Γ; Sv is an object of Cv; and αe : b∗1(Sv1) ∼= b∗2(Sv2) (where e = {b1, b2};
+   def
+vi= ζe(bi), for i = 1, 2) is an isomorphism in Ce. Morphisms between such collections
+of data are deﬁned in the evident way. One then veriﬁes easily that this category CG is
+indeed a Galois category, as desired.
+
+Pointed Stable Curves:
+
+     Let k be an algebraically closed ﬁeld. Let g, r ≥        0 be integers such that 2g−2+r > 0.
+Let (X →     Spec(k), D ⊆     X) be an r-pointed stable curve of genus g (where D ⊆                  X is
+the divisor of marked points) over k, and set:
+
+                                                 def
+                                              X   = X\D
+
+Also, let us write X′ ⊆      X for the complement of the nodes in X.
+
+     Next, we deﬁne the dual graph
+                                                   ΓX
+
+of X. The set of vertices of ΓX is the set of irreducible components of X. To avoid
+confusion, we shall write Xv for the irreducible component corresponding to a vertex
+v. The set of edges of ΓX is the set of nodes of X. To avoid confusion, we shall write
+νe for the node corresponding to an edge e. The node νe has two branches νe[1] and
+νe[2], each of which lies on some well-deﬁned irreducible component of X. We take
+                                       ABSOLUTE ANABELIAN GEOMETRY                                                                 41
+
+  def
+e  = {νe[1], νe[2]} [so e is of verticial cardinality 2], and let ζe be the map that sends
+
+νe[i] to the irreducible component on which the branch νe[i] lies.
+
+                                def
+       Let us write Xv′          = Xv      X′ ⊆      X, and (for i = 1, 2) X′
+                                                                                          νe[i] for the scheme-theoretic
+intersection with X′ of the completion of the branch νe[i] at the node νe. Thus, X′
+                                                                                                                                νe[i]
+is noncanonically isomorphic to Spec(k[[t]][t−1]) (where t is an indeterminate).
+
+       In the following discussion, we would like to ﬁx (k-linear) isomorphisms:
+
+                                                       X′
+                                                          νe[1] ∼= Xν′e[2]
+
+via which we shall identify X′                                                                                                e. In
+                                            νe[1] with Xν′e[2] and denote the resulting object by X′
+                                                                                                                   def
+particular, we have natural morphisms X′                                                                            = ζe(νe[i]),
+                                                                 e →     Xv′1, Xe′ →        Xv′2 (where vi
+for i = 1, 2). One veriﬁes immediately that the induced morphism on tame algebraic
+
+fundamental groups [i.e., corresponding to coverings which are tamely ramiﬁed at the
+nodes and marked points] is independent of the choice of isomorphism. Thus, the dual
+
+graph ΓX, together with the result of applying “π1tame(−)” [more precisely: the tame
+
+algebraic fundamental group functor, together with choices of basepoints for the various
+
+Xv′, Xe′, and choices of paths to relate these basepoints via the natural morphisms
+X′
+  e →      Xv′i discussed above] to the data {Xv′                       ; Xe′; Xe′ →       Xv′  } determines a graph of
+proﬁnite groups GX associated to the stable curve X.
+
+       When considering the case of a curve with marked points (i.e., r > 0), it is useful
+
+to consider the following slightly modiﬁed “data with compact structure”: Let us denote
+by Γc
+       X the semi-graph obtained from ΓX by appending to ΓX, for each marked point
+x ∈   X, the following:
+
+                        def
+       an edge ex       = {x}, where x ∈ex is sent by ζex to the vertex vx corresponding
+       to the irreducible component of X that contains x.
+
+
+We shall refer to the new edges “ex” that were added to ΓX to form ΓcX as the marked
+edges of Γc
+               X and to ΓcX itself as the dual graph with compact structure associated to X.
+
+       If, moreover, we associate to ex the scheme Xx′ (which is noncanonically isomorphic
+to Spec(k[[t]][t−1])) obtained by removing x from the completion of X at x, and apply
+
+“π1tame(−)” to the natural morphism X′
+                                                             x →    Xv′x, then we obtain a natural semi-graph
+of proﬁnite groups Gc                                                          X. Moreover, one checks easily that
+                              X with underlying semi-graph Γc
+when k is of characteristic 0, the proﬁnite group associated (as described above) to GX
+or Gc
+      X is isomorphic to “Πg,r”, i.e., the proﬁnite completion of the fundamental group of
+a Riemann surface of genus g with r points removed.
+
+       In fact, if we take k = C, and we think of the X′
+                                                                                  v as Riemann surfaces and of the
+Xe′, Xx′ as “copies of the circle S1”, then we see that this construction corresponds quite
+geometrically to gluing Riemann surfaces with boundary along copies of the circle.
+42                                      SHINICHI MOCHIZUKI
+
+     Finally, let us observe the following (valid for k of arbitrary characteristic): The
+
+proﬁnite group associated to GX or GXc may be identiﬁed with the admissible funda-
+mental group
+                                                  ΠaXdm
+
+of (X, D) (cf. [Mzk4], §2, 8; [Mzk3], §3). Moreover, if we deﬁne semi-graphs of groups
+GXet, GXc,etby taking the proﬁnite group at a vertex v to be the tame fundamental group
+
+of Xv [i.e., instead of Xv′] and the proﬁnite group at all of the edges to be trivial, then
+the resulting proﬁnite group may be identiﬁed with the fundamental group
+
+                                                   ΠeXt
+
+associated to the Galois category of ﬁnite ´etale coverings of X which are tamely ramiﬁed
+at the cusps. In particular, we have a natural surjection Πadm              ↠Πet
+                                                                       X          X.
+
+Second Cohomology Groups:
+
+     We continue with the notation of the above discussion. Let l be a prime number dis-
+tinct from the characteristic of k. In the following discussion, we shall use the notation
+“Hj(−)” (respectively, “Hj
+                                c(−)”) to denote the j-th ´etale cohomology module (respec-
+tively, j-th ´etale cohomology module with compact supports — cf. [Milne], Chapter III,
+
+Proposition 1.29; Remark 1.30) with coeﬃcients in Zl.
+
+     If v is a vertex of ΓX, write Xv for the normalization of the corresponding irre-
+ducible component of X, so X′
+                                     v = X′ ×X Xv. Then we have a natural “push-forward”
+isomorphism
+                                                    ∼
+                                         H2     v)→H2(Xv)
+                                           c (X′
+
+between free Zl-modules of rank 1. Moreover, the natural morphisms Xv →                         X (as v
+ranges over the vertices of ΓX) determine natural restriction morphisms whose direct
+sum is easily veriﬁed to be an isomorphism:
+
+                                                    
+                                                ∼
+                                      H2(X)→              H2(Xv)
+                                                     v
+
+On the other hand, the composite of the natural “push-forward” morphism H2                          v) →
+                                                                                               c (X′
+H2(X) with a restriction morphism H2(X) →                H2(Xw), where w = v, is easily veriﬁed
+to be zero. [Indeed, this follows by considering the Chern class of the line bundle on
+X associated to a closed point of Xv′: This Chern class is the image of a generator of
+H2     v) and, moreover, vanishes upon restriction to Xw since the restriction to Xw of
+  c (X′
+this line bundle is clearly trivial.] In particular, we conclude that the direct sum of the
+natural “push-forward” morphisms Hc2 (Xv′) →              H2(X) yields an isomorphism
+
+                                       
+                                                       ∼
+                                            H2         →H2(X)
+                                               c (Xv′)
+                                        v
+                                    ABSOLUTE ANABELIAN GEOMETRY                                              43
+
+                                                                                             ∼
+    which, if we identify H2                                                                 →   H2(Xv), is
+                                  c (Xv′), H2(Xv) via the isomorphism Hc2 (Xv′             )
+                                                 ∼
+    inverse to the isomorphism H2(X)            →   
+                                                        v H2(Xv).
+
+          Put another way, if we identify the cohomology modules H2                        v), H2(Xv) via
+                                                                                      c (X′
+                                       ∼
+    the isomorphism H2            v)  →    H2(Xv), then the natural “push-forward” morphism
+                             c (X′
+    H2      v) →  H2(X) may be recovered as the composite
+       c (X′
+                                                   
+                                                                    ∼
+                                    H2(Xv) →           H2(Xv)     →   H2(X)
+                                                    v
+
+    of the natural inclusion of a direct summand with the inverse of the isomorphism
+              ∼
+    H2(X)→        
+                     v H2(Xv) determined by the restriction morphisms.
+
+          Finally, let us observe that if X is sturdy (cf. [Mzk4], Deﬁnition 1.1) — i.e., every
+    Xv has genus ≥       2 — then the natural morphisms from proﬁnite group cohomology to
+    ´etale cohomology give rise to a commutative diagram
+
+                               H2(π1tame(X) = π1(X), Zl)            −→      H2(X)
+
+                                               ⏐	                               ⏐
+
+                              H2(πtame(Xv) = π1(Xv), Zl)            −→      H2(Xv)
+                                    1
+
+    in which the horizontal morphisms are isomorphisms [since arbitrary ´etale cohomology
+    classes with ﬁnite l-power torsion coeﬃcients vanish upon restriction to some ﬁnite ´etale
+    covering of X or Xv].
+
+
+                                                  References
+
+
+   [FC] G. Faltings and C.-L. Chai, Degenerations of Abelian Varieties, Springer-Verlag
+          (1990).
+
+    [FJ] M. Fried and M. Jarden, Field Arithmetic, Springer-Verlag (1986).
+
+   [HR] W. Herfort and L. Ribes, Torsion elements and centralizers in free products of
+          proﬁnite groups, J. Reine Angew. Math. 358 (1985), pp. 155-161.
+
+[Kato1] K. Kato, Logarithmic Structures of Fontaine-Illusie, Proceedings of the First JAMI
+          Conference, Johns Hopkins Univ. Press (1990), pp. 191-224.
+
+[Kato2] K. Kato, Toric Singularities, Amer. J. Math. 116 (1994), pp. 1073-1099.
+
+[Knud] F. F. Knudsen, The Projectivity of the Moduli Space of Stable Curves, II, Math.
+          Scand. 52 (1983), 161-199.
+
+[Mtmo] M. Matsumoto, Galois representations on proﬁnite braid groups on curves, J. Reine
+          Angew. Math. 474 (1996), pp. 169-219.
+     44                                  SHINICHI MOCHIZUKI
+
+[Milne] J. S. Milne, E´tale Cohomology, Princeton Mathematical Series 33, Princeton Uni-
+          versity Press (1980).
+[Mzk1] S. Mochizuki, A Theory of Ordinary p-adic Curves, Publ. of RIMS 32 (1996), pp.
+          957-1151.
+[Mzk2] S. Mochizuki, Foundations of p-adic Teichmu¨ller Theory, AMS/IP Studies in
+          Advanced Mathematics 11, American Mathematical Society/International Press
+          (1999).
+[Mzk3] S. Mochizuki, The Geometry of the Compactiﬁcation of the Hurwitz Scheme, Publ.
+          of RIMS 31 (1995), pp. 355-441.
+[Mzk4] S. Mochizuki, The Proﬁnite Grothendieck Conjecture for Closed Hyperbolic Curves
+          over Number Fields, J. Math. Sci. Univ. Tokyo 3 (1996), pp. 571-627.
+[Mzk5] S. Mochizuki, A Version of the Grothendieck Conjecture for p-adic Local Fields,
+          The International Journal of Math. 8 (1997), pp. 499-506.
+
+[Mzk6] S. Mochizuki, The Local Pro-p Anabelian Geometry of Curves, Invent. Math. 138
+          (1999), pp. 319-423.
+[Mumf] D. Mumford, Abelian Varieties, Oxford Univ. Press (1974).
+
+[Naka1] H. Nakamura, Galois rigidity of pure sphere braid groups and proﬁnite calculus, J.
+          Math. Sci. Univ. Tokyo 1 (1994), pp. 71-136.
+
+[Naka2] H. Nakamura, Galois rigidity of proﬁnite fundamental groups [translation of Sugaku
+          47 (1995), pp. 1-17], Sugaku Expositions 10 (1997), pp. 195-215.
+[NTM] H. Nakamura, A. Tamagawa, and S. Mochizuki, The Grothendieck Conjecture on
+          the Fundamental Groups of Algebraic Curves, Sugaku Expositions 14 (2001), pp.
+          31-53.
+
+[NSW] J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of number ﬁelds, Grundlehren
+          der Mathematischen Wissenschaften 323, Springer-Verlag (2000).
+
+[Serre1] J.-P. Serre, Trees, Springer-Verlag (1980).
+[Serre2] J.-P. Serre, Local Class Field Theory in Algebraic Number Theory, ed. J.W.S. Cas-
+          sels and A. Fr¨ohlich, Academic Press (1967).
+[SGA1] Revˆetement ´etales et groupe fondamental, S´eminaire de G´eometrie Alg´ebrique du
+          Bois Marie 1960-1961 (SGA1), dirig´e par A. Grothendieck, augment´e de deux ex-
+          pos´es de M. Raynaud, Lecture Notes in Mathematics 224, Springer-Verlag (1971).
+
+[Tama1] A. Tamagawa, The Grothendieck Conjecture for Aﬃne Curves, Compositio Math.
+          109 (1997), pp. 135-194.
+
+[Tama2] A. Tamagawa, On the Fundamental Groups of Curves over Algebraically Closed
+          Fields of Characteristic > 0, International Mathematics Research Notices 16 (1999),
+          pp. 853-873.
+                           ABSOLUTE ANABELIAN GEOMETRY                               45
+[Tate] J. Tate, p-Divisible Groups, Proceedings of a Conference on Local Fields, Drieber-
+      gen, Springer Verlag (1967), pp. 158-183.
+
+
+
+
+      E-mail address: motizuki@kurims.kyoto-u.ac.jp
+
