@@ -354,6 +354,7 @@ noncomputable def betaIso (n : ℕ) :
   map_D := map_D_betaE aug ψ red hred hs k hker Kum hKumRed hψ hKum hPY n
   map_theta := map_theta_betaE aug ψ red hred hs k hker hle hψ hη hηred hPY n
 
+omit [∀ n, Finite (μ n)] in
 lemma betaIso_e_mk (n : ℕ) (z : envY aug (ψ (n + 1)) PY) :
     (betaIso aug ψ red hred hs k hker Kum hKumRed hle hψ hKum hη hηred hPY n).e
       (z : envY aug (ψ (n + 1)) PY ⧸ muPow (envY aug (ψ (n + 1)) PY) (k n)) =
@@ -373,6 +374,7 @@ noncomputable abbrev autPYN (n : ℕ) :
       hPY).model n) →* MulAut PY :=
   autPY aug (ψ n) (Kum n) hle (hψ n) (hKum n) (hη n) hPY
 
+omit [∀ n, Finite (μ n)] in
 /-- **The actions on `Π_Y` are compatible with the restriction maps** `Aut(M_{n+1}) → Aut(M_n)`. -/
 theorem autPY_comp_autRes (n : ℕ) :
     (autPYN aug ψ red hred hs k hker Kum hKumRed hle hψ hKum hη hηred hPY n).comp
@@ -391,6 +393,7 @@ theorem autPY_comp_autRes (n : ℕ) :
   rw [h1]
   rfl
 
+omit [∀ n, Finite (μ n)] in
 /-- The image of `Aut(M_{n+1})` in `Aut(Π_Y)` is contained in the image of `Aut(M_n)`. -/
 theorem range_autPYN_succ_le (n : ℕ) :
     (autPYN aug ψ red hred hs k hker Kum hKumRed hle hψ hKum hη hηred hPY (n + 1)).range ≤
@@ -398,6 +401,7 @@ theorem range_autPYN_succ_le (n : ℕ) :
   rw [← autPY_comp_autRes, MonoidHom.range_comp]
   exact Subgroup.map_le_range _ _
 
+omit [∀ n, Finite (μ n)] in
 theorem range_autPYN_le_zero (n : ℕ) :
     (autPYN aug ψ red hred hs k hker Kum hKumRed hle hψ hKum hη hηred hPY n).range ≤
       (autPYN aug ψ red hred hs k hker Kum hKumRed hle hψ hKum hη hηred hPY 0).range := by

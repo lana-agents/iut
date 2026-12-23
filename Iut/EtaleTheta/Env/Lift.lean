@@ -310,7 +310,7 @@ lemma isCocycle_pullEta (hη : IsCocycle (actDD aug ψ PYdd) η) :
   change u.symm (ψ (aug (φ g)) _) = ψ (aug g) (u.symm _)
   rw [MulEquiv.symm_apply_eq, hu, MulEquiv.apply_symm_apply, haug]
 
-variable [Finite μ] [PY.Normal] (hKum : ∀ κ ∈ Kum, IsCocycle ψ κ)
+variable [PY.Normal] (hKum : ∀ κ ∈ Kum, IsCocycle ψ κ)
   (hKc : ∀ κ ∈ Kum, Continuous fun g : PX => κ (aug g))
   (hle : PYdd ≤ PY) (hψ : IsOpen ((act aug ψ).ker : Set PX))
   (hη : IsCocycle (actDD aug ψ PYdd) η) (hPYfi : TempSlim PY)
