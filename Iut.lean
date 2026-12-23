@@ -759,6 +759,7 @@ import Iut.Reconstruction.Uchida.Basic
 import Iut.Reconstruction.Uchida.FunctionField
 import Iut.Reconstruction.Uchida.KappaCoric
 import Iut.ThetaLink.Gauss
+import Iut.ThetaLink.GaussEval
 import Iut.ThetaLink.Kummer
 import Iut.ThetaLink.Link
 import Iut.ThetaLink.PrimeStrip

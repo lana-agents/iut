@@ -66,8 +66,10 @@ noncomputable section
 
 namespace Iut.EtaleTheta
 
-open TateCurvesTheta TateParameter WeierstrassCurve.Affine CurvesJacobian.Cusp
-open TemperedFundamentalGroups
+open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
+open AffOrbicurve IsLocalRing KummerTheory KummerTheory.Curve CurvesJacobian.Kummer
+open CurvesJacobian.Cusp TateCurvesTheta TateParameter WeierstrassCurve.Affine
+open TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 
 universe u
 
@@ -78,6 +80,7 @@ section Torsion
 variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
   {t : TateParameter K}
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- `q^k ≠ −1` (`q` is not a root of unity, `2 ≠ 0`). -/
 theorem zpow_q_ne_neg_one (h2 : (2 : K) ≠ 0) (k : ℤ) : (t.q : K) ^ k ≠ -1 := by
   intro hk
@@ -123,7 +126,9 @@ theorem evalTate_psiN_ne_zero [CharZero K] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 :
             have : k = 1 := by omega
             subst this
             simp)
-      rw [show k + k = k * 2 by ring, mul_nsmul, h2P, nsmul_zero]
+      calc ((k + k) • Point.some (t.X u) (t.Y u) hns : t.tateCurve.toAffine.Point)
+          = k • ((2 : ℕ) • Point.some (t.X u) (t.Y u) hns) := by rw [smul_smul, mul_two]
+        _ = 0 := by rw [h2P, smul_zero]
     · exact (nsmul_eq_zero_iff_ψ_evalEval_eq_zero h2' hns ht m).2 h0
   rw [hz, t.tatePoint_eq_zero_iff hmem tame] at hpow
   exact hnot' hpow
@@ -148,6 +153,18 @@ theorem evalPoint_sq {s i : Kˣ} (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) (a : ℤ) 
     zpow_natCast, hs]
   simp
 
+/-- **The value of `Θ̈` at the evaluation point labelled `a`** ([EtTh] Prop. 1.4(ii);
+`etaleTheta_sqrtNeg_zpow`): `Θ̈(s^a·i) = s^{−a²}·Θ̈(i)`, the Gaussian. -/
+theorem etaleTheta_evalPoint {s i : Kˣ} (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) (a : ℤ) :
+    etaleTheta t (evalPoint s i a) = (s : K) ^ (-a ^ 2) * etaleTheta t i :=
+  etaleTheta_sqrtNeg_zpow t hs hi a
+
+/-- The value at the evaluation point depends only on `|a|` (IUT II, Cor. 2.5(ii): "the sets
+`θ_t` … depend only on the label `|t| ∈ |F_l|`"; here before reduction mod `l`). -/
+theorem etaleTheta_evalPoint_neg {s i : Kˣ} (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) (a : ℤ) :
+    etaleTheta t (evalPoint s i (-a)) = etaleTheta t (evalPoint s i a) := by
+  rw [etaleTheta_evalPoint hs hi, etaleTheta_evalPoint hs hi, neg_sq]
+
 variable [CompleteSpace K] [IsUltrametricDist K]
 
 /-- **The evaluation points are not cusps**: `Θ̈(s^a·i) ≠ 0` ([EtTh] Prop. 1.4(i): the zeros of
@@ -162,18 +179,6 @@ theorem etaleTheta_evalPoint_ne_zero (h2 : (2 : K) ≠ 0) {s i : Kˣ} (hs : s ^ 
     rw [zpow_sub₀ (Units.ne_zero _), h, neg_div, div_self (zpow_ne_zero _ (Units.ne_zero _))]
   exact zpow_q_ne_neg_one h2 _ this
 
-/-- **The value of `Θ̈` at the evaluation point labelled `a`** ([EtTh] Prop. 1.4(ii);
-`etaleTheta_sqrtNeg_zpow`): `Θ̈(s^a·i) = s^{−a²}·Θ̈(i)`, the Gaussian. -/
-theorem etaleTheta_evalPoint {s i : Kˣ} (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) (a : ℤ) :
-    etaleTheta t (evalPoint s i a) = (s : K) ^ (-a ^ 2) * etaleTheta t i :=
-  etaleTheta_sqrtNeg_zpow t hs hi a
-
-/-- The value at the evaluation point depends only on `|a|` (IUT II, Cor. 2.5(ii): "the sets
-`θ_t` … depend only on the label `|t| ∈ |F_l|`"; here before reduction mod `l`). -/
-theorem etaleTheta_evalPoint_neg {s i : Kˣ} (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) (a : ℤ) :
-    etaleTheta t (evalPoint s i (-a)) = etaleTheta t (evalPoint s i a) := by
-  rw [etaleTheta_evalPoint hs hi, etaleTheta_evalPoint hs hi, neg_sq]
-
 /-- **IUT's normalised theta function at the evaluation points** (IUT I, Ex. 3.2(ii), (iv)):
 `Θ_v(s^a·i) = Θ̈(i)/Θ̈(s^a·i) = s^{a²}`. -/
 theorem thetaV_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ} (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1)
@@ -187,9 +192,8 @@ theorem offOrbit_of_pow_eq_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ} (hs : s ^ 
     OffOrbit t u := by
   intro n hn
   have hu' : (u : K) = (t.q : K) ^ (-n) := by
-    rw [zpow_neg, eq_inv_iff_mul_eq_one, mul_comm]; exact hn
+    rw [zpow_neg]; exact eq_inv_of_mul_eq_one_right hn
   have h := congrArg (fun w : Kˣ => ((w ^ 2 : Kˣ) : K)) hu
-  simp only at h
   rw [evalPoint_sq hs hi, ← pow_mul, Units.val_pow_eq_pow_val, hu', Units.val_neg,
     Units.val_zpow_eq_zpow_val, ← zpow_natCast, ← zpow_mul] at h
   have : (t.q : K) ^ (-n * ((N * 2 : ℕ) : ℤ) - a) = -1 := by
@@ -201,7 +205,7 @@ theorem offOrbit_pow_two_mul_of_pow_eq_evalPoint (h2 : (2 : K) ≠ 0) {s i : Kˣ
     (hs : s ^ 2 = t.q) (hi : i ^ 2 = -1) {a : ℤ} {N : ℕ} {u : Kˣ}
     (hu : u ^ N = evalPoint s i a) : OffOrbit t (u ^ (2 * N)) := by
   intro n hn
-  rw [mul_comm, pow_mul, hu, evalPoint_sq hs hi, Units.val_neg, Units.val_zpow_eq_zpow_val,
+  rw [mul_comm 2 N, pow_mul, hu, evalPoint_sq hs hi, Units.val_neg, Units.val_zpow_eq_zpow_val,
     mul_neg, ← zpow_add₀ (Units.ne_zero _)] at hn
   exact zpow_q_ne_neg_one h2 (n + a) (by linear_combination -hn)
 
