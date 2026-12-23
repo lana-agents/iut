@@ -134,7 +134,7 @@ open scoped commutatorElement in
 `f : M ≅ modelEnv` respects the inputs, the algorithmic isomorphism of cyclotomes of `M` is
 carried to the natural one `s^alg(l) ↦ η(l)⁻¹` on `l·Δ_Θ`. The hypotheses are those of
 `cyclotomicRigidity_env_padic` (Layer-B obligations of the theta setting). -/
-theorem isCyc_of_respects_padic [Finite μ] (hPY : Envelope.FISlim PY) [PY.Normal]
+theorem isCyc_of_respects_padic (hPY : TempSlim PY) [PY.Normal]
     (hsurj : ∀ σ, ∃ h ∈ PY, aug h = σ)
     (L Kθ : Subgroup PX) (hKL : Kθ ≤ L) (hLdd : L ≤ PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)

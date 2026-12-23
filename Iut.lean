@@ -206,7 +206,6 @@ import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.EtaleTheta.Env.ThetaTower
 import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
-import Iut.EtaleTheta.FISlimReduction
 import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
@@ -219,6 +218,7 @@ import Iut.EtaleTheta.RigidSystems
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
+import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
 import Iut.EtaleTheta.TemperedBlockIntegral
 import Iut.EtaleTheta.TemperedCoeffNorms

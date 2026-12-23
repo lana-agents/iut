@@ -24,8 +24,8 @@ Discharged here (Layer-B obligation 10):
 
 Main result: `discreteRigidity_thetaEnv` ([EtTh], Cor. 2.19(ii)) for the projective system of
 model environments of the étale theta classes, and its concrete form for the Tate curve. The
-remaining hypotheses are `hPY` (`FISlim Π^tp_Y`), `hfin` (`[Π^tp_Y : Π^tp_Ÿ] < ∞`) and `hlift`
-(the surjectivity half of Cor. 2.18(iv)).
+remaining hypotheses are `hPY` (`TempSlim Π^tp_Y`; from `TempSlimPiX`), `hfin`
+(`[Π^tp_Y : Π^tp_Ÿ] < ∞`) and `hlift` (the surjectivity half of Cor. 2.18(iv)).
 -/
 
 open scoped commutatorElement
@@ -378,7 +378,7 @@ theorem compatRep_red (n : ℕ) (g : PYddg) :
       Mu.transition (levelN_dvd n) ((compatRep x hx (n + 1)).1 g) :=
   ((liftStep x hx n (compatRep x hx n)).2.2 g).symm
 
-variable (hPY : Envelope.FISlim
+variable (hPY : Iut.EtaleTheta.TempSlim
   (Iut.EtaleTheta.TateObject.piY (A := (fieldData ht LX hLX).A) T V hV))
 
 /-- **The tower of model environments of the classes `x n`** ([EtTh], Cor. 2.19(ii)): the
@@ -427,7 +427,7 @@ theorem thetaTower_model (n : ℕ) :
 system of mod-`N_n` mono-theta environments levelwise isomorphic to the model environments of
 the classes `x n` is isomorphic to the model system. Obligation 10 (the tower data `hred`,
 `hs`, `hker`, `hKumRed`, `hηred`) is discharged; the named hypotheses are `hPY`
-(`FISlim Π^tp_Y`), the index `[Π^tp_Y : Π^tp_Ÿ] < ∞` and `hlift` (the surjectivity half of
+(`TempSlim Π^tp_Y`; from `TempSlimPiX`), the index `[Π^tp_Y : Π^tp_Ÿ] < ∞` and `hlift` (the surjectivity half of
 Cor. 2.18(iv), Layer-B obligation 9). -/
 theorem discreteRigidity_thetaEnv [((piYddotX V hV T hL).subgroupOf
       (Iut.EtaleTheta.TateObject.piY (A := (fieldData ht LX hLX).A) T V hV)).FiniteIndex]

@@ -34,7 +34,7 @@ variable {p : ℕ} [Fact p.Prime] {E : IntermediateField ℚ_[p] (PadicAlgCl p)}
 
 /-- **Cyclotomic rigidity** ([EtTh], Cor. 2.19(i)) over `G_K`: `cyclotomicRigidity_env` without
 the center-freeness hypothesis. -/
-theorem cyclotomicRigidity_env_padic [Finite μ] (hPY : Envelope.FISlim PY) [PY.Normal]
+theorem cyclotomicRigidity_env_padic (hPY : TempSlim PY) [PY.Normal]
     (hsurj : ∀ σ, ∃ h ∈ PY, aug h = σ)
     (L Kθ : Subgroup PX) (hKL : Kθ ≤ L) (hLdd : L ≤ PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)
@@ -50,7 +50,7 @@ theorem cyclotomicRigidity_env_padic [Finite μ] (hPY : Envelope.FISlim PY) [PY.
     hη13 hL f hLs hKs hDs t m
 
 /-- **No `(ℤ/N)^×`-indeterminacy** ([EtTh], Cor. 2.19(i)) over `G_K`. -/
-theorem cyclotomicRigidity_envAut_padic [Finite μ] (hPY : Envelope.FISlim PY) [PY.Normal]
+theorem cyclotomicRigidity_envAut_padic (hPY : TempSlim PY) [PY.Normal]
     (hsurj : ∀ σ, ∃ h ∈ PY, aug h = σ)
     (L Kθ : Subgroup PX) (hKL : Kθ ≤ L) (hLdd : L ≤ PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)
@@ -68,7 +68,7 @@ theorem cyclotomicRigidity_envAut_padic [Finite μ] (hPY : Envelope.FISlim PY) [
 
 /-- Automorphisms of the model environment over the identity of `Π_Y̲` act trivially on `μ_N`
 ([EtTh], proof of Cor. 2.18(iv), via Cor. 2.19(i)), over `G_K`. -/
-theorem ker_autPY_inlY_eq_padic [Finite μ] (hPY : Envelope.FISlim PY) [PY.Normal]
+theorem ker_autPY_inlY_eq_padic (hPY : TempSlim PY) [PY.Normal]
     (hsurj : ∀ σ, ∃ h ∈ PY, aug h = σ)
     (L Kθ : Subgroup PX) (hKL : Kθ ≤ L) (hLdd : L ≤ PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)

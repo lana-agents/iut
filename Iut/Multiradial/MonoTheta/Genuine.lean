@@ -70,7 +70,7 @@ class and its `l`-th root for the abstract Tate curve). That comparison is **WP-
 * Consequences: `exists_iso_envD` (functoriality of `envD` in automorphisms of `Π_v`, from
   `EtThCor218`; a restatement of the debt), `isCharacteristicT_piYV_of_etThCor218` (only the
   `Π_Y̲`-half of `EtThCor218i`), `etThCor218_of_etThCor219` (the class-level rigidity gives the
-  lifting, under `FISlim Π^tp_Y̲`), `cyclotomicRigidity_envD` (a restatement of the cyclotomic
+  lifting, under `TempSlim Π^tp_Y̲`), `cyclotomicRigidity_envD` (a restatement of the cyclotomic
   conjunct of the debt `EtThCor219`), and `etThCor219Cyc_of` (a *reduction*: `EtThCor219Cyc` follows
   from the hypotheses of MR15's `cyclotomicRigidity_env`, which are listed there and **not
   discharged here**; `hx13` is WP-B0b, MR14 Prop. 1.3).
@@ -346,13 +346,16 @@ theorem cyclotomicRigidity_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))} (h 
   h.1 M f Lsub Ksub Dsub hLs hKs hDs t m
 
 /-- **`EtThCor219Cyc` reduces to the (undischarged) hypotheses of `cyclotomicRigidity_env`** (MR15)
-for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`), `G_{K_v}` center-free,
+for the genuine setting: `TempSlim Π^tp_Y̲` (not derived here for `piYTemp hv`; the published
+input is [SemiAnbd] Ex. 3.10 for the ambient tempered group, cf. `TempSlimPiX`, plus openness),
+`G_{K_v}` center-free,
 `Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` ([EtTh] Prop. 2.12(i)-type) and the
 vanishing `hx13` of the class on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class,
 WP-B0b via MR14 Prop. 1.3). None of these is discharged here; this does not show the debt is
 satisfiable. -/
 theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
-    (hPY : Envelope.FISlim (piYTemp hv)) (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
+    (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv))
+    (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : GKV D v, ∃ h ∈ piYTemp hv, (augTemp D v) h = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaLV hv ∧ ∃ a b, augTemp D v a = 1 ∧
       b ∈ piYTemp hv ∧ augTemp D v b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKV hv = thetaLV hv)
@@ -365,9 +368,9 @@ theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     hLs hKs hDs t m
 
 /-- **Constant multiple rigidity gives the lifting**: `EtThCor219` implies `EtThCor218` under
-`FISlim Π^tp_Y̲` (via `autLiftsToEnv_of_thetaAutLift`, MR15's `exists_aut_autPY_eq`). -/
+`TempSlim Π^tp_Y̲` (via `autLiftsToEnv_of_thetaAutLift`, MR15's `exists_aut_autPY_eq`). -/
 theorem etThCor218_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
-    (hPY : Envelope.FISlim (piYTemp hv)) (h : EtThCor219 hv N x) : EtThCor218 hv N x :=
+    (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv)) (h : EtThCor219 hv N x) : EtThCor218 hv N x :=
   autLiftsToEnv_of_thetaAutLift hPY
     (fun _ hκ => hκ.2.comp (continuous_augT (DGv D v) (canonicalValuationSubring (Kv D v))
       (Vv D v) (Vv_comap D v))) h.2

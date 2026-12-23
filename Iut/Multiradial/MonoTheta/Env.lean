@@ -57,7 +57,8 @@ MR15's model environments (`Env.modelEnv`, `Env/Model.lean`), MR15's cyclotomic 
 ## Debts (MR23)
 
 The hypotheses of `kummer` and of the rigidity theorems are not new:
-* `STATUS` §2c debts: `hKummer` ([EtTh], Prop. 5.2(iii), MR18) and `FISlim` (`hPY`, MR13);
+* `STATUS` §2c debts: `hKummer` ([EtTh], Prop. 5.2(iii), MR18) and `TempSlim Θ.PY` (`hPY`; formerly the
+  unpublished `FISlim`, MR13, replaced by P-PiYFIOpen);
 * pre-existing hypotheses of `Model.frobEnvIso` (MR18), not §2c rows: `hact` (Galois
   compatibility of `ι`) and `hKumF`, `hKumF'` (Kummer theory of `(K^×)^{1/N}`);
 * pre-existing hypotheses of `Env.cyclotomicRigidity_env` (MR15's Layer-B obligations), not §2c
@@ -402,8 +403,8 @@ open scoped commutatorElement in
 Cor. 2.19(i), Lemma 5.9(v), Prop. 5.5): the cyclotomic rigidity isomorphism of `envF` (with its
 intrinsic inputs `envFInputs`) sends `s⊓-Π_N(l)`, `l ∈ L = l·Δ_Θ`, to `δ(l) ∈ μ_N(Y)`; under
 `kummer` this is the étale-like `s^alg(l) ↦ η(l)⁻¹`. The hypotheses are those of
-`Env.cyclotomicRigidity_env` (MR15's Layer-B obligations, `FISlim` = MR13). -/
-theorem isCyc_envF_iff [Finite μ] (hPY : Envelope.FISlim Θ.PY)
+`Env.cyclotomicRigidity_env` (MR15's Layer-B obligations; `hPY : TempSlim Θ.PY`). -/
+theorem isCyc_envF_iff (hPY : EtaleTheta.TempSlim Θ.PY)
     (hG : ∀ τ : Gk, (∀ σ, τ * σ = σ * τ) → τ = 1) (hsurj : ∀ σ : Gk, ∃ h ∈ Θ.PY, aug h = σ)
     (L Kθ : Subgroup G) (hKL : Kθ ≤ L) (hLdd : L ≤ Θ.PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ Θ.PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)
@@ -428,7 +429,7 @@ open scoped commutatorElement in
 /-- **The cyclotomic rigidity isomorphism of `envF` is the Kummer class of the theta function**
 ([EtTh], Prop. 4.3(iii), Prop. 5.5): `s⊓-Π_N(l) ↦ δ(l)`, and `δ(l)` is the inverse of the Kummer
 unit `kummerUnit s⊓ s⊔ (σ π l)` of `l`. -/
-theorem isCyc_envF_iff_kummerUnit [Finite μ] (hPY : Envelope.FISlim Θ.PY)
+theorem isCyc_envF_iff_kummerUnit (hPY : EtaleTheta.TempSlim Θ.PY)
     (hG : ∀ τ : Gk, (∀ σ, τ * σ = σ * τ) → τ = 1) (hsurj : ∀ σ : Gk, ∃ h ∈ Θ.PY, aug h = σ)
     (L Kθ : Subgroup G) (hKL : Kθ ≤ L) (hLdd : L ≤ Θ.PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ Θ.PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)

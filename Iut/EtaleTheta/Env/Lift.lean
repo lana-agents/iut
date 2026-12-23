@@ -313,7 +313,7 @@ lemma isCocycle_pullEta (hη : IsCocycle (actDD aug ψ PYdd) η) :
 variable [Finite μ] [PY.Normal] (hKum : ∀ κ ∈ Kum, IsCocycle ψ κ)
   (hKc : ∀ κ ∈ Kum, Continuous fun g : PX => κ (aug g))
   (hle : PYdd ≤ PY) (hψ : IsOpen ((act aug ψ).ker : Set PX))
-  (hη : IsCocycle (actDD aug ψ PYdd) η) (hPYfi : Envelope.FISlim PY)
+  (hη : IsCocycle (actDD aug ψ PYdd) η) (hPYfi : TempSlim PY)
   (hPY : ∀ x, φ x ∈ PY ↔ x ∈ PY) (hKumMap : Kum.map (kumMap σ u) = Kum)
 
 include haug hu hKc hPY hKumMap in

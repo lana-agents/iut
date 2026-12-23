@@ -327,24 +327,16 @@ theorem range_piYUtoPiY : (piYUtoPiY hcX).range = (piXu hcX).subgroupOf PYg := b
   · intro hz
     exact ⟨⟨⟨z, Subgroup.mem_subgroupOf.1 hz⟩, Subgroup.mem_subgroupOf.2 z.2⟩, rfl⟩
 
-/-- **`FISlim Π^tp_Y ⇒ FISlim Π^tp_Y̲`** (finite-index subgroups of `Π^tp_Y̲` have finite index in
-`Π^tp_Y`, and a centralizing element in `Π^tp_Y̲` centralizes their image). -/
-theorem fiSlim_piYU (hPY : Envelope.FISlim PYg) : Envelope.FISlim (piYU hcX) := by
-  intro H hH
-  haveI := finiteIndex_piXu_subgroupOf_piY hcX
-  have hfin : (H.map (piYUtoPiY hcX)).FiniteIndex := by
-    refine ⟨?_⟩
-    rw [Subgroup.index_map_of_injective H (piYUtoPiY_injective hcX), range_piYUtoPiY]
-    exact mul_ne_zero hH.index_ne_zero Subgroup.FiniteIndex.index_ne_zero
-  have hc := hPY _ hfin
-  rw [eq_bot_iff]
-  intro z hz
-  have hz' : piYUtoPiY hcX z ∈ Subgroup.centralizer ((H.map (piYUtoPiY hcX)) : Set PYg) := by
-    rw [Subgroup.mem_centralizer_iff]
-    rintro _ ⟨h, hh, rfl⟩
-    rw [← map_mul, ← map_mul, (Subgroup.mem_centralizer_iff.1 hz) h hh]
-  rw [hc] at hz'
-  exact piYUtoPiY_injective hcX ((Subgroup.mem_bot.1 hz').trans (map_one _).symm)
+/-- `Π^tp_Y̲ = Π^tp_Y ∩ Π^tp_X̲` is open in `Π^tp_X̲`. -/
+theorem isOpen_piYU : IsOpen ((piYU hcX : Subgroup (piXu hcX)) : Set (piXu hcX)) :=
+  (isOpen_piY T V hV).preimage continuous_subtype_val
+
+/-- **`Π^tp_Y̲` is temp-slim if `Π^tp_X` is** ([SemiAnbd] Ex. 3.10 for `Π^tp_X`, debt
+`TempSlimPiX`): `Π^tp_X̲` is open in `Π^tp_X` (for `cX` continuous) and `Π^tp_Y̲` is open in
+`Π^tp_X̲`; temp-slimness passes to open subgroups (`TempSlim.of_isOpen`). -/
+theorem tempSlim_piYU (hcXc : Continuous cX) (hPX : Iut.EtaleTheta.TempSlim PXg) :
+    Iut.EtaleTheta.TempSlim (piYU hcX) :=
+  (hPX.of_isOpen (isOpen_piXu hcX hcXc)).of_isOpen (isOpen_piYU hcX)
 
 theorem isOpen_ker_act_augU (N : ℕ) [NeZero N] :
     IsOpen (((act (augU hcX) (psiMu (k := k) (Ω := Ω) N)).ker : Subgroup _) :
@@ -469,12 +461,12 @@ subgroups, the algorithmic isomorphism of cyclotomes is carried to `s^alg(g) ↦
 `Π|_{l·Δ_Θ}` (`thetaLU`).
 
 Inputs: `hr13` (Prop. 1.3: `r = 1` on `Π^tp_Ÿ ∩ Kθ`; for the theta class from MR14, modulo C1).
-Named hypotheses (Layer-B debts): `hPY` (`FISlim Π^tp_Y̲`; follows from `FISlim Π^tp_Y`,
-obligation 1, by `fiSlim_piYU`), `hG` (`G_k` center-free; discharged for `k/ℚ_p` finite by
+Named hypotheses (Layer-B debts): `hPY` (`TempSlim Π^tp_Y̲`; follows from `TempSlimPiX`,
+[SemiAnbd] Ex. 3.10, by `tempSlim_piYU`), `hG` (`G_k` center-free; discharged for `k/ℚ_p` finite by
 `gk_center_free_padic`), `hsurj` (`Π^tp_Y̲ ↠ G_k`; follows from `Π^tp_Y ↠ G_k`, obligation 5,
 which holds at a rational base point by `surj_augT_of_ratPoint`, and the surjectivity `hrL` of
 `r` on `Π|_{Δ_Θ}` by `surj_piYU`), `hLgen` (Prop. 2.12(i)-type generation). -/
-theorem cyclotomicRigidity_thetaEnvU (hPY : Envelope.FISlim (piYU hcX))
+theorem cyclotomicRigidity_thetaEnvU (hPY : Iut.EtaleTheta.TempSlim (piYU hcX))
     (hG : ∀ τ : Gk k Ω, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : Gk k Ω, ∃ h ∈ piYU hcX, augU hcX h = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaLU hL hcX ∧ ∃ a b, augU hcX a = 1 ∧ b ∈ piYU hcX ∧
@@ -543,7 +535,7 @@ theorem surj_piYU (hsurj : ∀ σ : Gk k Ω, ∃ h ∈ PYg, augg h = σ)
 
 /-- **Automorphisms of the environment of `X̲` over the identity of `Π^tp_Y̲` act trivially on
 `μ_N`** ([EtTh], proof of Cor. 2.18(iv), via Cor. 2.19(i)). -/
-theorem ker_autPY_inlY_eq_thetaEnvU (hPY : Envelope.FISlim (piYU hcX))
+theorem ker_autPY_inlY_eq_thetaEnvU (hPY : Iut.EtaleTheta.TempSlim (piYU hcX))
     (hG : ∀ τ : Gk k Ω, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : Gk k Ω, ∃ h ∈ piYU hcX, augU hcX h = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaLU hL hcX ∧ ∃ a b, augU hcX a = 1 ∧ b ∈ piYU hcX ∧
@@ -586,7 +578,7 @@ def EnvUConclusions (y : ContH1 PYddg (Mu N Ω)) (P : Prop) : Prop :=
   rootClass hcX r hcXr ^ l =
       ContH1.map (toPYdd hL hcX) (continuous_toPYdd hL hcX) (MonoidHom.id _) continuous_id
         (toPYdd_smul hL hcX) y ∧
-    ∀ (hPY : Envelope.FISlim (piYU hcX))
+    ∀ (hPY : Iut.EtaleTheta.TempSlim (piYU hcX))
       (_ : ∀ τ : Gk k Ω, (∀ σ, τ * σ = σ * τ) → τ = 1)
       (_ : Subgroup.closure {c | c ∈ thetaLU hL hcX ∧ ∃ a b, augU hcX a = 1 ∧ b ∈ piYU hcX ∧
         augU hcX b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKU hL hcX = thetaLU hL hcX), P →
@@ -653,7 +645,7 @@ theorem rootCocycle_levelN_red (n : ℕ) (g : piYddU hL hcX) :
   rw [val_rootCocycle, Mu.val_transition, val_rootCocycle, ← hrs n, Mu.val_transition,
     Nat.mul_div_mul_left _ _ (Nat.pos_of_ne_zero (NeZero.ne l))]
 
-variable (hPYU : Envelope.FISlim (piYU hcX))
+variable (hPYU : Iut.EtaleTheta.TempSlim (piYU hcX))
 
 include hcX rs hrs hcX0 hPYU in
 /-- **The tower of model environments of `X̲`** (levels `N_n = (n+1)!`, root classes of the
@@ -708,7 +700,8 @@ theorem finiteIndex_piYddU [hfin : ((piYddotX V hV T hL).subgroupOf
 
 /-- **[EtTh] Cor. 2.19(ii) (discrete rigidity) for the environments of `X̲`**: every projective
 system of mod-`N_n` mono-theta environments levelwise isomorphic to the model environments of the
-root classes is isomorphic to the model system. Named hypotheses: `hPYU` (`FISlim Π^tp_Y̲`) and
+root classes is isomorphic to the model system. Named hypotheses: `hPYU` (`TempSlim Π^tp_Y̲`,
+from `TempSlimPiX` by `tempSlim_piYU`) and
 `hlift` (the surjectivity half of Cor. 2.18(iv), Layer-B obligation 9). -/
 theorem discreteRigidity_thetaEnvU [((piYddotX V hV T hL).subgroupOf
       (Iut.EtaleTheta.TateObject.piY (A := (fieldData ht LX hLX).A) T V hV)).FiniteIndex]

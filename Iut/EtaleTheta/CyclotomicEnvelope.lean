@@ -54,6 +54,23 @@ lemma TempSlim.center_eq_bot {P : Type*} [Group P] [TopologicalSpace P] (h : Tem
   rw [← Subgroup.centralizer_univ]
   exact h ⊤ isOpen_univ
 
+/-- **Temp-slimness passes to open subgroups** (with the subspace topology): an open subgroup of
+an open subgroup is open. (Same proof as `TemperedFundamentalGroups.TempSlim.of_isOpen`.) -/
+lemma TempSlim.of_isOpen {P : Type*} [Group P] [TopologicalSpace P] (h : TempSlim P)
+    {U : Subgroup P} (hU : IsOpen (U : Set P)) : TempSlim U := by
+  intro H hH
+  rw [eq_bot_iff]
+  intro x hx
+  have hH' : IsOpen ((H.map U.subtype : Subgroup P) : Set P) := by
+    rw [Subgroup.coe_map]
+    exact hU.isOpenMap_subtype_val _ hH
+  have hx' : (x : P) ∈ Subgroup.centralizer ((H.map U.subtype : Subgroup P) : Set P) := by
+    rw [Subgroup.mem_centralizer_iff]
+    rintro _ ⟨y, hy, rfl⟩
+    exact congrArg Subtype.val (Subgroup.mem_centralizer_iff.1 hx y hy)
+  rw [h _ hH', Subgroup.mem_bot] at hx'
+  exact Subgroup.mem_bot.2 (Subtype.ext hx')
+
 namespace Envelope
 
 variable {μ P : Type*} [CommGroup μ] [Group P] [TopologicalSpace μ] [TopologicalSpace P]
