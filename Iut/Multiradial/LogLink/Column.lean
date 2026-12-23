@@ -31,10 +31,10 @@ the Kummer isomorphisms `log(F_n)_v ≅ C_v`:
 
 ## Remaining debts (`TODO(MR26)`, `TODO(MR21)`)
 
-* The links of `logColumnKv v` are tautological because `logLink P` does not depend on `P` at
-  `V^non` (the Kummer data of MR21): once `log(†F_v)` is built from the Kummer data of `†F_v`, the
-  link of level `n` must be read through the Kummer isomorphism of `logIter P (n + 1)`, which
-  need not be the canonical one, and `logColumnKv` must depend on `P`.
+* The links of `logColumnKv v` are tautological: the field of every level `log(F_n)_v` is the
+  model's `k∼`, read through the Kummer identification (`logLinkKummerNon`, whose field part is
+  `log_k`), although since WP-L the levels `logIter P n` are built over the bases of `P`. A
+  column depending on `P` needs the field of `†F_v` itself (see the debts of `Local.lean`).
 * Shells #15 and #16 still stand: their consumers (`Lattice.lean`, `Split.lean`, `Global.lean`,
   `Thm311LGP.lean`) quantify over arbitrary `LocalLogLink`s/`LogColumn`s at the finite places of
   `F_mod`, not over the genuine log-links at `V^non`; replacing them needs the Kummer data of
