@@ -276,6 +276,7 @@ import Iut.Frobenioid.Angular.Frobenioid
 import Iut.Frobenioid.Angular.Kummer
 import Iut.Frobenioid.Angular.Props
 import Iut.Frobenioid.Arch
+import Iut.Frobenioid.ArithDivRigid
 import Iut.Frobenioid.BaseEquiv
 import Iut.Frobenioid.Basic
 import Iut.Frobenioid.Cor411Rlf
@@ -318,6 +319,7 @@ import Iut.Frobenioid.Model
 import Iut.Frobenioid.ModelFib
 import Iut.Frobenioid.ModelFrobenioid
 import Iut.Frobenioid.ModelTypes
+import Iut.Frobenioid.NFKummerRigid
 import Iut.Frobenioid.NaiveFrob
 import Iut.Frobenioid.OrbitMap
 import Iut.Frobenioid.OrhdField
@@ -513,6 +515,7 @@ import Iut.Multiradial.PrimeStrip.LocalNFDescent
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
+import Iut.Multiradial.PrimeStrip.ModelAutPsi
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
 import Iut.Multiradial.PrimeStrip.Mu
