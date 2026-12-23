@@ -124,7 +124,7 @@ lemma valuation_top_lt_one_iff (x : Ω) : (⊤ : ValuationSubring Ω).valuation 
   rw [map_inv₀] at h1
   have h0 : (⊤ : ValuationSubring Ω).valuation x ≠ 0 := by
     rwa [Ne, map_eq_zero]
-  exact absurd (one_le_inv₀ (pos_iff_ne_zero.2 h0) |>.1 h1 |>.trans_lt h) (lt_irrefl _)
+  exact absurd ((inv_le_one₀ (pos_iff_ne_zero.2 h0)).1 h1 |>.trans_lt h) (lt_irrefl _)
 
 /-- **The inertia group of the trivial place `⊤` is trivial.** -/
 lemma inertiaGroup_top : inertiaGroup R (⊤ : ValuationSubring Ω) = ⊥ := by
@@ -139,13 +139,12 @@ lemma inertiaGroup_top : inertiaGroup R (⊤ : ValuationSubring Ω) = ⊥ := by
 variable (O A) in
 /-- **The tempered inertia group of `⊤` is trivial.** -/
 lemma inertiaTempered_eq_bot_of_eq_top {W : ValuationSubring Ω} (hVW : V ≤ W) (hW : W = ⊤) :
-    inertiaTempered O A hV hVW = ⊥ := by
+    inertiaTempered (R := R) O A hV hVW = ⊥ := by
   subst hW
   rw [eq_bot_iff]
   rintro _ ⟨σ, rfl⟩
-  have hσ : σ = 1 := Subtype.ext (by
-    have := σ.2
-    rwa [inertiaGroup_top, Subgroup.mem_bot] at this)
+  have hσ : σ = 1 :=
+    Subtype.ext (Subgroup.mem_bot.1 ((inertiaGroup_top (R := R) (Ω := Ω)).le σ.2))
   rw [hσ, map_one]
   exact Subgroup.one_mem _
 
@@ -159,9 +158,9 @@ lemma cuspDecomp_eq_top_of_eq_top (i : ι) (hWi : W i = ⊤) :
   rw [eq_top_iff]
   intro g _
   rw [cuspDecomp, Subgroup.mem_normalizer_iff,
-    inertiaTempered_eq_bot_of_eq_top O A hV (hVW i) hWi]
+    inertiaTempered_eq_bot_of_eq_top (R := R) O A hV (hVW i) hWi]
   intro h
-  simp only [Subgroup.coe_bot, Set.mem_singleton_iff]
+  rw [Subgroup.mem_bot, Subgroup.mem_bot]
   constructor
   · rintro rfl; group
   · intro h1
