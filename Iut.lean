@@ -454,11 +454,13 @@ import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
+import Iut.Multiradial.Global.AutStar
 import Iut.Multiradial.Global.Contracted
 import Iut.Multiradial.Global.DCirc
 import Iut.Multiradial.Global.InnerH1
 import Iut.Multiradial.Global.KummerMMOD
 import Iut.Multiradial.Global.KummerMod
+import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.LogLink.Arc
