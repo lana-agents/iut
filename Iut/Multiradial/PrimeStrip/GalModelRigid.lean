@@ -236,7 +236,150 @@ lemma psiE_eq (hpc : Continuous p) (A : OrbitObj Γ) (y : E) (hy : y ∈ Fix (P.
   rw [psiE, dif_neg hy0]
   exact valA_eq p hobj hrep h β _ _ y _ hy hy0
 
+lemma mem_fix_objK (hpc : Continuous p) {K : IntermediateField F E} [FiniteDimensional F K]
+    (hK : K₀ (P := P) ≤ K) {y : E} (hy : y ∈ K) : y ∈ Fix (P.obj (objK hpc K)) := by
+  rw [fix_objK hobj hpc K hK]
+  exact hy
+
+include hrep in
+/-- `ψ` is multiplicative on `E^×`. -/
+lemma psiE_mul (hpc : Continuous p) {y z : E} (hy : y ≠ 0) (hz : z ≠ 0) :
+    psiE h β hobj hpc (y * z) = psiE h β hobj hpc y * psiE h β hobj hpc z := by
+  set K := Ky (P := P) y ⊔ Ky (P := P) z
+  have hK : K₀ (P := P) ≤ K := le_sup_left.trans le_sup_left
+  have hyK : y ∈ Fix (P.obj (objK hpc K)) := mem_fix_objK hobj hpc hK (le_sup_left (b := Ky z)
+    (mem_Ky y))
+  have hzK : z ∈ Fix (P.obj (objK hpc K)) := mem_fix_objK hobj hpc hK (le_sup_right (a := Ky y)
+    (mem_Ky z))
+  have hyz : y * z ∈ Fix (P.obj (objK hpc K)) := mul_mem hyK hzK
+  rw [psiE_eq h β hobj hrep hpc _ _ hyz (mul_ne_zero hy hz), psiE_eq h β hobj hrep hpc _ _ hyK hy,
+    psiE_eq h β hobj hrep hpc _ _ hzK hz, valA, valA, valA]
+  have e : mkB (P := P) (y * z) hyz (mul_ne_zero hy hz) = mkB y hyK hy + mkB z hzK hz :=
+    elem_injective rfl
+  rw [e, map_add, elem_add]
+
+include hrep in
+lemma psiE_ne_zero (hpc : Continuous p) {y : E} (hy : y ≠ 0) : psiE h β hobj hpc y ≠ 0 := by
+  rw [psiE, dif_neg hy]
+  exact elem_ne_zero _
+
+include hrep in
+/-- `ψ` is injective on `E^×`. -/
+lemma psiE_injective (hpc : Continuous p) {y z : E} (hy : y ≠ 0) (hz : z ≠ 0)
+    (e : psiE h β hobj hpc y = psiE h β hobj hpc z) : y = z := by
+  set K := Ky (P := P) y ⊔ Ky (P := P) z
+  have hK : K₀ (P := P) ≤ K := le_sup_left.trans le_sup_left
+  have hyK : y ∈ Fix (P.obj (objK hpc K)) := mem_fix_objK hobj hpc hK (le_sup_left (b := Ky z)
+    (mem_Ky y))
+  have hzK : z ∈ Fix (P.obj (objK hpc K)) := mem_fix_objK hobj hpc hK (le_sup_right (a := Ky y)
+    (mem_Ky z))
+  rw [psiE_eq h β hobj hrep hpc _ _ hyK hy, psiE_eq h β hobj hrep hpc _ _ hzK hz, valA, valA] at e
+  have := ModelAut.psi_injective h β _ (elem_injective e)
+  simpa using congrArg elem this
+
+include hrep in
+/-- `ψ` preserves the finite extensions `K ⊇ K₀`. -/
+lemma psiE_mem (hpc : Continuous p) (K : IntermediateField F E) [FiniteDimensional F K]
+    (hK : K₀ (P := P) ≤ K) {y : E} (hyK : y ∈ K) (hy : y ≠ 0) : psiE h β hobj hpc y ∈ K := by
+  have hy' := mem_fix_objK hobj hpc hK hyK
+  rw [psiE_eq h β hobj hrep hpc _ _ hy' hy, valA, ← fix_objK hobj hpc K hK]
+  exact elem_mem _
+
+include hobj hrep in
+/-- `P(f)` acts on `L_A` through `γ` if `rep f ∈ γ A`. -/
+lemma rep_map_apply_of_coset {A' A : OrbitObj Γ} (f : A' ⟶ A) {γ : Γ}
+    (hf : γ⁻¹ * OrbitHom.rep f ∈ A.H) {y : E} (hy : y ∈ Fix (P.obj A)) :
+    OrbitHom.rep (P.map f) y = p γ y := by
+  rw [rep_map_apply p hrep f hy, show OrbitHom.rep f = γ * (γ⁻¹ * OrbitHom.rep f) by group,
+    map_mul, AlgEquiv.mul_apply, p_apply_of_mem p hobj hf hy]
+
+include hrep in
+/-- **`ψ` is `Gal(E/K₀)`-equivariant**: naturality along `Γ/γAγ⁻¹ → Γ/A`, `x ↦ xγ`. -/
+lemma psiE_equiv (hpc : Continuous p) (σ : GalG F E) (hσ : σ ∈ (K₀ (P := P)).fixingSubgroup)
+    {y : E} (hy : y ≠ 0) : psiE h β hobj hpc (σ y) = σ (psiE h β hobj hpc y) := by
+  rw [fixingSubgroup_K₀ hobj] at hσ
+  obtain ⟨γ, rfl⟩ := hσ
+  set A := objK hpc (Ky (P := P) y)
+  have hyA : y ∈ Fix (P.obj A) := mem_fix_objK_Ky hobj hpc y
+  let A' : OrbitObj Γ := ⟨A.H.comap (MulAut.conj γ⁻¹).toMonoidHom, A.isOpen.preimage
+    (by
+      change Continuous fun x => γ⁻¹ * x * γ⁻¹⁻¹
+      fun_prop)⟩
+  let f : A' ⟶ A := OrbitHom.ofRightMul A' A γ fun a ha => by
+    have : γ⁻¹ * a * γ⁻¹⁻¹ ∈ A.H := ha
+    rwa [inv_inv] at this
+  have hf : γ⁻¹ * OrbitHom.rep f ∈ A.H := by
+    have h1 := OrbitHom.mk_rep f
+    rw [show (QuotientGroup.mk 1 : Γ ⧸ A'.H) = QuotientGroup.mk 1 from rfl,
+      OrbitHom.ofRightMul_mk, one_mul] at h1
+    have h2 := QuotientGroup.eq.1 h1.symm
+    exact h2
+  have hσy : OrbitHom.rep (P.map f) y = p γ y := rep_map_apply_of_coset hobj hrep f hf hyA
+  have hmem : p γ y ∈ Fix (P.obj A') := by
+    rw [← hσy]
+    exact elem_mem ((B P).pb f (mkB y hyA hy))
+  have hσy0 : p γ y ≠ 0 := (map_ne_zero _).2 hy
+  have e : (B P).pb f (mkB y hyA hy) = mkB (p γ y) hmem hσy0 := elem_injective (by
+    rw [elem_pb, elem_mkB, elem_mkB, hσy])
+  rw [psiE_eq h β hobj hrep hpc A' _ hmem hσy0, psiE_eq h β hobj hrep hpc A y hyA hy, valA, valA,
+    ← e, ModelAut.psi_natural, elem_pb, rep_map_apply_of_coset hobj hrep f hf (elem_mem _)]
+
+include hrep in
+/-- **`ψ` maps integers of `K₀` to integers** (`ArithDiv.isIntegral_of_divG`). -/
+lemma psiE_isIntegral (hpc : Continuous p) {y : E} (hyK : y ∈ K₀ (P := P)) (hy : y ≠ 0)
+    (hint : IsIntegral ℤ y) : IsIntegral ℤ (psiE h β hobj hpc y) := by
+  rw [psiE_eq h β hobj hrep hpc OrbitObj.top y hyK hy, valA]
+  set c := mkB (P := P) y hyK hy
+  have hc : IsIntegral ℤ ((Additive.toMul c : (Fix (P.obj OrbitObj.top))ˣ) :
+      Fix (P.obj OrbitObj.top)) :=
+    (isIntegral_algHom_iff ((Fix (P.obj OrbitObj.top)).val.restrictScalars ℤ)
+      Subtype.val_injective).1 hint
+  have hρ := ArithDiv.isIntegral_of_divG (K := Fix (P.obj OrbitObj.top))
+    (ModelAut.rho h β OrbitObj.top)
+    (fun D hD => (ModelAut.rhoEquiv_pos h β OrbitObj.top D).1 hD)
+    (x := Additive.toMul c) (y := Additive.toMul (ModelAut.psi h β OrbitObj.top c))
+    (ModelAut.divB_psi h β OrbitObj.top c).symm hc
+  exact (isIntegral_algHom_iff ((Fix (P.obj OrbitObj.top)).val.restrictScalars ℤ)
+      Subtype.val_injective).2 hρ
+
+include hrep in
+/-- **`ψ_A = id` for every `A`** (Kummer rigidity, `NFKummer.eq_self`). -/
+theorem psi_eq_self (hpc : Continuous p) (A : OrbitObj Γ) (c : (B P).obj A) :
+    ModelAut.psi h β A c = c := by
+  have key : ∀ y : E, y ≠ 0 → psiE h β hobj hpc y = y := fun y hy =>
+    NFKummer.eq_self (fun _ hz => psiE_ne_zero h β hobj hrep hpc hz)
+      (fun _ _ hy hz => psiE_mul h β hobj hrep hpc hy hz)
+      (fun _ _ hy hz => psiE_injective h β hobj hrep hpc hy hz) (K₀ (P := P))
+      (fun K _ hK _ hyK hy => psiE_mem h β hobj hrep hpc K hK hyK hy)
+      (fun σ hσ _ hy => psiE_equiv h β hobj hrep hpc σ hσ hy)
+      (fun _ hyK hy hint => psiE_isIntegral h β hobj hrep hpc hyK hy hint) hy
+  apply elem_injective
+  have e := key (elem c) (elem_ne_zero c)
+  rw [psiE_eq h β hobj hrep hpc A (elem c) (elem_mem c) (elem_ne_zero c), valA] at e
+  have hc : mkB (P := P) (elem c) (elem_mem c) (elem_ne_zero c) = c := elem_injective rfl
+  rwa [hc] at e
+
 end GalModel
+
+open GalModel in
+/-- **IUT I, Corollary 5.3 (i), injectivity, for global model Frobenioids pulled back from
+`B(Gal(E/F))⁰`**: every automorphism over the identity of the base is 2-isomorphic to the
+identity (`FrobCat.AutRigid`). No named hypotheses; see the module docstring for the proof. -/
+theorem galModel_autRigid (hpc : Continuous p) (hobj : ∀ A, (P.obj A).H = A.H.map p)
+    (hrep : ∀ {A A' : OrbitObj Γ} (f : A ⟶ A'), (p (OrbitHom.rep f))⁻¹ * OrbitHom.rep (P.map f) ∈
+      (P.obj A').H) :
+    (modelFrob (Φ P) (B P) (divB P)).AutRigid := by
+  intro h ⟨β⟩
+  have hrat := ModelAut.fixesRat_of_psi h β (psi_eq_self h β hobj hrep hpc)
+  have hdiv : ModelAut.FixesDiv h β := ModelAut.fixesDiv_iff.2 fun A x =>
+    ArithDiv.eq_of_fixes_divG (K := Fix (P.obj A)) (ModelAut.rhoEquiv h β A)
+      (ModelAut.rhoEquiv_pos h β A) (fun b => by
+        have e := ModelAut.fixesDiv_divB hrat A b
+        have hi : β.inv.app A ≫ β.hom.app A = 𝟙 _ := β.inv_hom_id_app A
+        change (Φ P).pb (β.inv.app A) (h.phi A ((divB P).app A b)) = (divB P).app A b
+        rw [e, ← GrpOn.pb_comp']
+        erw [hi, GrpOn.pb_id']) x
+  exact ModelAut.rel_refl_of_fixes hdiv hrat
 
 end PrimeStrip
 

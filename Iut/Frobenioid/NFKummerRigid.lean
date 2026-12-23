@@ -160,7 +160,7 @@ theorem kummer_step (K₀ K : IntermediateField F E) (hK : K₀ ≤ K)
     have hζm : ζ ^ m = 1 := by
       rw [hζdef, div_pow, ← map_pow, hy, hσx, div_self hx]
     rw [map_mul, map_zpow₀, ← hequiv σ hσ0 y hy0, hσy, hmul y ζ hy0 hζ0, hl ζ hζm, mul_zpow,
-      zpow_neg, zpow_neg, zpow_neg]
+      zpow_neg, zpow_neg]
     field_simp
   · have h1 : (y ^ (-l)) ^ m = x ^ (-l) := by
       rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast, hy]

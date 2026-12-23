@@ -159,7 +159,8 @@ lemma fin_rho_arch_of_nonneg {s : InfinitePlace K → ℝ} (hs : 0 ≤ s) : fin 
   · have e : arch s = n • arch ((n : ℝ)⁻¹ • s) := by
       rw [arch_nsmul]
       congr 1
-      rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn.ne'), one_smul]
+      rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn.ne'),
+        one_smul]
     rw [e, map_nsmul]
     rfl
 
@@ -258,8 +259,10 @@ lemma exists_logv_near (t : InfinitePlace K → ℝ) {ε : ℝ} (hε : 0 < ε) :
     refine ⟨(fun v => WithAbs.toAbs v.1 ((q v : ℚ) : K) : (v : InfinitePlace K) → WithAbs v.1),
       Set.mem_iInter.2 fun v => ?_⟩
     change ‖WithAbs.toAbs v.1 ((q v : ℚ) : K)‖ ∈ Set.Ioo (Real.exp (t v - ε)) (Real.exp (t v + ε))
-    rw [WithAbs.norm_toAbs_eq, ← InfinitePlace.norm_embedding_eq, map_ratCast, Complex.norm_ratCast,
-      abs_of_pos (by exact_mod_cast (Real.exp_pos _).trans (hq v).1)]
+    rw [WithAbs.norm_toAbs_eq]
+    change v ((q v : ℚ) : K) ∈ _
+    rw [InfinitePlace.map_ratCast, Rat.norm_eq_abs,
+      abs_of_pos ((Real.exp_pos _).trans (hq v).1)]
     exact hq v
   obtain ⟨x, hx⟩ := (InfinitePlace.denseRange_algebraMap_pi K).exists_mem_open hU hne
   have hxv : ∀ v : InfinitePlace K, v x ∈ Set.Ioo (Real.exp (t v - ε)) (Real.exp (t v + ε)) :=
@@ -422,7 +425,7 @@ theorem eq_of_fixes_divG (D : ArithDivG K) : ρ D = D := by
         have hs' : ∀ v, |logv (u : K) v| + |(ρ D).2 v| ≤
             |logv (u : K) v| + |D.2 v| + |(ρ D).2 v| := fun v => by
           linarith [abs_nonneg (D.2 v)]
-        have := key u _
+        have := key u fun v => |logv (u : K) v| + |D.2 v| + |(ρ D).2 v|
         rw [mem_effG_add_arch u D _ hs, mem_effG_add_arch u (ρ D) _ hs'] at this
         exact this
     exact (inv_inj.1 (Units.ext hinv.symm))
