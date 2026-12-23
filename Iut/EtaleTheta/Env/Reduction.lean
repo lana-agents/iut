@@ -57,10 +57,12 @@ theorem map_muPow {A B : Type*} [Group A] [Group B] [TopologicalSpace A] [Topolo
   ext y
   constructor
   · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-    exact ⟨e x, (apply_mem_openCentralizers_iff e x).2 hx, by simp [map_pow]⟩
+    exact ⟨e x, (apply_mem_openCentralizers_iff e x).2 hx, by simp only [map_pow]; rfl⟩
   · rintro ⟨x, hx, rfl⟩
-    refine ⟨_, ⟨e.symm x, ?_, rfl⟩, by simp [map_pow]⟩
-    rwa [← apply_mem_openCentralizers_iff e, e.apply_symm_apply]
+    refine ⟨_, ⟨e.symm x, ?_, rfl⟩, ?_⟩
+    · rwa [← apply_mem_openCentralizers_iff e, e.apply_symm_apply]
+    simp only [map_pow]
+    exact congrArg (· ^ k) (e.apply_symm_apply x)
 
 lemma apply_mem_muPow_iff {A B : Type*} [Group A] [Group B] [TopologicalSpace A]
     [TopologicalSpace B] (e : A ≃ₜ* B) (k : ℕ) (x : A) : e x ∈ muPow B k ↔ x ∈ muPow A k := by

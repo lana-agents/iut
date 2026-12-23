@@ -200,6 +200,7 @@ abbrev autE (a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)) :
     envY aug ψ PY ≃* envY aug ψ PY :=
   (MonoThetaEnv.homIso a.hom).e.toMulEquiv
 
+include hPY in
 /-- Automorphisms of the model environment preserve `μ` (they are automorphisms of topological
 groups; `apply_mem_range_inlY_iff`). -/
 lemma preservesMu_autE (a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)) :
@@ -226,7 +227,7 @@ lemma autPY_apply (a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)
 theorem ker_autPY_apply {a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)}
     (ha : a ∈ (autPY aug ψ Kum hle hψ hKum hη hPY).ker) (z : envY aug ψ PY) :
     rightPY aug ψ PY (autE aug ψ Kum hle hψ hKum hη a z) = rightPY aug ψ PY z :=
-  (indPY_eq_one_iff aug ψ _ _).1 ha z
+  (indPY_eq_one_iff aug ψ _ (preservesMu_autE aug ψ Kum hle hψ hKum hη hPY a)).1 ha z
 
 omit [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ] in
 /-- The image of the theta section is a member of datum (c). -/
