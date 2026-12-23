@@ -222,8 +222,8 @@ The model cocycle on a discrete group (`ThetaClass.lean`, shell #30) was deleted
 * (11b) `ThetaTemperedClass.lean`, generic part (Galois data `fieldData L_X` of a curve `X` with
   Tate data `T` of `tempered-fundamental-groups`, levels `L j ⊇ L_X` étale over `X`, units `η j`):
   **`Π^tp_Ÿ := Π^tp_Y ∩ Π^tp_{Ÿ'_2}`** (`piYddotX`, `Π^tp_Y = TateObject.piY T`); under **C1**
-  (`LevelsDominated`: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j`, a named hypothesis, debt of
-  `MR14-plan.md`) the maps `toLevel j : Π^tp_Ÿ → Π^tp_{Ÿ'_{N_j}}`, the restrictions `classAt η j n`
+  (`LevelsDominated`: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j`, a hypothesis of the
+  generic part; for the Tate curve proved in (11s), `levelsDominated_tate`) the maps `toLevel j : Π^tp_Ÿ → Π^tp_{Ÿ'_{N_j}}`, the restrictions `classAt η j n`
   of the tempered Kummer classes `κ^tp_n(η_j)`, and **`thetaClassTemp η n ∈ H¹(Π^tp_Ÿ, μ_n)`**;
   it does not depend on the level (`classAt_eq_of_res`, **`thetaClassTemp_eq`**: any `j` with
   `n ∣ N_j`, from `ThetaTransitions`) and the classes are compatible in `n`

@@ -38,7 +38,8 @@ is the decomposition group of the point (for the base point `V`).
   (`ClassAtPoint`, a `Prop` def used only as a conclusion).
 * Concrete: **`exists_thetaClassTemp_points`** — for the system of `exists_thetaClassTemp`, at
   every Tate point `u` the class mod `n ∣ N_j` on the decomposition group is the Kummer cocycle
-  of `Θ̈(u^{N_j})` (C1 = `LevelsDominated` as hypothesis, as everywhere on `Π^tp_Ÿ`).
+  of `Θ̈(u^{N_j})` (C1 = `LevelsDominated` as a premise `∀ hC1`; it is satisfiable for this system:
+  `levelsDominated_tate`).
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold

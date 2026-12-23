@@ -535,7 +535,7 @@ theorem exists_thetaClassTemp_thetaKernel :
     etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
   have hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
       LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
-    levelsDominated_of_zM h2 h12 O hO hs (zM h2 h12 hs O hO V hV) hsup
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
   refine ⟨L, hL, hX, het', η, hC1, htr,
     fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr, fun V hV j n _ hn γ hγ => ?_⟩
   obtain ⟨hLB, hF2⟩ := hF j n hn
@@ -653,7 +653,7 @@ theorem exists_thetaClassTemp_prop13 :
     fun W hk hτ => inertiaFixesLevel_of_le_mulByNField_two hL02 hk hτ
   have hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
       LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
-    levelsDominated_of_zM h2 h12 O hO hs (zM h2 h12 hs O hO V hV) hsup
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
   refine ⟨L, hL, hX, het', η, hL0, hC1, htr,
     fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr,
     fun V hV j n _ hn γ hγ => ?_, fun W hk hτ => ⟨exists_le_comap_eq W hk O,
