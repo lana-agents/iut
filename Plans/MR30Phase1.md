@@ -397,8 +397,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
   - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
     and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
-  - *Status WP-H2c (PR #58, branch `wp-h2c-ht`, 2026-12-23): first part done. The rigidity half
-    of `Cor53i` is proved; the lifting half is the remaining debt `Cor53iLift`.*
+  - *Status WP-H2c (PR #58, branch `wp-h2c-ht`, 2026-12-23): first part done.*
+    - Proved without named hypotheses: the rigidity half of `Cor53i`.
+    - Proved from the named classical inputs of `piCKu_aut_eq_conj`: the lifting half for `F^⊚`.
+    - Remaining debt: `Cor53iLiftStar`, the lifting half for `F^⊛`.
     - **Proved, no named hypotheses** (`fStarFrob_autRigid`, `fCircFrob_autRigid`,
       `Theater/NFBridge.lean`): every automorphism of `F^⊛`, resp. `F^⊚`, over the identity of the
       base is 2-isomorphic to the identity. So `F ↦ D` is injective on isomorphism classes; this
@@ -418,15 +420,17 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       - All inputs are Mathlib theorems.
     - **Correction to the plan above:** `DivGen` with `π_c = id`, `π_n = 0` is false for these
       models (the archimedean coordinates of `Φ^gp` are real), so `modelFrob_autRigid` is not used.
-    - **Remaining debt `Cor53iLift`** (IUT-internal, to be proved). It replaces `Cor53i` as the
-      hypothesis of `NFGlobal.Iso.toD_bijective`, `toDcirc_bijective` and `HT.isoToD_bijective`
-      (`_phase1`, `nonempty_iso`). It is `AutLift` of `F^⊚` and `F^⊛`.
-      - For `F^⊚`: automorphisms of `π₁(C̲_K)` are conjugations by `π₁(C_{F_mod})`
-        (`piCKu_aut_eq_conj`). The transport of the model along such a conjugation (Galois
-        conjugation of the fields, `FrobCat.Iso.ofTransport`) is not yet written.
-      - For `F^⊛`: one needs `Aut(π₁(C_{F_mod})) = Inn`. The repository has `piCmod_selfComm`,
-        which needs the induced automorphism of `Gal(F̄/F_mod)` to be inner; the
-        semi-absoluteness of `π₁(C_{F_mod})` is not formalised.
+    - **Lifting for `F^⊚`** (`fCircFrob_autLift`). Automorphisms of `π₁(C̲_K)` are conjugations
+      by `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`, with its named classical inputs). The model is
+      transported along `y ↦ g y` on the fields (`GalModel.liftIso`,
+      `PrimeStrip/GalModelLift.lean`, via `FrobCat.Iso.ofTransport`).
+    - **Remaining debt `Cor53iLiftStar` = `AutLift(F^⊛)`** (IUT-internal, to be proved).
+      - It replaces `Cor53i` as the hypothesis of `NFGlobal.Iso.toD_bijective`,
+        `toDcirc_bijective` and `HT.isoToD_bijective` (`_phase1`, `nonempty_iso`), which now also
+        take the inputs of `piCKu_aut_eq_conj`.
+      - `fStarFrob_autLift_of_inner` reduces it to `Aut(π₁(C_{F_mod})) = Inn`. That statement is
+        not formalised; `piCmod_selfComm` needs the induced automorphism of `Gal(F̄/F_mod)` to be
+        inner, i.e. the semi-absoluteness of `π₁(C_{F_mod})`.
     - **Not started:** `ψ^NF`; Cor 5.3 (iv) for `tempFrobV`; the Θ-/Θ^±-bridges and the gluings;
       the procession of the HT's `D⊢`-strips vs `coricProc` (all as listed above).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
