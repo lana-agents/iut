@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	384	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	71	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	400	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	95	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -281,7 +281,6 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # New IUT-internal debt Cor53i (transient, like Cor53iv; Plans/MR30Phase1.md §3.2): the hypothesis of
 # NFGlobal.Iso.toD_bijective / toDcirc_bijective and docstrings. hEl +8, hDGC +8: NFGlobal.exists_starIso and
 # NFGlobal.Iso.toDcirc_bijective (Ex 5.1 (i) extension through piCKu_aut_eq_conj) and docstrings.
-Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
 # WP-H2b, HT integration: Multiradial/Theater/HT.lean now records NFGlobal (Dcirc = base of F^⊚). Cor53i +6, hEl +9,
 # hDGC +9: the hypotheses of HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1 and docstrings.
 # Merge with main (WP-C2): hDGC 377 + 7 = 384, hEl 65 + 6 = 71 (recounted with shell_lint.sh --debts).
@@ -293,6 +292,23 @@ Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLi
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
 TempSlimPiX	9	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 PiYFIOpen	6	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form
+# WP-H2c (MR30 Phase I, 2026-12-23): the rigidity half of Cor53i is PROVED (no named hypotheses):
+# Multiradial/PrimeStrip/GalModelRigid.lean galModel_autRigid (Kummer argument Frobenioid/NFKummerRigid.lean, divisor
+# step Frobenioid/ArithDivRigid.lean), instantiated as fStarFrob_autRigid / fCircFrob_autRigid (Theater/NFBridge.lean).
+# Cor53i is now only the statement (cor53i_of_lift), no longer a hypothesis: its line is removed.
+# WP-H2c, lifting: the F^⊚ part of the lifting half is proved from the named classical inputs of piCKu_aut_eq_conj
+# (fCircFrob_autLift, PrimeStrip/GalModelLift.lean: transport of the model along y ↦ g y). Cor53iLift is then only a
+# statement (cor53iLift_of_star), its line is removed; the remaining debt is Cor53iLiftStar = AutLift of F^⊛. hEl 65 -> 74,
+# hDGC 377 -> 386: the signatures of fCircFrob_autLift, cor53iLift_of_star, cor53i_of_star, NFGlobal.Iso.toD_bijective
+# (recounted with shell_lint.sh --debts).
+# WP-H2c, lifting for F^⊛ (continuation, 2026-12-23): Cor53iLiftStar is PROVED from named classical inputs
+# (fStarFrob_autLift, Theater/NFBridge.lean, via piCmod_aut_inner, HodgeTheater/DStarCmodAut.lean: Aut(pi_1(C_Fmod)) = Inn
+# from cmodStrictSemiAbs (proved from hEl), piCmod_selfComm (hDGC, hj) and the new named input CmodSemiAbsConj). Its line
+# is removed; Cor 5.3 (i) for the models is now cor53i_of_cmod. hEl 74 -> 89, hDGC 386 -> 393: the new file and the
+# signatures of fStarFrob_autLift, cor53iLift_of_cmod, cor53i_of_cmod (recounted with shell_lint.sh --debts).
+# Merge of origin/main (#53 WP-C2, #60 P-PivRatPoint) into wp-h2c-ht: hDGC 393 + 7 = 400, hEl 89 + 6 = 95
+# (recounted with shell_lint.sh --debts).
+CmodSemiAbsConj	23	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
 # WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
 # level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
 # EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the
@@ -312,6 +328,11 @@ EtThThm16	8	Phase II	[EtTh] Thm. 1.6 (i)-(iii) (Publ. RIMS 45 (2009), pp. 22-23;
 # reduction for the Tate action, `cuspDecompFix_tateGalDeck_iff`, and the counterexample at W i = top,
 # `not_cuspDecompFix_tateGalDeck_top`); no new consumer: it is still consumed only by cuspMap /
 # tatePrimeMap in EllTate.lean, which are unused downstream.
+# WP-B2a (2026-12-23): no new debt. `ThetaClassAtEvalPoints` / `exists_thetaClassTemp_evalPoints`
+# (EtaleTheta/ThetaEvalPoints.lean) and `thetaClassAtEvalPoints_badPlace` (ThetaLink/GaussEval.lean)
+# expose C1 as the proved binder `hC1` of MR14's system, as `exists_thetaClassTemp_points` does
+# (LevelsDominated is no longer a debt after P-LevelsDominated, #62).
+
 # P-Cor53iv (2026-12-24, PR #67): PrimeStrip/TempDeckAut.lean refutes AutRigid of tempFrobV (and with it Cor53iv for
 # tempSlotV) given a trivial centre of Pi_v (hypothesis of the refutation only, not an input, so no new line).
 # Cor53iv 14 -> 17: the statements of not_cor53iv_tempSlot_of_not_autRigid, not_cor53iv_tempSlotV(_of_center).
@@ -320,7 +341,7 @@ EtThThm16	8	Phase II	[EtTh] Thm. 1.6 (i)-(iii) (Publ. RIMS 45 (2009), pp. 22-23;
 # Pi_v acting on the function field of all finite etale coverings of X_v, divisors on the cusps). PR #67's refutation is kept for the
 # old model (tempSlotDeck). AutRigid(tempFrobVF) is reduced by a PROVED generic Kummer argument (Frobenioid/Tempered/FieldKummer.lean,
 # PrimeStrip/ModelAutKummer.lean) to the four inputs below plus nothing else; `ons` and `roots` are proved (ons_piv, kummerRootsV).
-TempToEtInjV	9	Phase II	[SemiAnbd] (= [Mzk14], Publ. RIMS 42 (2006)) §6, references/semianbd.txt l.3436-3442: natural injections Pi^temp_{X_K} -> Pi_{X_K} (profinite completion) from the residual finiteness of free groups; Lean: injectivity of tfg temperedToEtale for X_v (identification of the target with the profinite completion: Andre §4.5, (verify)). Phase I input (plan §3.1 #19); consumer: faithful_tempFrobVF only
+TempToEtInjV	9	Phase II	[SemiAnbd] (= [Mzk14], Publ. RIMS 42 (2006)) §6, references/semianbd.txt l.3436-3442: natural injections Pi^temp_{X_K} -> Pi_{X_K} (profinite completion) from the residual finiteness of free groups; Lean: injectivity of tfg temperedToEtale for X_v (identification of the target with the profinite completion: Andre §4.5, (verify)). Phase I input (plan §3.1 #20); consumer: faithful_tempFrobVF only
 CuspDivFixed	10	WP-H2d+	divisor part of IUT I Cor 5.3 (iv) for the model tempFrobVF (every automorphism over the identity of D_v fixes the Q-divisors on the cusps); IUT-internal, NOT a published input, not proved, POSSIBLY FALSE for this model (not analysed)
 KummerGeomV	9	WP-H2d+	geometric Kummer values at Pi_v (every root of unity of M_v is tau(y)/y with tau trivial on the constants of the level of y); classical Kummer theory of curves + density of Pi^tp in pi_1^et; NO published statement in this form; expected true; not proved
 ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a level of M_v (bigcap_N (L^x)^N = 1 for p-adic L, plus open images of open subgroups of Pi_v in G_{K_v}, cf. PiToGQuotient); NO published statement in this form; expected true; not proved
