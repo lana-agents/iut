@@ -357,6 +357,8 @@ import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.EllTheta
 import Iut.Frobenioid.Tempered.EnvChoice
 import Iut.Frobenioid.Tempered.EnvTransport
+import Iut.Frobenioid.Tempered.FieldFrob
+import Iut.Frobenioid.Tempered.FieldKummer
 import Iut.Frobenioid.Tempered.FracPair
 import Iut.Frobenioid.Tempered.Hull
 import Iut.Frobenioid.Tempered.HullEquiv
