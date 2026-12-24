@@ -9,6 +9,8 @@ started. WP-S is implemented in PR #42 (`PrimeStrip/Phase1Switch.lean`), with th
 (`TauLift` at `V^bad` stays an IUT-internal input). WP-B0 is to continue PR #40 (MR15 Layer B), not to start fresh.
 WP-B0 was split (2026-12-22): WP-B0a (genuine theta setting of `Π_v`, `envD` up to the theta class, debts #13) is done; WP-B0b (the
 theta class of the genuine `Π_v`) is open, see §4.
+WP-B2 was split (2026-12-23): WP-B2a (evaluation points, Gaussian values, PR #65) is done for MR14's class of
+the Tate curve; the transport to the genuine `Π_v` waits for WP-B0b; WP-B2b (Gaussian monoids, IUT II §3–4) is open.
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -634,6 +636,32 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-B2** (after B1, H2) *Gaussian monoids and evaluation* (IUT II §2, Cor 3.5, 3.6, Prop 4.2, 4.4, Cor 4.5–4.8),
   including `Ψ_cns`. The values `q^{j²}` are *derived*, so `gaussGen` becomes a theorem. 2 k. **May need
   splitting** into evaluation points (§2) and the monoids (§3–4).
+  - *Status (WP-B2a, evaluation points and Gaussian values, PR #65, 2026-12-23): first half done
+    for MR14's tempered theta class of the Tate curve; not yet at the genuine `Π_v`.* No new debt.
+    (`LevelsDominated` is no longer a debt since P-LevelsDominated #62: C1 is the binder `hC1` of
+    MR14's system, proved by `levelsDominated_tate`; before #62 this PR passed it through, 55 → 59.)
+    - `EtaleTheta/Env/Evaluation.lean` (generic, model theta setting): evaluation `η ↦ η ∘ s` along
+      sections of the augmentation; cocycle and class level; cochains `κ ∘ aug` pulled back from `G` evaluate to `κ`;
+      change of label by conjugation with a geometric element. *Formal* (unfolding), the skeleton of
+      IUT II Cor. 2.5(ii), not a proof of it.
+    - `EtaleTheta/ThetaEvalPoints.lean`: the evaluation points `s^a·i` (IUT II Cor. 2.4(ii)(c));
+      `evalTate_psiN_ne_zero` (`ψ_m(u) ≠ 0` if `u^m ∉ q^ℤ`, from elliptic-curves'
+      `ψ_m(P) = 0 ⟺ m•P = 0` and tate-curves-theta's `tatePointHom`), which lets MR14's
+      `exists_thetaClassTemp_points` reach the evaluation points (they are torsion points of the
+      level); **`exists_thetaClassTemp_evalPoints`**: for every `K`-point `u` of a level over
+      the evaluation point labelled `a`, MR14's rational point `x` lies over `u` (residues of `x` =
+      values at `u`, part of the statement) and MR14's class restricted to the decomposition group
+      of `x` is the Kummer class of `s^{−a²}·Θ̈(i)` — IUT II Cor. 2.5(ii) + Rem. 2.5.1(i) for this class.
+    - `ThetaLink/GaussEval.lean`: at a bad place of `D` (with `√−1 ∈ F`, odd residue
+      characteristic), `thetaClassAtEvalPoints_badPlace` + `evalValue_eq_gaussGen`: the evaluated class at the label `j + 1`
+      is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`; `isValueProfile_iff_evalFactor`. So the
+      `ℓ`-th powers of `q_v^{j²}` are derived; `q_v^{j²}` itself only up to `μ_ℓ` (elementary root
+      extraction; the `l`-th root class of `X̿_v` is not evaluated). `gaussGen` remains a `def`.
+    - **Open (WP-B2a remainder / WP-B2b):** transport to the genuine `Π_v` and instantiation at
+      `envD` (after #55, #61); group-theoretic reconstruction of the evaluation points from `Π_v`
+      (IUT II Prop. 2.2(i), Cor. 2.4 via [SemiAnbd] Thm 6.8(iii)); the decomposition group of the
+      point of `Ÿ` itself (here: an open subgroup, at a rational point of a finite level; vacuous
+      over `K` if `K` lacks the root); the `l`-th root; Cor. 3.5/3.6 (Gaussian monoids).
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.

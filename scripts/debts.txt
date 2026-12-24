@@ -328,6 +328,11 @@ EtThThm16	8	Phase II	[EtTh] Thm. 1.6 (i)-(iii) (Publ. RIMS 45 (2009), pp. 22-23;
 # reduction for the Tate action, `cuspDecompFix_tateGalDeck_iff`, and the counterexample at W i = top,
 # `not_cuspDecompFix_tateGalDeck_top`); no new consumer: it is still consumed only by cuspMap /
 # tatePrimeMap in EllTate.lean, which are unused downstream.
+# WP-B2a (2026-12-23): no new debt. `ThetaClassAtEvalPoints` / `exists_thetaClassTemp_evalPoints`
+# (EtaleTheta/ThetaEvalPoints.lean) and `thetaClassAtEvalPoints_badPlace` (ThetaLink/GaussEval.lean)
+# expose C1 as the proved binder `hC1` of MR14's system, as `exists_thetaClassTemp_points` does
+# (LevelsDominated is no longer a debt after P-LevelsDominated, #62).
+
 # P-Cor53iv (2026-12-24, PR #67): PrimeStrip/TempDeckAut.lean refutes AutRigid of tempFrobV (and with it Cor53iv for
 # tempSlotV) given a trivial centre of Pi_v (hypothesis of the refutation only, not an input, so no new line).
 # Cor53iv 14 -> 17: the statements of not_cor53iv_tempSlot_of_not_autRigid, not_cor53iv_tempSlotV(_of_center).

@@ -190,6 +190,7 @@ import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.EtThThm16
+import Iut.EtaleTheta.Env.Evaluation
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -247,6 +248,7 @@ import Iut.EtaleTheta.ThetaCuspPoints
 import Iut.EtaleTheta.ThetaCuspTame
 import Iut.EtaleTheta.ThetaDelta
 import Iut.EtaleTheta.ThetaDivision
+import Iut.EtaleTheta.ThetaEvalPoints
 import Iut.EtaleTheta.ThetaIsogeny
 import Iut.EtaleTheta.ThetaKerTheta
 import Iut.EtaleTheta.ThetaLevel
@@ -774,6 +776,7 @@ import Iut.Reconstruction.Uchida.Basic
 import Iut.Reconstruction.Uchida.FunctionField
 import Iut.Reconstruction.Uchida.KappaCoric
 import Iut.ThetaLink.Gauss
+import Iut.ThetaLink.GaussEval
 import Iut.ThetaLink.Kummer
 import Iut.ThetaLink.Link
 import Iut.ThetaLink.PrimeStrip
