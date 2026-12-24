@@ -176,8 +176,8 @@ lemma divB_thetaZ (hphi : FixesDiv h β) (A : D) (b : B.obj A) :
     exact e
   calc _ = Φ.pb ((eps h β (Model.zeroObj Φ B divB A)).hom ≫
         (cP h (Model.zeroObj Φ B divB A)).base ≫ β.hom.app A) (divB.app A b) := by
-          rw [Φ.pb_comp, Φ.pb_comp]
-    _ = divB.app A b := by rw [this, Φ.pb_id]
+          rw [Φ.pb_comp, Φ.pb_comp]; rfl
+    _ = divB.app A b := by rw [this]; exact Φ.pb_id _ _
 
 /-- **`θ = id` on zero objects gives `FixesRat`.** -/
 lemma fixesRat_of_thetaZ (hθ : ∀ (A : D) (c : B.obj A), thetaZ h β A c = c) : FixesRat h β := by
