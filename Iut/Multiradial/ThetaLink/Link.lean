@@ -334,7 +334,8 @@ theorem not_swap_adjacent' (σ : ℤ ≃ ℤ) (hσ : ∀ n, σ (n + 1) = σ n + 
 /-! ### Étale-pictures (IUT II, Cor. 4.11) -/
 
 /-- **Every automorphism of the `V^non`-core is induced by an element of the link** from any spoke
-`n` to any spoke `m` (IUT II, Cor. 4.11 (i): `(−)^{F^{⊢×μ}}` is a constant invariant). -/
+`n` to any spoke `m` (IUT II, Cor. 4.11 (i): `(−)^{F^{⊢×μ}}` is an invariant that does not change
+along the chain). -/
 theorem etale_core_full (C : NNRealˣ) (_n _m : ℤ) (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) :
     ∃ L ∈ frobeniusPicture D C _n, ∀ v, unitIso L v = μ v :=
   unitIso_surjective C μ

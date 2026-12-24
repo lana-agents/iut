@@ -13,7 +13,7 @@ a collection `(∗C^⊩, Prime(∗C^⊩) ≅ V, ∗F^{⊢▶×μ}, {∗ρ_v}_{v 
 monoids `O^▶(−)` [each of which is abstractly isomorphic to `ℕ`] of the data at `v ∈ V^bad` …,
 together with the `{∗ρ_w}_{w ∈ V}`, determine a well-defined object, up to isomorphism, of the
 global realified Frobenioid `∗C^⊩` …, which we refer to as the pilot object". IUT II, Corollary
-4.10 (iii) builds `‡F^{⊩▶×μ}_△` (from the constant monoids, splittings by `q̲_v`) and
+4.10 (iii) builds `‡F^{⊩▶×μ}_△` (from the monoids of constants, splittings by `q̲_v`) and
 `†F^{⊩▶×μ}_gau` (from the Gaussian monoids), and (v) compares the global realified Frobenioids
 only "with the `ℝ_{>0}`-orbits of the isomorphisms of collections of data", "relative to the
 natural `ℝ_{>0}`-actions on the Frobenioids involved obtained by multiplying the 'arithmetic
