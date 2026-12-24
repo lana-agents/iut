@@ -3,9 +3,11 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.End
-import Mathlib.Algebra.Module.Defs
+import Mathlib.Algebra.Group.Subgroup.Ker
+import Mathlib.Algebra.Group.Aut
+import Mathlib.Algebra.Group.Int.Units
+import Mathlib.Algebra.Module.Basic
+import Mathlib.Tactic.Abel
 
 /-!
 # Positive automorphisms from `±`-labels of cusps, generic part (MR30 Phase I, WP-H2e)
@@ -67,8 +69,12 @@ variable {P : Type*} [Group P]
 /-- `A` is a conjugate of `B`. -/
 def IsConj (A B : Subgroup P) : Prop := ∃ g : P, A = B.map (MulAut.conj g).toMonoidHom
 
+lemma map_one_aut (A : Subgroup P) : A.map (1 : MulAut P).toMonoidHom = A := by
+  ext x
+  simp [Subgroup.mem_map]
+
 lemma IsConj.refl (A : Subgroup P) : IsConj A A :=
-  ⟨1, by rw [map_one]; exact (Subgroup.map_id A).symm⟩
+  ⟨1, by rw [map_one, map_one_aut]⟩
 
 lemma map_conj_map_conj (A : Subgroup P) (g h : P) :
     (A.map (MulAut.conj h).toMonoidHom).map (MulAut.conj g).toMonoidHom =
@@ -81,8 +87,7 @@ lemma map_conj_map_conj (A : Subgroup P) (g h : P) :
 lemma IsConj.symm {A B : Subgroup P} (h : IsConj A B) : IsConj B A := by
   obtain ⟨g, rfl⟩ := h
   refine ⟨g⁻¹, ?_⟩
-  rw [map_conj_map_conj, inv_mul_cancel, map_one]
-  exact (Subgroup.map_id B).symm
+  rw [map_conj_map_conj, inv_mul_cancel, map_one, map_one_aut]
 
 lemma IsConj.trans {A B C : Subgroup P} (h : IsConj A B) (h' : IsConj B C) : IsConj A C := by
   obtain ⟨g, rfl⟩ := h
@@ -124,7 +129,7 @@ def IsAff (ε : ℤˣ) (σ : MulAut P) : Prop :=
 variable {cusp dec}
 
 lemma mapsBy_one : MapsBy cusp dec 1 id :=
-  fun p => ⟨p, rfl, by rw [MulAut.one_def]; exact ⟨1, by simp⟩⟩
+  fun p => ⟨p, rfl, by rw [map_one_aut]; exact IsConj.refl _⟩
 
 lemma MapsBy.mul {σ τ : MulAut P} {f f' : Q → Q} (h : MapsBy cusp dec σ f)
     (h' : MapsBy cusp dec τ f') : MapsBy cusp dec (τ * σ) (f' ∘ f) := by
