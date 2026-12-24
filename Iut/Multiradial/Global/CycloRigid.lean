@@ -22,9 +22,11 @@ of cohomology modules induces isomorphisms `M^⊛(†D^⊚) ≅ †M^⊛`, [...]
 [...]
 in a fashion that is compatible with the integral submonoids `O^▷_p`".
 
-The *existence* of such an isomorphism is part of the published reconstruction ([AbsTopIII],
-Theorem 1.9 (b), (d)). The *uniqueness* is the IUT-internal argument quoted above. This file proves
-the uniqueness, and uses it to remove the by-construction choice left by WP-C3 (PR #59).
+The `Q_{>0} ∩ Ẑ^× = {1}` argument is the paper's, for `∞κ` (rational functions, divisors). For the
+`F^×` / `O^▷_p` isomorphism the paper cites [AbsTopIII], Theorem 1.9 (d), which also gives the
+*existence* (with (b)). The uniqueness proved here is an adaptation of the paper's argument to
+`K^×` with one valuation, not a quotation. This file proves it, and uses it to remove the
+by-construction choice left by WP-C3 (PR #59).
 
 **What WP-C3 left.** In WP-C3 (`Global/AutStar.lean`, PR #59) the transport along an
 isomorphism `a` of `D^⊚`s acts on `H¹(Aut(Π), Ẑ(1))` through the automorphism `(Aut(σ_a), σ_a·)` of
@@ -94,8 +96,10 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
 
 **Deviations from the paper.** IUT I, Ex 5.1 (v) uses the direct limits `lim→_H H¹(H, −)` over the
 open subgroups `H`, and compatibility at all `O^▷_p`. Here only `H¹(Q, −)` of the group itself is
-used, and only one prime (one valuation `w`). Both are *weaker* hypotheses for the uniqueness
-statement, so the uniqueness proved here implies the paper's uniqueness in this setting.
+used, and only one prime (one valuation `w`). Using one prime is a weaker hypothesis. Using
+`H¹(Q, −)` instead of the limit is a *stronger* hypothesis (a statement about the single group
+`Q`); the paper's limit form follows by applying the theorem to an open subgroup `H` of `Q`, whose
+image under `pr` is still open.
 
 **What is not done** (no claim is made for these).
 * **The cyclotome is not reconstructed group-theoretically from `Π = π₁(C̲_K)`.** The coefficients
