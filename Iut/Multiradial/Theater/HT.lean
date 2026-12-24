@@ -41,14 +41,12 @@ categories that induce an isomorphism of the associated `D`-bridges.
   over the identity of `D_v` that is not 2-isomorphic to the identity), so this reduction cannot be
   completed for the model `tempFrobV`.
 * **`not_cor53iv_tempSlotV`**, **`not_cor53iv_tempSlotV_of_center`**: Corollary 5.3 (iv) for
-  `tempSlotV D` fails,
-  given `IdNatTrivial Π_v` (resp. a trivial centre of `Π_v`) at one `v ∈ V^bad`. So the named
-  input (Corollary 5.3 (iv) for `tempSlotV D`) of the theorems below is **false** under that
-  hypothesis
-  (expected from [SemiAnbd], Example 3.10; not proved): the theorems below are vacuous for
-  `tempSlotV` unless the centre of every `Π_v` (`v ∈ V^bad`) is nontrivial. The defect is in the
-  model `tempFrobV` (`K_v`-rational functions on `𝔾_m^an` only, on which `Π_v` acts through the
-  abelian deck group), not in IUT I.
+  `tempSlotV D` fails, given `IdNatTrivial Π_v` (resp. a trivial centre of `Π_v`) at one
+  `v ∈ V^bad`. So the named input (Corollary 5.3 (iv) for `tempSlotV D`) of the theorems below is
+  **false** under that hypothesis (expected from [SemiAnbd], Example 3.10; not proved): the
+  theorems below are vacuous for `tempSlotV` unless the centre of every `Π_v` (`v ∈ V^bad`) is
+  nontrivial. The defect is in the model `tempFrobV` (`K_v`-rational functions on `𝔾_m^an` only,
+  on which `Π_v` acts through the abelian deck group), not in IUT I.
 * **`thetaHTOfThetaData D`**: the Θ-Hodge theater built from `D` (tautological `F`-prime-strip,
   tempered constituents `tempFrobV`, `F^⊩_mod`).
 * **`PolyMor.pullCls`**: transport of a poly-morphism along isomorphism classes of equivalences
@@ -91,8 +89,7 @@ categories that induce an isomorphism of the associated `D`-bridges.
 * Corollary 5.3 (iv) for `tempFrobV`: `AutRigid` is false (see above, given a trivial centre of
   `Π_v`); a model of `F_v` with the radical layers and the fields of constants of all tempered
   coverings is needed. The surjectivity input (lifting `Aut(Π_v)`) is neither proved nor refuted.
-  `TauLift` at `V^bad`
-  (IUT I, Example 3.2 (vi)(f), through the étale theta function; WP-B1).
+  `TauLift` at `V^bad` (IUT I, Example 3.2 (vi)(f), through the étale theta function; WP-B1).
 * The procession of the `D⊢`-prime-strips of an `HT` and its comparison with `coricProc`: there is
   no object-level `D ↦ D⊢` for prime-strips yet (only the model functor `PrimeStrip.toVdash`).
 -/
@@ -139,10 +136,9 @@ theorem not_cor53iv_tempSlotV {v : Vnon D} (hv : v ∈ D.VBad)
   not_cor53iv_tempSlot_of_not_autRigid hv (not_autRigid_tempFrobV hv hid)
 
 /-- **Corollary 5.3 (iv) for the genuine tempered slot is false if the centre of `Π_v` is
-trivial** at one
-`v ∈ V^bad` (`idNatTrivial_piv`: `Π_v` is complete for its open normal subgroups, `piv_temp`).
-The triviality of the centre is a hypothesis here (expected from the temp-slimness of
-`π₁^temp(X̲_v)`, [SemiAnbd], Example 3.10; not proved). -/
+trivial** at one `v ∈ V^bad` (`idNatTrivial_piv`: `Π_v` is complete for its open normal
+subgroups, `piv_temp`). The triviality of the centre is a hypothesis here (expected from the
+temp-slimness of `π₁^temp(X̲_v)`, [SemiAnbd], Example 3.10; not proved). -/
 theorem not_cor53iv_tempSlotV_of_center {v : Vnon D} (hv : v ∈ D.VBad)
     (hz : Subgroup.center (Piv D v).carrier = ⊥) : ¬ (tempSlotV D).Cor53iv :=
   not_cor53iv_tempSlotV hv (idNatTrivial_piv hv hz)
