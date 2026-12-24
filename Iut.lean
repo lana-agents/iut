@@ -227,6 +227,7 @@ import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
 import Iut.EtaleTheta.TempSlimPiY
+import Iut.EtaleTheta.TemperedActsBy
 import Iut.EtaleTheta.TemperedBlockIntegral
 import Iut.EtaleTheta.TemperedCoeffNorms
 import Iut.EtaleTheta.TemperedCovering
@@ -242,6 +243,7 @@ import Iut.EtaleTheta.TemperedNGonInput
 import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
 import Iut.EtaleTheta.ThetaClassSystem
+import Iut.EtaleTheta.ThetaClassTransport
 import Iut.EtaleTheta.ThetaCohomology
 import Iut.EtaleTheta.ThetaCuspInertia
 import Iut.EtaleTheta.ThetaCuspIsogeny
