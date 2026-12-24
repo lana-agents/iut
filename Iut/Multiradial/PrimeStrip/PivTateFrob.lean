@@ -29,6 +29,10 @@ exist for `X̲_v` (tfg's `DoubleData` needs `x − e ∈ R^×`). This file build
   `KbarCompletion.lean`), with no analytic parameter left (`valueGroupRat_CKv`: `ValueGroupRat`
   holds for `𝕂_v` since the values of `K_v^×` are `N(v)^ℤ`), `tempFrobV_isFrobenioid`.
 
+**Superseded as the genuine tempered slot (WP-H2d).** `AutRigid` fails for `tempFrobV` given a
+trivial centre of `Π_v` (PR #67, `TempDeckAut.lean`). The genuine slot `tempSlotV`
+(`Theater/HT.lean`) now uses the faithful model `tempFrobVF` (`FaithfulTempFrob.lean`).
+
 **Analytic setup.** As in `TateGalSigma`/`TateFrobK`, `tempFrobVK` takes a complete
 nonarchimedean field `𝕂` with an isometric `K_v`-algebra structure, a dense `K_v`-embedding
 `ι : k̄ → 𝕂` of the algebraic closure of `K_v` in `Ω`, and `ValueGroupRat` (values of `𝕂` in

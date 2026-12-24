@@ -22,14 +22,14 @@ IUT I, Corollary 5.3 (iv) (`references/iut1.txt`, l.8833–8837):
 The proof of injectivity (l.8872–8877) rests on Kummer theory: "the fact that α induces the
 identity on the rational function monoid follows immediately from the naturality of the Kummer map
 [...], which is injective by [EtTh], Proposition 3.2, (iii)". WP-H2a (`Multiradial/Theater/HT.lean`,
-`cor53iv_tempSlotV`) reduced the named input (Corollary 5.3 (iv)) for the slot `tempSlotV` to
-`AutRigid` (injectivity) and `TempAutLift` (surjectivity) of the model `tempFrobV`
-(`PrimeStrip/PivTateFrob.lean`).
+`cor53iv_tempSlotV`) reduced the named input (Corollary 5.3 (iv)) for the slot at `tempFrobV`
+(then called `tempSlotV`, now `tempSlotDeck`) to `AutRigid` (injectivity) and `TempAutLift`
+(surjectivity) of the model `tempFrobV` (`PrimeStrip/PivTateFrob.lean`).
 
 This file shows that **`AutRigid` fails for the model `tempFrobV` as it is defined in this
 repository**, under one hypothesis on `Π_v` (trivial centre, see below). So Corollary 5.3 (iv) for
-`tempSlotV` cannot be proved as stated. This is a defect of the model, not a statement about
-IUT I.
+the slot at `tempFrobV` cannot be proved as stated. This is a defect of the model, not a statement
+about IUT I.
 
 ## Why
 
@@ -87,17 +87,19 @@ so it gets no `scripts/debts.txt` line.
   `v ∈ V^bad` refutes Corollary 5.3 (iv) for `tempSlot T`. The classes of the bad automorphism
   and of the identity have the same hull class, since `tempHullClass` depends only on the base
   class (by definition).
-* **`not_cor53iv_tempSlotV(_of_center)`** (in `Multiradial/Theater/HT.lean`):
-  Corollary 5.3 (iv) for `tempSlotV D` is false, given `IdNatTrivial Π_v`, resp. a trivial centre
-  of `Π_v`, at some `v ∈ V^bad`.
+* **`not_cor53iv_tempSlotDeck(_of_center)`** (in `Multiradial/Theater/HT.lean`):
+  Corollary 5.3 (iv) for `tempSlotDeck D` (the slot at `tempFrobV`) is false, given
+  `IdNatTrivial Π_v`, resp. a trivial centre of `Π_v`, at some `v ∈ V^bad`.
 
-What this means: Corollary 5.3 (iv) for `tempSlotV` (and `AutRigid` of `tempFrobV`) is **false**,
+What this means: Corollary 5.3 (iv) for `tempSlotDeck` (and `AutRigid` of `tempFrobV`) is **false**,
 given a trivial centre of `Π_v` at one `v ∈ V^bad`. The genuine `F_v` of IUT I, Example 3.2 has
 the functions of all tempered coverings, over their fields of constants. The model has only the
 `K_v`-rational functions on `𝔾_m^an`, and the element `x₀`, which commutes with the action of
 `Π_v`, acts on them over the identity of `D_v`. A model for which Corollary 5.3 (iv) can hold needs
-at least the radical layers and the constant extensions (`ROADMAP.md` §MR18, "Open: a lift to
-radical layers").
+at least the radical layers and the extensions of the constants (`ROADMAP.md` §MR18, "Open: a
+lift to radical layers"). **WP-H2d** builds such a model, `PrimeStrip.tempFrobVF`
+(`FaithfulTempFrob.lean`: all finite étale coverings, `Π_v` acting faithfully given `TempToEtInjV`),
+and the genuine slot `tempSlotV` of `Theater/HT.lean` now uses it.
 -/
 
 noncomputable section
