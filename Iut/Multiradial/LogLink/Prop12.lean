@@ -13,8 +13,9 @@ import Iut.Reconstruction.Cusp.GaloisConj
 # IUT III, Proposition 1.2 (iii), (iv), (viii), (ix) for the log-link at `V^non` (MR26, step 2)
 
 Continuation of `Iut/Multiradial/LogLink/Local.lean` (MR26, step 1: `logLink`, Proposition 1.2
-(i), (ii), (vi)). Everything here is about the genuine log-link `logLink : FStrip D → FStrip D`
-at `v ∈ V^non`, read in `K_v = Kv D v` (the completion of `K` with its own valuation) through
+(i), (ii), (vi)). The statements here are model-level (about `K_v` and `k∼`, independent of `P`);
+they are stated for the log-link `logLink : FStrip D → FStrip D` at `v ∈ V^non`, read in
+`K_v = Kv D v` (the completion of `K` with its own valuation) through
 the embedding `ι : K_v → \bar{ℚ}_p` (`PrimeStrip.iota`, `ι(K_v) = L_v`) and the Kummer
 isomorphism `log(†F)_v ≅ C_v` of the codomain (`logRingEquiv`, induced by `log_k`).
 
@@ -47,6 +48,8 @@ isomorphism `log(†F)_v ≅ C_v` of the codomain (`logRingEquiv`, induced by `l
 * **`logLink_prop12_ix`** (Proposition 1.2 (ix), mono-analytic log-volumes): the normalised Haar
   log-volume of the log-shell of `log(†F)_v`, read in `K_v`, is the number `monoLogVol G_v`
   computed from the topological group `G_v` alone ([AbsTopIII], Proposition 5.8 (iii));
+* **`logIter_toD`** (Proposition 1.2 (i), iterated): every level of the vertical line has the
+  `D`-prime-strip of `P`;
 * **`logIterSet_subset_logShell`** (upper semi-compatibility, IUT III, Proposition 3.5 (ii)(a),
   on the genuine log-links): the units of `K_v` and all their iterated log-link images lie in
   `ι(𝓘_{K_v})`;
@@ -57,12 +60,12 @@ isomorphism `log(†F)_v ≅ C_v` of the codomain (`logRingEquiv`, induced by `l
 
 ## Remaining debts (`TODO(MR26)`)
 
-* `logLink P` is still independent of `P` at `V^non` (MR21 `KummerLift`, see `Local.lean`); so
-  are `logIterSet P v n` and every statement here. The Kummer isomorphism of a level `log(†F)_v`
-  with `C_v` is the canonical `logFrobIso` only because of this.
-* Proposition 1.2 (vii) (archimedean log-shells, the order-2 automorphisms `{±1} × Gal(ℂ/ℝ)`)
-  needs the archimedean log-link of Definition 1.1 (ii) on the Aut-holomorphic constituents
-  (MR10); `logLink` still passes the archimedean constituents through.
+* `logLink P` is built from `P` (WP-L, `Local.lean`), but its field `k∼` is the model's, read
+  through the Kummer identification of `†F_v`; so `logIterSet P v n` and the statements here do not
+  depend on `P`. The Kummer isomorphism of a level `log(†F)_v ≅ C_v` used to read them is
+  `logLinkKummerNon`, whose field part is `log_k`.
+* Proposition 1.2 (vii) is in `Arc.lean` (Kummer part, on the readings `ψ`); the archimedean log
+  map on the universal covering of the units is not constructed.
 * (iii) is proved for closed balls of deep units (which generate the Borel sets); measure
   preservation for all Borel subsets of the deep units is not formalised.
 * Shells #15 (`LocalLogLink`) and #16 (`LogColumn`) still stand: the model takes the
@@ -391,6 +394,14 @@ def logIter (P : FStrip D) : ℕ → FStrip D
 /-- The log-link `F_n →log F_{n+1}` of the vertical line (the identity of `log(F_n)`). -/
 def logIterLink (P : FStrip D) (n : ℕ) : LogLinkHom (logIter P n) (logIter P (n + 1)) :=
   FStrip.Iso.refl _
+
+/-- **The `D`-prime-strip is the same at every level of the vertical line** (IUT III,
+Proposition 1.2 (i), iterated; the vertical coricity of `D` in Theorem 1.5 (i)): every level
+`logIter P n` has the `D`-prime-strip of `P`, on the nose (true by construction: `logLink_toD`,
+`rfl`). -/
+theorem logIter_toD (P : FStrip D) : ∀ n, (logIter P n).toD = P.toD
+  | 0 => rfl
+  | n + 1 => (logLink_toD (logIter P n)).trans (logIter_toD P n)
 
 attribute [local instance] padicAlg finiteDimensional_Kv isAlgebraic_padicAlg
 

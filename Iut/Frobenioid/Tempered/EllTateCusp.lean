@@ -48,8 +48,8 @@ decomposition groups of cusps in `Δ[□]_Σ` are commensurably terminal [cf. [M
 verbatim by either; (2) the origin splits completely in `Ÿ → X` over the base field (the fibre
 `±s^ℤ` of `Ÿ_∞ = 𝔾_m^an` over `U ∈ q^ℤ`, cf. [EtTh] Prop 1.4 (i)), so the stabilizer of a cusp
 of the universal covering lies in `Π^tp_Ÿ`. Step (1) also needs tfg's `inertiaTempered` to be the
-genuine cuspidal inertia (nontrivial), which is not proved in tfg. **Possibly false as stated**
-at places `W` over the zero of `x − e` (tfg's `DoubleData` removes it from `X`, so it is a cusp
+genuine cuspidal inertia (nontrivial), which is not proved in tfg.
+The *unrestricted* statement is possibly false at places `W` over the zero of `x − e` (tfg's `DoubleData` removes it from `X`, so it is a cusp
 of tfg's `X`): there `√(x − e)` is ramified, and inertia elements moving it have
 `tateDeck = −1`; this is not formalised either, but it shows that the restriction to the origin
 is necessary.

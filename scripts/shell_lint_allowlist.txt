@@ -1813,12 +1813,6 @@ Iut.Multiradial.Theater.DHT.isNF	def
 Iut.Multiradial.Theater.DHT.isEll	def
 Iut.Multiradial.Theater.DHT.Iso.compat_NF	def
 Iut.Multiradial.Theater.DHT.Iso.compat_Ell	def
-Iut.Multiradial.Theater.DHT.IsoClass.compat_NF	def
-Iut.Multiradial.Theater.DHT.IsoClass.compat_Ell	def
-Iut.Multiradial.Theater.HT.isNF	def
-Iut.Multiradial.Theater.HT.isEll	def
-Iut.Multiradial.Theater.HT.Iso.compat_NF	def
-Iut.Multiradial.Theater.HT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DCircPmCat.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackComp.equiv_model	def
 Iut.Multiradial.PrimeStrip.FBlackArcComp.equiv_model	def
@@ -1934,3 +1928,7 @@ Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hle	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.htfix	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hFN	def
 Iut.Frobenioid.TemperedFrobenioidData.FrobThetaData.hKfix	def
+Iut.Multiradial.Theater.FCircCat.iso_model	def
+Iut.Multiradial.Theater.FStarCat.iso_model	def
+Iut.Multiradial.Theater.NFArrow.isArrow	def
+Iut.Multiradial.Theater.NFGlobal.Iso.compat	def
