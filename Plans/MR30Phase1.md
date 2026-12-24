@@ -204,7 +204,7 @@ by the work package that first consumes it.
 | 5 | `DeltaCharacteristic`, `DeltaCharacteristicEt` | [AbsAnab] Lemma 1.3.8 (Mochizuki 2004) | `∀ α : Π_v ≃ₜ* Π_v, Δ_v.map α = Δ_v` | `Δ_X` characteristic in `Π_X` over p-adic fields |
 | 6 | `IsQCyclotomic` | Weil RH for curves; [AbsTopI] Lemma 4.5 | weights | Weil 1948 |
 | 7 | `PivCountable`, `PivGalSurj`, `GalFibreSurj`, `TempRecon` | André, *On a geometric description of Gal(Q̄_p/Q_p)…* (Duke 2003) §4; [SemiAnbd] Prop 3.2 **(verify)** | as in `PrimeStrip/PivTemp.lean`, `PivBadH3.lean` | tempered Galois theory basics. (`PivRatPoint` moved to §3.2 and proved there) |
-| 8 | `TempSlimPiX` (gives `TempSlim Π^tp_Y`, the hypothesis of the [EtTh] Prop 2.11 consumers; `PiYFIOpen`/`FISlim` deleted, §3.2), `TempAutExtends` | `TempSlimPiX`: [SemiAnbd] Example 3.10, last sentence ("both Δ and Π are temp-slim"), checked against `references/semianbd.txt`; it is the input of [EtTh] Prop 2.11 (stated for open subgroups of tempered groups; the proof cites [Mzk14] Ex. 3.10), checked against `references/etth.txt`. `TempAutExtends`: [SemiAnbd] §3 / [EtTh] §1 **(verify)** | as in debts.txt | tempered anabelian geometry, pre-IUT. Since P-PiYFIOpen (2026-12-23) the consumers use the open-subgroup form of [EtTh] Prop 2.11 with isomorphisms of topological groups and take `TempSlim PY`; for `Π^tp_Y` this is `tempSlim_piY_of_tempSlimPiX` (`EtaleTheta/TempSlimPiX.lean`). The unpublished finite-index form `FISlim` and `PiYFIOpen` are deleted. (`LevelsDominated` moved to §3.2: no citation) |
+| 8 | `TempSlimPiX` (gives `TempSlim Π^tp_Y`, the hypothesis of the [EtTh] Prop 2.11 consumers; `PiYFIOpen`/`FISlim` deleted, §3.2), `TempAutExtends` | `TempSlimPiX`: [SemiAnbd] Example 3.10, last sentence ("both Δ and Π are temp-slim"), checked against `references/semianbd.txt`; it is the input of [EtTh] Prop 2.11 (stated for open subgroups of tempered groups; the proof cites [Mzk14] Ex. 3.10), checked against `references/etth.txt`. `TempAutExtends`: [SemiAnbd] §3 / [EtTh] §1 **(verify)** | as in debts.txt | tempered anabelian geometry, pre-IUT. Since P-PiYFIOpen (2026-12-23) the consumers use the open-subgroup form of [EtTh] Prop 2.11 with isomorphisms of topological groups and take `TempSlim PY`; for `Π^tp_Y` this is `tempSlim_piY_of_tempSlimPiX` (`EtaleTheta/TempSlimPiX.lean`). The unpublished finite-index form `FISlim` and `PiYFIOpen` are deleted. (`LevelsDominated` moved to §3.2: no citation; now proved, `levelsDominated_tate`) |
 | 9 | `PreservesBase`, `PreservesFrobeniusStructure` | [FrdI] Thm 3.4 (Mochizuki, Publ. RIMS 2008) | `Frobenioid/Theoreticity.lean` | category-theoreticity of Frobenioids |
 | 10 | `hKummer` | [EtTh] Prop 5.2 (iii) | as in debts.txt | tempered Frobenioids of [EtTh]. (`CuspDecompFix`, `ActCompat` moved to §3.2: modelling inputs) |
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
@@ -227,13 +227,14 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
+| `Cor53i` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`); **prove** (IUT I's proof: Ex 5.1 (v), the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`, from [AbsTopIII] Thm 1.9) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
 | `CuspDecompFix` | modelling input (`Frobenioid/Tempered/EllTate.lean:419–425`, "T7c debt 'CuspSet = geometric cusps'", TODO(MR18)) | not an [EtTh] result: **prove** for the genuine action (MR18), or replace by an exact published statement about genuine objects |
 | `ActCompat` | modelling input (`EllB.lean:70–72`, "explicit input" for an arbitrary group `G` acting on a field `R`) | **prove** at the genuine instance (MR18) |
 | `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | **PROVED** (P-PivRatPoint, PR #60): `PrimeStrip.pivRatPoint` from `Genuine.nonempty_ratPoint` (`Anabelian/Genuine/RatPoint.lean`), for any `(E, ℓ, M, ±)` over a field of characteristic 0: a Chevalley extension to `Ω` of the place at infinity of `k(E)` along the embedding `k(E) → Ω` sending the generic point to `Q_ℓ`; `F_X ⊆ k(Q_ℓ)`, so residues on `F_X` are rational. Depends on `D` only through the curve `X̲_v` over `K_v`; no published theorem assumed (Mathlib, `elliptic-curves` `exists_const_ordInfty_sub_pos`, tfg `ValuationSubring.exists_comap_eq`, `curves-jacobian` `isIntegral_residueField_of_rational`). Its debts.txt line is deleted; it is no longer a conjunct of `Phase1StripHyp` nor a hypothesis of `resInputs_phase1…`, `HT.isoToD_bijective_phase1`, `piToGQuotient_of_pivCountable`. Note: tfg's `RatPoint` only asks for a place with rational residues on `F_X`; it is the paper's "rational point" in that form |
-| `LevelsDominated` | "C1: `Π^tp_Y ≤ Π^tp_{Y'_N}`" (debts.txt), a structural fact about the coverings | no exact citation found: **prove** (MR13/MR14), or give an exact published statement and move it to §3.1 |
+| `LevelsDominated` | C1: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j` (a structural fact about the tempered coverings; no exact published statement found in `references/etth.txt`, `references/semianbd.txt`) | **Discharged (P-LevelsDominated, 2026-12-23): proved, not assumed.** `levelsDominated_tate` (`EtaleTheta/TemperedNGonInput.lean`) proves it for the Tate curve `X = E_q ∖ {O}` over a complete nonarchimedean `K` of characteristic `0` with `‖2‖ = 1` and `s² = q`, at every base point `V` over the unit ball `O`, for every system of levels with `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` (it depends on the levels only through this inclusion). It is `levelsDominated_of_zM` applied to `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, from the explicit `2N_j`-gon models of `E_{q^{N_j}}` over the Tate `2`-gon and tfg's `NGon.exists_object`/`FourGon.exists_object`, TFGD runs 6–9). No named hypothesis is used. The theta system of `exists_etaleThetaSystem` satisfies the inclusion, so C1 is exposed as a *proved* binder `hC1` (by `levelsDominated_tate`) in all theta-system existentials: `exists_thetaClassTemp_points`, `exists_thetaClassTemp_cusps`, `exists_thetaClassTemp_deltaTheta`, `exists_thetaClassTemp_thetaKernel`, `exists_thetaClassTemp_prop13` (all in `EtaleTheta/ThetaKerTheta.lean`; the first three were moved there from `ThetaTemperedPoint/Cusp/Prop13.lean`, which `TemperedNGonInput.lean` imports), `exists_thetaRep_inputs`, `exists_thetaEnv(U)_rigidity(_cX)`; their classes are taken at `hC1 V hV`, with no remaining premise `∀ hC1`. Not yet done: (a) the statement for the genuine `Π_v` of `D` at `v ∈ V^bad` is not stated, because the theta class at `v` is still the argument `x` of `envD` (WP-B0b transports the Tate-curve system to `Π_v`; IUT I Def. 3.1 (b) gives odd residue characteristic at `V^bad`, hence `‖2‖ = 1`; WP-B0b must also supply `s`); (b) `piYddotX` (`Π^tp_Y ∩ Π^tp_{L 0}`) agrees with [EtTh]'s `Π^tp_Ÿ` by an argument in the `piYddotX` docstring, not by a Lean proof. The debts.txt line is deleted. The remaining occurrences of `LevelsDominated` are hypotheses of generic lemmas (arbitrary Tate data and levels, where C1 is false in general) |
 | ~~`PiYFIOpen`~~ (MR13) — **removed (P-PiYFIOpen, 2026-12-23)** | was "every finite-index subgroup of `Π^tp_Y` is open", which with `TempSlimPiX` gave the unpublished `FISlim Π^tp_Y` | **Deleted, together with `FISlim`.** No consumer needs finite-index slimness. They used it only to recover `μ ⊆ Π_Y[μ]` as the union of the centralizers of finite-index subgroups, which abstract group isomorphisms preserve. All the isomorphisms that occur are isomorphisms of mono-theta environments, and those are already isomorphisms of topological groups (`MonoThetaEnv.Iso.e : ≃ₜ*`). So the cyclotome is now the union of the centralizers of **open** subgroups (`openCentralizers`, `MonoThetaEnv.mu`, `Reduction.muPow`), as in [EtTh] Prop 2.11. The consumers' hypothesis is `TempSlim PY`. For `PY = Π^tp_Y` it follows from the published `TempSlimPiX` (§3.1 row 8) by `tempSlim_piY_of_tempSlimPiX` (`EtaleTheta/TempSlimPiX.lean`). For `Π^tp_Y̲` (`Env/ThetaLTors.lean`) it follows by `tempSlim_piYU`. For the genuine `Π_v` at `v ∈ V^bad`, `TempSlim (piYTemp hv)` follows from `TempSlimPiX` instantiated at the Galois data of `X̲_v` (`tempSlim_piYTemp`, `MonoTheta/Genuine.lean`). This uses only that `TempPiv D v` is by definition tfg's `temperedPi1` of `X̲_v` (identified with the genuine `Π_v` by `pivEquivTemp`), and that `piYTemp hv` is by definition `piY (tateDataV hv)`, an open subgroup. `etThCor219Cyc_of_tempSlimPiX` and `etThCor218_of_etThCor219_of_tempSlimPiX` state the two reductions with `TempSlimPiX` in place of `TempSlim`. These reductions are not used in the Phase I chain, and their other hypotheses are not discharged. The abstract `Reduction.reduce` now takes for `D` of `M_k` the automorphisms induced by elements of `D` (`quotD`), so it no longer needs every abstract automorphism to preserve `muPow` |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1 |
@@ -324,8 +325,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
        the Tate structure `D.localData.tateX v hv` (`C • E_v = E_{q_v}`): an isomorphism of the
        function fields extended to `Ω`, giving `Π^tp_{X̲_v} ⊆ Π^tp_{X_v} ≅ Π^tp_X` (open, index `l`)
        compatible with `χ`, `ε` and the augmentations;
-    2. transport the theta system of `exists_thetaClassTemp` (levels `Ÿ'_{N_j}`, debt
-       `LevelsDominated`) and its `l`-th root (`Env/ThetaLTors.lean`: `rootClass`, the splitting
+    2. transport the theta system of `exists_thetaClassTemp` (levels `Ÿ'_{N_j}`; C1 =
+       `LevelsDominated` is proved for it, `levelsDominated_tate`) and its `l`-th root (`Env/ThetaLTors.lean`: `rootClass`, the splitting
        cocycle `cX`, obligation 13) to `Π^tp_Ÿ̲`; define `thetaClassV D v N`;
     3. `envD D v N := envD hv N (thetaClassV D v N)`, restate `EtThCor218/219` without `x`, and
        add Cor 2.19 (ii) (`discreteRigidity` for the system over `N`, `Env/Tower.lean`) to
@@ -386,10 +387,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       genuine `tempFrobV`, so `ThetaHT` no longer needs an abstract slot at the genuine instance.
       `thetaHTOfThetaData D` is the Θ-HT built from `D`.
     - `HT D` contains a Θ-HT, the capsules `†F_T`, `†F_J` of `F`-prime-strips, `†D^⊚`, `†D^⊚±`, and the
-      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)). The bridges are `D`-bridges on the associated
+      Θ^ell-bridge (Def 6.11 (ii)) and only the D-part of the NF-bridge (Def 5.5 (i)) *(superseded by the WP-H2b status below)*. The bridges are `D`-bridges on the associated
       `D`-strips (`HT.toDHT`); `HT.ofThetaData D` has the model bridges of `DHT.ofThetaData D`.
     - `HT.Iso` (§0 classes) and `DHT.IsoClass`, through `PolyMor.pullCls`.
-    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii)) from `ResInputs` (whose
+    - **`HT.isoToD_bijective`** (Cor 5.6 (i) together with Cor 6.12 (i); for the NF-bridge only its D-part, so not Cor 5.6 (ii); *superseded by the WP-H2b status below*) from `ResInputs` (whose
       Kummer surjectivity is `kummerLift`) and `Cor53iv` for `tempSlotV`. `HT.isoToD_bijective_phase1`
       gives the same from `AbsTopIIICor110h` via `resInputs_phase1_all`. `HT.nonempty_iso`: any two `HT`s
       are isomorphic (same inputs).
@@ -401,7 +402,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - `TauLift` at `V^bad` (IUT I Ex 3.2 (vi)(f): `q̲_v` up to `μ_{2l}` from the étale theta function,
       [EtTh] Cor 2.8). It needs WP-B1's theta classes, so it stays an input of `resInputs_phase1_all`.
     - The global part of the NF-bridge (Def 5.5 (i)): `F^⊚`, `F^⊛`, `⇢` and the lift `ψ^NF` of the
-      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C.
+      `D-NF`-bridge (Cor 5.6 (ii) content). `HT` has only the D-part. Owner: WP-H2b / WP-C. *(Superseded: the global part is done in WP-H2b, `ψ^NF` is in WP-H2c.)*
     - The Θ-bridge `†F_J → †HT^Θ` and the Θ^±-bridge `†F_T → †F_≻` (Def 5.5 (ii), 6.11 (i)), and the
       gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). These need the `D`-Θ- and `D`-Θ^±-bridges, which
       are missing in `DHT` (WP-H1 remainder). Until then `theta` and the capsules of an `HT` are not
@@ -409,6 +410,36 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - The procession of the HT's `D⊢`-strips and its comparison with `coricProc`. This needs an
       object-level `D ↦ D⊢` for prime-strips (only the model functor `PrimeStrip.toVdash` exists).
       Owner: WP-H2b or WP-Λ.
+  - *Status WP-H2b (PR #57, branch `wp-h2b-ht`, 2026-12-23): the NF-bridge part done; the rest
+    is split off as WP-H2c (below).* `Theater/NFBridge.lean`: the global part `‡F^⊚ ⇢ ‡F^⊛` of the
+    NF-bridge (Def 5.5 (i) (b), (c)), built from `D`: `fStarFrob D` (`F^⊛` over `†D^⊛`),
+    `fCircFrob D` (`F^⊛|D^⊚`, monoids pulled back along `circToStar`, i.e. along
+    `π₁(C̲_K) ↪ π₁(C_K) ↪ π₁(C_{F_mod})`), `restrictStar`, `FCircCat`/`FStarCat`/`NFArrow`/`NFGlobal`,
+    `NFGlobal.Iso`, `nonempty_iso` (no hypotheses), `NFGlobal.Iso.toD_bijective` from the new
+    IUT-internal debt `Cor53i` (Cor 5.3 (i) for the models, §3.2). Ex 5.1 (i): every `D^⊚`-iso has a
+    unique compatible `D^⊛`-iso (`exists_starIso` from `hEl`, `hS`, `hDGC`, `hj`; `starIso_unique`
+    without inputs, via the new `Theater/MapRigid.lean`), so `NFGlobal.Iso.toDcirc_bijective`:
+    `Isom(F^⊚ ⇢ F^⊛) ≅ Isom(D^⊚)`. `HT` records `NFGlobal` (`HT.Dcirc` = base category of `†F^⊚`),
+    `HT.Iso` an `NFGlobal.Iso`; `HT.isoToD_bijective` (Cor 5.6 (i), 6.12 (i) and the NF-bridge part
+    of 5.6 (ii) for the data recorded) takes `Cor53i`, `hEl`, `hS`, `hDGC`, `hj` in addition.
+    Deviation: Cor 5.6 (ii) is covered for isomorphisms compatible with `⇢` on the base categories
+    only (not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`), and without `ψ^NF`. The uniqueness of `‡D^⊛` is IUT I
+    Ex 5.1 (i) together with (iii).
+- **WP-H2c** (after WP-H2b; multi-session) *Rest of the Θ^{±ell}NF-Hodge theater.*
+  - Frobenioid-level compatibility of isomorphisms with `⇢` (the `res` functors): the lifts given by
+    `Cor53i` must be compatible with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`. Then `HT.isoToD_bijective` covers Cor 5.6 (ii)
+    for isomorphisms compatible with `⇢` on the Frobenioids, not only on the base categories.
+  - Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
+    to `FixesRat` (the Kummer step, IUT I Ex 5.1 (v): `M^⊛(†D^⊚) ≅ †M^⊛`), `DivGen` (finite class
+    groups) and torsion-freeness. The surjectivity needs automorphisms of the model Frobenioids
+    over `isoFunctor α` (for `F^⊚`: from `piCKu_aut_eq_conj`).
+  - `ψ^NF : ‡F_J → ‡F^⊚` (Def 5.5 (i) (d)); it needs the localisations `‡F^⊚|δ` (Ex 5.4 (iv)).
+  - Cor 5.3 (iv) for `tempFrobV` (`AutRigid`: `FixesRat`, `CuspCompat`, `DivGen`; `TempAutLift`)
+    and `TauLift` at `V^bad` (needs WP-B1).
+  - The Θ- and Θ^±-bridges and the gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). They need the
+    genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
+  - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
+    and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
