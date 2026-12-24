@@ -125,7 +125,7 @@ theorem shellLift_bijective (φ : S → S') (hφ : ∀ σ x, φ (A.act σ x) = A
 
 end ShellLift
 
-/-! ### The semi-simplified constant, theta and Gaussian monoids of a topological group -/
+/-! ### Semi-simplified monoids of constants, theta and Gaussian monoids of a topological group -/
 
 section Group
 
@@ -197,7 +197,8 @@ theorem formalEval_real (y : EnvSS G) :
 element of `Ψ^ss_gau(G)` are in the ratios `wt(j)² : wt(j')²`. -/
 theorem gaussSS_ratio {x : (J → unitsBar G) × Multiplicative (J → ℝ)} (hx : x ∈ gaussSS G J wt)
     (j j' : J) :
-    Multiplicative.toAdd x.2 j * (wt j' : ℝ) ^ 2 = Multiplicative.toAdd x.2 j' * (wt j : ℝ) ^ 2 := by
+    Multiplicative.toAdd x.2 j * (wt j' : ℝ) ^ 2 =
+      Multiplicative.toAdd x.2 j' * (wt j : ℝ) ^ 2 := by
   obtain ⟨-, c, hc⟩ := hx
   rw [hc]
   simp only [Pi.smul_apply, gaussVec, smul_eq_mul]

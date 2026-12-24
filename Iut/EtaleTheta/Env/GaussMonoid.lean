@@ -159,7 +159,7 @@ lemma cob_pow (ζ : μ) (k : ℕ) : cob (ψ := ψ) (ζ ^ k) = cob (ψ := ψ) ζ 
   | zero => rw [pow_zero, pow_zero, cob_one]
   | succ k ih => rw [pow_succ, pow_succ, cob_mul, ih]
 
-/-! ### The constant monoid on the diagonal (IUT II Cor. 3.5 (iii)) -/
+/-! ### The monoid of constants `Ψ_cns` on the diagonal (IUT II Cor. 3.5 (iii)) -/
 
 /-- **`Ψ_cns_{⟨F^⋇_l⟩}`**: the diagonal copy of a monoid `C` of cochains of `G`. -/
 def diagCns (C : Submonoid (G → μ)) : Submonoid (J → G → μ) := C.map diagCoc

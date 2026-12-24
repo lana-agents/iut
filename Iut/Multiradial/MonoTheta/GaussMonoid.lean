@@ -16,8 +16,8 @@ and its theta monoid `thetaMonoidV hv N x` (`MonoTheta/ThetaMonoid.lean`, WP-B1)
 ## Inputs actually used
 
 * `D`, `v ∈ V^bad`, the level `N`, and the genuine theta setting of `Π_v`
-  (`augV hv : Π_v → G_{K_v}`, `μ_N`, `Π_Ÿ̲ = piYddV hv`): from `Piv D v` alone, through the canonical
-  `pivEquivTemp` (WP-B0a).
+  (`augV hv : Π_v → G_{K_v}`, `μ_N`, `Π_Ÿ̲ = piYddV hv`): from `Piv D v` alone, through the
+  canonical `pivEquivTemp` (WP-B0a).
 * **The theta class `x ∈ H¹(Π^tp_Ÿ̲, μ_N)` is an input** (the argument of `envD`; WP-B0b, which
   would construct the genuine theta class of `Π_v`, is open). Nothing is assumed about `x`.
 * **The evaluation sections are inputs**: a label type `J` (in IUT, `F^⋇_l`) and sections
@@ -156,13 +156,13 @@ theorem resAt_thetaMonoidV (x : ContH1 (piYddTemp hv) (Mu N (OmV D v)))
 
 end Gauss
 
-/-! ### The constant monoid on the diagonal (IUT II Cor. 3.5 (iii), Cor. 4.5 (iii)) -/
+/-! ### The monoid of constants `Ψ_cns` on the diagonal (IUT II Cor. 3.5 (iii), Cor. 4.5 (iii)) -/
 
 section Cns
 
 variable (D v) (N : ℕ) (J : Type)
 
-/-- **`Ψ_cns_{⟨J⟩}`**: the diagonal copy of the constant monoid `constKummerV D v N`
+/-- **`Ψ_cns_{⟨J⟩}`**: the diagonal copy of the monoid of constants `constKummerV D v N`
 (`Ψ_cns = M_TM` at level `N`, the Kummer cocycles of `O^▷_{K_v}`). -/
 def cnsDiagV : Submonoid (J → GKV D v → Mu N (OmV D v)) :=
   diagCns (constKummerV D v N)
