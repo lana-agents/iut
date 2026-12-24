@@ -96,7 +96,7 @@ given a trivial centre of `Π_v` at one `v ∈ V^bad`. The genuine `F_v` of IUT 
 the functions of all tempered coverings, over their fields of constants. The model has only the
 `K_v`-rational functions on `𝔾_m^an`, and the element `x₀`, which commutes with the action of
 `Π_v`, acts on them over the identity of `D_v`. A model for which Corollary 5.3 (iv) can hold needs
-at least the radical layers and the constant extensions (`ROADMAP.md` §MR18, "Open: a lift to
+at least the radical layers and the extensions of constants (`ROADMAP.md` §MR18, "Open: a lift to
 radical layers").
 -/
 

@@ -36,7 +36,7 @@ The place is a place of `Ω` **over the origin of the curve with generic point `
   coordinate ring by Zariski's lemma, as `x` is transcendental over `k`; cf. `elliptic-curves`'
   `pointCoordHom_injective`), with image containing `k(x_Q, y_Q)`;
 * `ratPointQ`: a Chevalley extension `A` to `Ω` of the place at infinity of `k(E)` along `ptHom`
-  (tfg `ValuationSubring.exists_comap_eq`); a function regular at infinity is a constant plus a
+  (tfg `ValuationSubring.exists_comap_eq`); a function regular at infinity is a scalar plus a
   function vanishing there (`elliptic-curves`' `exists_const_ordInfty_sub_pos`), so the residues
   of `F_X ∩ A ⊆ k(x_Q, y_Q) ∩ A` are in `k` (the argument of `Env/CuspBasePoint.lean`'s
   `hrat_cusp`), and `κ(A)` is algebraic over `k` (`isIntegral_residueField_of_rational`).
