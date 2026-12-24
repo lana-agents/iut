@@ -353,7 +353,7 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
       rw [← χ.apply_symm_apply y, hlev]
       exact (zpow_eq_zpow_of_dvd (x := ZHatOne.proj iN (χ.symm y))
         (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one]))
-        (show ((iN.n : ℕ) : ℤ) ∣ m from hNm)).trans
+        (show ((iN.n : ℕ) : ℤ) ∣ m - 0 by rw [sub_zero]; exact hNm)).trans
         (zpow_zero _)
     have : (ζ : Ω) = 1 := by
       have h2 : ζN = 1 := hy.symm.trans h1
@@ -545,7 +545,7 @@ theorem legMap_smulLeg (γ : Q) (x : HQ pr) : legMap (smulLeg pr γ) x = ContH1.
   have hf : ((smulLeg pr γ).1.toMulEquiv.toMonoidHom : Coef pr →* Coef pr) =
       ContH1.smulHom (M := Coef pr) γ := MonoidHom.ext fun _ => rfl
   unfold legMap ContH1.conjSMul
-  rw [map_congr' hφ hf]
+  exact DFunLike.congr_fun (map_congr' (G := Q) (H := Q) (M := Coef pr) (N := Coef pr) hφ hf) x
 
 
 /-- **The leg `pr(γ)·` is Kummer-compatible**: its induced map is the identity
