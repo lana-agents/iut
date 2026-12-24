@@ -20,8 +20,8 @@ builds, from `D` alone:
   inertia (`GaloisPi1.ambientKernel`): the maximal extension of the function field unramified over
   `Spec R`, i.e. the union of the function fields of all finite étale coverings of `U` over their
   fields of constants (the extensions of the constants, the Kummer coverings ramified only at the
-  cusps, ...). `piAct D : Π_U →* Aut(Mf D)` is the natural action (`H` normalises `⟨⟨S⟩⟩`, which acts
-  trivially). For a group `G` with `ρ : G →* Π_U`, `act ρ` is the induced action of `G`.
+  cusps, ...). `piAct D : Π_U →* Aut(Mf D)` is the natural action (`H` normalises `⟨⟨S⟩⟩`, which
+  acts trivially). For a group `G` with `ρ : G →* Π_U`, `act ρ` is the induced action of `G`.
 * **`U D`**: the *log-meromorphic* units of `Mf D`: units at every valuation subring of `Ω`
   centred on `Spec R` (no zeros or poles away from the cusps); `G`-stable.
 * **`Place D`**: the *cusp places* of `Mf D`, valuation subrings `V ⊆ Mf D` containing `k` with
