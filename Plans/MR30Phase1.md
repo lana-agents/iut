@@ -535,6 +535,13 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
       `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
       Prop fields allowlisted as `def` (shell lint).
+- **WP-C4** (after WP-C3, PR #59) *Cyclotomic rigidity for the global data (c).* WP-C3 left two
+  points that hold by construction: (a) its transport invariance holds for any `σ ∈ Aut(Π)` (the content
+  is `ContH1.conjSMul_eq`), and (b) the coefficient leg `σ·` on the model `Ẑ(1)` is *chosen*. This fixes
+  the `Ẑ^×` indeterminacy that IUT I Ex 5.1 (v) removes by the unique isomorphism of cyclotomes
+  `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)`. Task: derive the leg from cyclotomic rigidity and restate the
+  transport with the derived leg.
+  - *Status (branch `wp-c4-cyclotome`, in progress):* see the last commit message of the branch.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
