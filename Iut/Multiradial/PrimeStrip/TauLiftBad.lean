@@ -9,8 +9,8 @@ import Iut.Multiradial.PrimeStrip.Phase1Switch
 /-!
 # `TauLift` at `v ∈ V^bad`: exact reduction to `j(E_v)`; proved when `j(E_v) ∈ ℚ_p` (P-TauLiftBad)
 
-`Plans/MR30Phase1.md` §3.2, row `PFixedLift, TauLift`. IUT I, Example 3.2 (vi)(f) (l.4769–4783 of
-`Inter-universal Teichmuller Theory I.txt`): at `v ∈ V^bad`, `F^⊢_v` together with its
+`Plans/MR30Phase1.md` §3.2, row `PFixedLift, TauLift`. IUT I, Example 3.2 (vi)(f) (`references/iut1.txt`
+l.4348–4387): at `v ∈ V^bad`, `F^⊢_v` together with its
 `μ_{2l}`-orbit `τ^⊢_v` of splittings is reconstructed from `C_v`. In the formalisation this is
 `TauLift D v` (`VdashRes.lean`): every automorphism `σ` of the tempered `Π_v = π₁^{tp}(X̲_v)`
 admits a `σ`-equivariant `ord`-preserving automorphism `ψ` of `\bar{ℚ}_p^×` with
