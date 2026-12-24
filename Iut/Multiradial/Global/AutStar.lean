@@ -13,9 +13,10 @@ import Iut.Multiradial.Global.KummerOpen
 group-theoretically [...] a profinite group corresponding to "`C_{F_mod}`" [...] which contains
 `π₁(†D^⊚)` as an open subgroup; write `†D^⊛` for `B(−)⁰` of this profinite group". Example 5.1 (v)
 then reads `M^⊛_mod` as Kummer classes in cohomology modules `H¹(H, μ_Ẑ)` of open subgroups `H` of
-`π₁(†D^⊛)`. The coricity of `F_mod` (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d)) comes
-down to the fact that an automorphism of `†D^⊚` acts on these data through an *inner* automorphism
-of the pair `π₁(†D^⊛) ↷ μ_Ẑ`, and inner automorphisms act trivially on `H¹`.
+`π₁(†D^⊛)`. The coricity of `F_mod` (IUT I, Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d))
+requires, among other things, the fact that an automorphism of `†D^⊚` acts on these data through an
+*inner* automorphism of the pair `π₁(†D^⊛) ↷ μ_Ẑ`, and inner automorphisms act trivially on `H¹`;
+cyclotomic rigidity is needed as well.
 
 **What WP-C2 did and what changes here.** In `Global/KummerMod.lean` (WP-C2) the datum is the
 model `H¹(π₁(C_{F_mod}), Ẑ(1))` (`HMod D`, built from the algebro-geometric `π₁(C_{F_mod})`). The
@@ -99,9 +100,10 @@ holds by construction. Here:
 
 * `kummerStar_injective`: `F_mod^× ↪ H¹(Aut(π₁(C̲_K)), Ẑ(1))` (needs only the Phase I inputs that
   define `prStar`);
-* `transport_eq`, `transport_kummerStar`, `kumFmodStar_transport`: **coricity** (IUT I, Example
-  5.1 (v); IUT III, Theorem 3.11 (iii)(d), at the level of `D^⊚`s), proved from
-  `ContH1.conjSMul_eq` for the transport induced by `a`;
+* `transport_eq`, `transport_kummerStar`, `kumFmodStar_transport`: **transport invariance**,
+  proved from `ContH1.conjSMul_eq`; it holds for any `σ ∈ Aut(Π)` in place of the transport
+  induced by `a`, and for the model cyclotome `Ẑ(1)`; it is not the paper's coricity (IUT I,
+  Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d)), which needs the cyclotome reconstruction;
 * `MmodStarFunctor : DCircCat D ⥤ Type`. Its functor laws hold because every transport is the
   identity (`transport_eq`);
 * `continuous_autStarHom`, `continuous_prStar`: the congruence topology is the right one (the
@@ -602,10 +604,11 @@ theorem isOpen_range_prStar :
   · exact isOpen_map_of_isOpen (piCmodPr D) (continuous_piCmodPr D) (piCmodPr_surjective D) _
       (isOpenEmbedding_iotaCK D).isOpen_range
 
-/-- **Coricity of `F_mod^×`, Phase I instance** (IUT I, Example 5.1 (v); IUT III, Theorem 3.11
-(iii)(d), at the level of `D^⊚`s): with `π₁(†D^⊛) = Aut(π₁(C̲_K))` acting on `Ẑ(1)` through
-`prStar`, the Kummer reading `M^⊛_mod ≅ F_mod^×` exists, and it is invariant under the transport
-along every isomorphism of `D^⊚`s. -/
+/-- **Transport invariance for `F_mod^×`, Phase I instance**: with `π₁(†D^⊛) = Aut(π₁(C̲_K))`
+acting on `Ẑ(1)` through `prStar`, the Kummer reading `M^⊛_mod ≅ F_mod^×` exists, and it is
+invariant under the transport along every isomorphism of `D^⊚`s. This holds for any `σ ∈ Aut(Π)`
+and the model cyclotome `Ẑ(1)`; it is not the paper's coricity (IUT I, Example 5.1 (v); IUT III,
+Theorem 3.11 (iii)(d)), which also needs cyclotomic rigidity. -/
 theorem kumFmodStar_transport_phase1 {A B : DCircCat D} (a : A ⟶ B)
     (s : MmodStar (prStar hEl hS hDGC hj) (continuous_prStar hEl hS hDGC hj)) :
     kumFmodStar (continuous_prStar hEl hS hDGC hj) (isOpen_range_prStar hEl hS hDGC hj)
