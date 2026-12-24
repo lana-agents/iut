@@ -28,21 +28,29 @@ holds by construction. Here:
    automorphism of `Π` this is conjugation by `φ ∈ Aut(Π)` (`autCongr_self`, **by definition**), so
    in this construction every automorphism of `Π` extends to an inner automorphism of `π₁(†D^⊛)` by
    construction of `Aut`, not by an anabelian theorem.
-2. **The transport along `a : A ⟶ B` is a map of cohomology groups computed from `a`.**
+2. **The transport along `a : A ⟶ B`: what holds by construction.**
    `sigmaOf a : Π ≃ₜ* Π` is reconstructed from `a` and the chosen identifications
    `A ≌ B(Π)⁰`, `B ≌ B(Π)⁰` (`chosenId`; any identifications: `sigmaOfIds`) by
    `orbitEquivRecon_profinite` ([Mzk2], Prop 3.2 for profinite groups, **proved**:
    `Theater/OuterHom.lean`, `orbitEquivRecon_of_profinite`). `transport a` is the map on
    `H¹(π₁(†D^⊛), Ẑ(1))` induced by the automorphism `(autCongr σ, σ·)` of the pair
-   `π₁(†D^⊛) ↷ Ẑ(1)`, i.e. `ContH1.conjSMul σ`, a genuine transport of cocycles
-   `c ↦ (g ↦ σ • c(σ⁻¹ g σ))`.
-3. **Coricity is a theorem about this transport.** `transport_eq` says that `transport a` is the
-   identity on `H¹`. That the transport comes from an *inner* automorphism of the pair holds by
-   construction (item 1); that inner automorphisms act trivially on `H¹` is the proved input
-   (`ContH1.conjSMul_eq`, a cocycle computation in `Global/InnerH1.lean`; Serre, *Galois
-   Cohomology*, I.2.4). Hence `kumFmodStar_transport`: the element of `F_mod^×` underlying a
-   Kummer class is unchanged by every transport. The Phase I inputs enter only through the action
-   `prStar` of `π₁(†D^⊛)` on `Ẑ(1)` (and the open image needed for injectivity).
+   `π₁(†D^⊛) ↷ Ẑ(1)`, i.e. `ContH1.conjSMul σ`, `c ↦ (g ↦ σ • c(σ⁻¹ g σ))`.
+   **However `sigmaOfIds` enters no proof**: `transport_eq`, `transport_kummerStar` and
+   `kumFmodStar_transport` hold with `σ_a` replaced by **any** element of `Aut(Π)`; their content
+   is `ContH1.conjSMul_eq` (WP-C2). The reconstruction of `σ_a` from `a` is therefore not used.
+   Moreover the coefficient leg `σ·` on the model `Ẑ(1)` is a **choice**. It fixes *by
+   construction* the `Ẑ^×` indeterminacy that the paper removes by cyclotomic rigidity (IUT I,
+   Ex 5.1 (v): the unique isomorphism of cyclotomes; [AbsTopIII], Thm 1.9). That reconstruction
+   of the cyclotome is **not done** here.
+3. **What is claimed: transport invariance (inner by definition of `Aut`; model cyclotome).**
+   `transport_eq` says that `transport a` is the identity on `H¹`. That the transport comes from
+   an *inner* automorphism of the pair holds by definition (item 1); that inner automorphisms act
+   trivially on `H¹` is the proved input (`ContH1.conjSMul_eq`, a cocycle computation in
+   `Global/InnerH1.lean`; Serre, *Galois Cohomology*, I.2.4). Hence `kumFmodStar_transport`: the
+   element of `F_mod^×` underlying a Kummer class is unchanged by every transport. This is **not**
+   coricity in the paper's sense, which also depends on the cyclotome reconstruction. The Phase I
+   inputs enter only through the action `prStar` of `π₁(†D^⊛)` on `Ẑ(1)` (and the open image
+   needed for injectivity).
 
 **What each construction depends on** (honesty requirement (1) of WP-C3).
 * `AutStar Π`, `innStar`, `autCongr`: only the topological group `Π`. Group theory, no
@@ -435,22 +443,26 @@ theorem transportIds_eq {A B : DCircCat D} (eA : A.C ≌ dCircModel D) (eB : B.C
   ContH1.conjSMul_eq _ x
 
 /-- **The transport `H¹(π₁(†D^⊛)(A), Ẑ(1)) → H¹(π₁(†D^⊛)(B), Ẑ(1))` along `a : A ⟶ B`**: the map
-induced by the automorphism of the pair `π₁(†D^⊛) ↷ Ẑ(1)` that extends `σ_a`. On
+induced by the automorphism of the pair `π₁(†D^⊛) ↷ Ẑ(1)` that extends `σ_a`. (The result below
+holds for any `σ ∈ Aut(Π)` in place of `σ_a`; the coefficient leg `σ·` is a choice, see the
+module docstring, item 2.) On
 `π₁(†D^⊛) = Aut(π₁(C̲_K))` it is `Aut(σ_a)`, which is conjugation by `σ_a` (`autCongr_self`); on
 `Ẑ(1)` it is the action of `σ_a ∈ π₁(†D^⊛)`. On cocycles: `c ↦ (g ↦ σ_a • c(σ_a⁻¹ g σ_a))`
 (`ContH1.conjSMul`). -/
 def transport {A B : DCircCat D} (a : A ⟶ B) : HStar pr →* HStar pr :=
   transportIds pr (chosenId D A) (chosenId D B) a
 
-/-- **The transport along every isomorphism of `D^⊚`s is the identity on `H¹(π₁(†D^⊛), Ẑ(1))`**:
-`σ_a` acts on the pair through an inner automorphism (by construction: `Aut(σ_a)` is conjugation
-by `σ_a ∈ Aut(Π)`, `autCongr_self`), and inner automorphisms act trivially on `H¹`
-(`ContH1.conjSMul_eq`, a cocycle computation). -/
+/-- **Transport invariance: the transport along every isomorphism of `D^⊚`s is the identity on
+`H¹(π₁(†D^⊛), Ẑ(1))`** (inner by definition of `Aut`; model cyclotome). `σ_a` acts on the pair
+through an inner automorphism (`Aut(σ_a)` is conjugation by `σ_a ∈ Aut(Π)`, `autCongr_self`), and
+inner automorphisms act trivially on `H¹` (`ContH1.conjSMul_eq`, a cocycle computation). This holds
+with `σ_a` replaced by any element of `Aut(Π)`; `sigmaOfIds` enters no proof. -/
 theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar pr) : transport pr a x = x :=
   transportIds_eq pr _ _ a x
 
-/-- **Coricity of the Kummer classes of `F_mod^×`** (IUT I, Example 5.1 (v); IUT III, Theorem 3.11
-(iii)(d), at the level of `D^⊚`s): the transport along every isomorphism `a : A ⟶ B` maps the
+/-- **Transport invariance of the Kummer classes of `F_mod^×`** (the statement underlying IUT I,
+Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d), at the level of `D^⊚`s; not the paper's coricity,
+which needs the cyclotome reconstruction, see the module docstring): the transport along every isomorphism `a : A ⟶ B` maps the
 Kummer class of `f ∈ F_mod^×` read on `A` to the Kummer class of `f` read on `B`. -/
 theorem transport_kummerStar {A B : DCircCat D} (a : A ⟶ B) (f : (Fmod D)ˣ) :
     transport pr a (kummerStar pr hc f) = kummerStar pr hc f :=
@@ -478,9 +490,11 @@ theorem kummerStar_kumFmodStar (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fb
   exact congrArg Subtype.val this
 
 variable {pr} in
-/-- **Coricity of `F_mod^×`**: the element of `F_mod^×` underlying a Kummer class is unchanged by
-the transport along every isomorphism of `D^⊚`s. Proved from `transport_eq`, i.e. from
-`ContH1.conjSMul_eq` for the transport computed from `a`. -/
+/-- **Transport invariance for `F_mod^×`**: the element of `F_mod^×` underlying a Kummer class is
+unchanged by the transport along every isomorphism of `D^⊚`s. Proved from `transport_eq`, i.e. from
+`ContH1.conjSMul_eq`; it holds for any `σ ∈ Aut(Π)` in place of `σ_a` (`sigmaOfIds` enters no
+proof) and for the model cyclotome `Ẑ(1)` with the chosen coefficient leg `σ·`, so it is not
+coricity in the paper's sense (no cyclotomic rigidity: IUT I Ex 5.1 (v), [AbsTopIII] Thm 1.9). -/
 theorem kumFmodStar_transport (hpr : IsOpen (pr.range : Set (GalG (Fmod D) D.Fbar)))
     {A B : DCircCat D} (a : A ⟶ B) (s : MmodStar pr hc) :
     kumFmodStar hc hpr ⟨transport pr a s, transport_mem pr hc a s.2⟩ = kumFmodStar hc hpr s := by

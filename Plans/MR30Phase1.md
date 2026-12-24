@@ -526,8 +526,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     `F_mod^× ↪ H¹(Aut(Π), Ẑ(1))` injective for any action through a continuous
     `pr : Aut(Π) → Gal(F̄/F_mod)` with open image (`kummerStar_injective`, via `kummerQ_injective_of_isOpen`: open image ⇒ finite
     fixed field ⇒ number field ⇒ Kummer-faithful). Coricity of the Kummer reading
-    `kumFmodStar_transport` (IUT I Ex 5.1 (v); IUT III Thm 3.11 (iii)(d) at the level of `D^⊚`s),
-    generic in `pr`, no named hypothesis. Phase I instance `prStar` via
+    `kumFmodStar_transport` (transport invariance at the level of `D^⊚`s), generic in `pr`, no
+    named hypothesis. **Caveats (by construction, review of PR #59):** these hold with `σ_a`
+    replaced by *any* element of `Aut(Π)` (content: `ContH1.conjSMul_eq`; `sigmaOfIds` enters no
+    proof), and the coefficient leg `σ·` on the model `Ẑ(1)` is a choice fixing the `Ẑ^×`
+    indeterminacy that the paper removes by cyclotomic rigidity (IUT I Ex 5.1 (v); [AbsTopIII]
+    Thm 1.9). Coricity in the paper's sense also needs the cyclotome reconstruction: **not done**. Phase I instance `prStar` via
     `Aut(Π) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})` (`autStarEquiv`; surjectivity is
     `Theater.exists_normCK_eq`: `hEl`, `hDGC`, `hS` (derived), `hj`); `isOpen_range_prStar`;
     `resStar_kummerMod` compares with WP-C2's classes. Debts: pass-through only (hDGC +22, hEl +21),
