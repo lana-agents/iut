@@ -79,12 +79,6 @@ open NumberField Iut.Frobenioid Iut.Frobenioid.GlobalRealified PrimeStrip Tensor
 
 variable (D : InitialThetaData.{0})
 
-lemma blackMap_apply_symm {X Y : GMObj} (e : X.Iso Y) (y : BlackRlf Y) :
-    blackMap e (blackMap e.symm y) = y := by
-  rw [← blackMap_trans]
-  exact rlfMap_id_of _ (fun a => assocMap_id_of _ (fun m => e.M.apply_symm_apply m)
-    (Additive.toMul a)) y
-
 /-! ### The link -/
 
 /-- **The canonical element**: the proved isomorphism of the Θ-pilot data with the `q`-pilot data
