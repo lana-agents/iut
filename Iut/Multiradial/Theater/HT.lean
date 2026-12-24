@@ -334,8 +334,9 @@ def Iso.toD {A B : HT D} (x : A.Iso h B) : A.theta.toD.IsoClass B.theta.toD × D
 theaters (without `ψ^NF` and without the `Θ`- and `Θ^±`-bridges, see the module docstring; the
 isomorphisms of the global parts are compatible with `⇢` on the base categories and on the
 Frobenioids, `NFArrow.IsoCompat`): the map from isomorphisms of `HT`s to isomorphisms of the
-associated `D`-prime-strip `†D_>` and of the associated `D-Θ^{±ell}NF`-Hodge theaters is bijective. Inputs: `ResInputs` at `V^non` (`h`; they
-give Corollary 5.3 (ii), whose surjectivity is `kummerLift`), Corollary 5.3 (iv) for the
+associated `D`-prime-strip `†D_>` and of the associated `D-Θ^{±ell}NF`-Hodge theaters is
+bijective. Inputs: `ResInputs` at `V^non` (`h`; they give Corollary 5.3 (ii), whose
+surjectivity is `kummerLift`), Corollary 5.3 (iv) for the
 genuine tempered slot (`hT`; **false as formalised** given a trivial centre of `Π_v` at one
 `v ∈ V^bad`, `not_cor53iv_tempSlotV_of_center`, so then the theorem is vacuous), and for the global
 part `†F^⊚ ⇢ †F^⊛` of the NF-bridge the named classical inputs `hEl`, `hS`, `hDGC`, `hj`

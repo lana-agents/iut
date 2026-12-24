@@ -161,7 +161,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | `D⊢`-prime-strip, isos | IUT I Def 4.1, §0 | ✅ `PrimeStrip.DVdashStrip` (`Full.lean:58`), `IsoClass` (`RlfClass.lean:92`); groupoid ✅ `Main.lean` (new) | done. **Caveat H5:** the archimedean `D_v` is `E_{Λ₀}`, not the orbispace of `E_v` (lead decision, temporary) |
 | tautological `∘D⊢` | IUT I Ex 3.2–3.4 | ✅ `DVdashStrip.ofThetaData` | done |
 | processions, groupoid | IUT I Def 4.10 | ✅ `Spec.lean` `Procession`, `Procession.groupoid` | done |
-| `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. Once the HTs exist, prove that the procession of the HT's `D⊢`-strips is isomorphic to it (**owner: WP-H2**) |
+| `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. WP-H2c part 2: `HT.vdashProc` (`Theater/HTProc.lean`) is isomorphic to it (`HT.nonempty_vdashProc_hom`, holds by construction: all `D⊢`-strips are isomorphic); the `|T|`-capsule (needs the `Θ^±`-bridge) and functoriality are open |
 | étale-picture symmetries | IUT II Cor 4.11, III Thm 3.11 (i) | ✅ `Main.lean` `etalePicture` (full poly-iso) | done |
 | `Ism(G_v)`, (Ind2) | III Prop 1.2 (vi), (vii) | ✅ `PrimeStrip.IsmV` (`Kummer.lean:122`), `Main.lean` `Ind2` | done |
 | `O^{×μ}`, ×μ-Kummer structures | III Def 1.1, IUT I Def 5.2 | ✅ `Mu.lean` `OxMuBar`, `Kummer.lean` `KummerStr`, `FMuKStripNon` | done at `V^non`; `V^arc` `OxMuArc` exists |
@@ -581,6 +581,34 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       - `HT.isoToD_bijective` still takes `Cor53iv` for `tempSlotV`. That input is false as
         formalised, given a trivial centre of `Π_v` at one `v ∈ V^bad` (#67). So the theorem stays
         vacuous in that case.
+    - **(4) done, with deviations.** `PrimeStrip/ArcMonoAn.lean`: the archimedean
+      mono-analyticisation on objects (IUT I Def 4.1 (iv), Ex 3.4 (ii)).
+      - `TMVdash.ofEllSp S p` is `(O^▷(A_{S,p}), (0, 1])`, built from the CAF `A_{S,p} = Ell.EllField S.A p`
+        (MR10). The absolute value and the ray do not depend on the identification `A_{S,p} ≅ ℂ`
+        (`mem_cafOrhdSub_iff`, `mem_cafRaySub_iff`).
+      - `DArcComp.toVdash` uses a chosen point `p`. `DStrip.toVdash` is the full `†D ↦ †D^⊢` (with
+        `DStripNon.toVdash` at `V^non`).
+      - `Theater/HTProc.lean`: `HT.vdashProc h A`, the procession of the `D⊢`-strips of the
+        components `†F_t` of `†F_T` (Prop 6.9 (ii)).
+      - `HT.nonempty_vdashProc_hom`: it is isomorphic to `coricProc D n`. **This holds by
+        construction:** every `D⊢`-strip is isomorphic to the tautological one. It is not a proof of
+        the label statements of Prop 6.9.
+      - Deviations: without the `Θ^±`-bridge, the capsule `†D_|T|` of Def 6.4 (i) is not available, so
+        the component labelled `t` is `†F_t` for the chart representative `t ∈ T`. Functoriality in
+        isomorphisms of `HT`s is not proved. `D ↦ D⊢` at `V^arc` is defined on objects only.
+    - **(2) not done; blocker.** `ψ^NF` needs `†F^⊚|δ` (Ex 5.4 (iv)): at a nonarchimedean
+      `δ`-valuation, the `p_v`-adic Frobenioid of `Π_v ↷ O^▷` restricted from `F^⊚`. That is the
+      completion of the fixed fields `F̄^U` at the places above `v`, together with the decomposition
+      embedding `Π_v → π₁(C̲_K)` (`piToCK`, which exists). At the archimedean places it is [AbsTopIII]
+      Cor 2.8, 2.9. Neither the completion step nor its identification with `C_v` (`cvFrob`,
+      `\bar{ℚ}_p^×`) is formalised. Defining `†F^⊚|δ` as the tautological `F`-strip would be a stand-in.
+    - **(3) not done; blockers.** (a) The `D-Θ^±`-bridge (Def 6.4 (i)) needs `Aut_+(†D_v)`, i.e. the
+      sign `Aut(†D_v) ↠ {±1}` from the `±`-label classes of cusps of `†D_v` (Def 6.1 (iii)). Local
+      cusps of `Π_v` are not formalised; the cusp files `Theater/Cusp*.lean` treat the global
+      orbicurves. (b) The `D-Θ`-bridge (Def 4.6 (ii), Ex 4.4 (i)) needs the evaluation sections
+      `G_v → Π_v` at `V^bad` for the genuine `Π_v`; WP-B2a has them only for MR14's Tate curve.
+      The gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7) need both. None of this depends on `V^bad`
+      Frobenioid rigidity (#67, WP-H2d).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
