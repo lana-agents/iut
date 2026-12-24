@@ -583,6 +583,7 @@ import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
 import Iut.Multiradial.ThetaData
+import Iut.Multiradial.ThetaLink.PilotStrip
 import Iut.NumberTheory.SixExponentials.Basic
 import Iut.NumberTheory.SixExponentials.ExpPolyZeros
 import Iut.NumberTheory.SixExponentials.InterpolationDeterminant
