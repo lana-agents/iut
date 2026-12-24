@@ -227,7 +227,7 @@ transiently.
 
 | Name | Paper | Status / plan |
 |---|---|---|
-| `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | prove in WP-H2 (needs tempered Frobenioids; with #9, #10 assumed). WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`); the proof is WP-H2b |
+| `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`). **P-Cor53iv: for this model the statement is FALSE, given a trivial centre of `Π_v` at one `v ∈ V^bad`** (`not_cor53iv_tempSlotV_of_center`, `Multiradial/Theater/HT.lean`; `PrimeStrip/TempDeckAut.lean`). Reason: `tempFrobV = radDataL …` has as rational functions the `K_v`-rational log-meromorphic functions on `𝔾_m^an`, and `Π_v` acts on them and on `ℤ ⊕ Cusps` only through the abelian deck group `±s^ℤ`. Translation by `s_v` therefore gives an automorphism `deckTransIso` of the model over the **identity** of `D_v` (a construction, `FrobCat.Iso.ofTransport`) that moves a prime divisor. A 2-isomorphism to the identity would need a natural automorphism of `𝟭_{B^temp(Π_v)⁰}` acting on `Φ₀` by that translation (`exists_natAut_of_rel`). Such automorphisms are trivial if the centre of `Π_v` is trivial (`idNatTrivial_of_center`, proved from the completeness of `Π_v`, `piv_temp`). The triviality of the centre is **not proved**: it is expected from the temp-slimness of `π₁^temp(X̲_v)` ([SemiAnbd] = [Mzk14] Example 3.10, last sentence, the source of `TempSlimPiX`; not formalised for `Π_v`). It is a hypothesis of the refutation only, not a new input. `TempAutLift` is neither proved nor refuted. **Consequence:** `HT.isoToD_bijective(_phase1)` and `HT.nonempty_iso` take an input that is false (under that hypothesis), so they are vacuous for `tempSlotV`. Cor 5.3 (iv) can only be proved after `tempFrobV` is replaced by a model of `F_v` that sees `Π_v` faithfully: the radical layers (`EllRad.lean`, not yet lifted to `Π_v`) and the fields of constants of all tempered coverings. Not a §3.1 row: a statement of IUT I |
 | ~~`Cor53i`~~ **proved** | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): **proved** (`cor53i_of_cmod`). `AutRigid`: no named hypotheses (`fStarFrob_autRigid`, `fCircFrob_autRigid`). `AutLift`: from the §3.1 inputs `hEl`, `hS`, `hDGC`, `hj` and #19 `CmodSemiAbsConj` (`fCircFrob_autLift`, `fStarFrob_autLift`). No longer a debt |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
@@ -399,6 +399,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - `Cor53iv` for `tempSlotV` is reduced (`cor53iv_tempSlotV`) to `AutRigid` and `TempAutLift` of
       `tempFrobV`. It is **not proved**.
   - *Remaining (WP-H2b):*
+    - **P-Cor53iv (PR #67): the next item cannot be done for the present model.** `AutRigid(tempFrobV)` is
+      false given a trivial centre of `Π_v` (`not_autRigid_tempFrobV_of_center`; §3.2 `Cor53iv` row).
+      First a model of `F_v` that sees `Π_v` faithfully (radical layers, constant extensions) is needed.
+      The item below is kept for the record:
     - Prove `AutRigid(tempFrobV)` (via `tempSlot_cor53iv_of_fixes`: `FixesRat`, `CuspCompat`, `DivGen`,
       with `CuspDecompFix` — reduced in `EllTateCusp.lean`, §3.2; its statement must first be restricted to places `W` over the origin of `E`, because it is false for arbitrary `W` (`not_cuspDecompFix_tateGalDeck_top`), and only then proved — and `ActCompat`, discharged:
       `actCompat_tempFrobV`) and `TempAutLift` (#9, #10), i.e. `Cor53iv`.
@@ -438,7 +442,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     over `isoFunctor α` (for `F^⊚`: from `piCKu_aut_eq_conj`).
   - `ψ^NF : ‡F_J → ‡F^⊚` (Def 5.5 (i) (d)); it needs the localisations `‡F^⊚|δ` (Ex 5.4 (iv)).
   - Cor 5.3 (iv) for `tempFrobV` (`AutRigid`: `FixesRat`, `CuspCompat`, `DivGen`; `TempAutLift`)
-    and `TauLift` at `V^bad` (needs WP-B1).
+    and `TauLift` at `V^bad` (needs WP-B1). P-Cor53iv: `AutRigid` (so Cor 5.3 (iv)) is **false** for
+    the model `tempFrobV`, given a trivial centre of `Π_v` (§3.2); a faithful model of `F_v` is needed.
   - The Θ- and Θ^±-bridges and the gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7). They need the
     genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
   - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
