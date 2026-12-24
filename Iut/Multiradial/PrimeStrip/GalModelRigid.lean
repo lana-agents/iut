@@ -28,7 +28,7 @@ Example 5.1. `references/iut1.txt`, l.8806–8817:
   pulled back along `P`.
 
 `F^⊛` is the case `Γ = π₁(C_{F_mod})`, `P = toGalBase`. `F^⊚` is the case `Γ = π₁(C̲_K)`,
-`P = circToStar ⋙ toGalBase` (`Multiradial/Theater/Cor53i.lean`).
+`P = circToStar ⋙ toGalBase` (`Multiradial/Theater/NFBridge.lean`).
 
 ## Main result
 

@@ -17,7 +17,7 @@ This file contains the number-theoretic core of the proof of IUT I, Corollary 5.
 Example 5.1. IUT I proves Corollary 5.3 (i) from "the category-theoreticity of the
 'isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`' of Example 5.1, (v)", i.e. from Kummer theory. This file proves
 the following statement directly, by a Kummer argument. It is used in
-`Multiradial/Theater/Cor53i.lean`.
+`Multiradial/Theater/NFBridge.lean`.
 
 **Theorem** (`NFKummer.eq_self`). Let `F` be a number field, `E` an algebraically closed Galois
 extension of `F` (e.g. `F̄`), and `K₀ ⊆ E` a finite extension of `F`. Let `ψ : E → E` satisfy:

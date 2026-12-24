@@ -10,7 +10,7 @@ import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 # Rigidity of the arithmetic divisor monoid of a number field (MR30 Phase I, WP-H2c)
 
 The divisor step of the proof of IUT I, Corollary 5.3 (i) (`references/iut1.txt`, l.8801–8846)
-for the global model Frobenioids (`Multiradial/Theater/Cor53i.lean`). Here `Φ^gp(K)` is the
+for the global model Frobenioids (`Multiradial/Theater/NFBridge.lean`). Here `Φ^gp(K)` is the
 group `ArithDivG K` of arithmetic divisors of [FrdI], Example 6.3 (`Frobenioid/GlobalGalois.lean`):
 an invertible fractional ideal (the finite part) and a real number at each archimedean place.
 `Φ(K) = effG K` is the cone of effective divisors and `divG K : K^× → Φ^gp(K)` is the principal

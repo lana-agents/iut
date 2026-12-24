@@ -425,7 +425,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     of 5.6 (ii) for the data recorded) takes `Cor53i`, `hEl`, `hS`, `hDGC`, `hj` in addition.
     Deviation: isomorphisms need to be compatible with `⇢` on the base categories only.
 - **WP-H2c** (after WP-H2b; multi-session) *Rest of the Θ^{±ell}NF-Hodge theater.*
-  - Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
+  - *(Superseded by the correction below, WP-H2c.)* Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
     to `FixesRat` (the Kummer step, IUT I Ex 5.1 (v): `M^⊛(†D^⊚) ≅ †M^⊛`), `DivGen` (finite class
     groups) and torsion-freeness. The surjectivity needs automorphisms of the model Frobenioids
     over `isoFunctor α` (for `F^⊚`: from `piCKu_aut_eq_conj`).
