@@ -11,7 +11,16 @@
 hDGC	406	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	92	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
-LevelsDominated	55	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
+# P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
+# longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
+# (`levelsDominated_tate`, EtaleTheta/TemperedNGonInput.lean; from `zM`, the 2N-gon models, TFGD runs
+# 6-9), for every system of levels with L j <= L 0 + K(E_{q^{N_j}}), which the theta system of
+# `exists_etaleThetaSystem` satisfies. The remaining occurrences are hypotheses of GENERIC lemmas
+# (arbitrary Tate data T, arbitrary levels L, where C1 is not true in general) and the proved
+# binders `hC1` of the existentials. Every theta-system existential (`exists_thetaClassTemp_points`,
+# `_cusps`, `_deltaTheta`, `_thetaKernel`, `_prop13`, all in EtaleTheta/ThetaKerTheta.lean) exposes
+# C1 for its system as a binder `hC1` proved by `levelsDominated_tate`, so no theorem about the
+# Tate curve takes it as an unproved input. Line deleted.
 FISlim	83	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
 CuspDecompFix	15	MR18	CuspSet = geometric cusps
 ActCompat	26	MR18	generic action compatibility

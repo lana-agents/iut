@@ -36,9 +36,10 @@ is the decomposition group of the point (for the base point `V`).
 * **`classAt_place`**, `classAt_place_mul`: if `η_j` is integral at `A` with residue `b ∈ k^×`,
   the class restricted to the decomposition group is the Kummer cocycle of `b`
   (`ClassAtPoint`, a `Prop` def used only as a conclusion).
-* Concrete: **`exists_thetaClassTemp_points`** — for the system of `exists_thetaClassTemp`, at
-  every Tate point `u` the class mod `n ∣ N_j` on the decomposition group is the Kummer cocycle
-  of `Θ̈(u^{N_j})` (C1 = `LevelsDominated` as hypothesis, as everywhere on `Π^tp_Ÿ`).
+* The concrete statement **`exists_thetaClassTemp_points`** (at every Tate point `u` the class
+  mod `n ∣ N_j` on the decomposition group is the Kummer cocycle of `Θ̈(u^{N_j})`) is in
+  `ThetaKerTheta.lean`, downstream of `levelsDominated_tate` (`TemperedNGonInput.lean`, which
+  imports this file): its system exposes C1 = `LevelsDominated` as the proved binder `hC1`.
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
@@ -643,75 +644,5 @@ def ClassAtPoint (hC1 : LevelsDominated V hV T hL) (j n : ℕ) [NeZero n] (b : k
             ((σ : Ω ≃ₐ[(fieldData ht LX hLX).R] Ω) ζ / ζ)
 
 end Point
-
-/-! ### The concrete system: the class at Tate points -/
-
-variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
-  {t : TateParameter K}
-
-local notation "Ω" => FFClosure (curveE t.tateCurve)
-local notation "τ" => coordT (xN t.tateCurve)
-
-section Main
-
-variable [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0) {s : Kˣ}
-  (hs : s ^ 2 = t.q) (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
-
-set_option maxHeartbeats 2000000 in
--- destructuring `exists_etaleThetaSystem` (concrete Tate-curve levels) is slow to unify
-include h2 in
-/-- **The tempered étale theta class at Tate points** ([EtTh] Prop. 1.4(iii), ET l.1334–1347,
-tempered form, under C1): for the system of `exists_thetaClassTemp`, every Tate point `u`
-(`u` off the `q`-orbits of the cusps, `ψ_{4N}(u) ≠ 0`, `N = N_j = 2(j+1)`) has a `K`-rational
-point `x` of `Ÿ'_N` over it (residues of the functions on `L_{2N}` are their values at `u`); for
-every base point `V ≤ x.A` over `O` (such `V` exist) and every `n ∣ N`, every representative `c`
-of `classAt η j n` (`= thetaClassTemp η n` by `ThetaClassCompatible`) is, on the decomposition
-group `{σ ∈ D_V | σ fixes L 0, L j}` of the point, the Kummer cocycle `σ ↦ σβ/β` of an `n`-th
-root `β` of `Θ̈(u^N)`, up to a coboundary (`ClassAtPoint`). -/
-theorem exists_thetaClassTemp_points :
-    ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
-      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
-      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
-      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
-      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))),
-      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
-      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
-        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
-          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
-      ∀ (j : ℕ) (u : Kˣ) (hu : OffOrbit t u)
-        (hψ : evalTate t h12 hu (psiN t.tateCurve (2 * (2 * (j + 1)))) ≠ 0),
-        etaleTheta t (u ^ (2 * (j + 1))) ≠ 0 ∧
-        ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
-          (hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
-            mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A),
-          (∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
-            algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1))) hu hψ b)) ∧
-          (∃ V : ValuationSubring Ω, V ≤ x.A ∧ V.comap (algebraMap K Ω) = O) ∧
-          ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O), V ≤ x.A →
-          ∀ (hC1 : LevelsDominated V hV (tateDataX O hO hs h12) hL) (n : ℕ) [NeZero n],
-            n ∣ 2 * (j + 1) →
-            ClassAtPoint V hV (tateDataX O hO hs h12) hL η hC1 j n
-              (etaleTheta t (u ^ (2 * (j + 1)))) := by
-  obtain ⟨L, hL, h₁, η, het, -, hval, -, htr, -⟩ := exists_etaleThetaSystem h2 h12 hs
-  haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
-  haveI het' : ∀ j, Algebra.Etale (DX t).R
-      (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R := fun j =>
-    etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
-  refine ⟨L, hL, hX, het', η, htr, fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr,
-    fun j u hu hψ => ?_⟩
-  obtain ⟨hU, x, hmem, hηA, hresb, hres⟩ := hval j u hu hψ
-  refine ⟨hU, x, hmem, hresb, exists_le_comap_eq x.A x.hk O,
-    fun V hV hVA hC1 n _ hn c hc => ?_⟩
-  obtain ⟨d, hd⟩ := hn
-  have hN : 0 < 2 * (j + 1) := by omega
-  have hg := etaleTheta_tatePow_ne_zero t (2 * (j + 1)) hN hU
-  have hf : thetaLevel t (2 * (j + 1)) hN (u ^ (2 * (j + 1))) = etaleTheta t (u ^ (2 * (j + 1))) *
-      ((etaleTheta (tatePow t (2 * (j + 1)) hN) (u ^ (2 * (j + 1))) ^ d)⁻¹) ^ n := by
-    unfold thetaLevel
-    rw [inv_pow, ← pow_mul, mul_comm d n, ← hd, div_eq_mul_inv]
-  exact classAt_place_mul η hC1 j n c hc x.A hVA x.hk x.isIntegral _ _ hU
-    (inv_ne_zero (pow_ne_zero _ hg)) hηA (by rw [hres, hf]; rfl)
-
-end Main
 
 end Iut.EtaleTheta

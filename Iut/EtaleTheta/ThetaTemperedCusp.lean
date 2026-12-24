@@ -28,9 +28,10 @@ it maps to `Π^tp` by `inertiaToTempered` (Galois elements of `D_V`).
   `π` of `W ∩ F_j` (`ClassAtCusp`, a `Prop` def used only as a conclusion).
 * `ClassAtCusp.exists_inertiaZHatEquiv`: the same value is the `n`-th component of
   `inertiaZHatEquiv : I_W ∩ H_j ≃ₜ* Ẑ(1)` (continuous-kummer-theory, [AbsTopIII] Prop. 1.4(i)).
-* Concrete: **`exists_thetaClassTemp_cusps`** — for the system of `exists_thetaClassTemp`, at
-  every place `W ⊇ K` with `τ ∉ W` (over the cusp of `X`), for every base point `V ≤ W` over `O`
-  (such `V` exist), under C1 and for `n ∣ N_j`, `ClassAtCusp` holds.
+* The concrete statement **`exists_thetaClassTemp_cusps`** (at every place `W ⊇ K` with `τ ∉ W`,
+  for every base point `V ≤ W` over `O` and `n ∣ N_j`, `ClassAtCusp` holds) is in
+  `ThetaKerTheta.lean`, downstream of `levelsDominated_tate`: its system exposes C1 as the proved
+  binder `hC1`.
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
@@ -190,56 +191,5 @@ theorem ClassAtCusp.exists_inertiaZHatEquiv {hC1 : LevelsDominated V hV T hL} {j
   rw [H σ hσ0 hσj, inertiaZHatEquiv_apply, proj_tameChar]
 
 end Cusp
-
-/-! ### The concrete system: the class at the cusp -/
-
-variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
-  {t : TateParameter K}
-
-local notation "Ω" => FFClosure (curveE t.tateCurve)
-local notation "τ" => coordT (xN t.tateCurve)
-
-section Main
-
-variable [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0) {s : Kˣ}
-  (hs : s ^ 2 = t.q) (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
-
-set_option maxHeartbeats 2000000 in
--- destructuring `exists_etaleThetaSystem` (concrete Tate-curve levels) is slow to unify
-include h2 in
-/-- **The tempered étale theta class at the cusp** ([EtTh] Prop. 1.4(i), ET l.1322–1323, and
-ET l.2272–2282, tempered form, under C1): for the system of `exists_thetaClassTemp`, at every
-place `W ⊇ K` of `Ω` with `τ ∉ W` (a place over the cusp of `X = E_q ∖ {O}`) there are base
-points `V ≤ W` over `O`, and for each of them, under C1 and for every `n ∣ N_j`, the class
-`classAt η j n` (`= thetaClassTemp η n` by `ThetaClassCompatible`) on the inertia elements of
-`W` in `Π^tp_Ÿ` is the Kummer character of a uniformiser of `W` (`ClassAtCusp`). Also: the
-level `L 0` lies in the source `L_2` of `[2]` (used for `InertiaFixesLevel`, `ThetaProp13.lean`). -/
-theorem exists_thetaClassTemp_cusps :
-    ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
-      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
-      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
-      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
-      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))),
-      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
-      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
-        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
-          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
-      (∀ (W : ValuationSubring Ω) (hk : ∀ c : K, algebraMap K Ω c ∈ W), τ ∉ W →
-        (∃ V : ValuationSubring Ω, V ≤ W ∧ V.comap (algebraMap K Ω) = O) ∧
-        ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (hVW : V ≤ W)
-          (hC1 : LevelsDominated V hV (tateDataX O hO hs h12) hL) (j n : ℕ) [NeZero n],
-          n ∣ 2 * (j + 1) →
-          ClassAtCusp V hV (tateDataX O hO hs h12) hL η hC1 j n hk hVW) ∧
-      L 0 ≤ mulByNField t.tateCurve 2 := by
-  obtain ⟨L, hL, h₁, η, het, -, -, -, htr, hcusp, -, hL02, -⟩ := exists_etaleThetaSystem h2 h12 hs
-  haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
-  haveI het' : ∀ j, Algebra.Etale (DX t).R
-      (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R := fun j =>
-    etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
-  refine ⟨L, hL, hX, het', η, htr, fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr,
-    fun W hk hτ => ⟨exists_le_comap_eq W hk O, fun V hV hVW hC1 j n _ hn => ?_⟩, hL02⟩
-  exact classAt_cuspTame η hC1 j n hk hVW (hcusp j W hk hτ n hn)
-
-end Main
 
 end Iut.EtaleTheta
