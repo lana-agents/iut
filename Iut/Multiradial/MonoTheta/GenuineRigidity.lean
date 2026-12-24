@@ -20,7 +20,9 @@ inputs of the cyclotomic rigidity algorithm computed as in [EtTh]**.
 [EtTh] Cor. 2.18(i), 2.19(i) use the subgroups `Π|_{(l·Δ_Θ)}` and `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)`. In
 [EtTh] the superscript `Θ` is the quotient by `Ker(Δ_X ↠ Δ_X^Θ)` for the **once-punctured curve
 `X = X_v = E_v ∖ {O}`** (l.2318–2335), and `l·Δ_Θ ⊆ Δ_Θ ⊆ Δ_X^Θ` is the commutator subgroup of the
-image of the fundamental group of the cover (Prop. 2.12(i)). WP-B0a used the theta quotient of
+image of the fundamental group of the cover (Prop. 2.12(i) for `X̿ ⊆ X̲` gives `l·Δ_Θ ⊆` the
+commutator subgroup; the reverse inclusion is the theta-group / Weil pairing structure; see below).
+WP-B0a used the theta quotient of
 `Δ_X̲` itself instead. That is a different object (`X̲_v` has `ℓ` cusps, so
 `[Δ_X̲, Δ_X̲]/[Δ_X̲, [Δ_X̲, Δ_X̲]] ≅ ∧² Ẑ^{ℓ+1}` is not a cyclotome;
 `EtaleTheta/Env/ThetaCover.lean`).
@@ -34,7 +36,11 @@ factors through the graph character ([EtTh] Def. 2.5(i)), the `ℤ`-covering `Y 
 `N` itself (not its `ℓ`-th root). Its cyclotome is **not** `Δ_Θ`, however: the ambient group is
 `Π_v = Π^tp_X̲`, not `Π_X`, and the cyclotome visible to the algorithm (the commutators
 `[a, β]`, `a ∈ Δ_X̲`, `β ∈ Δ_Y`, of MR15's `taut`, `Env/CycRigidity.lean`) is
-`[Δ_X̲^Θ, Δ_X̲^Θ] = l·Δ_Θ` ([EtTh] Prop. 2.12(i)). The case `l = 1` of [EtTh] §2 (cyclotome
+`[Δ_X̲^Θ, Δ_X̲^Θ] = l·Δ_Θ`: [EtTh] Prop. 2.12(i) (stated for `X̿`) gives `l·Δ_Θ ⊆ [Δ, Δ]` for
+`X̿ ⊆ X̲`, the reverse inclusion comes from the theta-group / Weil pairing structure, and
+[EtTh] Rem. 2.12.1 says the inclusion of Prop. 2.12(i) fails for `X̲` itself: there
+`Ker(Δ^Θ ↠ Δ^ell) = Δ_Θ` because of cusp inertia, which is why `thetaLV` must use `l·Δ_Θ`.
+The case `l = 1` of [EtTh] §2 (cyclotome
 `Δ_Θ`, MR15's `Env/ThetaSystem.lean`) holds only for the ambient group `Π_X`. So the input is
 `Π|_{(l·Δ_Θ)}` as in [EtTh], and the isomorphism of cyclotomes obtained from `η̈^Θ` itself is
 `η̈^Θ|_{l·Δ_Θ}`, i.e. `l` times an isomorphism `l·Δ_Θ ⊗ ℤ/N ≅ μ_N` (degenerate for `ℓ ∣ N`).
@@ -146,7 +152,8 @@ variable (hv : v ∈ D.VBad)
 
 /-- **The input `Π|_{(l·Δ_Θ)}` of the cyclotomic rigidity algorithm** ([EtTh] Cor. 2.18(i),
 2.19(i); Galois presentation): `Π^tp_Ÿ̲ ∩ (preimage of l·Δ_Θ)`, `l·Δ_Θ = [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ Δ_Θ ⊆
-Δ_X^Θ` ([EtTh] Prop. 2.12(i)), `X = X_v` the once-punctured curve under `X̲_v`
+Δ_X^Θ` ([EtTh] Prop. 2.12(i) for `X̿ ⊆ X̲`, Rem. 2.12.1), `X = X_v` the once-punctured curve
+under `X̲_v`
 (`coverThetaSubTemp`). Not the preimage of `Δ_Θ`: with the ambient group `Π_v = Π^tp_X̲`, the
 algorithm only sees commutators of `Δ_X̲`, which map into `l·Δ_Θ`, while the cusp-inertia
 generator lies in the preimage of `Δ_Θ` and maps to a generator of `Δ_Θ` (module doc, model
@@ -208,7 +215,8 @@ connected `Y̲`); `hx13` (the theta class vanishes on `thetaKV`, [EtTh] Prop. 1.
 `thetaLV`. For `hLgen`: `Δ_X^Θ` is a central extension of `Δ_E^{ab}` by `Δ_Θ` whose commutator
 pairing is the (perfect) Weil pairing; the images of `Δ_X̲`, `Δ_Y̲` in `Δ_E^{ab}` are the
 index-`ℓ` lattice `Ẑ(1) ⊕ ℓ·ℤ` (tempered) and its `Ẑ(1)` part, so the commutators `[a, b]` map
-onto `ℓ·Δ_Θ` ([EtTh] Prop. 2.12(i)); they lie in `Π^tp_Ÿ̲` since `Π_v / Π^tp_Ÿ̲` is abelian; and
+onto `ℓ·Δ_Θ` ([EtTh] Prop. 2.12(i) for `X̿ ⊆ X̲`, Weil pairing; Rem. 2.12.1); they lie in `Π^tp_Ÿ̲`
+since `Π_v / Π^tp_Ÿ̲` is abelian; and
 an element of `thetaLV` is such a commutator times an element of `thetaKV`. Its truth does
 **not** depend on the choice between `l·Δ_Θ` and `η̈^Θ`'s `ℓ`-th root: the right-hand side is
 explicit in `x`. For `x = η̈^Θ` it is `l` times an isomorphism `l·Δ_Θ ⊗ ℤ/N ≅ μ_N` (module doc,
@@ -346,7 +354,8 @@ variable {hv : v ∈ D.VBad} {N : ℕ} [NeZero N]
 for the genuine setting: `FISlim Π^tp_Y̲` (debt `FISlim`), `G_{K_v}` center-free,
 `Π^tp_Y̲ ↠ G_{K_v}`, the generation `hLgen` of `thetaLV` by `thetaKV` and the commutators
 `[a, b]`, `a ∈ Δ_X̲`, `b ∈ Δ_Y̲` (expected true, see `EtThCor219Cyc`: it uses that the image of
-`Δ_X̲` in `Δ_X^Θ` has commutator subgroup `l·Δ_Θ`, [EtTh] Prop. 2.12(i), already attained by
+`Δ_X̲` in `Δ_X^Θ` has commutator subgroup `l·Δ_Θ`: [EtTh] Prop. 2.12(i) for `X̿ ⊆ X̲` gives `⊇`,
+the Weil pairing `⊆`, Rem. 2.12.1 is why it is `l·Δ_Θ` and not `Δ_Θ`; already attained by
 commutators with `Δ_Y̲`, and that `Π_v / Π^tp_Ÿ̲` is abelian) and the vanishing `hx13` of the class
 on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class). None of these is discharged here;
 this does not show the debt is satisfiable. -/

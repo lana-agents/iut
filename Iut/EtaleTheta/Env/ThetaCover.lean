@@ -16,7 +16,10 @@ fundamental groups of the coverings of `X` (`X = E ∖ {O}`, the once-punctured 
 
   `Π_X̲^Θ := Π_X̲ / Ker(Δ_X ↠ Δ_X^Θ)`,
 
-and Prop. 2.12(i) identifies the commutator subgroup `[Δ_X̲^Θ, Δ_X̲^Θ]` with `l·Δ_Θ ⊆ Δ_Θ ⊆ Δ_X^Θ`.
+and the commutator subgroup `[Δ_X̲^Θ, Δ_X̲^Θ]` is `l·Δ_Θ ⊆ Δ_Θ ⊆ Δ_X^Θ`: Prop. 2.12(i) (stated for
+`X̿`) gives `l·Δ_Θ ⊆ [Δ, Δ]` for `X̿ ⊆ X̲`, the reverse inclusion is the theta-group / Weil
+pairing structure, and Rem. 2.12.1 (`Ker(Δ^Θ ↠ Δ^ell) = Δ_Θ` on `X̲`, cusp inertia) is why one
+must use `l·Δ_Θ`.
 The inputs `Π|_{l·Δ_Θ}` and `Ker(Π_Y̲ ↠ (Π_Y̲)^Θ)` of the cyclotomic rigidity algorithm ([EtTh]
 Cor. 2.18(i), 2.19(i)) are the preimages of `l·Δ_Θ` and of `1` in `Π_X̲`.
 
@@ -122,7 +125,7 @@ theorem coe_coverDeltaMap (γ : deltaPi D₁) :
 def coverDeltaTheta : Subgroup (deltaTheta D₂) :=
   ((toDeltaTheta D₂).comp (coverDeltaMap hH hHL)).range
 
-/-- **`l·Δ_Θ := [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ Δ_X^Θ`** ([EtTh] Prop. 2.12(i)). -/
+/-- **`l·Δ_Θ := [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ Δ_X^Θ`** ([EtTh] Prop. 2.12(i) for `X̿ ⊆ X̲`; Rem. 2.12.1). -/
 def coverThetaSub : Subgroup (deltaTheta D₂) :=
   ⁅coverDeltaTheta hH hHL, coverDeltaTheta hH hHL⁆
 

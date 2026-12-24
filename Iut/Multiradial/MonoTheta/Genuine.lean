@@ -54,7 +54,8 @@ curve factors through `X̲_v`, so `Π^tp_Y̲ = Ker χ_v` and `Π^tp_Ÿ̲ = Ker (
 [EtTh]'s `Π^tp_Y`, `Π^tp_Ÿ` of `X_v` (the names `Y̲`, `Ÿ̲` follow the plan), and the class to be
 inserted is the theta class `η̈^Θ` mod `N` itself, not its `ℓ`-th root. The ambient group is
 still `Π^tp_X̲`, so the cyclotome seen by the cyclotomic rigidity algorithm is `l·Δ_Θ` ([EtTh]
-Prop. 2.12(i)), not `Δ_Θ` (the case `l = 1` holds only on `Π_X`), and `η̈^Θ` itself gives a
+Prop. 2.12(i) for `X̿ ⊆ X̲` and Rem. 2.12.1: `Ker(Δ^Θ ↠ Δ^ell) = Δ_Θ` on `X̲` by cusp inertia),
+not `Δ_Θ` (the case `l = 1` holds only on `Π_X`), and `η̈^Θ` itself gives a
 pairing `l·Δ_Θ ⊗ ℤ/N → μ_N` that is `l` times an isomorphism (degenerate for `ℓ ∣ N`); IUT I
 inserts the `ℓ`-th root instead (`MonoTheta/GenuineRigidity.lean`).
 
