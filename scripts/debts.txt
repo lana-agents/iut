@@ -8,6 +8,10 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-C4 (2026-12-24, PR #68, Global/CycloRigid.lean): cyclotomic rigidity for the global data (c)
+# (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
+# named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
+# (no consumer yet), so it has no line either.
 hDGC	384	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	71	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)

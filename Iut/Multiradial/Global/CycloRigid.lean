@@ -142,11 +142,13 @@ theorem exists_primeVal_eq_one (v : HeightOneSpectrum (𝓞 K)) :
   obtain ⟨π, hπ⟩ := HeightOneSpectrum.valuation_exists_uniformizer K v
   have h0 : π ≠ 0 := by
     rintro rfl
-    simp at hπ
+    rw [map_zero] at hπ
+    exact WithZero.coe_ne_zero hπ.symm
   refine ⟨Units.mk0 π h0, ?_⟩
   have e : ((WithZero.unitsWithZeroEquiv
       (Units.map (v.valuation K).toMonoidWithZeroHom.toMonoidHom (Units.mk0 π h0)) :
-        Multiplicative ℤ) : ℤᵐ⁰) = ((Multiplicative.ofAdd (-1 : ℤ) : Multiplicative ℤ) : ℤᵐ⁰) := by
+        Multiplicative ℤ) : WithZero (Multiplicative ℤ)) =
+        ((Multiplicative.ofAdd (-1 : ℤ) : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by
     rw [WithZero.coe_unitsWithZeroEquiv_eq_units_val]
     exact hπ
   have e2 := WithZero.coe_injective e

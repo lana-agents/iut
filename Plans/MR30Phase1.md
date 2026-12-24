@@ -228,6 +228,7 @@ transiently.
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`). **P-Cor53iv: for this model the statement is FALSE, given a trivial centre of `Π_v` at one `v ∈ V^bad`** (`not_cor53iv_tempSlotV_of_center`, `Multiradial/Theater/HT.lean`; `PrimeStrip/TempDeckAut.lean`). Reason: `tempFrobV = radDataL …` has as rational functions the `K_v`-rational log-meromorphic functions on `𝔾_m^an`, and `Π_v` acts on them and on `ℤ ⊕ Cusps` only through the abelian deck group `±s^ℤ`. Translation by `s_v` therefore gives an automorphism `deckTransIso` of the model over the **identity** of `D_v` (a construction, `FrobCat.Iso.ofTransport`) that moves a prime divisor. A 2-isomorphism to the identity would need a natural automorphism of `𝟭_{B^temp(Π_v)⁰}` acting on `Φ₀` by that translation (`exists_natAut_of_rel`). Such automorphisms are trivial if the centre of `Π_v` is trivial (`idNatTrivial_of_center`, proved from the completeness of `Π_v`, `piv_temp`). The triviality of the centre is **not proved**: it is expected from the temp-slimness of `π₁^temp(X̲_v)` ([SemiAnbd] = [Mzk14] Example 3.10, last sentence, the source of `TempSlimPiX`; not formalised for `Π_v`). It is a hypothesis of the refutation only, not a new input. `TempAutLift` is neither proved nor refuted. **Consequence:** `HT.isoToD_bijective(_phase1)` and `HT.nonempty_iso` take an input that is false (under that hypothesis), so they are vacuous for `tempSlotV`. Cor 5.3 (iv) can only be proved after `tempFrobV` is replaced by a model of `F_v` that sees `Π_v` faithfully: the radical layers (`EllRad.lean`, not yet lifted to `Π_v`) and the fields of constants of all tempered coverings. Not a §3.1 row: a statement of IUT I |
 | `Cor53i` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`); **prove** (IUT I's proof: Ex 5.1 (v), the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`, from [AbsTopIII] Thm 1.9) |
+| cyclotomic rigidity of the global data (c) (uniqueness of `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)`) | IUT I Ex 5.1 (v) ("`Q_{>0} ∩ Ẑ^× = {1}`") | **uniqueness proved, generically (WP-C4, PR #68, `Global/CycloRigid.lean`)**: `eq_of_map_kummerQ_mem`, `rigidIso_unique` (any cyclotome `Λ`), `legs_unique`, `compatibleLegs_conj`. Hypotheses: characteristic `0`, `pr : Q → Gal(Ω/K)` with open image, a valuation with a uniformiser; no named input. **Existence** of the isomorphism for the group-theoretic cyclotome is [AbsTopIII] Thm 1.9 (b), (d) (published) and is *not* assumed (no consumer yet; the group-theoretic `μ^Θ_Ẑ(π₁(C̲_K))` is not constructed). Relevant to `Cor53i` (the Kummer step `FixesRat` uses the same isomorphism) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input, to be proved in WP-B1/WP-H2 |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -541,7 +542,43 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   the `Ẑ^×` indeterminacy that IUT I Ex 5.1 (v) removes by the unique isomorphism of cyclotomes
   `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)`. Task: derive the leg from cyclotomic rigidity and restate the
   transport with the derived leg.
-  - *Status (branch `wp-c4-cyclotome`, in progress):* see the last commit message of the branch.
+  - *Status (PR #68, branch `wp-c4-cyclotome`, 2026-12-24): the uniqueness half of cyclotomic rigidity
+    is proved, and the coefficient leg is derived from it, generically. The Phase I instance at
+    `Aut(π₁(C̲_K))` waits for #59. No new debts, no named hypotheses.* File
+    `Iut/Multiradial/Global/CycloRigid.lean` (imports only main). Setting: `K` of characteristic `0`,
+    `Ω` an algebraic closure, `pr : Q → Gal(Ω/K)` continuous with **open image**, `Ẑ(1)` with `Q`
+    acting through `pr`, `κ = kummerQ`, and `w : K^× → ℤ` with an element of valuation `1`
+    (`O^▷ = {w ≥ 0}`; for a number field, `primeVal v` at any prime `v`).
+    - **Proved (the IUT-internal argument of IUT I Ex 5.1 (v), "`Q_{>0} ∩ Ẑ^× = {1}`"):**
+      `eq_of_map_kummerQ_mem`. A continuous `Q`-equivariant automorphism `χ` of `Ẑ(1)` such that
+      `χ_*κ(f) ∈ κ(O^▷)` for some `f` with `w(f) = 1` is the identity. Proof level by level:
+      `χ|μ_n = (·)^{λ_n}` (`exists_proj_map_eq_zpow`), a fixed `n`-th root of `f^{λ_n}/g`
+      (`exists_fixed_root`), the norm from the finite fixed field of `pr(Q)`
+      (`exists_pow_eq_pow_of_fixed`), then level `nd`, and bijectivity with `w(g) ≥ 0`.
+    - `rigidIso_unique`: for **any** topological `Q`-module `Λ` (a cyclotome) and any
+      `S ⊆ H¹(Q, Λ)`, there is at most one equivariant `ψ : Λ ≅ Ẑ(1)` with `ψ_*(S) = κ(O^▷)`. This is
+      the uniqueness of IUT I Ex 5.1 (v), stated for an arbitrary `Λ`.
+    - **The derived leg.** `Leg τ` is the set of `τ`-semilinear automorphisms of `Ẑ(1)` (a subtype),
+      `legMap` the induced map on `H¹` (by definition `ContH1.map` along `(τ⁻¹, ψ)`), and
+      `IsKummerCompatible` the condition `legMap ψ (κ(O^▷)) = κ(O^▷)`. `legs_unique`
+      (`legs_unique_numberField`) says there is at most one Kummer-compatible leg over any `τ`.
+      `compatibleLegs_conj` says that over `conj γ` the compatible legs are exactly
+      `{pr(γ)·}`. So WP-C3's leg is the only leg allowed by Kummer theory; it is no longer a choice.
+    - `legMap_eq_of_isKummerCompatible`: every Kummer-compatible leg over an inner `τ` induces the
+      identity on `H¹`. *Honest scope:* as in WP-C3, this invariance holds for every inner `τ`; its
+      content is still `ContH1.conjSMul_eq` (inner automorphisms act trivially). What is new is that
+      the coefficient leg is derived (unique by the rigidity theorem), not chosen.
+      `legMap_smulLeg` holds by unfolding.
+    - **Not done.** (i) **The cyclotome is not reconstructed group-theoretically from `π₁(C̲_K)`.**
+      The coefficients are still the model `Ẑ(1)` with the action through `pr` (`prStar` at the
+      Phase I instance: model data through `hEl`, `hS`, `hDGC`, `hj`). `μ^Θ_Ẑ(Π) = M_X` exists only in
+      Galois models of curves (`Thm19/CycloIso.lean`, `CycloBridge.lean` `cycloIso Φ`); for the
+      genuine `π₁(C̲_K)` it needs `Δ_X` and the cusps reconstructed from `Π`. (ii) The *existence* of
+      the rigidity isomorphism for a group-theoretic `Λ` is [AbsTopIII] Thm 1.9 (b), (d). It is not
+      assumed, because nothing consumes it yet, so there is no §3.1 row. (iii) The Kummer subset
+      `κ(O^▷)` is the model's ([AbsTopIII] Thm 1.9 (d), (e) not formalised). (iv) The comparison of
+      `cycloIso Φ` (the `M_X` route) with the Kummer-compatible leg is not done. (v) The Phase I
+      instance (`Q = Aut(π₁(C̲_K))`, `pr = prStar`, `τ = conj σ_a`) needs PR #59.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
