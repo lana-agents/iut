@@ -213,7 +213,7 @@ by the work package that first consumes it.
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
 | 12 | `AbsTopIIICor110h` (**new**, replaces the FieldLift family, §5) | [AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) (J. Math. Sci. Univ. Tokyo 22, 2015) | `FieldLiftEtAlg D v` (existing def, `PrimeStrip/FieldLiftNF.lean:234`), stated for each `v ∈ V^non` | mono-anabelian reconstruction of `\bar{ℚ}` from `π₁(X_v)`; pre-IUT |
 | 13 | `EtThCor219` (+ helper `EtThCor219Cyc`) (**introduced** WP-B0a, **consolidated** WP-B0b, `MonoTheta/GenuineRigidity.lean`) | [EtTh] Cor 2.19 (i), (iii) (text checked 2026-12-22: [EtTh] pp. 54–60; Cor 2.19 (ii) needs the system of classes over `N`, not stated yet) | `EtThCor219 hv N x`: cyclotomic rigidity of `envD hv N x` with the [EtTh] inputs `thetaLV` (`Π|_{(l·Δ_Θ)}`, the preimage of `l·Δ_Θ`; the earlier preimage of `Δ_Θ` made the debt false), `thetaKV` (computed through the once-punctured `X_v`, WP-B0b) + class-level constant multiple rigidity (`ThetaAutLift`, which contains Cor 2.18 (i) and `DeltaCharacteristic`). Per class `x`, intended for the theta class mod `N`. `EtThCor218i` (Cor 2.18 (i)) and `EtThCor218` (Cor 2.18 (iv)) of WP-B0a are **no longer debts**: they are proved from `EtThCor219` (and `FISlim`); `etThCor218i_of_etThCor219` is true by construction (a projection of the `ThetaAutLift` conjunct) | group-theoretic theta environments, pre-IUT |
-| 14 | `EtThThm16` (**introduced**, WP-B1, `EtaleTheta/Env/EtThThm16.lean`) | [EtTh] Thm 1.6 (i)–(iii), Publ. RIMS 45 (2009) pp. 22–23 (adapted **(verify)** form; text checked 2026-12-23; its proof uses [Mzk14] = [SemiAnbd] Thm 6.5 (iii), 6.8 (ii), 6.12, Cor 6.11 and [AbsAnab] Lemma 1.3.8) | `EtThThm16 η hC1 n`: MR14's class `thetaClassTemp η hC1 n` on `Π^tp_Ÿ ⊆ Π^tp_X` satisfies the class-level rigidity `ThetaAutLift` (weaker than Thm 1.6 (iii): constants `K^×` instead of `O^×_K̈`, which is `O^×` as `K̈ = K(q^{1/2}) = K` because `s² = q` in MR14, the `ℤ`-conjugate as an admissible shift, the cyclotome automorphism only asserted to exist). It also asserts two things beyond the statement: **`Π^tp_Y` is preserved** (beyond 1.6(i); from its proof or Cor 2.18(i)) and **`u` is compatible with the cyclotomic character** (from 1.6(ii) / [AbsAnab] Lemma 1.3.8). **(verify)** Thm 1.6 is for `K` finite over `ℚ_p`, so the debt is possibly false for MR14's more general `k`. It is expected false for an arbitrary system `η`. Consumer: `tempThetaAutLift_of_etThThm16` (`TempThetaAutLift` ⇐ `EtThThm16` + `FISlim`) | pre-IUT |
+| 14 | `EtThThm16` (**introduced**, WP-B1, `EtaleTheta/Env/EtThThm16.lean`) | [EtTh] Thm 1.6 (i)–(iii), Publ. RIMS 45 (2009) pp. 22–23 (adapted **(verify)** form; text checked 2026-12-23; its proof uses [Mzk14] = [SemiAnbd] Thm 6.5 (iii), 6.8 (ii), 6.12, Cor 6.11 and [AbsAnab] Lemma 1.3.8) | `EtThThm16 η hC1 n`: MR14's class `thetaClassTemp η hC1 n` on `Π^tp_Ÿ ⊆ Π^tp_X` satisfies the class-level rigidity `ThetaAutLift` (weaker than Thm 1.6 (iii): constants `K^×` instead of `O^×_K̈`, which is `O^×` as `K̈ = K(q^{1/2}) = K` because `s² = q` in MR14, the `ℤ`-conjugate as an admissible shift, the cyclotome automorphism only asserted to exist). It also asserts two things beyond the statement: **`Π^tp_Y` is preserved** (beyond 1.6(i); from its proof or Cor 2.18(i)) and **`u` is compatible with the cyclotomic character** (from 1.6(ii) / [AbsAnab] Lemma 1.3.8). **(verify)** Thm 1.6 is for `K` finite over `ℚ_p`, so the debt is possibly false for MR14's more general `k`. It is expected false for an arbitrary system `η`. Consumer: `tempThetaAutLift_of_etThThm16` (`TempThetaAutLift` ⇐ `EtThThm16` + `FISlim`). **Overlap with #13:** Thm 1.6 (iii) is for the curve `X_v` of type `(1, 1)`; the `ThetaAutLift` conjunct of `EtThCor219` is its form on `Π_v = Π^tp_X̲` for the class mod `N` ([EtTh] Cor 2.19 (iii), via Prop 2.4, 2.6). That conjunct should be derived from `EtThThm16` (+ Prop 2.6), not kept as a parallel debt; **not yet done** (WP-B0b step 5, §4) | pre-IUT |
 | 15 | `AbsTopIIICor27` (**new**, WP-A2/WP-L) | [AbsTopIII] Cor 2.7 (Aut-holomorphic linear structure) | on `EllSp` (`PrimeStrip/Arc.lean`), MR10 | pre-IUT |
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
@@ -343,8 +343,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
        `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count. **Not yet done:** the `EtThCor219` class part has **not** been derived from `EtThThm16` (WP-B1 only adds `EtThThm16` and the reduction of `TempThetaAutLift`).
     The comparison in step 1 is the hard part (two presentations of the same curve); about
     1–1.5 k lines.
-  - *Status (2026-12-23, PR #55, branch `wp-b0b-theta-class`, based on `wp-b0-genuine-env`): steps 4 and 5
-    done, steps 1–3 (the class itself) open.*
+  - *Status (2026-12-23, PR #55, branch `wp-b0b-theta-class`): step 4 done; step 5 only partly (the
+    debts #13 are consolidated, but the class part of `EtThCor219` is not derived from `EtThThm16`);
+    steps 1–3 (the class itself) open.*
     - **Step 4 settled (the "(verify)" was negative).** [EtTh] (l.2318–2335, Prop 2.12) takes the
       `Θ`-quotient of the coverings by `Ker(Δ_X ↠ Δ_X^Θ)` of the once-punctured `X = X_v`; the
       theta quotient of `Δ_X̲` itself, used by WP-B0a, is a different object (`X̲_v` has `ℓ` cusps:
@@ -363,7 +364,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `η̈^Θ` mod `N` itself (no `ℓ`-th root, no splitting cocycle `cX`). **Corrected (review of
       b3b1526):** the cyclotome is still `l·Δ_Θ`, not `Δ_Θ`: the ambient group is `Π_v = Π^tp_X̲`,
       and the commutators of `Δ_X̲` seen by MR15's algorithm (`taut`) map into
-      `[Δ_X̲^Θ, Δ_X̲^Θ] = l·Δ_Θ` ([EtTh] Prop 2.12 (i)); the case `l = 1` holds only on `Π_X`. With
+      `[Δ_X̲^Θ, Δ_X̲^Θ] = l·Δ_Θ` ([EtTh] Prop 2.12 (i) for `X̿ ⊆ X̲` gives `⊇`, the Weil pairing gives `⊆`,
+      Rem 2.12.1 explains why it must be `l·Δ_Θ` and not `Δ_Θ`); the case `l = 1` holds only on `Π_X`. With
       `thetaLV = Π_Ÿ ∩ (preimage of Δ_Θ)` (b3b1526) `EtThCor219Cyc`, hence `EtThCor219`, was
       **false** for every `x` (a cusp-inertia generator lies in it, maps to a generator of `Δ_Θ`;
       counterexample `M = envD`, `f = refl`, `t = algSection l`). Now
@@ -373,11 +375,12 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (`rootClass`, `Env/ThetaLTors.lean`) gives a pairing `l·Δ_Θ ⊗ ℤ/N → μ_N` that is `l` times
       an isomorphism (degenerate for `ℓ ∣ N`); this simplifies step 2 (no `l`-th root) but means
       that the environment is that of IUT II Prop 1.1 only up to this model change.
-    - **Step 5 done (consolidation).** The only debt is `EtThCor219` (with the helper
+    - **Step 5, consolidation part done.** The only debt is `EtThCor219` (with the helper
       `EtThCor219Cyc`). `EtThCor218i` (Cor 2.18 (i)) is proved from its class-level conjunct
       (`etThCor218i_of_etThCor219`; true by construction, a projection of the `ThetaAutLift`
       conjunct), `EtThCor218` (Cor 2.18 (iv)) from it and `FISlim`
-      (`etThCor218_of_etThCor219`); their debt lines are deleted. Overlap with #14 recorded in §3.1.
+      (`etThCor218_of_etThCor219`); their debt lines are deleted. Overlap with #14 recorded in §3.1 (row #14):
+      deriving the `ThetaAutLift` conjunct from `EtThThm16` is still open.
     - **Open (steps 1–3).** The class is not constructed. Obstacle: MR14's class lives in
       `Ω = FFClosure (curveE E_q)`, `Π_v` in `Genuine.Ω E_v`, and tempered-fundamental-groups has no
       transport of `temperedPi1` along an isomorphism of `(R, Ω, V)`. Two routes: (a) build that
