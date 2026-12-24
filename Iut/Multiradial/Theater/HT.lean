@@ -74,8 +74,8 @@ categories that induce an isomorphism of the associated `D`-bridges.
   `NFArrow.IsoCompat`, WP-H2c part 2):
   `Isom(†HT, ‡HT) → Isom(†D_>, ‡D_>) × Isom(†D-HT, ‡D-HT)` is bijective, from `ResInputs` (whose
   surjectivity part is `kummerLift`), Corollary 5.3 (iv) for `tempSlotV` (now at `tempFrobVF`;
-  not proved, reduced to inputs that are possibly false, see above), and for the global part the named classical inputs
-  `hEl`, `hS`, `hDGC`, `hj`
+  not proved, reduced to inputs that are possibly false, see above), and for the global part
+  the named classical inputs `hEl`, `hS`, `hDGC`, `hj`
   (`NFGlobal.Iso.toDcirc_bijective`, `Theater/NFBridgeLift.lean`; `CmodSemiAbsConj` is no longer
   an input);
   `HT.isoToD_bijective_phase1`: the same with `ResInputs` from the Phase I assumption
