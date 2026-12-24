@@ -190,6 +190,7 @@ import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.EtThThm16
+import Iut.EtaleTheta.Env.GaussMonoid
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
