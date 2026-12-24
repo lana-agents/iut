@@ -742,6 +742,60 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (IUT II Prop. 2.2(i), Cor. 2.4 via [SemiAnbd] Thm 6.8(iii)); the decomposition group of the
       point of `Ÿ` itself (here: an open subgroup, at a rational point of a finite level; vacuous
       over `K` if `K` lacks the root); the `l`-th root; Cor. 3.5/3.6 (Gaussian monoids).
+  - *Status (WP-B2b, Gaussian monoids, PR #70, branch `wp-b2b-gauss-monoids`, 2026-12-24): partly done.
+    No new debts and no new named hypotheses. Everything is finite-level, uses cocycles, and does not
+    depend on PR #65 (nothing is imported from it).* Three files:
+    - **Generic** (`EtaleTheta/Env/GaussMonoid.lean`). It works over the model theta setting with the
+      theta monoid of WP-B1. Inputs: a label type `J` and sections `s_j` of the augmentation, which
+      stand for the `D_{t,μ−}` of IUT II Cor 2.8. **The sections are inputs.**
+      - Constructions: the value-profile `ξ = (η ∘ s_j)_j` and the Gaussian monoid
+        `Ψ_ξ = Ψ^×_{⟨J⟩} · ξ^ℕ` (`gaussMonoid`, `mem_gaussMonoid_iff`).
+      - Proved: restriction maps `Ψ_env` *onto* `Ψ_ξ` (`map_resProfile_thetaMonoid`). This is only a
+        surjection, not the isomorphism of Cor 3.5 (ii).
+      - Proved: `Ψ_{m·ξ}` does not depend on `ξ`, *given* that the value-profiles agree up to
+        `m`-torsion. The torsion is a hypothesis; this is the shape of "`Ψ_{2l·ξ}` independent of
+        `ξ`".
+      - Proved: conjugating all sections by one geometric `h ∈ Π_Ÿ` leaves `Ψ_ξ` unchanged
+        (`gaussMonoid_conjSecDD`, a cocycle computation).
+      - Proved: restricting to a zero-labelled section recovers the unit part of `Ψ_env` up to
+        torsion (`resAt_thetaMonoid`). The torsion of the zero-labelled value is a hypothesis.
+      - *By construction:* `Ψ_cns_0 ≅ Ψ_cns_{⟨J⟩}` (`cnsDiagEquiv`, the diagonal map). The labelled
+        copies are literally the same monoid here, so this is **not** Cor 3.5 (iii).
+    - **Genuine `envD`** (`MonoTheta/GaussMonoid.lean`). `gaussMonoidV hv N x s` is the image of
+      WP-B1's `Ψ_env(envD hv N x)` under restriction to `s`. So it uses the environment only through
+      its datum (c), and `Π_v` only through WP-B0a's canonical setting.
+      - Proved: `gaussMonoidV_eq` (it equals `Ψ^×_{⟨J⟩} · ξ^ℕ`, with `U` the unit Kummer cocycles of
+        `O^×_{K_v}`), the instances `gaussMonoidV_conjSecDD`, `gaussMonoidV_pow_eq` and
+        `resAt_thetaMonoidV` of the generic results, and the diagonal `Ψ_cns_{⟨J⟩}` of
+        `constKummerV` (by construction).
+      - **The theta class `x` (WP-B0b open) and the evaluation sections `s` are inputs.** So nothing
+        here is about the étale theta function of `X̲_v` or its values `q^{j²}`.
+    - **Mono-analytic, functorial in processions** (`MonoTheta/GaussSS.lean`). IUT II Prop 4.1 (ii),
+      (iv) and Cor 4.5 (ii), (iv) in semi-simplified form:
+      - `Ψ^ss_env(G) = unitsBar G × ℝ_{≥0}` and
+        `Ψ^ss_gau(G) = diag(unitsBar G) × ℝ_{≥0}·(…, j²·log p_G, …)`. Here `unitsBar G = O^×_{k̄}(G)`
+        is reconstructed from `G`, and `p_G = recPrime G` is group-theoretic.
+      - The formal evaluation isomorphism `formalEval` is a **definition**, because the theta side
+        is a formal symbol, as in the paper. It is the identity on units and respects the
+        splittings by `rfl`. Proved: it is bijective and `Aut(G)`-equivariant (equivariance by
+        `rfl`), and it satisfies the "vector of ratios `(…, j², …)`" (`gaussSS_ratio`).
+      - Through WP-A1's contracted products, these are functors of `D^⊢`-prime-strips at `V^non`
+        (`envSSFunctor`, `gaussSSFunctor`) with a natural `formalEvalNat`. Through WP-A3's
+        `capsuleProd` they are functors of processions (`envSSProc`, `gaussSSProc`, natural
+        `formalEvalProc`, bijective at every `P`, in particular at `coricProc D n`; `0 < ℓ*` is proved, `lstar_pos`, from `ℓ ≥ 5`). `1 < recPrime G_v` is proved (`one_lt_recPrime_Gv`).
+      - They depend on a strip only through its `V^non` constituents, read through `P_v ≌ B(G_v)⁰`.
+    - **Not done.**
+      - The limit over `N` and `lim_J`, the `ℕ`-grading, `∞Ψ`, and genuine splittings up to torsion.
+        With `μ = μ_N`, `ξ^N = 1`.
+      - The symmetrizing isomorphisms of Cor 3.5 (i) (they need `Π_C ⊇ Π_X`).
+      - The evaluation sections of `Π_v` and the values `q^{j²}` at `Π_v` (WP-B2a, WP-B0b).
+      - `Ψ_cns(G)` itself (`≅ O^▷`) as a group-theoretic monoid; `R_{≥0}(G)` is *replaced* by `ℝ_{≥0}`.
+      - `V^arc` (Prop 4.3, 4.4).
+      - Cor 3.6 and Prop 4.2, 4.4, Cor 4.6–4.8: the Frobenioid-theoretic monoids, the `Ψ_cns(F) ≅ Ψ_cns(D)`
+        Kummer isomorphisms of Cor 4.6 (iii) / 4.8, and the global realified Frobenioids of
+        Cor 4.5 (v).
+      - The label-`j` assembly over the capsules of a procession. `gaussSSProc` attaches `Ψ^ss_gau`
+        to every strip; that assembly belongs to WP-T/WP-RAW.
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
