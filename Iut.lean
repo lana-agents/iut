@@ -498,6 +498,7 @@ import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcLogShell
+import Iut.Multiradial.PrimeStrip.ArcMonoAn
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
@@ -575,6 +576,7 @@ import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.HT
+import Iut.Multiradial.Theater.HTProc
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
