@@ -222,6 +222,7 @@ import Iut.EtaleTheta.MulByNInversion
 import Iut.EtaleTheta.MulByNTorsion
 import Iut.EtaleTheta.MulByTwoInertia
 import Iut.EtaleTheta.RigidSystems
+import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN

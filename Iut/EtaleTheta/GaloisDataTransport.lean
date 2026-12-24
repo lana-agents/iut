@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.TemperedTransport
 import TemperedFundamentalGroups.Tempered.Kummer
+import Iut.Reconstruction.Cusp.GaloisConj
 
 /-!
 # Transport of the tempered group of Galois data along a field isomorphism (WP-B0c)
@@ -138,5 +139,72 @@ def tempPiEquiv : TempPi D₁ O V₁ hV₁ ≃ₜ* TempPi D₂ O V₂ (comap_V�
       (fun _ => rfl))
 
 end Temp
+
+/-! ### Criteria for the compatibilities -/
+
+section Criteria
+
+variable {k Ω₁ Ω₂ : Type u} [Field k] [Field Ω₁] [Field Ω₂] [Algebra k Ω₁] [Algebra k Ω₂]
+  {t₁ : Ω₁} {t₂ : Ω₂}
+
+/-- `φ(k[t₁]) ⊆ k[t₂]` as soon as `φ(t₁) ∈ k[t₂]`. -/
+lemma map_mem_A₀ (φ : Ω₁ →ₐ[k] Ω₂) (h : φ t₁ ∈ A₀ k t₂) : ∀ x ∈ A₀ k t₁, φ x ∈ A₀ k t₂ :=
+  fun _ hx => (Algebra.adjoin_le (Set.singleton_subset_iff.2 h) :
+    A₀ k t₁ ≤ (A₀ k t₂).comap φ) hx
+
+/-- `φ(k(t₁)) ⊆ k(t₂)` as soon as `φ(t₁) ∈ k(t₂)`. -/
+lemma map_mem_K₀ (φ : Ω₁ →ₐ[k] Ω₂) (h : φ t₁ ∈ K₀ k t₂) : ∀ x ∈ K₀ k t₁, φ x ∈ K₀ k t₂ := by
+  intro x hx
+  have hle : (K₀ k t₁).map φ ≤ K₀ k t₂ := by
+    rw [IntermediateField.adjoin_map, Set.image_singleton, IntermediateField.adjoin_le_iff,
+      Set.singleton_subset_iff]
+    exact h
+  exact hle ⟨x, hx, rfl⟩
+
+lemma mem_range_algebraMap_iff (F : IntermediateField k Ω₁) (x : Ω₁) :
+    x ∈ (algebraMap F Ω₁).range ↔ x ∈ F :=
+  ⟨fun ⟨y, hy⟩ => hy ▸ y.2, fun h => ⟨⟨x, h⟩, rfl⟩⟩
+
+/-- The hypothesis of `galConjMul` for `P_i = k(t_i)`, from the images of `t₁`, `t₂`. -/
+lemma range_iff_of (φ : Ω₁ ≃ₐ[k] Ω₂) (h₁ : φ t₁ ∈ K₀ k t₂) (h₂ : φ.symm t₂ ∈ K₀ k t₁) (x : Ω₁) :
+    x ∈ (algebraMap (K₀ k t₁) Ω₁).range ↔ φ.toRingEquiv x ∈ (algebraMap (K₀ k t₂) Ω₂).range := by
+  rw [mem_range_algebraMap_iff, mem_range_algebraMap_iff]
+  refine ⟨map_mem_K₀ (φ : Ω₁ →ₐ[k] Ω₂) h₁ x, fun h => ?_⟩
+  have := map_mem_K₀ (φ.symm : Ω₂ →ₐ[k] Ω₁) h₂ _ h
+  simpa using this
+
+/-- **The function fields correspond** if the conjugation by `φ` maps `D₁.H_L` onto `D₂.H_L`. -/
+lemma mem_L_iff_of_conj (D₁ : GaloisData k t₁) (D₂ : GaloisData k t₂) (φ : Ω₁ ≃ₐ[k] Ω₂)
+    (hK : ∀ x : Ω₁, x ∈ (algebraMap (K₀ k t₁) Ω₁).range ↔
+      φ.toRingEquiv x ∈ (algebraMap (K₀ k t₂) Ω₂).range)
+    (hH : ∀ σ, σ ∈ D₁.HL ↔ Reconstruction.HemiGenuine.galConjMul φ.toRingEquiv hK σ ∈ D₂.HL) :
+    ∀ x, x ∈ D₁.L ↔ φ x ∈ D₂.L := by
+  intro x
+  change x ∈ IntermediateField.fixedField D₁.HL ↔ φ x ∈ IntermediateField.fixedField D₂.HL
+  simp only [IntermediateField.mem_fixedField_iff]
+  constructor
+  · intro h τ hτ
+    obtain ⟨σ, rfl⟩ := (Reconstruction.HemiGenuine.galConjMul φ.toRingEquiv hK).surjective τ
+    rw [Reconstruction.HemiGenuine.galConjMul_apply]
+    change φ (σ (φ.symm (φ x))) = φ x
+    rw [AlgEquiv.symm_apply_apply, h σ ((hH σ).2 hτ)]
+  · intro h σ hσ
+    have := h _ ((hH σ).1 hσ)
+    rw [Reconstruction.HemiGenuine.galConjMul_apply] at this
+    change φ (σ (φ.symm (φ x))) = φ x at this
+    rw [AlgEquiv.symm_apply_apply] at this
+    exact φ.injective this
+
+/-- `A = H ⧸ H_L` is trivial when `H ≤ H_L`. -/
+lemma subsingleton_A_of_le (D : GaloisData k t₁) (h : D.H ≤ D.HL) : Subsingleton D.A := by
+  refine ⟨fun a b => ?_⟩
+  induction a using QuotientGroup.induction_on with
+  | H x =>
+    induction b using QuotientGroup.induction_on with
+    | H y =>
+      rw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
+      exact h (x⁻¹ * y).2
+
+end Criteria
 
 end Iut.EtaleTheta
