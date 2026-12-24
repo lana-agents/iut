@@ -92,6 +92,11 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
   automorphisms act trivially on `H¹`. What is new is that the leg is no longer chosen: by 3 it is
   the unique leg compatible with Kummer theory.
 
+**Deviations from the paper.** IUT I, Ex 5.1 (v) uses the direct limits `lim→_H H¹(H, −)` over the
+open subgroups `H`, and compatibility at all `O^▷_p`. Here only `H¹(Q, −)` of the group itself is
+used, and only one prime (one valuation `w`). Both are *weaker* hypotheses for the uniqueness
+statement, so the uniqueness proved here implies the paper's uniqueness in this setting.
+
 **What is not done** (no claim is made for these).
 * **The cyclotome is not reconstructed group-theoretically from `Π = π₁(C̲_K)`.** The coefficients
   are still the model `Ẑ(1) = lim μ_n(F̄)`, with `Q` acting through `pr` (at the Phase I instance,
