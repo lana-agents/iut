@@ -48,12 +48,11 @@ This file builds these from initial Θ-data `D` and records them at object level
   corresponds to the functor `F^⊛|D^⊚ ⥤ F^⊛` that defines the restriction.
 * **`NFGlobal D`**: the global part `‡F^⊚ ⇢ ‡F^⊛` of an NF-bridge; `NFGlobal.ofThetaData D`
   consists of the models.
-* **`NFGlobal.Iso`**: isomorphism classes (IUT I, §0) of the Frobenioids `‡F^⊚`, `‡F^⊛`,
-  compatible with the arrows on the base categories (`ArrowCompat`).
+* **`NFArrow.IsoCompat`**, **`NFGlobal.Iso`**: isomorphism classes (IUT I, §0) of the Frobenioids
+  `‡F^⊚`, `‡F^⊛`, compatible with the arrows `⇢` on the base categories **and** on the functors
+  `‡F^⊚ ⥤ ‡F^⊛` (WP-H2c part 2; in WP-H2b only on the base categories).
 * **`NFGlobal.nonempty_iso`**: any two `NFGlobal`s are isomorphic (no hypotheses).
-* **`NFGlobal.Iso.toD_bijective`**: the map from isomorphisms of `NFGlobal`s to compatible pairs
-  of isomorphisms of the base categories `‡D^⊚`, `‡D^⊛` is bijective, from named classical inputs.
-  `Cor53i D` is IUT I, Corollary 5.3 (i) for the models (`AutRigid`, `AutLift` of `fCircFrob D`
+* `Cor53i D` is IUT I, Corollary 5.3 (i) for the models (`AutRigid`, `AutLift` of `fCircFrob D`
   and `fStarFrob D`). **The rigidity half is proved** (WP-H2c: `fStarFrob_autRigid`,
   `fCircFrob_autRigid`, from `PrimeStrip/GalModelRigid.lean`, no named hypotheses). The lifting
   half for `F^⊚` is proved from the named classical inputs of `piCKu_aut_eq_conj`
@@ -67,14 +66,16 @@ This file builds these from initial Θ-data `D` and records them at object level
   `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`, inputs `hEl`, `hS`, `hDGC`, `hj`). Uniqueness, with no
   inputs: rigidity of `mapFunctor` (`conj_of_mapFunctor_iso`, `Theater/MapRigid.lean`) and the
   slimness of `π₁(C_{F_mod})`.
-* **`NFGlobal.Iso.toDcirc_bijective`**: hence `Isom(‡F^⊚ ⇢ ‡F^⊛, ‡F^⊚' ⇢ ‡F^⊛') → Isom(‡D^⊚, ‡D^⊚')`
-  is bijective, from `CmodSemiAbsConj D` and `hEl`, `hS`, `hDGC`, `hj`.
+* The bijectivity statements for `NFGlobal.Iso` (`NFGlobal.Iso.toD_bijective`,
+  `NFGlobal.Iso.toDcirc_bijective`, IUT I, Corollary 5.3 (i) with Example 5.1 (i)) are in
+  `Theater/NFBridgeLift.lean`; they need the lifts of conjugations to the models compatible with
+  the restriction functor, and use `hEl`, `hS`, `hDGC`, `hj` (not `CmodSemiAbsConj`).
 
 ## Deviations and what is not done
 
-* The compatibility of an isomorphism with the arrows `⇢` is required on the base categories
-  only (`ArrowCompat`), not on the functors `‡F^⊚ ⥤ ‡F^⊛`. The Frobenioid-level compatibility is
-  not part of `NFGlobal.Iso`.
+* The two natural isomorphisms of `NFArrow.IsoCompat` (on the base categories and on the
+  Frobenioids) are not required to be compatible with each other through the projections to the
+  base categories.
 * Corollary 5.3 (i) for the models is not proved by IUT I's proof. IUT I proves it from the
   category-theoreticity of the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛` of Example 5.1 (v)
   ([AbsTopIII], Theorem 1.9). That isomorphism is not formalised. The rigidity proof here is a
@@ -243,35 +244,73 @@ def sqOfModel (ι : C₁ ⥤ C₂) (ι' : C₁' ⥤ C₂') (G : M₁ ⥤ M₂) (
     (self := CatCommSq.vComp' (⟨h⟩ : CatCommSq ι e₁.functor e₂.functor G)
       (CatCommSq.vInv ι' e₁' e₂' G ⟨h'⟩))
 
+/-- **A model square conjugated by identifications with the models**: from
+`ι ⋙ e₂ ≅ e₁ ⋙ G`, a square `G ⋙ m₂ ≅ m₁ ⋙ G` of self-equivalences of the models and
+`ι' ⋙ e₂' ≅ e₁' ⋙ G`, the square `ι ⋙ (e₂ m₂ e₂'⁻¹) ≅ (e₁ m₁ e₁'⁻¹) ⋙ ι'`. -/
+def sqConj (ι : C₁ ⥤ C₂) (ι' : C₁' ⥤ C₂') (G : M₁ ⥤ M₂) (e₁ : C₁ ≌ M₁) (e₂ : C₂ ≌ M₂)
+    (e₁' : C₁' ≌ M₁) (e₂' : C₂' ≌ M₂) (m₁ : M₁ ≌ M₁) (m₂ : M₂ ≌ M₂)
+    (h : ι ⋙ e₂.functor ≅ e₁.functor ⋙ G) (t : G ⋙ m₂.functor ≅ m₁.functor ⋙ G)
+    (h' : ι' ⋙ e₂'.functor ≅ e₁'.functor ⋙ G) :
+    ι ⋙ ((e₂.trans m₂).trans e₂'.symm).functor ≅ ((e₁.trans m₁).trans e₁'.symm).functor ⋙ ι' :=
+  (CatCommSq.vComp' (⟨h⟩ : CatCommSq ι e₁.functor e₂.functor G)
+    (CatCommSq.vComp' (⟨t⟩ : CatCommSq G m₁.functor m₂.functor G)
+      (CatCommSq.vInv ι' e₁' e₂' G ⟨h'⟩))).iso
+
 end Compat
+
+/-- **Compatibility of isomorphisms of Frobenioids with two arrows `⇢`** (IUT I, Definition 5.5 (i)
+(c)): some representatives `f : ‡F^⊚ ≅ ‡F^⊚'`, `g : ‡F^⊛ ≅ ‡F^⊛'` of the classes `x`, `y` commute up
+to natural isomorphism with the morphisms `‡D^⊚ → ‡D^⊛` (on the base categories) **and** with the
+functors `‡F^⊚ ⥤ ‡F^⊛` (the isomorphisms `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`, on the Frobenioids). The two natural
+isomorphisms are not required to be related to each other through the projections to the bases. -/
+def NFArrow.IsoCompat {Fc Fc' : FCircCat D} {Fs Fs' : FStarCat D} (a : NFArrow Fc Fs)
+    (b : NFArrow Fc' Fs') (x : FrobCat.IsoClass Fc.X Fc'.X) (y : FrobCat.IsoClass Fs.X Fs'.X) :
+    Prop :=
+  ∃ (f : Fc.X.Iso Fc'.X) (g : Fs.X.Iso Fs'.X), FrobCat.IsoClass.mk f = x ∧
+    FrobCat.IsoClass.mk g = y ∧ Nonempty (a.base ⋙ g.D.functor ≅ f.D.functor ⋙ b.base) ∧
+      Nonempty (a.res ⋙ g.C.functor ≅ f.C.functor ⋙ b.res)
+
+/-- Compatibility on the Frobenioids implies compatibility on the base categories. -/
+lemma NFArrow.IsoCompat.toArrowCompat {Fc Fc' : FCircCat D} {Fs Fs' : FStarCat D}
+    {a : NFArrow Fc Fs} {b : NFArrow Fc' Fs'} {x : FrobCat.IsoClass Fc.X Fc'.X}
+    {y : FrobCat.IsoClass Fs.X Fs'.X} (h : NFArrow.IsoCompat a b x y) :
+    ArrowCompat a.base b.base x.toD y.toD := by
+  obtain ⟨f, g, rfl, rfl, hD, -⟩ := h
+  exact ⟨f.D, g.D, rfl, rfl, hD⟩
 
 /-- **An isomorphism of global parts of NF-bridges** (IUT I, Definition 5.5 (i), with classes of
 IUT I, §0): isomorphism classes `‡F^⊚ ≅ ‡F^⊚'`, `‡F^⊛ ≅ ‡F^⊛'` of Frobenioids, compatible with the
-arrows `⇢` on the base categories (see the module docstring). -/
+arrows `⇢`: on the base categories and on the functors `‡F^⊚ ⥤ ‡F^⊛` (`NFArrow.IsoCompat`). -/
 @[ext]
 structure NFGlobal.Iso (A B : NFGlobal D) where
   /-- `‡F^⊚ ≅ ‡F^⊚'`. -/
   Fcirc : FrobCat.IsoClass A.Fcirc.X B.Fcirc.X
   /-- `‡F^⊛ ≅ ‡F^⊛'`. -/
   Fstar : FrobCat.IsoClass A.Fstar.X B.Fstar.X
-  /-- Compatibility with the arrows `‡D^⊚ → ‡D^⊛`. -/
-  compat : ArrowCompat A.arrow.base B.arrow.base Fcirc.toD Fstar.toD
+  /-- Compatibility with the arrows `⇢`, on the base categories and on the Frobenioids. -/
+  compat : NFArrow.IsoCompat A.arrow B.arrow Fcirc Fstar
+
+/-- The compatibility of an isomorphism of `NFGlobal`s with the morphisms `‡D^⊚ → ‡D^⊛`. -/
+lemma NFGlobal.Iso.compatD {A B : NFGlobal D} (x : A.Iso B) :
+    ArrowCompat A.arrow.base B.arrow.base x.Fcirc.toD x.Fstar.toD :=
+  x.compat.toArrowCompat
 
 /-- **Any two global parts of NF-bridges are isomorphic**: compose the identifications with the
-models given by the defining conditions of the arrows. -/
+models given by the defining conditions of the arrows (both squares, on the bases and on the
+Frobenioids). -/
 theorem NFGlobal.nonempty_iso (A B : NFGlobal D) : Nonempty (A.Iso B) := by
-  obtain ⟨a, b, ⟨h⟩, -⟩ := A.arrow.isArrow
-  obtain ⟨a', b', ⟨h'⟩, -⟩ := B.arrow.isArrow
+  obtain ⟨a, b, ⟨h⟩, ⟨r⟩⟩ := A.arrow.isArrow
+  obtain ⟨a', b', ⟨h'⟩, ⟨r'⟩⟩ := B.arrow.isArrow
   exact ⟨⟨FrobCat.IsoClass.mk (a.trans a'.symm), FrobCat.IsoClass.mk (b.trans b'.symm),
-    ⟨a.D.trans a'.D.symm, b.D.trans b'.D.symm, rfl, rfl,
-      ⟨sqOfModel _ _ _ a.D b.D a'.D b'.D h h'⟩⟩⟩⟩
+    ⟨a.trans a'.symm, b.trans b'.symm, rfl, rfl,
+      ⟨sqOfModel _ _ _ a.D b.D a'.D b'.D h h'⟩, ⟨sqOfModel _ _ _ a.C b.C a'.C b'.C r r'⟩⟩⟩⟩
 
 /-- **The induced isomorphisms of the base categories** `‡D^⊚ ≅ ‡D^⊚'`, `‡D^⊛ ≅ ‡D^⊛'`,
 compatible with the arrows. -/
 def NFGlobal.Iso.toD {A B : NFGlobal D} (x : A.Iso B) :
     {p : CatIsom A.Fcirc.X.D B.Fcirc.X.D × CatIsom A.Fstar.X.D B.Fstar.X.D //
       ArrowCompat A.arrow.base B.arrow.base p.1 p.2} :=
-  ⟨(x.Fcirc.toD, x.Fstar.toD), x.compat⟩
+  ⟨(x.Fcirc.toD, x.Fstar.toD), x.compatD⟩
 
 variable (D) in
 /-- **IUT I, Corollary 5.3 (i) for the models `F^⊚`, `F^⊛`** (the statement). The natural maps
@@ -405,32 +444,6 @@ theorem FrobCat.IsoClass.toD_bijective_of_model {X Y M : FrobCat} (a : X.Iso M) 
   ⟨FrobCat.IsoClass.toD_injective (FrobCat.autRigid_of_iso a hrig),
     FrobCat.IsoClass.toD_surjective (FrobCat.autLift_of_iso a hlift) (a.trans b.symm)⟩
 
-/-- **IUT I, Corollary 5.3 (i), for the global parts of NF-bridges**: the map from isomorphisms
-`(‡F^⊚ ⇢ ‡F^⊛) ≅ (‡F^⊚' ⇢ ‡F^⊛')` to compatible pairs of isomorphisms `‡D^⊚ ≅ ‡D^⊚'`,
-`‡D^⊛ ≅ ‡D^⊛'` is bijective, from Corollary 5.3 (i) for the models (`cor53i_of_cmod`, from the
-named classical inputs `hEl`, `hS`, `hDGC`, `hj`, `CmodSemiAbsConj`). -/
-theorem NFGlobal.Iso.toD_bijective (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
-    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
-    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
-    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (hC : CmodSemiAbsConj D)
-    (A B : NFGlobal D) :
-    Function.Bijective (NFGlobal.Iso.toD : A.Iso B → _) := by
-  have h := cor53i_of_cmod hEl hS hDGC hj hC
-  obtain ⟨a⟩ := A.Fcirc.iso_model
-  obtain ⟨a'⟩ := B.Fcirc.iso_model
-  obtain ⟨b⟩ := A.Fstar.iso_model
-  obtain ⟨b'⟩ := B.Fstar.iso_model
-  have hc := FrobCat.IsoClass.toD_bijective_of_model a a' h.1 h.2.1
-  have hs := FrobCat.IsoClass.toD_bijective_of_model b b' h.2.2.1 h.2.2.2
-  constructor
-  · rintro ⟨x₁, x₂, _⟩ ⟨y₁, y₂, _⟩ hxy
-    simp only [NFGlobal.Iso.toD, Subtype.mk.injEq, Prod.mk.injEq] at hxy
-    exact NFGlobal.Iso.ext (hc.1 hxy.1) (hs.1 hxy.2)
-  · rintro ⟨⟨p₁, p₂⟩, hp⟩
-    obtain ⟨x₁, rfl⟩ := hc.2 p₁
-    obtain ⟨x₂, rfl⟩ := hs.2 p₂
-    exact ⟨⟨x₁, x₂, hp⟩, rfl⟩
-
 /-! ### `‡D^⊛` is determined by `‡D^⊚` (IUT I, Example 5.1 (i)) -/
 
 section Functorial
@@ -552,30 +565,6 @@ theorem NFGlobal.starIso_unique {A B : NFGlobal D} {a : CatIsom A.Fcirc.X.D B.Fc
     (CatIsom.mk b₀.D).symm.trans ((CatIsom.mk e₂').trans (CatIsom.mk b₁.D))
   rw [← CatIsom.trans_assoc, ← CatIsom.trans_assoc]
   exact hmk
-
-/-- **IUT I, Corollary 5.3 (i) with Example 5.1 (i), for the global parts of NF-bridges**: the map
-`Isom((‡F^⊚ ⇢ ‡F^⊛), (‡F^⊚' ⇢ ‡F^⊛')) → Isom(‡D^⊚, ‡D^⊚')` is bijective. Inputs: `CmodSemiAbsConj D`
-(for Corollary 5.3 (i) for the models, `cor53i_of_cmod`) and `hEl`, `hS`, `hDGC`, `hj` (also for
-the extension `exists_starIso`); the uniqueness of the extension (`starIso_unique`) needs none. -/
-theorem NFGlobal.Iso.toDcirc_bijective (hC : CmodSemiAbsConj D)
-    (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
-    (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
-    (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
-    (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) (A B : NFGlobal D) :
-    Function.Bijective (fun x : A.Iso B => x.Fcirc.toD) := by
-  have hb := NFGlobal.Iso.toD_bijective hEl hS hDGC hj hC A B
-  constructor
-  · intro x y hxy
-    refine hb.1 (Subtype.ext (Prod.ext hxy ?_))
-    have hy : ArrowCompat A.arrow.base B.arrow.base x.Fcirc.toD y.Fstar.toD := by
-      have e : x.Fcirc.toD = y.Fcirc.toD := hxy
-      rw [e]
-      exact y.compat
-    exact NFGlobal.starIso_unique x.compat hy
-  · intro a
-    obtain ⟨b, hab⟩ := NFGlobal.exists_starIso hEl hS hDGC hj a
-    obtain ⟨x, hx⟩ := hb.2 ⟨(a, b), hab⟩
-    exact ⟨x, congrArg (fun p => p.1.1) hx⟩
 
 end Functorial
 
