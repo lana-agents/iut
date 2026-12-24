@@ -24,8 +24,8 @@ translation by `s_v` is an automorphism over the identity of `D_v` that moves di
 2. **The genuine field at `v ∈ V^bad`.** Let `Ω ⊇ k(E)` be the algebraically closed field of the Galois
    presentation of `Π_v`, `H = Aut(Ω/F_X)` and `S` the inertia at the places centred on `X̲_v`. Then
    `M_v = Ω^{⟨⟨S⟩⟩}` is the maximal extension of the function field unramified over `X̲_v`. It is the union of
-   the function fields of all finite étale coverings of `X̲_v` over their fields of constants: the constant
-   extensions, the Kummer (radical) coverings ramified at the cusps, and the finite Tate coverings
+   the function fields of all finite étale coverings of `X̲_v` over their fields of constants: the
+   extensions of the constants, the Kummer (radical) coverings ramified at the cusps, and the finite Tate coverings
    `Y_N`, `Ÿ_N`. `Π_v` acts on `M_v` through
    `Π_v ≃ TempPi → π₁^et` (tfg `temperedToEtale`) and `π₁^et ≅ H/⟨⟨S⟩⟩` (pi1 `GaloisData.equivPi1`).
    - **Faithful** iff `temperedToEtale` is injective. This is [SemiAnbd] §6 (l.3436–3442: "we have natural
@@ -37,9 +37,9 @@ translation by `s_v` is an automorphism over the identity of `D_v` that moves di
 4. **AutRigid by Kummer theory** (IUT I Cor 5.3 (iv) proof, l.8872–8877). A generic theorem: for
    `fieldData`, an automorphism over the identity that fixes the divisor monoid also fixes the rational
    functions. The argument:
-   - `θ(y)/y` is a constant;
+   - `θ(y)/y` lies in the constants;
    - the Kummer classes of `θ(f)` and `f` agree, because `θ` is trivial on `μ_N`;
-   - so `θ(f)/f` is an `N`-th power of a constant of the same level, for every `N`, hence `1`.
+   - so `θ(f)/f` is an `N`-th power of an element of the constants of the same level, for every `N`, hence `1`.
 
    The cyclotomic rigidity "`θ` is trivial on `μ_N`" comes from the geometric Kummer coverings: `ζ = τy/y`,
    with `τ` acting trivially on the constants. So `AutRigid` reduces to the divisor part (`FixesDiv`).

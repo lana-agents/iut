@@ -166,8 +166,9 @@ lemma rel_mul (hT : T ∉ V) {u w : L} (hu : u ≠ 0) (hw : w ≠ 0) {n n' : ℕ
   have hT0 : T ≠ 0 := fun e => hT (e ▸ V.zero_mem)
   rw [rel_iff hT0 hu] at h
   rw [rel_iff hT0 hw] at h'
-  rw [rel_iff hT0 (mul_ne_zero hu hw), map_mul, mul_pow, zpow_add₀ ((Valuation.ne_zero_iff _).2 hT0),
-    zpow_mul, zpow_mul, ← h, ← h', zpow_natCast, zpow_natCast, ← pow_mul, ← pow_mul, mul_comm n n']
+  rw [rel_iff hT0 (mul_ne_zero hu hw), map_mul, mul_pow,
+    zpow_add₀ ((Valuation.ne_zero_iff _).2 hT0), zpow_mul, zpow_mul, ← h, ← h', zpow_natCast,
+    zpow_natCast, ← pow_mul, ← pow_mul, mul_comm n n']
 
 /-- **The rational order is additive**, given that both orders exist. -/
 lemma ordT_mul (hT : T ∉ V) {u w : L} (hu : u ≠ 0) (hw : w ≠ 0)

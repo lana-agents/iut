@@ -11,9 +11,11 @@ import Iut.Frobenioid.Tempered.EllB
 [EtTh] = S. Mochizuki, *The étale theta function and its Frobenioid-theoretic manifestations*,
 Publ. RIMS 45 (2009), Definition 3.3 (iii) (`references/etth.txt`, l.3880–3890):
 
-> "Φ₀(Y^log) = lim→ Div₊(Z^log_∞)^{Gal(Z^log_∞/Y^log)}, B₀(Y^log) = lim→ Mero(Z^log_∞)^{Gal(Z^log_∞/Y^log)}
-> — where the inductive limits range over the Δ^fil-closures Z^log_∞ → Y^log of Y^log → X^log; the
-> superscript Galois groups denote the submonoids of elements fixed by the Galois group in question."
+> "Φ₀(Y^log) = lim→ Div₊(Z^log_∞)^{Gal(Z^log_∞/Y^log)},
+> B₀(Y^log) = lim→ Mero(Z^log_∞)^{Gal(Z^log_∞/Y^log)}
+> — where the inductive limits range over the Δ^fil-closures Z^log_∞ → Y^log of Y^log → X^log;
+> the superscript Galois groups denote the submonoids of elements fixed by the Galois group in
+> question."
 
 This file gives the generic shape of such data when all the coverings live in **one field `M`
 with an action of `G`** (the tempered fundamental group): the rational functions of the covering
