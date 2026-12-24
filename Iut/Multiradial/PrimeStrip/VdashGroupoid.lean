@@ -25,43 +25,6 @@ open CategoryTheory NumberField
 
 namespace PrimeStrip
 
-section CatIsomLaws
-
-universe u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
-
-variable {C : Type u₁} [Category.{v₁} C] {E : Type u₂} [Category.{v₂} E]
-  {F : Type u₃} [Category.{v₃} F] {G : Type u₄} [Category.{v₄} G]
-
-theorem CatIsom.refl_trans (a : CatIsom C E) : (CatIsom.refl C).trans a = a := by
-  obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk ((CategoryTheory.Equivalence.refl : C ≌ C).trans e) = CatIsom.mk e
-  exact CatIsom.mk_eq_mk.2 ⟨Functor.leftUnitor e.functor⟩
-
-theorem CatIsom.trans_refl (a : CatIsom C E) : a.trans (CatIsom.refl E) = a := by
-  obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk (e.trans (CategoryTheory.Equivalence.refl : E ≌ E)) = CatIsom.mk e
-  exact CatIsom.mk_eq_mk.2 ⟨Functor.rightUnitor e.functor⟩
-
-theorem CatIsom.trans_assoc (a : CatIsom C E) (b : CatIsom E F) (c : CatIsom F G) :
-    (a.trans b).trans c = a.trans (b.trans c) := by
-  obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  obtain ⟨f, rfl⟩ := CatIsom.mk_surjective b
-  obtain ⟨g, rfl⟩ := CatIsom.mk_surjective c
-  change CatIsom.mk ((e.trans f).trans g) = CatIsom.mk (e.trans (f.trans g))
-  exact CatIsom.mk_eq_mk.2 ⟨Functor.associator e.functor f.functor g.functor⟩
-
-theorem CatIsom.trans_symm (a : CatIsom C E) : a.trans a.symm = CatIsom.refl C := by
-  obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk (e.trans e.symm) = CatIsom.mk (CategoryTheory.Equivalence.refl : C ≌ C)
-  exact CatIsom.mk_eq_mk.2 ⟨e.unitIso.symm⟩
-
-theorem CatIsom.symm_trans (a : CatIsom C E) : a.symm.trans a = CatIsom.refl E := by
-  obtain ⟨e, rfl⟩ := CatIsom.mk_surjective a
-  change CatIsom.mk (e.symm.trans e) = CatIsom.mk (CategoryTheory.Equivalence.refl : E ≌ E)
-  exact CatIsom.mk_eq_mk.2 ⟨e.counitIso⟩
-
-end CatIsomLaws
-
 namespace TMVdash.Iso
 
 variable {X Y Z W : TMVdash}
