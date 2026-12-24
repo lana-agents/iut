@@ -120,6 +120,42 @@ namespace Iut.Multiradial.Global
 
 namespace CycloRigid
 
+/-! ### Number fields: the normalised valuation at a prime -/
+
+section NumberField
+
+open IsDedekindDomain NumberField
+
+variable {K : Type} [Field K] [NumberField K]
+
+/-- **The normalised valuation `w_v : K^× → ℤ` at a prime `v` of `𝓞_K`**, with `w_v(π) = 1` for a
+uniformiser `π`. Mathlib's `v.valuation K` takes the value `exp(-1)` at a uniformiser, and `w_v`
+is the inverse of its value on units. Hence `intUnits (primeVal v)`, the units `a` with
+`w_v(a) ≥ 0`, are the units with `v(a) ≤ 1`: the units of `K` that lie in `O_v`. -/
+def primeVal (v : HeightOneSpectrum (𝓞 K)) : Kˣ →* Multiplicative ℤ :=
+  (WithZero.unitsWithZeroEquiv.toMonoidHom.comp
+    (Units.map (v.valuation K).toMonoidWithZeroHom.toMonoidHom))⁻¹
+
+/-- **A uniformiser has normalised valuation `1`** (`valuation_exists_uniformizer`). -/
+theorem exists_primeVal_eq_one (v : HeightOneSpectrum (𝓞 K)) :
+    ∃ f : Kˣ, primeVal v f = Multiplicative.ofAdd 1 := by
+  obtain ⟨π, hπ⟩ := HeightOneSpectrum.valuation_exists_uniformizer K v
+  have h0 : π ≠ 0 := by
+    rintro rfl
+    simp at hπ
+  refine ⟨Units.mk0 π h0, ?_⟩
+  have e : ((WithZero.unitsWithZeroEquiv
+      (Units.map (v.valuation K).toMonoidWithZeroHom.toMonoidHom (Units.mk0 π h0)) :
+        Multiplicative ℤ) : ℤᵐ⁰) = ((Multiplicative.ofAdd (-1 : ℤ) : Multiplicative ℤ) : ℤᵐ⁰) := by
+    rw [WithZero.coe_unitsWithZeroEquiv_eq_units_val]
+    exact hπ
+  have e2 := WithZero.coe_injective e
+  simp only [primeVal, MonoidHom.inv_apply, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
+  rw [e2]
+  rfl
+
+end NumberField
+
 /-! ### Endomorphisms of `Ẑ(1)` act on `μ_n` as powers -/
 
 section Levels
@@ -577,6 +613,14 @@ theorem legMap_eq_of_isKummerCompatible (hopen : IsOpen (pr.range : Set (Ω ≃�
     (hψ : IsKummerCompatible hpr w ψ) (x : HQ pr) : legMap ψ x = x := by
   obtain rfl := legs_unique hpr w hopen hw hψ (smulLeg_isKummerCompatible hpr w γ)
   rw [legMap_smulLeg, ContH1.conjSMul_eq]
+
+/-- **Number fields: at most one Kummer-compatible leg, for the valuation at any prime `v`**
+(`legs_unique` with `w = primeVal v`, `exists_primeVal_eq_one`). -/
+theorem legs_unique_numberField [NumberField K] (hopen : IsOpen (pr.range : Set (Ω ≃ₐ[K] Ω)))
+    (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) {τ : Q ≃ₜ* Q}
+    {ψ₁ ψ₂ : Leg pr τ} (h₁ : IsKummerCompatible hpr (primeVal v) ψ₁)
+    (h₂ : IsKummerCompatible hpr (primeVal v) ψ₂) : ψ₁ = ψ₂ :=
+  legs_unique hpr _ hopen (exists_primeVal_eq_one v) h₁ h₂
 
 end Abstract
 
