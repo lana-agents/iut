@@ -69,8 +69,9 @@ categories that induce an isomorphism of the associated `D`-bridges.
   isomorphisms compatible with `⇢` on the base categories only, not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`):
   `Isom(†HT, ‡HT) → Isom(†D_>, ‡D_>) × Isom(†D-HT, ‡D-HT)` is bijective, from `ResInputs` (whose
   surjectivity part is `kummerLift`), Corollary 5.3 (iv) for `tempSlotV`, and for the global part
-  `Cor53i` (Corollary 5.3 (i) for the models, named IUT-internal debt) with `hEl`, `hS`, `hDGC`,
-  `hj` (Example 5.1 (i), `NFGlobal.Iso.toDcirc_bijective`);
+  the named classical inputs `CmodSemiAbsConj` (for the `F^⊛`-lifting part of Corollary 5.3 (i)
+  for the models; Corollary 5.3 (i) for the models is proved in WP-H2c, `cor53i_of_cmod`), `hEl`,
+  `hS`, `hDGC`, `hj` (also Example 5.1 (i), `NFGlobal.Iso.toDcirc_bijective`);
   `HT.isoToD_bijective_phase1`: the same with `ResInputs` from the Phase I assumption
   `AbsTopIIICor110h` (`resInputs_phase1_all`; at `V^bad` it still needs `TauLift`, IUT I,
   Example 3.2 (vi)(f), recorded as an input) and Corollary 5.3 (iv) reduced by `cor53iv_tempSlotV`;
@@ -80,8 +81,8 @@ categories that induce an isomorphism of the associated `D`-bridges.
 
 * The lift `ψ^NF : †F_J → †F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)): its target is
   defined through the localisations `†F^⊚|δ` (Example 5.4 (iv)), which are not formalised.
-  Corollary 5.3 (i) for the models (`Cor53i`) is an input, not proved. The compatibility of
-  isomorphisms with `⇢` is required on the base categories only (`Theater/NFBridge.lean`).
+  The compatibility of isomorphisms with `⇢` is required on the base categories only
+  (`Theater/NFBridge.lean`).
 * The `Θ`-bridge `†F_J → †HT^Θ` and the `Θ^±`-bridge `†F_T → †F_≻` (Definitions 5.5 (ii),
   6.11 (i)), and the gluings of Corollaries 5.6 (iii), 6.12 (ii) and Proposition 6.7: they need the
   corresponding `D`-bridges, which `DHT` does not have yet (WP-H1 remainder). So `theta` and the
@@ -331,16 +332,16 @@ def Iso.toD {A B : HT D} (x : A.Iso h B) : A.theta.toD.IsoClass B.theta.toD × D
 
 /-- **IUT I, Corollary 5.6 (i) and Corollary 6.12 (i)** for object-level `Θ^{±ell}NF`-Hodge
 theaters (without `ψ^NF` and without the `Θ`- and `Θ^±`-bridges, see the module docstring; the
-isomorphisms are compatible with `⇢` on the base categories only, not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`,
-which is WP-H2c): the
+isomorphisms are compatible with `⇢` on the base categories only, not with
+`‡F^⊚ ≅ ‡F^⊛|‡D^⊚`): the
 map from isomorphisms of `HT`s to isomorphisms of the associated `D`-prime-strip `†D_>` and of the
 associated `D-Θ^{±ell}NF`-Hodge theaters is bijective. Inputs: `ResInputs` at `V^non` (`h`; they
 give Corollary 5.3 (ii), whose surjectivity is `kummerLift`), Corollary 5.3 (iv) for the
 genuine tempered slot (`hT`), and for the global part `†F^⊚ ⇢ †F^⊛` of the NF-bridge
-Corollary 5.3 (i) for the models (`hC`, named IUT-internal debt) and the inputs `hEl`, `hS`,
-`hDGC`, `hj` of Example 5.1 (i) (`NFGlobal.Iso.toDcirc_bijective`). -/
+the named classical inputs `hC` (`CmodSemiAbsConj`, for Corollary 5.3 (i) for the models),
+`hEl`, `hS`, `hDGC`, `hj` (`NFGlobal.Iso.toDcirc_bijective`). -/
 theorem isoToD_bijective (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor53iv)
-    (hC : Cor53i D) (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hC : CmodSemiAbsConj D) (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F))
@@ -380,7 +381,7 @@ theorem isoToD_bijective (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D)
 `isoToD_bijective`): lift an isomorphism of the associated `D`-data (`DStrip.nonempty_iso`,
 `DHT.nonempty_iso`) along `isoToD_bijective`. -/
 theorem nonempty_iso (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor53iv)
-    (hC : Cor53i D) (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hC : CmodSemiAbsConj D) (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F))
@@ -395,14 +396,15 @@ theorem nonempty_iso (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor
 Phase I assumption `AbsTopIIICor110h` and [AbsAnab] Lemma 1.3.8 (`resInputs_phase1_all`; at
 `V^bad` the tempered inputs and `TauLift`, IUT I, Example 3.2 (vi)(f), still an input),
 Corollary 5.3 (iv) for `tempFrobV` from its rigidity and `TempAutLift` (`cor53iv_tempSlotV`), and
-the inputs of the global part of the NF-bridge (`Cor53i`, IUT-internal; `hEl`, `hS`, `hDGC`,
-`hj`). -/
+the named classical inputs of the global part of the NF-bridge (`CmodSemiAbsConj`, `hEl`, `hS`,
+`hDGC`, `hj`). -/
 theorem isoToD_bijective_phase1 (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (hΔ : ∀ v : Vnon D, DeltaCharacteristicEt D v)
     (hbad : ∀ v : Vnon D, v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧
       PivGalSurj D v ∧ TauLift D v)
     (hrig : ∀ (v : Vnon D) (hv : v ∈ D.VBad), (tempFrob (tempDataV D) v hv).AutRigid)
-    (hlift : ∀ (v : Vnon D) (hv : v ∈ D.VBad), TempAutLift (tempDataV D) v hv) (hC : Cor53i D)
+    (hlift : ∀ (v : Vnon D) (hv : v ∈ D.VBad), TempAutLift (tempDataV D) v hv)
+    (hC : CmodSemiAbsConj D)
     (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
