@@ -1,9 +1,3 @@
-/-
-Copyright (c) 2026 LANA Project. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: LANA Project
--/
-
 import Iut.Abc.Classical
 import Iut.Abc.Counting.Basic
 import Iut.Abc.Counting.E1
@@ -594,6 +588,7 @@ import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.OuterHom
+import Iut.Multiradial.Theater.PlusAut
 import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
