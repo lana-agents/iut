@@ -89,7 +89,7 @@ def thetaPilotSIso (C : NNRealˣ) : (thetaPilotData D C).SIso (qPilotData D) whe
   glob := FRlfGlobalIso.refl _
   strip := ⟨fun v => gaussCompIso D v, fun _ => GMObj.Iso.refl _⟩
   scale := C
-  rhoNon v x := blackMap_apply_symm (gaussCompIso D v) _
+  rhoNon v x := blackMap_apply_symm (gaussCompIso D v) (rhoBlackNon D v (phiScale _ C x))
   rhoArc w x := blackArcMap_refl _ _
 
 /-- **The `Θ^{×μ}_gau`-link** (IUT II, Cor. 4.10 (iii)): the full poly-isomorphism
@@ -112,18 +112,31 @@ lemma exists_vnon : Nonempty (Vnon D) :=
 
 variable {D}
 
+/-- The `V^non`-part of an element of the link at `v`, with its concrete type. -/
+def gNon {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData D)) (v : Vnon D) :
+    (gaussComp D v).Iso (fBlackModel D v) :=
+  L.strip.1 v
+
+/-- Every isomorphism of the Θ-pilot constituent with the model undoes `gaussCompIso⁻¹` on
+`(O^▶)^rlf` (rigidity, `blackMap_auto`). -/
+lemma blackMap_gaussCompIso_symm (v : Vnon D) (e : (gaussComp D v).Iso (fBlackModel D v))
+    (y : BlackRlf (fBlackModel D v)) : blackMap e (blackMap (gaussCompIso D v).symm y) = y := by
+  rw [← blackMap_trans]
+  exact blackMap_auto v _ y
+
+/-- The `ρ`-compatibility of an element of the link at `v ∈ V^non`, after rigidity. -/
+lemma gNon_rho {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData D)) (v : Vnon D) (x) :
+    rhoBlackNon D v (phiScale _ C x) = rhoBlackNon D v (phiScale _ L.scale x) :=
+  (blackMap_gaussCompIso_symm v (gNon L v) _).symm.trans (L.rhoNon v x)
+
 /-- **Every element of the link has scale `C`.** -/
 theorem scale_eq {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData D)) :
     L.scale = C := by
   obtain ⟨v⟩ := exists_vnon D
-  let x : phiAt (Sum.inl v : GlobalRealified.Place (Kmod D)) := (phiAtEquiv _).symm 1
-  have h := L.rhoNon v x
-  rw [thetaPilotData_rhoNon] at h
-  change blackMap (L.strip.1 v) (blackMap (gaussCompIso D v).symm _) = _ at h
-  rw [← blackMap_trans, blackMap_auto] at h
-  have h2 := congrArg (phiAtEquiv _) ((rhoBlackNon D v).injective h)
-  rw [phiAtEquiv_phiScale, phiAtEquiv_phiScale] at h2
-  simp only [x, AddEquiv.apply_symm_apply, mul_one] at h2
+  have h2 := congrArg (phiAtEquiv _)
+    ((rhoBlackNon D v).injective (gNon_rho L v ((phiAtEquiv _).symm 1)))
+  rw [phiAtEquiv_phiScale, phiAtEquiv_phiScale, AddEquiv.apply_symm_apply, mul_one,
+    mul_one] at h2
   exact Units.ext h2.symm
 
 /-- **The data for two normalisations are isomorphic** (IUT II, Cor. 4.10 (v): the normalisation
@@ -156,10 +169,13 @@ def qPilot (v : Vnon D) : phiAt (Sum.inl v : GlobalRealified.Place (Kmod D)) :=
 the class of `(τ_v^{j²})_j` to the class of `τ_v`. -/
 theorem assocAdd_thetaGen (v : Vnon D) (e : (gaussComp D v).Iso (fBlackModel D v)) :
     assocAdd e.M.toMonoidHom (thetaGen v) = qGen v := by
-  change Additive.ofMul (assocMap e.M.toMonoidHom (Associates.mk (gaussGenV D v, 1))) = _
-  rw [assocMap_prod_eq (A := GaussBlackV D v) (U := OxMuBar (pv D v))
-    (gaussBlackVNat D v).symm (blackNat v) e.M]
-  simp [gaussGenV, blackNat, qGen, qGenV]
+  have h := assocMap_prod_eq (A := GaussBlackV D v) (U := OxMuBar (pv D v))
+    (A' := OBlackV D v) (U' := OxMuBar (pv D v))
+    (gaussBlackVNat D v).symm (blackNat v) e.M (gaussGenV D v) 1
+  have hg : (blackNat v).symm ((gaussBlackVNat D v).symm (gaussGenV D v)) = qGenV D v := by
+    simp [gaussGenV, blackNat, qGenV]
+  rw [hg] at h
+  exact congrArg Additive.ofMul h
 
 /-- **The link maps the Θ-pilot to the `q`-pilot** (IUT III, Def. 3.8 (i), Remark 3.8.1), after
 the scale of the global part: `c · Θ-pilot_v = q-pilot_v` for every element. -/
@@ -168,21 +184,21 @@ theorem map_thetaPilot {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData
   have h := L.rhoNon v (thetaPilot D C v)
   have h1 : (thetaPilotData D C).rhoNon v (thetaPilot D C v) = thetaGen v ⊗ₜ 1 :=
     AddEquiv.apply_symm_apply _ _
-  rw [h1] at h
-  have h2 : blackMap (L.strip.1 v) (thetaGen v ⊗ₜ[ℕ] (1 : NNReal)) = qGen v ⊗ₜ 1 := by
+  have h2 : blackMap (gNon L v) (thetaGen v ⊗ₜ[ℕ] (1 : NNReal)) = qGen v ⊗ₜ 1 := by
     change rlfMap _ _ = _
     rw [rlfMap_tmul]
-    exact congrArg (· ⊗ₜ[ℕ] (1 : NNReal)) (assocAdd_thetaGen v (L.strip.1 v))
-  rw [h2] at h
-  apply ((qPilotData D).rhoNon v).injective
-  rw [← h]
-  exact (AddEquiv.apply_symm_apply _ _).symm
+    exact congrArg (· ⊗ₜ[ℕ] (1 : NNReal)) (assocAdd_thetaGen v (gNon L v))
+  have h3 : (qPilotData D).rhoNon v (phiScale _ L.scale (thetaPilot D C v)) =
+      (qPilotData D).rhoNon v (qPilot D v) :=
+    (h.symm.trans ((congrArg (blackMap (gNon L v)) h1).trans h2)).trans
+      (AddEquiv.apply_symm_apply _ _).symm
+  exact ((qPilotData D).rhoNon v).injective h3
 
 /-- **The Θ-pilot in terms of the `q`-pilot**: `C · Θ-pilot_v = q-pilot_v` (from `scale_eq`). -/
 theorem phiScale_thetaPilot (C : NNRealˣ) (v : Vnon D) :
     phiScale _ C (thetaPilot D C v) = qPilot D v := by
   have := map_thetaPilot (thetaPilotSIso D C) v
-  rwa [show (thetaPilotSIso D C).scale = C from rfl] at this
+  rwa [scale_eq] at this
 
 /-! ### Labels (IUT II, Remark 4.10.3 (iii)) -/
 
@@ -225,9 +241,9 @@ theorem label_compat_iff {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotDa
     (v : Vnon D) (j : Lab D) :
     (∃ a : OBlackV D v, (a : UnitsModMu (pv D v) (2 * D.ℓ)) =
         ((gaussGenV D v : GaussBlackV D v) : Lab D → UnitsModMu (pv D v) (2 * D.ℓ)) j ∧
-      assocAdd (L.strip.1 v).M.toMonoidHom (thetaGen v) =
+      assocAdd (gNon L v).M.toMonoidHom (thetaGen v) =
         Additive.ofMul (Associates.mk (a, (1 : OxMuBar (pv D v))))) ↔ j = labOne D := by
-  rw [assocAdd_thetaGen v (L.strip.1 v), ← label_gen_eq_iff v j]
+  rw [assocAdd_thetaGen v (gNon L v), ← label_gen_eq_iff v j]
   constructor
   · rintro ⟨a, ha, hmk⟩
     have h1 := congrArg (fun x => assocProdEquiv (OBlackV D v) (OxMuBar (pv D v))
@@ -243,30 +259,30 @@ theorem label_compat_iff {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotDa
 the `F^{⊢×μ}`-constituent `G_v ↷ O^{×μ}` (`unitPart`). -/
 def unitIso {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData D)) (v : Vnon D) :
     (fmuModel D v).Iso (fmuModel D v) :=
-  ⟨(L.strip.1 v).G, unitPart (A := GaussBlackV D v) (A' := OBlackV D v) (L.strip.1 v).M,
-    fun g u => by
-      change ((L.strip.1 v).M (g • ((1 : GaussBlackV D v), u))).2 = _
-      rw [(L.strip.1 v).equivariant]
-      rfl⟩
+  ⟨(gNon L v).G, unitPart (A := GaussBlackV D v) (U := OxMuBar (pv D v)) (A' := OBlackV D v)
+    (U' := OxMuBar (pv D v)) (gNon L v).M,
+    fun g u => congrArg Prod.snd ((gNon L v).equivariant g ((1 : GaussBlackV D v), u))⟩
 
 /-- **The `D`-link of an element at `v ∈ V^non`**: its `G_v`-part. -/
 def dLink {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData D)) (v : Vnon D) :
     Gv D v ≃ₜ* Gv D v :=
-  (L.strip.1 v).G
+  (gNon L v).G
+
+variable (D) in
+/-- The isomorphism of the Θ-pilot constituent with the model with prescribed unit portion. -/
+def ofUnitsNon (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) (v : Vnon D) :
+    (gaussComp D v).Iso (fBlackModel D v) :=
+  ⟨(μ v).G, MulEquiv.prodCongr (gaussToBlack D v) (μ v).M,
+    fun g m => Prod.ext rfl ((μ v).equivariant g m.2)⟩
 
 variable (D) in
 /-- The element of the link with prescribed unit portions `μ` (and identity at `V^arc`). -/
 def ofUnits (C : NNRealˣ) (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) :
     (thetaPilotData D C).SIso (qPilotData D) where
   glob := FRlfGlobalIso.refl _
-  strip := ⟨fun v => ⟨(μ v).G, MulEquiv.prodCongr (gaussToBlack D v) (μ v).M,
-      fun g m => Prod.ext rfl ((μ v).equivariant g m.2)⟩, fun _ => GMObj.Iso.refl _⟩
+  strip := ⟨fun v => ofUnitsNon D μ v, fun _ => GMObj.Iso.refl _⟩
   scale := C
-  rhoNon v x := by
-    rw [thetaPilotData_rhoNon]
-    change blackMap _ (blackMap (gaussCompIso D v).symm _) = _
-    rw [← blackMap_trans, blackMap_auto]
-    rfl
+  rhoNon v x := blackMap_gaussCompIso_symm v (ofUnitsNon D μ v) (rhoBlackNon D v (phiScale _ C x))
   rhoArc w x := blackArcMap_refl _ _
 
 /-- **IUT II, Cor. 4.10 (iv) at `V^non`**: the unit portions of the elements of the link are
