@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.PivTate
+import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.TateFrobK
 import Iut.Frobenioid.Tempered.KbarCompletion
 
@@ -74,6 +75,17 @@ lemma galDeckOfChar_right {s : Kˣ} (hs : (s : K) ^ 2 = t.q)
     (ψ : G →* Multiplicative ℤ × Multiplicative (ZMod 2)) (σ : G →* IsoAut t)
     (hσ : ∀ g, ((σ g : IsoAut t) : RingAut K) s = s) (g : G) :
     (galDeckOfChar hs ψ σ hσ g).right = σ g := rfl
+
+/-- **`g` fixes a cusp of `Ÿ_∞` under `galDeckOfChar` iff its deck part `(−1)^ε s^{−χ}` is
+trivial** (`galDeck_smul_inr_eq_iff`; independent of the cusp). The analogue at `Π_v` of
+`cuspDecompFix_tateGalDeck_iff`: a cusp decomposition group fixes its analytic cusp iff it lies
+in the kernel of `tateDeckOfChar ∘ ψ`. -/
+lemma galDeckOfChar_smul_inr_eq_iff {s : Kˣ} (hs : (s : K) ^ 2 = t.q)
+    (ψ : G →* Multiplicative ℤ × Multiplicative (ZMod 2)) (σ : G →* IsoAut t)
+    (hσ : ∀ g, ((σ g : IsoAut t) : RingAut K) s = s) (g : G) (β : Cusp t) :
+    galDeckOfChar hs ψ σ hσ g • (Sum.inr β : EllPrime t) = Sum.inr β ↔
+      tateDeckOfChar hs (ψ g) = 1 :=
+  galDeck_smul_inr_eq_iff hs _ (hσ g) β
 
 variable {k : Type u} [NontriviallyNormedField k] [NormedAlgebra k K]
 
@@ -177,6 +189,23 @@ abbrev tempFrobV : TemperedFrobenioidData (Piv D v).carrier :=
 theorem tempFrobV_isFrobenioid :
     IsFrobenioid (Model.toElem (tempFrobV hv).Φ₀ (tempFrobV hv).B₀ (tempFrobV hv).div₀) :=
   tempFrobVK_isFrobenioid hv _ _
+
+/-! ### `ActCompat` at the genuine `Π_v` -/
+
+/-- **`ActCompat` at the genuine `Π_v`** (`v ∈ V^bad`, over `𝕂_v`): the action of `Π_v` on
+`Mero 𝕂_v` through `galDeckV` and its action on the elliptic prime set `ℤ ⊕ Cusps` are compatible
+(log-meromorphic radicals go to log-meromorphic radicals, `div(g • y) = div(y) ∘ g⁻¹`).
+
+This is a *specialisation*, nothing new is proved: `actCompat_galDeck` (`EllGal.lean`) is a
+theorem for every `γ : G →* GalDeck t`, here `γ = galDeckV`; `radDataL` already applies it inside
+`tempFrobV`. It depends on `Π_v` only through the homomorphism `galDeckV` (the characters `ψ_v`
+and the Galois part `sigmaV`). -/
+theorem actCompat_tempFrobV :
+    ActCompat (tateParamK hv (CKv D v)) (svK hv (CKv D v))
+      ((galDeckPerm _).comp
+        (galDeckV hv (denseRange_kbarToCompl (Kv D v) (Genuine.Ω (Xv D v).E))))
+      (GalDeckMero (galDeckV hv (denseRange_kbarToCompl (Kv D v) (Genuine.Ω (Xv D v).E)))) :=
+  actCompat_galDeck _ (valueGroupRat_CKv hv) (svK_sq hv (CKv D v))
 
 end
 

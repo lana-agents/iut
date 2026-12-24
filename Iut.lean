@@ -189,6 +189,7 @@ import Iut.EtaleTheta.Env.CuspBasePoint
 import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
+import Iut.EtaleTheta.Env.EtThThm16
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -203,6 +204,7 @@ import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
 import Iut.EtaleTheta.Env.ThetaLTors
+import Iut.EtaleTheta.Env.ThetaMonoid
 import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.EtaleTheta.Env.ThetaTower
 import Iut.EtaleTheta.Env.Tower
@@ -351,6 +353,7 @@ import Iut.Frobenioid.Tempered.EllGal
 import Iut.Frobenioid.Tempered.EllRad
 import Iut.Frobenioid.Tempered.EllTate
 import Iut.Frobenioid.Tempered.EllTateAn
+import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.EllTheta
 import Iut.Frobenioid.Tempered.EnvChoice
 import Iut.Frobenioid.Tempered.EnvTransport
@@ -486,6 +489,7 @@ import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcLogShell
@@ -541,6 +545,7 @@ import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.Rebase
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
+import Iut.Multiradial.PrimeStrip.TempDeckAut
 import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
