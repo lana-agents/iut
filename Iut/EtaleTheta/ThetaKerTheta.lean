@@ -500,6 +500,179 @@ theorem deltaAut_fix_hemiL {σ : Ω ≃ₐ[K₀ K τ] Ω}
 set_option maxHeartbeats 2000000 in
 -- destructuring `exists_etaleThetaSystem` (concrete Tate-curve levels) is slow to unify
 include h2 in
+/-- **The tempered étale theta class at Tate points** ([EtTh] Prop. 1.4(iii), ET l.1334–1347,
+tempered form, under C1): for the system of `exists_thetaClassTemp`, every Tate point `u`
+(`u` off the `q`-orbits of the cusps, `ψ_{4N}(u) ≠ 0`, `N = N_j = 2(j+1)`) has a `K`-rational
+point `x` of `Ÿ'_N` over it (residues of the functions on `L_{2N}` are their values at `u`); for
+every base point `V ≤ x.A` over `O` (such `V` exist) and every `n ∣ N`, every representative `c`
+of `classAt η j n` (`= thetaClassTemp η n` by `ThetaClassCompatible`) is, on the decomposition
+group `{σ ∈ D_V | σ fixes L 0, L j}` of the point, the Kummer cocycle `σ ↦ σβ/β` of an `n`-th
+root `β` of `Θ̈(u^N)`, up to a coboundary (`ClassAtPoint`). -/
+theorem exists_thetaClassTemp_points :
+    ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
+      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
+      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
+      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
+      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+      (hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+        LevelsDominated V hV (tateDataX O hO hs h12) hL),
+      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
+      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
+          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
+      ∀ (j : ℕ) (u : Kˣ) (hu : OffOrbit t u)
+        (hψ : evalTate t h12 hu (psiN t.tateCurve (2 * (2 * (j + 1)))) ≠ 0),
+        etaleTheta t (u ^ (2 * (j + 1))) ≠ 0 ∧
+        ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+          (hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
+            mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A),
+          (∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
+            algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1))) hu hψ b)) ∧
+          (∃ V : ValuationSubring Ω, V ≤ x.A ∧ V.comap (algebraMap K Ω) = O) ∧
+          ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O), V ≤ x.A →
+          ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+            ClassAtPoint V hV (tateDataX O hO hs h12) hL η (hC1 V hV) j n
+              (etaleTheta t (u ^ (2 * (j + 1)))) := by
+  obtain ⟨L, hL, h₁, η, het, -, hval, -, htr, -, -, -, hsup, -⟩ :=
+    exists_etaleThetaSystem h2 h12 hs
+  haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
+  haveI het' : ∀ j, Algebra.Etale (DX t).R
+      (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R := fun j =>
+    etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
+  have hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+      LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
+  refine ⟨L, hL, hX, het', η, hC1, htr, fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr,
+    fun j u hu hψ => ?_⟩
+  obtain ⟨hU, x, hmem, hηA, hresb, hres⟩ := hval j u hu hψ
+  refine ⟨hU, x, hmem, hresb, exists_le_comap_eq x.A x.hk O,
+    fun V hV hVA n _ hn c hc => ?_⟩
+  obtain ⟨d, hd⟩ := hn
+  have hN : 0 < 2 * (j + 1) := by omega
+  have hg := etaleTheta_tatePow_ne_zero t (2 * (j + 1)) hN hU
+  have hf : thetaLevel t (2 * (j + 1)) hN (u ^ (2 * (j + 1))) = etaleTheta t (u ^ (2 * (j + 1))) *
+      ((etaleTheta (tatePow t (2 * (j + 1)) hN) (u ^ (2 * (j + 1))) ^ d)⁻¹) ^ n := by
+    unfold thetaLevel
+    rw [inv_pow, ← pow_mul, mul_comm d n, ← hd, div_eq_mul_inv]
+  exact classAt_place_mul η (hC1 V hV) j n c hc x.A hVA x.hk x.isIntegral _ _ hU
+    (inv_ne_zero (pow_ne_zero _ hg)) hηA (by rw [hres, hf]; rfl)
+
+set_option maxHeartbeats 2000000 in
+-- destructuring `exists_etaleThetaSystem` (concrete Tate-curve levels) is slow to unify
+include h2 in
+/-- **The tempered étale theta class at the cusp** ([EtTh] Prop. 1.4(i), ET l.1322–1323, and
+ET l.2272–2282, tempered form, under C1): for the system of `exists_thetaClassTemp`, at every
+place `W ⊇ K` of `Ω` with `τ ∉ W` (a place over the cusp of `X = E_q ∖ {O}`) there are base
+points `V ≤ W` over `O`, and for each of them, under C1 and for every `n ∣ N_j`, the class
+`classAt η j n` (`= thetaClassTemp η n` by `ThetaClassCompatible`) on the inertia elements of
+`W` in `Π^tp_Ÿ` is the Kummer character of a uniformiser of `W` (`ClassAtCusp`). Also: the
+level `L 0` lies in the source `L_2` of `[2]` (used for `InertiaFixesLevel`, `ThetaProp13.lean`). -/
+theorem exists_thetaClassTemp_cusps :
+    ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
+      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
+      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
+      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
+      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+      (hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+        LevelsDominated V hV (tateDataX O hO hs h12) hL),
+      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
+      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
+          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
+      (∀ (W : ValuationSubring Ω) (hk : ∀ c : K, algebraMap K Ω c ∈ W), τ ∉ W →
+        (∃ V : ValuationSubring Ω, V ≤ W ∧ V.comap (algebraMap K Ω) = O) ∧
+        ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (hVW : V ≤ W)
+          (j n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+          ClassAtCusp V hV (tateDataX O hO hs h12) hL η (hC1 V hV) j n hk hVW) ∧
+      L 0 ≤ mulByNField t.tateCurve 2 := by
+  obtain ⟨L, hL, h₁, η, het, -, -, -, htr, hcusp, -, hL02, hsup, -⟩ :=
+    exists_etaleThetaSystem h2 h12 hs
+  haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
+  haveI het' : ∀ j, Algebra.Etale (DX t).R
+      (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R := fun j =>
+    etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
+  have hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+      LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
+  refine ⟨L, hL, hX, het', η, hC1, htr,
+    fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr,
+    fun W hk hτ => ⟨exists_le_comap_eq W hk O, fun V hV hVW j n _ hn => ?_⟩, hL02⟩
+  exact classAt_cuspTame η (hC1 V hV) j n hk hVW (hcusp j W hk hτ n hn)
+
+set_option maxHeartbeats 2000000 in
+-- destructuring `exists_thetaClassTemp_cusps` (concrete Tate-curve levels) is slow to unify
+include h2 in
+/-- **[EtTh] Prop. 1.3 on `Δ_Θ`** (tempered form, ET l.1137–1270 with ET l.2272–2274), under the
+debt `CuspInertiaWeil` (G5c + G5d, owner PI1TOP/MR13) for `X = E_q ∖ {O}` and C1 (the former
+debt `InertiaFixesLevel (L 0)` is now part of the conclusion, `hL0`): there is an isomorphism
+`e : Δ_Θ ≃* Ẑ(1)` (`Δ_Θ ⊆ Δ_X^Θ`) such that,
+for the system of `exists_thetaClassTemp`, at every place `W ⊇ K` of `Ω` over the cusp
+(`τ ∉ W`):
+* the cusp inertia `I_W ∩ H_X` maps onto `Δ_Θ` (`I_x ↠ Δ_Θ`);
+* for every base point `V ≤ W` over `O` (such `V` exist), under C1, every
+  `σ ∈ I_W` maps into `Δ_Θ`, and **the étale theta class `thetaClassTemp η n` at the image of `σ`
+  in `Π^tp_Ÿ` is the `n`-th component of `e(σ̄)`** for every `n ≥ 1`: the restriction of the theta
+  class to `Δ_Θ` (realised by `I_x ⊆ Π^tp_Ÿ`) is the natural isomorphism `Δ_Θ ⊗ ℤ/n ≅ μ_n`;
+  in particular it maps the cusp inertia onto `μ_n` (`classAt_cusp_surjective`). -/
+theorem exists_thetaClassTemp_deltaTheta
+    (hG5 : CuspInertiaWeil (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+      (hemiL_open t))) :
+    ∃ (e : thetaSubD (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+        (hemiL_open t)) ≃* ZHatOne (F (fieldData (transcendental_tau t.tateCurve)
+          (hemiData t.tateCurve).L (hemiL_open t))) Ω)
+      (L : ℕ → IntermediateField (K₀ K τ) Ω)
+      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
+      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
+      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
+      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+      (hL0 : ∀ (W : ValuationSubring Ω), (∀ c : K, algebraMap K Ω c ∈ W) → τ ∉ W →
+        InertiaFixesLevel (transcendental_tau t.tateCurve) (hemiL_open t) (L 0) W)
+      (hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+        LevelsDominated V hV (tateDataX O hO hs h12) hL),
+      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
+      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
+          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
+      ∀ (W : ValuationSubring Ω) (hk : ∀ c : K, algebraMap K Ω c ∈ W) (hτ : τ ∉ W),
+        (∀ δ ∈ thetaSubD (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+            (hemiL_open t)), ∃ σ, inertiaToTheta _ hk σ = δ) ∧
+        (∃ V : ValuationSubring Ω, V ≤ W ∧ V.comap (algebraMap K Ω) = O) ∧
+        ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (hVW : V ≤ W),
+          (∀ σ : inertiaGroup (DX t).R W,
+            ∃ hσ : inertiaToTheta _ hk (inertiaX σ) ∈ thetaSubD (fieldData
+                (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L (hemiL_open t)),
+              ∀ (n : ℕ) [NeZero n],
+                ContH1.evalTriv ⟨_, inertiaToTempered_mem_piYddotX V hV _ hL hVW σ (hL0 W hk hτ σ)⟩
+                    (inertiaToTempered_piYddotX_smul hk hVW σ (hL0 W hk hτ σ) n)
+                    (thetaClassTemp η (hC1 V hV) n) =
+                  ZHatOne.proj (⟨n, Nat.cast_ne_zero.mpr (NeZero.ne n)⟩ :
+                    KummerIndex (F (fieldData (transcendental_tau t.tateCurve)
+                      (hemiData t.tateCurve).L (hemiL_open t)))) (e ⟨_, hσ⟩)) ∧
+          ∀ (n : ℕ) [NeZero n] (ζ : Mu n Ω), ∃ σ : inertiaGroup (DX t).R W,
+            ContH1.evalTriv ⟨_, inertiaToTempered_mem_piYddotX V hV _ hL hVW σ (hL0 W hk hτ σ)⟩
+                (inertiaToTempered_piYddotX_smul hk hVW σ (hL0 W hk hτ σ) n)
+                (thetaClassTemp η (hC1 V hV) n) = ζ := by
+  obtain ⟨e, he⟩ := hG5
+  obtain ⟨L, hL, hX, het, η, hC1, htr, hcomp, hcusp, hL02⟩ :=
+    exists_thetaClassTemp_cusps h2 h12 hs O hO
+  have hL0 : ∀ (W : ValuationSubring Ω), (∀ c : K, algebraMap K Ω c ∈ W) → τ ∉ W →
+      InertiaFixesLevel (transcendental_tau t.tateCurve) (hemiL_open t) (L 0) W :=
+    fun W hk hτ => inertiaFixesLevel_of_le_mulByNField_two hL02 hk hτ
+  refine ⟨e, L, hL, hX, het, η, hL0, hC1, htr, hcomp, fun W hk hτ => ⟨(he W hk hτ).1,
+    (hcusp W hk hτ).1, fun V hV hVW => ⟨fun σ => ?_, fun n _ ζ => ?_⟩⟩⟩
+  · obtain ⟨hσ, -⟩ := (he W hk hτ).2 (inertiaX σ)
+    refine ⟨hσ, fun n _ => ?_⟩
+    obtain ⟨hσ', H⟩ := classAt_deltaTheta η (hC1 V hV) (n - 1) n hk hVW (he W hk hτ).2 (hL0 W hk hτ)
+      ((hcusp W hk hτ).2 V hV hVW (n - 1) n
+        ⟨2, by rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n))]; ring⟩) σ
+    exact H
+  · exact classAt_cusp_surjective η (hC1 V hV) (n - 1) n hk hVW (hL0 W hk hτ)
+      ((hcusp W hk hτ).2 V hV hVW (n - 1) n
+        ⟨2, by rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n))]; ring⟩) ζ
+
+set_option maxHeartbeats 2000000 in
+-- destructuring `exists_etaleThetaSystem` (concrete Tate-curve levels) is slow to unify
+include h2 in
 /-- **[EtTh] Prop. 1.3, "the class comes from `(Π^tp_Y)^Θ`", for the theta system** (tempered):
 for the system of `exists_thetaClassTemp`, which satisfies C1 at every base point `V` over `O`
 (`hC1`, TFGD run 9: `zM`, `levelsDominated_of_zM`), every level `j` and `n ∣ N_j`, the class
@@ -535,7 +708,7 @@ theorem exists_thetaClassTemp_thetaKernel :
     etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
   have hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
       LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
-    levelsDominated_of_zM h2 h12 O hO hs (zM h2 h12 hs O hO V hV) hsup
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
   refine ⟨L, hL, hX, het', η, hC1, htr,
     fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr, fun V hV j n _ hn γ hγ => ?_⟩
   obtain ⟨hLB, hF2⟩ := hF j n hn
@@ -653,7 +826,7 @@ theorem exists_thetaClassTemp_prop13 :
     fun W hk hτ => inertiaFixesLevel_of_le_mulByNField_two hL02 hk hτ
   have hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
       LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
-    levelsDominated_of_zM h2 h12 O hO hs (zM h2 h12 hs O hO V hV) hsup
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
   refine ⟨L, hL, hX, het', η, hL0, hC1, htr,
     fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr,
     fun V hV j n _ hn γ hγ => ?_, fun W hk hτ => ⟨exists_le_comap_eq W hk O,

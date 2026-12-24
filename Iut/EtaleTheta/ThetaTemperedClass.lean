@@ -21,9 +21,11 @@ into **one class on the tempered fundamental group of `Ÿ`**.
   - `piYddotX T (L 0)`: **`Π^tp_Ÿ := Π^tp_Y ∩ Π^tp_{Ÿ'_2} ⊆ Π^tp_X`**, `Π^tp_Y = TateObject.piY T`
     (the stabilizer of a point of the fibre of `Y ×_X Ÿ'_2`; `Ÿ` is the component through the base
     point, [EtTh] §1: `Ü² = U`, `Ÿ'_2 = E_q` in the coordinate `Ü`);
-  - **hypothesis C1** `LevelsDominated`: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j` (a debt of
-    `MR14-plan.md`: `Ÿ'_{N_j} → Ÿ'_2` is a quotient of the `ℤ`-covering `Ÿ → Ÿ'_2`; it needs
-    `2N`-gon Tate models in `tempered-fundamental-groups`);
+  - **hypothesis C1** `LevelsDominated`: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j`
+    (`Ÿ'_{N_j} → Ÿ'_2` is a quotient of the `ℤ`-covering `Ÿ → Ÿ'_2`). A hypothesis here because
+    `T` and `L` are arbitrary; for the Tate curve and every system with
+    `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` (e.g. the theta system) it is **proved**:
+    `levelsDominated_tate` (`TemperedNGonInput.lean`, from the `2N`-gon models `zM`);
   - `toLevel j : Π^tp_Ÿ → Π^tp_{Ÿ'_{N_j}}`, `classAt η j n` (the restriction of the tempered Kummer
     class `κ^tp_n(η_j)`), **`thetaClassTemp η n ∈ H¹(Π^tp_Ÿ, μ_n)`**;
   - `classAt_eq_of_res`, **`thetaClassTemp_eq`**: independence of the level (from the tempered
@@ -150,8 +152,10 @@ def piYddotX : Subgroup (TempPi (fieldData ht LX hLX) O V hV) :=
     (temperedPi1Map (muL ht hLX (L 0) (hL 0)) V hV).range
 
 variable (V hV) in
-/-- **Hypothesis C1** (`MR14-plan.md`, debt): `Ÿ` dominates every level,
-`Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}`. -/
+/-- **C1**: `Ÿ` dominates every level, `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}`. Not true for arbitrary `T`, `L`
+(hence a hypothesis of the generic lemmas); for the Tate data `tateDataX` of `E_q ∖ {O}` and every
+system of levels with `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` it is a theorem, `levelsDominated_tate`
+(`TemperedNGonInput.lean`). -/
 abbrev LevelsDominated : Prop :=
   ∀ j, piYddotX V hV T hL ≤ (temperedPi1Map (muL ht hLX (L j) (hL j)) V hV).range
 

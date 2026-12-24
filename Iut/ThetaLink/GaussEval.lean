@@ -26,8 +26,9 @@ evaluation points labelled `j` (IUT II, Cor. 2.5(ii)), gives the `μ_{2l}`-orbit
   `i ∈ K_v` the image of `√−1 ∈ F` (IUT I, Def. 3.1(a), `IsInitialThetaGlobalData.sqrt_neg_one`),
   and `‖2‖ = 1` from the odd residue
   characteristic of `V^bad` (`tameResidueChar_of_isBadPlace`): for MR14's tempered theta class of
-  the Tate curve `E_{q_v}` over `K_v`, the restriction to the decomposition group of the
-  evaluation point labelled `j + 1` is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`.
+  the Tate curve `E_{q_v}` over `K_v`, the restriction to the decomposition group of a rational
+  point `x` lying over a `K_v`-point `u` of the level over the evaluation point labelled `j + 1`
+  (residues of `x` = values at `u`) is the Kummer class of `(gaussGen D v j)^{−ℓ}·Θ̈(i)`.
 
 So the values `q_v^{j²}` are no longer only a definition: their `ℓ`-th powers are *derived* as the
 label-dependent part of the evaluated theta class. Inputs: `D` only through the Tate parameter
@@ -38,8 +39,8 @@ characteristic of `v`; the unit ball `O ⊆ K_v` is passed with its characterisi
 
 * As in `EtaleTheta/ThetaEvalPoints.lean`: the class is MR14's class of the **Tate curve over
   `K_v`**, not yet the class of the genuine `Π_v` (WP-B0b, PR #55). The instantiation at `envD` /
-  the genuine theta class mod `N` is a **TODO after #55/#61**. Hypothesis C1 (`LevelsDominated`)
-  is carried as in MR14.
+  the genuine theta class mod `N` is a **TODO after #55/#61**. C1 (`LevelsDominated`) is the
+  binder `hC1` of MR14's system, proved there (`levelsDominated_tate`).
 * Only the `ℓ`-th powers `q_v^{ℓ j²}` are derived; `q_v^{j²}` itself (the `l`-th root of
   `X̿_v`, `Env/ThetaLTors.lean`) is recovered only up to `μ_ℓ` by `pow_mul_evalFactor_eq_one_iff`,
   which is elementary algebra, not an evaluation of the root class.
@@ -64,7 +65,8 @@ open TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 variable (D : InitialThetaData.{0})
 
 /-- **The Gaussian factor of the evaluated class is `gaussGen^{−ℓ}`**: for `s = q_v^ℓ`,
-`s^{−(j+1)²} = (q_v^{(j+1)²})^{−ℓ}`. -/
+`s^{−(j+1)²} = (q_v^{(j+1)²})^{−ℓ}`. This holds by the definitions of `sqrtQ` (`= q_v^ℓ`) and
+`gaussGen` (`= q_v^{(j+1)²}`): exponent arithmetic only, no theta-function content. -/
 theorem sqrtQ_zpow_neg_sq (v : FinitePlace D.Kt) (j : Fin (Wall.nC D)) :
     ((EtaleTheta.sqrtQ D v : (completionAt D.Kt v)ˣ) : completionAt D.Kt v) ^
         (-((j.1 + 1 : ℕ) : ℤ) ^ 2) = (gaussGen D v j ^ D.ℓ)⁻¹ := by
@@ -126,10 +128,11 @@ theorem exists_sqrt_neg_one (v : FinitePlace D.Kt) :
 Remark 2.5.1(i), for MR14's class of the Tate curve `E_{q_v}` over `K_v`): the statement
 `EtaleTheta.ThetaClassAtEvalPoints` at `K = K_v`, `q = q_v^{2ℓ}` (`D.tate.S v hv`), `s = q_v^ℓ`
 (`EtaleTheta.sqrtQ`), `i ∈ K_v` with `i² = −1` (e.g. from `exists_sqrt_neg_one`), and `O` the
-unit ball of `K_v` (passed with its characterising property). It says that the class restricted
-to the decomposition group of the evaluation point labelled `a` is the Kummer class of
-`s^{−a²}·Θ̈(i)`; at the label `a = j + 1` this factor is `(gaussGen D v j)^{−ℓ}·Θ̈(i)`
-(`sqrtQ_zpow_neg_sq`). Under C1, as in MR14. A direct instance of
+unit ball of `K_v` (passed with its characterising property). It says that for every `K_v`-point
+`u` of the level over the evaluation point labelled `a`, MR14's rational point `x` lies over `u`
+(residues = values at `u`) and the class restricted to its decomposition group is the Kummer
+class of `s^{−a²}·Θ̈(i)`; at the label `a = j + 1` this factor is `(gaussGen D v j)^{−ℓ}·Θ̈(i)`
+(`sqrtQ_zpow_neg_sq`). C1 is the binder `hC1`, proved for MR14's system. A direct instance of
 `EtaleTheta.exists_thetaClassTemp_evalPoints` (no new content beyond the generic theorem). -/
 theorem thetaClassAtEvalPoints_badPlace {v : FinitePlace D.Kt} (hv : IsBadK D v)
     (O : ValuationSubring (completionAt D.Kt v))
@@ -137,7 +140,8 @@ theorem thetaClassAtEvalPoints_badPlace {v : FinitePlace D.Kt} (hv : IsBadK D v)
     {i : (completionAt D.Kt v)ˣ} (hi : i ^ 2 = -1) :
     haveI : (D.tate.S v hv).t.tateCurve.IsElliptic :=
       (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
-    EtaleTheta.ThetaClassAtEvalPoints (tame_of_isBadK D hv).2 (EtaleTheta.sqrtQ_sq D hv) O hO i :=
+    EtaleTheta.ThetaClassAtEvalPoints (tame_of_isBadK D hv).1 (tame_of_isBadK D hv).2
+      (EtaleTheta.sqrtQ_sq D hv) O hO hi :=
   haveI : (D.tate.S v hv).t.tateCurve.IsElliptic :=
     (D.tate.S v hv).t.tateCurve_isElliptic (tame_of_isBadK D hv).2
   EtaleTheta.exists_thetaClassTemp_evalPoints (tame_of_isBadK D hv).1 _ _ O hO hi

@@ -46,7 +46,8 @@ the form in which MR14 provides the étale theta class). The transport to `X̲, 
   obligation 8) is discharged by MR14's Prop. 1.3 (`exists_thetaClassTemp_prop13`), and `hηL`
   (obligation 11) by the cusp inertia (`classAt_cusp_surjective`, `classAt_deltaTheta`).
 
-Remaining hypotheses (Layer-B debts, `MR15-plan.md`): C1 (`LevelsDominated`, MR14/MR12),
+Remaining hypotheses (Layer-B debts, `MR15-plan.md`; C1 = `LevelsDominated` is no longer one: it
+is a proved binder `hC1` of the existential, `levelsDominated_tate`):
 `FISlim (piY …)` (obligation 1, M2-GEA + MR2), center-freeness of `G_k` (`hG`; for `k` a finite
 extension of `ℚ_p` this is `PAdicGalois.isSlimGroup`, once `Gk k Ω` is identified with
 `GK p E`), the Prop. 2.12(i)-type generation `hL`, and, for `hηL`, the debt `CuspInertiaWeil`

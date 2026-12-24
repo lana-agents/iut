@@ -18,7 +18,7 @@ model theta setting of `Env/Model.lean` (`aug : Π_X → G`, `ψ : G → Aut μ`
   cocycles give cohomologous evaluations (`cohomologous_evalCoc`), so evaluation is defined on
   classes;
 * evaluation is multiplicative (`evalCoc_mul`) and is the identity on restrictions of cocycles of
-  `G` (`evalCoc_resAug`: a unit multiple `κ ∘ aug` of the theta class evaluates to `κ`);
+  `G` (`evalCoc_resAug`: a cochain `κ ∘ aug` pulled back from `G` evaluates to `κ`);
 * **change of label by conjugation** (`conjSec`, `evalCoc_conjSec`): for a geometric element
   `a ∈ Π_X` (`aug a = 1`; e.g. a lift of a generator of `Gal(Y/X) ≅ ℤ`) and a normal `Π_Ÿ`, the
   conjugate `a·s·a⁻¹` is again a section, and evaluating `η` along it is evaluating the
@@ -74,8 +74,8 @@ theorem cohomologous_evalCoc {η η' : PYdd → μ}
     evalCoc (η * η') s = evalCoc η s * evalCoc η' s := rfl
 
 omit [CommGroup μ] in
-/-- **A unit multiple of the theta class evaluates to the unit**: the restriction `κ ∘ aug` of a
-cochain `κ` of `G` evaluates to `κ` along a section. -/
+/-- **Evaluating a pulled-back cochain**: the cochain `κ ∘ aug` on `Π_Ÿ`, pulled back from a
+cochain `κ` of `G`, evaluates to `κ` along any section of `aug`. -/
 theorem evalCoc_resAug (κ : G → μ) {s : G →* PYdd} (hs : ∀ g, aug (s g) = g) :
     evalCoc (fun h : PYdd => κ (aug h)) s = κ :=
   funext fun g => by rw [evalCoc_apply, hs]

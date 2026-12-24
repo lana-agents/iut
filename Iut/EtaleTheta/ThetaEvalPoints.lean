@@ -3,7 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.EtaleTheta.ThetaTemperedPoint
+import Iut.EtaleTheta.ThetaKerTheta
 import Iut.EtaleTheta.ThetaValues
 import EllipticCurves.Torsion.NsmulOrder
 
@@ -22,8 +22,10 @@ In the coordinate `Ü` of `Ÿ` ([EtTh] §1, `Theta.lean`), with `s² = q` and `i
 labelled `a ∈ ℤ` is `Ü = s^a` (`Ü² = q^a`), and its `μ−`-translate is the point `Ü = s^a·i`
 (`Ü² = −q^a`, the `2`-torsion point `−1` of `X` in the coordinate `U = Ü²`). This file proves,
 for MR14's tempered étale theta class of the Tate curve `E_q` (`exists_thetaClassTemp`,
-`ThetaTemperedClass.lean`), that **its restriction to the decomposition group of the evaluation
-point labelled `a` is the Kummer class of `s^{−a²}·Θ̈(i)`** (`exists_thetaClassTemp_evalPoints`):
+`ThetaTemperedClass.lean`), that **its restriction to the decomposition group of a rational
+point lying over the evaluation point labelled `a` is the Kummer class of `s^{−a²}·Θ̈(i)`**
+(`exists_thetaClassTemp_evalPoints`; "lying over" is part of the statement: the residues of the
+point are the values at `u`, MR14's conjunct of `exists_thetaClassTemp_points`):
 the label enters only through the Gaussian factor `s^{−a²} = q^{−a²/2}`, and only through `|a|`.
 
 ## What is proved, and from which inputs
@@ -37,9 +39,11 @@ the label enters only through the Gaussian factor `s^{−a²} = q^{−a²/2}`, a
   points, which are `4N`-torsion but not `2N`-torsion on the level curve.
 * `exists_thetaClassTemp_evalPoints`: the theorem above. Inputs: those of
   `exists_thetaClassTemp_points` (a complete non-archimedean `K` of characteristic `0` with
-  `‖2‖ = 1`, a Tate parameter `q`, `s² = q`; hypothesis C1 `LevelsDominated`, as everywhere on
-  `Π^tp_Ÿ`), plus `i ∈ K` with `i² = −1`, and, for the level `Ÿ'_{N}` (`N = 2(j+1)`) and the class
-  mod `n ∣ N`, a `K`-rational point `u` of the level over the evaluation point (`u^N = s^a·i`).
+  `‖2‖ = 1`, a Tate parameter `q`, `s² = q`; C1 `LevelsDominated` is the binder `hC1`, proved
+  for this system by `levelsDominated_tate`), plus `i ∈ K` with `i² = −1`, and, for the level
+  `Ÿ'_{N}` (`N = 2(j+1)`) and the class mod `n ∣ N`, a `K`-rational point `u` of the level over
+  the evaluation point (`u^N = s^a·i`).
+  The rational point `x` of the conclusion lies over `u` (its residues are the values at `u`).
   The value is computed by [EtTh] Prop. 1.4(ii) (`etaleTheta_sqrtNeg_zpow`). No hypothesis is
   added; nothing is assumed beyond `exists_thetaClassTemp_points`.
 * `thetaV_evalPoint`: with IUT's normalisation `Θ_v = Θ̈(i)/Θ̈` (IUT I, Ex. 3.2(ii)), the value
@@ -229,56 +233,66 @@ variable [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0
 
 /-- **The tempered theta class at the evaluation points is the Gaussian** (a `Prop` def used only
 as a conclusion, like `ClassAtPoint`; the statement of `exists_thetaClassTemp_evalPoints`): there
-is a system as in `exists_thetaClassTemp` such that `Θ̈(i) ≠ 0` and, for every label `a ∈ ℤ`,
-every level `N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation point `s^a·i`
-(`u^N = s^a·i`), there is a `K`-rational point `x` of the level over `u` (with a base point
-`V ≤ x.A` over `O`), and for every such base point and every `n ∣ N` the class mod `n`
-restricted to the decomposition group of `x` is the Kummer class of `s^{−a²}·Θ̈(i)`. -/
-def ThetaClassAtEvalPoints (i : Kˣ) : Prop :=
+is a system as in `exists_thetaClassTemp`, with C1 (`LevelsDominated`) for it, such that
+`Θ̈(i) ≠ 0` and, for every label `a ∈ ℤ`, every level `N = 2(j+1)` and every `u ∈ K^×` with
+`u^N = s^a·i` (a `K`-point of `Ÿ'_N` over the evaluation point labelled `a`), there is a
+`K`-rational point `x` of the level **lying over `u`**: the functions `b` on the level `L_{2N}` of
+`[2N]` lie in the valuation ring `x.A` and their residues are their values `evalCover b` at `u`
+(MR14's conjunct of `exists_thetaClassTemp_points`). It has a base point `V ≤ x.A` over `O`, and
+for every such base point and every `n ∣ N` the class mod `n` restricted to the decomposition group
+of `x` is the Kummer class of `s^{−a²}·Θ̈(i)`. -/
+def ThetaClassAtEvalPoints : Prop :=
   ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
     (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
     (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
     (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
-    (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))),
+    (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+    (hC1 : ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
+      LevelsDominated V hV (tateDataX O hO hs h12) hL),
     ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
     (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
       ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
         (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
     etaleTheta t i ≠ 0 ∧
-    ∀ (a : ℤ) (j : ℕ) (u : Kˣ), u ^ (2 * (j + 1)) = evalPoint s i a →
-      ∃ x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)),
+    ∀ (a : ℤ) (j : ℕ) (u : Kˣ) (hu : u ^ (2 * (j + 1)) = evalPoint s i a),
+      ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+        (hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
+          mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A),
+        (∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
+          algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1)))
+            (offOrbit_of_pow_eq_evalPoint two_ne_zero hs hi hu)
+            (evalTate_psiN_ne_zero h2 h12 (even_two_mul _)
+              (offOrbit_of_pow_eq_evalPoint two_ne_zero hs hi hu)
+              (offOrbit_pow_two_mul_of_pow_eq_evalPoint two_ne_zero hs hi hu)) b)) ∧
         (∃ V : ValuationSubring Ω, V ≤ x.A ∧ V.comap (algebraMap K Ω) = O) ∧
         ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O), V ≤ x.A →
-        ∀ (hC1 : LevelsDominated V hV (tateDataX O hO hs h12) hL) (n : ℕ) [NeZero n],
-          n ∣ 2 * (j + 1) →
-          ClassAtPoint V hV (tateDataX O hO hs h12) hL η hC1 j n
+        ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+          ClassAtPoint V hV (tateDataX O hO hs h12) hL η (hC1 V hV) j n
             ((s : K) ^ (-a ^ 2) * etaleTheta t i)
 
 set_option maxHeartbeats 2000000 in
 -- destructuring `exists_thetaClassTemp_points` (concrete Tate-curve levels) is slow to unify
-include h2 hi in
 /-- **The tempered étale theta class at the evaluation points is the Gaussian** (IUT II,
 Cor. 2.5(ii) with Remark 2.5.1(i), for MR14's class of the Tate curve; [EtTh] Prop. 1.4(ii),
 (iii)): `ThetaClassAtEvalPoints`. For the system of `exists_thetaClassTemp`, every label `a`,
-every level `N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation point `s^a·i`, the
-class mod `n ∣ N` restricted to the decomposition group of a rational point over `u` is the
-Kummer class of `s^{−a²}·Θ̈(i)`.
+every level `N = 2(j+1)` and every `K`-point `u` of `Ÿ'_N` over the evaluation point `s^a·i`,
+MR14's rational point `x` lies over `u` (residues = values at `u`), and the class mod `n ∣ N`
+restricted to the decomposition group of `x` is the Kummer class of `s^{−a²}·Θ̈(i)`.
 
 The label enters only through the Gaussian factor `s^{−a²} = q^{−a²/2}`; the factor `Θ̈(i)`
 (`≠ 0`) is the same for all labels and levels (the scalar-multiple indeterminacy of the theta
-class, [EtTh] Prop. 1.3, fixed in IUT by the normalisation at the label `0`). Under C1
-(`LevelsDominated`) as hypothesis, as everywhere on `Π^tp_Ÿ`. -/
-theorem exists_thetaClassTemp_evalPoints : ThetaClassAtEvalPoints h12 hs O hO i := by
+class, [EtTh] Prop. 1.3, fixed in IUT by the normalisation at the label `0`). C1
+(`LevelsDominated`) is the binder `hC1`, proved for this system (`levelsDominated_tate`). -/
+theorem exists_thetaClassTemp_evalPoints : ThetaClassAtEvalPoints h2 h12 hs O hO hi := by
   have h2' : (2 : K) ≠ 0 := two_ne_zero
-  obtain ⟨L, hL, hX, het, η, htr, hcomp, hpts⟩ := exists_thetaClassTemp_points h2 h12 hs O hO
-  refine ⟨L, hL, hX, het, η, htr, hcomp,
+  obtain ⟨L, hL, hX, het, η, hC1, htr, hcomp, hpts⟩ := exists_thetaClassTemp_points h2 h12 hs O hO
+  refine ⟨L, hL, hX, het, η, hC1, htr, hcomp,
     by simpa [evalPoint] using etaleTheta_evalPoint_ne_zero h2' hs hi 0, fun a j u hu => ?_⟩
-  have hoff := offOrbit_of_pow_eq_evalPoint h2' hs hi hu
-  have hψ := evalTate_psiN_ne_zero (m := 2 * (2 * (j + 1))) h2 h12 (even_two_mul _) hoff
-    (offOrbit_pow_two_mul_of_pow_eq_evalPoint h2' hs hi hu)
-  obtain ⟨-, x, -, -, hV, hcls⟩ := hpts j u hoff hψ
-  refine ⟨x, hV, fun V hV' hVA hC1 n _ hn => ?_⟩
-  have h := hcls V hV' hVA hC1 n hn
+  obtain ⟨-, x, hmem, hres, hV, hcls⟩ := hpts j u (offOrbit_of_pow_eq_evalPoint h2' hs hi hu)
+    (evalTate_psiN_ne_zero h2 h12 (even_two_mul _) (offOrbit_of_pow_eq_evalPoint h2' hs hi hu)
+      (offOrbit_pow_two_mul_of_pow_eq_evalPoint h2' hs hi hu))
+  refine ⟨x, hmem, hres, hV, fun V hV' hVA n _ hn => ?_⟩
+  have h := hcls V hV' hVA n hn
   rwa [hu, etaleTheta_evalPoint hs hi] at h
 
 end Main

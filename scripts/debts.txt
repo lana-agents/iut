@@ -8,13 +8,21 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	367	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	54	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	384	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	71	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
-LevelsDominated	59	MR14/MR13	C1: Pi^tp_Y <= Pi^tp_{Y'_N}
-FISlim	83	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
-CuspDecompFix	15	MR18	CuspSet = geometric cusps
-ActCompat	26	MR18	generic action compatibility
+# P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
+# longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
+# (`levelsDominated_tate`, EtaleTheta/TemperedNGonInput.lean; from `zM`, the 2N-gon models, TFGD runs
+# 6-9), for every system of levels with L j <= L 0 + K(E_{q^{N_j}}), which the theta system of
+# `exists_etaleThetaSystem` satisfies. The remaining occurrences are hypotheses of GENERIC lemmas
+# (arbitrary Tate data T, arbitrary levels L, where C1 is not true in general) and the proved
+# binders `hC1` of the existentials. Every theta-system existential (`exists_thetaClassTemp_points`,
+# `_cusps`, `_deltaTheta`, `_thetaKernel`, `_prop13`, all in EtaleTheta/ThetaKerTheta.lean) exposes
+# C1 for its system as a binder `hC1` proved by `levelsDominated_tate`, so no theorem about the
+# Tate curve takes it as an unproved input. Line deleted.
+FISlim	88	MR13	finite-index slimness of Pi^tp_Y (NOT a published statement: [EtTh] Prop 2.11 uses temp-slimness, open subgroups); reduced to TempSlimPiX + PiYFIOpen (EtaleTheta/FISlimReduction.lean)
+CuspDecompFix	31	MR18	CuspSet = geometric cusps (NOT a published statement; the UNRESTRICTED statement (arbitrary places W) is FALSE for W = top, see EllTateCusp.lean, and possibly false / fails at places over the zero of x - e; for the Tate action equivalent to cuspDecomp i <= ker tateDeck; the restricted remaining input N(I^tp_W) <= Pi^tp_Ydd for W over the origin has no published source in this form but is expected to be true)
 PreservesBase	21	MR16+MR13	FrdI Thm 3.4 (base)
 PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	14	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad
@@ -24,7 +32,7 @@ DeltaCharacteristic	47	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 PivCountable	55	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	17	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
-TauLift	30	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
+TauLift	31	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 hKummer	71	MR18	[EtTh] Prop 5.2 (iii)
 IsQCyclotomic	15	MR3	weights (Weil RH)
 # MR1 (2026-12-21): `hcore` (HasCoreUniversally as a hypothesis of the existence of Θ-data,
@@ -194,9 +202,9 @@ LocalAbsGCConstAt	4	MR9	instance of the debt LocalAbsGCConst at K_v, E_K (same s
 # (isCharacteristicT_piY_of_tempThetaAutLift). FISlim 68 -> 72: hypotheses of the pass-throughs
 # autLiftsToEnv_of_thetaAutLift, cyclotomicRigidity_monoThetaEnvTemp, discreteRigidity_monoThetaEnvTemp (section
 # variable) and a docstring; not new consumers of a new kind. Nothing discharged.
-TempThetaAutLift	11	MR15	[EtTh] Cor. 2.18(iv) surjectivity (equivalently Cor. 2.18(ii) functoriality) for the genuine Pi^tp_X (X = E_q \ {O}, Delta_Theta): every automorphism of the topological group Pi^tp_X lifts to an automorphism of the model environment thetaEnv lying over it (statement about a given class x: intended, expected true, only for x = thetaClassTemp, the etale theta class; expected false for general x, which makes the conditional theorems vacuous; [EtTh] Cor. 2.18 is stated for X-underline / l*Delta_Theta, so the X / Delta_Theta form is an adaptation) (rests on Cor. 2.18(i) / Prop. 2.4 / [SemiAnbd], [AbsAnab] Lemma 1.3.8 and the rigidity of the etale theta class, Thm. 1.6 / Cor. 2.19(iii))
+TempThetaAutLift	15	MR15	[EtTh] Cor. 2.18(iv) surjectivity (equivalently Cor. 2.18(ii) functoriality) for the genuine Pi^tp_X (X = E_q \ {O}, Delta_Theta): every automorphism of the topological group Pi^tp_X lifts to an automorphism of the model environment thetaEnv lying over it (statement about a given class x: intended, expected true, only for x = thetaClassTemp, the etale theta class; expected false for general x, which makes the conditional theorems vacuous; [EtTh] Cor. 2.18 is stated for X-underline / l*Delta_Theta, so the X / Delta_Theta form is an adaptation) (rests on Cor. 2.18(i) / Prop. 2.4 / [SemiAnbd], [AbsAnab] Lemma 1.3.8 and the rigidity of the etale theta class, Thm. 1.6 / Cor. 2.19(iii))
 AutLiftsToEnv	21	MR15	generic form of TempThetaAutLift for an abstract theta setting (Env/Genuine.lean); only a hypothesis of the generic functoriality theorems and the body of TempThetaAutLift, never assumed for a concrete setting other than through TempThetaAutLift
-ThetaAutLift	9	MR15	class-level sufficient condition for AutLiftsToEnv (automorphisms of PX preserve Pi_Y, Pi_Ydd, the Kummer cocycles and the class of eta up to a Kummer class and an admissible shift); only the premise of the reduction autLiftsToEnv_of_thetaAutLift, not assumed anywhere
+ThetaAutLift	14	MR15	class-level sufficient condition for AutLiftsToEnv (automorphisms of PX preserve Pi_Y, Pi_Ydd, the Kummer cocycles and the class of eta up to a Kummer class and an admissible shift); only the premise of the reduction autLiftsToEnv_of_thetaAutLift, not assumed anywhere
 # Wave 10 track C (2026-12-21): DeltaCharacteristicEt PROVED at every v (in particular at v in V^bad) from two
 # arithmetic inputs, the inputs of the published proof of [AbsAnab] Lemma 1.3.8 (PrimeStrip/DeltaCharEt.lean,
 # deltaCharacteristicEt_of_homRank). The group theory ([AbsAnab] Lemma 1.1.4 (ii): an open H contains Delta iff
@@ -257,16 +265,42 @@ EtThCor219Cyc	7	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper de
 # PivCountable, PivGalSurj, PivRatPoint, DeltaCharacteristicEt +1: the Phase I form HT.isoToD_bijective_phase1
 # (inputs of resInputs_phase1_all passed through) and docstrings (recounted with shell_lint.sh --debts).
 # Merge with main (WP-H1, #44): hDGC 352 + 8 = 360, hEl 41 + 7 = 48 (recounted with shell_lint.sh --debts).
+# WP-H2b (MR30 Phase I, 2026-12-23): Multiradial/Theater/NFBridge.lean, the global part F^⊚ ⇢ F^⊛ of the NF-bridge.
+# New IUT-internal debt Cor53i (transient, like Cor53iv; Plans/MR30Phase1.md §3.2): the hypothesis of
+# NFGlobal.Iso.toD_bijective / toDcirc_bijective and docstrings. hEl +8, hDGC +8: NFGlobal.exists_starIso and
+# NFGlobal.Iso.toDcirc_bijective (Ex 5.1 (i) extension through piCKu_aut_eq_conj) and docstrings.
+Cor53i	15	WP-H2c	IUT I Cor 5.3 (i) for the models F^⊚, F^⊛ (AutRigid + AutLift; IUT-internal, to be proved)
+# WP-H2b, HT integration: Multiradial/Theater/HT.lean now records NFGlobal (Dcirc = base of F^⊚). Cor53i +6, hEl +9,
+# hDGC +9: the hypotheses of HT.isoToD_bijective / nonempty_iso / isoToD_bijective_phase1 and docstrings.
+# Merge with main (WP-C2): hDGC 377 + 7 = 384, hEl 65 + 6 = 71 (recounted with shell_lint.sh --debts).
 # WP-C2 (2026-12-23, Multiradial/Global/KummerMod.lean): hDGC +7, hEl +6, pass-through only
 # (kumFmodEquiv, aut_trivial and their docstrings: the Phase I inputs of Mmod.allRelated, i.e.
 # Theater.exists_normCK_eq). The transport invariance kumFmod_map itself uses no named hypothesis.
 # MR13 (2026-12-23): EtaleTheta/FISlimReduction.lean reduces FISlim (Pi^tp_Y) to TempSlimPiX (published) + PiYFIOpen (not
 # published) (fiSlim_piY_of_tempSlimPiX); also the generic routes fiSlim_of_denseRange / fiSlim_of_residuallyFinite.
 # FISlim 72 -> 78: statements/docstrings of the reduction file, not new consumers. Nothing discharged.
-TempSlimPiX	8	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
-PiYFIOpen	5	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form
-# WP-B2a (2026-12-23): LevelsDominated 55 -> 59, pass-through only: the statement
-# `ThetaClassAtEvalPoints` / `exists_thetaClassTemp_evalPoints` (EtaleTheta/ThetaEvalPoints.lean)
-# and its instance `thetaClassAtEvalPoints_badPlace` (ThetaLink/GaussEval.lean) carry MR14's
-# hypothesis C1 exactly as `exists_thetaClassTemp_points` does (1 statement line + 3 docstring
-# lines). No new debt.
+TempSlimPiX	9	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin; a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
+PiYFIOpen	6	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published source known (may be false: Pi^tp_Y is not topologically finitely generated, so Nikolov-Segal does not apply); the gap between [EtTh] Prop 2.11 (open subgroups, topological isomorphisms) and the shell's finite-index form
+# WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
+# level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
+# EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the
+# MR15 debt TempThetaAutLift (for the class thetaClassTemp) to EtThThm16 + FISlim. TempThetaAutLift 11 -> 15,
+# ThetaAutLift 9 -> 14 (body of EtThThm16 and docstrings), FISlim 83 -> 87 (hypothesis hPY of the reduction and
+# docstrings: pass-through), LevelsDominated 55 -> 56 (binder hC1 of EtThThm16), TauLift 30 -> 31 (docstring of the
+# genuine theta monoid file: TauLift at V^bad does not follow). Nothing discharged.
+# Scope-documentation round: the EtThThm16 docstring now mentions FISlim, TempSlimPiX, PiYFIOpen (pass-through):
+# FISlim 87 -> 88, TempSlimPiX 8 -> 9, PiYFIOpen 5 -> 6, EtThThm16 6 -> 8.
+EtThThm16	8	Phase II	[EtTh] Thm. 1.6 (i)-(iii) (Publ. RIMS 45 (2009), pp. 22-23; adapted (verify) form, not the published statement verbatim; it ALSO asserts (a) that Pi^tp_Y is preserved, which goes beyond 1.6(i) and comes from its proof or Cor 2.18(i), and (b) that u is compatible with the cyclotomic character, which comes from 1.6(ii) / [AbsAnab] Lemma 1.3.8) for MR14's etale theta class thetaClassTemp eta hC1 n (X = E_q minus O, mod n, alpha = beta), in the weaker class-level form ThetaAutLift (constants K^x instead of O^x_{K''} = O^x, valid as K'' = K(q^{1/2}) = K since s^2 = q in MR14, Z-conjugate encoded by an admissible shift, cyclotome automorphism only asserted to exist). (verify) Thm. 1.6 is for K finite over Q_p: possibly false for MR14's more general k; expected false for an arbitrary system eta (intended only for the theta system of exists_etaleThetaSystem)
+# P-CuspDecompFix-ActCompat (2026-12-23): `ActCompat` (26 lines) is discharged and its line removed: it is
+# a property of an action, a theorem for every action through GalDeck t / ExtGalDeck t R / Deck t
+# (actCompat_galDeck, actCompat_galDeckRad, actCompat_deck), every use supplies one of these proofs,
+# and at the genuine Pi_v (v in V^bad) it is PrimeStrip.actCompat_tempFrobV (a specialisation of
+# actCompat_galDeck). It remains a hypothesis only of the generic constructions radB/radDiv/radData.
+# `CuspDecompFix` rose from 15 to 31 by the new module Frobenioid/Tempered/EllTateCusp.lean (exact
+# reduction for the Tate action, `cuspDecompFix_tateGalDeck_iff`, and the counterexample at W i = top,
+# `not_cuspDecompFix_tateGalDeck_top`); no new consumer: it is still consumed only by cuspMap /
+# tatePrimeMap in EllTate.lean, which are unused downstream.
+# WP-B2a (2026-12-23): no new debt. `ThetaClassAtEvalPoints` / `exists_thetaClassTemp_evalPoints`
+# (EtaleTheta/ThetaEvalPoints.lean) and `thetaClassAtEvalPoints_badPlace` (ThetaLink/GaussEval.lean)
+# expose C1 as the proved binder `hC1` of MR14's system, as `exists_thetaClassTemp_points` does
+# (LevelsDominated is no longer a debt after P-LevelsDominated, #62).
