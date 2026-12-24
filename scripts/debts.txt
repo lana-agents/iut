@@ -8,8 +8,8 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
-hDGC	400	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	95	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	404	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	99	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -325,7 +325,13 @@ PiYFIOpen	6	MR13	every finite-index subgroup of Pi^tp_Y is open; NO published so
 # signatures of fStarFrob_autLift, cor53iLift_of_cmod, cor53i_of_cmod (recounted with shell_lint.sh --debts).
 # Merge of origin/main (#53 WP-C2, #60 P-PivRatPoint) into wp-h2c-ht: hDGC 393 + 7 = 400, hEl 89 + 6 = 95
 # (recounted with shell_lint.sh --debts).
-CmodSemiAbsConj	23	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
+# WP-H2c part 2 (2026-12-24, Theater/NFBridgeLift.lean): isomorphisms of NFGlobal are now compatible with the arrow on the
+# Frobenioids (NFArrow.IsoCompat); their bijectivity (NFGlobal.Iso.toD(circ)_bijective, HT.isoToD_bijective(_phase1),
+# HT.nonempty_iso) is proved from hEl, hS, hDGC, hj through explicit lifts of conjugations (liftCirc, liftStar), WITHOUT
+# CmodSemiAbsConj, whose remaining consumers are fStarFrob_autLift, cor53iLift_of_cmod, cor53i_of_cmod: 23 -> 17.
+# hDGC 400 -> 404, hEl 95 -> 99: the signatures of NFGlobal.exists_iso_lift, toDcirc_bijective, toD_bijective in the
+# new file (recounted with shell_lint.sh --debts).
+CmodSemiAbsConj	17	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
 # WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
 # level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
 # EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the

@@ -161,7 +161,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | `D⊢`-prime-strip, isos | IUT I Def 4.1, §0 | ✅ `PrimeStrip.DVdashStrip` (`Full.lean:58`), `IsoClass` (`RlfClass.lean:92`); groupoid ✅ `Main.lean` (new) | done. **Caveat H5:** the archimedean `D_v` is `E_{Λ₀}`, not the orbispace of `E_v` (lead decision, temporary) |
 | tautological `∘D⊢` | IUT I Ex 3.2–3.4 | ✅ `DVdashStrip.ofThetaData` | done |
 | processions, groupoid | IUT I Def 4.10 | ✅ `Spec.lean` `Procession`, `Procession.groupoid` | done |
-| `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. Once the HTs exist, prove that the procession of the HT's `D⊢`-strips is isomorphic to it (**owner: WP-H2**) |
+| `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. WP-H2c part 2: `HT.vdashProc` (`Theater/HTProc.lean`) is isomorphic to it (`HT.nonempty_vdashProc_hom`, holds by construction: all `D⊢`-strips are isomorphic); the `|T|`-capsule (needs the `Θ^±`-bridge) and functoriality are open |
 | étale-picture symmetries | IUT II Cor 4.11, III Thm 3.11 (i) | ✅ `Main.lean` `etalePicture` (full poly-iso) | done |
 | `Ism(G_v)`, (Ind2) | III Prop 1.2 (vi), (vii) | ✅ `PrimeStrip.IsmV` (`Kummer.lean:122`), `Main.lean` `Ind2` | done |
 | `O^{×μ}`, ×μ-Kummer structures | III Def 1.1, IUT I Def 5.2 | ✅ `Mu.lean` `OxMuBar`, `Kummer.lean` `KummerStr`, `FMuKStripNon` | done at `V^non`; `V^arc` `OxMuArc` exists |
@@ -218,7 +218,7 @@ by the work package that first consumes it.
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
 | 18 | GEA / formal GAGA (**new** only if MR13 work is resumed) | EGA III 5.1.4 | in formal-schemes | classical; not needed for Phase I if 7, 8 are assumed |
-| 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`) | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
+| 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`). Consumers since WP-H2c part 2: only `fStarFrob_autLift`, `cor53iLift_of_cmod`, `cor53i_of_cmod` (IUT I Cor 5.3 (i) for the model `F^⊛`); the bijectivity theorems for `NFGlobal` and `HT` no longer use it | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
 | 20 | `TempToEtInjV` (**introduced**, WP-H2d, `PrimeStrip/FaithfulTempFrob.lean`) | [SemiAnbd] = S. Mochizuki, *Semi-graphs of anabelioids*, Publ. RIMS 42 (2006), §6, `references/semianbd.txt` l.3436–3442: "It follows from the well-known residual finiteness of discrete free groups [cf., e.g., Corollary 1.7] that we have natural injections `Π^temp_{X_K} ↪ Π_{X_K}`, `Δ^temp_X ↪ Δ_X` [cf. the discussion of [André], §4.5]" | `Function.Injective (temperedToEtale …)` for `X̲_v`, `v ∈ V^bad` (tfg's comparison map `Π^tp → π₁^et`) | pre-IUT tempered Galois theory. **(verify)**: in [SemiAnbd] the target is the profinite completion of `Π^temp`; that it is `π₁^et` is André §4.5, not formalised. Consumer: `faithful_tempFrobVF` (faithfulness of the action of `Π_v` on the new tempered Frobenioid data) only |
 
 Each of these appears in Lean as a `def … : Prop` about genuine objects, and `Phase1Hyp D` is their
@@ -562,6 +562,57 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (`_phase1`, `nonempty_iso`) now take `CmodSemiAbsConj` in place of `Cor53iLiftStar`.
     - **Not started:** `ψ^NF`; Cor 5.3 (iv) for `tempFrobV`; the Θ-/Θ^±-bridges and the gluings;
       the procession of the HT's `D⊢`-strips vs `coricProc` (all as listed above).
+  - *Status WP-H2c part 2 (branch `wp-h2c2-ht`, 2026-12-24): in progress.* Order of work:
+    (1) Frobenioid-level compatibility of `NFGlobal.Iso` with `⇢` (the `res` functors);
+    (2) `ψ^NF` and the localisations `F^⊚|δ`; (3) the Θ-/Θ^±-bridges and the gluings;
+    (4) the `D⊢`-procession vs `coricProc`. The status is updated at the end of the package.
+    - **(1) done.** `NFGlobal.Iso` now requires compatibility with `⇢` on the base categories **and**
+      on the functors `‡F^⊚ ⥤ ‡F^⊛` (`NFArrow.IsoCompat`, `Theater/NFBridge.lean`). The bijectivity
+      statements are in `Theater/NFBridgeLift.lean`: `NFGlobal.Iso.toDcirc_bijective`, `toD_bijective`
+      (IUT I Cor 5.3 (i) with Ex 5.1 (i)), and through them `HT.isoToD_bijective(_phase1)`,
+      `HT.nonempty_iso`. The base-only caveat is removed from their docstrings.
+      - Injectivity: no named inputs (`NFGlobal.Iso.ext_of_toD` from `fCircFrob_autRigid`,
+        `fStarFrob_autRigid`; `starIso_unique`).
+      - Surjectivity: `NFGlobal.exists_iso_lift`, from `hEl`, `hS`, `hDGC`, `hj` (through
+        `piCKu_aut_eq_conj`). The lifts are constructions: `liftCirc`, `liftStar` (`y ↦ g y` on the
+        fields), with squares `restrictLiftSq` (from the generic `GalModel.liftIsoComapSq`,
+        `PrimeStrip/GalModelLiftComap.lean`) and `circToStarLiftSq`.
+      - **`CmodSemiAbsConj` (#19) is no longer an input** of these theorems. Only the automorphisms
+        of `F^⊛` over conjugations `(conj γ)_*` are needed, and `liftStar` constructs them. #19 remains
+        the input of `fStarFrob_autLift` / `cor53i_of_cmod`: every self-equivalence of `†D^⊛` lifts.
+      - Not required: the two natural isomorphisms of `IsoCompat` (bases, Frobenioids) are not asked
+        to be compatible with each other through the projections `‡F ⥤ ‡D`.
+      - `HT.isoToD_bijective` still takes `Cor53iv` for `tempSlotV`. After the merge of WP-H2d (#69)
+        the slot is `tempFrobVF`; `Cor53iv` there is reduced to inputs that are not proved and possibly
+        false (`cor53iv_tempSlotV_of_kummer`, `CuspDivFixed`).
+    - **(4) done, with deviations.** `PrimeStrip/ArcMonoAn.lean`: the archimedean
+      mono-analyticisation on objects (IUT I Def 4.1 (iv), Ex 3.4 (ii)).
+      - `TMVdash.ofEllSp S p` is `(O^▷(A_{S,p}), (0, 1])`, built from the CAF `A_{S,p} = Ell.EllField S.A p`
+        (MR10). The absolute value and the ray do not depend on the identification `A_{S,p} ≅ ℂ`
+        (`mem_cafOrhdSub_iff`, `mem_cafRaySub_iff`).
+      - `DArcComp.toVdash` uses a chosen point `p`. `DStrip.toVdash` is the full `†D ↦ †D^⊢` (with
+        `DStripNon.toVdash` at `V^non`).
+      - `Theater/HTProc.lean`: `HT.vdashProc h A`, the procession of the `D⊢`-strips of the
+        components `†F_t` of `†F_T` (Prop 6.9 (ii)).
+      - `HT.nonempty_vdashProc_hom`: it is isomorphic to `coricProc D n`. **This holds by
+        construction:** every `D⊢`-strip is isomorphic to the tautological one. It is not a proof of
+        the label statements of Prop 6.9.
+      - Deviations: without the `Θ^±`-bridge, the capsule `†D_|T|` of Def 6.4 (i) is not available, so
+        the component labelled `t` is `†F_t` for the chart representative `t ∈ T`. Functoriality in
+        isomorphisms of `HT`s is not proved. `D ↦ D⊢` at `V^arc` is defined on objects only.
+    - **(2) not done; blocker.** `ψ^NF` needs `†F^⊚|δ` (Ex 5.4 (iv)): at a nonarchimedean
+      `δ`-valuation, the `p_v`-adic Frobenioid of `Π_v ↷ O^▷` restricted from `F^⊚`. That is the
+      completion of the fixed fields `F̄^U` at the places above `v`, together with the decomposition
+      embedding `Π_v → π₁(C̲_K)` (`piToCK`, which exists). At the archimedean places it is [AbsTopIII]
+      Cor 2.8, 2.9. Neither the completion step nor its identification with `C_v` (`cvFrob`,
+      `\bar{ℚ}_p^×`) is formalised. Defining `†F^⊚|δ` as the tautological `F`-strip would be a stand-in.
+    - **(3) not done; blockers.** (a) The `D-Θ^±`-bridge (Def 6.4 (i)) needs `Aut_+(†D_v)`, i.e. the
+      sign `Aut(†D_v) ↠ {±1}` from the `±`-label classes of cusps of `†D_v` (Def 6.1 (iii)). Local
+      cusps of `Π_v` are not formalised; the cusp files `Theater/Cusp*.lean` treat the global
+      orbicurves. (b) The `D-Θ`-bridge (Def 4.6 (ii), Ex 4.4 (i)) needs the evaluation sections
+      `G_v → Π_v` at `V^bad` for the genuine `Π_v`; WP-B2a has them only for MR14's Tate curve.
+      The gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7) need both. None of this depends on `V^bad`
+      Frobenioid rigidity (#67, WP-H2d).
 - **WP-H2d** (after P-Cor53iv) *A faithful tempered Frobenioid at `V^bad`.*
   - *Status (2026-12-24, PR #69, branch `wp-h2d-faithful-tempfrob`): (1) done, (2) reduced, (3) done.*
     Design note: `Plans/WPH2dFaithfulTempFrob.md`.

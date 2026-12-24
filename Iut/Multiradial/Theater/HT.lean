@@ -9,7 +9,7 @@ import Iut.Multiradial.PrimeStrip.Phase1Switch
 import Iut.Multiradial.PrimeStrip.PivTateFrob
 import Iut.Multiradial.PrimeStrip.TempDeckAut
 import Iut.Multiradial.Theater.DHT
-import Iut.Multiradial.Theater.NFBridge
+import Iut.Multiradial.Theater.NFBridgeLift
 
 /-!
 # Object-level `Θ^{±ell}NF`-Hodge theaters with `F`-prime-strips (MR30 Phase I, WP-H2)
@@ -69,13 +69,15 @@ categories that induce an isomorphism of the associated `D`-bridges.
   `†F^⊚ ⇢ †F^⊛` (`NFGlobal.Iso`) and a class `†D^⊚± ≅ ‡D^⊚±`, compatible with the bridges through
   the associated `D`-prime-strips (relative to `ResInputs`, as `ThetaHT.Iso`).
 * **`HT.isoToD_bijective`: IUT I, Corollary 5.6 (i) and Corollary 6.12 (i) for `HT`**, with the
-  NF-bridge part of Corollary 5.6 (ii) for the data recorded (without `ψ^NF`, and for
-  isomorphisms compatible with `⇢` on the base categories only, not with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`):
+  NF-bridge part of Corollary 5.6 (ii) for the data recorded (without `ψ^NF`; the isomorphisms
+  of the global parts are compatible with `⇢` on the base categories and on the Frobenioids,
+  `NFArrow.IsoCompat`, WP-H2c part 2):
   `Isom(†HT, ‡HT) → Isom(†D_>, ‡D_>) × Isom(†D-HT, ‡D-HT)` is bijective, from `ResInputs` (whose
-  surjectivity part is `kummerLift`), Corollary 5.3 (iv) for `tempSlotV`, and for the global part
-  the named classical inputs `CmodSemiAbsConj` (for the `F^⊛`-lifting part of Corollary 5.3 (i)
-  for the models; Corollary 5.3 (i) for the models is proved in WP-H2c, `cor53i_of_cmod`), `hEl`,
-  `hS`, `hDGC`, `hj` (also Example 5.1 (i), `NFGlobal.Iso.toDcirc_bijective`);
+  surjectivity part is `kummerLift`), Corollary 5.3 (iv) for `tempSlotV` (now at `tempFrobVF`;
+  not proved, reduced to inputs that are possibly false, see above), and for the global part
+  the named classical inputs `hEl`, `hS`, `hDGC`, `hj`
+  (`NFGlobal.Iso.toDcirc_bijective`, `Theater/NFBridgeLift.lean`; `CmodSemiAbsConj` is no longer
+  an input);
   `HT.isoToD_bijective_phase1`: the same with `ResInputs` from the Phase I assumption
   `AbsTopIIICor110h` (`resInputs_phase1_all`; at `V^bad` it still needs `TauLift`, IUT I,
   Example 3.2 (vi)(f), recorded as an input) and Corollary 5.3 (iv) reduced by
@@ -86,8 +88,6 @@ categories that induce an isomorphism of the associated `D`-bridges.
 
 * The lift `ψ^NF : †F_J → †F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)): its target is
   defined through the localisations `†F^⊚|δ` (Example 5.4 (iv)), which are not formalised.
-  The compatibility of isomorphisms with `⇢` is required on the base categories only
-  (`Theater/NFBridge.lean`).
 * The `Θ`-bridge `†F_J → †HT^Θ` and the `Θ^±`-bridge `†F_T → †F_≻` (Definitions 5.5 (ii),
   6.11 (i)), and the gluings of Corollaries 5.6 (iii), 6.12 (ii) and Proposition 6.7: they need the
   corresponding `D`-bridges, which `DHT` does not have yet (WP-H1 remainder). So `theta` and the
@@ -363,16 +363,17 @@ def Iso.toD {A B : HT D} (x : A.Iso h B) : A.theta.toD.IsoClass B.theta.toD × D
 
 /-- **IUT I, Corollary 5.6 (i) and Corollary 6.12 (i)** for object-level `Θ^{±ell}NF`-Hodge
 theaters (without `ψ^NF` and without the `Θ`- and `Θ^±`-bridges, see the module docstring; the
-isomorphisms are compatible with `⇢` on the base categories only, not with
-`‡F^⊚ ≅ ‡F^⊛|‡D^⊚`): the
-map from isomorphisms of `HT`s to isomorphisms of the associated `D`-prime-strip `†D_>` and of the
-associated `D-Θ^{±ell}NF`-Hodge theaters is bijective. Inputs: `ResInputs` at `V^non` (`h`; they
-give Corollary 5.3 (ii), whose surjectivity is `kummerLift`), Corollary 5.3 (iv) for the
-genuine tempered slot (`hT`), and for the global part `†F^⊚ ⇢ †F^⊛` of the NF-bridge
-the named classical inputs `hC` (`CmodSemiAbsConj`, for Corollary 5.3 (i) for the models),
-`hEl`, `hS`, `hDGC`, `hj` (`NFGlobal.Iso.toDcirc_bijective`). -/
+isomorphisms of the global parts are compatible with `⇢` on the base categories and on the
+Frobenioids, `NFArrow.IsoCompat`): the map from isomorphisms of `HT`s to isomorphisms of the
+associated `D`-prime-strip `†D_>` and of the associated `D-Θ^{±ell}NF`-Hodge theaters is
+bijective. Inputs: `ResInputs` at `V^non` (`h`; they give Corollary 5.3 (ii), whose
+surjectivity is `kummerLift`), Corollary 5.3 (iv) for the
+genuine tempered slot (`hT`; at `tempFrobVF`, not proved, see `cor53iv_tempSlotV_of_kummer`), and
+for the global
+part `†F^⊚ ⇢ †F^⊛` of the NF-bridge the named classical inputs `hEl`, `hS`, `hDGC`, `hj`
+(`NFGlobal.Iso.toDcirc_bijective`). -/
 theorem isoToD_bijective (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor53iv)
-    (hC : CmodSemiAbsConj D) (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F))
@@ -382,7 +383,7 @@ theorem isoToD_bijective (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D)
       (FStrip.isoClassToD : P.IsoClass Q → P.toD.IsoClass Q.toD) := fun P Q =>
     FStrip.isoClassToD_bijective (fun v => (h v).1) (fun v => (h v).2.1)
       (fun v hv => (h v).2.2.1 hv) P Q
-  have hG := NFGlobal.Iso.toDcirc_bijective hC hEl hS hDGC hj A.nf B.nf
+  have hG := NFGlobal.Iso.toDcirc_bijective hEl hS hDGC hj A.nf B.nf
   constructor
   · rintro ⟨th, σ, FT, FJ, E, E', c1, c2⟩ ⟨th', σ', FT', FJ', F, F', c1', c2'⟩ hxy
     simp only [Iso.toD, Iso.toDHT, Prod.mk.injEq, DHT.IsoClass.mk.injEq] at hxy
@@ -412,7 +413,7 @@ theorem isoToD_bijective (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D)
 `isoToD_bijective`): lift an isomorphism of the associated `D`-data (`DStrip.nonempty_iso`,
 `DHT.nonempty_iso`) along `isoToD_bijective`. -/
 theorem nonempty_iso (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor53iv)
-    (hC : CmodSemiAbsConj D) (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
+    (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F))
@@ -420,7 +421,7 @@ theorem nonempty_iso (h : ∀ v : Vnon D, ResInputs D v) (hT : (tempSlotV D).Cor
   obtain ⟨f⟩ := DStrip.nonempty_iso A.theta.toD B.theta.toD
   obtain ⟨c⟩ := DHT.nonempty_iso A.toDHT B.toDHT
   obtain ⟨x, -⟩ :=
-    (isoToD_bijective h hT hC hEl hS hDGC hj A B).2 ((fun v => CatIsom.mk (f.1 v), f.2), c.toClass)
+    (isoToD_bijective h hT hEl hS hDGC hj A B).2 ((fun v => CatIsom.mk (f.1 v), f.2), c.toClass)
   exact ⟨x⟩
 
 /-- **IUT I, Corollaries 5.6 (i), 6.12 (i) for `HT` in Phase I form**: `ResInputs` from the
@@ -428,7 +429,7 @@ Phase I assumption `AbsTopIIICor110h` and [AbsAnab] Lemma 1.3.8 (`resInputs_phas
 `V^bad` the tempered inputs and `TauLift`, IUT I, Example 3.2 (vi)(f), still an input),
 Corollary 5.3 (iv) for `tempFrobVF` from the divisor part `CuspDivFixed`, the Kummer inputs and
 `TempAutLift` (`cor53iv_tempSlotV_of_kummer`; none of these is proved), and the named classical
-inputs of the global part of the NF-bridge (`CmodSemiAbsConj`, `hEl`, `hS`, `hDGC`, `hj`).
+inputs of the global part of the NF-bridge (`hEl`, `hS`, `hDGC`, `hj`).
 
 `hdiv : CuspDivFixed` is possibly false for `tempFrobVF`; if it fails, this theorem is vacuous
 for `tempSlotV`. -/
@@ -440,7 +441,6 @@ theorem isoToD_bijective_phase1 (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (hg : ∀ (v : Vnon D) (hv : v ∈ D.VBad), KummerGeomV hv)
     (hn : ∀ (v : Vnon D) (hv : v ∈ D.VBad), ConstNoDivV hv)
     (hlift : ∀ (v : Vnon D) (hv : v ∈ D.VBad), TempAutLift (tempDataV D) v hv)
-    (hC : CmodSemiAbsConj D)
     (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
     (hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out)
     (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
@@ -448,7 +448,7 @@ theorem isoToD_bijective_phase1 (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (A B : HT D) :
     Function.Bijective (Iso.toD : A.Iso (resInputs_phase1_all D h hΔ hbad) B → _) :=
   isoToD_bijective _ (cor53iv_tempSlotV_of_kummer (fun v _ => resInputs_phase1_all D h hΔ hbad v)
-    hdiv hg hn hlift) hC hEl hS hDGC hj A B
+    hdiv hg hn hlift) hEl hS hDGC hj A B
 
 end HT
 
