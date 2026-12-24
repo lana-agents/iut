@@ -782,8 +782,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       - Through WP-A1's contracted products, these are functors of `D^⊢`-prime-strips at `V^non`
         (`envSSFunctor`, `gaussSSFunctor`) with a natural `formalEvalNat`. Through WP-A3's
         `capsuleProd` they are functors of processions (`envSSProc`, `gaussSSProc`, natural
-        `formalEvalProc`, bijective at every `P`, in particular at `coricProc D n`; it takes the
-        hypothesis `0 < ℓ*`). `1 < recPrime G_v` is proved (`one_lt_recPrime_Gv`).
+        `formalEvalProc`, bijective at every `P`, in particular at `coricProc D n`; `0 < ℓ*` is proved, `lstar_pos`, from `ℓ ≥ 5`). `1 < recPrime G_v` is proved (`one_lt_recPrime_Gv`).
       - They depend on a strip only through its `V^non` constituents, read through `P_v ≌ B(G_v)⁰`.
     - **Not done.**
       - The limit over `N` and `lim_J`, the `ℕ`-grading, `∞Ψ`, and genuine splittings up to torsion.

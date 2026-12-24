@@ -53,8 +53,8 @@ functorial algorithm in the `D^⊢`-prime-strip `‡D^⊢`", and Cor. 4.5 (v) us
   equivariance through `shellLift_map`), and on the input groupoid
   `gaussSSProc D, envSSProc D : Input D ⥤ Type` (`P ↦ ∏_{j,t} Ψ(P_{j,t})`) with
   `formalEvalProc D`. **Proved**: `formalEvalNat_app_bijective` at every strip, with
-  `1 < recPrime G_v` proved from `recPrime_gal` (`one_lt_recPrime_Gv`); `0 < ℓ*` is taken as
-  the hypothesis `hl : 0 < lstar D` (a condition on `D`, not derived here).
+  `1 < recPrime G_v` proved from `recPrime_gal` (`one_lt_recPrime_Gv`); `0 < ℓ*` is proved
+  from `D.prime.five_le` (`lstar_pos`, `ℓ ≥ 5`, so `ℓ* ≥ 2`).
   The functors depend on a strip `P` only through its `D^⊢`-constituents at `V^non` (via the
   identifications with `B(G_v)⁰`); the `Ψ`-data are those of `G_v` read through them.
 
@@ -151,7 +151,10 @@ abbrev EnvSS : Type := unitsBar G × Multiplicative NNReal
 
 variable (J : Type) (wt : J → ℕ)
 
-/-- **The Gaussian vector** `(…, wt(j)² · log p_G, …)` (for `D`: `(…, j² · log p_v, …)`). -/
+/-- **The Gaussian vector** `(…, wt(j)² · log p_G, …)` (for `D`: `(…, j² · log p_v, …)`).
+Normalisation: at `V^bad` the paper's values are `q_v^{j²}`, i.e. `j² · log q_v`; here the
+`ℝ_{≥0}`-factor is spanned by `log p_v` (group-theoretic), which differs from `log q_v` by a
+positive scalar, so the generated rays agree. -/
 def gaussVec : J → ℝ := fun j => ((wt j : ℝ) ^ 2) * logPG G
 
 /-- **`Ψ^ss_gau(G) ⊆ ∏_{j ∈ J} Ψ^ss_cns(G)_j`** (IUT II Prop. 4.1 (iv)): diagonal units times
@@ -266,7 +269,7 @@ def gaussWt : Fin (lstar D) → ℕ := fun j => j.val + 1
 def envSSFunctor : DVdashStrip D ⥤ Type :=
   stripFunctor D fun v => envSSAct (Gv D v)
 
-/-- **`Ψ^ss_gau` of a `D^⊢`-prime-strip at `V^non`** (IUT II Prop. 4.1 (iv), Cor. 4.5 (iv), the
+/-- **`Ψ^ss_gau` of a `D^⊢`-prime-strip at `V^non`** (IUT II Prop. 4.1 (iv), Cor. 4.5 (iv), (v), the
 semi-simplified, mono-analytic form): `P ↦ ∏_{v ∈ V^non} Ψ^ss_gau(G_v)` read on `P_v`. -/
 def gaussSSFunctor : DVdashStrip D ⥤ Type :=
   stripFunctor D fun v => gaussSSAct (Gv D v) (Fin (lstar D)) (gaussWt D)
@@ -297,9 +300,16 @@ theorem one_lt_recPrime_Gv (v : Vnon D) : 1 < recPrime (Gv D v) := by
   rw [h]
   exact (Fact.out : (pv D v).Prime).one_lt
 
-/-- **The formal evaluation is bijective at every `D^⊢`-prime-strip** (given `0 < ℓ*`). -/
-theorem formalEvalNat_app_bijective (hl : 0 < lstar D) (P : DVdashStrip D) :
+/-- `0 < ℓ*`: `ℓ ≥ 5` (`D.prime.five_le`), so `ℓ* = (ℓ - 1) / 2 ≥ 2`. -/
+lemma lstar_pos : 0 < lstar D := by
+  have := D.prime.five_le
+  unfold lstar InitialThetaData.ℓ
+  omega
+
+/-- **The formal evaluation is bijective at every `D^⊢`-prime-strip** (`0 < ℓ*` by `lstar_pos`). -/
+theorem formalEvalNat_app_bijective (P : DVdashStrip D) :
     Function.Bijective ((formalEvalNat D).app P) := by
+  have hl := lstar_pos D
   have hb : ∀ v : Vnon D, Function.Bijective (shellLift (X := (P.non.comp v).C)
       (formalEval (Gv D v) (Fin (lstar D)) (gaussWt D))
       (formalEval_equivariant (Gv D v) (Fin (lstar D)) (gaussWt D))) := fun v =>
@@ -332,11 +342,11 @@ def gaussSSProc : Input D ⥤ Type := Procession.capsuleProd (gaussSSFunctor D)
 procession. -/
 def formalEvalProc : envSSProc D ⟶ gaussSSProc D := capsuleProdMap (formalEvalNat D)
 
-/-- **Bijective at every procession** (given `0 < ℓ*`), in particular at `Prc(n, ∘D^⊢_T)`
+/-- **Bijective at every procession** (`0 < ℓ*` by `lstar_pos`), in particular at `Prc(n, ∘D^⊢_T)`
 (`coricProc D n`). -/
-theorem formalEvalProc_app_bijective (hl : 0 < lstar D) (P : Input D) :
+theorem formalEvalProc_app_bijective (P : Input D) :
     Function.Bijective ((formalEvalProc D).app P) := by
-  have hb := fun j t => formalEvalNat_app_bijective D hl (P.obj j t)
+  have hb := fun j t => formalEvalNat_app_bijective D (P.obj j t)
   exact ⟨fun s s' h => funext fun j => funext fun t => (hb j t).1 (congrFun (congrFun h j) t),
     fun y => ⟨fun j t => ((hb j t).2 (y j t)).choose,
       funext fun j => funext fun t => ((hb j t).2 (y j t)).choose_spec⟩⟩

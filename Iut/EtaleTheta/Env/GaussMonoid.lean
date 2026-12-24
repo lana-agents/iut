@@ -274,7 +274,8 @@ theorem gaussMonoid_pow_le (U : Subgroup (G → μ)) (ξ : J → G → μ) (m : 
 /-- **`Ψ_{m·ξ}` is independent of the value-profile** (shape of IUT II Cor. 3.5 (ii) with
 `m = 2l`): if `ξ₁^m = ξ₂^m · diagCoc (κ · ∂ζ)` with `κ ∈ U`, then `Ψ_{m·ξ₁} = Ψ_{m·ξ₂}`. That the
 value-profiles of different choices of `D_{t,μ−}` satisfy the hypothesis (they differ by
-`2l`-torsion) is an input here. -/
+`2l`-torsion) is an input here. **Scope:** the discrepancy is a *diagonal* one (`diagCoc`); the
+per-label conjugations of Rem. 3.5.1 (i) are not covered. -/
 theorem gaussMonoid_pow_eq (U : Subgroup (G → μ)) {ξ₁ ξ₂ : J → G → μ} (m : ℕ) {κ : G → μ}
     (hκ : κ ∈ U) (ζ : μ) (h : ξ₁ ^ m = ξ₂ ^ m * diagCoc (κ * cob (ψ := ψ) ζ)) :
     gaussMonoid ψ U (ξ₁ ^ m) = gaussMonoid ψ U (ξ₂ ^ m) :=
