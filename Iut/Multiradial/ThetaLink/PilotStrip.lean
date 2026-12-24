@@ -95,10 +95,10 @@ theorem mulEquiv_mnat_apply (f : Multiplicative ℕ ≃* Multiplicative ℕ) (x 
   rw [hf] at hn
   have h1 : Multiplicative.toAdd n * Multiplicative.toAdd (f (Multiplicative.ofAdd 1)) = 1 := by
     have := congrArg Multiplicative.toAdd hn
-    rw [toAdd_pow, smul_eq_mul, toAdd_ofAdd, mul_comm] at this
+    rw [toAdd_pow, toAdd_ofAdd, smul_eq_mul] at this
     exact this
   have ha : f (Multiplicative.ofAdd 1) = Multiplicative.ofAdd 1 :=
-    congrArg Multiplicative.ofAdd (Nat.eq_one_of_mul_eq_one_left h1)
+    congrArg Multiplicative.ofAdd (Nat.mul_eq_one.mp h1).2
   rw [hf, ha]
   apply Multiplicative.toAdd.injective
   rw [toAdd_pow, toAdd_ofAdd, smul_eq_mul, mul_one]
@@ -157,16 +157,16 @@ def unitPart [Subsingleton Aˣ] [Subsingleton A'ˣ] (e : A × U ≃* A' × U') :
   invFun u := (e.symm (1, u)).2
   left_inv u := by
     have h : (e (1, u)).1 = 1 := by
-      have hu : IsUnit (e (1, u)) := (isUnit_of_mul_eq_one ((1 : A), u) (1, u⁻¹)
-        (by ext <;> simp)).map e
+      have hu : IsUnit (e (1, u)) := (isUnit_iff_exists_inv.mpr ⟨((1 : A), u⁻¹),
+        by ext <;> simp⟩ : IsUnit ((1 : A), u)).map e
       have h1 : IsUnit (e (1, u)).1 := hu.map (MonoidHom.fst A' U')
       exact congrArg Units.val (Subsingleton.elim h1.unit 1)
     change (e.symm (1, (e (1, u)).2)).2 = u
     rw [show ((1 : A'), (e (1, u)).2) = e (1, u) from Prod.ext h.symm rfl, e.symm_apply_apply]
   right_inv u := by
     have h : (e.symm (1, u)).1 = 1 := by
-      have hu : IsUnit (e.symm (1, u)) := (isUnit_of_mul_eq_one ((1 : A'), u) (1, u⁻¹)
-        (by ext <;> simp)).map e.symm
+      have hu : IsUnit (e.symm (1, u)) := (isUnit_iff_exists_inv.mpr ⟨((1 : A'), u⁻¹),
+        by ext <;> simp⟩ : IsUnit ((1 : A'), u)).map e.symm
       have h1 : IsUnit (e.symm (1, u)).1 := hu.map (MonoidHom.fst A U)
       exact congrArg Units.val (Subsingleton.elim h1.unit 1)
     change (e (1, (e.symm (1, u)).2)).2 = u
@@ -335,8 +335,8 @@ variable {D : InitialThetaData.{0}}
 /-- `O^▶ ≅ ℕ` for the model constituent. -/
 def blackNat (v : Vnon D) : OBlackV D v ≃* Multiplicative ℕ := (oBlackNat D v).symm
 
-/-- **Any two isomorphisms between `V^non`-constituents of the Θ-/`q`-pilot strips act in the same
-way on `M/M^×`** — four cases, all from `assocMap_prod_eq_of_nat`. -/
+/-- **Any two isomorphisms between `V^non`-constituents of the Θ-pilot and `q`-pilot strips act
+in the same way on `M/M^×`** — four cases, all from `assocMap_prod_eq_of_nat`. -/
 theorem assocMap_gauss_black (v : Vnon D) (e e' : (gaussComp D v).Iso (fBlackModel D v)) x :
     assocMap e.M.toMonoidHom x = assocMap e'.M.toMonoidHom x :=
   assocMap_prod_eq_of_nat (A := GaussBlackV D v) (U := OxMuBar (pv D v))

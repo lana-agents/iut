@@ -9,7 +9,8 @@ import Iut.Multiradial.ThetaLink.PilotStrip
 # The `Θ^{×μ}_gau`- and `Θ^{×μ}_LGP`-links as full poly-isomorphisms (MR30 Phase I, WP-T)
 
 IUT II, Corollary 4.10 (iii) (`references/iut2.txt`, l.9735–9772): "We shall refer to … the full
-poly-isomorphism `†F^{⊩▶×μ}_gau ⥲ ‡F^{⊩▶×μ}_△` as the `Θ^{×μ}_gau`-link `†HT^{Θ±ellNF} → ‡HT^{Θ±ellNF}`",
+poly-isomorphism `†F^{⊩▶×μ}_gau ⥲ ‡F^{⊩▶×μ}_△` as the `Θ^{×μ}_gau`-link
+`†HT^{Θ±ellNF} → ‡HT^{Θ±ellNF}`",
 and these are "[nonempty!] sets of isomorphisms". IUT III, Definition 3.8 (ii)
 (`references/iut3.txt`, l.6462–6500): "the full poly-isomorphism of `F^{⊩▶×μ}`-prime-strips
 `†F^{⊩▶×μ}_LGP ⥲ ∗F^{⊩▶×μ}_△`" is the `Θ^{×μ}_LGP`-link.
@@ -52,7 +53,8 @@ and these are "[nonempty!] sets of isomorphisms". IUT III, Definition 3.8 (ii)
 * **Cor. 4.10 (iv) at `V^non`**: `unitIso λ v`, the `O^{×μ}`-portion of `λ` at `v` (an
   automorphism of the `F^{⊢×μ}`-constituent `G_v ↷ O^{×μ}`, `fmuModel D v`; `unitPart`), and
   `unitIso_surjective`: the unit portions of the elements of the link are **all** families of such
-  automorphisms ("coincides with the full poly-isomorphism between these two `F^{⊢×μ}`-prime-strips").
+  automorphisms ("coincides with the full poly-isomorphism between these two
+  `F^{⊢×μ}`-prime-strips").
   The natural identifications `F^{⊢×μ}_△ ≅ F^{⊢×μ}_gau` of Cor. 4.10 (iv) are identities here
   (both unit portions are `O^{×μ}_{\bar{ℚ}_p}` with the Galois action): **by construction**.
   `dLink λ v` is the `G_v`-part (the induced isomorphism of `D^⊢`-constituents); its image is the
