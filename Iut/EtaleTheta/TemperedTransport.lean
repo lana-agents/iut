@@ -179,7 +179,8 @@ namespace Level
 lemma sp_comp_point (Lv : Level O R A) (t : Lv.L.B →ₐ[R] Ω) :
     Lv.sp V' (comap_eq_point σ hσ hV) ((σ : Ω →ₐ[R] Ω').comp t) = Lv.sp V hV t := by
   unfold Level.sp
-  rw [← sp_fieldHom (hV := hV) (σ : Ω →+* Ω') (commutes_K σ) hσ (Lv.point t) (Level.point_toSpec Lv t)]
+  rw [← sp_fieldHom (hV := hV) (σ : Ω →+* Ω') (commutes_K σ) hσ (Lv.point t)
+    (Level.point_toSpec Lv t)]
   congr 1
   rw [Level.point, Level.point, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
@@ -272,12 +273,14 @@ abbrev algOfEquiv : Algebra R R' := (e : R →+* R').toAlgebra
 /-- `R' → R` along `e⁻¹`, as an algebra. -/
 abbrev algOfEquivSymm : Algebra R' R := (e.symm : R' →+* R).toAlgebra
 
-lemma symm_smul (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) (a' : A') (r' : R') : e.symm (a' • r') = α.symm a' • e.symm r' := by
+lemma symm_smul (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) (a' : A') (r' : R') :
+    e.symm (a' • r') = α.symm a' • e.symm r' := by
   apply e.injective
   rw [AlgEquiv.apply_symm_apply, he, MulEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
 
 /-- The map of orbifolds `[Spec R' / A'] → [Spec R / A]` given by `e`. -/
-def orbMapOfEquiv (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) : @OrbMap R _ A _ _ R' _ (algOfEquiv e) A' _ _ :=
+def orbMapOfEquiv (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) :
+    @OrbMap R _ A _ _ R' _ (algOfEquiv e) A' _ _ :=
   letI := algOfEquiv e
   { α := α.symm.toMonoidHom
     map_smul := fun a' r => by
@@ -286,7 +289,8 @@ def orbMapOfEquiv (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) : @OrbM
     injective := e.injective }
 
 /-- The map of orbifolds `[Spec R / A] → [Spec R' / A']` given by `e⁻¹`. -/
-def orbMapOfEquivSymm (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) : @OrbMap R' _ A' _ _ R _ (algOfEquivSymm e) A _ _ :=
+def orbMapOfEquivSymm (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) :
+    @OrbMap R' _ A' _ _ R _ (algOfEquivSymm e) A _ _ :=
   letI := algOfEquivSymm e
   { α := α.toMonoidHom
     map_smul := fun a r' => by
@@ -298,7 +302,8 @@ def orbMapOfEquivSymm (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) : @
 compatible with the actions and with the geometric point: `temperedPi1Map` of `e` and of `e⁻¹`
 are inverse to each other. -/
 def temperedPi1RingEquiv (he : ∀ (a : A) (r : R), e (a • r) = α a • e r)
-    (hΩ : ∀ r, algebraMap R' Ω (e r) = algebraMap R Ω r) : temperedPi1 O R A V hV ≃ₜ* temperedPi1 O R' A' V hV :=
+    (hΩ : ∀ r, algebraMap R' Ω (e r) = algebraMap R Ω r) :
+    temperedPi1 O R A V hV ≃ₜ* temperedPi1 O R' A' V hV :=
   letI i₁ := algOfEquiv e
   letI i₂ := algOfEquivSymm e
   haveI : IsScalarTower K R R' := IsScalarTower.of_algebraMap_eq fun c => (e.commutes c).symm
