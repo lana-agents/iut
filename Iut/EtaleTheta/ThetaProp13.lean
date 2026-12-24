@@ -31,11 +31,12 @@ onto `Δ_Θ ⊆ Δ_X^Θ`) the restriction to `Δ_Θ` is the restriction to the c
   `ClassAtCusp` at the level `j`, for every `σ ∈ I_W ∩ H_X` the class `classAt η j n` at the
   image of `σ` in `Π^tp_Ÿ` is the `n`-th component of `e(σ̄)`, `σ̄ ∈ Δ_Θ` the image of `σ`.
 * `classAt_cusp_surjective`: the class maps the cusp inertia of `Ÿ` onto `μ_n`.
-* Concrete: **`exists_thetaClassTemp_deltaTheta`** — for the system of `exists_thetaClassTemp`,
-  under `CuspInertiaWeil` for `X = E_q ∖ {O}`: there is `e : Δ_Θ ≃* Ẑ(1)` (the natural
-  isomorphism of the debt) such that at every cusp place `W`, the cusp inertia maps onto `Δ_Θ`,
-  `I_W ∩ H_X` fixes `L 0` (proved), and, for every base point `V ≤ W`, under C1, **the theta class
-  `thetaClassTemp η n` restricted to the cusp inertia `I_x ≅ Δ_Θ` is `proj_n ∘ e`** for every `n`.
+* The concrete statement **`exists_thetaClassTemp_deltaTheta`** (under `CuspInertiaWeil` for
+  `X = E_q ∖ {O}`: there is `e : Δ_Θ ≃* Ẑ(1)` such that at every cusp place `W`, the cusp inertia
+  maps onto `Δ_Θ`, `I_W ∩ H_X` fixes `L 0`, and, for every base point `V ≤ W`, **the theta class
+  `thetaClassTemp η n` restricted to the cusp inertia `I_x ≅ Δ_Θ` is `proj_n ∘ e`** for every `n`)
+  is in `ThetaKerTheta.lean`, downstream of `levelsDominated_tate`: its system exposes C1 as the
+  proved binder `hC1`.
 
 The other half of Prop. 1.3 (the class comes from `(Π^tp_Y)^Θ`, i.e. vanishes on
 `Ker(Π^tp_Ÿ ↠ (Π^tp_Ÿ)^Θ)`; MR15's `hη13`) is not proved here.
@@ -258,75 +259,6 @@ theorem inertiaFixesLevel_of_le_mulByNField_two {L' : IntermediateField (K₀ K 
     (σ := ((galoisToH (σ : Ω ≃ₐ[(DX t).R] Ω) : (DX t).H) : Ω ≃ₐ[K₀ K τ] Ω))
     (fun z hz => fixes_L (σ : Ω ≃ₐ[(DX t).R] Ω) (by rw [fieldData_L]; exact hz)) hk hτ
     (fun z hz => (mem_inertiaGroup.1 σ.2).1 z hz) x (hL' hx)
-
-set_option maxHeartbeats 2000000 in
--- destructuring `exists_thetaClassTemp_cusps` (concrete Tate-curve levels) is slow to unify
-include h2 in
-/-- **[EtTh] Prop. 1.3 on `Δ_Θ`** (tempered form, ET l.1137–1270 with ET l.2272–2274), under the
-debt `CuspInertiaWeil` (G5c + G5d, owner PI1TOP/MR13) for `X = E_q ∖ {O}` and C1 (the former
-debt `InertiaFixesLevel (L 0)` is now part of the conclusion, `hL0`): there is an isomorphism
-`e : Δ_Θ ≃* Ẑ(1)` (`Δ_Θ ⊆ Δ_X^Θ`) such that,
-for the system of `exists_thetaClassTemp`, at every place `W ⊇ K` of `Ω` over the cusp
-(`τ ∉ W`):
-* the cusp inertia `I_W ∩ H_X` maps onto `Δ_Θ` (`I_x ↠ Δ_Θ`);
-* for every base point `V ≤ W` over `O` (such `V` exist), under C1, every
-  `σ ∈ I_W` maps into `Δ_Θ`, and **the étale theta class `thetaClassTemp η n` at the image of `σ`
-  in `Π^tp_Ÿ` is the `n`-th component of `e(σ̄)`** for every `n ≥ 1`: the restriction of the theta
-  class to `Δ_Θ` (realised by `I_x ⊆ Π^tp_Ÿ`) is the natural isomorphism `Δ_Θ ⊗ ℤ/n ≅ μ_n`;
-  in particular it maps the cusp inertia onto `μ_n` (`classAt_cusp_surjective`). -/
-theorem exists_thetaClassTemp_deltaTheta
-    (hG5 : CuspInertiaWeil (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
-      (hemiL_open t))) :
-    ∃ (e : thetaSubD (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
-        (hemiL_open t)) ≃* ZHatOne (F (fieldData (transcendental_tau t.tateCurve)
-          (hemiData t.tateCurve).L (hemiL_open t))) Ω)
-      (L : ℕ → IntermediateField (K₀ K τ) Ω)
-      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
-      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
-      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
-      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
-      (hL0 : ∀ (W : ValuationSubring Ω), (∀ c : K, algebraMap K Ω c ∈ W) → τ ∉ W →
-        InertiaFixesLevel (transcendental_tau t.tateCurve) (hemiL_open t) (L 0) W),
-      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
-      (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O),
-        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
-          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
-      ∀ (W : ValuationSubring Ω) (hk : ∀ c : K, algebraMap K Ω c ∈ W) (hτ : τ ∉ W),
-        (∀ δ ∈ thetaSubD (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
-            (hemiL_open t)), ∃ σ, inertiaToTheta _ hk σ = δ) ∧
-        (∃ V : ValuationSubring Ω, V ≤ W ∧ V.comap (algebraMap K Ω) = O) ∧
-        ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (hVW : V ≤ W)
-          (hC1 : LevelsDominated V hV (tateDataX O hO hs h12) hL),
-          (∀ σ : inertiaGroup (DX t).R W,
-            ∃ hσ : inertiaToTheta _ hk (inertiaX σ) ∈ thetaSubD (fieldData
-                (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L (hemiL_open t)),
-              ∀ (n : ℕ) [NeZero n],
-                ContH1.evalTriv ⟨_, inertiaToTempered_mem_piYddotX V hV _ hL hVW σ (hL0 W hk hτ σ)⟩
-                    (inertiaToTempered_piYddotX_smul hk hVW σ (hL0 W hk hτ σ) n)
-                    (thetaClassTemp η hC1 n) =
-                  ZHatOne.proj (⟨n, Nat.cast_ne_zero.mpr (NeZero.ne n)⟩ :
-                    KummerIndex (F (fieldData (transcendental_tau t.tateCurve)
-                      (hemiData t.tateCurve).L (hemiL_open t)))) (e ⟨_, hσ⟩)) ∧
-          ∀ (n : ℕ) [NeZero n] (ζ : Mu n Ω), ∃ σ : inertiaGroup (DX t).R W,
-            ContH1.evalTriv ⟨_, inertiaToTempered_mem_piYddotX V hV _ hL hVW σ (hL0 W hk hτ σ)⟩
-                (inertiaToTempered_piYddotX_smul hk hVW σ (hL0 W hk hτ σ) n)
-                (thetaClassTemp η hC1 n) = ζ := by
-  obtain ⟨e, he⟩ := hG5
-  obtain ⟨L, hL, hX, het, η, htr, hcomp, hcusp, hL02⟩ := exists_thetaClassTemp_cusps h2 h12 hs O hO
-  have hL0 : ∀ (W : ValuationSubring Ω), (∀ c : K, algebraMap K Ω c ∈ W) → τ ∉ W →
-      InertiaFixesLevel (transcendental_tau t.tateCurve) (hemiL_open t) (L 0) W :=
-    fun W hk hτ => inertiaFixesLevel_of_le_mulByNField_two hL02 hk hτ
-  refine ⟨e, L, hL, hX, het, η, hL0, htr, hcomp, fun W hk hτ => ⟨(he W hk hτ).1,
-    (hcusp W hk hτ).1, fun V hV hVW hC1 => ⟨fun σ => ?_, fun n _ ζ => ?_⟩⟩⟩
-  · obtain ⟨hσ, -⟩ := (he W hk hτ).2 (inertiaX σ)
-    refine ⟨hσ, fun n _ => ?_⟩
-    obtain ⟨hσ', H⟩ := classAt_deltaTheta η hC1 (n - 1) n hk hVW (he W hk hτ).2 (hL0 W hk hτ)
-      ((hcusp W hk hτ).2 V hV hVW hC1 (n - 1) n
-        ⟨2, by rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n))]; ring⟩) σ
-    exact H
-  · exact classAt_cusp_surjective η hC1 (n - 1) n hk hVW (hL0 W hk hτ)
-      ((hcusp W hk hτ).2 V hV hVW hC1 (n - 1) n
-        ⟨2, by rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n))]; ring⟩) ζ
 
 end Main
 

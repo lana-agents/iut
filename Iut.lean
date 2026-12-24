@@ -353,6 +353,7 @@ import Iut.Frobenioid.Tempered.EllGal
 import Iut.Frobenioid.Tempered.EllRad
 import Iut.Frobenioid.Tempered.EllTate
 import Iut.Frobenioid.Tempered.EllTateAn
+import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.EllTheta
 import Iut.Frobenioid.Tempered.EnvChoice
 import Iut.Frobenioid.Tempered.EnvTransport
@@ -563,6 +564,8 @@ import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.HT
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
+import Iut.Multiradial.Theater.MapRigid
+import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear

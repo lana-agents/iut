@@ -96,7 +96,9 @@ of `|U| = 1`, fixed by the base point of the fibre functor). Consequently:
   `ℤ × ℤ/2` when `K` is algebraically closed (an involution of `R` fixing `K ∋ √-1` would have a
   real closed fixed field), so no such `γ` is constructed; `gammaChi` covers the `χ`-part.
 * **`CuspDecompFix`** is the T7c debt "CuspSet = geometric cusps" in the form consumed here.
-  Nonemptiness of `CompSys` is not used.
+  Nonemptiness of `CompSys` is not used. It is not proved: `EllTateCusp.lean` reduces it for the
+  Tate action to `cuspDecomp i ≤ ker tateDeck` (an `iff`) and shows that it fails for arbitrary
+  places `W i` (tfg's `CuspSet` does not restrict them to cusps).
 -/
 
 noncomputable section
@@ -415,13 +417,17 @@ variable {K : Type u} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametr
   {ι : Type u} (W : ι → ValuationSubring Ω) (hVW : ∀ i, V ≤ W i)
   (ρ : temperedPi1 O R A V hV →* GalDeck t) (α : ι → Cusp t)
 
--- TODO(MR18): prove `CuspDecompFix` for the genuine action `tateGalDeckK` (`TateGalSigma`) over
--- `𝕂 = KbarCompl` (`KbarCompletion`) and the analytic cusps below the cuspidal places of
--- `Multiradial/Theater/CuspPlaces` (`cuspDecomp`, `isCuspPlace_smul`); this needs the dictionary
--- between the algebraic cusp places of the Tate curve and the cusps of `Ÿ_∞` (wave 1 T5 stretch).
+-- TODO(MR18): `CuspDecompFix` is NOT proved for the genuine action. `EllTateCusp.lean` reduces it
+-- exactly, for the Tate action `tateGalDeck σ hσ` (any `σ` fixing `s`, e.g. `tateGalDeckK`), to
+-- `cuspDecomp i ≤ ker tateDeck` (`cuspDecompFix_tateGalDeck_iff`), and proves that it is FALSE
+-- for arbitrary places `W i` (`not_cuspDecompFix_tateGalDeck_top`, `W i = ⊤`): the places must
+-- be restricted to places over the origin of `E`, where the missing input
+-- `N(I^tp_W) ≤ Π^tp_Ÿ` has no published statement in this form (see `EllTateCusp`).
 /-- **Explicit hypothesis (T7c debt "CuspSet = geometric cusps")**: the decomposition group
 `D_i = N(I^tp_{W i})` of the base cusp over `W i` fixes the analytic cusp `α i` of `Ÿ_∞` below
-it. -/
+it. A hypothesis on the input `(W, ρ, α)`, not a theorem: for the Tate action it is equivalent to
+`cuspDecomp i ≤ ker tateDeck` and it is false when some `W i` is not a cusp
+(`EllTateCusp.lean`). -/
 def CuspDecompFix : Prop :=
   ∀ i, ∀ g ∈ cuspDecomp O R A hV W hVW i, ρ g • (Sum.inr (α i) : EllPrime t) = Sum.inr (α i)
 

@@ -30,7 +30,20 @@ class-level form `ThetaAutLift` of PR #40 (`Env/Genuine.lean`), and proves:
   existing MR15 debt `TempThetaAutLift` (the lifting of automorphisms of `Π^tp_X` to the model
   environment `thetaEnv` of the theta class, [EtTh] Cor. 2.18(iv)). It is
   `autLiftsToEnv_of_thetaAutLift` applied to this class; it does not remove `TempThetaAutLift`,
-  but reduces it to a published theorem plus `FISlim`.
+  but reduces it to `EtThThm16` plus `FISlim`. `EtThThm16` is an adapted **(verify)** form of
+  Thm. 1.6, not the published statement itself (see below), and `FISlim` is **not published**: it
+  is reduced to `TempSlimPiX` + `PiYFIOpen`, and `PiYFIOpen` has no known source and is possibly
+  false.
+
+## What the debt asserts beyond Thm. 1.6 (i), (iii)
+
+`EtThThm16` is [EtTh] Thm. 1.6 (i)–(iii) in encoded form. Besides (i) and (iii) it also asserts
+two things:
+
+* **`Π^tp_Y` is preserved.** This goes beyond the statement of 1.6(i), which is only about
+  `Π^tp_Ÿ`. It comes from the proof of 1.6 or from [EtTh] Cor. 2.18(i).
+* **`u` is compatible with the cyclotomic character.** This comes from 1.6(ii) /
+  [AbsAnab] Lemma 1.3.8.
 
 ## How `ThetaAutLift` encodes Thm. 1.6, and the deviations (verify)
 
@@ -41,15 +54,18 @@ argument), the Kummer cocycles are mapped to Kummer cocycles, and the class `x` 
 `(α, u)` is `x · κ · δ⁻¹` with `κ` a Kummer cocycle of `G_k` and `δ` the restriction of a cocycle
 `δ_Y` on `Π^tp_Y` whose `Π^tp_X`-conjugates differ from it by Kummer cocycles and coboundaries
 (`ShiftConj`). Compared with Thm. 1.6 this is **weaker** in three places, so it is implied by
-Thm. 1.6 if the encoding is right:
+Thm. 1.6 if the encoding is right. (Here `K̈ = K(q^{1/2}) = K`, because `s² = q` in MR14, so the
+constants of Thm. 1.6 are `O^×_{K̈} = O^×` and the weakening to `K^×` is as stated.)
 
-* the constants are all Kummer cocycles of `G_k` (`K^×`), not only those of `O^×_K`;
+* the constants are all Kummer cocycles of `G_k` (`K^×`), not only those of `O^×_K̈`
+  (`K̈ = K` since `s² = q`);
 * the `ℤ`-conjugate is encoded by the shift `δ_Y` (by [EtTh] Prop. 1.5(iii) conjugation by
   `a ∈ ℤ` changes `η̈^Θ` by `−2a·log(Ü) − (a²/2)·log(q_X)` up to `O^×`; `2·log(Ü) = log(U)` is a
   Kummer class on `Π^tp_Y`, and the `ℤ`-translates of `U` are `K^×`-multiples of `U`, which is
   `ShiftConj`);
 * the automorphism `u` of the cyclotome is only asserted to exist (Thm. 1.6(ii) pins it down as
-  the one induced on `Δ_Θ ⊗ ℤ/n ≅ μ_n`, [EtTh] Prop. 1.3).
+  the one induced on `Δ_Θ ⊗ ℤ/n ≅ μ_n`, [EtTh] Prop. 1.3); but see above: the debt does assert its
+  compatibility with the cyclotomic character.
 
 **(verify)** Points not checked in Lean and to be checked against the text:
 * [EtTh] Thm. 1.6 is for `K` a **finite extension of `ℚ_p`**. MR14's setting (`k`, `O`) is more
