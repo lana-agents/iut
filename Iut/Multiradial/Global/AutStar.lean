@@ -462,8 +462,9 @@ theorem transport_eq {A B : DCircCat D} (a : A ⟶ B) (x : HStar pr) : transport
 
 /-- **Transport invariance of the Kummer classes of `F_mod^×`** (the statement underlying IUT I,
 Example 5.1 (v); IUT III, Theorem 3.11 (iii)(d), at the level of `D^⊚`s; not the paper's coricity,
-which needs the cyclotome reconstruction, see the module docstring): the transport along every isomorphism `a : A ⟶ B` maps the
-Kummer class of `f ∈ F_mod^×` read on `A` to the Kummer class of `f` read on `B`. -/
+which needs the cyclotome reconstruction, see the module docstring): the transport along
+every isomorphism `a : A ⟶ B` maps the Kummer class of `f ∈ F_mod^×` read on `A` to the Kummer
+class of `f` read on `B`. -/
 theorem transport_kummerStar {A B : DCircCat D} (a : A ⟶ B) (f : (Fmod D)ˣ) :
     transport pr a (kummerStar pr hc f) = kummerStar pr hc f :=
   transport_eq pr a _
