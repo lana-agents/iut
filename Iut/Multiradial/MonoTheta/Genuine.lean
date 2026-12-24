@@ -64,7 +64,7 @@ class and its `l`-th root for the abstract Tate curve). That comparison is **WP-
   - `EtThCor218 hv N x` ([EtTh] Cor. 2.18(iv), surjectivity): every automorphism of `Π_v` lifts to
     an automorphism of `envD hv N x` over it;
   - `EtThCor219 hv N x` ([EtTh] Cor. 2.19(i), (iii)): cyclotomic rigidity of `envD hv N x` with the
-    intrinsic inputs `thetaLV`, `thetaKV`, and constant multiple rigidity (class level:
+    intrinsic inputs `thetaLV`, `thetaKV`, and scalar multiple rigidity (class level:
     `ThetaAutLift`, automorphisms of `Π_v` map the class to itself up to a Kummer class and an
     admissible shift).
 * Consequences: `exists_iso_envD` (functoriality of `envD` in automorphisms of `Π_v`, from
@@ -288,7 +288,7 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
 /-- **Named debt (Phase I, plan §3.1 #13): [EtTh] Cor. 2.19(i), (iii) for the genuine `Π_v`**:
 
 * (i) cyclotomic rigidity of `envD hv N x` (`EtThCor219Cyc`);
-* (iii) constant multiple rigidity, in the class-level form `ThetaAutLift` (PR #40): every
+* (iii) scalar multiple rigidity, in the class-level form `ThetaAutLift` (PR #40): every
   automorphism of `Π_v`, with compatible automorphisms of `G_{K_v}` and `μ_N`, preserves
   `Π^tp_Y̲`, `Π^tp_Ÿ̲` and the Kummer cocycles, and maps the class `x` to `x` times a Kummer class
   and an admissible shift ([EtTh] Cor. 2.19(iii), resting on Thm. 1.6; the `μ_l`-indeterminacy
