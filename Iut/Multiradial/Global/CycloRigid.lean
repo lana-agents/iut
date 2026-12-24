@@ -18,7 +18,8 @@ observation that, relative to the natural inclusion `Q ↪ Ẑ ⊗ Q`, `Q_{>0} �
 exists a unique isomorphism of cyclotomes `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛_{∞κ})` [...]". In the same
 way, for `F^×` (rather than the rational functions): "there exists a unique isomorphism of
 cyclotomes `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)` such that the resulting isomorphism between direct limits
-of cohomology modules induces isomorphisms `M^⊛(†D^⊚) ≅ †M^⊛`, [...] `M^⊛_mod(†D^⊚) ≅ †M^⊛_mod` [...]
+of cohomology modules induces isomorphisms `M^⊛(†D^⊚) ≅ †M^⊛`, [...] `M^⊛_mod(†D^⊚) ≅ †M^⊛_mod`
+[...]
 in a fashion that is compatible with the integral submonoids `O^▷_p`".
 
 The *existence* of such an isomorphism is part of the published reconstruction ([AbsTopIII],
@@ -26,7 +27,8 @@ Theorem 1.9 (b), (d)). The *uniqueness* is the IUT-internal argument quoted abov
 the uniqueness, and uses it to remove the by-construction choice left by WP-C3 (PR #59).
 
 **What WP-C3 left.** In WP-C3 (`Global/AutStar.lean`, PR #59) the transport along an
-isomorphism `a` of `D^⊚`s acts on `H¹(Aut(Π), Ẑ(1))` through the automorphism `(Aut(σ_a), σ_a·)` of the
+isomorphism `a` of `D^⊚`s acts on `H¹(Aut(Π), Ẑ(1))` through the automorphism `(Aut(σ_a), σ_a·)` of
+the
 pair `Aut(Π) ↷ Ẑ(1)`. Its coefficient leg `σ_a·` on the model `Ẑ(1)` is a *choice*. Every
 `z ↦ (σ_a · z)^λ` with `λ ∈ Ẑ^×` is an equally semilinear leg, and that `Ẑ^×` indeterminacy is
 what cyclotomic rigidity removes.
@@ -39,9 +41,11 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
 `w(f) = 1`, and `O^▷ = {a : w(a) ≥ 0}` (`intUnits w`).
 
 1. **Rigidity (`eq_of_map_kummerQ_mem`).** Let `χ` be a continuous, `Q`-equivariant
-   automorphism of `Ẑ(1)`. If the induced map `χ_*` on `H¹(Q, Ẑ(1))` sends `κ(f)` into `κ(O^▷)`, then
+   automorphism of `Ẑ(1)`. If the induced map `χ_*` on `H¹(Q, Ẑ(1))` sends `κ(f)` into `κ(O^▷)`,
+   then
    `χ = id`. This is the "`Q_{>0} ∩ Ẑ^× = {1}`" step, proved level by level:
-   * on `μ_n`, `χ` is `ζ ↦ ζ^{λ_n}` (`exists_proj_map_eq_zpow`: `μ_n(Ω)` is cyclic, and `χ` preserves
+   * on `μ_n`, `χ` is `ζ ↦ ζ^{λ_n}` (`exists_proj_map_eq_zpow`: `μ_n(Ω)` is cyclic, and `χ`
+     preserves
      `ker(Ẑ(1) → μ_n)`, the `n`-th powers);
    * from `χ_*κ(f) = κ(g)`, the element `f^{λ_n}/g` has an `n`-th root fixed by `pr(Q)`
      (`exists_fixed_root`, a cocycle computation);
@@ -60,7 +64,8 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
    `Ẑ(1)`, i.e. `ψ(pr(q) z) = pr(τ q) ψ(z)` (`Leg τ`). It induces the automorphism `legMap τ ψ` of
    `H¹(Q, Ẑ(1))` (on cocycles, `c ↦ ψ ∘ c ∘ τ⁻¹`). A leg is **Kummer-compatible** if `legMap τ ψ`
    maps `κ(O^▷)` onto itself (`IsKummerCompatible`); this is the compatibility of IUT I Ex 5.1 (v)
-   quoted above. There is **at most one** Kummer-compatible leg over any `τ` (`legs_unique`, from 1).
+   quoted above. There is **at most one** Kummer-compatible leg over any `τ` (`legs_unique`, from
+   1).
    For `τ = conj γ` an inner automorphism, the action `z ↦ pr(γ) z` is one
    (`smulLeg_isKummerCompatible`, because inner automorphisms act trivially on `H¹`,
    `ContH1.conjSMul_eq`). Hence the set of Kummer-compatible legs over `conj γ` is exactly
@@ -91,7 +96,8 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
 * **The cyclotome is not reconstructed group-theoretically from `Π = π₁(C̲_K)`.** The coefficients
   are still the model `Ẑ(1) = lim μ_n(F̄)`, with `Q` acting through `pr` (at the Phase I instance,
   `prStar` of WP-C3: model data through Phase I). The group-theoretic cyclotome
-  `μ^Θ_Ẑ(Π) = M_X = Hom(H²(Δ_X, Ẑ), Ẑ)` of [AbsTopIII] Thm 1.9 (b) / Prop 1.4 (ii) exists in the repository
+  `μ^Θ_Ẑ(Π) = M_X = Hom(H²(Δ_X, Ẑ), Ẑ)` of [AbsTopIII] Thm 1.9 (b) / Prop 1.4 (ii) exists in the
+  repository
   only in Galois models of curves (`Reconstruction/Thm19/CycloIso.lean`, `CycloBridge.lean`:
   `cycloIso Φ`). Applying it to the genuine `π₁(C̲_K)` needs `Δ_X` and the cuspidal inertia
   reconstructed from `Π`, which is not done. Item 2 is stated for an arbitrary `Λ`, so it applies
@@ -140,6 +146,10 @@ theorem exists_proj_map_eq_zpow [IsAlgClosed Ω] (χ : ZHatOne K Ω →* ZHatOne
   exact ((ZHatOne.proj i).liftOfRightInverse_comp_apply (Function.surjInv hs)
     (Function.rightInverse_surjInv hs) ⟨g, hker⟩ z).symm
 
+/-- `(x^l)^n = (x^n)^l`. -/
+lemma zpow_pow_comm {G : Type*} [Group G] (x : G) (l : ℤ) (n : ℕ) : (x ^ l) ^ n = (x ^ n) ^ l := by
+  rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast]
+
 /-- In a group, `x^n = 1` and `n ∣ l - m` give `x^l = x^m`. -/
 lemma zpow_eq_zpow_of_dvd {G : Type*} [Group G] {x : G} {n : ℕ} (hx : x ^ n = 1) {l m : ℤ}
     (h : (n : ℤ) ∣ l - m) : x ^ l = x ^ m := by
@@ -180,8 +190,8 @@ theorem exists_fixed_root (hpr : Continuous pr) (χ : ZHatOne K Ω →* ZHatOne 
   -- the coboundary on `Q`
   have h1 : ∃ m : ZHatOne K Ω, ∀ q : Q,
       pr q • m / m = χ (cf (pr q)) / cg (pr q) := by
-    rw [kummerQ, kummerQ, MonoidHom.comp_apply, MonoidHom.comp_apply, ← hcf, ← hcg, infl, infl,
-      coefMap, ContH1.map_mk, ContH1.map_mk, ContH1.map_mk, ContH1.mk_eq_mk_iff] at h
+    rw [kummerQ, MonoidHom.comp_apply, MonoidHom.comp_apply, ← hcf, ← hcg, infl, coefMap,
+      ContH1.map_mk, ContH1.map_mk, ContH1.map_mk, ContH1.mk_eq_mk_iff] at h
     obtain ⟨m, hm⟩ := h
     exact ⟨m, fun q => hm q⟩
   obtain ⟨m, hm⟩ := h1
@@ -225,12 +235,12 @@ theorem exists_fixed_root (hpr : Continuous pr) (χ : ZHatOne K Ω →* ZHatOne 
     apply Additive.ofMul.injective
     have e2 := congrArg Additive.ofMul e1'
     simp only [ofMul_mul, ofMul_div, ofMul_zpow] at e2 ⊢
-    rw [div_eq_iff_eq_mul] at e2
-    linear_combination (norm := abel) e2
-  · rw [div_pow, mul_pow, mul_pow, ← zpow_natCast, ← zpow_natCast, ← zpow_natCast, ← zpow_natCast,
-      ← zpow_mul, ← zpow_mul, mul_comm l, zpow_mul, zpow_mul, zpow_natCast, zpow_natCast,
-      zpow_natCast, zpow_natCast, hαf, hαg, Mu.val_pow_n, Mu.val_pow_n, Mu.val_pow_n, one_zpow,
-      mul_one, mul_one, mul_one, map_div, map_zpow]
+    apply eq_of_sub_eq_zero
+    rw [← sub_eq_zero.mpr e2]
+    simp only [smul_add, smul_sub]
+    abel
+  · rw [div_pow, mul_pow, mul_pow, mul_pow, zpow_pow_comm, zpow_pow_comm, hαf, hαg, Mu.val_pow_n,
+      Mu.val_pow_n, Mu.val_pow_n, one_zpow, mul_one, mul_one, mul_one, map_div, map_zpow]
 
 omit [IsAlgClosed Ω] in
 /-- **Norms from the fixed field of an open image**: let `L` be the fixed field of `pr(Q)` (finite
@@ -302,6 +312,7 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
     have hij : i ≤ j := Dvd.intro d rfl
     obtain ⟨l, hl⟩ := exists_proj_map_eq_zpow χ.toMonoidHom j
     obtain ⟨β, hβ, hβn⟩ := exists_fixed_root hpr χ.toMonoidHom hχc hχ hg.symm j l hl
+    have hl' : ∀ z, ZHatOne.proj j (χ z) = ZHatOne.proj j z ^ l := hl
     obtain ⟨b, hb⟩ := hd j.n _ β hβ hβn
     -- apply `w`: `d (l - m) = n d w(b)`
     have hw := congrArg (fun x => Multiplicative.toAdd (w x)) hb
@@ -317,11 +328,13 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
       rw [hw]
       ring
     have e := ZHatOne.transition_proj hij (χ z)
-    rw [← e, hl, map_zpow, ZHatOne.transition_proj hij z]
+    rw [← e, hl', map_zpow, ZHatOne.transition_proj hij z]
     exact zpow_eq_zpow_of_dvd (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one])) hdiv
   have hpow : ∀ z, χ z = z ^ m := fun z =>
     Subtype.ext (funext fun i => (hlev i z).trans (map_zpow (ZHatOne.proj i) z m).symm)
   -- `m = 1`
+  have hm0 : 0 ≤ m := hg0
+  haveI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
   have hm1 : m = 1 := by
     by_contra hne
     -- a level `N ≥ 2` with `N ∣ m`
@@ -329,8 +342,9 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
       rcases eq_or_ne m 0 with h0 | h0
       · exact ⟨2, le_rfl, h0 ▸ dvd_zero _⟩
       · refine ⟨m.toNat, by omega, ?_⟩
-        rw [Int.toNat_of_nonneg hg0]
+        rw [Int.toNat_of_nonneg hm0]
     let iN : KummerIndex K := kIdx N (by omega)
+    haveI : NeZero N := ⟨by omega⟩
     haveI : NeZero (N : Ω) := ⟨Nat.cast_ne_zero.2 (by omega)⟩
     obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Ω N
     let ζN : Mu N Ω := hζ.toRootsOfUnity
@@ -338,11 +352,15 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
     have h1 : ZHatOne.proj iN y = 1 := by
       rw [← χ.apply_symm_apply y, hlev]
       exact (zpow_eq_zpow_of_dvd (x := ZHatOne.proj iN (χ.symm y))
-        (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one])) (by simpa using hNm)).trans
+        (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one]))
+        (show ((iN.n : ℕ) : ℤ) ∣ m from hNm)).trans
         (zpow_zero _)
     have : (ζ : Ω) = 1 := by
-      have := congrArg (fun x : Mu N Ω => ((Mu.val x : Ωˣ) : Ω)) (hy.symm.trans h1)
-      simpa [ζN, Mu.val] using this
+      have h2 : ζN = 1 := hy.symm.trans h1
+      have := congrArg (fun x : Mu N Ω => ((Mu.val x : Ωˣ) : Ω)) h2
+      rw [map_one, Units.val_one] at this
+      change ((hζ.toRootsOfUnity : Ωˣ) : Ω) = 1 at this
+      rwa [IsPrimitiveRoot.val_toRootsOfUnity_coe] at this
     exact hζ.ne_one (by omega) this
   intro z
   rw [hpow, hm1, zpow_one]
@@ -397,7 +415,7 @@ theorem rigidIso_unique (hpr : Continuous pr) (hopen : IsOpen (pr.range : Set (�
   have hmem := hS₂ ⟨s, hs, rfl⟩
   rw [← hcomp, hsf] at hmem
   have hid := eq_of_map_kummerQ_mem hpr hopen w hf χ hχc hχ hmem
-  ext x
+  refine ContinuousMulEquiv.ext fun x => ?_
   have := hid (ψ₁ x)
   change ψ₂ (ψ₁.symm (ψ₁ x)) = ψ₁ x at this
   rw [ContinuousMulEquiv.symm_apply_apply] at this
@@ -417,8 +435,9 @@ def Leg (τ : Q ≃ₜ* Q) : Type :=
 def legMap {τ : Q ≃ₜ* Q} (ψ : Leg pr τ) : HQ pr →* HQ pr :=
   ContH1.map (τ.symm.toMulEquiv.toMonoidHom) τ.symm.continuous
     (ψ.1.toMulEquiv.toMonoidHom : Coef pr →* Coef pr) ψ.1.continuous fun q z => by
-      change ψ.1 (pr (τ.symm q) • z) = pr q • ψ.1 z
-      rw [ψ.2, ContinuousMulEquiv.apply_symm_apply]
+      have := ψ.2 (τ.symm q) z
+      rw [ContinuousMulEquiv.apply_symm_apply] at this
+      exact this
 
 variable (hpr : Continuous pr) (w : Kˣ →* Multiplicative ℤ)
 
@@ -465,11 +484,22 @@ theorem legs_unique (hopen : IsOpen (pr.range : Set (Ω ≃ₐ[K] Ω)))
     exact ⟨x, hx, rfl⟩
   have hid := eq_of_map_kummerQ_mem hpr hopen w hf χ hχc hχ hmem
   apply Subtype.ext
-  ext z
+  refine ContinuousMulEquiv.ext fun z => ?_
   have := hid (ψ₁.1 z)
   change ψ₂.1 (ψ₁.1.symm (ψ₁.1 z)) = ψ₁.1 z at this
   rw [ContinuousMulEquiv.symm_apply_apply] at this
   exact this.symm
+
+/-- `ContH1.map` depends only on the two homomorphisms (proof arguments are irrelevant). -/
+lemma map_congr' {G H M N : Type*} [Group G] [TopologicalSpace G] [CommGroup M] [TopologicalSpace M]
+    [IsTopologicalGroup M] [MulDistribMulAction G M] [Group H] [TopologicalSpace H] [CommGroup N]
+    [TopologicalSpace N] [IsTopologicalGroup N] [MulDistribMulAction H N] {φ φ' : H →* G}
+    {f f' : M →* N} (hφ : φ = φ') (hf : f = f') {h1 : Continuous φ} {h1' : Continuous φ'}
+    {h2 : Continuous f} {h2' : Continuous f'} {h3 : ∀ h m, f (φ h • m) = h • f m}
+    {h3' : ∀ h m, f' (φ' h • m) = h • f' m} :
+    ContH1.map φ h1 f h2 h3 = ContH1.map φ' h1' f' h2' h3' := by
+  subst hφ hf
+  rfl
 
 /-! #### Inner automorphisms -/
 
@@ -480,12 +510,21 @@ def conjCont (γ : Q) : Q ≃ₜ* Q where
     change Continuous fun q => γ * q * γ⁻¹
     fun_prop
   continuous_invFun := by
-    change Continuous fun q => γ⁻¹ * q * γ⁻¹⁻¹
+    change Continuous fun q => (MulAut.conj γ).symm q
+    simp only [MulAut.conj_symm_apply]
     fun_prop
 
 /-- **The action of `pr(γ)` on `Ẑ(1)`** as a continuous automorphism. -/
 def smulCont (γ : Q) : ZHatOne K Ω ≃ₜ* ZHatOne K Ω where
-  toMulEquiv := MulDistribMulAction.toMulEquiv (ZHatOne K Ω) (pr γ)
+  toFun z := pr γ • z
+  invFun z := pr γ⁻¹ • z
+  left_inv z := by
+    change pr γ⁻¹ • pr γ • z = z
+    rw [smul_smul, ← map_mul, inv_mul_cancel, map_one, one_smul]
+  right_inv z := by
+    change pr γ • pr γ⁻¹ • z = z
+    rw [smul_smul, ← map_mul, mul_inv_cancel, map_one, one_smul]
+  map_mul' x y := smul_mul' (pr γ) x y
   continuous_toFun := continuous_const_smul (T := Coef pr) γ
   continuous_invFun := continuous_const_smul (T := Coef pr) γ⁻¹
 
@@ -500,15 +539,14 @@ def smulLeg (γ : Q) : Leg pr (conjCont γ) :=
 /-- **The automorphism `(conj γ, pr(γ)·)` induces `ContH1.conjSMul γ` on `H¹`** (unfolding of the
 definitions). -/
 theorem legMap_smulLeg (γ : Q) (x : HQ pr) : legMap (smulLeg pr γ) x = ContH1.conjSMul γ x := by
-  induction x using ContH1.induction_on with
-  | h c =>
-    simp only [legMap, ContH1.conjSMul, ContH1.map_mk]
-    congr 1
-    apply Subtype.ext
-    funext q
-    change pr γ • c ((MulAut.conj γ).symm q) = pr γ • c ((MulAut.conj γ⁻¹) q)
-    congr 2
-    simp [MulAut.conj_apply]
+  have hφ : (conjCont γ).symm.toMulEquiv.toMonoidHom = ContH1.conjInv γ := MonoidHom.ext fun q => by
+    change (MulAut.conj γ).symm q = ContH1.conjInv γ q
+    simp
+  have hf : ((smulLeg pr γ).1.toMulEquiv.toMonoidHom : Coef pr →* Coef pr) =
+      ContH1.smulHom (M := Coef pr) γ := MonoidHom.ext fun _ => rfl
+  unfold legMap ContH1.conjSMul
+  rw [map_congr' hφ hf]
+
 
 /-- **The leg `pr(γ)·` is Kummer-compatible**: its induced map is the identity
 (`legMap_smulLeg`, `ContH1.conjSMul_eq`). -/
