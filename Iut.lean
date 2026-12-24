@@ -361,6 +361,7 @@ import Iut.Frobenioid.Tempered.FieldFrob
 import Iut.Frobenioid.Tempered.FieldKummer
 import Iut.Frobenioid.Tempered.FracPair
 import Iut.Frobenioid.Tempered.GaloisFieldPrimes
+import Iut.Frobenioid.Tempered.GaloisKummerRoots
 import Iut.Frobenioid.Tempered.Hull
 import Iut.Frobenioid.Tempered.HullEquiv
 import Iut.Frobenioid.Tempered.KbarCompletion
@@ -507,7 +508,9 @@ import Iut.Multiradial.PrimeStrip.Cor53Vdash
 import Iut.Multiradial.PrimeStrip.DeltaCharEt
 import Iut.Multiradial.PrimeStrip.FRlf
 import Iut.Multiradial.PrimeStrip.FRlfBlack
+import Iut.Multiradial.PrimeStrip.FaithfulTempFrob
 import Iut.Multiradial.PrimeStrip.FibreIso
+import Iut.Multiradial.PrimeStrip.FieldAutRigid
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
 import Iut.Multiradial.PrimeStrip.GenuineRep
