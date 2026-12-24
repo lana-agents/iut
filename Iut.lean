@@ -514,6 +514,7 @@ import Iut.Multiradial.PrimeStrip.FibreIso
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
 import Iut.Multiradial.PrimeStrip.GalModelLift
+import Iut.Multiradial.PrimeStrip.GalModelLiftComap
 import Iut.Multiradial.PrimeStrip.GalModelRigid
 import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.IsoClass
@@ -578,6 +579,7 @@ import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
+import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear

@@ -218,7 +218,7 @@ by the work package that first consumes it.
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
 | 18 | GEA / formal GAGA (**new** only if MR13 work is resumed) | EGA III 5.1.4 | in formal-schemes | classical; not needed for Phase I if 7, 8 are assumed |
-| 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`) | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
+| 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`). Consumers since WP-H2c part 2: only `fStarFrob_autLift`, `cor53iLift_of_cmod`, `cor53i_of_cmod` (IUT I Cor 5.3 (i) for the model `F^⊛`); the bijectivity theorems for `NFGlobal` and `HT` no longer use it | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
 
 Each of these appears in Lean as a `def … : Prop` about genuine objects, and `Phase1Hyp D` is their
 conjunction. `Phase1Hyp` is a debt alias, so it gets its own debts.txt line, as `Phase1StripHyp` does now.
@@ -562,6 +562,25 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     (1) Frobenioid-level compatibility of `NFGlobal.Iso` with `⇢` (the `res` functors);
     (2) `ψ^NF` and the localisations `F^⊚|δ`; (3) the Θ-/Θ^±-bridges and the gluings;
     (4) the `D⊢`-procession vs `coricProc`. The status is updated at the end of the package.
+    - **(1) done.** `NFGlobal.Iso` now requires compatibility with `⇢` on the base categories **and**
+      on the functors `‡F^⊚ ⥤ ‡F^⊛` (`NFArrow.IsoCompat`, `Theater/NFBridge.lean`). The bijectivity
+      statements are in `Theater/NFBridgeLift.lean`: `NFGlobal.Iso.toDcirc_bijective`, `toD_bijective`
+      (IUT I Cor 5.3 (i) with Ex 5.1 (i)), and through them `HT.isoToD_bijective(_phase1)`,
+      `HT.nonempty_iso`. The base-only caveat is removed from their docstrings.
+      - Injectivity: no named inputs (`NFGlobal.Iso.ext_of_toD` from `fCircFrob_autRigid`,
+        `fStarFrob_autRigid`; `starIso_unique`).
+      - Surjectivity: `NFGlobal.exists_iso_lift`, from `hEl`, `hS`, `hDGC`, `hj` (through
+        `piCKu_aut_eq_conj`). The lifts are constructions: `liftCirc`, `liftStar` (`y ↦ g y` on the
+        fields), with squares `restrictLiftSq` (from the generic `GalModel.liftIsoComapSq`,
+        `PrimeStrip/GalModelLiftComap.lean`) and `circToStarLiftSq`.
+      - **`CmodSemiAbsConj` (#19) is no longer an input** of these theorems. Only the automorphisms
+        of `F^⊛` over conjugations `(conj γ)_*` are needed, and `liftStar` constructs them. #19 remains
+        the input of `fStarFrob_autLift` / `cor53i_of_cmod`: every self-equivalence of `†D^⊛` lifts.
+      - Not required: the two natural isomorphisms of `IsoCompat` (bases, Frobenioids) are not asked
+        to be compatible with each other through the projections `‡F ⥤ ‡D`.
+      - `HT.isoToD_bijective` still takes `Cor53iv` for `tempSlotV`. That input is false as
+        formalised, given a trivial centre of `Π_v` at one `v ∈ V^bad` (#67). So the theorem stays
+        vacuous in that case.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
