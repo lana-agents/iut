@@ -40,7 +40,10 @@ categories that induce an isomorphism of the associated `D`-bridges.
   `V^bad`, the rigidity `AutRigid` of `tempFrobVF` (injectivity) and `TempAutLift` (surjectivity,
   named debt). **`cor53iv_tempSlotV_of_kummer`**: the same with `AutRigid` reduced by the Kummer
   argument (`autRigid_tempFrobVF`) to the divisor part `CuspDivFixed` and the Kummer inputs
-  `KummerGeomV`, `ConstNoDivV`. None of these inputs is proved; none is known to be false.
+  `KummerGeomV`, `ConstNoDivV`. None of these inputs is proved. `CuspDivFixed` is IUT-internal, not
+  analysed, and **possibly false for `tempFrobVF`** (it also presupposes that natural automorphisms
+  of `𝟭_{D_v}` act trivially on `Φ`, i.e. a trivial centre). If it fails,
+  `cor53iv_tempSlotV_of_kummer` and `isoToD_bijective_phase1` are vacuous for `tempSlotV`.
 * **`not_cor53iv_tempSlotDeck`**, **`not_cor53iv_tempSlotDeck_of_center`** (PR #67): Corollary
   5.3 (iv) fails for the slot `tempSlotDeck D` of the *previous* model `tempFrobV` (`K_v`-rational
   functions on `𝔾_m^an`), given `IdNatTrivial Π_v` (resp. a trivial centre of `Π_v`) at one
@@ -142,7 +145,10 @@ theorem cor53iv_tempSlotV (h : ∀ v : Vnon D, v ∈ D.VBad → ResInputs D v)
 /-- **IUT I, Corollary 5.3 (iv)** for the genuine tempered slot with the injectivity reduced by the
 Kummer argument (`autRigid_tempFrobVF`): from `ResInputs` at `V^bad`, the divisor part
 `CuspDivFixed`, the Kummer inputs `KummerGeomV`, `ConstNoDivV` (none of these is proved;
-`roots` is proved, `kummerRootsV`) and `TempAutLift`. -/
+`roots` is proved, `kummerRootsV`) and `TempAutLift`.
+
+`CuspDivFixed` is IUT-internal, not analysed, and possibly false for `tempFrobVF`: if it fails,
+this theorem is vacuous for `tempSlotV`. -/
 theorem cor53iv_tempSlotV_of_kummer (h : ∀ v : Vnon D, v ∈ D.VBad → ResInputs D v)
     (hdiv : ∀ (v : Vnon D) (hv : v ∈ D.VBad), CuspDivFixed hv)
     (hg : ∀ (v : Vnon D) (hv : v ∈ D.VBad), KummerGeomV hv)
@@ -422,7 +428,10 @@ Phase I assumption `AbsTopIIICor110h` and [AbsAnab] Lemma 1.3.8 (`resInputs_phas
 `V^bad` the tempered inputs and `TauLift`, IUT I, Example 3.2 (vi)(f), still an input),
 Corollary 5.3 (iv) for `tempFrobVF` from the divisor part `CuspDivFixed`, the Kummer inputs and
 `TempAutLift` (`cor53iv_tempSlotV_of_kummer`; none of these is proved), and the named classical
-inputs of the global part of the NF-bridge (`CmodSemiAbsConj`, `hEl`, `hS`, `hDGC`, `hj`). -/
+inputs of the global part of the NF-bridge (`CmodSemiAbsConj`, `hEl`, `hS`, `hDGC`, `hj`).
+
+`hdiv : CuspDivFixed` is possibly false for `tempFrobVF`; if it fails, this theorem is vacuous
+for `tempSlotV`. -/
 theorem isoToD_bijective_phase1 (h : ∀ v : Vnon D, AbsTopIIICor110h D v)
     (hΔ : ∀ v : Vnon D, DeltaCharacteristicEt D v)
     (hbad : ∀ v : Vnon D, v ∈ D.VBad → TempAutExtends (Xv D v) ∧ PivCountable D v ∧
