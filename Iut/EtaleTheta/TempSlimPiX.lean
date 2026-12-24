@@ -59,7 +59,8 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
 
 /-- **Debt (published): `Π^tp_X` is temp-slim** — [SemiAnbd] = [Mzk14] Example 3.10, last
 sentence ("both `Δ` and `Π` are temp-slim", `Π = π₁^temp(X_K)` for a smooth log curve over a
-finite extension of `ℚ_p`); for `X` the Tate curve minus the origin. -/
+finite extension of `ℚ_p`); for `X` the Tate curve minus the origin (e.g. `X̲_v` of the initial
+Θ-data at `v ∈ V^bad`, `tempSlim_piYTemp`). -/
 def TempSlimPiX : Prop :=
   TemperedFundamentalGroups.TempSlim (temperedPi1 O R A V hV)
 

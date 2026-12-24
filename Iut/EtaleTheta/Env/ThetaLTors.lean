@@ -463,8 +463,9 @@ subgroups, the algorithmic isomorphism of cyclotomes is carried to `s^alg(g) ↦
 
 Inputs: `hr13` (Prop. 1.3: `r = 1` on `Π^tp_Ÿ ∩ Kθ`; for the theta class from MR14, modulo C1).
 Named hypotheses (Layer-B debts): `hPY` (`TempSlim Π^tp_Y̲`; follows from `TempSlimPiX`,
-[SemiAnbd] Ex. 3.10, by `tempSlim_piYU`), `hG` (`G_k` center-free; discharged for `k/ℚ_p` finite by
-`gk_center_free_padic`), `hsurj` (`Π^tp_Y̲ ↠ G_k`; follows from `Π^tp_Y ↠ G_k`, obligation 5,
+[SemiAnbd] Ex. 3.10, by `tempSlim_piYU`, which also needs `Continuous cX`), `hG` (`G_k`
+center-free; discharged for `k/ℚ_p` finite by `gk_center_free_padic`),
+`hsurj` (`Π^tp_Y̲ ↠ G_k`; follows from `Π^tp_Y ↠ G_k`, obligation 5,
 which holds at a rational base point by `surj_augT_of_ratPoint`, and the surjectivity `hrL` of
 `r` on `Π|_{Δ_Θ}` by `surj_piYU`), `hLgen` (Prop. 2.12(i)-type generation). -/
 theorem cyclotomicRigidity_thetaEnvU (hPY : Iut.EtaleTheta.TempSlim (piYU hcX))

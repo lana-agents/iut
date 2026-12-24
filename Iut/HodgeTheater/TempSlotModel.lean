@@ -47,6 +47,11 @@ This file fills the slot with **model Frobenioids over the genuine base `D_v`**:
     proof: automorphisms of `D_v` arise from automorphisms of the scheme `X̲_v`, [AbsTopIII],
     Theorem 1.9, and `F_v` is constructed functorially from `X̲_v`).
   `tempSlot_cor53iv_of_fixes` states it with the injectivity inputs of `modelFrob_autRigid`.
+  **Caveat (PR #67):** for the genuine data `T = tempFrobV` the input `AutRigid` is **false**
+  if the centre of `Π_v` is trivial (`PrimeStrip/TempDeckAut.lean`, `not_autRigid_tempFrobV`):
+  `Π_v` acts on the `K_v`-rational data of `tempFrobV` only through the abelian deck group, so a
+  deck translation is an automorphism over the identity of `D_v` that moves divisors. Then
+  Corollary 5.3 (iv) for `tempSlot T` itself is false (`not_cor53iv_tempSlot_of_not_autRigid`).
 * **`ThetaHT.isoToD_bijective_tempSlot`: IUT I, Corollary 5.6 (i)** for Θ-Hodge theaters with
   tempered constituents in `tempSlot T`, with these inputs in place of `TempSlot.Cor53iv`.
 -/
