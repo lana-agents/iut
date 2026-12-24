@@ -90,7 +90,7 @@ def thetaPilotSIso (C : NNRealˣ) : (thetaPilotData D C).SIso (qPilotData D) whe
   strip := ⟨fun v => gaussCompIso D v, fun _ => GMObj.Iso.refl _⟩
   scale := C
   rhoNon v x := blackMap_apply_symm (gaussCompIso D v) (rhoBlackNon D v (phiScale _ C x))
-  rhoArc w x := blackArcMap_refl _ _
+  rhoArc _ _ := blackArcMap_refl _ _
 
 /-- **The `Θ^{×μ}_gau`-link** (IUT II, Cor. 4.10 (iii)): the full poly-isomorphism
 `†F^{⊩▶×μ}_gau ⥲ ‡F^{⊩▶×μ}_△`, the set of **all** scaled isomorphisms. -/
@@ -283,14 +283,14 @@ def ofUnits (C : NNRealˣ) (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) :
   strip := ⟨fun v => ofUnitsNon D μ v, fun _ => GMObj.Iso.refl _⟩
   scale := C
   rhoNon v x := blackMap_gaussCompIso_symm v (ofUnitsNon D μ v) (rhoBlackNon D v (phiScale _ C x))
-  rhoArc w x := blackArcMap_refl _ _
+  rhoArc _ _ := blackArcMap_refl _ _
 
 /-- **IUT II, Cor. 4.10 (iv) at `V^non`**: the unit portions of the elements of the link are
 **all** families of automorphisms of the `F^{⊢×μ}`-constituents — the poly-isomorphism induced on
 the `F^{⊢×μ}`-prime-strips is the full one. -/
 theorem unitIso_surjective (C : NNRealˣ) (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) :
     ∃ L ∈ thetaLink D C, ∀ v, unitIso L v = μ v :=
-  ⟨ofUnits D C μ, Set.mem_univ _, fun v => GMObj.Iso.ext (fun _ => rfl) (fun _ => rfl)⟩
+  ⟨ofUnits D C μ, Set.mem_univ _, fun _ => GMObj.Iso.ext (fun _ => rfl) (fun _ => rfl)⟩
 
 /-- **The `D`-links are the `G_v`-parts of the full poly-isomorphism of `F^{⊢×μ}`-constituents**
 (IUT II, Cor. 4.10 (iv), last sentence, at the level of the groups `G_v`). -/
