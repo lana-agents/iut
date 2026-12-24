@@ -190,6 +190,7 @@ import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.EtThThm16
+import Iut.EtaleTheta.Env.Evaluation
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -248,6 +249,7 @@ import Iut.EtaleTheta.ThetaCuspPoints
 import Iut.EtaleTheta.ThetaCuspTame
 import Iut.EtaleTheta.ThetaDelta
 import Iut.EtaleTheta.ThetaDivision
+import Iut.EtaleTheta.ThetaEvalPoints
 import Iut.EtaleTheta.ThetaIsogeny
 import Iut.EtaleTheta.ThetaKerTheta
 import Iut.EtaleTheta.ThetaLevel
@@ -280,6 +282,7 @@ import Iut.Frobenioid.Angular.Frobenioid
 import Iut.Frobenioid.Angular.Kummer
 import Iut.Frobenioid.Angular.Props
 import Iut.Frobenioid.Arch
+import Iut.Frobenioid.ArithDivRigid
 import Iut.Frobenioid.BaseEquiv
 import Iut.Frobenioid.Basic
 import Iut.Frobenioid.Cor411Rlf
@@ -322,6 +325,7 @@ import Iut.Frobenioid.Model
 import Iut.Frobenioid.ModelFib
 import Iut.Frobenioid.ModelFrobenioid
 import Iut.Frobenioid.ModelTypes
+import Iut.Frobenioid.NFKummerRigid
 import Iut.Frobenioid.NaiveFrob
 import Iut.Frobenioid.OrbitMap
 import Iut.Frobenioid.OrhdField
@@ -417,6 +421,7 @@ import Iut.Frobenioid.Wall
 import Iut.HodgeTheater.Bridge
 import Iut.HodgeTheater.DStar
 import Iut.HodgeTheater.DStarCKu
+import Iut.HodgeTheater.DStarCmodAut
 import Iut.HodgeTheater.DStarConj
 import Iut.HodgeTheater.DStarCore
 import Iut.HodgeTheater.DStarDescent
@@ -508,6 +513,8 @@ import Iut.Multiradial.PrimeStrip.FRlfBlack
 import Iut.Multiradial.PrimeStrip.FibreIso
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
+import Iut.Multiradial.PrimeStrip.GalModelLift
+import Iut.Multiradial.PrimeStrip.GalModelRigid
 import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.IsoClass
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -525,6 +532,7 @@ import Iut.Multiradial.PrimeStrip.LocalNFDescent
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
+import Iut.Multiradial.PrimeStrip.ModelAutPsi
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
 import Iut.Multiradial.PrimeStrip.Mu
@@ -545,6 +553,7 @@ import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.Rebase
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
+import Iut.Multiradial.PrimeStrip.TauLiftBad
 import Iut.Multiradial.PrimeStrip.TempDeckAut
 import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
@@ -769,6 +778,7 @@ import Iut.Reconstruction.Uchida.Basic
 import Iut.Reconstruction.Uchida.FunctionField
 import Iut.Reconstruction.Uchida.KappaCoric
 import Iut.ThetaLink.Gauss
+import Iut.ThetaLink.GaussEval
 import Iut.ThetaLink.Kummer
 import Iut.ThetaLink.Link
 import Iut.ThetaLink.PrimeStrip
