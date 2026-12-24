@@ -37,14 +37,14 @@ IUT I.
 `γ = galDeckV : Π_v → GalDeck = Deck ⋊ IsoAut` on `Mero 𝕂_v` and on the elliptic prime set
 `P = ℤ ⊕ Cusps` of `Ÿ_∞ = 𝔾_m^an`. Its rational functions `B₀(Π_v/H)` are the `γ(H)`-fixed
 log-meromorphic functions **defined over `K_v`**, and its divisors `Φ₀(Π_v/H)` are the
-`H`-invariant `ℚ`-valued functions on `(Π_v/H) × P`. The Galois part of `γ` fixes `K_v`, so `Π_v`
-acts on both monoids through the deck part only, in the abelian group `Deck = ±s^ℤ`.
+`H`-invariant `ℚ`-valued functions on `(Π_v/H) × P`.
 
-Let `c₀ ∈ Deck` lie in `K_v^×` (for example `c₀ = s_v`, `q_v = s_v²`). Then `x₀ = (c₀, 1)`
-commutes with the image of `γ` (`deckElt_comm`). Acting by `x₀` on functions and on `P`
-commutes with all pull-backs. This gives **`deckTransIso`**, an automorphism of the model
-Frobenioid whose base equivalence is the identity of `B^temp(Π_v)⁰`. On divisors it is the
-translation `ρ_{c₀}` (`(z, p) ↦ (z, x₀⁻¹ • p)`, `PrimeDiv.transl`).
+Let `c₀ ∈ Deck` lie in `K_v^×` (for example `c₀ = s_v`, `q_v = s_v²`). The Galois parts of `γ` fix
+`K_v`, hence `c₀`, and `Deck` is abelian. So `x₀ = (c₀, 1)` commutes with the image of `γ` in
+`Deck ⋊ IsoAut` (`deckElt_comm`). This is all the proof uses about `γ`. Acting by `x₀` on
+functions and on `P` commutes with all pull-backs. This gives **`deckTransIso`**, an
+automorphism of the model Frobenioid whose base equivalence is the identity of `B^temp(Π_v)⁰`. On
+divisors it is the translation `ρ_{c₀}` (`(z, p) ↦ (z, x₀⁻¹ • p)`, `PrimeDiv.transl`).
 
 A 2-isomorphism `deckTransIso ⟹ id` (`FrobCat.Iso.Rel`, IUT I §0) would contain a natural
 automorphism `β` of the identity functor of `B^temp(Π_v)⁰` with `β^* = ρ_{c₀}` on every
@@ -65,9 +65,8 @@ Example 3.10 (`references/semianbd.txt`, l.2184–2185: "we thus conclude that b
 temp-slim", `Π` the tempered fundamental group of a hyperbolic curve over a `p`-adic field), the
 source of the debt on the temp-slimness of `Π^tp_X`. Temp-slim implies trivial centre (take the
 open subgroup `Π` itself). The repository has neither temp-slimness nor the trivial centre for
-`Π_v`. The hypothesis
-appears only in the refutations below, not as an input of a positive result, so it gets no
-`scripts/debts.txt` line.
+`Π_v`. The hypothesis appears only in the refutations below, not as an input of a positive result,
+so it gets no `scripts/debts.txt` line.
 
 ## Main results
 
@@ -86,20 +85,19 @@ appears only in the refutations below, not as an input of a positive result, so 
   centre of `Π_v` (`c₀ = s_v`, `H = χ_v⁻¹(2ℤ)`, `not_mem_orbit_tempFrobV`).
 * `not_cor53iv_tempSlot_of_not_autRigid` (no inputs): `¬ AutRigid` of `tempFrob T v` at one
   `v ∈ V^bad` refutes Corollary 5.3 (iv) for `tempSlot T`. The classes of the bad automorphism
-  and of
-  the identity have the same hull class, since `tempHullClass` depends only on the base class.
+  and of the identity have the same hull class, since `tempHullClass` depends only on the base
+  class (by definition).
 * **`not_cor53iv_tempSlotV(_of_center)`** (in `Multiradial/Theater/HT.lean`):
   Corollary 5.3 (iv) for `tempSlotV D` is false, given `IdNatTrivial Π_v`, resp. a trivial centre
-  of `Π_v`, at some
-  `v ∈ V^bad`.
+  of `Π_v`, at some `v ∈ V^bad`.
 
 What this means: Corollary 5.3 (iv) for `tempSlotV` (and `AutRigid` of `tempFrobV`) is **false**,
 given a trivial centre of `Π_v` at one `v ∈ V^bad`. The genuine `F_v` of IUT I, Example 3.2 has
-functions over the
-fields of constants of all tempered coverings, and `Π_v` acts on them faithfully. The model sees
-`Π_v` only through `Deck × Gal(𝕂_v/K_v)`, which acts on `K_v`-rational data through `Deck`. A
-model for which Corollary 5.3 (iv) can hold needs the radical layers and the constant extensions
-(`ROADMAP.md` §MR18, "Open: a lift to radical layers").
+the functions of all tempered coverings, over their fields of constants. The model has only the
+`K_v`-rational functions on `𝔾_m^an`, and the element `x₀`, which commutes with the action of
+`Π_v`, acts on them over the identity of `D_v`. A model for which Corollary 5.3 (iv) can hold needs
+at least the radical layers and the constant extensions (`ROADMAP.md` §MR18, "Open: a lift to
+radical layers").
 -/
 
 noncomputable section
@@ -557,14 +555,14 @@ theorem idNatTrivial_of_center [T2Space G] (hb : HasONSBasis G) (hc : IsONSCompl
         (OpenSubgroup.isClosed N.toOpenSubgroup).smul (n N)⟩)
     (fun N => ⟨_, ⟨N, rfl⟩, by
       rintro _ ⟨k, hk, rfl⟩ _ ⟨k', hk', rfl⟩
-      show (n N * k)⁻¹ * (n N * k') ∈ (N : Subgroup G)
+      change (n N * k)⁻¹ * (n N * k') ∈ (N : Subgroup G)
       rw [mul_inv_rev, mul_assoc, inv_mul_cancel_left]
       exact (N : Subgroup G).mul_mem ((N : Subgroup G).inv_mem hk) hk'⟩)
   have hzN : ∀ N : OpenNormalSubgroup G, (n N)⁻¹ * z ∈ N := by
     intro N
     obtain ⟨k, hk, hkz⟩ := Set.mem_sInter.1 hzS _ ⟨N, rfl⟩
     rw [← hkz]
-    show (n N)⁻¹ * (n N * k) ∈ (N : Subgroup G)
+    change (n N)⁻¹ * (n N * k) ∈ (N : Subgroup G)
     rw [inv_mul_cancel_left]
     exact hk
   -- `z` is central, hence `1`
@@ -586,7 +584,7 @@ theorem idNatTrivial_of_center [T2Space G] (hb : HasONSBasis G) (hc : IsONSCompl
   -- `β` is the identity at `A`
   obtain ⟨N, hN⟩ := hb A.isOpen A.H.one_mem
   have hNA : (N : Subgroup G) ≤ A.H := fun _ hx => hN hx
-  show natAutAt β A = 𝟙 A
+  change natAutAt β A = 𝟙 A
   refine OrbitHom.ext_of_mk_one ?_
   have e := natAut_apply β (proj A hNA) (QuotientGroup.mk 1)
   rw [proj_mk, hn, proj_mk] at e
@@ -665,11 +663,11 @@ def evenChiSub : Subgroup (Piv D v).carrier where
   carrier := {g | Even (Multiplicative.toAdd (psiV hv g).1)}
   one_mem' := by simp
   mul_mem' {a b} ha hb := by
-    show Even (Multiplicative.toAdd (psiV hv (a * b)).1)
+    change Even (Multiplicative.toAdd (psiV hv (a * b)).1)
     rw [map_mul, Prod.fst_mul, toAdd_mul]
     exact Even.add ha hb
   inv_mem' {a} ha := by
-    show Even (Multiplicative.toAdd (psiV hv a⁻¹).1)
+    change Even (Multiplicative.toAdd (psiV hv a⁻¹).1)
     rw [map_inv, Prod.fst_inv, toAdd_inv]
     exact Even.neg ha
 
