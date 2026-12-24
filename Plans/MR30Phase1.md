@@ -210,7 +210,7 @@ by the work package that first consumes it.
 | 11 | `CanLift27ArithNonCM` | [CanLift] Prop 2.7 (Mochizuki 2003) | pi1 statement | cores of elliptic orbicurves |
 | 12 | `AbsTopIIICor110h` (**new**, replaces the FieldLift family, §5) | [AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) (J. Math. Sci. Univ. Tokyo 22, 2015) | `FieldLiftEtAlg D v` (existing def, `PrimeStrip/FieldLiftNF.lean:234`), stated for each `v ∈ V^non` | mono-anabelian reconstruction of `\bar{ℚ}` from `π₁(X_v)`; pre-IUT |
 | 13 | `EtThCor218i`, `EtThCor218`, `EtThCor219` (**introduced**, WP-B0a, `MonoTheta/Genuine.lean`) | [EtTh] Cor 2.18 (i), (iv); 2.19 (i), (iii) (text checked 2026-12-22: [EtTh] pp. 54–60; Cor 2.19 (ii) to be added in WP-B0b) | `EtThCor218i hv`: `Π_Y̲`, `Π_Ÿ̲ ⊆ Π_v` characteristic; `EtThCor218 hv N x`: automorphisms of `Π_v` lift to `envD hv N x`; `EtThCor219 hv N x`: cyclotomic rigidity of `envD hv N x` + class-level constant multiple rigidity (`ThetaAutLift`). The last two are per class `x`, intended for the theta class mod `N` (WP-B0b) | group-theoretic theta environments, pre-IUT |
-| 14 | `EtThThm16` (**new**, WP-B1) | [EtTh] Thm 1.6 (uses [SemiAnbd] Thm 6.x, [GalSect]) **(verify)** | tempered rigidity of the étale theta class `thetaClassTemp` under `Aut(Π^tp_v)` | pre-IUT |
+| 14 | `EtThThm16` (**introduced**, WP-B1, `EtaleTheta/Env/EtThThm16.lean`) | [EtTh] Thm 1.6 (i)–(iii), Publ. RIMS 45 (2009) pp. 22–23 (adapted **(verify)** form; text checked 2026-12-23; its proof uses [Mzk14] = [SemiAnbd] Thm 6.5 (iii), 6.8 (ii), 6.12, Cor 6.11 and [AbsAnab] Lemma 1.3.8) | `EtThThm16 η hC1 n`: MR14's class `thetaClassTemp η hC1 n` on `Π^tp_Ÿ ⊆ Π^tp_X` satisfies the class-level rigidity `ThetaAutLift` (weaker than Thm 1.6 (iii): constants `K^×` instead of `O^×_K̈`, which is `O^×` as `K̈ = K(q^{1/2}) = K` because `s² = q` in MR14, the `ℤ`-conjugate as an admissible shift, the cyclotome automorphism only asserted to exist). It also asserts two things beyond the statement: **`Π^tp_Y` is preserved** (beyond 1.6(i); from its proof or Cor 2.18(i)) and **`u` is compatible with the cyclotomic character** (from 1.6(ii) / [AbsAnab] Lemma 1.3.8). **(verify)** Thm 1.6 is for `K` finite over `ℚ_p`, so the debt is possibly false for MR14's more general `k`. It is expected false for an arbitrary system `η`. Consumer: `tempThetaAutLift_of_etThThm16` (`TempThetaAutLift` ⇐ `EtThThm16` + `FISlim`) | pre-IUT |
 | 15 | `AbsTopIIICor27` (**new**, WP-A2/WP-L) | [AbsTopIII] Cor 2.7 (Aut-holomorphic linear structure) | on `EllSp` (`PrimeStrip/Arc.lean`), MR10 | pre-IUT |
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
@@ -335,7 +335,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
        `l·Δ_Θ` of `X_v`; `EtThCor219`/`EtThCor219Cyc` are about `thetaLV`, so a wrong identification
        would make the debt about the wrong subgroup;
     5. overlap: for the theta class, `ThetaAutLift` is essentially [EtTh] Thm 1.6(iii) = debt #14
-       `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count.
+       `EtThThm16` (WP-B1); derive the class part of `EtThCor219` from it, do not double-count. **Not yet done:** the `EtThCor219` class part has **not** been derived from `EtThThm16` (WP-B1 only adds `EtThThm16` and the reduction of `TempThetaAutLift`).
     The comparison in step 1 is the hard part (two presentations of the same curve); about
     1–1.5 k lines.
 - **WP-S** ∥ *Phase I switch for MR9* (§5): introduce `AbsTopIIICor110h D v := FieldLiftEtAlg D v` (#12) with a
@@ -444,6 +444,31 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
+  - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
+    `EtaleTheta/Env/ThetaMonoid.lean` (generic, finite level `N`, model environment): the theta cocycles
+    read off from datum (c) (`envThetaCocycles`; for `modelEnv … η` they are the class of `η`,
+    `mem_envThetaCocycles_iff`), `Ψ_env = U · θ^ℕ` as a monoid of cocycles (`thetaMonoid`,
+    `mem_thetaMonoid_iff`), independence of unit multiples (`thetaMonoid_mul_kummer`), the conjugation action of
+    `Π_X` (`map_conjCoc_thetaMonoid`), and the transition maps for a change of coefficients `μ_{N'} ↠ μ_N`
+    (`map_thetaMonoid_le`, `…_of_cohomologous`). `U` is an input there.
+    `Multiradial/MonoTheta/ThetaMonoid.lean` (genuine, at `envD hv N x`): the unit/constant Kummer cocycles of
+    `O^×_{K_v}`, `O^▷_{K_v}` (`unitKummerV`, `constKummerV`; generic `kummerCocycleK`, `unitKummerGens` for any
+    field `k ⊆ k̄ ⊆ Ω`, evaluated at `K_v`), proved to be continuous `psiMu`-cocycles (`unitKummerV_le`) and
+    compatible with `μ_n ↠ μ_m` (`transition_kummerCocycleK`); `thetaMonoidV hv N x` (uses `envD hv N x` only
+    through datum (c)); `mem_thetaMonoidV_iff` (`Ψ_env = U · x^ℕ` modulo coboundaries);
+    `thetaMonoidV_eq_of_cohomologous`; `map_conjCoc_thetaMonoidV` (IUT II Prop 3.1(i) "natural conjugation
+    action by `Π_X`" at `envD`); `map_transition_thetaMonoidV` (`μ_n ↠ μ_m` maps `Ψ_env(envD n x)` into
+    `Ψ_env(envD m x')` when `x'` is the reduction of `x`, compatibility an input). All of these are finite-level
+    theorems about the model's datum (c), proved for every input class `x`: **the genuine theta class of `Π_v`
+    is not constructed (WP-B0b), so nothing here is yet about the étale theta function of `X̲_v`.**
+    `EtaleTheta/Env/EtThThm16.lean`: debt #14 `EtThThm16` about MR14's `thetaClassTemp` (for `X = E_q ∖ {O}`,
+    not `X̲_v` of `D`; transporting it to `Π_v` needs WP-B0b's comparison), and `tempThetaAutLift_of_etThThm16`
+    (PR #40's `TempThetaAutLift` ⇐ #14 + `FISlim`). **Not done:** the limit over `N` and `lim_J` (the
+    `ℕ`-grading and the splittings up to torsion of Prop 3.1(i)), `ι`, `∞Ψ_env`; Prop 3.1(ii) "naturally
+    isomorphic to `O^▷`" (not injective at a finite level); IUT II Prop 3.3, 3.4 (Frobenioid-theoretic theta
+    monoids, the Kummer isomorphism; they need the theta function on the genuine `tempFrobV`); IUT III Prop 2.1;
+    `TauLift` at `V^bad`, which does not follow from these files (it needs the evaluation of the theta function
+    on `tempFrobV`, [EtTh] Cor 2.8; it stays an input, WP-H2b).
 - **WP-C** ∥ (after H1; probably can start now, since `DCircCat D` and `recFunctionField` exist) *Global
   data (c).* **First** settle whether `Input` must include `n,∘D^⊚` (§1, (verify)); this must be done
   before WP-RAW. `M_MOD`, `M_mod` from `n,∘D^⊚` via `recFunctionField`
