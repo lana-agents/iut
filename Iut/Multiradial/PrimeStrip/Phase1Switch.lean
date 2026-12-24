@@ -39,8 +39,10 @@ The reductions below are proved; they only re-wire existing ones.
 `σ ∈ Aut(Π_v)` to map `q̲_v` into its `μ_{2l}`-orbit. This is IUT I, Example 3.2 (vi)(f) (the
 étale theta function, [EtTh] Cor 2.8), an IUT-internal claim, not a consequence of the field
 statement (a field automorphism of `\bar{ℚ}_p` need not fix `q̲_v`). It stays a hypothesis of
-`resInputs_of_bad`, to be proved in WP-B1/WP-H2 (plan §3.2). The other inputs at `V^bad`
-(`PivCountable`, `PivGalSurj`, `TempAutExtends`) are rows #7, #8 of plan §3.1.
+`resInputs_of_bad`, to be proved in WP-B1/WP-H2 (plan §3.2). `TauLiftBad.lean` reduces it
+exactly to `FieldLiftFixesJ` (the field automorphism attached to `σ` fixes `j(E_v)`);
+proved there only when `ι(j(E_v)) ∈ ℚ_p` (`tauLift_bad_of_mem_padic_phase1`). The other inputs at
+`V^bad` (`PivCountable`, `PivGalSurj`, `TempAutExtends`) are rows #7, #8 of plan §3.1.
 -/
 
 noncomputable section
