@@ -98,7 +98,7 @@ theorem mulEquiv_mnat_apply (f : Multiplicative ℕ ≃* Multiplicative ℕ) (x 
     rw [toAdd_pow, toAdd_ofAdd, smul_eq_mul] at this
     exact this
   have ha : f (Multiplicative.ofAdd 1) = Multiplicative.ofAdd 1 :=
-    congrArg Multiplicative.ofAdd (Nat.mul_eq_one.mp h1).2
+    congrArg Multiplicative.ofAdd (Nat.dvd_one.mp (Dvd.intro_left _ h1))
   rw [hf, ha]
   apply Multiplicative.toAdd.injective
   rw [toAdd_pow, toAdd_ofAdd, smul_eq_mul, mul_one]
@@ -173,7 +173,6 @@ def unitPart [Subsingleton Aˣ] [Subsingleton A'ˣ] (e : A × U ≃* A' × U') :
     rw [show ((1 : A), (e.symm (1, u)).2) = e.symm (1, u) from Prod.ext h.symm rfl,
       e.apply_symm_apply]
   map_mul' u v := by
-    change (e (1, u * v)).2 = (e (1, u)).2 * (e (1, v)).2
     rw [show ((1 : A), u * v) = (1, u) * (1, v) by ext <;> simp, map_mul, Prod.snd_mul]
 
 theorem unitPart_apply [Subsingleton Aˣ] [Subsingleton A'ˣ] (e : A × U ≃* A' × U') (u : U) :
@@ -199,7 +198,7 @@ def gaussBlack (τ : (PadicAlgCl p)ˣ) (e : J → ℕ) : Submonoid (J → UnitsM
 def gaussBlackPow (τ : (PadicAlgCl p)ˣ) (e : J → ℕ) : Multiplicative ℕ →* gaussBlack p N τ e where
   toFun n := ⟨gaussVec p N τ e ^ Multiplicative.toAdd n, Multiplicative.toAdd n, rfl⟩
   map_one' := Subtype.ext (pow_zero _)
-  map_mul' a b := Subtype.ext (pow_add _ _ _)
+  map_mul' _ _ := Subtype.ext (pow_add _ _ _)
 
 /-- **The Gaussian `O^▶` is `≅ ℕ`** (by its generator), if `‖τ‖ < 1` and some `e(j) ≠ 0`. -/
 def gaussBlackNat (hN : 0 < N) (τ : (PadicAlgCl p)ˣ) (hτ : ‖(τ : PadicAlgCl p)‖ < 1)
