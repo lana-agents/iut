@@ -102,42 +102,45 @@ instance (σ : Ω →+* Ω') (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V) : IsLocalHom
 
 variable {hV : V.comap (algebraMap K Ω) = O} {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of O)}
 
-omit [Algebra K Ω'] in
-lemma comap_eq_of_fieldHom (σ : Ω →ₐ[K] Ω') (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V) :
+lemma comap_eq_of_fieldHom (hV : V.comap (algebraMap K Ω) = O) (σ : Ω →+* Ω')
+    (hc : ∀ c : K, σ (algebraMap K Ω c) = algebraMap K Ω' c) (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V) :
     V'.comap (algebraMap K Ω') = O := by
   rw [← hV]
   ext c
   simp only [ValuationSubring.mem_comap]
-  rw [← hσ, AlgHom.commutes]
+  rw [← hσ, hc]
 
 /-- **Specialization is invariant under a field homomorphism `σ : Ω → Ω'` over `K` with
 `σ⁻¹(V') = V`** (the argument of tfg's `sp_galois`, for two fields). -/
-lemma sp_fieldHom [UniversallyClosed f] [IsSeparated f] (σ : Ω →ₐ[K] Ω')
+lemma sp_fieldHom [UniversallyClosed f] [IsSeparated f] (σ : Ω →+* Ω')
+    (hc : ∀ c : K, σ (algebraMap K Ω c) = algebraMap K Ω' c)
     (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V) (x : Spec (CommRingCat.of Ω) ⟶ X)
     (hx : x ≫ f = Spec.map (CommRingCat.ofHom (valToField O))) :
-    sp f V' (comap_eq_of_fieldHom (hV := hV) σ hσ)
-      (Spec.map (CommRingCat.ofHom (σ : Ω →+* Ω')) ≫ x) (by
+    sp f V' (comap_eq_of_fieldHom hV σ hc hσ)
+      (Spec.map (CommRingCat.ofHom σ) ≫ x) (by
         rw [Category.assoc, hx, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
         congr 2
         ext a
-        simp [valToField]) = sp f V hV x hx := by
+        simp [valToField, hc]) = sp f V hV x hx := by
   ext
-  rw [sp_eq_of_lift _ _ (Spec.map (CommRingCat.ofHom (restrictValHom (σ : Ω →+* Ω') hσ)) ≫
+  rw [sp_eq_of_lift _ _ (Spec.map (CommRingCat.ofHom (restrictValHom σ hσ)) ≫
     (spLift (hV := hV) x hx).l)]
   · change (spLift (hV := hV) x hx).l _ = (spLift (hV := hV) x hx).l _
     congr 1
-    exact comap_closedPoint (restrictValHom (σ : Ω →+* Ω') hσ)
-  · have e : (algebraMap V' Ω').comp (restrictValHom (σ : Ω →+* Ω') hσ) =
-        (σ : Ω →+* Ω').comp (algebraMap V Ω) := by
+    exact IsLocalRing.comap_closedPoint (restrictValHom σ hσ)
+  · have e : (algebraMap V' Ω').comp (restrictValHom σ hσ) = σ.comp (algebraMap V Ω) := by
       ext; rfl
     rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, e,
       CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, spLift_fac_left]
-  · have e : (restrictValHom (σ : Ω →+* Ω') hσ).comp (valToVal O V hV) =
-        valToVal O V' (comap_eq_of_fieldHom (hV := hV) σ hσ) := by
+  · have e : (restrictValHom σ hσ).comp (valToVal O V hV) =
+        valToVal O V' (comap_eq_of_fieldHom hV σ hc hσ) := by
       ext a
-      change σ (algebraMap K Ω a) = algebraMap K Ω' a
-      exact σ.commutes _
-    rw [Category.assoc, spLift_fac_right, ← Spec.map_comp, ← CommRingCat.ofHom_comp, e]
+      exact hc _
+    have h2 := spLift_fac_right (hV := hV) x hx
+    calc Spec.map (CommRingCat.ofHom (restrictValHom σ hσ)) ≫ (spLift (hV := hV) x hx).l ≫ f
+        = Spec.map (CommRingCat.ofHom (restrictValHom σ hσ)) ≫
+            Spec.map (CommRingCat.ofHom (valToVal O V hV)) := by erw [h2]
+      _ = _ := by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, e]
 
 end Sp
 
@@ -150,19 +153,25 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
   {Ω Ω' : Type u} [Field Ω] [Field Ω'] [Algebra K Ω] [Algebra K Ω'] [Algebra R Ω] [Algebra R Ω']
   [IsScalarTower K R Ω] [IsScalarTower K R Ω']
   (σ : Ω ≃ₐ[R] Ω') {V : ValuationSubring Ω} {V' : ValuationSubring Ω'}
-  (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V)
 
-/-- `σ` as a `K`-algebra homomorphism. -/
-abbrev toAlgHomK : Ω →ₐ[K] Ω' := (σ : Ω →ₐ[R] Ω').restrictScalars K
+omit [IsScalarTower K R Ω] [IsScalarTower K R Ω'] in
+lemma commutes_K [IsScalarTower K R Ω] [IsScalarTower K R Ω'] (c : K) :
+    (σ : Ω →+* Ω') (algebraMap K Ω c) = algebraMap K Ω' c := by
+  rw [IsScalarTower.algebraMap_apply K R Ω, IsScalarTower.algebraMap_apply K R Ω']
+  exact σ.commutes _
+
+variable (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V)
+include hσ
 
 lemma symm_mem_iff : ∀ x, σ.symm x ∈ V ↔ x ∈ V' := fun x => by
   rw [← hσ, AlgEquiv.apply_symm_apply]
 
 variable (hV : V.comap (algebraMap K Ω) = O)
+include hV
 
 /-- The valuation `V'` lies over `O`. -/
 lemma comap_eq_point : V'.comap (algebraMap K Ω') = O :=
-  comap_eq_of_fieldHom (hV := hV) (toAlgHomK σ) hσ
+  comap_eq_of_fieldHom hV (σ : Ω →+* Ω') (commutes_K σ) hσ
 
 namespace Level
 
@@ -170,7 +179,7 @@ namespace Level
 lemma sp_comp_point (Lv : Level O R A) (t : Lv.L.B →ₐ[R] Ω) :
     Lv.sp V' (comap_eq_point σ hσ hV) ((σ : Ω →ₐ[R] Ω').comp t) = Lv.sp V hV t := by
   unfold Level.sp
-  rw [← sp_fieldHom (hV := hV) (toAlgHomK σ) hσ (Lv.point t) (Level.point_toSpec Lv t)]
+  rw [← sp_fieldHom (hV := hV) (σ : Ω →+* Ω') (commutes_K σ) hσ (Lv.point t) (Level.point_toSpec Lv t)]
   congr 1
   rw [Level.point, Level.point, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
@@ -254,8 +263,7 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
   {A A' : Type u} [Group A] [Group A'] [MulSemiringAction A R] [MulSemiringAction A' R']
   {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [Algebra R' Ω]
   [IsScalarTower K R Ω] [IsScalarTower K R' Ω]
-  (e : R ≃ₐ[K] R') (α : A ≃* A') (he : ∀ (a : A) (r : R), e (a • r) = α a • e r)
-  (hΩ : ∀ r, algebraMap R' Ω (e r) = algebraMap R Ω r)
+  (e : R ≃ₐ[K] R') (α : A ≃* A')
   (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
 
 /-- `R → R'` along `e`, as an algebra. -/
@@ -264,12 +272,12 @@ abbrev algOfEquiv : Algebra R R' := (e : R →+* R').toAlgebra
 /-- `R' → R` along `e⁻¹`, as an algebra. -/
 abbrev algOfEquivSymm : Algebra R' R := (e.symm : R' →+* R).toAlgebra
 
-lemma symm_smul (a' : A') (r' : R') : e.symm (a' • r') = α.symm a' • e.symm r' := by
+lemma symm_smul (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) (a' : A') (r' : R') : e.symm (a' • r') = α.symm a' • e.symm r' := by
   apply e.injective
   rw [AlgEquiv.apply_symm_apply, he, MulEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
 
 /-- The map of orbifolds `[Spec R' / A'] → [Spec R / A]` given by `e`. -/
-def orbMapOfEquiv : @OrbMap R _ A _ _ R' _ (algOfEquiv e) A' _ _ :=
+def orbMapOfEquiv (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) : @OrbMap R _ A _ _ R' _ (algOfEquiv e) A' _ _ :=
   letI := algOfEquiv e
   { α := α.symm.toMonoidHom
     map_smul := fun a' r => by
@@ -278,7 +286,7 @@ def orbMapOfEquiv : @OrbMap R _ A _ _ R' _ (algOfEquiv e) A' _ _ :=
     injective := e.injective }
 
 /-- The map of orbifolds `[Spec R / A] → [Spec R' / A']` given by `e⁻¹`. -/
-def orbMapOfEquivSymm : @OrbMap R' _ A' _ _ R _ (algOfEquivSymm e) A _ _ :=
+def orbMapOfEquivSymm (he : ∀ (a : A) (r : R), e (a • r) = α a • e r) : @OrbMap R' _ A' _ _ R _ (algOfEquivSymm e) A _ _ :=
   letI := algOfEquivSymm e
   { α := α.toMonoidHom
     map_smul := fun a r' => by
@@ -289,7 +297,8 @@ def orbMapOfEquivSymm : @OrbMap R' _ A' _ _ R _ (algOfEquivSymm e) A _ _ :=
 /-- **The tempered fundamental group is invariant under isomorphisms of the coordinate ring**
 compatible with the actions and with the geometric point: `temperedPi1Map` of `e` and of `e⁻¹`
 are inverse to each other. -/
-def temperedPi1RingEquiv : temperedPi1 O R A V hV ≃ₜ* temperedPi1 O R' A' V hV :=
+def temperedPi1RingEquiv (he : ∀ (a : A) (r : R), e (a • r) = α a • e r)
+    (hΩ : ∀ r, algebraMap R' Ω (e r) = algebraMap R Ω r) : temperedPi1 O R A V hV ≃ₜ* temperedPi1 O R' A' V hV :=
   letI i₁ := algOfEquiv e
   letI i₂ := algOfEquivSymm e
   haveI : IsScalarTower K R R' := IsScalarTower.of_algebraMap_eq fun c => (e.commutes c).symm
