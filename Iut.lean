@@ -191,6 +191,7 @@ import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.EtThThm16
 import Iut.EtaleTheta.Env.Evaluation
+import Iut.EtaleTheta.Env.GaussMonoid
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -204,6 +205,7 @@ import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
+import Iut.EtaleTheta.Env.ThetaCover
 import Iut.EtaleTheta.Env.ThetaLTors
 import Iut.EtaleTheta.Env.ThetaMonoid
 import Iut.EtaleTheta.Env.ThetaSystem
@@ -361,13 +363,18 @@ import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.EllTheta
 import Iut.Frobenioid.Tempered.EnvChoice
 import Iut.Frobenioid.Tempered.EnvTransport
+import Iut.Frobenioid.Tempered.FieldFrob
+import Iut.Frobenioid.Tempered.FieldKummer
 import Iut.Frobenioid.Tempered.FracPair
+import Iut.Frobenioid.Tempered.GaloisFieldPrimes
+import Iut.Frobenioid.Tempered.GaloisKummerRoots
 import Iut.Frobenioid.Tempered.Hull
 import Iut.Frobenioid.Tempered.HullEquiv
 import Iut.Frobenioid.Tempered.KbarCompletion
 import Iut.Frobenioid.Tempered.KummerTransport
 import Iut.Frobenioid.Tempered.PadicEmbed
 import Iut.Frobenioid.Tempered.PiTpONS
+import Iut.Frobenioid.Tempered.PoleOrder
 import Iut.Frobenioid.Tempered.PrimeDiv
 import Iut.Frobenioid.Tempered.RatFunAnnulus
 import Iut.Frobenioid.Tempered.RatFunBase
@@ -491,7 +498,10 @@ import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
+import Iut.Multiradial.MonoTheta.GaussMonoid
+import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
+import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
@@ -509,7 +519,9 @@ import Iut.Multiradial.PrimeStrip.Cor53Vdash
 import Iut.Multiradial.PrimeStrip.DeltaCharEt
 import Iut.Multiradial.PrimeStrip.FRlf
 import Iut.Multiradial.PrimeStrip.FRlfBlack
+import Iut.Multiradial.PrimeStrip.FaithfulTempFrob
 import Iut.Multiradial.PrimeStrip.FibreIso
+import Iut.Multiradial.PrimeStrip.FieldAutRigid
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
 import Iut.Multiradial.PrimeStrip.GalModelLift
@@ -531,6 +543,7 @@ import Iut.Multiradial.PrimeStrip.LocalNFDescent
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
+import Iut.Multiradial.PrimeStrip.ModelAutKummer
 import Iut.Multiradial.PrimeStrip.ModelAutPsi
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
