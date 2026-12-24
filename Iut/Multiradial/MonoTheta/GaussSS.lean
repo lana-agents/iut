@@ -53,8 +53,8 @@ functorial algorithm in the `D^⊢`-prime-strip `‡D^⊢`", and Cor. 4.5 (v) us
   equivariance through `shellLift_map`), and on the input groupoid
   `gaussSSProc D, envSSProc D : Input D ⥤ Type` (`P ↦ ∏_{j,t} Ψ(P_{j,t})`) with
   `formalEvalProc D`. **Proved**: `formalEvalNat_app_bijective` at every strip, with
-  `1 < recPrime G_v` proved from `recPrime_gal` (`one_lt_recPrime_Gv`) and `0 < ℓ*` from
-  `D.ℓ ≥ 7`-type data only through the hypothesis `hl : 0 < lstar D` (see below).
+  `1 < recPrime G_v` proved from `recPrime_gal` (`one_lt_recPrime_Gv`); `0 < ℓ*` is taken as
+  the hypothesis `hl : 0 < lstar D` (a condition on `D`, not derived here).
   The functors depend on a strip `P` only through its `D^⊢`-constituents at `V^non` (via the
   identifications with `B(G_v)⁰`); the `Ψ`-data are those of `G_v` read through them.
 
@@ -280,7 +280,8 @@ def formalEvalNat : envSSFunctor D ⟶ gaussSSFunctor D where
     apply ConcreteCategory.hom_ext
     intro s
     funext v
-    exact shellLift_map _ _ ((f : P.IsoClass Q).1 v) (s v)
+    exact shellLift_map (formalEval (Gv D v) (Fin (lstar D)) (gaussWt D))
+      (formalEval_equivariant (Gv D v) (Fin (lstar D)) (gaussWt D)) ((f : P.IsoClass Q).1 v) (s v)
 
 /-- **`1 < recPrime G_v`**: the group-theoretic residue characteristic of `G_v` is `p_v`
 (`recPrime_gal`, through `G_v ≅ Gal(\bar{ℚ}_p/K_v)`, `gvEquivKv`). -/
@@ -288,7 +289,11 @@ theorem one_lt_recPrime_Gv (v : Vnon D) : 1 < recPrime (Gv D v) := by
   letI := padicAlg D v
   haveI := LogLink.finiteDimensional_Kv v
   haveI := isAlgebraic_padicAlg D v
-  rw [isGroupTheoretic_recPrime (LogLink.gvEquivKv v), recPrime_gal (pv D v)]
+  letI := LogLink.algKv v
+  have h : recPrime (Gv D v) = pv D v :=
+    (isGroupTheoretic_recPrime _ _ (LogLink.gvEquivKv v)).trans
+      (recPrime_gal (pv D v) (K := Kv D v) (Ω := PadicAlgCl (pv D v)))
+  rw [h]
   exact (Fact.out : (pv D v).Prime).one_lt
 
 /-- **The formal evaluation is bijective at every `D^⊢`-prime-strip** (given `0 < ℓ*`). -/
