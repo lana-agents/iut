@@ -23,9 +23,10 @@ This file fills the slot with **model Frobenioids over the genuine base `D_v`**:
 * `tempFrob T v hv = modelFrob (T v hv).Φ₀ (T v hv).B₀ (T v hv).div₀`, the tempered Frobenioid
   ([EtTh], Definition 3.6) of tempered Frobenioid data `T v hv : TemperedFrobenioidData Π_v` on
   `D_v = OrbitObj Π_v` (`Dv D v`), given for `v ∈ V^bad` only (`hv`). `T` is a parameter here;
-  the genuine data of `X̲_v` at `v ∈ V^bad` are `PrimeStrip.tempFrobV`
-  (`PrimeStrip/PivTateFrob.lean`, MR18 run 17), used in `Multiradial/Theater/HT.lean`
-  (`tempSlotV`).
+  the genuine data of `X̲_v` at `v ∈ V^bad` used in `Multiradial/Theater/HT.lean` (`tempSlotV`)
+  are `PrimeStrip.tempFrobVF` (`PrimeStrip/FaithfulTempFrob.lean`, WP-H2d), on which `Π_v` acts
+  faithfully; the earlier `PrimeStrip.tempFrobV` (`PrimeStrip/PivTateFrob.lean`, MR18 run 17) is
+  kept for the refutation of PR #67 (`tempSlotDeck`).
 * **`tempSlot T`**: constituents at `v` are the Frobenioids isomorphic to `tempFrob T v`, with
   isomorphism classes `FrobCat.IsoClass` (IUT I, §0). The hull of a constituent is represented by
   the model `C_v = cvFrob D v` (MR20; that this model is the hull `C^{bs-fld}` of the tempered
@@ -47,7 +48,7 @@ This file fills the slot with **model Frobenioids over the genuine base `D_v`**:
     proof: automorphisms of `D_v` arise from automorphisms of the scheme `X̲_v`, [AbsTopIII],
     Theorem 1.9, and `F_v` is constructed functorially from `X̲_v`).
   `tempSlot_cor53iv_of_fixes` states it with the injectivity inputs of `modelFrob_autRigid`.
-  **Caveat (PR #67):** for the genuine data `T = tempFrobV` the input `AutRigid` is **false**
+  **Caveat (PR #67):** for the earlier data `T = tempFrobV` the input `AutRigid` is **false**
   if the centre of `Π_v` is trivial (`PrimeStrip/TempDeckAut.lean`, `not_autRigid_tempFrobV`):
   `Π_v` acts on the `K_v`-rational data of `tempFrobV` only through the abelian deck group, so a
   deck translation is an automorphism over the identity of `D_v` that moves divisors. Then
