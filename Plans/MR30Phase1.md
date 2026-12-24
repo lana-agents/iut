@@ -215,6 +215,7 @@ by the work package that first consumes it.
 | 16 | `AbsTopIIIProp58` (**new** only if WP-A1 does not prove it) | [AbsTopIII] Prop 5.8, Cor 5.10 **(verify)** | `I(G)` as a functor of `G` with `Ism(G)`-action | partly proved in `Reconstruction/Local` |
 | 17 | `FrdIThm52iv` (**new** only if needed by WP-H2) | [FrdI] Thm 5.2 (iv) **(verify)** | isomorphisms of model Frobenioids from bases | pre-IUT |
 | 18 | GEA / formal GAGA (**new** only if MR13 work is resumed) | EGA III 5.1.4 | in formal-schemes | classical; not needed for Phase I if 7, 8 are assumed |
+| 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`) | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
 
 Each of these appears in Lean as a `def … : Prop` about genuine objects, and `Phase1Hyp D` is their
 conjunction. `Phase1Hyp` is a debt alias, so it gets its own debts.txt line, as `Phase1StripHyp` does now.
@@ -227,7 +228,7 @@ transiently.
 | Name | Paper | Status / plan |
 |---|---|---|
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | WP-H2a (PR #52) fills the slot with the genuine `tempFrobV` and reduces it to `AutRigid` and `TempAutLift` of `tempFrobV` (`cor53iv_tempSlotV`). **P-Cor53iv: for this model the statement is FALSE, given a trivial centre of `Π_v` at one `v ∈ V^bad`** (`not_cor53iv_tempSlotV_of_center`, `Multiradial/Theater/HT.lean`; `PrimeStrip/TempDeckAut.lean`). Reason: `tempFrobV = radDataL …` has as rational functions the `K_v`-rational log-meromorphic functions on `𝔾_m^an`, and `Π_v` acts on them and on `ℤ ⊕ Cusps` only through the abelian deck group `±s^ℤ`. Translation by `s_v` therefore gives an automorphism `deckTransIso` of the model over the **identity** of `D_v` (a construction, `FrobCat.Iso.ofTransport`) that moves a prime divisor. A 2-isomorphism to the identity would need a natural automorphism of `𝟭_{B^temp(Π_v)⁰}` acting on `Φ₀` by that translation (`exists_natAut_of_rel`). Such automorphisms are trivial if the centre of `Π_v` is trivial (`idNatTrivial_of_center`, proved from the completeness of `Π_v`, `piv_temp`). The triviality of the centre is **not proved**: it is expected from the temp-slimness of `π₁^temp(X̲_v)` ([SemiAnbd] = [Mzk14] Example 3.10, last sentence, the source of `TempSlimPiX`; not formalised for `Π_v`). It is a hypothesis of the refutation only, not a new input. `TempAutLift` is neither proved nor refuted. **Consequence:** `HT.isoToD_bijective(_phase1)` and `HT.nonempty_iso` take an input that is false (under that hypothesis), so they are vacuous for `tempSlotV`. Cor 5.3 (iv) can only be proved after `tempFrobV` is replaced by a model of `F_v` that sees `Π_v` faithfully: the radical layers (`EllRad.lean`, not yet lifted to `Π_v`) and the fields of constants of all tempered coverings. Not a §3.1 row: a statement of IUT I |
-| `Cor53i` | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`); **prove** (IUT I's proof: Ex 5.1 (v), the Kummer isomorphism `M^⊛(†D^⊚) ≅ †M^⊛`, from [AbsTopIII] Thm 1.9) |
+| ~~`Cor53i`~~ **proved** | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): **proved** (`cor53i_of_cmod`). `AutRigid`: no named hypotheses (`fStarFrob_autRigid`, `fCircFrob_autRigid`). `AutLift`: from the §3.1 inputs `hEl`, `hS`, `hDGC`, `hj` and #19 `CmodSemiAbsConj` (`fCircFrob_autLift`, `fStarFrob_autLift`). No longer a debt |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input. **P-TauLiftBad (2026-12-24): reduced exactly to `FieldLiftFixesJ`; proved only when `ι(j(E_v)) ∈ ℚ_p`** (`PrimeStrip/TauLiftBad.lean`). Proved equivalences: (1) the `μ_{2l}`-orbit of `q̲_v` is the set of `G_v`-fixed `x` with `x^{2l} = q_v` (`mem_tauOrbit_bad_iff`); so, given `Π_v ↠ G_v`, `TauLift ↔ TateParamLift` (the lifts can be chosen to fix `q_v`; the direction `→` needs no hypothesis). (2) With `KummerRigid` (the lift is unique: [AbsTopIII] Prop 3.2 (iv), proved from `Π_v ↠ G_v`) and the existence of lifts, `TauLift ↔ TateParamFixed` (every lift fixes `q_v`). (3) With `FieldLift`, `TauLift ↔ FieldLiftFixesQ`: every continuous field automorphism `τ` of `\bar{ℚ}_p` compatible with some `σ ∈ Aut(Π_v)` fixes `ι(q_v)`. (4) `FieldLiftFixesQ ↔ FieldLiftFixesJ` (`τ` fixes `ι(j(E_v))`). This step uses `tateJ_map`, proved here (`j(E_q)` commutes with continuous ring maps), and `TateParameter.tateJ_injective`; it also uses that a compatible `τ` preserves `ι(K_v)`. Phase I forms: `tauLift_bad_iff_fieldLiftFixesQ_phase1` and `tauLift_bad_iff_fieldLiftFixesJ_phase1`, from rows #12, #8 `TempAutExtends`, #7 `PivCountable`, `PivGalSurj`. **Proved case:** `tauLift_bad_of_mem_padic_phase1` proves `TauLift` at such `v` from the same rows when `ι(j(E_v)) ∈ ℚ_p` (continuous `τ` fixes `ℚ_p`); `tauLift_bad_of_j_rat_phase1` is the case `j(E_F) ∈ ℚ`; `resInputs_of_bad_of_mem_padic` gives `ResInputs` without the input `TauLift`. This is a condition on `D` and it fails in general. The statement as formalised is not shown to be false or ill-posed, and it does not depend on the chosen root `q̲_v`. **What remains in general is `FieldLiftFixesJ`.** No §3.1 row as formalised gives it: #12 yields some field automorphism normalising `G_v`, with no information about the curve. Two routes are expected to prove it: (i) the absolute `p`-adic GC for `X̲_v` (Mochizuki, J. Math. Kyoto Univ. 47 (2007), Cor 2.12), with `TempAutExtends`: `σ` is then induced by a `τ`-semilinear automorphism of `X̲_v`, so `τ` fixes `j(E_v)`; (ii) IUT's route via [EtTh] Thm 1.6, Cor 2.8 (rows #13/#14). Neither is formalised for the genuine `Π_v`. Adding (i) as a §3.1 row needs two things: a Lean statement of semilinear automorphisms of `X̲_v` acting on `π₁`, and Christian's sign-off. `TauLift` is not a debt of its own (it is an IUT I claim). `TauLift` stays the hypothesis of `resInputs_of_bad` |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands |
@@ -435,7 +436,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - Frobenioid-level compatibility of isomorphisms with `⇢` (the `res` functors): the lifts given by
     `Cor53i` must be compatible with `‡F^⊚ ≅ ‡F^⊛|‡D^⊚`. Then `HT.isoToD_bijective` covers Cor 5.6 (ii)
     for isomorphisms compatible with `⇢` on the Frobenioids, not only on the base categories.
-  - Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
+  - *(Superseded by the correction below, WP-H2c.)* Prove `Cor53i`. Through `modelFrob_autRigid` with `π_c = id`, `π_n = 0`, the injectivity reduces
     to `FixesRat` (the Kummer step, IUT I Ex 5.1 (v): `M^⊛(†D^⊚) ≅ †M^⊛`), `DivGen` (finite class
     groups) and torsion-freeness. The surjectivity needs automorphisms of the model Frobenioids
     over `isoFunctor α` (for `F^⊚`: from `piCKu_aut_eq_conj`).
@@ -447,6 +448,58 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     genuine evaluation sections `G_v → Π_v` at `V^bad` (IUT I Ex 4.4 (i)) for the model `D-Θ`-bridge.
   - The procession of the HT's `D⊢`-strips vs `coricProc`. It needs the `|T|`-capsule (Prop 6.7, 6.9)
     and `D ↦ D⊢` at `V^arc` (`DStripNon.toVdash` exists at `V^non` only).
+  - *Status WP-H2c (PR #58, branch `wp-h2c-ht`, 2026-12-23): first part done — `Cor53i` is proved
+    (`cor53i_of_cmod`), so it is no longer a debt.*
+    - Proved without named hypotheses: the rigidity half of `Cor53i`.
+    - Proved from the named classical inputs of `piCKu_aut_eq_conj`: the lifting half for `F^⊚`.
+    - Proved from `hEl`, `hDGC`, `hj` and the new named classical input `CmodSemiAbsConj` (§3.1
+      #19): the lifting half for `F^⊛` (`fStarFrob_autLift`).
+    - IUT-internal debts left by this package: none new. `Cor53iLiftStar` is gone.
+    - **Proved, no named hypotheses** (`fStarFrob_autRigid`, `fCircFrob_autRigid`,
+      `Theater/NFBridge.lean`): every automorphism of `F^⊛`, resp. `F^⊚`, over the identity of the
+      base is 2-isomorphic to the identity. So `F ↦ D` is injective on isomorphism classes; this
+      is IUT I Cor 5.3 (i), injectivity. Both are instances of `galModel_autRigid`
+      (`PrimeStrip/GalModelRigid.lean`), which applies to any model Frobenioid over `B(Γ)⁰` with the
+      monoids of [FrdI] Ex 6.3 pulled back along a functor to `B(Gal(F̄/F))⁰` induced by a
+      continuous `Γ → Gal(F̄/F)`.
+    - **Proof** (not IUT I's proof, which uses Ex 5.1 (v) and [AbsTopIII] Thm 1.9). An automorphism
+      over the identity induces natural automorphisms `ψ_A` of the rational functions
+      (`PrimeStrip/ModelAutPsi.lean`).
+      - The `ψ_A` glue to a `Gal(F̄/K₀)`-equivariant multiplicative `ψ : F̄ → F̄`.
+      - `Frobenioid/NFKummerRigid.lean` (Kummer step, valuation step, `⋂_m L^{×m} = 1` by
+        Dirichlet's unit theorem) gives `ψ = id`. Integrality comes from the effective cone,
+        `ArithDiv.isIntegral_of_divG`.
+      - The divisor step, `Frobenioid/ArithDivRigid.lean`, uses the effective cones and Mathlib's
+        weak approximation at the archimedean places.
+      - All inputs are Mathlib theorems.
+    - **Correction to the plan above:** `DivGen` with `π_c = id`, `π_n = 0` is false for these
+      models (the archimedean coordinates of `Φ^gp` are real), so `modelFrob_autRigid` is not used.
+    - **Lifting for `F^⊚`** (`fCircFrob_autLift`). Automorphisms of `π₁(C̲_K)` are conjugations
+      by `π₁(C_{F_mod})` (`piCKu_aut_eq_conj`, with its named classical inputs). The model is
+      transported along `y ↦ g y` on the fields (`GalModel.liftIso`,
+      `PrimeStrip/GalModelLift.lean`, via `FrobCat.Iso.ofTransport`).
+    - **Lifting for `F^⊛`** (`fStarFrob_autLift`). A self-equivalence of `†D^⊛` is `α_*` for
+      `α ∈ Aut(π₁(C_{F_mod}))`. Every such `α` is inner (`piCmod_aut_inner`,
+      `HodgeTheater/DStarCmodAut.lean`), so `α_* ≅ id` lifts to the identity of `F^⊛`
+      (`fStarFrob_autLift_of_inner`). The inner-ness has three steps:
+      - `α` preserves `Δ_{C_{F_mod}}` (`cmodStrictSemiAbs`, proved from `hEl` as `ckStrictSemiAbs`);
+      - `α` acts on `Gal(F̄/F_mod)` by an inner automorphism (`CmodSemiAbsConj`, **named input**);
+      - `piCmod_selfComm` (from `hDGC`, `hj`) applied to `id` and `α`.
+    - **About `CmodSemiAbsConj`** (§3.1 #19, debts.txt). It follows from [AbsTopIII] §5
+      (`Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9) for
+      `X = C_{F_mod}`, together with the field of moduli of `C_F` being `F_mod`. That last step is
+      elementary but **not stated verbatim in the papers**. IUT I proves Cor 5.3 (i) from the same
+      Thm 1.9, through Ex 5.1 (v). The repository's proof of the `C_K` analogue (`ckSemiAbsConj`)
+      does not carry over: it needs `α(Π_{X_K}) = Π_{X_K}`, which uses `E_K[ℓ] ⊆ E(K)`. Over
+      `F_mod`, `α` may move `Π_{X_{F_mod}}` to the `π₁` of a quadratic twist. To prove it one would
+      need: the functoriality of Thm 1.9 for isomorphisms between a curve and its twist (the
+      generic `gkIso_eq_conj` allows two curves, but `σ(j) = j`, `nfConstEquiv_fix_j`, is proved
+      for automorphisms only), and an identification of the twisted subgroup with the `π₁` of the
+      twisted curve.
+    - Consumers: `NFGlobal.Iso.toD_bijective`, `toDcirc_bijective`, `HT.isoToD_bijective`
+      (`_phase1`, `nonempty_iso`) now take `CmodSemiAbsConj` in place of `Cor53iLiftStar`.
+    - **Not started:** `ψ^NF`; Cor 5.3 (iv) for `tempFrobV`; the Θ-/Θ^±-bridges and the gluings;
+      the procession of the HT's `D⊢`-strips vs `coricProc` (all as listed above).
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
