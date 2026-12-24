@@ -558,6 +558,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (`_phase1`, `nonempty_iso`) now take `CmodSemiAbsConj` in place of `Cor53iLiftStar`.
     - **Not started:** `ψ^NF`; Cor 5.3 (iv) for `tempFrobV`; the Θ-/Θ^±-bridges and the gluings;
       the procession of the HT's `D⊢`-strips vs `coricProc` (all as listed above).
+  - *Status WP-H2c part 2 (branch `wp-h2c2-ht`, 2026-12-24): in progress.* Order of work:
+    (1) Frobenioid-level compatibility of `NFGlobal.Iso` with `⇢` (the `res` functors);
+    (2) `ψ^NF` and the localisations `F^⊚|δ`; (3) the Θ-/Θ^±-bridges and the gluings;
+    (4) the `D⊢`-procession vs `coricProc`. The status is updated at the end of the package.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
