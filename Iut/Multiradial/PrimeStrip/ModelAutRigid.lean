@@ -43,7 +43,9 @@ a `FrobCat` (`modelFrob`), the shape of the tempered Frobenioid `F_v` ([EtTh], D
 * **`modelFrob_autRigid`**: `FrobCat.AutRigid (modelFrob Φ B divB)` from `FixesRat` for all
   automorphisms over the identity, the cuspidal compatibility (`CuspCompat`), torsion-freeness
   and the generation property. For the tempered Frobenioid at `V^bad` these are the named inputs
-  of IUT I, Corollary 5.3 (iv) (MR18 T10; `HodgeTheater/TempSlotModel.lean`).
+  of IUT I, Corollary 5.3 (iv) (MR18 T10; `HodgeTheater/TempSlotModel.lean`). For the model
+  `tempFrobV` of this repository `AutRigid` is false if the centre of `Π_v` is trivial
+  (`PrimeStrip/TempDeckAut.lean`, PR #67), so these inputs cannot all hold there.
 -/
 
 noncomputable section
