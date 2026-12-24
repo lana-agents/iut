@@ -204,6 +204,7 @@ import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
+import Iut.EtaleTheta.Env.ThetaCover
 import Iut.EtaleTheta.Env.ThetaLTors
 import Iut.EtaleTheta.Env.ThetaMonoid
 import Iut.EtaleTheta.Env.ThetaSystem
@@ -496,6 +497,7 @@ import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.Genuine
+import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
