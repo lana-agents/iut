@@ -98,8 +98,11 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
 open subgroups `H`, and compatibility at all `O^▷_p`. Here only `H¹(Q, −)` of the group itself is
 used, and only one prime (one valuation `w`). Using one prime is a weaker hypothesis. Using
 `H¹(Q, −)` instead of the limit is a *stronger* hypothesis (a statement about the single group
-`Q`); the paper's limit form follows by applying the theorem to an open subgroup `H` of `Q`, whose
-image under `pr` is still open.
+`Q`). The limit form *with the Kummer subset `κ(O^▷_K)`* (classes of elements of `K`, restricted
+to an open `H`) follows by applying the theorem to an open subgroup `H` of `Q` (the image of `H`
+under `pr` is still open). The paper's subset consists of the Kummer classes of `F̄^×`, i.e. of
+elements of finite extensions `L` of `K`. That form is **not** covered: over `L`, `f` need not
+have valuation `1`, so it would need the variant with `w(f) ≥ 1`, which is not proved here.
 
 **What is not done** (no claim is made for these).
 * **The cyclotome is not reconstructed group-theoretically from `Π = π₁(C̲_K)`.** The coefficients
