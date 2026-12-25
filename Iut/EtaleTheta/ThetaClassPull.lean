@@ -16,8 +16,8 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
 
 * `thetaSys`: **one** theta system `(L, η)` of MR14 for `E_q ∖ {O}`, chosen (`Classical.choose`)
   from `exists_thetaClassTemp_thetaKernel` (its levels `L j`, units `η j`, the proof `hC1` of C1
-  at every base point, and the facts of that existential: transitions, compatibility, and
-  [EtTh] Prop 1.3 in the form "`classAt η j n` vanishes on `Π^tp_Ÿ ∩ Kθ`", `thetaSys_kerTheta`).
+  at every base point, and [EtTh] Prop 1.3 in the form "`classAt η j n` vanishes on
+  `Π^tp_Ÿ ∩ Kθ`", `thetaSys_kerTheta`; the other facts of the existential are not exposed).
   This is a *choice*: MR14 does not single out a system; the class mod `N` does not depend on
   it by [EtTh] Thm 1.6-type rigidity, which is not proved here.
 * `ThetaYddCompat hgp hC hO hs h12 hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
@@ -32,12 +32,16 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
 
 universe u
 
-open WeierstrassCurve AffOrbicurve Pi1.Orbifold TemperedFundamentalGroups
-  TemperedFundamentalGroups.Kummer KummerTheory KummerTheory.Curve TateCurvesTheta
+open WeierstrassCurve CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
+open AffOrbicurve IsLocalRing KummerTheory KummerTheory.Curve CurvesJacobian.Kummer
+open CurvesJacobian.Cusp TateCurvesTheta TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 
 noncomputable section
 
+
 namespace Iut.EtaleTheta.CoordChange
+
+attribute [local instance low] Classical.propDecidable
 
 open Anabelian Anabelian.Genuine CurvesJacobian CurvesJacobian.Cusp
 
@@ -49,35 +53,62 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
   {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
   {s : Kˣ} (hs : s ^ 2 = t.q) (O : ValuationSubring K) (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
 
-include h2 in
-/-- The existential the system is chosen from (`exists_thetaClassTemp_thetaKernel`). -/
-theorem thetaSys_exists := exists_thetaClassTemp_thetaKernel h2 h12 hs O hO
+local notation "Ωq" => FFClosure (curveE t.tateCurve)
+local notation "τq" => coordT (xN t.tateCurve)
 
-/-- The levels `L j` of the chosen theta system. -/
-def thetaSysL := (thetaSys_exists h2 h12 hs O hO).choose
+/-- The levels `L j` of the chosen theta system (from `exists_thetaClassTemp_thetaKernel`). -/
+def thetaSysL : ℕ → IntermediateField (K₀ K τq) Ωq :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose
 
 /-- The levels are open. -/
-lemma thetaSysL_open := (thetaSys_exists h2 h12 hs O hO).choose_spec.choose
+theorem thetaSysL_open :
+    ∀ j, IsOpen ((thetaSysL h2 h12 hs O hO j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)) :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose
 
 /-- `L_X ≤ L j`. -/
-lemma thetaSysL_fact := (thetaSys_exists h2 h12 hs O hO).choose_spec.choose_spec.choose
+theorem thetaSysL_fact : ∀ j, Fact ((hemiData t.tateCurve).L ≤ thetaSysL h2 h12 hs O hO j) :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose
 
 /-- The levels are étale over `R_X`. -/
-lemma thetaSysL_etale :=
-  (thetaSys_exists h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose
+theorem thetaSysL_etale :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j)).R :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose
 
 /-- The units `η j` of the chosen theta system. -/
-def thetaSysEta :=
-  (thetaSys_exists h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose_spec.choose
+def thetaSysEta :
+    ∀ j, units (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+      (thetaSysL_open h2 h12 hs O hO j)) :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose
 
-/-- C1 for the chosen system at every base point (proved: `levelsDominated_tate`). -/
-lemma thetaSysC1 :=
-  (thetaSys_exists h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose
+/-- C1 for the chosen system at every base point (proved in MR14: `levelsDominated_tate`). -/
+theorem thetaSysC1 :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O),
+      LevelsDominated V hV (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO) :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose
 
-/-- The facts of `exists_thetaClassTemp_thetaKernel` for the chosen system: transitions,
-compatibility, and the vanishing of `classAt η j n` on `Π^tp_Ÿ ∩ Kθ` ([EtTh] Prop 1.3). -/
-lemma thetaSys_spec :=
-  (thetaSys_exists h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+/-- **[EtTh] Prop 1.3 for the chosen system** (the last conjunct of
+`exists_thetaClassTemp_thetaKernel`, proved in MR14): `classAt η j n` vanishes on
+`Π^tp_Ÿ ∩ Kθ` for `n ∣ N_j`. -/
+theorem thetaSys_kerTheta :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O) (j n : ℕ) [NeZero n],
+      n ∣ 2 * (j + 1) →
+      ∀ (γ : piYddotX V hV (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO))
+        (hγ : (γ : TempPi (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+            (hemiL_open t)) O V hV) ∈
+          thetaKernelTemp (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+            (hemiL_open t)) O V hV),
+        ContH1.evalTriv γ (thetaKernelTemp_smul_mu hγ n)
+          (classAt (thetaSysEta h2 h12 hs O hO) (thetaSysC1 h2 h12 hs O hO V hV) j n) = 1 :=
+  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose_spec.2.2
 
 end System
 
