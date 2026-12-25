@@ -214,6 +214,7 @@ import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
 import Iut.EtaleTheta.Heisenberg
+import Iut.EtaleTheta.IotaGalois
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
 import Iut.EtaleTheta.MonoTheta
