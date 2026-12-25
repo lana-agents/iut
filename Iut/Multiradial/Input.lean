@@ -92,7 +92,6 @@ abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 
 /-! ### Named hypotheses of Phase I (moved from `Main.lean`, WP-Λ2) -/
 
-variable (D) in
 /-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
 `scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
 `PivCountable` ([SemiAnbd] Prop 3.2) and `PivGalSurj` (tempered Galois theory). -/
