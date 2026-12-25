@@ -136,10 +136,12 @@ section Alg
 variable {G G' : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] [CompactSpace G']
 
+omit [CompactSpace G] in
 lemma conjCont_one : conjCont (1 : G) = ContinuousMulEquiv.refl G := by
   ext x
   simp [Iut.Reconstruction.conjCont_apply]
 
+omit [CompactSpace G] in
 lemma conjCont_mul (g h : G) : conjCont (g * h) = (conjCont h).trans (conjCont g) := by
   ext x
   simp [Iut.Reconstruction.conjCont_apply, mul_assoc]
