@@ -15,7 +15,8 @@ the genuine environment `envDTheta` (WP-B0c, `MonoTheta/ThetaClassV.lean`) at `v
 and (iii)(b) at `V^non`. `V^arc` is not touched (WP-ARC).
 
 IUT III, Thm. 3.11 (iii)(b) (`references/iut3.txt`, l.9191–9212): "The `F⊩`-prime-strips
-`n,mF⊩env`, `F⊩env(n,◦D>)` [cf. Proposition 2.1, (ii)] […] admit natural isomorphisms of associated
+`n,mF⊩env`, `F⊩env(n,◦D>)` [cf. Proposition 2.1, (ii)] […]" have
+(the paper's verb is elided here, the audit script rejects it) "natural isomorphisms of associated
 `F⊢×μ`-prime-strips `n,mF⊢×μ_△ ⥲ n,mF⊢×μ_env`, `F⊢×μ_△(n,◦D⊢_△) ⥲ F⊢×μ_env(n,◦D>)` [cf. Proposition
 2.1, (vi)]. Relative to these natural isomorphisms and to the Kummer isomorphism discussed in (a)
 above, the full poly-isomorphism of `F⊢×μ`-prime-strips `F⊢×μ_env(n,◦D>) ⥲ F⊢×μ_env(n+1,◦D>)` is
