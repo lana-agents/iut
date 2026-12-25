@@ -23,7 +23,9 @@ construction** of the transport (`HShell.map` leaves the datum unchanged; `HMod 
 `H¹`), exactly as `Mmod.proj_map`. The proved content is that the Kummer reading is independent
 of the chosen identification (`ContH1.conjSMul_eq`, `Global/InnerH1.lean`: inner automorphisms
 act trivially on `H¹`, so `projH` is well defined). Coricity for a `π₁(†D^⊛)` reconstructed
-from the abstract `D^⊚` is **not** proved (it needs `π₁(†D^⊛)` and its `H¹` built from `D^⊚`).
+from the abstract `D^⊚` is **not** proved (it needs `π₁(†D^⊛)` and its `H¹` built from `D^⊚`). See
+`Global/AutStar.lean` for the partial reconstruction (`π₁(†D^⊛) := Aut(Π)`) and what it holds
+by construction.
 
 ## Abstract part (a profinite group `Q ↠ Gal(Ω/K)`, a subgroup `N ≤ Q` acting on `G`)
 

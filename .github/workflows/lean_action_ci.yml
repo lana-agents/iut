@@ -68,6 +68,11 @@ jobs:
           LC_ALL: C
         run: scripts/shell_lint.sh --ratchet
 
+      # Grep-based trust audit (rejected tokens, machine-local paths, credential shapes);
+      # needs no build and runs in under a second.
+      - name: Trust audit
+        run: scripts/audit_trust.sh
+
       # Leftover lean processes would keep writing into `.lake` while it is archived
       # ("file changed as we read it"), so stop them first.
       - name: Stop leftover build processes
