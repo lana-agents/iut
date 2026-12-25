@@ -179,19 +179,19 @@ theorem range_eq_qbar (ι : Fb →+* PadicAlgCl p) :
 variable {k : Type} [Field k] [Algebra k Fb] {P : Type} [Group P]
 
 /-- `F̄^{ρ(U)}`: the elements of `F̄` fixed by `ρ(U)`. -/
-def fixedPts (ρ : P →*  (Fb ≃ₐ[k] Fb)) (U : Subgroup P) : Set Fb := {y | ∀ g ∈ U, ρ g y = y}
+def fixedPts (ρ : P →* (Fb ≃ₐ[k] Fb)) (U : Subgroup P) : Set Fb := {y | ∀ g ∈ U, ρ g y = y}
 
 variable (L) in
 /-- **The completion of `F̄^{ρ(U)}` along `ι`**: the compositum `L(ι(F̄^{ρ(U)})) ⊆ \bar{ℚ}_p` (see
 the module docstring for why this is the completion when `L = L_v`; the identification with the
 topological closure is not formalised). -/
-def locField (ι : Fb →+* PadicAlgCl p) (ρ : P →*  (Fb ≃ₐ[k] Fb)) (U : Subgroup P) :
+def locField (ι : Fb →+* PadicAlgCl p) (ρ : P →* (Fb ≃ₐ[k] Fb)) (U : Subgroup P) :
     IntermediateField L (PadicAlgCl p) :=
   adjoin L (ι '' fixedPts ρ U)
 
 /-- Under an equivariant `ι`, `ι(F̄^{ρ(U)}) = \bar{ℚ} ∩ \bar{ℚ}_p^{π(U)}`. -/
-theorem image_fixedPts {ι : Fb →+* PadicAlgCl p} {ρ : P →*  (Fb ≃ₐ[k] Fb)}
-    {π : P →*  (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)} (hι : ∀ g y, ι (ρ g y) = π g (ι y))
+theorem image_fixedPts {ι : Fb →+* PadicAlgCl p} {ρ : P →* (Fb ≃ₐ[k] Fb)}
+    {π : P →* (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)} (hι : ∀ g y, ι (ρ g y) = π g (ι y))
     (U : Subgroup P) :
     ι '' fixedPts ρ U = (qbar p : Set (PadicAlgCl p)) ∩ fixedField (U.map π) := by
   ext z
@@ -211,8 +211,8 @@ theorem image_fixedPts {ι : Fb →+* PadicAlgCl p} {ρ : P →*  (Fb ≃ₐ[k] 
 /-- **The completion of the fixed field of `ρ(U)` is the fixed field of `π(U)`**: for an
 equivariant embedding `ι` (`ι(ρ(g) y) = π(g) ι(y)`) and every subgroup `U ≤ Π`,
 `L(ι(F̄^{ρ(U)})) = \bar{ℚ}_p^{π(U)}`. -/
-theorem locField_eq_fixedField {ι : Fb →+* PadicAlgCl p} {ρ : P →*  (Fb ≃ₐ[k] Fb)}
-    {π : P →*  (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)} (hι : ∀ g y, ι (ρ g y) = π g (ι y))
+theorem locField_eq_fixedField {ι : Fb →+* PadicAlgCl p} {ρ : P →* (Fb ≃ₐ[k] Fb)}
+    {π : P →* (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)} (hι : ∀ g y, ι (ρ g y) = π g (ι y))
     (U : Subgroup P) :
     locField L ι ρ U = fixedField (U.map π) := by
   rw [locField, image_fixedPts hι, adjoin_qbar_inter_fixedField]
@@ -245,15 +245,15 @@ variable (L) in
 def locMul (ι : Fb →+* PadicAlgCl p) : AddSubgroup (PAdicGalois.Mul p) where
   carrier := {x | ((Additive.toMul x : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ locUnion L ι}
   add_mem' {a b} ha hb := by
-    change ((Additive.toMul a * Additive.toMul b : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ _
+    change ((Additive.toMul a * Additive.toMul b : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ locUnion L ι
     rw [Units.val_mul]
     exact mul_mem ha hb
   zero_mem' := by
-    change ((1 : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ _
+    change ((1 : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ locUnion L ι
     rw [Units.val_one]
     exact one_mem _
   neg_mem' {a} ha := by
-    change (((Additive.toMul a)⁻¹ : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ _
+    change (((Additive.toMul a)⁻¹ : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ locUnion L ι
     rw [Units.val_inv_eq_inv_val]
     exact inv_mem ha
 
@@ -261,12 +261,12 @@ variable {P : Type} [Group P]
 
 variable (L) in
 /-- **The `P`-module `L(ι(F̄))^×`**, `P` acting through `π : Π → G_L`. -/
-def LocMul (_π : P →*  (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)) (ι : Fb →+* PadicAlgCl p) : Type :=
+def LocMul (_π : P →* (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)) (ι : Fb →+* PadicAlgCl p) : Type :=
   locMul L ι
 
 namespace LocMul
 
-variable {π : P →*  (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)} {ι : Fb →+* PadicAlgCl p}
+variable {π : P →* (PadicAlgCl p ≃ₐ[L] PadicAlgCl p)} {ι : Fb →+* PadicAlgCl p}
 
 instance : AddCommGroup (LocMul L π ι) := inferInstanceAs (AddCommGroup (locMul L ι))
 
@@ -318,7 +318,7 @@ lemma ord_smul (g : P) (x : LocMul L π ι) : ord π ι (g • x) = ord π ι x 
 variable (π ι) in
 /-- **`L(ι(F̄))^× = \bar{ℚ}_p^×`** as `P`-modules (`locUnion_eq_top`). -/
 def equiv : LocMul L π ι ≃+ PAdicGalois.Mul p :=
-  AddEquiv.ofBijective ⟨⟨val, val_zero⟩, val_add⟩
+  AddEquiv.ofBijective (AddMonoidHom.mk' val val_add)
     ⟨val_injective, fun m => ⟨mk m (mem_locUnion ι _), rfl⟩⟩
 
 @[simp] lemma equiv_apply (x : LocMul L π ι) : equiv π ι x = x.val := rfl
@@ -326,7 +326,7 @@ def equiv : LocMul L π ι ≃+ PAdicGalois.Mul p :=
 /-- **The level `Π/U` of `L(ι(F̄))^×` is the completion of the fixed field `F̄^{ρ(U)}`**: an element
 is fixed by `U` iff it lies in `locField L ι ρ U` (for an equivariant `ι`;
 `locField_eq_fixedField`). -/
-theorem fixed_iff_mem_locField {k : Type} [Field k] [Algebra k Fb] {ρ : P →*  (Fb ≃ₐ[k] Fb)}
+theorem fixed_iff_mem_locField {k : Type} [Field k] [Algebra k Fb] {ρ : P →* (Fb ≃ₐ[k] Fb)}
     (hι : ∀ g y, ι (ρ g y) = π g (ι y)) (U : Subgroup P) (x : LocMul L π ι) :
     (∀ g ∈ U, g • x = x) ↔
       ((Additive.toMul x.val : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ locField L ι ρ U := by
