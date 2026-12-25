@@ -8,6 +8,8 @@ import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Ring.Int.Units
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Group
+import Mathlib.Topology.Algebra.Group.Basic
 
 /-!
 # Positive automorphisms from `±`-labels of cusps, generic part (MR30 Phase I, WP-H2e)
@@ -302,6 +304,89 @@ theorem ker_sign (hs : Sep cusp dec) (hc : Function.Surjective cusp)
     rwa [e] at this
   · intro h
     exact sign_eq hs hc h2 h
+
+/-! ### Pulling back decomposition groups along a homomorphism
+
+At `V^bad` the repository's `Π_v` is the tempered fundamental group, and its decomposition groups
+are taken to be the preimages of the cuspidal decomposition groups of the profinite `π₁(X̲_v)`
+under the comparison `Π_v^tp → π₁(X̲_v)`; at `V^good` the comparison is an isomorphism. -/
+
+section Comap
+
+variable {P' : Type*} [Group P'] (f : P' →* P)
+
+/-- Conjugation commutes with preimages: `f⁻¹(A)^g = f⁻¹(A^{f(g)})`. -/
+lemma comap_map_conj (A : Subgroup P) (g : P') :
+    (A.comap f).map (MulAut.conj g).toMonoidHom =
+      (A.map (MulAut.conj (f g)).toMonoidHom).comap f := by
+  ext x
+  simp only [Subgroup.mem_map, Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨f y, hy, by simp [map_mul, map_inv]⟩
+  · rintro ⟨y, hy, hxy⟩
+    refine ⟨g⁻¹ * x * g, ?_, by group⟩
+    rw [map_mul, map_mul, map_inv, ← hxy]
+    simpa [mul_assoc] using hy
+
+/-- Images of preimages along a surjection. -/
+lemma map_comap_conj_of_surjective (hf : Function.Surjective f) (A : Subgroup P) (g : P') :
+    ((A.comap f).map (MulAut.conj g).toMonoidHom).map f =
+      A.map (MulAut.conj (f g)).toMonoidHom := by
+  rw [comap_map_conj, Subgroup.map_comap_eq_self_of_surjective hf]
+
+omit [AddCommGroup Q] in
+/-- **`DecConj` pulls back** along any homomorphism. -/
+theorem DecConj.comap (h : DecConj cusp dec) : DecConj cusp fun p => (dec p).comap f := by
+  intro p g
+  obtain ⟨p', hp', e⟩ := h p (f g)
+  exact ⟨p', hp', by rw [comap_map_conj, e]⟩
+
+omit [AddCommGroup Q] in
+/-- **`Sep` pulls back along a surjection.** -/
+theorem Sep.comap_of_surjective (h : Sep cusp dec) (hf : Function.Surjective f) :
+    Sep cusp fun p => (dec p).comap f := by
+  rintro p p' ⟨g, e⟩
+  apply h
+  refine ⟨f g, ?_⟩
+  have e' := congrArg (Subgroup.map f) e
+  simp only at e'
+  rwa [Subgroup.map_comap_eq_self_of_surjective hf, map_comap_conj_of_surjective f hf] at e'
+
+omit [AddCommGroup Q] in
+/-- **`Sep` pulls back along a homomorphism with dense image**, if every decomposition group is
+the closure of its intersection with the image (`hdense`) and is closed. This is the form used at
+`V^bad` (tempered `Π_v → π₁(X̲_v)`); **the hypothesis `hdense` is not proved there.** -/
+theorem Sep.comap_of_dense [TopologicalSpace P] [IsTopologicalGroup P] (h : Sep cusp dec)
+    (hdense : ∀ p, closure ((dec p).comap f |>.map f : Set P) = dec p) :
+    Sep cusp fun p => (dec p).comap f := by
+  rintro p p' ⟨g, e⟩
+  apply h
+  refine ⟨f g, ?_⟩
+  have e' := congrArg (fun A : Subgroup P' => closure (A.map f : Set P)) e
+  simp only at e'
+  have hc : ((((dec p').map (MulAut.conj (f g)).toMonoidHom).comap f).map f : Set P) =
+      (MulAut.conj (f g)) '' (((dec p').comap f).map f : Set P) := by
+    ext x
+    simp only [Subgroup.coe_map, Subgroup.coe_comap, Set.mem_image, Set.mem_preimage,
+      SetLike.mem_coe, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
+    constructor
+    · rintro ⟨y, ⟨z, hz, hzy⟩, rfl⟩
+      refine ⟨f (g⁻¹ * y * g), ⟨g⁻¹ * y * g, ?_, rfl⟩, ?_⟩
+      · rw [map_mul, map_mul, map_inv, ← hzy]
+        simpa [mul_assoc] using hz
+      · simp [map_mul, map_inv, mul_assoc]
+    · rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩
+      refine ⟨g * z * g⁻¹, ⟨f z, hz, by simp [map_mul, map_inv]⟩, by simp [map_mul, map_inv]⟩
+  have hhomeo : Topology.IsClosedEmbedding (MulAut.conj (f g)) :=
+    (Homeomorph.mulLeft (f g) |>.trans (Homeomorph.mulRight (f g)⁻¹)).isClosedEmbedding
+  rw [hdense p, comap_map_conj, hc, hhomeo.closure_image_eq, hdense p'] at e'
+  apply SetLike.coe_injective
+  rw [e']
+  ext x
+  simp [MulAut.conj_apply]
+
+end Comap
 
 end PlusAut
 
