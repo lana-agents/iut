@@ -490,6 +490,10 @@ import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.Input
+import Iut.Multiradial.Kummer.Lattice
+import Iut.Multiradial.Kummer.Mod
+import Iut.Multiradial.Kummer.Region
+import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
 import Iut.Multiradial.Lattice.LogLinkHT
