@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.EtaleTheta.Env.Genuine
+import Iut.EtaleTheta.TempSlimPiX
 
 /-!
 # [EtTh] Thm. 1.6 for the étale theta class `thetaClassTemp` as a named debt (MR30 WP-B1, #14)
@@ -26,14 +27,16 @@ This file states it (for `α = β`, mod `n`) as the named debt **`EtThThm16`** a
 étale theta class `thetaClassTemp η hC1 n ∈ H¹(Π^tp_Ÿ, μ_n)` (`ThetaTemperedClass.lean`), in the
 class-level form `ThetaAutLift` of PR #40 (`Env/Genuine.lean`), and proves:
 
-* **`tempThetaAutLift_of_etThThm16`**: `EtThThm16` together with `FISlim Π^tp_Y` implies the
+* **`tempThetaAutLift_of_etThThm16`**: `EtThThm16` together with `TempSlim Π^tp_Y` implies the
   existing MR15 debt `TempThetaAutLift` (the lifting of automorphisms of `Π^tp_X` to the model
   environment `thetaEnv` of the theta class, [EtTh] Cor. 2.18(iv)). It is
   `autLiftsToEnv_of_thetaAutLift` applied to this class; it does not remove `TempThetaAutLift`,
-  but reduces it to `EtThThm16` plus `FISlim`. `EtThThm16` is an adapted **(verify)** form of
-  Thm. 1.6, not the published statement itself (see below), and `FISlim` is **not published**: it
-  is reduced to `TempSlimPiX` + `PiYFIOpen`, and `PiYFIOpen` has no known source and is possibly
-  false.
+  but reduces it to `EtThThm16` plus `TempSlim Π^tp_Y`. `EtThThm16` is an adapted **(verify)**
+  form of Thm. 1.6, not the published statement itself (see below).
+* **`tempThetaAutLift_of_etThThm16_of_tempSlimPiX`**: the same with `TempSlim Π^tp_Y` replaced by
+  the published `TempSlimPiX` ([SemiAnbd] Ex. 3.10), via `tempSlim_piY_of_tempSlimPiX`
+  (`Π^tp_Y` is open in `Π^tp_X`). (Until P-PiYFIOpen this reduction used the unpublished
+  finite-index form `FISlim`, which needed the possibly false `PiYFIOpen`; both are deleted.)
 
 ## What the debt asserts beyond Thm. 1.6 (i), (iii)
 
@@ -127,13 +130,21 @@ def EtThThm16 : Prop :=
 
 variable {η hC1 n}
 
-/-- **`EtThThm16` and `FISlim` give `TempThetaAutLift`** for the theta class: every automorphism of
-`Π^tp_X` lifts to the model environment `thetaEnv` of `thetaClassTemp η hC1 n` ([EtTh]
-Cor. 2.18(iv)). This is `autLiftsToEnv_of_thetaAutLift`. -/
-theorem tempThetaAutLift_of_etThThm16 (hPY : Envelope.FISlim PYg) (h : EtThThm16 η hC1 n) :
-    TempThetaAutLift T hL n (thetaClassTemp η hC1 n) :=
+/-- **`EtThThm16` and `TempSlim Π^tp_Y` give `TempThetaAutLift`** for the theta class: every
+automorphism of `Π^tp_X` lifts to the model environment `thetaEnv` of `thetaClassTemp η hC1 n`
+([EtTh] Cor. 2.18(iv)). This is `autLiftsToEnv_of_thetaAutLift`. -/
+theorem tempThetaAutLift_of_etThThm16 (hPY : Iut.EtaleTheta.TempSlim PYg)
+    (h : EtThThm16 η hC1 n) : TempThetaAutLift T hL n (thetaClassTemp η hC1 n) :=
   autLiftsToEnv_of_thetaAutLift hPY
     (fun _ hκ => hκ.2.comp (continuous_augT DXg O V hV)) h
+
+/-- `tempThetaAutLift_of_etThThm16` with `TempSlim Π^tp_Y` replaced by the published
+`TempSlimPiX` ([SemiAnbd] Ex. 3.10), via `tempSlim_piY_of_tempSlimPiX`. `EtThThm16` is still
+an undischarged (verify) debt. -/
+theorem tempThetaAutLift_of_etThThm16_of_tempSlimPiX
+    (hPX : Iut.EtaleTheta.TateObject.TempSlimPiX (R := (DXg).R) (A := (DXg).A) V hV)
+    (h : EtThThm16 η hC1 n) : TempThetaAutLift T hL n (thetaClassTemp η hC1 n) :=
+  tempThetaAutLift_of_etThThm16 (Iut.EtaleTheta.TateObject.tempSlim_piY_of_tempSlimPiX T V hV hPX) h
 
 end Thm16
 
