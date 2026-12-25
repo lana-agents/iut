@@ -36,7 +36,8 @@ a base point `V` of `Ω(E)`, `P ⊆ Π^tp_X̲` with `ι(P) ⊆ Π^tp_Ÿ`.
   representative of `thetaClassPull … P h1 n` is, on the Galois elements of `D_V` in `P` fixing
   the levels, the Kummer cocycle of an `n`-th root of **`s^{−a²}·Θ̈(i)`**, up to a coboundary.
 * `thetaClassFull`: the pulled-back class on the **full preimage** `P = ι⁻¹(Π^tp_Ÿ)`, which needs
-  no compatibility hypothesis (`ThetaYddCompat` holds there by definition), and
+  no compatibility hypothesis (the compatibility of `thetaClassPull` holds there by definition),
+  and
   `thetaClassPull_eq_res`: `thetaClassPull … P h1` is its restriction to any `P ⊆ ι⁻¹(Π^tp_Ÿ)`.
 
 ## Honest scope
@@ -44,8 +45,8 @@ a base point `V` of `Ω(E)`, `P ⊆ Π^tp_X̲` with `ι(P) ⊆ Π^tp_Ÿ`.
 * Proved, generic, no new hypothesis. The value is computed on Galois elements of the
   decomposition group of the **base point** `V`, which must lie over the evaluation point
   (`φ(V) ≤ x.A`); for the genuine `thetaClassV` (base point `Vv` of `D`, fixed once and for all)
-  this is a hypothesis on `Vv` (see `MonoTheta/EvalSectionV.lean`). Moving the computation to another
-  base point needs the base-point independence of the class, which is not proved.
+  this is a hypothesis on `Vv` (see `MonoTheta/EvalSectionV.lean`). Moving the computation to
+  another base point needs the base-point independence of the class, which is not proved.
 * As in WP-B2a, only the open subgroup of `D_V` fixing the levels `L 0`, `L j` is covered, and the
   rational point `x` exists over `K` only if `u ∈ K` (an `N`-th root of `s^a·i`).
 * The scalar `Θ̈(i)` is the same for all labels (the normalisation of IUT I Ex. 3.2 (ii) divides
@@ -354,12 +355,14 @@ def piYddPre : Subgroup (TempPi (galoisData E ℓ M false) O V hV) :=
   (piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
     (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO)).comap (iota hgp hC O hV)
 
-/-- `ThetaYddCompat` holds for `ι⁻¹(Π^tp_Ÿ)` **by definition**. -/
+/-- The compatibility `ι(P) ⊆ Π^tp_Ÿ` of `thetaClassPull` holds for `P = ι⁻¹(Π^tp_Ÿ)` **by
+definition**. -/
 lemma thetaYddCompat_piYddPre :
     ThetaYddCompat h2 h12 hs hO hgp hC hV (piYddPre h2 h12 hs hO hgp hC hV) :=
   fun _ hγ => hγ
 
-/-- **`ThetaYddCompat P` is the inclusion `P ⊆ ι⁻¹(Π^tp_Ÿ)`** (by definition). -/
+/-- **The compatibility hypothesis of `thetaClassPull` is the inclusion `P ⊆ ι⁻¹(Π^tp_Ÿ)`** (by
+definition). -/
 lemma thetaYddCompat_iff_le (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) :
     ThetaYddCompat h2 h12 hs hO hgp hC hV P ↔ P ≤ piYddPre h2 h12 hs hO hgp hC hV :=
   Iff.rfl
@@ -374,8 +377,9 @@ def thetaClassFull (N : ℕ) [NeZero N] :
 set_option maxHeartbeats 1000000 in
 -- unifying the chosen system's data at the two subgroups is slow
 /-- **`thetaClassPull … P h1` is the restriction of `thetaClassFull`** to `P ⊆ ι⁻¹(Π^tp_Ÿ)` (both
-are pull-backs of the same class along `ι`; `ContH1Rep.map_eq_map_inclusion`). So `ThetaYddCompat` is needed
-only to restrict the hypothesis-free class `thetaClassFull` to `P`. -/
+are pull-backs of the same class along `ι`; `ContH1Rep.map_eq_map_inclusion`). So
+the compatibility hypothesis is needed only to restrict the hypothesis-free class `thetaClassFull`
+to `P`. -/
 theorem thetaClassPull_eq_res (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
     (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (N : ℕ) [NeZero N] :
     thetaClassPull h2 h12 hs hO hgp hC hV P h1 N =
@@ -386,6 +390,60 @@ theorem thetaClassPull_eq_res (P : Subgroup (TempPi (galoisData E ℓ M false) O
   haveI := thetaSysL_etale h2 h12 hs O hO
   exact ContH1Rep.map_eq_map_inclusion (show P ≤ piYddPre h2 h12 hs hO hgp hC hV from h1) _ _ _ _
     (fun _ => rfl) _ _ _ _ _
+
+/-- **Galois elements fixing the level `L 0` lie in `ι⁻¹(Π^tp_Ÿ)`** (`iota_galoisToTempered` and
+MR14's `galoisToTempered_mem_piYddotX`). -/
+lemma galoisToTempered_mem_piYddPre (τ : decompositionGroup (galoisData E ℓ M false).R V)
+    (hτ0 : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
+      decompositionGroup (dataX t.tateCurve).R _) : FFClosure (curveE t.tateCurve) ≃ₐ[
+        (dataX t.tateCurve).R] FFClosure (curveE t.tateCurve)) x = x) :
+    galoisToTempered O _ _ hV τ ∈ piYddPre h2 h12 hs hO hgp hC hV := by
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  change iota hgp hC O hV (galoisToTempered O _ _ hV τ) ∈ _
+  rw [iota_galoisToTempered]
+  exact galoisToTempered_mem_piYddotX _ _ _ _ _ hτ0
+
+set_option maxHeartbeats 2000000 in
+-- as for `thetaClassPull_evalPoint`
+include hi in
+/-- **`thetaClassFull` at the evaluation points is the Gaussian** (`thetaClassPull_evalPoint` for
+`P = ι⁻¹(Π^tp_Ÿ)`, where membership of the Galois elements is proved,
+`galoisToTempered_mem_piYddPre`): for every label `a`, level `N = 2(j+1)` and `u ∈ K^×` with
+`u^N = s^a·i`, there is MR14's rational point `x` over `u` such that, at every base point `V` with
+`φ(V) ≤ x.A`, every representative of `thetaClassFull … V n` (`n ∣ N`) is, on the Galois elements
+of `D_V` whose conjugate fixes `L 0` and `L j`, the Kummer cocycle of an `n`-th root of
+`s^{−a²}·Θ̈(i)`, up to a coboundary. No compatibility hypothesis. -/
+theorem thetaClassFull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j))),
+      (∃ W : ValuationSubring (FFClosure (curveE t.tateCurve)), W ≤ x.A ∧
+        W.comap (algebraMap K (FFClosure (curveE t.tateCurve))) = O) ∧
+      ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O),
+      valX hC (V := V) ≤ x.A → ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+      ∀ (c : ContH1.cocycles (piYddPre h2 h12 hs hO hgp hC hV) (Mu n (Ω E)))
+        (_ : ContH1.mk c = thetaClassFull h2 h12 hs hO hgp hC hV n),
+      ∃ β ζ : Ω E, β ^ n = algebraMap K (Ω E) ((s : K) ^ (-a ^ 2) * etaleTheta t i) ∧ β ≠ 0 ∧
+        ζ ^ n = 1 ∧ ζ ≠ 0 ∧
+        ∀ (τ : decompositionGroup (galoisData E ℓ M false).R V)
+          (hτ0 : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
+            decompositionGroup (dataX t.tateCurve).R _) : FFClosure (curveE t.tateCurve) ≃ₐ[
+              (dataX t.tateCurve).R] FFClosure (curveE t.tateCurve)) x = x)
+          (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO j, ((conjIota hgp hC τ :
+            decompositionGroup (dataX t.tateCurve).R _) : FFClosure (curveE t.tateCurve) ≃ₐ[
+              (dataX t.tateCurve).R] FFClosure (curveE t.tateCurve)) x = x),
+          ((Mu.val (c ⟨_, galoisToTempered_mem_piYddPre h2 h12 hs hO hgp hC hV τ hτ0⟩) :
+            (Ω E)ˣ) : Ω E) =
+            (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) β / β *
+              ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) ζ / ζ) := by
+  obtain ⟨x, hW, H⟩ := thetaClassPull_evalPoint h2 h12 hs hO hi hgp hC a j u hu
+  refine ⟨x, hW, fun V hV hVx n _ hn c hc => ?_⟩
+  obtain ⟨β, ζ, hβ, hβ0, hζ, hζ0, H'⟩ := H V hV hVx _
+    (thetaYddCompat_piYddPre h2 h12 hs hO hgp hC hV) n hn c hc
+  exact ⟨β, ζ, hβ, hβ0, hζ, hζ0, fun τ hτ0 hτj => H' τ hτ0 hτj _⟩
 
 end PullEval
 
