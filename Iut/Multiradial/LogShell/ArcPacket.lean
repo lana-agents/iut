@@ -172,7 +172,7 @@ def permIdx : ArcIdx D j ≃ ArcIdx D j where
 /-- **`act` is an isometry** (proved). -/
 theorem norm_act (y : ArcPkt D j) : ‖r.act y‖ = ‖y‖ := by
   refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
-  simp only [EuclideanSpace.real_norm_sq_eq, act, PiLp.toLp_apply]
+  simp only [EuclideanSpace.real_norm_sq_eq, act]
   simp only [mul_pow, signAt_sq, one_mul]
   exact Fintype.sum_equiv r.permIdx _ _ fun _ => rfl
 

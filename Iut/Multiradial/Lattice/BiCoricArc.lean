@@ -278,7 +278,7 @@ theorem fmuArcInduced_eq_or (L : HorizArcElt D) (w : Varc D) :
   · refine Or.inr fun x => ?_
     obtain ⟨u, rfl⟩ := hs x
     refine (key u).trans ((congrArg (fun v => kumArc (mkArc v)) (h u)).trans ?_)
-    show kumArc (QuotientGroup.mk u⁻¹) = (kumArc (QuotientGroup.mk u))⁻¹
+    change kumArc (QuotientGroup.mk u⁻¹) = (kumArc (QuotientGroup.mk u))⁻¹
     rw [QuotientGroup.mk_inv, map_inv]
 
 /-- `exp(2π√2) ∈ S¹` has infinite order. -/
