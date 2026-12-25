@@ -93,7 +93,9 @@ categories that induce an isomorphism of the associated `D`-bridges.
   Not done: `V^arc`, nonemptiness of `ψ^NF`, compatibility of `HT.Iso` with `ψ^NF`.
 * The `Θ`-bridge `†F_J → †HT^Θ` and the `Θ^±`-bridge `†F_T → †F_≻` (Definitions 5.5 (ii),
   6.11 (i)), and the gluings of Corollaries 5.6 (iii), 6.12 (ii) and Proposition 6.7: they need the
-  corresponding `D`-bridges, which `DHT` does not have yet (WP-H1 remainder). So `theta` and the
+  corresponding `D`-bridges. WP-H2e built them separately (`Theater/ThetaPmBridge.lean`,
+  `Theater/ThetaBridge.lean`; the `D-Θ`-bridge only at `V^good`, the evaluation sections at
+  `V^bad` are not constructed); they are not yet fields of `DHT`/`HT`. So `theta` and the
   capsules of an `HT` are not yet linked, and `HT.isoToD_bijective` is a product statement.
 * Corollary 5.3 (iv) for `tempFrobVF`: the divisor part `CuspDivFixed`, the Kummer inputs
   `KummerGeomV`, `ConstNoDivV`, and the surjectivity input `TempAutLift` are not proved.

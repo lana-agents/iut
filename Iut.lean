@@ -576,6 +576,7 @@ import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
+import Iut.Multiradial.PrimeStrip.XvTorsion
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
 import Iut.Multiradial.Theater.AutScalar
@@ -596,15 +597,19 @@ import Iut.Multiradial.Theater.HT
 import Iut.Multiradial.Theater.HTProc
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalCompletion
+import Iut.Multiradial.Theater.LocalPmLabel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.NFBridgePsi
 import Iut.Multiradial.Theater.OuterHom
+import Iut.Multiradial.Theater.PlusAut
 import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
+import Iut.Multiradial.Theater.ThetaBridge
+import Iut.Multiradial.Theater.ThetaPmBridge
 import Iut.Multiradial.ThetaData
 import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
