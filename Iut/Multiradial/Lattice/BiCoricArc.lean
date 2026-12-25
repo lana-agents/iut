@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.PrimeStrip.ArcBlack
+import Iut.Multiradial.PrimeStrip.ArcLogShell
 
 /-!
 # Bi-coricity at `V^arc`: the horizontal part (MR30 Phase I, WP-ARC)
@@ -35,6 +36,14 @@ file adds the `V^arc`-parts, **for the horizontal arrows only**.
   isomorphism of processions (the `V^arc`-component of `Procession.Hom.iso f` at the label `0`).
 
 ## Results, and how they hold
+
+* `units_map_eq_or`, `fmuArcInduced_eq_or`: through the archimedean Kummer isomorphism
+  `kumArc : (O^▷_ℂ)^×/(torsion) ≅ S¹/μ_∞`, an element of a horizontal arrow induces `x ↦ x^{±1}` on
+  `O^{×μ}_ℂ` (proved, from WP-A2's classification of the automorphisms of `O^▷_ℂ` on the units).
+* `fmuArcInduced_not_full` (IUT III, Thm. 1.5 (iii), Thm. 3.11 (iii)(a) at `V^arc`,
+  `F^{⊢×μ}`-level): these are not all automorphisms of `S¹/μ_∞` (squaring is not induced; proved,
+  using that `exp(2π√2)` has infinite order). Archimedean analogue of WP-iii's
+  `fmuInduced_not_full`.
 
 * `horizArcVdash_surjective`: a horizontal arrow induces the full poly-isomorphism of the
   `V^arc`-part of `D⊢_△` (IUT II, Cor. 4.10 (iv), last sentence, at `V^arc`). **By construction**
@@ -207,5 +216,138 @@ theorem restrict0Full_etalePicture (h : Phase1StripHyp D) (n n' : ℤ) :
   exact Set.eq_univ_of_forall fun ⟨c, c'⟩ =>
     let ⟨f, hf, hf'⟩ := restrict0Full_surjective n n' c c'
     ⟨f, Set.mem_univ _, Prod.ext hf hf'⟩
+
+/-! ### The `F^{⊢×μ}`-level at `V^arc` (IUT III, Thm. 1.5 (iii), Thm. 3.11 (iii)(a)) -/
+
+section Fmu
+
+open Iut.Frobenioid.Angular
+
+/-- **Every automorphism of the topological monoid `O^▷_ℂ` acts on the units as `u ↦ u^{±1}`**
+(proved, from WP-A2's `OneParam.map_eq_or`). -/
+theorem units_map_eq_or (e : orhdC ≃ₜ* orhdC) :
+    (∀ u : (orhdC)ˣ, Units.map (e : orhdC →* orhdC) u = u) ∨
+      ∀ u : (orhdC)ˣ, Units.map (e : orhdC →* orhdC) u = u⁻¹ := by
+  have hs : ∀ u : (orhdC)ˣ, ∃ t : ℝ, circleUnit (Circle.exp t) = u := fun u =>
+    let ⟨t, ht⟩ := Circle.exp_surjective (unitCircle u)
+    ⟨t, by rw [ht, circleUnit_unitCircle]⟩
+  have hinv : ∀ c : Circle, circleUnit c⁻¹ = (circleUnit c)⁻¹ := fun c =>
+    eq_inv_of_mul_eq_one_left (by
+      rw [← circleUnit_mul, inv_mul_cancel]; exact circleUnit_eq_one.2 rfl)
+  rcases OneParam.map_eq_or e with h | h
+  · refine Or.inl fun u => ?_
+    obtain ⟨t, rfl⟩ := hs u
+    have := congrArg (fun φ : OneParam orhdC => φ.toFun t) (h (OneParam.ofReal 1))
+    simpa [OneParam.map, OneParam.ofReal] using this
+  · refine Or.inr fun u => ?_
+    obtain ⟨t, rfl⟩ := hs u
+    have := congrArg (fun φ : OneParam orhdC => φ.toFun t) (h (OneParam.ofReal 1))
+    simp only [OneParam.map, OneParam.ofReal, OneParam.neg_toFun, one_mul, Circle.exp_neg] at this
+    rw [this, hinv]
+
+/-- **The archimedean Kummer isomorphism** `O^{×μ}(D⊢_w) = (O^▷_ℂ)^×/(torsion) ≅ S¹/μ_∞ = O^{×μ}_ℂ`
+of the tautological strip (the unit part of `blackArcOfModel`). -/
+def kumArc : oxMuT tmModel ≃* OxMuArc :=
+  QuotientGroup.congr _ _ unitsOrhdCircle (MulEquiv.map_torsion _)
+
+variable {D}
+
+/-- **The automorphism of `O^{×μ}_ℂ` induced by an element of a horizontal arrow at `w ∈ V^arc`**,
+read through the Kummer isomorphisms `kumArc` on both sides (the archimedean analogue of
+`fmuInduced`, `Kummer/ThetaLink.lean`). -/
+def fmuArcInduced (L : HorizArcElt D) (w : Varc D) : OxMuArc ≃* OxMuArc :=
+  (kumArc.symm.trans (oxMuIso (L.d w))).trans kumArc
+
+/-- **The induced automorphisms are `x ↦ x^{±1}`** (proved, from `units_map_eq_or`). -/
+theorem fmuArcInduced_eq_or (L : HorizArcElt D) (w : Varc D) :
+    (∀ x, fmuArcInduced L w x = x) ∨ ∀ x, fmuArcInduced L w x = x⁻¹ := by
+  have key : ∀ u : (orhdC)ˣ, fmuArcInduced L w (kumArc (u : oxMuT tmModel)) =
+      kumArc ((Units.map ((L.d w).e : orhdC →* orhdC) u : (orhdC)ˣ) : oxMuT tmModel) := fun u => by
+    simp only [fmuArcInduced, MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
+    rfl
+  have hs : ∀ x : OxMuArc, ∃ u : (orhdC)ˣ, kumArc (u : oxMuT tmModel) = x := by
+    intro x
+    obtain ⟨y, rfl⟩ := kumArc.surjective x
+    induction y using QuotientGroup.induction_on with
+    | H u => exact ⟨u, rfl⟩
+  rcases units_map_eq_or (L.d w).e with h | h
+  · refine Or.inl fun x => ?_
+    obtain ⟨u, rfl⟩ := hs x
+    rw [key, h]
+  · refine Or.inr fun x => ?_
+    obtain ⟨u, rfl⟩ := hs x
+    rw [key, h, QuotientGroup.mk_inv, map_inv]
+
+/-- `exp(2π√2) ∈ S¹` has infinite order. -/
+theorem circleExp_sqrt_two_pow_ne_one (m : ℕ) (hm : 0 < m) :
+    Circle.exp (√2 * (2 * Real.pi)) ^ m ≠ 1 := by
+  rw [← Circle.exp_natCast_mul, Circle.exp_eq_one]
+  rintro ⟨n, hn⟩
+  have h2 : (m : ℝ) * √2 = n := by
+    have hpi : (2 * Real.pi) ≠ 0 := by positivity
+    apply mul_right_cancel₀ hpi
+    rw [← hn]; ring
+  exact (irrational_sqrt_two.natCast_mul hm.ne').ne_int n h2
+
+/-- The class of `exp(2π√2)` in `S¹/μ_∞`. -/
+def xSqrtTwo : OxMuArc := (Circle.exp (√2 * (2 * Real.pi)) : OxMuArc)
+
+theorem xSqrtTwo_pow_ne_one (k : ℕ) (hk : 0 < k) : xSqrtTwo ^ k ≠ 1 := by
+  intro h
+  rw [xSqrtTwo, ← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, CommGroup.mem_torsion,
+    isOfFinOrder_iff_pow_eq_one] at h
+  obtain ⟨m, hm, hm1⟩ := h
+  rw [← pow_mul] at hm1
+  exact circleExp_sqrt_two_pow_ne_one _ (Nat.mul_pos hk hm) hm1
+
+/-- **Squaring is an automorphism of `S¹/μ_∞`** (`S¹` is divisible; the quotient is
+torsion-free). -/
+def sqArc : OxMuArc ≃* OxMuArc :=
+  MulEquiv.ofBijective (powMonoidHom 2)
+    ⟨(injective_iff_map_eq_one _).2 fun x hx => by
+      induction x using QuotientGroup.induction_on with
+      | H u =>
+        change ((u : OxMuArc)) ^ 2 = 1 at hx
+        rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, CommGroup.mem_torsion,
+          isOfFinOrder_iff_pow_eq_one] at hx
+        obtain ⟨m, hm, hm1⟩ := hx
+        rw [← pow_mul] at hm1
+        rw [QuotientGroup.eq_one_iff, CommGroup.mem_torsion, isOfFinOrder_iff_pow_eq_one]
+        exact ⟨2 * m, by omega, hm1⟩,
+    fun x => by
+      induction x using QuotientGroup.induction_on with
+      | H u =>
+        obtain ⟨t, rfl⟩ := Circle.exp_surjective u
+        refine ⟨(Circle.exp (t / 2) : OxMuArc), ?_⟩
+        change ((Circle.exp (t / 2) : OxMuArc)) ^ 2 = _
+        rw [← QuotientGroup.mk_pow, ← Circle.exp_natCast_mul]
+        congr 2
+        push_cast
+        ring⟩
+
+/-- **IUT III, Thm. 1.5 (iii) / Thm. 3.11 (iii)(a) at `V^arc`, `F^{⊢×μ}`-level**: the
+automorphisms of `O^{×μ}_ℂ` induced by the horizontal arrows are **not** the full
+poly-isomorphism: squaring is an automorphism of `S¹/μ_∞` that no element induces (proved; the
+induced ones are `x ↦ x^{±1}`, `fmuArcInduced_eq_or`). This is the archimedean analogue of
+`fmuInduced_not_full` (`V^non`, WP-iii); as there, the `D⊢`-level is full
+(`horizArcVdash_surjective`) while the `F^{⊢×μ}`-level is "strictly smaller" than the full
+poly-isomorphism of the unit groups. -/
+theorem fmuArcInduced_not_full : ∃ σ : OxMuArc ≃* OxMuArc, ∀ (L : HorizArcElt D) (w : Varc D),
+    fmuArcInduced L w ≠ σ := by
+  refine ⟨sqArc, fun L w hL => ?_⟩
+  have hx : sqArc xSqrtTwo = xSqrtTwo ^ 2 := rfl
+  rcases fmuArcInduced_eq_or L w with h | h
+  · have h1 := h xSqrtTwo
+    rw [hL, hx] at h1
+    apply xSqrtTwo_pow_ne_one 1 one_pos
+    rw [pow_one]
+    have h2 : xSqrtTwo ^ 2 * xSqrtTwo⁻¹ = xSqrtTwo * xSqrtTwo⁻¹ := by rw [h1]
+    rwa [pow_two, mul_assoc, mul_inv_cancel, mul_one, mul_inv_cancel] at h2
+  · have h1 := h xSqrtTwo
+    rw [hL, hx] at h1
+    apply xSqrtTwo_pow_ne_one 3 (by norm_num)
+    rw [pow_succ, h1, inv_mul_cancel]
+
+end Fmu
 
 end Iut.Multiradial
