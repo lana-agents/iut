@@ -37,9 +37,11 @@ back to `Π^tp_Ÿ̲ ⊆ Π_v` along
 `thetaClassV hv h N` depends on `D` only through `K_v`, the curve `E_v` and model `X̲_v` (its
 level and `M`), the Tate structure `D.localData.tateX v hv` (`t`, `C`, `hC`), `s_v = q_v^{1/2}`
 (`sv`, from `qRootExists`), the base point `Vv` of `Π_v`; and on **one theta system of MR14 chosen
-by `Classical.choose`** (`thetaSys`, from `exists_thetaClassTemp_thetaKernel`). MR14 proves the
-existence of the system, not its uniqueness; that the class mod `N` is independent of the choice
-(up to the expected ambiguity) is [EtTh] Thm 1.6-type rigidity and is **not** proved here.
+by `Classical.choose`** (`thetaSys`, from `exists_thetaSys`); and on the non-canonical
+isomorphism `omegaEquiv hC : Ω(E_v) ≃ₐ[K_v] K_v(Ē_q)^alg`, chosen by `IsAlgClosure.equiv` and
+pinned down only on `K(E)`. MR14 proves the existence of the system, not its uniqueness; that the
+class mod `N` is independent of the choice of system and of `omegaEquiv` (up to the expected
+ambiguity) is [EtTh] Thm 1.6-type rigidity and is **not** proved here.
 
 ## Status (honest)
 

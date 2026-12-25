@@ -429,7 +429,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `thetaSys_kerTheta`, `thetaSys_L0` are `Classical.choose` of `exists_thetaSys` (the conclusions of
       MR14's `exists_thetaClassTemp_thetaKernel` plus `L 0 ≤ K(E_q[2])`, same proof); the chosen system is
       known to satisfy only these conclusions. MR14 proves existence, not uniqueness; independence of the class from the choice ([EtTh] Thm 1.6-type
-      rigidity) is **not** proved.
+      rigidity) is **not** proved. The class also depends on the non-canonical isomorphism
+      `omegaEquiv hC : Ω(E_v) ≃ₐ[K_v] K_v(Ē_q)^alg` (chosen by `IsAlgClosure.equiv`, pinned down only
+      on `K(E)`); independence from it is likewise **not** proved.
     - **Flagged compatibility** `ThetaYddCompat` (generic) / `ThetaYddCompatV hv` (at `D`, `v`):
       `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` (MR14's `piYddotX` of the chosen system and `tateDataX`). An identification
       of two kinds of subgroup (an inclusion); expected true by (a) naturality of tfg's graph character

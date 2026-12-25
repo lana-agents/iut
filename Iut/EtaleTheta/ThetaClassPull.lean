@@ -28,8 +28,10 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
   (no class in it); not proved here, see its docstring.
 * **`thetaClassPull`**: MR14's étale theta class mod `N` of the chosen system on `Π^tp_Ÿ`,
   pulled back to `P` along `ι|_P` and `μ_N(K(Ē_q)^alg) ≅ μ_N(Ω(E))` (`classOfIotaP`), under
-  `ThetaYddCompat`. Depends on the data only through `E`, `ℓ`, `M`, `C`, `t`, `s`, `O`, `V`, `P`
-  and the chosen system.
+  `ThetaYddCompat`. Depends on the data only through `E`, `ℓ`, `M`, `C`, `t`, `s`, `O`, `V`, `P`,
+  the chosen system, and the non-canonical `omegaEquiv hC : Ω(E) ≃ₐ[K] K(Ē_q)^alg` (chosen by
+  `IsAlgClosure.equiv`, pinned down only on `K(E)`); independence of the class from `omegaEquiv`
+  is not proved, as for the system.
 -/
 
 universe u
@@ -186,8 +188,9 @@ of `X̲` in the coordinates of `C` and `ε` the character of `√(x − e)` (`e 
 is expected true, by an argument not formalised:
 (a) naturality of tfg's graph character `TateObject.character` along the cover and along
 `tempPiXEquiv` (tfg has no such lemma), so that `χ = χ_T ∘ ι`; (b) `Π^tp_Y ∩ Ker ε ⊆ Π^tp_{L 0}`:
-`L 0` lies in the field of the `[2]`-covering `Ẍ` (`thetaSys_L0`), and on `Π^tp_Y`
-the kernel of `ε` is `Π^tp_Y ∩ Π^tp_Ẍ` (the image of `Π^tp_Y` in `E[2]` is `μ_2 = ⟨−1⟩`, and the
+`L 0` lies in the field of the `[2]`-covering `Ẍ` (`thetaSys_L0`), `√(x − e) ∈ K(E[2])`
+(duplication formula; `x − e` is a square in `K(E[2])`), so `ε` factors through `Gal(Ẍ/X)`, and
+on `Π^tp_Y` the kernel of `ε` is `Π^tp_Y ∩ Π^tp_Ẍ` (the image of `Π^tp_Y` in `E[2]` is `μ_2 = ⟨−1⟩`, and the
 Weil pairing of the `2`-torsion point `q^{1/2}` of `ε` with `−1` is nontrivial).
 **Not proved** (flagged; not a published theorem: an inclusion between two constructions of the
 same kind of subgroup; possibly false as formalised if (a) or (b) fails for the Lean objects). -/
