@@ -108,9 +108,9 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
   Frobenius-like theta monoids of the tempered Frobenioids of a Hodge theater and their Kummer
   isomorphisms (IUT II, Prop. 3.3, 3.4; IUT III, Prop. 2.1 (ii), (iii)) are not constructed. (2) The
   theta monoid is only at a finite level `N`, with no `lim_N`, no torsion portion `∞Ψ^μ_env` and no
-  splitting `∞Ψ^⊥_env`. (3) The cyclotomic rigidity of the environment is the named debt
-  `EtThCor219` (at `thetaClassV`, reduced by `etThCor219Cyc_thetaClassV`). The `(av)`–`(dv)`
-  compatibilities of Thm. 2.2 (ii) are therefore not stated.
+  splitting `∞Ψ^⊥_env`. (3) The cyclotomic rigidity of the environment is the named debt for
+  [EtTh] Cor. 2.19 (i) (at `thetaClassV`, reduced by `etThCor219Cyc_thetaClassV`). The
+  `(av)`–`(dv)` compatibilities of Thm. 2.2 (ii) are therefore not stated.
 * Thm. 3.11 (iii)(b), the `F⊩_env`-strips of Prop. 2.1 (ii) and their natural isomorphisms
   `n,mF⊢×μ_△ ⥲ n,mF⊢×μ_env` (Prop. 2.1 (vi)). These need the same objects as Thm. 2.2.
 * Thm. 3.11 (iii)(c), the data `n,∘R` of Cor. 2.3 (ii) and the evaluation maps of (ii)(b) (the
