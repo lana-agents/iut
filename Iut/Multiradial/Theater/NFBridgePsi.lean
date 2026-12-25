@@ -57,8 +57,8 @@ unique poly-morphism `†ψ^NF_⋇ : †F_J → †F^⊚` that lies over `†φ^
   of isomorphisms `‡F_j|_{V^non} ≅ F^⊚|δ|_{V^non}` (`HT.psiNF_twist_eq_univ`), hence nonempty
   (`HT.exists_psiNF_nonempty`, from the inputs of `chi_surjective`; for label `1` with no inputs,
   `HT.exists_psiNF_eq_univ_one`). `LiesOverNF` constrains only `E`: for every `E`, `ψ^NF_j(E)`
-  is empty or everything (`HT.psiNF_eq_empty_or_univ`), and the uniqueness above is a statement about distinct classes inside this full
-  poly-isomorphism. The compatibility of `HT.Iso` with `ψ^NF` is `HT.Iso.mem_psiNF_iff`,
+  is empty or everything (`HT.psiNF_eq_empty_or_univ`), and the uniqueness above is a statement
+  about distinct classes inside this full poly-isomorphism. The compatibility of `HT.Iso` with `ψ^NF` is `HT.Iso.mem_psiNF_iff`,
   `HT.Iso.psiNF_bijOn` (from `HT.Iso.compat_NF`).
 -/
 
