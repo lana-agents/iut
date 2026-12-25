@@ -108,7 +108,7 @@ variable (D : InitialThetaData.{0})
 /-! ### The raw output, the algorithm and the multiradial representation (WP-RAW) -/
 
 /-- **The raw output of IUT III, Theorem 3.11 (i)**, computed from `D` (WP-RAW): the functor
-`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c')` on the input groupoid, with the
+`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c') × (a_∞)` on the input groupoid, with the
 (Ind2)-group `LogShell.Ind2At P` of each input (independent copies of `Ism(P_{j,t,v})`,
 `v ∈ V^non`, and `ℤ/2`, `v ∈ V^arc`, one for each factor `P_{j,t}`, built from the input;
 `LogShell/Packet.lean`). The components
@@ -124,7 +124,9 @@ variable (D : InitialThetaData.{0})
 * (a''') `Raw.nvolF` (WP-RAW2): procession-normalised log-volume functions (IUT III
   Prop. 3.9 (i), (ii));
 * (c') `Raw.modPosF` (WP-RAW2): label-indexed regions of the packets; datum the positions of
-  `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications.
+  `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications;
+* (a_∞) `Raw.arcIntegralF` (WP-ARC): regions of the archimedean tensor packets in the model
+  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`).
 
 The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and **trivially on the
 other components**. The latter is not the paper's action: the action of `Ism` on the packets is
@@ -132,7 +134,7 @@ not constructed ((b) is not in the packets at all). -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
     (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
-      (Raw.pairF (Raw.nvolF D) (Raw.modPosF D))))))
+      (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D) (Raw.arcIntegralF D)))))))
   act _ :=
     { smul := fun β x => (β • x.1, x.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) rfl
@@ -156,11 +158,12 @@ independence of the identifications by construction, the datum being the union o
 the datum being the union over all of them). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
-      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P), fun {_ _} f =>
+      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P),
+    fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
       (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
         (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
-          (Raw.modPosF_map_run D f))))))⟩
+          (Prod.ext (Raw.modPosF_map_run D f) (Raw.arcIntegralF_map_run D f)))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/

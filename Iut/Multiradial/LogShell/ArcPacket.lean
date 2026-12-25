@@ -98,9 +98,8 @@ theorem norm_sq_arcTprod {j : ℕ} (x : Fin (j + 1) → Varc D → ℂ) :
 theorem norm_arcTprod {j : ℕ} (x : Fin (j + 1) → Varc D → ℂ) :
     ‖arcTprod x‖ = ∏ t, factorNorm (x t) := by
   have h := norm_sq_arcTprod x
-  rw [← Finset.prod_pow] at h
-  exact (pow_left_injective₀ (norm_nonneg _)
-    (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _) two_ne_zero) h
+  rw [Finset.prod_pow] at h
+  exact (sq_eq_sq₀ (norm_nonneg _) (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _)).1 h
 
 variable (D) in
 /-- **The integral structure `I(S_j; D⊢_∞)`** (IUT III, Prop. 3.2 (ii) at `v_ℚ = ∞`): the closed
@@ -155,9 +154,12 @@ lemma coordC_ite (b : Bool) (z : ℂ) (i : Fin 2) :
 theorem act_arcTprod (x : Fin (j + 1) → Varc D → ℂ) :
     r.act (arcTprod x) = arcTprod (r.readFactors x) := by
   ext c
-  simp only [act, arcTprod, signAt, readFactors, PiLp.toLp_apply, Function.comp]
-  rw [← (Equiv.prod_comp r.perm.symm (fun s => coordC (x (r.perm.symm s) (c s).1) (c s).2)).symm
-    |>.trans (Finset.prod_congr rfl fun t _ => by simp), ← Finset.prod_mul_distrib]
+  change r.signAt c * (∏ t, coordC (x t ((c ∘ r.perm) t).1) ((c ∘ r.perm) t).2) =
+    ∏ s, coordC (r.readFactors x s (c s).1) (c s).2
+  have h2 : ∏ t, coordC (x t ((c ∘ r.perm) t).1) ((c ∘ r.perm) t).2 =
+      ∏ s, coordC (x (r.perm.symm s) (c s).1) (c s).2 :=
+    Fintype.prod_equiv r.perm _ _ fun t => by simp
+  rw [h2, signAt, ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun s _ => coordC_ite _ _ _
 
 /-- The reindexing `c ↦ c ∘ r.perm` of the basis. -/
@@ -169,7 +171,7 @@ def permIdx : ArcIdx D j ≃ ArcIdx D j where
 
 /-- **`act` is an isometry** (proved). -/
 theorem norm_act (y : ArcPkt D j) : ‖r.act y‖ = ‖y‖ := by
-  refine (pow_left_injective₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero) ?_
+  refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
   simp only [EuclideanSpace.real_norm_sq_eq, act, PiLp.toLp_apply]
   simp only [mul_pow, signAt_sq, one_mul]
   exact Fintype.sum_equiv r.permIdx _ _ fun _ => rfl
