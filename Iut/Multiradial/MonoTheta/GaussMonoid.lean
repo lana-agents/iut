@@ -22,9 +22,10 @@ and its theta monoid `thetaMonoidV hv N x` (`MonoTheta/ThetaMonoid.lean`, WP-B1)
   would construct the genuine theta class of `Π_v`, is open). Nothing is assumed about `x`.
 * **The evaluation sections are inputs**: a label type `J` (in IUT, `F^⋇_l`) and sections
   `s j : G_{K_v} → Π_Ÿ̲` of `augV` (hypothesis `hs`). They stand for the decomposition groups
-  `D_{t,μ−}` of IUT II Cor. 2.8 (i), (ii). The genuine evaluation sections of `Π_v` (IUT I
-  Ex. 4.4 (i)) are not constructed in the repository (plan, WP-H2c); WP-B2a (PR #65, not merged)
-  computes the evaluation points for MR14's class of the Tate curve, not at `Π_v`.
+  `D_{t,μ−}` of IUT II Cor. 2.8 (i), (ii). WP-B2c (`MonoTheta/EvalSectionV.lean`) constructs
+  sections `evalSecV` of `augV` from `K_v`-rational points of `X̲_v`, but they are **not** shown to
+  take values in `Π_Ÿ̲`, nor to come from the evaluation points, so they cannot be inserted here;
+  the sections remain inputs (see the docstring of `EvalSectionV.lean`).
 * The unit Kummer cocycles `unitKummerV D v N` of `O^×_{K_v}` and the Kummer cocycles
   `constKummerV D v N` of `O^▷_{K_v}` (WP-B1; they depend on `D`, `v` only through
   `K_v ⊆ k̄ ⊆ Ω`).
