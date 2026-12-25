@@ -42,7 +42,9 @@ holds by construction. Here:
    Moreover the coefficient leg `σ·` on the model `Ẑ(1)` is a **choice**. It fixes *by
    construction* the `Ẑ^×` indeterminacy that the paper removes by cyclotomic rigidity (IUT I,
    Ex 5.1 (v): the unique isomorphism of cyclotomes; [AbsTopIII], Thm 1.9). That reconstruction
-   of the cyclotome is **not done** here.
+   of the cyclotome is **not done** here. (WP-C5, `Global/CycloRigidStar.lean`: relative to the
+   model Kummer classes, `σ·` is the *unique* Kummer-compatible leg over `conj σ`, by WP-C4's
+   rigidity theorem; the cyclotome is still the model's.)
 3. **What is claimed: transport invariance (inner by definition of `Aut`; model cyclotome).**
    `transport_eq` says that `transport a` is the identity on `H¹`. That the transport comes from
    an *inner* automorphism of the pair holds by definition (item 1); that inner automorphisms act
