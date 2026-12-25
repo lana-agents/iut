@@ -107,7 +107,7 @@ def constKummerGens (O : ValuationSubring k) : Set (Gk k Ω → Mu N Ω) :=
     (h : α ^ N = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a),
     κ = kummerCocycleK N a α h}
 
-/-- Every unit generator is a generator of the monoid of constants (`O^× ⊆ O^▷`). -/
+/-- Every unit generator is a generator of the constants (`O^× ⊆ O^▷`). -/
 lemma unitKummerGens_subset (O : ValuationSubring k) :
     unitKummerGens k Ω N O ⊆ constKummerGens k Ω N O := by
   rintro κ ⟨a, ha, α, h, rfl⟩
