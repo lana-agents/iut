@@ -137,16 +137,18 @@ theorem hx13_thetaClassV (h : ThetaYddCompatV hv) :
     h'
 
 /-- **The cyclotomic part of `EtThCor219` at the theta class, reduced** to the remaining
-hypotheses of MR15's `cyclotomicRigidity_env` (`FISlim`, `G_{K_v}` center-free, surjectivity,
-`hLgen`; none discharged here): `etThCor219Cyc_of` with `hx13` proved (`hx13_thetaClassV`). Still
-conditional on `ThetaYddCompatV hv` (needed for the class to exist). -/
-theorem etThCor219Cyc_thetaClassV (h : ThetaYddCompatV hv) (hPY : Envelope.FISlim (piYTemp hv))
+hypotheses of MR15's `cyclotomicRigidity_env`, with `TempSlimPiX` (temp-slimness of `Π^tp_X`,
+[SemiAnbd] Ex 3.10, debt line `TempSlimPiX`) in place of `TempSlim Π^tp_Y̲`; `G_{K_v}`
+center-free; surjectivity; `hLgen`; none discharged here): `etThCor219Cyc_of_tempSlimPiX` with `hx13` proved (`hx13_thetaClassV`).
+Still conditional on `ThetaYddCompatV hv` (needed for the class to exist). -/
+theorem etThCor219Cyc_thetaClassV (h : ThetaYddCompatV hv)
+    (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : GKV D v, ∃ g ∈ piYTemp hv, (augTemp D v) g = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaLV hv ∧ ∃ a b, augTemp D v a = 1 ∧
       b ∈ piYTemp hv ∧ augTemp D v b = 1 ∧ c = ⁅a, b⁆} ⊔ thetaKV hv = thetaLV hv) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
-  etThCor219Cyc_of hPY hG hsurj hLgen (hx13_thetaClassV hv N h)
+  etThCor219Cyc_of_tempSlimPiX hPX hG hsurj hLgen (hx13_thetaClassV hv N h)
 
 variable {J : Type}
 
