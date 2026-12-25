@@ -12,6 +12,9 @@ theta class of the genuine `Π_v`) is open, see §4 (2026-12-23: the input `l·�
 the class itself is still open).
 WP-B2 was split (2026-12-23): WP-B2a (evaluation points, Gaussian values, PR #65) is done for MR14's class of
 the Tate curve; the transport to the genuine `Π_v` waits for WP-B0b; WP-B2b (Gaussian monoids, IUT II §3–4) is open.
+**WP-RAW (2026-12-25, PR #78):** `Pending` is deleted. `raw D`, `run D`, `alg D`, `reg D` are computed from `D`,
+and `thm311_i` is stated for them. The input-dependent (Ind2)-group is `LogShell.Ind2At`. Which components of
+(a)–(c) are genuine is listed in §4 WP-RAW and in the §3.2 row "raw output".
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -44,9 +47,10 @@ of the paper matters is marked **(verify)**.
      genuine strips (conditional on `Phase1StripHyp`). The log-links do not depend on the strip yet
      (`logIterLink P n := FStrip.Iso.refl _`, WP-L), and the (Ind3) clause of Thm 3.11 (ii)(a) (about the
      output region, through the Kummer isos) is not stated yet.
-   - **Missing:** the output data `raw` and the construction `run`. They are collected in the data-only
-     structure `Pending`, which is an *explicit* (L2) violation that must disappear. Thm 3.11 (ii) and (iii)
-     are not stated yet. §1 gives their intended form.
+   - ~~**Missing:** the output data `raw` and the construction `run`, collected in the data-only structure
+     `Pending`.~~ **Done in WP-RAW (PR #78):** `raw D`, `run D`, `alg D`, `reg D` are built from `D` and
+     `Pending` is deleted. The scope of the components is in §4 WP-RAW. Thm 3.11 (ii) and (iii) are not stated
+     yet; §1 gives their intended form.
 2. **The bottleneck is no longer the classical theory.** It is the IUT-specific *constructions*:
    - (a)-data: mono-analytic log-shells and tensor packets as functors of a `D⊢`-strip;
    - (b)-data: theta/Gaussian monoids from genuine mono-theta environments;
@@ -82,13 +86,14 @@ def coricProc (n : ℤ) : Input D                                       -- Prc(n
 def etalePicture (n n' : ℤ) : Set (coricProc D n ⟶ coricProc D n')    -- full poly-iso
 abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)        -- Ism(G_v), ℤ/2 at V^arc
 
--- ⏳ output (MR29 + WP-A/B/C below); replaces the fields of `Pending`
-def raw : RawOutput (Input D) (Ind2 D)             -- data (a)–(c) of Thm 3.11 (i), from P alone
-def run : (raw D).F.sections                       -- the algorithm (natural by construction)
+-- ✅ output (WP-RAW, PR #78; components in `Multiradial/Raw.lean`, scope in §4 WP-RAW)
+def raw : RawOutput (Input D) LogShell.Ind2At       -- data (a)–(c) from P; (Ind2)-group of the input
+def run : (raw D).F.sections                       -- the algorithm (naturality: §4 WP-RAW)
 def alg (P : Input D) : MRRep (raw D) P := MRRep.mk ((run D).val P)   -- n,∘R^LGP
-def reg (P) : (raw D).F.obj P → Set (Region D)     -- the region of (a) in the concrete container
-                                                   -- (`Wall/Rss.lean` `Region D`), through the
-                                                   -- Kummer isos of the coric data (WP-K)
+def reg (P) : (raw D).F.obj P → Set ((LogShell.capsuleShells D).obj P)
+                                                   -- the region of (a) in the coordinates of P;
+                                                   -- ⏳ the region in the Frobenius-like container
+                                                   -- through the Kummer isos (WP-K)
 
 -- ⏳ lattice and Kummer isomorphisms (MR22–MR29)
 def ht (a : ℤ × ℤ) : HT D                          -- genuine Θ^{±ell}NF-Hodge theater (bridges)
@@ -100,7 +105,7 @@ def kumSplit (a) : ModMu (splitMonoid (ht D a)) ≃* ModMu ((raw D).splitPart �
 def kumMOD (a) : M_MOD (ht D a) ≃* (raw D).MODPart …                               -- (ii)(c)
 
 -- the theorem
-theorem thm311_i  : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)
+theorem thm311_i  : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)   -- ✅ (formal given run)
 theorem thm311_ii (h : Phase1Hyp D) (n : ℤ) :
     -- (a) (Ind3): the Frobenius-like regions of the column n are upper semi-compatible with the
     --     possible images of the output, and the log-volumes agree (Prop 3.9 (iv))
@@ -175,6 +180,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | ✅ (WP-T, PR #74) from `D`: `ThetaLink/PilotStrip.lean` (`thetaPilotData D C`, `qPilotData D`, scaled isos `FRlfBlackData.SIso`), `ThetaLink/Link.lean` `thetaLink D C := Set.univ` (data-free full poly-iso), pilots, Cor 4.10 (iv) at `V^non`. Strips depend on `D` only, not on an HT (passage `F^⊩ ↦ F^{⊩▶×μ}` not formalised); old shells (`Iut/ThetaLink/PrimeStrip.lean`, `Iut/ThetaLink/Link.lean`) deleted in WP-Λ (PR #81) | remaining: strips of an HT, `V^arc` (Prop 4.4), `Ψ_{F_LGP}` (III Prop 3.4) |
 | log-theta-lattice `ht`, `vert`, `horiz` | III Def 1.4, Prop 1.3, Thm 1.5 | ✅ (WP-Λ, PR #81) `Multiradial/Lattice/`: `ht D a := HT.ofThetaData D` (copies), `vert D a :=` the full log-link (`fullLogLink`, all `HTLogLink`s, IUT III Prop 1.3 (i), built over WP-L's `logLink`), `horiz D a := thetaLink D 1` (WP-T; **from `D` by formula, not from the vertices**). Thm 1.5 (i) proved under `Phase1StripHyp` (from IUT I Cor 5.3 (ii)); (ii) restates WP-T; (iv) weak (functoriality of WP-A1's log-shells); non-commutativity field-level; (iii) vertical part, (v) not done. The model `LogLink/Lattice.lean` and shells #12/#13/#24 are deleted | remaining: Thm 1.5 (iii) vertical part and Kummer isos (needs `Ψ_cns(D_≻)`), (v); strips of an HT for `horiz` (WP-T remainder) |
 | Kummer isos lattice → output (`kumRegion`, `kumSplit`, `kumMOD`) | II Cor 4.6 (iii), 4.8; III Prop 3.5 (i), 3.10 (i) | partial: Cor 5.3 (ii) ✅ conditional (`kummer_isoClassToD_bijective`); `MvStr`, `kummerLift` | **WP-K**: compose `Ψ_cns(F) ≅ Ψ_cns(D)` (II Cor 4.6) from WP-B and the strip Kummer isos, with Kummer on log-shells from `LogLink/Prop12.lean` |
+| raw output (a)–(c), `run`, `alg`, `reg` | III Thm 3.11 (i) | ✅ partly (WP-RAW, PR #78): `Main.lean` `raw`, `run`, `alg`, `reg`; components `Multiradial/Raw.lean` | (a) log-shells with the genuine (Ind2)-action and packet log-volumes at `V^non`; (b) WP-B2b's `Ψ^ss_gau`, **not** `Ψ^⊥_LGP`; (c) `M^⊛_MOD(∘D^⊚)`, independent of the input. Missing: `I^ℚ` as datum, `Ism` on packets, embeddings of (b), (c) into the packets, arc packets, weighted volume (§4 WP-RAW) |
 | `Region D`, volumes | IUT IV §1, III Prop 3.9 | ✅ `Wall/Rss.lean` `Region D`, `LocalTheory.vol`, `processionVol` | done (comparison with `thetaPilotOn`, shell #40, is MR30 proper) |
 
 ---
@@ -244,6 +250,7 @@ transiently.
 | `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | **PROVED** (P-PivRatPoint, PR #60): `PrimeStrip.pivRatPoint` from `Genuine.nonempty_ratPoint` (`Anabelian/Genuine/RatPoint.lean`), for any `(E, ℓ, M, ±)` over a field of characteristic 0: a Chevalley extension to `Ω` of the place at infinity of `k(E)` along the embedding `k(E) → Ω` sending the generic point to `Q_ℓ`; `F_X ⊆ k(Q_ℓ)`, so residues on `F_X` are rational. Depends on `D` only through the curve `X̲_v` over `K_v`; no published theorem assumed (Mathlib, `elliptic-curves` `exists_const_ordInfty_sub_pos`, tfg `ValuationSubring.exists_comap_eq`, `curves-jacobian` `isIntegral_residueField_of_rational`). Its debts.txt line is deleted; it is no longer a conjunct of `Phase1StripHyp` nor a hypothesis of `resInputs_phase1…`, `HT.isoToD_bijective_phase1`, `piToGQuotient_of_pivCountable`. Note: tfg's `RatPoint` only asks for a place with rational residues on `F_X`; it is the paper's "rational point" in that form |
 | `LevelsDominated` | C1: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j` (a structural fact about the tempered coverings; no exact published statement found in `references/etth.txt`, `references/semianbd.txt`) | **Discharged (P-LevelsDominated, 2026-12-23): proved, not assumed.** `levelsDominated_tate` (`EtaleTheta/TemperedNGonInput.lean`) proves it for the Tate curve `X = E_q ∖ {O}` over a complete nonarchimedean `K` of characteristic `0` with `‖2‖ = 1` and `s² = q`, at every base point `V` over the unit ball `O`, for every system of levels with `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` (it depends on the levels only through this inclusion). It is `levelsDominated_of_zM` applied to `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, from the explicit `2N_j`-gon models of `E_{q^{N_j}}` over the Tate `2`-gon and tfg's `NGon.exists_object`/`FourGon.exists_object`, TFGD runs 6–9). No named hypothesis is used. The theta system of `exists_etaleThetaSystem` satisfies the inclusion, so C1 is exposed as a *proved* binder `hC1` (by `levelsDominated_tate`) in all theta-system existentials: `exists_thetaClassTemp_points`, `exists_thetaClassTemp_cusps`, `exists_thetaClassTemp_deltaTheta`, `exists_thetaClassTemp_thetaKernel`, `exists_thetaClassTemp_prop13` (all in `EtaleTheta/ThetaKerTheta.lean`; the first three were moved there from `ThetaTemperedPoint/Cusp/Prop13.lean`, which `TemperedNGonInput.lean` imports), `exists_thetaRep_inputs`, `exists_thetaEnv(U)_rigidity(_cX)`; their classes are taken at `hC1 V hV`, with no remaining premise `∀ hC1`. Not yet done: (a) the statement for the genuine `Π_v` of `D` at `v ∈ V^bad` is not stated, because the theta class at `v` is still the argument `x` of `envD` (WP-B0b transports the Tate-curve system to `Π_v`; IUT I Def. 3.1 (b) gives odd residue characteristic at `V^bad`, hence `‖2‖ = 1`; WP-B0b must also supply `s`); (b) `piYddotX` (`Π^tp_Y ∩ Π^tp_{L 0}`) agrees with [EtTh]'s `Π^tp_Ÿ` by an argument in the `piYddotX` docstring, not by a Lean proof. The debts.txt line is deleted. The remaining occurrences of `LevelsDominated` are hypotheses of generic lemmas (arbitrary Tate data and levels, where C1 is false in general) |
 | ~~`PiYFIOpen`~~ (MR13) — **removed (P-PiYFIOpen, 2026-12-23)** | was "every finite-index subgroup of `Π^tp_Y` is open", which with `TempSlimPiX` gave the unpublished `FISlim Π^tp_Y` | **Deleted, together with `FISlim`.** No consumer needs finite-index slimness. They used it only to recover `μ ⊆ Π_Y[μ]` as the union of the centralizers of finite-index subgroups, which abstract group isomorphisms preserve. All the isomorphisms that occur are isomorphisms of mono-theta environments, and those are already isomorphisms of topological groups (`MonoThetaEnv.Iso.e : ≃ₜ*`). So the cyclotome is now the union of the centralizers of **open** subgroups (`openCentralizers`, `MonoThetaEnv.mu`, `Reduction.muPow`), as in [EtTh] Prop 2.11. The consumers' hypothesis is `TempSlim PY`. For `PY = Π^tp_Y` it follows from the published `TempSlimPiX` (§3.1 row 8) by `tempSlim_piY_of_tempSlimPiX` (`EtaleTheta/TempSlimPiX.lean`). For `Π^tp_Y̲` (`Env/ThetaLTors.lean`) it follows by `tempSlim_piYU`. For the genuine `Π_v` at `v ∈ V^bad`, `TempSlim (piYTemp hv)` follows from `TempSlimPiX` instantiated at the Galois data of `X̲_v` (`tempSlim_piYTemp`, `MonoTheta/Genuine.lean`). This uses only that `TempPiv D v` is by definition tfg's `temperedPi1` of `X̲_v` (identified with the genuine `Π_v` by `pivEquivTemp`), and that `piYTemp hv` is by definition `piY (tateDataV hv)`, an open subgroup. `etThCor219Cyc_of_tempSlimPiX` and `etThCor218_of_etThCor219_of_tempSlimPiX` state the two reductions with `TempSlimPiX` in place of `TempSlim`. These reductions are not used in the Phase I chain, and their other hypotheses are not discharged. The abstract `Reduction.reduce` now takes for `D` of `M_k` the automorphisms induced by elements of `D` (`quotD`), so it no longer needs every abstract automorphism to preserve `muPow`. **Status (PR #64, 2026-12-24): done.** No Lean declaration named `FISlim`, `PiYFIOpen` or `fiSlim_*` is left, and `EtaleTheta/FISlimReduction.lean` is deleted. The branch is merged with main after #57 and #62, and CI (`lake build --wfail`, import order) passed on the merge commit. Not done: the other hypotheses of `etThCor219Cyc_of` / `etThCor218_of_etThCor219` (center-freeness, surjectivity, `hLgen`, `hx13`) are still not discharged for the genuine `Π_v`, and `TempSlimPiX` remains a named published debt |
+| raw output of Thm 3.11 (i) (WP-RAW) | IUT III Thm 3.11 (i) (a)–(c), (Ind1), (Ind2) | **Not a debt; no named hypothesis.** `raw D` (PR #78). Parts that hold *by construction* (not proofs of the paper): `Raw.modF_map_run` (the (c) datum is the same for every input; `rfl`), `possibleRegion_alg` (possible region of (a) = the whole log-shells, since the datum is `Set.univ`), the triviality of the (Ind2)-action on the log-volume, (b) and (c) components (a **gap**: the action of `Ism` on the packets and the embeddings of (b), (c) into the packets are not constructed, so the (Ind2)-invariance of the log-volume, IUT III Prop 3.9 (i) for `Ism`, is not stated), and `thm311_i` itself (formal given `run`, as in the paper). Proved inputs of the naturality of `run`: `capsuleShells_map_smul` (WP-A3; at `V^non` itself by construction of `Ind2At.map`, real inputs `IsmOn.permCongr_mem`, `arcLogShellFunctor_map_smul`), `packetVol_map` (WP-A3), `gaussGen_fixed` + `shell_mk_fixed` (via `orbitEquivRecon_of_profinite`, [Mzk2] Prop 3.2). Deviations from the text: (b) is the semi-simplified Gaussian monoid `Ψ^ss_gau` of IUT II Prop 4.1 (iv) (formal values `j² log p_v`) at all `v ∈ V^non`, not the splitting monoid `Ψ^⊥_LGP` of III Prop 3.5 (ii)(c) at `V^bad`; (c) is one copy (not one per `j`), without the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` |
 | `Aut_+(D_v)`, `D-Θ^±`-, `D-Θ`-bridges (WP-H2e) | IUT I Def 6.1 (iii), 6.4, 4.6 (ii), Prop 6.7 | **partly done, PR #75** (§4 WP-H2e): `Aut_+` from local `±`-labels at the genuine `Π_v` (separation proved at `V^good` only; labels from the Galois model, not group-theoretic); bridges by transport of the model (`nonempty_iso` by construction); Prop 6.7: construction `toTheta`, constituents computed at `V^good` (full poly-isos); `†D_≻ = †D_0`, well-definedness, functoriality not done; at `V^bad` the evaluation sections are an input (`SectionFamily`), not constructed. No new named debt |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1. **WP-T (PR #74):** IUT II Cor 4.10 (iii) (nonempty full poly-iso), (iv) at `V^non` (unit portions are the full poly-iso), Rem 4.10.3 (iii), IUT III Def 3.8 (i) / Rem 3.8.1 (Θ-pilot ↦ q-pilot) are proved for the strips of `D`, with no hypotheses, relative to the modelling choice `FRlfBlackData.SIso` (`ℝ_{>0}`-scaled global part, Cor 4.10 (v)). Cor 4.10 (vi) and Cor 4.11 hold by construction or are combinatorial. Not yet for the strips of an `HT` (§4 WP-T). **WP-Λ (PR #81):** IUT III Prop 1.3 (i), (ii) (a log-link of Hodge theaters is determined by, and exists over, every isomorphism `Ξ` of the associated `D`-data: `HTLogLink.toD_bijective`) and Thm 1.5 (i) (vertical coricity, full: `vert_toD_bijective`, `vertCoric`) are **proved** for the object-level `HT`, from IUT I Cor 5.3 (ii) (`FStrip.isoClassToD_bijective`) with the Phase I inputs of `Phase1StripHyp`; no new hypothesis. Thm 1.5 (ii) (`horizCoric`) is a restatement of WP-T; `ht_toDHT` holds by construction (copies); Thm 1.5 (iv) only as functoriality of WP-A1's log-shells for all `D⊢`-isomorphisms (not the paper's specific poly-isomorphisms); non-commutativity (Rem 1.4.1 (i)) only at the field level (`log_theta_not_commute` on `logColumnKv`). Not done: Prop 1.3 (iii), Thm 1.5 (iii) vertical part and Kummer isos, (v) |
@@ -259,7 +266,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 
 ### Stage 0 (done in this PR)
 - **WP-0** `Main.lean` skeleton: the groupoid of `D⊢`-strips, `Input`, `coricProc`, `etalePicture`, `Ind2`,
-  `Pending`, `thm311_i`, the proved pieces of (ii), `Phase1StripHyp`.
+  `Pending` (deleted by WP-RAW), `thm311_i`, the proved pieces of (ii), `Phase1StripHyp`.
 
 ### Stage 1 (all start now, in parallel; A1, A2, H1, S started by orchestra on 2026-12-21)
 - **WP-A1** ∥ *Mono-analytic log-shells of a `D⊢`-strip at `V^non`.*
@@ -1118,6 +1125,52 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-RAW** (after A3, B2, C, C2) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
   `run`, `alg`, `reg`. **`Pending` is deleted** and `thm311_i` holds for the real output. 0.5–1 k.
   **← From here the real 3.11 (i) is stated over genuine objects.**
+  - *Status (PR #78, branch `wp-raw`, 2026-12-25): done with the deviations below. No new debts and no named
+    hypotheses. `Pending` is deleted.*
+    - **`RawOutput` now takes an input-dependent (Ind2)-group** (`Spec.lean`): `A : G → Type` with a transport
+      `amap : (P ⟶ Q) → A P →* A Q`, and `natural` reads `F.map f (a • x) = amap f a • F.map f x`.
+      `MRRep R P` is the quotient by `y = σ • (a • x)` (`RawOutput.IndRel`). This is an equivalence relation by
+      `natural` alone, so `amap` need not be functorial. A fixed group is the case `fun _ => A`. Reason:
+      WP-A3 showed that the fixed `Ind2 D` (field-side `IsmV`) cannot act naturally (`LogShell/Packet.lean`).
+      `raw D : RawOutput (Input D) LogShell.Ind2At`. `Ind2 D` is kept in `Input.lean` but is not used.
+    - **Not stated: the last clause of IUT III Thm 3.11 (i)** (not disclosed before). The induced
+      poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` are "moreover compatible
+      with the poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the bi-coricity poly-isomorphisms of
+      Theorem 1.5 (iii) [cf. also [IUTchII], Corollaries 4.10 (iv); 4.11 (i)]". `thm311_i` (`Thm311iShape`)
+      contains only functoriality and the étale-picture symmetries. This clause needs WP-Λ.
+    - **`Input.lean`**: the input side of `Main.lean` (`lstar`, `Input`, `coricProc`, `etalePicture`, `Ind2`) is
+      moved verbatim, because the raw-output functors (`LogShell/*`, `GaussSS`) import it.
+    - **Components** (`Multiradial/Raw.lean`). For each: what it depends on, and why `run` is natural.
+      - (a) `shellsF` / `shellsRun`: `Set (∏_{j,t,v} 𝓘(P_{j,t,v}))`, with datum the whole log-shells. The
+        (Ind2)-group `Ind2At P` acts by images. Equivariance is `capsuleShells_map_smul` (WP-A3). The datum is
+        fixed by (Ind2) (`smul_shellsRun`), as in the paper (`Ism` preserves `𝓘`). It depends on `P` through the
+        `D⊢`-constituents read through `P_{j,t,v} ≌ B(G_v)⁰` (WP-A1), and at `V^arc` through `TM^⊢` (WP-A2).
+      - (a') `volF` / `volRun`: the log-volume function `(j, p, c, S) ↦ packetVol P j p c S` on WP-A3's tensor
+        packets (`V^non`). It is transported by `(f_*μ)(c, S) = μ(c ∘ π_f, f⁻¹S)`. Naturality is the proved
+        `packetVol_map`.
+      - (b) `gaussF` / `gaussRun`: WP-B2b's `Ψ^ss_gau(P_{j,t,v})` at every component and every `v ∈ V^non`, with
+        datum the generator `(1, (j² log p_v)_j)` (`gaussGen`). Naturality: the generator is `Aut(G_v)`-fixed
+        (`gaussGen_fixed`), and a fixed datum reads the same through every identification (`shell_mk_fixed`,
+        from `orbitEquivRecon_of_profinite`).
+      - (c) `modF` / `modRun`: datum `Global.MMODk (DCircCat.ofThetaData D) ⊆ ∏_{v ∈ V} K_v`, **the same for
+        every input** (naturality `rfl`, by construction).
+    - `reg D P x := x.1`: the region of (a) in the coordinates of `P`. `possibleRegion_alg`: the possible region
+      is everything (by construction).
+    - `thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)`, from
+      `IsFunctorialAlg.of_section (run D)`. It is formal given `run`, as in the paper.
+    - **Genuine vs. missing in (a)–(c)** (also in the docstrings of `raw`, `Raw.lean`, `Main.lean`):
+      - Genuine: the log-shells at all places with the (Ind2)-action, and the packet log-volumes at `V^non`.
+      - Missing in (a): the `ℚ`-spans `I^ℚ ⊇ 𝓘` as the datum, the action of `Ism` on the packets (WP-A3 "not
+        done"), the archimedean packets, the procession-normalised (weighted) volume.
+      - (b) is **not** `Ψ^⊥_LGP` (III Prop 3.5 (ii)(c)): no theta values (WP-B0b, WP-B2a: the theta class and
+        the evaluation sections of the genuine `Π_v` are not constructed), no log-link, not inside the packets,
+        all of `V^non` instead of `V^bad`. The étale-like `gaussMonoidV` was **not** wired in as a named input:
+        it would need the class `x` and the sections `s`, and the raw output would then no longer be computed
+        from `D` alone.
+      - (c): the embedding into the packets of `P` is missing (this embedding is the only dependence on `P` in
+        the paper, §1), as are the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` and the per-`j` copies; the subset is the
+        model's image of `F_mod^×` (WP-C2).
+      - On (a'), (b), (c) the (Ind2)-action is the identity. This is a gap, not a claim of the paper.
 
 ### Stage 4
 - **WP-Λ** (after H2, L, T) *The LGP-Gaussian log-theta-lattice* `ht`, `vert`, `horiz`; Thm 1.5 (i)–(v)
@@ -1199,7 +1252,11 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
 
 ## 6. What blocks the full statement now (precisely)
 
-1. **(i):** `Pending.raw`, `Pending.run`. Unblocked by WP-A1, A2, A3, B0–B2, C, C2 → WP-RAW.
+1. **(i):** ~~`Pending.raw`, `Pending.run`~~ stated for `raw D` (WP-RAW, PR #78). What remains for a faithful
+   (i) is listed in §4 WP-RAW: `Ism` on the packets, `Ψ^⊥_LGP` (needs WP-B0b, WP-B2a, the log-link), and the
+   embeddings of (b), (c) into the packets. Also not stated: the last clause of (i), compatibility of the
+   induced poly-isomorphisms with the bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of Thm 1.5 (iii)
+   (IUT II Cor 4.10 (iv), 4.11 (i)); it needs WP-Λ.
 2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K). The *types* of `kumRegion` etc. depend on
    WP-RAW's raw-output type. Writing them now would mean inventing an abstract interface (a new shell), so
    the skeleton does not do it.

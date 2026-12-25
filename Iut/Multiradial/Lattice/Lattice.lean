@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.Lattice.LogLinkHT
 import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogShell.NonArch
+import Iut.Multiradial.Main
 import Iut.Multiradial.PrimeStrip.ArcMonoAn
 import Iut.Multiradial.ThetaLink.Link
 

@@ -1,0 +1,95 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.LogLink.Prop12
+import Iut.Multiradial.PrimeStrip.ArcRigid
+import Iut.Multiradial.PrimeStrip.Kummer
+import Iut.Multiradial.PrimeStrip.PiToGGood
+import Iut.Multiradial.PrimeStrip.PivBadH3
+import Iut.Multiradial.PrimeStrip.RlfClass
+import Iut.Multiradial.PrimeStrip.VdashGroupoid
+import Iut.Multiradial.Spec
+
+/-!
+# The input of the multiradial algorithm of IUT III, Theorem 3.11 (MR30 Phase I)
+
+The input side of `Iut/Multiradial/Main.lean`, split off so that the constructions of the raw
+output (`LogShell/`, `MonoTheta/GaussSS.lean`, `Multiradial/Raw.lean`), which are functors on the
+input groupoid, can be imported by `Main.lean`. All objects here are computed from
+`D : InitialThetaData.{0}` alone (moved verbatim from `Main.lean`, WP-RAW; the imports are those
+of the former `Main.lean`, so that the downstream files see the same declarations):
+
+* `Input D`: the processions of `D⊢`-prime-strips (IUT I, Definition 4.10; Proposition 6.9 (ii));
+* `coricProc D n`: the procession `Prc(n,∘D⊢_T)`;
+* `etalePicture D n n'`: the étale-picture permutation symmetries (full poly-isomorphism);
+* `Ind2 D`: the fixed (Ind2)-group `∏_{j ≤ ℓ*} ∏_{i ≤ j} ∏_{v ∈ V} Ism v` with the field-side
+  `IsmV D v` at `V^non`. **The raw output of `Main.lean` does not use it**: a fixed group cannot act
+  naturally on the genuine log-shells (`LogShell/Packet.lean`, module docstring); the raw output
+  uses the input-dependent `LogShell.Ind2At P` instead. `Ind2 D` is kept as the paper's
+  description of the group for the tautological input.
+
+Caveat H5 (unchanged): at `v ∈ V^arc` the `D_v` of a `D⊢`-strip is the fixed torus `E_{Λ₀}`,
+not the Aut-holomorphic orbispace of `E_v`.
+-/
+
+noncomputable section
+
+namespace Iut.Multiradial
+
+open CategoryTheory NumberField
+
+open PrimeStrip
+
+variable (D : InitialThetaData.{0})
+
+/-! ### The input of the algorithm (genuine) -/
+
+/-- `ℓ* = (ℓ - 1)/2` (IUT I, §4). The capsules of the processions have `1, …, ℓ* + 1 = ℓ^±`
+components (labels `0, …, ℓ*`). -/
+def lstar : ℕ := (D.ℓ - 1) / 2
+
+/-- **The input groupoid of the multiradial algorithm** (IUT III, Theorem 3.11 (i)): the
+`ℓ^±`-processions of `D⊢`-prime-strips (IUT I, Definition 4.10; Proposition 6.9 (ii)) and their
+isomorphisms (`Procession.groupoid`). Genuine: the `D⊢`-strips are those of `PrimeStrip/Full.lean`
+with the isomorphisms of `PrimeStrip.DVdashStrip.groupoid`, up to the caveat H5 (at `V^arc` the
+`D_v` is the fixed torus `E_{Λ₀}`, not the orbispace of `E_v`). -/
+abbrev Input : Type 1 := Procession (DVdashStrip D) (lstar D + 1)
+
+/-- **The procession `Prc(n,∘D⊢_T)`** of the vertical line `n` of the log-theta-lattice (IUT III,
+Theorem 3.11 (i); IUT I, Proposition 6.9 (ii)): every component is the tautological
+`D⊢`-prime-strip `DVdashStrip.ofThetaData D` (`∘D⊢_t` for the label `t`). The `D⊢`-strips are
+vertically and horizontally coric (IUT III, Theorem 1.5 (i), (ii)), so the procession is the same
+for every `n`; the labels are the naked index sets of the capsules (Remark 3.11.2 (ii)). -/
+def coricProc (_n : ℤ) : Input D :=
+  ⟨fun _ _ => DVdashStrip.ofThetaData D⟩
+
+/-- **The étale-picture permutation symmetries** `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` (IUT III,
+Theorem 3.11 (i); IUT II, Corollary 4.11; IUT I, Corollary 6.10): the full poly-isomorphism. -/
+def etalePicture (n n' : ℤ) : Set (coricProc D n ⟶ coricProc D n') :=
+  Set.univ
+
+/-! ### The (Ind2)-group (genuine) -/
+
+/-- All places `V = V^non ⊔ V^arc` of `F_mod`. -/
+abbrev Vall : Type := Vnon D ⊕ Varc D
+
+/-- **The local indeterminacy groups of (Ind2)**: `Ism(G_v) ⊆ Aut(O^{×μ}_{\bar{ℚ}_p})` at
+`v ∈ V^non` (IUT III, Proposition 1.2 (vi); `PrimeStrip.IsmV`), the group `ℤ/2` of the
+automorphism of order 2 at `v ∈ V^arc` (Proposition 1.2 (vii)). -/
+def IsmAll : Vall D → Type
+  | Sum.inl v => ↥(IsmV D v)
+  | Sum.inr _ => Multiplicative (ZMod 2)
+
+instance IsmAll.group : ∀ v, Group (IsmAll D v)
+  | Sum.inl v => inferInstanceAs (Group ↥(IsmV D v))
+  | Sum.inr _ => inferInstanceAs (Group (Multiplicative (ZMod 2)))
+
+/-- **The (Ind2)-group** of IUT III, Theorem 3.11 (i), computed from `D`
+(`Iut.Multiradial.Ind2Group`). -/
+abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
+
+end Iut.Multiradial
+
+end
