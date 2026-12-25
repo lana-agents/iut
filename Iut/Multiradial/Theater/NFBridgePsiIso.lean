@@ -298,8 +298,10 @@ theorem liesOverNF_iso {A B : HT D} (x : A.Iso h B) (ι : ∀ v : Vnon D, LocEmb
       B.LiesOverNF ι j E b := by
   refine forall_congr' fun v => ?_
   dsimp only
-  rw [x.compat_NF j v, ← he, ← CatIsom.trans_mk, PolyMor.pullCls_trans,
-    PolyMor.pullCls_subset_iff]
+  rw [x.compat_NF j v, ← he]
+  exact (congrArg (· ⊆ (B.phiNF j v).pullCls ((FStrip.isoClassToD (x.FJ j)).1 v) (CatIsom.mk e))
+    (PolyMor.pullCls_trans ((FStrip.isoClassToD (x.FJ j)).1 v) (b v) (CatIsom.mk e)
+      (CatIsom.mk E) {phiNFDot D v})).to_iff.trans (PolyMor.pullCls_subset_iff _ _)
 
 /-- **Isomorphisms of `HT`s are compatible with `ψ^NF`** (IUT I, Definition 5.5 (i),
 Corollary 5.6 (ii)): pre-composition with the class `†F_j ≅ ‡F_j` of `x` maps `ψ^NF_j` of `B` (for
