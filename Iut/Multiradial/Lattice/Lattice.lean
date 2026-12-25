@@ -49,11 +49,13 @@ non-Gaussian (respectively, Gaussian)."
 * **(i) vertical coricity**: `vert_toD_bijective`, `vertCoric`: the vertical arrows induce the
   **full** poly-isomorphism of the associated `D`-data (`†D_>` and the
   `D-Θ^{±ell}NF`-Hodge theaters), and an element of `vert D a` is determined by the isomorphism it
-  induces. **Proved** from `HTLogLink.toD_bijective`, i.e. from IUT I, Corollary 5.3 (ii) for
-  genuine `F`-prime-strips, under the Phase I named hypotheses of `Main.lean` (the conjunction
-  used for Corollary 5.3 (ii) there).
-  `vert_nonempty`: likewise. `ht_toDHT`: all vertices have the same associated
-  `D-Θ^{±ell}NF`-Hodge theater on the nose, **by construction** (the vertices are copies).
+  induces. Since `vert D a` is *defined* as the set of all log-links (Def. 1.4: "the vertical
+  arrows are the full log-links"), the content is that every isomorphism of `D`-data lifts to a
+  log-link and only one does. **Proved** from `HTLogLink.toD_bijective`, i.e. from IUT I,
+  Corollary 5.3 (ii) for genuine `F`-prime-strips, under the Phase I named hypotheses of
+  `Main.lean` (the conjunction used for Corollary 5.3 (ii) there). `vert_nonempty`: likewise.
+  `ht_toDHT`: all vertices have the same associated `D-Θ^{±ell}NF`-Hodge theater on the nose,
+  **by construction** (the vertices are copies).
 * **(ii) horizontal coricity**: `horizCoric`: the unit portions of the elements of a horizontal
   arrow are **all** families of automorphisms of the `F^{⊢×μ}`-constituents `G_v ↷ O^{×μ}`,
   `v ∈ V^non`. **A restatement** of WP-T's `unitIso_surjective` (IUT II, Cor. 4.10 (iv) at
