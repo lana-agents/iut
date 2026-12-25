@@ -34,16 +34,20 @@ milestone MR30 (`Plans/MultiradialTarget.md`).
   of IUT I, Definition 4.10 / Proposition 6.9(ii), and `G` is the groupoid of processions of
   `D⊢`-prime-strips (`Procession`).
 * **Raw output** (Theorem 3.11(i)(a)–(c)): a functor `R.F : G ⥤ Type` (the data (a), (b), (c) built
-  from the input) together with a natural action of the (Ind2)-group `A` (`RawOutput`). In
+  from the input) together with an action of the (Ind2)-group `A P` of each input `P`, transported
+  along isomorphisms of inputs compatibly with the raw output (`RawOutput`; the group depends on
+  the input since MR30 WP-RAW, because the copies of `Ism` are built from the input). In
   Theorem 3.11(ii) these are "data which has not yet been subjected to the indeterminacies (Ind1),
   (Ind2)".
 * **(Ind1)** "the indeterminacies induced by the automorphisms of the procession": the action of
   `Aut P` on `R.F.obj P` through the functor.
 * **(Ind2)** "independent copies of `Ism`" (respectively, of the automorphisms of order 2) "on each
-  of the direct summands of the `j+1` factors" of the tensor packet at `v_ℚ`: the product group
-  `Ind2Group` acting on the raw output.
+  of the direct summands of the `j+1` factors" of the tensor packet at `v_ℚ`: a group `A P`
+  acting on the raw output of `P` (for a fixed index set of places, the product group
+  `Ind2Group`; for the genuine input, `LogShell.Ind2At P`).
 * **The output** `n,∘R^LGP` is the raw output regarded up to (Ind1) and (Ind2): the **orbit type**
-  `MRRep R P` of `R.F.obj P` under `Aut P × A` (`Ind12Action`).
+  `MRRep R P` of `R.F.obj P` for the relation `y = σ • (a • x)`, `σ ∈ Aut P`, `a ∈ A P`
+  (`RawOutput.IndRel`, an equivalence relation by `RawOutput.natural`).
 * **Functoriality** in isomorphisms of processions: an isomorphism `f : P ⟶ Q` induces
   `MRRep.transport f : MRRep R P → MRRep R Q`, which does **not depend on `f`**
   (`MRRep.transport_eq_transport`): (Ind1) is exactly what makes the output independent of the
@@ -109,83 +113,99 @@ lemma autAction_smul_def (F : G ⥤ Type w) {P : G} (σ : Aut P) (x : F.obj P) :
 
 /-- **The raw output of a multiradial algorithm** (the data (a), (b), (c) of IUT III,
 Theorem 3.11(i), "which has not yet been subjected to the indeterminacies (Ind1), (Ind2)",
-Theorem 3.11(ii)): a functor from the groupoid of inputs to types, with an action of the
-**(Ind2)-group** `A` on each output that commutes with the transport along isomorphisms of
-inputs. -/
-structure RawOutput (G : Type u) [Groupoid.{v} G] (A : Type w') [Group A] where
+Theorem 3.11(ii)): a functor from the groupoid of inputs to types, with an action of an
+**(Ind2)-group `A P` of each input** that is transported along isomorphisms of inputs
+(`amap`) compatibly with the transport of the raw output (`natural`).
+
+The (Ind2)-group depends on the input (MR30 WP-RAW): in IUT III, Theorem 3.11 (i), (Ind2) consists
+of "independent copies of `Ism`" acting "on each of the direct summands of the `j+1` factors", and
+`Ism` is built from the `D⊢`-prime-strips of the input. A fixed group cannot act naturally on the
+genuine log-shells (`LogShell/Packet.lean`, module docstring: `Ism(G_v)` does not commute with
+`Aut(G_v)`, and isomorphisms of processions permute the labels of the factors). A fixed group `A`
+is the special case `fun _ => A` with `amap f = id`. `amap` is not required to be functorial:
+the (Ind1)×(Ind2)-relation `RawOutput.IndRel` is an equivalence relation without it. -/
+structure RawOutput (G : Type u) [Groupoid.{v} G] (A : G → Type w') [∀ P, Group (A P)] where
   /-- The raw output, functorial in isomorphisms of inputs. -/
   F : G ⥤ Type w
   /-- The (Ind2)-action on the raw output of each input. -/
-  act : ∀ P, MulAction A (F.obj P)
-  /-- The (Ind2)-action commutes with the transport along isomorphisms of inputs (the copies of
-  `Ism` act on the tensor packets, which are built functorially from the input). -/
-  natural : ∀ ⦃P Q : G⦄ (f : P ⟶ Q) (a : A) (x : F.obj P),
-    F.map f ((act P).smul a x) = (act Q).smul a (F.map f x)
+  act : ∀ P, MulAction (A P) (F.obj P)
+  /-- The transport of the (Ind2)-group along isomorphisms of inputs. -/
+  amap : ∀ ⦃P Q : G⦄, (P ⟶ Q) → A P →* A Q
+  /-- The (Ind2)-action is compatible with the transport along isomorphisms of inputs (the copies
+  of `Ism` act on the tensor packets, which are built functorially from the input). -/
+  natural : ∀ ⦃P Q : G⦄ (f : P ⟶ Q) (a : A P) (x : F.obj P),
+    F.map f ((act P).smul a x) = (act Q).smul (amap f a) (F.map f x)
 
 namespace RawOutput
 
-variable {A : Type w'} [Group A] (R : RawOutput.{u, v, w} G A)
+variable {A : G → Type w'} [∀ P, Group (A P)] (R : RawOutput.{u, v, w} G A)
 
 attribute [instance] act
 
-lemma map_smul {P Q : G} (f : P ⟶ Q) (a : A) (x : R.F.obj P) :
-    R.F.map f (a • x) = a • R.F.map f x :=
+lemma map_smul {P Q : G} (f : P ⟶ Q) (a : A P) (x : R.F.obj P) :
+    R.F.map f (a • x) = R.amap f a • R.F.map f x :=
   R.natural f a x
 
-lemma aut_smul_comm {P : G} (σ : Aut P) (a : A) (x : R.F.obj P) :
-    σ • (a • x) = a • (σ • x) :=
+lemma aut_smul_comm {P : G} (σ : Aut P) (a : A P) (x : R.F.obj P) :
+    σ • (a • x) = R.amap σ.hom a • (σ • x) :=
   R.map_smul σ.hom a x
 
-/-- **The combined (Ind1)×(Ind2)-action** of IUT III, Theorem 3.11(i): `(σ, a) • x = σ • (a • x)`
-on the raw output of an input `P`, for `σ ∈ Aut P` (Ind1) and `a` in the (Ind2)-group. -/
-abbrev Ind12Action (P : G) : MulAction (Aut P × A) (R.F.obj P) where
-  smul g x := g.1 • (g.2 • x)
-  one_smul x := by
-    change (1 : Aut P) • ((1 : A) • x) = x
-    rw [one_smul, one_smul]
-  mul_smul g h x := by
-    change (g.1 * h.1) • ((g.2 * h.2) • x) = g.1 • (g.2 • (h.1 • (h.2 • x)))
-    rw [mul_smul, mul_smul, R.aut_smul_comm h.1 g.2]
+/-- Moving an (Ind2)-element past an automorphism of the input:
+`a • (σ • x) = σ • (amap σ⁻¹ a • x)`. -/
+lemma smul_aut_comm {P : G} (σ : Aut P) (a : A P) (x : R.F.obj P) :
+    a • (σ • x) = σ • (R.amap σ⁻¹.hom a • x) :=
+  calc a • (σ • x) = σ • (σ⁻¹ • (a • (σ • x))) := (smul_inv_smul σ _).symm
+    _ = σ • (R.amap σ⁻¹.hom a • x) := by rw [R.aut_smul_comm, inv_smul_smul]
 
-attribute [local instance] Ind12Action
+/-- **The (Ind1)×(Ind2)-relation** of IUT III, Theorem 3.11(i) on the raw output of an input `P`:
+`x ∼ y` iff `y = σ • (a • x)` for an automorphism `σ` of `P` (Ind1) and an element `a` of the
+(Ind2)-group of `P`. -/
+def IndRel (P : G) (x y : R.F.obj P) : Prop :=
+  ∃ (σ : Aut P) (a : A P), y = σ • (a • x)
 
-lemma ind12_smul_def {P : G} (g : Aut P × A) (x : R.F.obj P) : g • x = g.1 • (g.2 • x) := rfl
+theorem indRel_refl (P : G) (x : R.F.obj P) : R.IndRel P x x :=
+  ⟨1, 1, by rw [one_smul, one_smul]⟩
+
+theorem indRel_symm {P : G} {x y : R.F.obj P} (h : R.IndRel P x y) : R.IndRel P y x := by
+  obtain ⟨σ, a, rfl⟩ := h
+  refine ⟨σ⁻¹, R.amap σ.hom a⁻¹, ?_⟩
+  rw [← R.aut_smul_comm, inv_smul_smul, inv_smul_smul]
+
+theorem indRel_trans {P : G} {x y z : R.F.obj P} (h : R.IndRel P x y) (h' : R.IndRel P y z) :
+    R.IndRel P x z := by
+  obtain ⟨σ, a, rfl⟩ := h
+  obtain ⟨τ, b, rfl⟩ := h'
+  exact ⟨τ * σ, R.amap σ⁻¹.hom b * a, by rw [R.smul_aut_comm, mul_smul, mul_smul]⟩
+
+/-- **The (Ind1)×(Ind2)-setoid** on the raw output of an input. -/
+def indSetoid (P : G) : Setoid (R.F.obj P) :=
+  ⟨R.IndRel P, ⟨R.indRel_refl P, R.indRel_symm, R.indRel_trans⟩⟩
 
 end RawOutput
 
 /-- **The multiradial representation** `n,∘R^LGP` of IUT III, Theorem 3.11(i): the raw output of
-the input `P`, "regarded up to the indeterminacies (Ind1), (Ind2)", i.e. an orbit of the
-(Ind1)×(Ind2)-action `RawOutput.Ind12Action`. -/
-structure MRRep {A : Type w'} [Group A] (R : RawOutput.{u, v, w} G A) (P : G) where
-  /-- The multiradial representation given by an orbit. -/
+the input `P`, "regarded up to the indeterminacies (Ind1), (Ind2)", i.e. a class of the
+(Ind1)×(Ind2)-relation `RawOutput.IndRel`. -/
+structure MRRep {A : G → Type w'} [∀ P, Group (A P)] (R : RawOutput.{u, v, w} G A) (P : G) where
+  /-- The multiradial representation given by an (Ind1)×(Ind2)-class. -/
   ofOrbit ::
-  /-- The (Ind1)×(Ind2)-orbit. -/
-  orbit : @MulAction.orbitRel.Quotient (Aut P × A) (R.F.obj P) _ (R.Ind12Action P)
+  /-- The (Ind1)×(Ind2)-class. -/
+  orbit : Quotient (R.indSetoid P)
 
 namespace MRRep
 
-variable {A : Type w'} [Group A] {R : RawOutput.{u, v, w} G A}
-
-attribute [local instance] RawOutput.Ind12Action
+variable {A : G → Type w'} [∀ P, Group (A P)] {R : RawOutput.{u, v, w} G A}
 
 /-- The multiradial representation of a representative of the raw output. -/
-def mk {P : G} (x : R.F.obj P) : MRRep R P := ⟨⟦x⟧⟩
+def mk {P : G} (x : R.F.obj P) : MRRep R P := ⟨Quotient.mk (R.indSetoid P) x⟩
 
 lemma mk_eq_mk_iff {P : G} (x y : R.F.obj P) :
-    mk (R := R) x = mk y ↔ ∃ (σ : Aut P) (a : A), y = σ • (a • x) := by
+    mk (R := R) x = mk y ↔ ∃ (σ : Aut P) (a : A P), y = σ • (a • x) := by
   constructor
   · intro h
-    have h' : (⟦x⟧ : MulAction.orbitRel.Quotient (Aut P × A) (R.F.obj P)) = ⟦y⟧ :=
-      congrArg MRRep.orbit h
-    obtain ⟨g, hg⟩ := Quotient.exact h'
-    change g • y = x at hg
-    refine ⟨g⁻¹.1, g⁻¹.2, ?_⟩
-    change y = g⁻¹ • x
-    rw [← hg, inv_smul_smul]
-  · rintro ⟨σ, a, rfl⟩
-    refine congrArg MRRep.ofOrbit (Quotient.sound ⟨(σ, a)⁻¹, ?_⟩)
-    change (σ, a)⁻¹ • ((σ, a) • x) = x
-    exact inv_smul_smul _ _
+    exact Quotient.exact (congrArg MRRep.orbit h)
+  · intro h
+    exact congrArg MRRep.ofOrbit (Quotient.sound h)
 
 lemma exists_mk {P : G} (r : MRRep R P) : ∃ x, mk x = r := by
   obtain ⟨o⟩ := r
@@ -203,16 +223,16 @@ lemma map_aut_smul {P Q : G} (f : P ⟶ Q) (σ : Aut P) (x : R.F.obj P) :
   congr 1
   simp
 
-/-- The representative-level transport respects the (Ind1)×(Ind2)-orbits. -/
+/-- The representative-level transport respects the (Ind1)×(Ind2)-classes. -/
 lemma map_mem_orbit {P Q : G} (f : P ⟶ Q) {x y : R.F.obj P} (h : mk (R := R) x = mk y) :
     mk (R := R) (R.F.map f x) = mk (R.F.map f y) := by
   obtain ⟨σ, a, rfl⟩ := (mk_eq_mk_iff x y).1 h
   rw [mk_eq_mk_iff, map_aut_smul, R.map_smul]
-  exact ⟨conjAut f σ, a, rfl⟩
+  exact ⟨conjAut f σ, R.amap f a, rfl⟩
 
 /-- **Transport of multiradial representations** along an isomorphism of inputs. -/
 noncomputable def transport {P Q : G} (f : P ⟶ Q) (r : MRRep R P) : MRRep R Q :=
-  ⟨Quotient.lift (fun x => (mk (R.F.map f x)).orbit)
+  ⟨Quotient.lift (s := R.indSetoid P) (fun x => (mk (R.F.map f x)).orbit)
     (fun _ _ hxy => congrArg MRRep.orbit
       (map_mem_orbit f (congrArg MRRep.ofOrbit (Quotient.sound hxy)))) r.orbit⟩
 
@@ -251,7 +271,7 @@ noncomputable def transportEquiv {P Q : G} (f : P ⟶ Q) : MRRep R P ≃ MRRep R
 
 /-- **The possible images** of a multiradial representation, for a region-valued
 construction `reg` on the raw output: the union of the regions of all representatives of the
-(Ind1)×(Ind2)-orbit (IUT III, Corollary 3.12, Steps (iv), (x): "the union of the possible
+(Ind1)×(Ind2)-class (IUT III, Corollary 3.12, Steps (iv), (x): "the union of the possible
 images"). -/
 def possibleRegion {P : G} {X : Type*} (reg : R.F.obj P → Set X) (r : MRRep R P) : Set X :=
   ⋃ (x : R.F.obj P) (_ : mk x = r), reg x
@@ -265,13 +285,14 @@ end MRRep
 /-- **An algorithm functorial with respect to isomorphisms of the input** (IUT III,
 Theorem 3.11(i); Remark 3.11.1(ii), (v)): an output `alg P` for every input `P`, compatible with
 the transport along every isomorphism of inputs. -/
-def IsFunctorialAlg {A : Type w'} [Group A] (R : RawOutput.{u, v, w} G A)
+def IsFunctorialAlg {A : G → Type w'} [∀ P, Group (A P)] (R : RawOutput.{u, v, w} G A)
     (alg : ∀ P, MRRep R P) : Prop :=
   ∀ ⦃P Q : G⦄ (f : P ⟶ Q), MRRep.transport f (alg P) = alg Q
 
 namespace IsFunctorialAlg
 
-variable {A : Type w'} [Group A] {R : RawOutput.{u, v, w} G A} {alg : ∀ P, MRRep R P}
+variable {A : G → Type w'} [∀ P, Group (A P)] {R : RawOutput.{u, v, w} G A}
+  {alg : ∀ P, MRRep R P}
 
 /-- **Compatibility with poly-isomorphisms** (the étale-picture permutation symmetries
 `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` of IUT III, Theorem 3.11(i)): every
@@ -291,15 +312,12 @@ theorem of_section (s : R.F.sections) : IsFunctorialAlg R fun P => MRRep.mk (s.v
 indeterminacies** (Ind1), (Ind2): this is the form in which functoriality is proved for a
 construction that involves choices (labels, rigidifications). -/
 theorem of_run (run : ∀ P, R.F.obj P)
-    (hrun : ∀ ⦃P Q : G⦄ (f : P ⟶ Q), ∃ (σ : Aut Q) (a : A),
+    (hrun : ∀ ⦃P Q : G⦄ (f : P ⟶ Q), ∃ (σ : Aut Q) (a : A Q),
       R.F.map f (run P) = σ • (a • run Q)) :
     IsFunctorialAlg R fun P => MRRep.mk (run P) := by
   intro P Q f
-  rw [MRRep.transport_mk]
-  obtain ⟨σ, a, h⟩ := hrun f
-  rw [h, MRRep.mk_eq_mk_iff]
-  refine ⟨σ⁻¹, a⁻¹, ?_⟩
-  rw [RawOutput.aut_smul_comm, smul_smul, inv_mul_cancel, one_smul, inv_smul_smul]
+  rw [MRRep.transport_mk, MRRep.mk_eq_mk_iff]
+  exact R.indRel_symm (hrun f)
 
 /-- The output of a functorial algorithm on isomorphic inputs determines each other. -/
 theorem eq_of_iso (h : IsFunctorialAlg R alg) {P Q : G} (f : P ⟶ Q) :
@@ -313,15 +331,15 @@ end IsFunctorialAlg
 poly-isomorphisms `Φ n n' ⊆ (P n ⟶ P n')`: the algorithm is functorial in isomorphisms of inputs
 and the poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` induce compatible poly-isomorphisms
 `n,∘R^LGP ⥲ n',∘R^LGP`. -/
-def Thm311iShape {A : Type w'} [Group A] (R : RawOutput.{u, v, w} G A) (alg : ∀ P, MRRep R P)
-    (P : ℤ → G) (Φ : ∀ n n' : ℤ, Set (P n ⟶ P n')) : Prop :=
+def Thm311iShape {A : G → Type w'} [∀ P, Group (A P)] (R : RawOutput.{u, v, w} G A)
+    (alg : ∀ P, MRRep R P) (P : ℤ → G) (Φ : ∀ n n' : ℤ, Set (P n ⟶ P n')) : Prop :=
   IsFunctorialAlg R alg ∧ ∀ n n' : ℤ, ∀ f ∈ Φ n n', MRRep.transport f (alg (P n)) = alg (P n')
 
 /-- The étale-picture part of Theorem 3.11(i) follows from functoriality ("follow immediately
 from the definitions", proof of Theorem 3.11). -/
-theorem thm311iShape_of_isFunctorial {A : Type w'} [Group A] {R : RawOutput.{u, v, w} G A}
-    {alg : ∀ P, MRRep R P} (h : IsFunctorialAlg R alg) (P : ℤ → G)
-    (Φ : ∀ n n' : ℤ, Set (P n ⟶ P n')) : Thm311iShape R alg P Φ :=
+theorem thm311iShape_of_isFunctorial {A : G → Type w'} [∀ P, Group (A P)]
+    {R : RawOutput.{u, v, w} G A} {alg : ∀ P, MRRep R P} (h : IsFunctorialAlg R alg)
+    (P : ℤ → G) (Φ : ∀ n n' : ℤ, Set (P n ⟶ P n')) : Thm311iShape R alg P Φ :=
   ⟨h, fun _ _ f _ => h f⟩
 
 end General
@@ -412,8 +430,8 @@ end Ind3
 
 /-- **(Ind3) inside the possible images**: every region that is upper semi-compatible with the
 region of a representative lies in the possible images of the multiradial representation. -/
-theorem MRRep.subset_possibleRegion {G : Type u} [Groupoid.{v} G] {A : Type w'} [Group A]
-    {R : RawOutput.{u, v, w} G A} {P : G} {X : Type*} (reg : R.F.obj P → Set X)
+theorem MRRep.subset_possibleRegion {G : Type u} [Groupoid.{v} G] {A : G → Type w'}
+    [∀ P, Group (A P)] {R : RawOutput.{u, v, w} G A} {P : G} {X : Type*} (reg : R.F.obj P → Set X)
     (x : R.F.obj P) {S : Set X} (hS : S ∈ ind3Possible (reg x)) :
     S ⊆ MRRep.possibleRegion reg (MRRep.mk (R := R) x) :=
   Set.Subset.trans (show S ⊆ reg x from hS) (MRRep.reg_subset_possibleRegion reg x)

@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.Input
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -82,52 +83,6 @@ open PrimeStrip
 
 variable (D : InitialThetaData.{0})
 
-/-! ### The input of the algorithm (genuine) -/
-
-/-- `ℓ* = (ℓ - 1)/2` (IUT I, §4). The capsules of the processions have `1, …, ℓ* + 1 = ℓ^±`
-components (labels `0, …, ℓ*`). -/
-def lstar : ℕ := (D.ℓ - 1) / 2
-
-/-- **The input groupoid of the multiradial algorithm** (IUT III, Theorem 3.11 (i)): the
-`ℓ^±`-processions of `D⊢`-prime-strips (IUT I, Definition 4.10; Proposition 6.9 (ii)) and their
-isomorphisms (`Procession.groupoid`). Genuine: the `D⊢`-strips are those of `PrimeStrip/Full.lean`
-with the isomorphisms of `PrimeStrip.DVdashStrip.groupoid`, up to the caveat H5 (at `V^arc` the
-`D_v` is the fixed torus `E_{Λ₀}`, not the orbispace of `E_v`). -/
-abbrev Input : Type 1 := Procession (DVdashStrip D) (lstar D + 1)
-
-/-- **The procession `Prc(n,∘D⊢_T)`** of the vertical line `n` of the log-theta-lattice (IUT III,
-Theorem 3.11 (i); IUT I, Proposition 6.9 (ii)): every component is the tautological
-`D⊢`-prime-strip `DVdashStrip.ofThetaData D` (`∘D⊢_t` for the label `t`). The `D⊢`-strips are
-vertically and horizontally coric (IUT III, Theorem 1.5 (i), (ii)), so the procession is the same
-for every `n`; the labels are the naked index sets of the capsules (Remark 3.11.2 (ii)). -/
-def coricProc (_n : ℤ) : Input D :=
-  ⟨fun _ _ => DVdashStrip.ofThetaData D⟩
-
-/-- **The étale-picture permutation symmetries** `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` (IUT III,
-Theorem 3.11 (i); IUT II, Corollary 4.11; IUT I, Corollary 6.10): the full poly-isomorphism. -/
-def etalePicture (n n' : ℤ) : Set (coricProc D n ⟶ coricProc D n') :=
-  Set.univ
-
-/-! ### The (Ind2)-group (genuine) -/
-
-/-- All places `V = V^non ⊔ V^arc` of `F_mod`. -/
-abbrev Vall : Type := Vnon D ⊕ Varc D
-
-/-- **The local indeterminacy groups of (Ind2)**: `Ism(G_v) ⊆ Aut(O^{×μ}_{\bar{ℚ}_p})` at
-`v ∈ V^non` (IUT III, Proposition 1.2 (vi); `PrimeStrip.IsmV`), the group `ℤ/2` of the
-automorphism of order 2 at `v ∈ V^arc` (Proposition 1.2 (vii)). -/
-def IsmAll : Vall D → Type
-  | Sum.inl v => ↥(IsmV D v)
-  | Sum.inr _ => Multiplicative (ZMod 2)
-
-instance IsmAll.group : ∀ v, Group (IsmAll D v)
-  | Sum.inl v => inferInstanceAs (Group ↥(IsmV D v))
-  | Sum.inr _ => inferInstanceAs (Group (Multiplicative (ZMod 2)))
-
-/-- **The (Ind2)-group** of IUT III, Theorem 3.11 (i), computed from `D`
-(`Iut.Multiradial.Ind2Group`). -/
-abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
-
 /-! ### The objects that are not constructed yet -/
 
 /-- **The objects of IUT III, Theorem 3.11 (i) that are not constructed yet** (skeleton; this
@@ -142,7 +97,7 @@ structure must be replaced by a `def` computed from `D` at MR30, see `Plans/MR30
 No `Prop` field. -/
 structure Pending where
   /-- The raw output (data (a)–(c) of Theorem 3.11 (i)) with its (Ind2)-action. -/
-  raw : RawOutput.{1, 0, 0, 0} (Input D) (Ind2 D)
+  raw : RawOutput.{1, 0, 0, 0} (Input D) (fun _ => Ind2 D)
   /-- The algorithm: the construction of the raw output from the input procession. -/
   run : raw.F.sections
 

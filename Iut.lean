@@ -481,6 +481,7 @@ import Iut.Multiradial.Global.KummerMod
 import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
+import Iut.Multiradial.Input
 import Iut.Multiradial.LogLink.Arc
 import Iut.Multiradial.LogLink.ArcFrob
 import Iut.Multiradial.LogLink.Column
