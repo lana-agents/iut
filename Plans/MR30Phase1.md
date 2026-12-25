@@ -714,6 +714,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     of `ψ^NF_j` (needs composition lemmas for `GalMor`; for labels `j ≠ 1`, `E` must be twisted by an
     element of `Aut(D^⊚)` with `χ = j`). (d) Compatibility of `HT.Iso` with `ψ^NF`. (e) Other
     `δ`-valuations (the fibre of `V^{±un} → V_mod`).
+- **WP-H2g** (after WP-H2f) *`ψ^NF` nonempty, `HT.Iso` compatibility, `V^arc`* (IUT I Ex 5.4 (iv),
+  (v), Def 5.5 (i) (d), Cor 5.6).
+  - *Status (2026-12-25, branch `wp-h2g`): in progress.*
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
