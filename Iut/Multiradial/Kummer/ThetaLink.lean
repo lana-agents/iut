@@ -80,9 +80,9 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
   Kummer transport of `fmuMap` holds **by definition** of `liftUnits`. The proved inputs are the
   surjectivity of the horizontal arrows on unit portions (WP-T) and [Mzk2], Prop. 3.2.
 * `unitIsoQ_surjective`, `kumConjQ_surjective` (**proved**; IUT III, Thm. 2.2 (i), the second
-  arrow `Aut_{F⊩▶×μ}(−) ↠ Aut_{F⊢×μ}(−)` is surjective and compatible with the Kummer isomorphisms of
-  Thm. 1.5 (iii)). This is proved for WP-T's `q`-pilot strip `qPilotData D` (`F^{⊩▶×μ}_mod`), not for
-  the strips `F⊩▶×μ_env(†D_>)`, `†F⊩▶×μ_env` of the paper, which are not constructed. The
+  arrow `Aut_{F⊩▶×μ}(−) ↠ Aut_{F⊢×μ}(−)` is surjective and compatible with the Kummer
+  isomorphisms of Thm. 1.5 (iii)). This is proved for WP-T's `q`-pilot strip `qPilotData D`
+  (`F^{⊩▶×μ}_mod`), not for the strips `F⊩▶×μ_env(†D_>)`, `†F⊩▶×μ_env` of the paper, which are not constructed. The
   automorphism with prescribed unit portions is `qAutOfUnits`. Its `ρ_v`-compatibility is WP-T's
   rigidity `blackMap_auto`. The first arrow `Aut_{F⊩} → Aut_{F⊩▶×μ}` is not done.
 * `torsion_mk_eq_one`, `oxMu_aut_fixes_torsion` (**by definition of the quotient**). For the
@@ -174,7 +174,7 @@ def fmuMap (ψ : G ≃ₜ* G') : (fmuAlg G).Iso (fmuAlg G') :=
 `G` acts by group automorphisms of the commutative group `O^{×μ}(G)`. -/
 def fmuInv : (fmuAlg G).Iso (fmuAlg G) :=
   ⟨ContinuousMulEquiv.refl G, _root_.MulEquiv.inv (OxMuG G),
-    fun g a => (map_inv (oxMuMap (conjCont g)) a).symm⟩
+    fun (g : G) (a : OxMuG G) => (map_inv (oxMuMap (Iut.Reconstruction.conjCont g)) a).symm⟩
 
 /-- In `O^{×μ}(G)`, an element whose square is `1` is `1` (the quotient by the torsion subgroup
 is torsion-free). -/
@@ -387,14 +387,15 @@ theorem fmuInduced_subset_kumConj (a : ℤ × ℤ) (c : TriIso D) :
   obtain ⟨L, hL, hLμ⟩ := unitIso_surjective (D := D) 1 (kumConjInv φ)
   refine ⟨L, hL, funext fun v => ?_, funext fun v => kumConj_of_unitIso L φ hLμ v⟩
   have hG : dLink L v = σ v := by
-    ext g
+    refine ContinuousMulEquiv.ext fun g => ?_
     change (unitIso L v).G g = σ v g
     rw [hLμ v]
     change (φ v).G g = σ v g
     rw [hφ v]
     rfl
   unfold horizVdash
-  rw [hG, hσ v]
+  rw [hG]
+  exact hσ v
 
 /-- **IUT III, Theorem 3.11 (iii)(a), in part** (`V^non`-level of the `F^{⊢×μ}`-prime-strips),
 for the horizontal arrow `a → (a.1 + 1, a.2)`. There are three conjuncts:
