@@ -585,6 +585,7 @@ import Iut.Multiradial.Theater.CuspConj
 import Iut.Multiradial.Theater.CuspGalConst
 import Iut.Multiradial.Theater.CuspPlaces
 import Iut.Multiradial.Theater.CuspSep
+import Iut.Multiradial.Theater.DecompEmb
 import Iut.Multiradial.Theater.DHT
 import Iut.Multiradial.Theater.FCircLoc
 import Iut.Multiradial.Theater.GalMor
