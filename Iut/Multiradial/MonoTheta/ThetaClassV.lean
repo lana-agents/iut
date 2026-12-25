@@ -93,8 +93,8 @@ instance tateCurve_isElliptic_V : (tateS hv).t.tateCurve.IsElliptic :=
 
 /-- **The compatibility `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ`** at `v ∈ V^bad` (`ThetaYddCompat` of
 `EtaleTheta/ThetaClassPull.lean` at the data of `X̲_v`). **Flagged, not proved**: an identification
-of two constructions of the same subgroup (not a published theorem; expected true, see the module
-docstring), recorded in `scripts/debts.txt`. -/
+of two constructions of the same subgroup (no published source; expected true, see the module
+docstring, but unverified and possibly false as formalised), recorded in `scripts/debts.txt`. -/
 def ThetaYddCompatV : Prop :=
   CoordChange.ThetaYddCompat (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv)
