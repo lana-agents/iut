@@ -51,7 +51,9 @@ The only free variable is the initial Θ-data `D : InitialThetaData.{0}` (after 
 
 MR30 must provide `alg : ∀ P, MRRep R P` and prove
 
-* `thm311_i : Thm311iShape R alg (fun n => coricProc D n) (etalePicture D)`;
+* `thm311_i : Thm311iShape R alg (fun n => coricProc D n) (etalePicture D)`, together with the last clause of
+  Thm 3.11 (i) (compatibility with the bi-coricity poly-isomorphisms of Thm 1.5 (iii)): done in WP-Λ2
+  (`thm311_i` in `Main.lean` has it as a second conjunct, `Lattice/BiCoric.lean`; `V^non`-parts of `D⊢_△`);
 * `thm311_ii`: the Kummer isomorphisms of the lattice relate the Frobenius-like data of each
   `n,m HT` to a representative of `alg (coricProc D n)`, with (a) `UpperSemiCompatible` along the
   column and compatible with log-volumes, (b) splitting monoids in `ModMu`, (c) `M_MOD` compatible,

@@ -27,8 +27,12 @@
 # pass-through only: HT.exists_psiNF_nonempty (ψ^NF_j nonempty for every label j) uses
 # chi_surjective. The other WP-H2g results (ψ^NF_j full for a suitable δ, label 1, HT.Iso
 # compatibility) use no named hypothesis. No new debt.
-hDGC	442	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	136	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+# WP-K (2026-12-25, PR #83, Multiradial/Kummer/{Mod,Lattice}.lean): hDGC +13, hEl +13 (442 -> 455, 136 -> 149),
+# pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
+# the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
+# use no named hypothesis. No new debt.
+hDGC	455	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	149	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -260,7 +264,10 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # Merge with main after #36/#37 (both 40 at DeltaCharacteristic): 40 + 3 = 43 (recounted with shell_lint.sh --debts).
 # WP-Λ (PR #81): Phase1StripHyp 7 -> 8, the section variable of Thm 1.5 (i), (iv) in
 # Multiradial/Lattice/Lattice.lean (vert_toD_bijective, vertCoric, vert_nonempty, dVdash, logShell).
-Phase1StripHyp	8	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+# WP-Λ2 (PR #85): definition moved Main.lean -> Input.lean (count unchanged); 8 -> 10: the section
+# variable of Lattice/BiCoric.lean (vertVdash, biCoric, restrict0_etalePicture, biCoricLogShell) and
+# the hypothesis of thm311_i (Main.lean), which now includes the last clause of Thm 3.11 (i).
+Phase1StripHyp	10	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities

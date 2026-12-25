@@ -6,7 +6,6 @@ Authors: LANA Project
 import Iut.Multiradial.Lattice.LogLinkHT
 import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogShell.NonArch
-import Iut.Multiradial.Main
 import Iut.Multiradial.PrimeStrip.ArcMonoAn
 import Iut.Multiradial.ThetaLink.Link
 
@@ -54,7 +53,7 @@ non-Gaussian (respectively, Gaussian)."
   arrows are the full log-links"), the content is that every isomorphism of `D`-data lifts to a
   log-link and only one does. **Proved** from `HTLogLink.toD_bijective`, i.e. from IUT I,
   Corollary 5.3 (ii) for genuine `F`-prime-strips, under the Phase I named hypotheses of
-  `Main.lean` (the conjunction used for Corollary 5.3 (ii) there). `vert_nonempty`: likewise.
+  `Input.lean` (the conjunction used for Corollary 5.3 (ii) there). `vert_nonempty`: likewise.
   `ht_toDHT`: all vertices have the same associated `D-Θ^{±ell}NF`-Hodge theater on the nose,
   **by construction** (the vertices are copies).
 * **(ii) horizontal coricity**: `horizCoric`: the unit portions of the elements of a horizontal
@@ -66,12 +65,15 @@ non-Gaussian (respectively, Gaussian)."
   `D`). The vertical part (the poly-isomorphisms `F^{⊢×μ}_△(n,mD_≻) ⥲ F^{⊢×μ}_△(n,m+1D_≻)` induced
   by the vertical arrows through `Ψ_cns(D_≻)`, IUT II Cor. 4.5 (iii), 4.10 (i)), the comparison
   "strictly smaller", and the Kummer isomorphisms `n,mF^{⊢×μ}_△ ⥲ F^{⊢×μ}_△(n,mD⊢_△)` are
-  **not done**.
+  **not done** at the `F^{⊢×μ}`-level. At the level of the `V^non`-parts of the
+  `D⊢`-prime-strips, the vertical and horizontal parts and the bi-coricity poly-isomorphisms are
+  in `Lattice/BiCoric.lean` (WP-Λ2).
 * **(iv) bi-coric mono-analytic log-shells**, in a weak form: `dVdash h a` is the `D⊢`-prime-strip
   of the vertex, the mono-analyticisation (IUT I, Def. 4.1 (iv); `DStrip.toVdash`, WP-H2c) of the
   `D`-prime-strip `†D_>` of its Θ-Hodge theater (the paper uses `n,mD⊢_△`, which it identifies
-  with this one, IUT III Thm. 1.5 (iii), "natural identification isomorphism"; the identification
-  is not formalised). `vertexLogShell h a` is WP-A1's `𝓘(n,mD⊢_△) = ∏_{v ∈ V^non} 𝓘(D⊢_v)`
+  with this one, IUT III Thm. 1.5 (iii), "natural identification isomorphism"; at `V^non` the
+  identification is `vdashTaut` in `Lattice/BiCoric.lean`, WP-Λ2). `vertexLogShell h a` is WP-A1's
+  `𝓘(n,mD⊢_△) = ∏_{v ∈ V^non} 𝓘(D⊢_v)`
   (`logShellFunctor`). `logShellEquiv`, `logShellEquiv_comp`: **every** isomorphism of these
   `D⊢`-prime-strips, between any two vertices, induces a bijection of the log-shells, compatibly
   with composition. This is **functoriality of WP-A1's functor**, not the paper's statement for
@@ -138,7 +140,7 @@ include h in
 element of the vertical arrow `n,mHT →log n,m+1HT` is determined by the isomorphism of the
 associated `D`-data that it induces, and every such isomorphism is induced. From IUT I,
 Corollary 5.3 (ii) for genuine `F`-prime-strips (`HTLogLink.toD_bijective`), under the Phase I
-hypotheses `h` (the conjunction of `Main.lean`). -/
+hypotheses `h` (the conjunction of `Input.lean`). -/
 theorem vert_toD_bijective (a : ℤ × ℤ) :
     Function.Bijective (HTLogLink.toD : HTLogLink (ht D a) (ht D (a.1, a.2 + 1)) → _) :=
   HTLogLink.toD_bijective h.1 h.piToGQuotient fun v hv => (h.2 v hv).1
