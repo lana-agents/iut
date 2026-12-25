@@ -82,9 +82,10 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
 * `unitIsoQ_surjective`, `kumConjQ_surjective` (**proved**; IUT III, Thm. 2.2 (i), the second
   arrow `Aut_{F⊩▶×μ}(−) ↠ Aut_{F⊢×μ}(−)` is surjective and compatible with the Kummer
   isomorphisms of Thm. 1.5 (iii)). This is proved for WP-T's `q`-pilot strip `qPilotData D`
-  (`F^{⊩▶×μ}_mod`), not for the strips `F⊩▶×μ_env(†D_>)`, `†F⊩▶×μ_env` of the paper, which are not constructed. The
-  automorphism with prescribed unit portions is `qAutOfUnits`. Its `ρ_v`-compatibility is WP-T's
-  rigidity `blackMap_auto`. The first arrow `Aut_{F⊩} → Aut_{F⊩▶×μ}` is not done.
+  (`F^{⊩▶×μ}_mod`), not for the strips `F⊩▶×μ_env(†D_>)`, `†F⊩▶×μ_env` of the paper, which are
+  not constructed. The automorphism with prescribed unit portions is `qAutOfUnits`. Its
+  `ρ_v`-compatibility is WP-T's rigidity `blackMap_auto`. The first arrow
+  `Aut_{F⊩} → Aut_{F⊩▶×μ}` is not done.
 * `torsion_mk_eq_one`, `oxMu_aut_fixes_torsion` (**by definition of the quotient**). For the
   étale-like `O^×(G_v)`, the composite `μ(G_v) ⊆ O^×(G_v) ↠ O^{×μ}(G_v)` is the zero map. Hence
   every automorphism of `F⊢×μ_△(D⊢_△)` is compatible with the identity on `μ(G_v)`. This is the
