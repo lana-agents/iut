@@ -482,6 +482,7 @@ import Iut.Multiradial.Global.KummerMod
 import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
+import Iut.Multiradial.Input
 import Iut.Multiradial.LogLink.Arc
 import Iut.Multiradial.LogLink.ArcFrob
 import Iut.Multiradial.LogLink.Column
@@ -577,6 +578,7 @@ import Iut.Multiradial.PrimeStrip.TransportNat
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.PrimeStrip.XvTorsion
+import Iut.Multiradial.Raw
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
 import Iut.Multiradial.Theater.AutScalar

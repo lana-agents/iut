@@ -3,8 +3,8 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.Input
 import Iut.Multiradial.LogShell.Frame
-import Iut.Multiradial.Main
 
 /-!
 # Mono-analytic log-shells of `D^⊢`-prime-strips at `V^non` (MR30 Phase I, WP-A1)
