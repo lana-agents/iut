@@ -278,7 +278,8 @@ theorem logLink_unitOfKv_eq_zero_iff (P : FStrip D) (v : Vnon D)
     (u : unitGroup (pv D v) (Kv D v)) :
     LogLink.logRingEquiv (pv D v) (LogLink.logLinkUnits P v (LogLink.unitOfKv v u)) = 0 ↔
       ∃ n : ℕ, n ≠ 0 ∧ u ^ n = 1 := by
-  rw [LogLink.logRingEquiv_logLinkUnits_unitOfKv, map_eq_zero_iff _ (LogLink.iotaV v).injective]
+  rw [LogLink.logRingEquiv_logLinkUnits_unitOfKv, ← map_zero (LogLink.iotaV v),
+    (LogLink.iotaV v).injective.eq_iff]
   exact logU_eq_zero_iff hball_auto u
 
 /-! ### (c) Non-interference of `M^⊛_MOD` with the local integers -/
@@ -303,17 +304,17 @@ intersected with the elements integral at every `v ∈ V`, is the set of local i
 of unity of `F_mod`. Proved, from WP-C2's `MMODk_eq` and `LogLink.nonInterference` (a nonzero
 element of a number field integral at every place is a root of unity, [Lang] p. 144). -/
 theorem modRun_inter_integral (P : Input D) :
-    (Raw.modRun D P : Set (Raw.ModAmbient D)) ∩ integralAll D =
+    integralAll D ∩ Raw.modRun D P =
       {y | ∃ x : (Fmod D)ˣ, (∃ n : ℕ, 0 < n ∧ (x : Fmod D) ^ n = 1) ∧
         y = Global.locMod D (x : Fmod D)} := by
-  change Global.MMODk (DCircCat.ofThetaData D) ∩ _ = _
+  change _ ∩ Global.MMODk (DCircCat.ofThetaData D) = _
   rw [Global.MMODk_eq]
   ext y
   constructor
-  · rintro ⟨⟨x, rfl⟩, hy⟩
+  · rintro ⟨hy, ⟨x, rfl⟩⟩
     exact ⟨x, (LogLink.nonInterference x.ne_zero).1 (locMod_mem_integralAll_iff.1 hy), rfl⟩
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨⟨x, rfl⟩, locMod_mem_integralAll_iff.2 ((LogLink.nonInterference x.ne_zero).2 hx)⟩
+    exact ⟨locMod_mem_integralAll_iff.2 ((LogLink.nonInterference x.ne_zero).2 hx), ⟨x, rfl⟩⟩
 
 /-- **The log-Kummer correspondence for `M^⊛_MOD`** (IUT III, Theorem 3.11 (ii), "the only
 portions of the domains of these isomorphisms that are possibly related to one another via the
@@ -392,7 +393,7 @@ theorem thm311_ii_b_log (a : ℤ × ℤ) (t : ZMod D.ℓ) (v : Vnon D)
 /-- **Theorem 3.11 (ii)(c) / Proposition 3.10 (ii), non-interference**, for the datum (c) of the
 raw output at `Prc(n,∘D⊢_T)` (`Kummer.modRun_inter_integral`). -/
 theorem thm311_ii_c_nonInterference (n : ℤ) :
-    (Raw.modRun D (coricProc D n) : Set (Raw.ModAmbient D)) ∩ Kummer.integralAll D =
+    Kummer.integralAll D ∩ Raw.modRun D (coricProc D n) =
       {y | ∃ x : (Fmod D)ˣ, (∃ k : ℕ, 0 < k ∧ (x : Fmod D) ^ k = 1) ∧
         y = Global.locMod D (x : Fmod D)} :=
   Kummer.modRun_inter_integral (coricProc D n)
