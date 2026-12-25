@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.HodgeTheater.DStarCKu
 import Iut.HodgeTheater.DStarCore
 import Iut.Multiradial.PrimeStrip.Transport
+import Iut.Multiradial.Theater.DecompEmb
 import Iut.Multiradial.Theater.LocalCompletion
 import Iut.Multiradial.Theater.LocalToGlobal
 
@@ -33,8 +34,9 @@ of `K` over `v ∈ V_mod^non` whose decomposition groups are the images of `Π_v
 * **`LocEmb D v`**: the embeddings `ι : F̄ ↪ \bar{ℚ}_{p_v}` that are equivariant for
   `decompGal D v` and `piToG D v : Π_v → G_v` (`ι(ρ(g) y) = π(g) ι(y)`). Such an `ι` is the
   datum "the place `p₀` of `F̄` over `v̲`, with `F̄_{p₀} ⊆ \bar{ℚ}_{p_v}`" of IUT I.
-* **`DecompEmbExists D`** (named input, **not proved**; see its docstring and
-  `scripts/debts.txt`): `LocEmb D v` is nonempty for every `v ∈ V^non`.
+* **`decompEmbExists D : DecompEmbExists D`**: `LocEmb D v` is nonempty for every `v ∈ V^non`.
+  **Proved**, no named hypotheses (`exists_decompEmb`, `Theater/DecompEmb.lean`: every map is
+  followed on the fields of constants).
 * **`fCircLocFrob D v ι`**: the localisation `F^⊚|_v` at `v ∈ V^non`, the Galois model Frobenioid
   over `D_v = B^{(temp)}(Π_v)⁰` of the `Π_v`-module `L_v(ι(F̄))^×` (the completion of `F̄` along
   `ι`,
@@ -77,7 +79,6 @@ infinite Galois theory), not a definitional equality: `F^⊚|_v` is not defined 
   `v`). The archimedean `D_v` of the repository is the fixed `E_{Λ₀}` (caveat H5), not built from
   a complex place of `F̄`, so a localisation of `F^⊚` cannot be compared with it. Using the
   tautological archimedean constituent would be a stand-in.
-* `DecompEmbExists D` is not proved (see its docstring).
 -/
 
 noncomputable section
@@ -87,9 +88,6 @@ namespace Iut.Multiradial.Theater
 open CategoryTheory NumberField Iut.Frobenioid Iut.Anabelian Iut.HodgeTheater PrimeStrip
 
 variable (D : InitialThetaData.{0})
-
-instance isAlgebraic_rat_fbar : Algebra.IsAlgebraic ℚ D.Fbar :=
-  Algebra.IsAlgebraic.trans ℚ D.F D.Fbar
 
 variable (v : Vnon D)
 
@@ -105,18 +103,19 @@ decomposition map `ρ = decompGal D v` and `π = piToG D v : Π_v → G_v`. Such
 def LocEmb : Type :=
   {ι : D.Fbar →+* PadicAlgCl (pv D v) // ∀ g y, ι (decompGal D v g y) = piToG D v g (ι y)}
 
-/-- **Named input, not proved: equivariant embeddings exist** at every `v ∈ V^non`.
-
-**No published source in this form; expected true, not proved.** It is a compatibility of the
-repository's constructions: every map in `decompGal D v` and in `piToG D v` is induced on the
-fields of constants by restriction along a field embedding (`genuinePi1BaseChange`: `resGal` along
-`ιΩ : Ω(E_K) → Ω(E_{K_v})`; the coverings `genuinePi1Cover`; `piCKToCmod`: the ring isomorphism of
-`PiCKConstCompat`; `piCmodPr`: `galConstEquiv`; `piToG`: `kbarEquiv`), so the composite of these
-embeddings should be an element of `LocEmb D v`. Classically this is the functoriality of the
-homotopy exact sequence of étale fundamental groups under base change (SGA 1, Exp. IX, Thm 6.1),
-together with the choice of a place of `F̄` over `v̲`. Proving it means following each of these
-maps on the fields of constants. -/
+/-- **Equivariant embeddings exist** at every `v ∈ V^non` (the statement; proved below as
+`decompEmbExists`). -/
 def DecompEmbExists : Prop := ∀ v : Vnon D, Nonempty (LocEmb D v)
+
+/-- **Equivariant embeddings exist** at every `v ∈ V^non`; no named hypotheses. Every map in
+`decompGal D v` and in `piToG D v` is induced on the fields of constants by restriction along a
+field embedding (`genuinePi1BaseChange`: `resGal` along `ιΩ`; the coverings `genuinePi1Cover`;
+`piCKToCmod`: the ring isomorphism of `PiCKConstCompat`; `piCmodPr`: `galConstEquiv`; `piToG`:
+`kbarEquiv`), and the composite of these embeddings is an element of `LocEmb D v`
+(`exists_decompEmb`, `Theater/DecompEmb.lean`). -/
+theorem decompEmbExists : DecompEmbExists D := fun v => by
+  obtain ⟨ι, hι⟩ := exists_decompEmb D v
+  exact ⟨⟨ι, hι⟩⟩
 
 variable {D v}
 

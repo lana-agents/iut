@@ -89,7 +89,7 @@ categories that induce an isomorphism of the associated `D`-bridges.
 * The lift `ψ^NF : †F_J → †F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)) is not a field of
   `HT`. WP-H2f defines it from the data of an `HT` (`HT.psiNF`, `Theater/NFBridgePsi.lean`) at
   `V^non`, with target the localisations `F^⊚|δ` (`Theater/FCircLoc.lean`; they need an
-  equivariant embedding `ι ∈ LocEmb D v`, whose existence `DecompEmbExists` is not proved).
+  equivariant embedding `ι ∈ LocEmb D v`; one exists, `decompEmbExists`).
   Not done: `V^arc`, nonemptiness of `ψ^NF`, compatibility of `HT.Iso` with `ψ^NF`.
 * The `Θ`-bridge `†F_J → †HT^Θ` and the `Θ^±`-bridge `†F_T → †F_≻` (Definitions 5.5 (ii),
   6.11 (i)), and the gluings of Corollaries 5.6 (iii), 6.12 (ii) and Proposition 6.7: they need the

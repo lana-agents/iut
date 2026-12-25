@@ -384,6 +384,5 @@ CuspDivFixed	13	WP-H2d+	divisor part of IUT I Cor 5.3 (iv) for the model tempFro
 KummerGeomV	9	WP-H2d+	geometric Kummer values at Pi_v (every root of unity of M_v is tau(y)/y with tau trivial on the constants of the level of y); classical Kummer theory of curves + density of Pi^tp in pi_1^et; NO published statement in this form; expected true; not proved
 ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a level of M_v (bigcap_N (L^x)^N = 1 for p-adic L, plus open images of open subgroups of Pi_v in G_{K_v}, cf. PiToGQuotient); NO published statement in this form; expected true; not proved
 # Cor53iv 17 -> 18, TempAutLift 15 -> 17: cor53iv_tempSlotV_of_kummer, HT docstrings, FaithfulTempFrob docstring (pass-through).
-# WP-H2f (2026-12-25, PR #76, Theater/FCircLoc.lean): DecompEmbExists has no consumer yet (all theorems take an
-# element of LocEmb D v); the line records that F^⊚|δ at V^non exists only if LocEmb D v is nonempty, which is not proved.
-DecompEmbExists	4	WP-H2f+	equivariant embeddings F̄ -> Qbar_p for decompGal D v and piToG D v exist (compatibility of the repository's pi_1 maps on the fields of constants; classically SGA 1 Exp. IX Thm 6.1 + choice of a place of F̄ over v); NO published statement in this form, expected true, not proved
+# WP-H2f (2026-12-25, PR #76): DecompEmbExists (equivariant embeddings Fbar -> Qbar_p for the
+# decomposition maps) is PROVED with no named hypothesis (decompEmbExists, Theater/DecompEmb.lean); no line.
