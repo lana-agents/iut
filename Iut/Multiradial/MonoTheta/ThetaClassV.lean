@@ -132,7 +132,8 @@ theorem hx13_thetaClassV (h : ThetaYddCompatV hv) :
       (CoordChange.cover_HL_le hgp_Xv_le) (canonicalValuationSubring (Kv D v)) (Vv D v)
       (Vv_comap D v) := hkK.2
   exact CoordChange.repCocycle_thetaClassPull_eq_one (norm_two_Kv hv) twelve_ne_zero_Kv
-    (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h N ⟨k, hk⟩ h'
+    (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h N ⟨k, hk⟩
+    h'
 
 /-- **The cyclotomic part of `EtThCor219` at the theta class, reduced** to the remaining
 hypotheses of MR15's `cyclotomicRigidity_env` (`FISlim`, `G_{K_v}` center-free, surjectivity,
