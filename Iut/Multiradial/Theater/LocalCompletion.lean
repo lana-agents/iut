@@ -67,7 +67,7 @@ instance isAlgebraic_qbar : Algebra.IsAlgebraic ℚ (qbar p) :=
 instance isAlgClosure_qbar : IsAlgClosure ℚ (qbar p) :=
   algebraicClosure.isAlgClosure (F := ℚ) (E := PadicAlgCl p)
 
-instance isGalois_qbar : IsGalois ℚ (qbar p) where
+instance isGalois_rat_qbarPadic : IsGalois ℚ (qbar p) where
   to_isSeparable := Algebra.IsAlgebraic.isSeparable_of_perfectField
   to_normal := IsAlgClosure.normal ℚ (qbar p)
 
