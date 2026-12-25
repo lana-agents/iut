@@ -190,8 +190,9 @@ is expected true, by an argument not formalised:
 `tempPiXEquiv` (tfg has no such lemma), so that `χ = χ_T ∘ ι`; (b) `Π^tp_Y ∩ Ker ε ⊆ Π^tp_{L 0}`:
 `L 0` lies in the field of the `[2]`-covering `Ẍ` (`thetaSys_L0`), `√(x − e) ∈ K(E[2])`
 (duplication formula; `x − e` is a square in `K(E[2])`), so `ε` factors through `Gal(Ẍ/X)`, and
-on `Π^tp_Y` the kernel of `ε` is `Π^tp_Y ∩ Π^tp_Ẍ` (the image of `Π^tp_Y` in `E[2]` is `μ_2 = ⟨−1⟩`, and the
-Weil pairing of the `2`-torsion point `q^{1/2}` of `ε` with `−1` is nontrivial).
+on `Π^tp_Y` the kernel of `ε` is `Π^tp_Y ∩ Π^tp_Ẍ` (the image of `Π^tp_Y` in `E[2]` is
+`μ_2 = ⟨−1⟩`, and the Weil pairing of the `2`-torsion point `q^{1/2}` of `ε` with `−1` is
+nontrivial).
 **Not proved** (flagged; not a published theorem: an inclusion between two constructions of the
 same kind of subgroup; possibly false as formalised if (a) or (b) fails for the Lean objects). -/
 def ThetaYddCompat (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) : Prop :=
