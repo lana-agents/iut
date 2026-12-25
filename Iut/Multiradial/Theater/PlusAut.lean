@@ -355,7 +355,7 @@ theorem Sep.comap_of_surjective (h : Sep cusp dec) (hf : Function.Surjective f) 
 
 omit [AddCommGroup Q] in
 /-- **`Sep` pulls back along a homomorphism with dense image**, if every decomposition group is
-the closure of its intersection with the image (`hdense`) and is closed. This is the form used at
+the closure of its intersection with the image (`hdense`). This is the form used at
 `V^bad` (tempered `Π_v → π₁(X̲_v)`); **the hypothesis `hdense` is not proved there.** -/
 theorem Sep.comap_of_dense [TopologicalSpace P] [IsTopologicalGroup P] (h : Sep cusp dec)
     (hdense : ∀ p, closure ((dec p).comap f |>.map f : Set P) = dec p) :

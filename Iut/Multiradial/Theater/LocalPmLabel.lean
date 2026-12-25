@@ -48,8 +48,8 @@ At `Π_v`, for `v ∈ V^non` (`hcard` for `X̲_v` is `card_torsion_Xv`, `PrimeSt
   translations (`PlusAut.autPlus`; a subgroup, no hypothesis needed). **`conj_mem_autPlusV`**:
   inner automorphisms are positive (`DecConj` pulled back along `piToXvEt`, valid at all `v`).
 * `sepV_of_good`: `Sep` at `v ∈ V^good` (pull-back along a surjection), hence **`signV`**:
-  `Aut_±(Π_v) →* {±1}` with kernel `Aut_+(Π_v)` (`ker_signV`), given in addition
-  `∃ z ∈ Q, 2 z ≠ 0`.
+  `Aut_±(Π_v) →* {±1}` with kernel `Aut_+(Π_v)` (`ker_signV`); the input `∃ z ∈ Q, 2 z ≠ 0` of
+  `PlusAut.sign` is proved (`exists_two_smul_ne_zero_Xv`: `|Q| = ℓ` is odd).
 * `sepV_of_dense`: `Sep` at `v ∈ V^bad` **under the hypothesis** that every cuspidal decomposition
   group of `π₁(X̲_v)` is the closure of its intersection with the image of the tempered group. This
   hypothesis is **not proved** (it is a statement about tempered fundamental groups; in the
@@ -69,6 +69,9 @@ At `Π_v`, for `v ∈ V^non` (`hcard` for `X̲_v` is `card_torsion_Xv`, `PrimeSt
   are preimages of the profinite ones, not the tempered decomposition groups.
 * The model `X̲_v` has automorphisms translating the cusps, so `Aut_+` here is the group of
   automorphisms acting by translations, not by the identity (see `Theater/PlusAut.lean`).
+* This also concerns `V^good`: there IUT's `Π_v` is `π₁(X→_v)` of the cover `X→_v` of `X̲_v`,
+  whereas the repository's `Π_v` is `π₁(X̲_v)` (`PrimeStrip/Local.lean`; debt H7 of `MR22-plan.md`,
+  as in `Theater/LocalToGlobal.lean`). The translations of the labels come from this deviation.
 -/
 
 noncomputable section
@@ -117,6 +120,25 @@ theorem cuspQ_surjective (hℓ : X.level ≠ 0) : Function.Surjective (cuspQ (X 
     (AddSubgroup.torsionBy.nsmul_iff (A := X.E.toAffine.Point)).1 T.2
   obtain ⟨W, hW⟩ := exists_isCuspPlace hℓ hT
   exact ⟨⟨(W, T), hW⟩, rfl⟩
+
+omit [CharZero k] in
+open scoped Classical in
+/-- **`Q` has an element `z` with `2 z ≠ 0`**: `|Q| = ℓ` (`LabCuspModel.card_Q_eq`) is odd and
+`> 1`. -/
+theorem exists_two_smul_ne_zero (hM : X.M ≤ X.torsion) (hMc : Nat.card X.M = X.level)
+    (hcard : Nat.card X.torsion = X.level ^ 2) (hodd : Odd X.level) (h1 : 1 < X.level) :
+    ∃ z : X.Q, (2 : ℤ) • z ≠ 0 := by
+  have hc := LabCuspModel.card_Q_eq X hM hMc hcard (by omega)
+  haveI : Finite X.Q := Nat.finite_of_card_ne_zero (by omega)
+  haveI : Nontrivial X.Q := by rw [← Finite.one_lt_card_iff_nontrivial]; omega
+  obtain ⟨z, hz⟩ := exists_ne (0 : X.Q)
+  refine ⟨z, fun h => hz ?_⟩
+  have h2 : addOrderOf z ∣ 2 :=
+    addOrderOf_dvd_of_nsmul_eq_zero (by rw [two_nsmul]; rwa [two_zsmul] at h)
+  have hl : addOrderOf z ∣ X.level := hc ▸ addOrderOf_dvd_natCard z
+  have hg := Nat.dvd_gcd h2 hl
+  rw [Nat.coprime_two_left.2 hodd] at hg
+  exact AddMonoid.addOrderOf_eq_one_iff.1 (Nat.dvd_one.1 hg)
 
 variable [OddPrime X.level]
 
@@ -241,16 +263,23 @@ theorem sepV_of_dense (hdense : ∀ c, closure
     PlusAut.Sep cuspQ (decV D v) :=
   (sep_decEt (Xv_pm' D v) (card_torsion_Xv D v)).comap_of_dense _ hdense
 
+/-- **`Q_v` has an element `z` with `2 z ≠ 0`** (`|Q_v| = ℓ` is odd). -/
+theorem exists_two_smul_ne_zero_Xv : ∃ z : (Xv D v).Q, (2 : ℤ) • z ≠ 0 :=
+  exists_two_smul_ne_zero (M_le_torsion_Xv D v) (card_M_Xv D v) (card_torsion_Xv D v)
+    (by
+      rw [Xv_level]
+      exact D.prime.ℓ_prime.odd_of_ne_two (by have := D.prime.five_le; change D.prime.ℓ ≠ 2; omega))
+    (by rw [Xv_level]; have := D.prime.five_le; change 1 < D.prime.ℓ; omega)
+
 /-- **The sign `Aut_±(Π_v) →* {±1}`** (IUT I, Definition 6.1 (iii)), at every `v` where `Sep`
 holds (proved at `V^good`, `sepV_of_good`). -/
-def signV (hs : PlusAut.Sep cuspQ (decV D v)) (h2 : ∃ z : (Xv D v).Q, (2 : ℤ) • z ≠ 0) :
-    autPmV D v →* ℤˣ :=
-  PlusAut.sign hs (cuspQ_surjective ell_ne_zero) h2
+def signV (hs : PlusAut.Sep cuspQ (decV D v)) : autPmV D v →* ℤˣ :=
+  PlusAut.sign hs (cuspQ_surjective ell_ne_zero) (exists_two_smul_ne_zero_Xv D v)
 
 /-- **`Aut_+(Π_v)` is the kernel of the sign** (IUT I, Definition 6.1 (iii)). -/
-theorem ker_signV (hs : PlusAut.Sep cuspQ (decV D v)) (h2 : ∃ z : (Xv D v).Q, (2 : ℤ) • z ≠ 0) :
-    (signV D v hs h2).ker = (autPlusV D v).subgroupOf (autPmV D v) :=
-  PlusAut.ker_sign hs _ h2
+theorem ker_signV (hs : PlusAut.Sep cuspQ (decV D v)) :
+    (signV D v hs).ker = (autPlusV D v).subgroupOf (autPmV D v) :=
+  PlusAut.ker_sign hs _ _
 
 end Theta
 

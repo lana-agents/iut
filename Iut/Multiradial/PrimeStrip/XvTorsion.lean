@@ -50,6 +50,19 @@ lemma card_torsion_baseChange_of_isTypeOneEllTors {K L : Type u} [Field K] [Fiel
   rw [hlev]
   exact le_antisymm hup (by rw [pow_two]; exact hlo)
 
+open scoped Classical in
+/-- **Base change preserves `M ⊆ E[ℓ]`.** -/
+lemma M_le_torsion_baseChange {K L : Type u} [Field K] [Field L] (X : Orbicurve K) (f : K →+* L)
+    (hM : X.M ≤ X.torsion) : (X.baseChange f).M ≤ (X.baseChange f).torsion := by
+  rintro _ ⟨P, hP, rfl⟩
+  exact Orbicurve.pointMap_mem_torsion _ X (hM hP)
+
+open scoped Classical in
+/-- **Base change preserves `|M|`** (`pointMap` is injective). -/
+lemma card_M_baseChange {K L : Type u} [Field K] [Field L] (X : Orbicurve K) (f : K →+* L) :
+    Nat.card (X.baseChange f).M = Nat.card X.M :=
+  (Nat.card_congr (AddSubgroup.equivMapOfInjective _ _ (pointMap_injective _ _)).toEquiv).symm
+
 section Theta
 
 variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
@@ -60,6 +73,16 @@ lemma Xv_level : (Xv D v).level = D.ℓ := D.orb.XKu_type.2.1
 /-- **`|E(K_v)[ℓ]| = ℓ²`**: the `ℓ`-torsion of the local model `X̲_v` is `K_v`-rational. -/
 lemma card_torsion_Xv : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2 :=
   card_torsion_baseChange_of_isTypeOneEllTors D.orb.XKu _ D.orb.XKu_type
+
+open scoped Classical in
+/-- **`M_v ⊆ E(K_v)[ℓ]`** for the local model `X̲_v`. -/
+lemma M_le_torsion_Xv : (Xv D v).M ≤ (Xv D v).torsion :=
+  M_le_torsion_baseChange D.orb.XKu _ D.orb.XKu_type.2.2.2.1
+
+open scoped Classical in
+/-- **`|M_v| = ℓ`** for the local model `X̲_v`. -/
+lemma card_M_Xv : Nat.card (Xv D v).M = (Xv D v).level :=
+  (card_M_baseChange D.orb.XKu _).trans (D.orb.XKu_type.2.2.2.2.1.trans (Xv_level D v).symm)
 
 end Theta
 
