@@ -83,7 +83,12 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer
   isomorphisms, MR27) and Theorem 3.11 (iii) (b), (c). Their intended Lean form is in
-  `Plans/MR30Phase1.md` §1.
+  `Plans/MR30Phase1.md` §1. The parts of (ii) that are proved for the
+  lattice built from `D` (WP-K, WP-ii) are downstream of this file, in `Kummer/Lattice.lean` and
+  `Kummer/Thm311ii.lean`. They cover: (a) tensor packets inside the integral structures, (Ind3)
+  `⊆` at `V^non`, and log-volumes (Prop. 3.9 (ii)); (b) only the log-links on torsion units; (c)
+  non-interference (Prop. 3.10 (ii)). The splitting monoids of (b) and the Frobenioids of (c) are
+  not constructed.
 
 ## Named hypotheses (Phase I)
 
