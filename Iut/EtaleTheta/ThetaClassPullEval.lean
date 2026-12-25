@@ -400,9 +400,13 @@ lemma galoisToTempered_mem_piYddPre (τ : decompositionGroup (galoisData E ℓ M
     galoisToTempered O _ _ hV τ ∈ piYddPre h2 h12 hs hO hgp hC hV := by
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO
-  change iota hgp hC O hV (galoisToTempered O _ _ hV τ) ∈ _
+  change iota hgp hC O hV (galoisToTempered O _ _ hV τ) ∈
+    piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
+      (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO)
   rw [iota_galoisToTempered]
-  exact galoisToTempered_mem_piYddotX _ _ _ _ _ hτ0
+  exact galoisToTempered_mem_piYddotX (valX hC (V := V))
+    (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) (tateDataX O hO hs h12)
+    (thetaSysL_open h2 h12 hs O hO) (conjIota hgp hC τ) hτ0
 
 set_option maxHeartbeats 2000000 in
 -- as for `thetaClassPull_evalPoint`
