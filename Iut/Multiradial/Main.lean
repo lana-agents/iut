@@ -66,9 +66,14 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   * the Kummer theory between the Frobenius-like `F`-prime-strips and the étale-like
     `D`-prime-strips (IUT I, Corollary 5.3 (ii) over all of `V`), conditional on the named
     hypothesis `Phase1StripHyp` (`kummer_isoClassToD_bijective`).
+* **Theorem 3.11 (iii), in part** (WP-iii, `Kummer/ThetaLink.lean`, downstream of this file):
+  (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips (`kumConj_image`; both sides are full
+  poly-isomorphisms), the `F^{⊢×μ}`-level of Theorem 1.5 (iii) (`fmuInduced_not_full`,
+  `fmuInduced_subset_kumConj`), and the `F_mod`-insulation used in (d) (`fmod_unit_insulated`).
+  (b), (c) and the rest of (d) are not stated: they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer
-  isomorphisms, MR27) and Theorem 3.11 (iii) (it needs the Θ×μ_LGP-links, MR25, MR29). Their
-  intended Lean form is in `Plans/MR30Phase1.md` §1.
+  isomorphisms, MR27) and Theorem 3.11 (iii) (b), (c). Their intended Lean form is in
+  `Plans/MR30Phase1.md` §1.
 
 ## Named hypotheses (Phase I)
 

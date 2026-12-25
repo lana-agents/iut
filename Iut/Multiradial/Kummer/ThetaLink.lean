@@ -389,6 +389,23 @@ theorem fmuInduced_subset_kumConj (a : ℤ × ℤ) (c : TriIso D) :
   change CatIsom.mk (OrbitObj.equivOfIso (dLink L v)) = c v
   rw [hG, hσ v]
 
+/-- **IUT III, Theorem 3.11 (iii)(a), in part** (`V^non`-level of the `F^{⊢×μ}`-prime-strips),
+for the horizontal arrow `a → (a.1 + 1, a.2)`. There are three conjuncts:
+
+* relative to the Kummer isomorphisms `kumTri`, the unit portions of the elements of the arrow are
+  exactly the full poly-isomorphism of `F⊢×μ_△(D⊢_△)` (`kumConj_image`; **both sides are full**);
+* every member of the poly-isomorphism `fmuInduced c` induced by an isomorphism `c` of `D⊢_△` is
+  realised by an element of the arrow lying over `c` (`fmuInduced_subset_kumConj`);
+* these induced poly-isomorphisms are not full (`fmuInduced_not_full`, IUT III, Thm. 1.5 (iii)).
+
+Not covered: `V^arc`, the `×μ`-Kummer structures, and the `F^{⊩▶×μ}`-strips of a Hodge theater
+(WP-T's strips are built from `D`). -/
+theorem thm311_iii_a (a : ℤ × ℤ) :
+    kumConj '' horiz D a = Set.univ ∧
+      (∀ c : TriIso D, fmuInduced c ⊆ {φ | ∃ L ∈ horiz D a, horizVdash L = c ∧ kumConj L = φ}) ∧
+      ∃ φ : ∀ v, (fmuTri D v).Iso (fmuTri D v), ∀ c : TriIso D, φ ∉ fmuInduced c :=
+  ⟨kumConj_image a, fmuInduced_subset_kumConj a, fmuInduced_not_full⟩
+
 /-! ### `F_mod` and the unit portions (IUT III, Thm. 3.11 (iii)(d), Rem. 2.3.2) -/
 
 /-- **Insulation of `F_mod` from the unit portions** (IUT III, Rem. 2.3.2, cited in Thm. 3.11
