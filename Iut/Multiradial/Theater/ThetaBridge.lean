@@ -47,8 +47,9 @@ of `D`. Therefore the
 sections). **Nothing here is about the genuine evaluation sections**; the `V^good` statements do
 not depend on `sec`. WP-B2c (`MonoTheta/EvalSectionV.lean`) constructs sections `evalSecV` of
 `Π_v ↠ Gal(k̄/K_v)` (`k̄ ⊆ Ω_v`) from `K_v`-rational points of `X̲_v`; they are not used here
-because `sec` is indexed by `G_v = Gal(Q̄_p/K_v)` and no identification of the two compatible with
-`piToG` is formalised, and because the rational points are not shown to lie over the evaluation points.
+because `sec` is indexed by `G_v = Gal(Q̄_p/K_v)` and no identification of the two compatible
+with `piToG` is formalised, and because the rational points are not shown to lie over the
+evaluation points.
 
 ## What is by construction
 
