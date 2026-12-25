@@ -61,7 +61,7 @@ milestone MR30 (`Plans/MultiradialTarget.md`).
   `R` when `S ⊆ R` (`UpperSemi`); a vertical family of regions is upper semi-compatible when every
   member is (`UpperSemiCompatible`). Modulo (Ind3), a region `R` stands for all its subregions
   (`ind3Possible R = Set.Iic R`), whose union is `R` again (`sUnion_ind3Possible`). The *possible
-  images* of an output are the union over the (Ind1)×(Ind2)-orbit (`MRRep.possibleRegion`), and
+  images* of an output are the union over the (Ind1)×(Ind2)-class (`MRRep.possibleRegion`), and
   every region obtained modulo (Ind3) from a representative lies in it
   (`MRRep.subset_possibleRegion`); these are the "possible images" of IUT III, Corollary 3.12,
   Steps (iv), (x).

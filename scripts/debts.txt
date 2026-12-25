@@ -12,9 +12,19 @@
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
 # (no consumer yet), so it has no line either.
+# WP-H2e (2026-12-25, PR #75, Theater/{PlusAut,LocalPmLabel,ThetaPmBridge,ThetaBridge}.lean): no named
+# debt added. Two unproved inputs are explicit arguments, not debts (no consumer reaches Main): the
+# density hypothesis `hdense` of `sepV_of_dense` (Sep at V^bad; expected true from the comparison of
+# tempered and profinite cuspidal decomposition groups, source not checked) and the section family
+# `sec : SectionFamily D` (the genuine evaluation sections at V^bad are not constructed).
 # WP-C3 (PR #59) adds hDGC +22, hEl +21 on top of main's 404 / 99 (see the WP-C3 note below).
-hDGC	426	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	120	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+# WP-C5 (2026-12-25, PR #79, Global/CycloRigidStar.lean): hDGC +14, hEl +14 (426 -> 440, 120 -> 134),
+# pass-through only: the Phase I instances compatibleLegsStar_phase1, compatibleLegsAllStar_phase1,
+# kumFmodStar_legMap_phase1 at pr = prStar (WP-C3) plus two docstring mentions. The new results
+# (the derived coefficient leg, rigidity with w(f) >= 1, restriction to an open subgroup) use no named
+# hypothesis. No new debt.
+hDGC	440	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	134	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -32,9 +42,12 @@ PreservesFrobeniusStructure	22	MR16+MR13	FrdI Thm 3.4 (Frobenius structure)
 Cor53iv	18	MR18/MR21	IUT I Cor 5.3 (iv) at V^bad (a statement of IUT I, not a published input). WP-H2d (PR #69): the genuine slot tempSlotV now uses the faithful model tempFrobVF; Cor53iv for it is reduced (cor53iv_tempSlotV_of_kummer) to CuspDivFixed, KummerGeomV, ConstNoDivV, TempAutLift (not proved; CuspDivFixed is IUT-internal, not analysed and POSSIBLY FALSE for tempFrobVF, in which case the reductions are vacuous for tempSlotV). For the OLD slot tempSlotDeck (model tempFrobV) it is FALSE AS FORMALISED if the centre of Pi_v is trivial at one v in V^bad (not_cor53iv_tempSlotDeck_of_center, PrimeStrip/TempDeckAut.lean, PR #67)
 TempAutLift	17	MR21	lifting of Aut(Pi_v) to F_v (IUT I Cor 5.3 (iv) proof, l.8848-8852: [AbsTopIII] Thm 1.9 + construction of F_v; not a published statement for the models tempFrobV / tempFrobVF; neither proved nor refuted)
 KummerLift	19	MR21	[AbsTopIII] Prop 3.2 (iv)
-DeltaCharacteristic	47	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+# WP-H2f (PR #76): DeltaCharacteristic 47 -> 50, same pass-through as PivCountable (Theater/NFBridgePsi.lean).
+DeltaCharacteristic	50	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
-PivCountable	64	MR18	countability in [SemiAnbd] Prop 3.2
+# WP-H2f (PR #76): PivCountable 64 -> 67, pass-through of Cor 5.3 (ii) (FStripNon.isoClassToD_bijective) in
+# HT.exists_psiNF_of_toD, HT.psiNF_toD_bijOn (Theater/NFBridgePsi.lean) and its docstring.
+PivCountable	67	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -409,3 +422,5 @@ CuspDivFixed	13	WP-H2d+	divisor part of IUT I Cor 5.3 (iv) for the model tempFro
 KummerGeomV	9	WP-H2d+	geometric Kummer values at Pi_v (every root of unity of M_v is tau(y)/y with tau trivial on the constants of the level of y); classical Kummer theory of curves + density of Pi^tp in pi_1^et; NO published statement in this form; expected true; not proved
 ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a level of M_v (bigcap_N (L^x)^N = 1 for p-adic L, plus open images of open subgroups of Pi_v in G_{K_v}, cf. PiToGQuotient); NO published statement in this form; expected true; not proved
 # Cor53iv 17 -> 18, TempAutLift 15 -> 17: cor53iv_tempSlotV_of_kummer, HT docstrings, FaithfulTempFrob docstring (pass-through).
+# WP-H2f (2026-12-25, PR #76): DecompEmbExists (equivariant embeddings Fbar -> Qbar_p for the
+# decomposition maps) is PROVED with no named hypothesis (decompEmbExists, Theater/DecompEmb.lean); no line.

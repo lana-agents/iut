@@ -86,11 +86,16 @@ categories that induce an isomorphism of the associated `D`-bridges.
 
 ## Not done here (WP-H2b, `Plans/MR30Phase1.md` §4)
 
-* The lift `ψ^NF : †F_J → †F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)): its target is
-  defined through the localisations `†F^⊚|δ` (Example 5.4 (iv)), which are not formalised.
+* The lift `ψ^NF : †F_J → †F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)) is not a field of
+  `HT`. WP-H2f defines it from the data of an `HT` (`HT.psiNF`, `Theater/NFBridgePsi.lean`) at
+  `V^non`, with target the localisations `F^⊚|δ` (`Theater/FCircLoc.lean`; they need an
+  equivariant embedding `ι ∈ LocEmb D v`; one exists, `decompEmbExists`).
+  Not done: `V^arc`, nonemptiness of `ψ^NF`, compatibility of `HT.Iso` with `ψ^NF`.
 * The `Θ`-bridge `†F_J → †HT^Θ` and the `Θ^±`-bridge `†F_T → †F_≻` (Definitions 5.5 (ii),
   6.11 (i)), and the gluings of Corollaries 5.6 (iii), 6.12 (ii) and Proposition 6.7: they need the
-  corresponding `D`-bridges, which `DHT` does not have yet (WP-H1 remainder). So `theta` and the
+  corresponding `D`-bridges. WP-H2e built them separately (`Theater/ThetaPmBridge.lean`,
+  `Theater/ThetaBridge.lean`; the `D-Θ`-bridge only at `V^good`, the evaluation sections at
+  `V^bad` are not constructed); they are not yet fields of `DHT`/`HT`. So `theta` and the
   capsules of an `HT` are not yet linked, and `HT.isoToD_bijective` is a product statement.
 * Corollary 5.3 (iv) for `tempFrobVF`: the divisor part `CuspDivFixed`, the Kummer inputs
   `KummerGeomV`, `ConstNoDivV`, and the surjectivity input `TempAutLift` are not proved.

@@ -113,7 +113,8 @@ procession `P` (`Raw.shellsRun`, `Raw.volRun`, `Raw.gaussRun`, `Raw.modRun`), na
 Naturality of the components: (a) the images of the whole log-shells under bijections; (a')
 WP-A3's `packetVol_map` (a proved invariance of the log-volume); (b) the generator is fixed by
 `Aut(G_v)` and reads the same through every identification (`[Mzk2]` Prop. 3.2, proved); (c)
-**holds by construction** (the same datum for every input). -/
+**holds by construction** (the same datum for every input). (a) is also by construction: its
+datum is the whole log-shell, so naturality only uses that bijections preserve `Set.univ`. -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P), fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
@@ -132,8 +133,8 @@ def reg (P : Input D) : (raw D).F.obj P → Set ((LogShell.capsuleShells D).obj 
   fun x => x.1
 
 /-- **The possible images of the region of (a)** are the whole log-shells. **Holds by
-construction**: the datum of (a) is the whole log-shell, and both indeterminacies act on it by
-bijections. -/
+construction**: the datum of (a) is `Set.univ` (the whole log-shell), and both indeterminacies
+act on it by bijections, so the possible images are `Set.univ` again. -/
 theorem possibleRegion_alg (P : Input D) :
     MRRep.possibleRegion (reg D P) (alg D P) = Set.univ :=
   Set.eq_univ_of_univ_subset
@@ -147,7 +148,13 @@ the étale-picture poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` ca
 `alg (Prc(n',∘D⊢_T))`. **Formal given `run`** (the paper: "follow immediately from the
 definitions"): this is `thm311iShape_of_isFunctorial` applied to the naturality of `run`. The
 content is in the construction and naturality of `run`; what the raw output does and does not
-contain is listed in `raw` and `Multiradial/Raw.lean`. -/
+contain is listed in `raw` and `Multiradial/Raw.lean`.
+
+**Not stated (not formalized):** the last clause of IUT III Thm 3.11 (i): the induced
+poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` are "moreover
+compatible with the poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the bi-coricity
+poly-isomorphisms of Theorem 1.5 (iii) [cf. also [IUTchII], Corollaries 4.10 (iv); 4.11 (i)]".
+It needs the log-theta-lattice (WP-Λ). -/
 theorem thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) :=
   thm311iShape_of_isFunctorial (IsFunctorialAlg.of_section (run D)) _ _
 

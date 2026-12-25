@@ -1937,3 +1937,9 @@ Iut.Multiradial.Theater.FCircCat.iso_model	def
 Iut.Multiradial.Theater.FStarCat.iso_model	def
 Iut.Multiradial.Theater.NFArrow.isArrow	def
 Iut.Multiradial.Theater.NFGlobal.Iso.compat	def
+Iut.Multiradial.Theater.DPmBridge.isPm	def
+Iut.Multiradial.Theater.DPmBridge.Iso.compat	def
+Iut.Multiradial.Theater.DPmEllHT.isHT	def
+Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Pm	def
+Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Ell	def
+Iut.Multiradial.Theater.DThetaBridge.isTheta	def

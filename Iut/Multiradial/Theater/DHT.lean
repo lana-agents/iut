@@ -59,8 +59,10 @@ genuine poly-morphisms of Galois categories (`GalMor`, IUT I, §0) between the c
 
 **Not done here (remaining for WP-H1/H2).** Only the constituents at `V^non` carry bridges (the
 model `φ^NF_v`, `φ^Θell_v` exist only at `V^non`, `Capsule.lean`); the `D-Θ^±`-bridge
-`†D_T → †D_≻` (`+`-full poly-isomorphisms) and the object-level gluing of `†D_J` with `†D_T`
-(Proposition 6.7) are recorded only in the label layer; the conditions `isNF`, `isEll` refer to one
+`†D_T → †D_≻` (`+`-full poly-isomorphisms) is in `Theater/ThetaPmBridge.lean` (WP-H2e, separate
+structures `DPmBridge`, `DPmEllHT`; not a field of `DHT`), the `D-Θ`-bridge of Proposition 6.7 in
+`Theater/ThetaBridge.lean` (proved at `V^good` only); the object-level gluing of `†D_J` with `†D_T`
+is recorded only in the label layer; the conditions `isNF`, `isEll` refer to one
 chart of `T`; their independence of the chart (the automorphism of `D^⊚±` acting by `-1` on the
 cusps, `psiXK_map_autPm`) and the computation of the automorphism group of a theater (IUT I,
 Proposition 6.6 (iii), Remark 6.12.2) are not proved at object level.
