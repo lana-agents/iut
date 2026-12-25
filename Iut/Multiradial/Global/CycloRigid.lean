@@ -57,6 +57,11 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
    * at level `nd` this gives `λ_{nd} ≡ w(g) (mod n)`, hence `χ(z) = z^{w(g)}` for all `z`.
      Bijectivity of `χ` and `w(g) ≥ 0` force `w(g) = 1`, using a primitive `N`-th root of unity
      for some `N ≥ 2`. This is the step "`Ẑ^× ∩ Q_{>0} = {1}`".
+   **Variant with `w(f) ≥ 1` (`eq_of_map_kummerQ_mem_of_pos`, WP-C5).** The same computation
+   gives `n ∣ λ_{nd} w(f) − w(g)` for all `n`, i.e. "`λ · w(f) = w(g)` in `Ẑ`". At `n = w(f)` this
+   gives `w(f) ∣ w(g)`, and at the levels `n w(f) d` it gives `χ(z) = z^k` with `k = w(g)/w(f) ≥ 0`
+   ("`λ ∈ Q_{≥0} ∩ Ẑ^×`"). Bijectivity forces `k = 1` (`eq_one_of_proj_map_eq_zpow`), so `χ = id`
+   and `w(g) = w(f)`. `eq_of_map_kummerQ_mem` is the case `w(f) = 1`.
 2. **Uniqueness of the isomorphism of cyclotomes (`rigidIso_unique`).** For *any* topological
    `Q`-module `Λ` (e.g. a group-theoretic cyclotome `μ^Θ_Ẑ`) and any subset `S ⊆ H¹(Q, Λ)` (e.g. the
    group-theoretically reconstructed Kummer classes), there is at most one `Q`-equivariant
@@ -81,8 +86,10 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
 * `Leg τ`, `legMap`, `IsKummerCompatible`, `compatibleLegs`: the group `Q`, the action of `Q` on
   `Ẑ(1)` through `pr`, the Kummer map `κ` (through `pr`) and the valuation `w`. Nothing else.
 * All theorems use only the hypotheses stated: characteristic `0`, `Ω` algebraically closed, `pr`
-  continuous with **open image**, `w` with an element of valuation `1`. **No named Phase I
-  hypothesis and no new debt.**
+  continuous with **open image**, `w` with an element of valuation `1` (or `≥ 1` for the
+  variants). **No named Phase I hypothesis and no new debt.**
+* `zHatOneTransfer`, `transferAut`: only the two fields `K`, `L` (characteristic `0`) and `Ω`;
+  reindexing, by definition. `resQ`: `pr` and the subgroup `H`.
 
 **What holds by definition and what is proved** (honesty requirement (2)).
 * *By definition:* `legMap τ ψ` is `ContH1.map` along `(τ⁻¹, ψ)`. That `smulLeg γ` is a leg over
@@ -98,11 +105,20 @@ is also a homomorphism `w : K^× → ℤ` (a discrete valuation) with an element
 open subgroups `H`, and compatibility at all `O^▷_p`. Here only `H¹(Q, −)` of the group itself is
 used, and only one prime (one valuation `w`). Using one prime is a weaker hypothesis. Using
 `H¹(Q, −)` instead of the limit is a *stronger* hypothesis (a statement about the single group
-`Q`). The limit form *with the Kummer subset `κ(O^▷_K)`* (classes of elements of `K`, restricted
-to an open `H`) follows by applying the theorem to an open subgroup `H` of `Q` (the image of `H`
-under `pr` is still open). The paper's subset consists of the Kummer classes of `F̄^×`, i.e. of
-elements of finite extensions `L` of `K`. That form is **not** covered: over `L`, `f` need not
-have valuation `1`, so it would need the variant with `w(f) ≥ 1`, which is not proved here.
+`Q`). Two pieces of the limit form are proved (WP-C5):
+* *with the Kummer subset `κ(O^▷_K)` restricted to an open `H`* (`eq_of_map_resQ_kummerQ`;
+  `resQ_kummerQ`: the Kummer map of `H` is the restriction of that of `Q`), for any subgroup `H`
+  whose image under `pr` is open. A specialisation of `eq_of_map_kummerQ_mem_of_pos`;
+* *with the Kummer classes of a field `L`* (the paper's subset consists of the classes of `F̄^×`,
+  i.e. of elements of the fixed fields `L` of open subgroups): `eq_of_map_kummerQ_ext`. A group `H`
+  acts on `Ω` over `L` (`prL : H → Gal(Ω/L)`, continuous, open image) and on `Ẑ(1)` through
+  `ι : H → Q`. `χ` is read on `Ẑ(1)_L` by the canonical identification `zHatOneTransfer`
+  (`Ẑ(1)_K = Ẑ(1)_L = lim_n μ_n(Ω)`, characteristic `0`, by definition). `w : L^× → ℤ` is
+  arbitrary with `w(f) ≥ 1` (over `L`, an element of `K` need not have valuation `1`). **Not
+  done:** the instance `L = ` fixed field of `pr(H)` for an open `H ≤ Q`, which needs
+  `pr|_H : H → Gal(Ω/L)` continuous with open image (`IntermediateField.fixingSubgroupEquiv` as
+  a homeomorphism for the Krull topologies; not in Mathlib). So the statement for the paper's
+  direct limit is not formalised as one theorem.
 
 **What is not done** (no claim is made for these).
 * **The cyclotome is not reconstructed group-theoretically from `Π = π₁(C̲_K)`.** The coefficients
@@ -118,8 +134,10 @@ have valuation `1`, so it would need the variant with `w(f) ≥ 1`, which is not
   (no consumer yet), so no §3.1 row is added.
 * **The Kummer subset is the model's.** `κ(O^▷)` is the image of `kummerZHat` inflated along `pr`.
   Its group-theoretic characterisation ([AbsTopIII] Thm 1.9 (d), (e)) is not formalised.
-* **The Phase I instance at `Q = Aut(π₁(C̲_K))`, `pr = prStar`** (WP-C3, PR #59, not yet merged
-  when this file was written) is not in this file; see `Plans/MR30Phase1.md`, WP-C4.
+* **The Phase I instance at `Q = Aut(π₁(C̲_K))`, `pr = prStar`** (WP-C3, PR #59) is in
+  `Global/CycloRigidStar.lean` (WP-C5): over `conj σ_a` the Kummer-compatible legs are exactly
+  `{σ_a·}` (`compatibleLegsStar`, `compatibleLegsAllStar`), and `kumFmodStar_transport` is restated
+  with the derived leg (`kumFmodStar_legMap`).
 -/
 
 noncomputable section
