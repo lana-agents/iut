@@ -50,8 +50,8 @@ not depend on `sec`.
 
 * `DThetaBridge.ofThetaData` (model) and `toTheta`'s `isTheta` hold by construction.
 * Not proved: that `toTheta` is well defined up to a unique isomorphism, its functoriality
-  (Proposition 6.7 "functorial algorithm"), and the gluing of the `D-Θ`-bridge with the `D-NF`-bridge
-  of a `DHT` (Corollaries 5.6 (iii), 6.12 (ii); the capsule `†D_J` of `DHT` is still independent
+  (Proposition 6.7 "functorial algorithm"), and the gluing of the `D-Θ`-bridge with the
+  `D-NF`-bridge of a `DHT` (Corollaries 5.6 (iii), 6.12 (ii); the capsule `†D_J` of `DHT` is still independent
   of `†D_T`). The identification of `†D_≻` with `†D_0` via `†φ^Θ±_0` (Proposition 6.7) is not
   made: `†D_>` is `†D_≻`.
 -/

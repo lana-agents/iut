@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.Theater.CuspSep
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.PlusAut
+import Iut.Multiradial.PrimeStrip.XvTorsion
 
 /-!
 # `±`-labels of the local cusps of `Π_v` and `Aut_+(D_v)` (MR30 Phase I, WP-H2e)
@@ -40,7 +41,7 @@ For `X` as above with `ℓ` an odd prime and `|E(k)[ℓ]| = ℓ²` (`hcard`):
   the same label; from `CuspPlace.cusp_eq_of_cuspDecomp_le`, `Theater/CuspSep.lean`);
 * `cuspQ_surjective`: every label is the label of a place (`exists_isCuspPlace`).
 
-At `Π_v`, for `v ∈ V^non` with `hcard` for `X̲_v`:
+At `Π_v`, for `v ∈ V^non` (`hcard` for `X̲_v` is `card_torsion_Xv`, `PrimeStrip/XvTorsion.lean`):
 
 * **`autPlusV D v`** `= Aut_+(Π_v)`: the automorphisms of `Π_v` acting on the labels by
   translations (`PlusAut.autPlus`; a subgroup, no hypothesis needed). **`conj_mem_autPlusV`**:
@@ -202,31 +203,32 @@ def autPmV : Subgroup (MulAut (Piv D v).carrier) := PlusAut.autPm cuspQ (decV D 
 
 lemma autPlusV_le_autPmV : autPlusV D v ≤ autPmV D v := PlusAut.autPlus_le_autPm _ _
 
-variable [OddPrime (Xv D v).level]
+/-- The level of `X̲_v` is the odd prime `ℓ` of `D`. -/
+instance oddPrime_Xv_level : OddPrime (Xv D v).level := by
+  rw [Xv_level]
+  exact ⟨D.prime.ℓ_prime, by have := D.prime.five_le; change 2 < D.prime.ℓ; omega⟩
 
 /-- Conjugates of the decomposition groups of `Π_v` are decomposition groups over the same label
 (all `v ∈ V^non`). -/
-theorem decConj_decV (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2) :
-    PlusAut.DecConj cuspQ (decV D v) :=
-  (decConj_cuspDecomp (Xv_pm D v) hcard).comap (pivToPi1Of D v)
+theorem decConj_decV : PlusAut.DecConj cuspQ (decV D v) :=
+  (decConj_cuspDecomp (Xv_pm D v) (card_torsion_Xv D v)).comap (pivToPi1Of D v)
 
 /-- **Inner automorphisms of `Π_v` are positive** (all `v ∈ V^non`). -/
-theorem conj_mem_autPlusV (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2)
-    (g : (Piv D v).carrier) : MulAut.conj g ∈ autPlusV D v :=
-  PlusAut.conj_mem_autPlus (decConj_decV D v hcard) g
+theorem conj_mem_autPlusV (g : (Piv D v).carrier) : MulAut.conj g ∈ autPlusV D v :=
+  PlusAut.conj_mem_autPlus (decConj_decV D v) g
 
 /-- **[AbsTopI] Lemma 4.5 (v) at `Π_v`, `v ∈ V^good`.** -/
-theorem sepV_of_good (hv : v ∉ D.VBad) (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2) :
-    PlusAut.Sep cuspQ (decV D v) :=
-  (sep_cuspDecomp (Xv_pm D v) hcard).comap_of_surjective _ (pivToPi1Of_surjective_of_good D v hv)
+theorem sepV_of_good (hv : v ∉ D.VBad) : PlusAut.Sep cuspQ (decV D v) :=
+  (sep_cuspDecomp (Xv_pm D v) (card_torsion_Xv D v)).comap_of_surjective _
+    (pivToPi1Of_surjective_of_good D v hv)
 
 /-- **Separation at `Π_v`, `v ∈ V^bad`, under the density hypothesis `hdense`** (not proved; see
 the module docstring). -/
-theorem sepV_of_dense (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2)
-    (hdense : ∀ c, closure (((cuspDecomp (Xv D v) c).comap (pivToPi1Of D v)).map (pivToPi1Of D v) :
-      Set (pi1Of (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm)) = cuspDecomp (Xv D v) c) :
+theorem sepV_of_dense (hdense : ∀ c, closure
+      (((cuspDecomp (Xv D v) c).comap (pivToPi1Of D v)).map (pivToPi1Of D v) :
+        Set (pi1Of (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm)) = cuspDecomp (Xv D v) c) :
     PlusAut.Sep cuspQ (decV D v) :=
-  (sep_cuspDecomp (Xv_pm D v) hcard).comap_of_dense _ hdense
+  (sep_cuspDecomp (Xv_pm D v) (card_torsion_Xv D v)).comap_of_dense _ hdense
 
 /-- **The sign `Aut_±(Π_v) →* {±1}`** (IUT I, Definition 6.1 (iii)), at every `v` where `Sep`
 holds (proved at `V^good`, `sepV_of_good`). -/
