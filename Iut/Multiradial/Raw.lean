@@ -23,7 +23,8 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   (`V^arc`, the closed `π`-disc of `TM^⊢`) (`LogShell.capsuleShells`). The datum is the whole set,
   i.e. the log-shells themselves (`Set.univ`). The (Ind2)-group `Ind2At P` (independent copies of
   `Ism(P_{j,t,v})` and `ℤ/2`, one for each factor) acts by images (`capsuleShells_map_smul`).
-  The datum is fixed by it, as in the paper (`Ism` preserves the log-shell). **Not** the
+  The datum is fixed by it, as in the paper (`Ism` preserves the log-shell); in Lean this holds
+  by construction (the datum is the whole set). **Not** the
   `ℚ`-spans `I^ℚ` with `𝓘 ⊆ I^ℚ`: the factors are the log-shells only.
 * **(a), log-volumes** (`volF`, datum `volRun`): the function `(j, p, c, S) ↦ packetVol P j p c S`,
   the log-volume (IUT III, Proposition 3.9 (i)) of a region `S` of the tensor packet
@@ -147,7 +148,8 @@ def shellsF : Input D ⥤ Type := setF (capsuleShells D)
 themselves, IUT III, Proposition 3.2 (ii) at the level of the factors). -/
 def shellsRun (P : Input D) : (shellsF D).obj P := Set.univ
 
-/-- The datum is natural (images of the whole set under bijections). -/
+/-- The datum is natural. **Holds by construction**: the image of the whole set under a
+bijection is the whole set. -/
 theorem shellsF_map_run {P Q : Input D} (f : P ⟶ Q) :
     (shellsF D).map f (shellsRun D P) = shellsRun D Q := by
   change (capsuleShells D).map f '' Set.univ = Set.univ
@@ -170,7 +172,9 @@ theorem shellsF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (S : (she
   rw [Set.image_image, Set.image_image]
   exact Set.image_congr fun x _ => capsuleShells_map_smul f β x
 
-/-- **The datum of (a) is fixed by the (Ind2)-group** (`Ism` preserves the log-shell). -/
+/-- **The datum of (a) is fixed by the (Ind2)-group.** **Holds by construction** (the datum is
+the whole set, and the group acts by bijections). This matches the paper (`Ism` preserves the
+log-shell), but the Lean statement does not use any property of `Ism`. -/
 theorem smul_shellsRun {P : Input D} (β : Ind2At P) : β • shellsRun D P = shellsRun D P := by
   change (fun x => β • x) '' Set.univ = Set.univ
   rw [Set.image_univ]
