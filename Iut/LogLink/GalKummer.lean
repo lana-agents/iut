@@ -357,17 +357,17 @@ theorem not_galInducedScaling_qScale_zpow {m : ℤ} (hm : m ≠ 0) :
 
 variable {D}
 
+variable (D) in
 /-- **Kummer data arising from the reconstruction** (`F^{⊢×μ}`-data) at every vertex of a
 log-theta-lattice. -/
-variable (D) in
 structure AnabelianKummer where
   /-- The Kummer identification of the container of the vertex `(n, m)`. -/
   kum : ℤ × ℤ → Scaling D
   /-- It is induced by automorphisms of the unit groups. -/
   anab : ∀ a, AnabelianScaling D (kum a)
 
-/-- **Kummer data induced by Galois isomorphisms** (`D^⊢`-data) at every vertex. -/
 variable (D) in
+/-- **Kummer data induced by Galois isomorphisms** (`D^⊢`-data) at every vertex. -/
 structure GalKummer where
   /-- The Kummer identification of the container of the vertex `(n, m)`. -/
   kum : ℤ × ℤ → Scaling D

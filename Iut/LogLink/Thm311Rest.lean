@@ -122,6 +122,22 @@ noncomputable section
 
 variable {D : InitialThetaData.{0}}
 
+/-! ### Extensionality for isomorphisms of `F^{⊢×μ}`-prime-strips -/
+
+namespace FMuIso
+
+open Multiradial.PrimeStrip (GMObj)
+
+/-- Two isomorphisms of `F^{⊢×μ}`-prime-strips agreeing constituentwise are equal (moved here
+from the deleted `Iut/ThetaLink/PrimeStrip.lean` in WP-Λ). -/
+theorem ext {P Q : FMuStrip D} {f g : P.Iso Q}
+    (h : ∀ x, (∀ a, (FMuStripAt.iso f x).G a = (FMuStripAt.iso g x).G a) ∧
+      ∀ m, (FMuStripAt.iso f x).M m = (FMuStripAt.iso g x).M m) : f = g :=
+  Prod.ext (funext fun v => GMObj.Iso.ext (h (Sum.inl v)).1 (h (Sum.inl v)).2)
+    (funext fun v => GMObj.Iso.ext (h (Sum.inr v)).1 (h (Sum.inr v)).2)
+
+end FMuIso
+
 /-! ### Conjugation of isomorphisms of `F^{⊢×μ}`-prime-strips -/
 
 /-- **Conjugation by Kummer isomorphisms** `κ : P ≅ Q`, `κ' : P' ≅ Q'`: `u ↦ κ⁻¹ ∘ u ∘ κ'` (in

@@ -529,20 +529,20 @@ theorem logVol_fullAct_adelic (W : FullScaling D) {S : Region D} (hS : IsAdelic 
 
 variable {D}
 
+variable (D) in
 /-- **Kummer data at every vertex and every place**: nonarchimedean components arising from
 automorphisms of the unit groups (`AnabelianKummer`), archimedean components given by the factor
 indeterminacies (the unit-induced, log-shell preserving factor maps). -/
-variable (D) in
 structure FullKummer where
   /-- The Kummer data at `V^non`. -/
   non : AnabelianKummer D
   /-- The Kummer identifications at `V^arc`. -/
   arc : ℤ × ℤ → ArcScaling D
 
+variable (D) in
 /-- **Galois-induced Kummer data at every vertex and every place**: at `V^non` induced by
 automorphisms of the local Galois groups (`GalKummer`); at `V^arc` by `Gal(ℂ/ℝ)` on the factors
 (all signs `ε_j = 1`). -/
-variable (D) in
 structure FullGalKummer where
   /-- The Kummer data at `V^non`. -/
   non : GalKummer D
