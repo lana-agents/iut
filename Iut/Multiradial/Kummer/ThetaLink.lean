@@ -90,8 +90,8 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
   étale-like `O^×(G_v)`, the composite `μ(G_v) ⊆ O^×(G_v) ↠ O^{×μ}(G_v)` is the zero map. Hence
   every automorphism of `F⊢×μ_△(D⊢_△)` is compatible with the identity on `μ(G_v)`. This is the
   formal shape of the zero-map statements of IUT III, Thm. 2.2 (ii) ("each of the various composite
-  maps `∞Ψ_env(†D_>)^μ_v → Ψ^ss_cns(†F⊢_△)^{×μ}_v` is equal to the zero map") for the **constant
-  monoids** `O^×(G_v)`. It is not Thm. 2.2 (ii) for the theta monoids, which is not done (see
+  maps `∞Ψ_env(†D_>)^μ_v → Ψ^ss_cns(†F⊢_△)^{×μ}_v` is equal to the zero map") for the **monoids
+  of constants** `O^×(G_v)`. It is not Thm. 2.2 (ii) for the theta monoids, which is not done (see
   below).
 * `fmod_unit_insulated` (**proved** from WP-C2's `nonInterference`, IUT III, Prop. 3.10 (ii); the
   insulation of IUT III, Rem. 2.3.2, cited in Thm. 3.11 (iii)(d)). A Kummer class of `M^⊛_mod(†D^⊚)`
@@ -208,7 +208,7 @@ theorem torsion_mk_eq_one {z : unitsBar G} (hz : z ∈ CommGroup.torsion (unitsB
 
 /-- **Every automorphism of `F⊢×μ_△(G)` is compatible with the identity on the torsion
 `μ(G) ⊆ O^×(G)`** (the formal shape of the zero-map clauses of IUT III, Thm. 2.2 (ii), for the
-constant monoid `O^×(G)`). **By definition of the quotient** (`torsion_mk_eq_one`). -/
+monoid of constants `O^×(G)`). **By definition of the quotient** (`torsion_mk_eq_one`). -/
 theorem oxMu_aut_fixes_torsion (φ : (fmuAlg G).Iso (fmuAlg G)) {z : unitsBar G}
     (hz : z ∈ CommGroup.torsion (unitsBar G)) :
     φ.M (QuotientGroup.mk z : OxMuG G) = QuotientGroup.mk z := by

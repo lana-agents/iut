@@ -1407,7 +1407,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         the unit portion fixes it. The homomorphism is arbitrary, not the embedding at `v`.
     - **By definition** (not proofs of the paper): `torsion_mk_eq_one` and
       `oxMu_aut_fixes_torsion`. They say `μ(G_v) → O^{×μ}(G_v)` is zero, which is the formal shape
-      of the zero-map clauses of Thm 2.2 (ii) for the **constant** monoid `O^×(G_v)` only.
+      of the zero-map clauses of Thm 2.2 (ii) for the monoid of constants `O^×(G_v)` only.
     - **Not done.**
       - Thm 2.2 for the genuine theta monoids (`envDTheta`, `thetaMonoidTheta` of WP-B0c are
         neither used nor asserted about). Three things are missing: (1) the Frobenius-like theta
