@@ -24,8 +24,9 @@ found in the sources ([LANA] §§9–10; Scholze–Stix, as summarized in [LANA]
   (the hexagon's factor `s`, `hexagon_commutes_iff`) must be absorbed by the log-shell
   indeterminacy.
 * **`ss_iff_theta_link_degrees`**: the same with the degree of the Θ-pilot read through the
-  Θ-link `R_Θ ≅ R_q` (`thetaLink`, the value-group portion of every P19 Θ-link,
-  `ThetaLinkIso.val_eq`): `s·deg(Θ-link(Θ-pilot)) − deg(q-pilot) ≤ log-vol(hull(VC(I)))`.
+  Θ-link `R_Θ ≅ R_q` of the BPS layer (`Wall.thetaLink`; it was the value-group portion of
+  P19's model Θ-links, deleted with shell #13 in WP-Λ):
+  `s·deg(Θ-link(Θ-pilot)) − deg(q-pilot) ≤ log-vol(hull(VC(I)))`.
 * `ssNoHull_iff_lgp_vcI`: the no-hull wall `SSIneqNoHull` is `−|log q| ≤ log-vol(LGP·VC(I))`.
 -/
 
