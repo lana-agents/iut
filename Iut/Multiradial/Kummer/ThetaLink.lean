@@ -78,7 +78,8 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
   `c`, i.e. with `horizVdash L = c`. Conversely, `kumConj L` lies over `horizVdash L`. The element
   `L` is WP-T's `ofUnits` with unit portions `kumConjInv φ`. For `φ = fmuMap σ` these unit portions
   unfold to WP-Λ2's `liftFmu σ` (**by definition** of `liftUnits`; the proof does not use this).
-  The proved input is the surjectivity of the horizontal arrows on unit portions (WP-T).
+  The proved input is the surjectivity of the horizontal arrows on unit portions (WP-T): the
+  inclusion follows from the fullness of the horizontal arrow (`horiz D 1 = thetaLink D 1 = Set.univ`).
 * `unitIsoQ_surjective`, `kumConjQ_surjective` (**proved**; IUT III, Thm. 2.2 (i), the second
   arrow `Aut_{F⊩▶×μ}(−) ↠ Aut_{F⊢×μ}(−)` is surjective and compatible with the Kummer
   isomorphisms of Thm. 1.5 (iii)). This is proved for WP-T's `q`-pilot strip `qPilotData D`
@@ -385,7 +386,8 @@ theorem kumConj_dLink {C : NNRealˣ} (L : (thetaPilotData D C).SIso (qPilotData 
 of (ii)** (`V^non`): for every isomorphism `c` of `D⊢_△`, every member of the induced
 poly-isomorphism `fmuInduced c` of `F⊢×μ_△(D⊢_△)` is the Kummer transport of the unit portion of
 an element `L` of the horizontal arrow that lies over `c` (`horizVdash L = c`). The element is
-WP-T's `ofUnits` at the unit portions `kumConjInv φ`. Proved from `unitIso_surjective`. -/
+WP-T's `ofUnits` at the unit portions `kumConjInv φ`. Proved from `unitIso_surjective`, i.e. from the
+fullness of the horizontal arrow (`horiz D 1 = thetaLink D 1 = Set.univ`). -/
 theorem fmuInduced_subset_kumConj (a : ℤ × ℤ) (c : TriIso D) :
     fmuInduced c ⊆ {φ | ∃ L ∈ horiz D a, horizVdash L = c ∧ kumConj L = φ} := by
   rintro φ ⟨σ, hσ, hφ⟩

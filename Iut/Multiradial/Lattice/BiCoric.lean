@@ -14,7 +14,7 @@ IUT III, Theorem 1.5 (iii) (`references/iut3.txt`, l.2786–2876): "the poly-iso
 `… ⥲ F⊢×μ_△(n,mD_≻) ⥲ F⊢×μ_△(n,m+1D_≻) ⥲ …`, `… ⥲ F⊢×μ_△(n,mD⊢_△) ⥲ F⊢×μ_△(n+1,mD⊢_△) ⥲ …`
 […] In particular, by composing these isomorphisms, one obtains poly-isomorphisms of
 `F⊢×μ`-prime-strips `F⊢×μ_△(n,mD⊢_△) ⥲ F⊢×μ_△(n′,m′D⊢_△)` for arbitrary `n′, m′ ∈ ℤ`."
-IUT III, Theorem 3.11 (i), last clause (l.1108–1121): the étale-picture poly-isomorphisms
+IUT III, Theorem 3.11 (i), last clause (l.9040–9053): the étale-picture poly-isomorphisms
 `Prc(n,∘D⊢_T) ⥲ Prc(n′,∘D⊢_T)`, `n,∘R^LGP ⥲ n′,∘R^LGP` "are, moreover, compatible with the
 bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n′,∘D⊢_0` of Theorem 1.5, (iii) [cf. also [IUTchII],
 Corollaries 4.10, (iv); 4.11, (i)]". IUT II, Cor. 4.10 (iv), last sentence (`references/iut2.txt`,
@@ -462,21 +462,28 @@ open Iut.Reconstruction.PadicSub in
 attribute [local instance] finiteDimensional_Lv_rigid in
 /-- **IUT III, Prop. 1.3 (iii), the properties of Prop. 1.2 (viii) (Kummer theory and log-shells),
 for every `F`-prime-strip of a Hodge theater**: for `†F_>` and the constituents of `†F_T`, `†F_J`
-of `A`, the group-theoretic log-shell `𝓘(G_v)` is carried onto the log-shell of `log(†F_□)_v`, and
-this onto the holomorphic log-shell `ι(𝓘_{K_v})`. **A restatement**: WP-L's
-`LogLink.logLink_prop12_viii` holds for every `F`-prime-strip, and the log-links of Hodge theaters
-(`HTLogLink`) are built from WP-L's `logLink` of these strips. The other properties of
-Prop. 1.2 ((ii)–(vii), (ix)) are likewise available for every strip in `LogLink/` and are not
-restated. -/
+of `A`, the group-theoretic log-shell `𝓘(G_v)` is carried onto the log-shell of `log(†F_□)_v`
+(first equality), and this onto the holomorphic log-shell `ι(𝓘_{K_v})` (second equality, by the
+Kummer isomorphism `log(†F)_v ≅ C_v`). **A restatement**: both equalities are
+`LogLink.logLink_prop12_viii`, applied to each of these strips. Since `LogLink.logLinkShell P v` is
+defined as `logShellTilde (pv D v) (Lv D v)` and does not depend on `P`, the quantification over
+the strips holds by construction. The log-links of Hodge theaters (`HTLogLink`) are built from
+WP-L's `logLink` of these strips. The other properties of Prop. 1.2 ((ii)–(vii), (ix)) are likewise
+available for every strip in `LogLink/` and are not restated. -/
 theorem prop13_iii_viii (A : HT D) (v : Vnon D) :
-    (galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) '' monoLogShell (Gv D v) =
+    ((galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) '' monoLogShell (Gv D v) =
         LogLink.logLinkShell A.theta.F v ∧
+      LogLink.logRingEquiv (pv D v) '' LogLink.logLinkShell A.theta.F v =
+        LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v)) ∧
       ∀ t, galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) ''
-        monoLogShell (Gv D v) = LogLink.logLinkShell (A.FT t) v) ∧
+          monoLogShell (Gv D v) = LogLink.logLinkShell (A.FT t) v ∧
+        LogLink.logRingEquiv (pv D v) '' LogLink.logLinkShell (A.FT t) v =
+          LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v)) ∧
       ∀ j, galoisMonoLog (p := pv D v) (ContinuousMulEquiv.refl (Gv D v)) ''
-        monoLogShell (Gv D v) = LogLink.logLinkShell (A.FJ j) v :=
-  ⟨⟨(LogLink.logLink_prop12_viii v A.theta.F).1,
-    fun t => (LogLink.logLink_prop12_viii v (A.FT t)).1⟩,
-    fun j => (LogLink.logLink_prop12_viii v (A.FJ j)).1⟩
+          monoLogShell (Gv D v) = LogLink.logLinkShell (A.FJ j) v ∧
+        LogLink.logRingEquiv (pv D v) '' LogLink.logLinkShell (A.FJ j) v =
+          LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v) :=
+  ⟨⟨LogLink.logLink_prop12_viii v A.theta.F, fun t => LogLink.logLink_prop12_viii v (A.FT t)⟩,
+    fun j => LogLink.logLink_prop12_viii v (A.FJ j)⟩
 
 end Iut.Multiradial

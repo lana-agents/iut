@@ -53,7 +53,7 @@ non-Gaussian (respectively, Gaussian)."
   arrows are the full log-links"), the content is that every isomorphism of `D`-data lifts to a
   log-link and only one does. **Proved** from `HTLogLink.toD_bijective`, i.e. from IUT I,
   Corollary 5.3 (ii) for genuine `F`-prime-strips, under the Phase I named hypotheses of
-  `Main.lean` (the conjunction used for Corollary 5.3 (ii) there). `vert_nonempty`: likewise.
+  `Input.lean` (the conjunction used for Corollary 5.3 (ii) there). `vert_nonempty`: likewise.
   `ht_toDHT`: all vertices have the same associated `D-Θ^{±ell}NF`-Hodge theater on the nose,
   **by construction** (the vertices are copies).
 * **(ii) horizontal coricity**: `horizCoric`: the unit portions of the elements of a horizontal
@@ -140,7 +140,7 @@ include h in
 element of the vertical arrow `n,mHT →log n,m+1HT` is determined by the isomorphism of the
 associated `D`-data that it induces, and every such isomorphism is induced. From IUT I,
 Corollary 5.3 (ii) for genuine `F`-prime-strips (`HTLogLink.toD_bijective`), under the Phase I
-hypotheses `h` (the conjunction of `Main.lean`). -/
+hypotheses `h` (the conjunction of `Input.lean`). -/
 theorem vert_toD_bijective (a : ℤ × ℤ) :
     Function.Bijective (HTLogLink.toD : HTLogLink (ht D a) (ht D (a.1, a.2 + 1)) → _) :=
   HTLogLink.toD_bijective h.1 h.piToGQuotient fun v hv => (h.2 v hv).1
