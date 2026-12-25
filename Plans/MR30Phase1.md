@@ -172,7 +172,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | `F_mod`, `M_MOD`, `M_mod`, global realified Frobenioids | III Ex 3.6, Prop 3.7, 3.10; IUT I Ex 5.1 | partial: `GlobalRealified`, `GlobalFrobenioid`, `Prime ≅ V` (`Frobenioid/Global*.lean`); κ-coric from [AbsTopIII] Thm 1.9: `Reconstruction/Thm19/RecFunctionField.lean`, `KappaCoric.lean` (with `hS`, `hDGC`) | **WP-C**: `M_MOD`/`M_mod` as functors of `n,∘D^⊚` (`DCircCat D`), via `recFunctionField` on `Π_{C_K}`; Prop 3.10 (ii) exists on fields (`LogLink/Global.lean` `nonInterference`) |
 | Θ^{±ell}NF-Hodge theaters with bridges | IUT I §4–6 (Def 6.13) | partial: étale-like `D^⊚`, `φ^NF`, `φ^Θell`, `Aut_ε(C_K)`, labels from cusps (`Theater/*.lean`); `ThetaPmEllNFHT` has no bridges (shell #9) | **WP-H1** (D-HT): bundle `phiNFStarEps`, `phiEllCsp`, `labCuspCirc` into `DHT D` with D-strips; **WP-H2** (HT): F-strips plus Kummer (`FStrip.ofThetaData`, `kummerLift`) over WP-H1 |
 | log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved at model level. `logLink P` is built over the `D`-strip of `P` plus chosen Kummer identifications, and `V^arc` is constructed (`logArcCompOf`, with `κ_log` from the chosen `T`); Prop 1.2 (ii)–(ix) remain model-level and independent of `P` | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
-| F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | partial: `FRlfBlackStrip` (`FRlfBlack.lean`), `ρ_v`; link = shell (`ThetaLink/Link.lean` value BPS) | **WP-T**: the Θ-pilot and q-pilot `F^{⊩▶×μ}`-strips of an HT from WP-B2 / `qGen`; `ThetaLGPLink H H' :=` full poly-iso of these strips (a `Set` of isos, data-free) |
+| F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | ✅ (WP-T, PR #74) from `D`: `ThetaLink/PilotStrip.lean` (`thetaPilotData D C`, `qPilotData D`, scaled isos `FRlfBlackData.SIso`), `ThetaLink/Link.lean` `thetaLink D C := Set.univ` (data-free full poly-iso), pilots, Cor 4.10 (iv) at `V^non`. Strips depend on `D` only, not on an HT (passage `F^⊩ ↦ F^{⊩▶×μ}` not formalised); old shell (`Iut/ThetaLink/Link.lean`) superseded, not deleted | remaining: strips of an HT, `V^arc` (Prop 4.4), `Ψ_{F_LGP}` (III Prop 3.4) |
 | log-theta-lattice `ht`, `vert`, `horiz` | III Def 1.4, 3.8 (iii) | ❌ (model: `LogLink/Lattice.lean` `LogThetaLattice` takes all as data) | **WP-Λ**: the lattice of copies of the tautological HT (as for `coricProc`), `vert := logIterLink`, `horiz :=` the full poly-iso of WP-T. Cheap once WP-H2, WP-L, WP-T exist |
 | Kummer isos lattice → output (`kumRegion`, `kumSplit`, `kumMOD`) | II Cor 4.6 (iii), 4.8; III Prop 3.5 (i), 3.10 (i) | partial: Cor 5.3 (ii) ✅ conditional (`kummer_isoClassToD_bijective`); `MvStr`, `kummerLift` | **WP-K**: compose `Ψ_cns(F) ≅ Ψ_cns(D)` (II Cor 4.6) from WP-B and the strip Kummer isos, with Kummer on log-shells from `LogLink/Prop12.lean` |
 | `Region D`, volumes | IUT IV §1, III Prop 3.9 | ✅ `Wall/Rss.lean` `Region D`, `LocalTheory.vol`, `processionVol` | done (comparison with `thetaPilotOn`, shell #40, is MR30 proper) |
@@ -234,6 +234,7 @@ transiently.
 | `Cor53iv` | IUT I Cor 5.3 (iv) at `V^bad` | **WP-H2d (2026-12-24): the genuine slot `tempSlotV` now uses a faithful model `tempFrobVF`** (`PrimeStrip/FaithfulTempFrob.lean`). History: WP-H2a (PR #52) filled the slot with `tempFrobV = radDataL …` and reduced Cor 5.3 (iv) to `AutRigid`, `TempAutLift`. P-Cor53iv (PR #67) showed that this is FALSE for `tempFrobV`, given a trivial centre of `Π_v`: `Π_v` acts on the `K_v`-rational functions on `𝔾_m^an` and on `ℤ ⊕ Cusps` only through `Deck ⋊ Gal`, where translation by `s_v` is central. That refutation is kept for the old model as `not_cor53iv_tempSlotDeck(_of_center)` (`Theater/HT.lean`, slot `tempSlotDeck`). **New model** `tempFrobVF hv`: the field `M_v = Ω^{⟨⟨S⟩⟩}` of the Galois presentation of `X̲_v`, i.e. the function field of all finite étale coverings over their fields of constants. `Π_v` acts through `Π_v ≃ Π^tp → π₁^et ≅ H ⧸ ⟨⟨S⟩⟩` (tfg `temperedToEtale`, pi1 `equivPi1`). `B` = the fixed log-meromorphic units, `Φ` = `ℚ`-divisors on the cusp places, orders normalised by `ord(1/x) = 1` (generic: `Frobenioid/Tempered/{FieldFrob,PoleOrder,GaloisFieldPrimes}.lean`). It depends on `D` only through `X̲_v`, its Galois presentation `DGv`, `Vv` and `pivEquivTemp`. **Deviations from [EtTh] Def 3.3 (iii):** no special-fibre components among the primes; only algebraic functions of the finite coverings (no theta function on `Y`). **Proved:** (1) `faithful_tempFrobVF`: `Π_v` acts faithfully on `M_v`, given the new §3.1 input #20 `TempToEtInjV`; `Π_U ↪ Aut(M_v)` is proved by infinite Galois theory (`piAct_injective`). (2) The Kummer step of the injectivity, generic (`FieldPrimes.eq_self_of_kummer`, `Frobenioid/Tempered/FieldKummer.lean`): a natural, divisor-preserving automorphism of `B` is the identity, given `ons`, `roots`, `geom`, `nodiv`; with the formal bridge `modelFrob_autRigid_of_fixesDiv` (`PrimeStrip/ModelAutKummer.lean`) this gives `AutRigid` from the divisor part. The cyclotomic rigidity used there comes from geometric Kummer coverings, not from the theta function: IUT I does the steps in the other order. (3) `ons` (`ons_piv`) and `roots` (`kummerRootsV`, `GaloisKummerRoots.lean`: the Kummer coverings ramified only at the cusps lie in `M_v`) at `Π_v`. **Remaining inputs, not proved:** `CuspDivFixed` (the divisor part, IUT-internal, **possibly false** for this model), `KummerGeomV`, `ConstNoDivV` (classical, no published statement in this form; expected true; `ConstNoDivV` needs open images of open subgroups in `G_{K_v}`, cf. `PiToGQuotient`), and `TempAutLift`. Reduction: `autRigid_tempFrobVF`, `cor53iv_tempSlotV_of_kummer`. Consequence: `HT.isoToD_bijective(_phase1)`, `HT.nonempty_iso` are no longer known to be vacuous for `tempSlotV`; they remain conditional on Cor 5.3 (iv). Not a §3.1 row: a statement of IUT I |
 | `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV` (WP-H2d) | `CuspDivFixed`: the divisor part of IUT I Cor 5.3 (iv) for `tempFrobVF` (IUT-internal). The other two are classical Kummer theory | `PrimeStrip/FaithfulTempFrob.lean`, inputs of `autRigid_tempFrobVF` / `cor53iv_tempSlotV_of_kummer` / `HT.isoToD_bijective_phase1`. **Not proved.** `CuspDivFixed`: every automorphism of `tempFrobVF` over the identity of `D_v` fixes the `ℚ`-divisors on the cusps; **possibly false** for this model (not analysed: an automorphism might permute or rescale cusp places compatibly with some automorphism of `B`). `KummerGeomV`: every root of unity of `M_v` is `τ(y)/y` with `τ ∈ Π_v` trivial on the constants of the level of `y` (needs a non-power unit on a covering and the density of `Π_v` in `π₁^et`). `ConstNoDivV`: `⋂_N (L^×)^N = 1` for the constants `L` of a level (needs open images of open subgroups of `Π_v` in `G_{K_v}`). No published statement in these forms; the last two are expected true |
 | ~~`Cor53i`~~ **proved** | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): **proved** (`cor53i_of_cmod`). `AutRigid`: no named hypotheses (`fStarFrob_autRigid`, `fCircFrob_autRigid`). `AutLift`: from the §3.1 inputs `hEl`, `hS`, `hDGC`, `hj` and #19 `CmodSemiAbsConj` (`fCircFrob_autLift`, `fStarFrob_autLift`). No longer a debt |
+| cyclotomic rigidity of the global data (c) (uniqueness of `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)`) | IUT I Ex 5.1 (v) ("`Q_{>0} ∩ Ẑ^× = {1}`", the paper's for `∞κ`; adapted here to `K^×` with one valuation; for `F^×` the paper cites [AbsTopIII] Thm 1.9 (d)) | **uniqueness proved, generically (WP-C4, PR #68, `Global/CycloRigid.lean`)**: `eq_of_map_kummerQ_mem`, `rigidIso_unique` (any cyclotome `Λ`), `legs_unique`, `compatibleLegs_conj`. Hypotheses: characteristic `0`, `pr : Q → Gal(Ω/K)` with open image, a valuation with a uniformiser; no named input. **Existence** of the isomorphism for the group-theoretic cyclotome is [AbsTopIII] Thm 1.9 (b), (d) (published) and is *not* assumed (no consumer yet; the group-theoretic `μ^Θ_Ẑ(π₁(C̲_K))` is not constructed). Not used by the proof of `Cor53i` in WP-H2c (PR #58, `cor53i_of_cmod`), which proceeds through the models |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input. **P-TauLiftBad (2026-12-24): reduced exactly to `FieldLiftFixesJ`; proved only when `ι(j(E_v)) ∈ ℚ_p`** (`PrimeStrip/TauLiftBad.lean`). Proved equivalences: (1) the `μ_{2l}`-orbit of `q̲_v` is the set of `G_v`-fixed `x` with `x^{2l} = q_v` (`mem_tauOrbit_bad_iff`); so, given `Π_v ↠ G_v`, `TauLift ↔ TateParamLift` (the lifts can be chosen to fix `q_v`; the direction `→` needs no hypothesis). (2) With `KummerRigid` (the lift is unique: [AbsTopIII] Prop 3.2 (iv), proved from `Π_v ↠ G_v`) and the existence of lifts, `TauLift ↔ TateParamFixed` (every lift fixes `q_v`). (3) With `FieldLift`, `TauLift ↔ FieldLiftFixesQ`: every continuous field automorphism `τ` of `\bar{ℚ}_p` compatible with some `σ ∈ Aut(Π_v)` fixes `ι(q_v)`. (4) `FieldLiftFixesQ ↔ FieldLiftFixesJ` (`τ` fixes `ι(j(E_v))`). This step uses `tateJ_map`, proved here (`j(E_q)` commutes with continuous ring maps), and `TateParameter.tateJ_injective`; it also uses that a compatible `τ` preserves `ι(K_v)`. Phase I forms: `tauLift_bad_iff_fieldLiftFixesQ_phase1` and `tauLift_bad_iff_fieldLiftFixesJ_phase1`, from rows #12, #8 `TempAutExtends`, #7 `PivCountable`, `PivGalSurj`. **Proved case:** `tauLift_bad_of_mem_padic_phase1` proves `TauLift` at such `v` from the same rows when `ι(j(E_v)) ∈ ℚ_p` (continuous `τ` fixes `ℚ_p`); `tauLift_bad_of_j_rat_phase1` is the case `j(E_F) ∈ ℚ`; `resInputs_of_bad_of_mem_padic` gives `ResInputs` without the input `TauLift`. This is a condition on `D` and it fails in general. The statement as formalised is not shown to be false or ill-posed, and it does not depend on the chosen root `q̲_v`. **What remains in general is `FieldLiftFixesJ`.** No §3.1 row as formalised gives it: #12 yields some field automorphism normalising `G_v`, with no information about the curve. Two routes are expected to prove it: (i) the absolute `p`-adic GC for `X̲_v` (Mochizuki, J. Math. Kyoto Univ. 47 (2007), Cor 2.12), with `TempAutExtends`: `σ` is then induced by a `τ`-semilinear automorphism of `X̲_v`, so `τ` fixes `j(E_v)`; (ii) IUT's route via [EtTh] Thm 1.6, Cor 2.8 (rows #13/#14). Neither is formalised for the genuine `Π_v`. Adding (i) as a §3.1 row needs two things: a Lean statement of semilinear automorphisms of `X̲_v` acting on `π₁`, and Christian's sign-off. `TauLift` is not a debt of its own (it is an IUT I claim). `TauLift` stays the hypothesis of `resInputs_of_bad` |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands. **Consequence (WP-B0b, 2026-12-23):** with the record model, `Π_v` at `V^bad` is `Π^tp` of the curve of type `(1, ℤ/ℓℤ)`, not of `X̿_v` of type `(1, (ℤ/ℓℤ)^Θ)` (IUT I Def 3.1 (e)); see §4 WP-B0b |
@@ -243,7 +244,7 @@ transiently.
 | `LevelsDominated` | C1: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j` (a structural fact about the tempered coverings; no exact published statement found in `references/etth.txt`, `references/semianbd.txt`) | **Discharged (P-LevelsDominated, 2026-12-23): proved, not assumed.** `levelsDominated_tate` (`EtaleTheta/TemperedNGonInput.lean`) proves it for the Tate curve `X = E_q ∖ {O}` over a complete nonarchimedean `K` of characteristic `0` with `‖2‖ = 1` and `s² = q`, at every base point `V` over the unit ball `O`, for every system of levels with `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` (it depends on the levels only through this inclusion). It is `levelsDominated_of_zM` applied to `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, from the explicit `2N_j`-gon models of `E_{q^{N_j}}` over the Tate `2`-gon and tfg's `NGon.exists_object`/`FourGon.exists_object`, TFGD runs 6–9). No named hypothesis is used. The theta system of `exists_etaleThetaSystem` satisfies the inclusion, so C1 is exposed as a *proved* binder `hC1` (by `levelsDominated_tate`) in all theta-system existentials: `exists_thetaClassTemp_points`, `exists_thetaClassTemp_cusps`, `exists_thetaClassTemp_deltaTheta`, `exists_thetaClassTemp_thetaKernel`, `exists_thetaClassTemp_prop13` (all in `EtaleTheta/ThetaKerTheta.lean`; the first three were moved there from `ThetaTemperedPoint/Cusp/Prop13.lean`, which `TemperedNGonInput.lean` imports), `exists_thetaRep_inputs`, `exists_thetaEnv(U)_rigidity(_cX)`; their classes are taken at `hC1 V hV`, with no remaining premise `∀ hC1`. Not yet done: (a) the statement for the genuine `Π_v` of `D` at `v ∈ V^bad` is not stated, because the theta class at `v` is still the argument `x` of `envD` (WP-B0b transports the Tate-curve system to `Π_v`; IUT I Def. 3.1 (b) gives odd residue characteristic at `V^bad`, hence `‖2‖ = 1`; WP-B0b must also supply `s`); (b) `piYddotX` (`Π^tp_Y ∩ Π^tp_{L 0}`) agrees with [EtTh]'s `Π^tp_Ÿ` by an argument in the `piYddotX` docstring, not by a Lean proof. The debts.txt line is deleted. The remaining occurrences of `LevelsDominated` are hypotheses of generic lemmas (arbitrary Tate data and levels, where C1 is false in general) |
 | `PiYFIOpen` (MR13) | "every finite-index subgroup of `Π^tp_Y` is open" (`EtaleTheta/FISlimReduction.lean`); with `TempSlimPiX` it gives `FISlim Π^tp_Y` | no published source known, and possibly false (`Π^tp_Y` is not topologically finitely generated). **Remove** it by moving the `FISlim` consumers to the open-subgroup form of [EtTh] Prop 2.11 with continuous isomorphisms, or by a dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`) |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
-| every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1 |
+| every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1. **WP-T (PR #74):** IUT II Cor 4.10 (iii) (nonempty full poly-iso), (iv) at `V^non` (unit portions are the full poly-iso), Rem 4.10.3 (iii), IUT III Def 3.8 (i) / Rem 3.8.1 (Θ-pilot ↦ q-pilot) are proved for the strips of `D`, with no hypotheses, relative to the modelling choice `FRlfBlackData.SIso` (`ℝ_{>0}`-scaled global part, Cor 4.10 (v)). Cor 4.10 (vi) and Cor 4.11 hold by construction or are combinatorial. Not yet for the strips of an `HT` (§4 WP-T) |
 
 **Rule for Phase I.** A new named hypothesis is allowed only if it is a row of §3.1, i.e. it has a citation
 outside IUT I–IV and is stated about genuine objects. Anything else must be proved.
@@ -721,6 +722,91 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
       `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
       Prop fields allowlisted as `def` (shell lint).
+- **WP-C3** (after WP-C2; recorded by the review of PR #53) *Genuine coricity of the global data (c).*
+  Reconstruct `π₁(†D^⊛)` and its `H¹(−, Ẑ(1))` from the *abstract* `D^⊚` (not from the model
+  `piCmod`), so that the Kummer reading `kumFmod` and the coricity of IUT I, Ex 5.1 (v) / IUT III,
+  Thm 3.11 (iii)(d) are theorems about the transport induced by an isomorphism of `D^⊚`s (today
+  `kumFmod_map` holds by construction of `HShell.map`). Route: [AbsTopIII] Thm 1.9 / Cor 1.10 style
+  group-theoretic reconstruction; Phase I inputs only from §3.1.
+  - *Status (PR #59, branch `wp-c3-genuine-coricity`, 2026-12-23): partial.* Files
+    `Global/AutStar.lean`, `Global/KummerOpen.lean`.
+    **Done (proved):** `π₁(†D^⊛) := Aut(Π)`, the continuous automorphisms of `Π = π₁(C̲_K)`
+    (`AutStar`, group theory only), with the congruence topology (`congrBasis`; Hausdorff for `Π`
+    profinite; `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` is a homeomorphism, `continuous_autStarHom` with no
+    hypothesis, so `H¹` is continuous cohomology of a profinite group); `Π` represents `π₁(†D^⊚)` with an identification
+    `A ≌ B(Π)⁰`, as in IUT I §0 (l.1854–1863, "up to inner automorphism"). The automorphism
+    `σ = sigmaOfIds eA eB a` of `Π` induced by `a : A ⟶ B` is computed from `a` and *arbitrary*
+    identifications `eA`, `eB` by `orbitEquivRecon_profinite` ([Mzk2] Prop 3.2, proved). The
+    transport on `H¹(Aut(Π), Ẑ(1))` is the map of cocycles induced by `(Aut(σ), σ·)`; it is the
+    identity for every choice (`transportIds_eq`, `transport_eq`, from `ContH1.conjSMul_eq`). That
+    `Aut(σ)` is conjugation by `σ ∈ Aut(Π)` holds **by definition** of `Aut` (`autCongr_self`),
+    so the extension of automorphisms of `π₁(†D^⊚)` to inner automorphisms of `π₁(†D^⊛)` is by
+    construction in this model of `π₁(†D^⊛)`, not an anabelian theorem. Kummer map
+    `F_mod^× ↪ H¹(Aut(Π), Ẑ(1))` injective for any action through a continuous
+    `pr : Aut(Π) → Gal(F̄/F_mod)` with open image (`kummerStar_injective`, via `kummerQ_injective_of_isOpen`: open image ⇒ finite
+    fixed field ⇒ number field ⇒ Kummer-faithful). Transport invariance of the Kummer reading
+    `kumFmodStar_transport` (at the level of `D^⊚`s; not the paper's coricity, see the caveats below), generic in `pr`, no
+    named hypothesis. **Caveats (by construction, review of PR #59):** these hold with `σ_a`
+    replaced by *any* element of `Aut(Π)` (content: `ContH1.conjSMul_eq`; `sigmaOfIds` enters no
+    proof), and the coefficient leg `σ·` on the model `Ẑ(1)` is a choice fixing the `Ẑ^×`
+    indeterminacy that the paper removes by cyclotomic rigidity (IUT I Ex 5.1 (v); [AbsTopIII]
+    Thm 1.9). Coricity in the paper's sense also needs the cyclotome reconstruction: **not done**. Phase I instance `prStar` via
+    `Aut(Π) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})` (`autStarEquiv`; surjectivity is
+    `Theater.exists_normCK_eq`: `hEl`, `hDGC`, `hS` (derived), `hj`); `isOpen_range_prStar`;
+    `resStar_kummerMod` compares with WP-C2's classes. Debts: pass-through only (hDGC +22, hEl +21),
+    no new debt.
+    **Not done:** (1) `Π` from the category `A` alone, without a given identification (e.g. as
+    `Aut` of a fibre functor); (2) the full `π₁(C_{F_mod})`: `Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K))` is only
+    an open subgroup of it (needs `π₁(C_K)` from `π₁(C̲_K)`, then `piCmodAutEquiv`); (3) the
+    direct limit over open subgroups of `π₁(†D^⊛)` (only `H¹` of the whole group); (4) the cyclotome `μ^Θ_Ẑ(π₁(†D^⊚))` ([AbsTopIII] Thm 1.9 (b)) — the coefficients are the model
+    `Ẑ(1)` of `F̄`, with the action through `prStar` (model data via Phase I); (5) the
+    group-theoretic characterisation of the *set* of Kummer classes ([AbsTopIII] Thm 1.9 (d), (e));
+    `MmodStar` is the image of the model Kummer map. WP-C2's `kumFmod_map` remains
+    by construction; this package adds the parallel reading `kumFmodStar` with a proved
+    transport invariance.
+- **WP-C4** (after WP-C3, PR #59) *Cyclotomic rigidity for the global data (c).* WP-C3 left two
+  points that hold by construction: (a) its transport invariance holds for any `σ ∈ Aut(Π)` (the content
+  is `ContH1.conjSMul_eq`), and (b) the coefficient leg `σ·` on the model `Ẑ(1)` is *chosen*. This fixes
+  the `Ẑ^×` indeterminacy that IUT I Ex 5.1 (v) removes by the unique isomorphism of cyclotomes
+  `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)`. Task: derive the leg from cyclotomic rigidity and restate the
+  transport with the derived leg.
+  - *Status (PR #68, branch `wp-c4-cyclotome`, 2026-12-24): the uniqueness half of cyclotomic rigidity
+    is proved, and the coefficient leg is derived from it, generically. The Phase I instance at
+    `Aut(π₁(C̲_K))` waits for #59. No new debts, no named hypotheses.* File
+    `Iut/Multiradial/Global/CycloRigid.lean` (imports only main). Setting: `K` of characteristic `0`,
+    `Ω` an algebraic closure, `pr : Q → Gal(Ω/K)` continuous with **open image**, `Ẑ(1)` with `Q`
+    acting through `pr`, `κ = kummerQ`, and `w : K^× → ℤ` with an element of valuation `1`
+    (`O^▷ = {w ≥ 0}`; for a number field, `primeVal v` at any prime `v`).
+    - **Proved (adaptation to `K^×` with one valuation of the paper's `Q_{>0} ∩ Ẑ^× = {1}` argument, IUT I Ex 5.1 (v)):**
+      `eq_of_map_kummerQ_mem`. A continuous `Q`-equivariant automorphism `χ` of `Ẑ(1)` such that
+      `χ_*κ(f) ∈ κ(O^▷)` for some `f` with `w(f) = 1` is the identity. Proof level by level:
+      `χ|μ_n = (·)^{λ_n}` (`exists_proj_map_eq_zpow`), a fixed `n`-th root of `f^{λ_n}/g`
+      (`exists_fixed_root`), the norm from the finite fixed field of `pr(Q)`
+      (`exists_pow_eq_pow_of_fixed`), then level `nd`, and bijectivity with `w(g) ≥ 0`.
+    - `rigidIso_unique`: for **any** topological `Q`-module `Λ` (a cyclotome) and any
+      `S ⊆ H¹(Q, Λ)`, there is at most one equivariant `ψ : Λ ≅ Ẑ(1)` with `ψ_*(S) = κ(O^▷)`. This is
+      the uniqueness of IUT I Ex 5.1 (v), stated for an arbitrary `Λ`.
+    - **The derived leg.** `Leg τ` is the set of `τ`-semilinear automorphisms of `Ẑ(1)` (a subtype),
+      `legMap` the induced map on `H¹` (by definition `ContH1.map` along `(τ⁻¹, ψ)`), and
+      `IsKummerCompatible` the condition `legMap ψ (κ(O^▷)) = κ(O^▷)`. `legs_unique`
+      (`legs_unique_numberField`) says there is at most one Kummer-compatible leg over any `τ`.
+      `compatibleLegs_conj` says that over `conj γ` the compatible legs are exactly
+      `{pr(γ)·}`. So WP-C3's leg is the only leg allowed by Kummer theory; it is no longer a choice.
+    - `legMap_eq_of_isKummerCompatible`: every Kummer-compatible leg over an inner `τ` induces the
+      identity on `H¹`. *Honest scope:* as in WP-C3, this invariance holds for every inner `τ`; its
+      content is still `ContH1.conjSMul_eq` (inner automorphisms act trivially). What is new is that
+      the coefficient leg is derived (unique by the rigidity theorem), not chosen.
+      `legMap_smulLeg` holds by unfolding.
+    - **Not done.** (i) **The cyclotome is not reconstructed group-theoretically from `π₁(C̲_K)`.**
+      The coefficients are still the model `Ẑ(1)` with the action through `pr` (`prStar` at the
+      Phase I instance: model data through `hEl`, `hS`, `hDGC`, `hj`). `μ^Θ_Ẑ(Π) = M_X` exists only in
+      Galois models of curves (`Thm19/CycloIso.lean`, `CycloBridge.lean` `cycloIso Φ`); for the
+      genuine `π₁(C̲_K)` it needs `Δ_X` and the cusps reconstructed from `Π`. (ii) The *existence* of
+      the rigidity isomorphism for a group-theoretic `Λ` is [AbsTopIII] Thm 1.9 (b), (d). It is not
+      assumed, because nothing consumes it yet, so there is no §3.1 row. (iii) The Kummer subset
+      `κ(O^▷)` is the model's ([AbsTopIII] Thm 1.9 (d), (e) not formalised). (iv) The comparison of
+      `cycloIso Φ` (the `M_X` route) with the Kummer-compatible leg is not done. (v) The Phase I
+      instance (`Q = Aut(π₁(C̲_K))`, `pr = prStar`, `τ = conj σ_a`) needs PR #59.
 - **WP-L** ∥ (after H2) *Log-links depending on the strip*: `logLink P` built from the Kummer data of `P`;
   `V^arc` via #15; Prop 1.2 (i)–(ix) re-proved for genuine `P` (most proofs transfer from
   `Multiradial/LogLink/Prop12.lean`). 1–1.5 k.
@@ -850,6 +936,69 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
+  - *Status (WP-T, PR #74, branch `wp-t`, 2026-12-24): the link is built from `D`. No new debts and no
+    new named hypotheses. The strips do not depend on a Hodge theater (see below).* Files
+    `Iut/Multiradial/ThetaLink/{PilotStrip,Link}.lean`.
+    - **Inputs used.** Both strips depend on `D` only, and only through `p_v`, `l`, `τ_v` (`tauUnit`:
+      `q̲_v` at `V^bad`, `p_v` at `V^good`), the model `F^{⊩▶×μ}_mod` of MR20 (`FRlfBlackData.ofThetaData`)
+      and its `ρ_v`. They do **not** depend on an `HT`. The passage `F^⊩ ↦ F^{⊩▶×μ}` (IUT II
+      Def. 4.9 (vi)) on the `F^⊩`-prime-strip of an `HT` is not formalised. IUT II Cor. 4.10 (i)
+      identifies `‡F^⊩_△` with `‡F^⊩_mod` only up to isomorphism. So `thetaLink D C` does not take
+      theaters as arguments. In WP-Λ every horizontal arrow (the lattice of copies of the tautological
+      HT) is this set.
+    - **Genuine constructions, with proofs.**
+      - The Gaussian `O^▶` is generic in `(p, N, τ, e)`: the submonoid of `∏_j \bar{ℚ}_p^×/μ_N` generated
+        by `(τ^{e(j)})_j`. It is `≅ ℕ` when `‖τ‖ < 1` (`gaussBlackNat`). The componentwise Galois action
+        is trivial on it when `τ` is fixed (`actBlack_gaussBlack`).
+      - At `D` the generator is `(τ_v^{j²})_{1≤j≤l^⋇}` (`GaussBlackV`, `gaussGenV`).
+      - The Θ-pilot constituent is `G_v ↷ O^▶_gau × O^{×μ}`. Proved: it is isomorphic to the model
+        (`gaussCompIso`).
+      - Rigidity: `Aut(ℕ) = 1` (`mulEquiv_mnat_apply`). Hence every isomorphism `A × U ≅ A' × U'` with
+        `A, A' ≅ ℕ` sends generator to generator on `M/M^×` (`assocMap_prod_eq`). The unit portion of such
+        an isomorphism is `unitPart`.
+      - `thetaLink D C := Set.univ` is the full poly-isomorphism (data-free) from the Θ-pilot data
+        `thetaPilotData D C` to the `q`-pilot data `qPilotData D`. Proved:
+        - nonempty (`thetaLink_nonempty`, II Cor. 4.10 (iii));
+        - the scale of every element is `C` (`scale_eq`);
+        - every element maps the Θ-pilot to the `q`-pilot after its scale (`map_thetaPilot`, III
+          Def. 3.8 (i) / Rem. 3.8.1);
+        - label `j` is compatible iff `j = 1` (`label_gen_eq_iff`, `label_compat_iff`, II Rem. 4.10.3 (iii));
+        - II Cor. 4.10 (iv) at `V^non`: the unit portions of the elements are *all* families of
+          automorphisms of `G_v ↷ O^{×μ}` (`unitIso_surjective`); the `D`-links are the `G_v`-parts of
+          these (`dLink_surjective_onto`).
+    - **Modelling choice (not proved to agree with the paper).** Scaled isomorphisms
+      `FRlfBlackData.SIso` add to MR20's isomorphisms a common scale `c ∈ ℝ_{>0}` by which the global part
+      acts on all `Φ_v`. This is the `ℝ_{>0}`-action of II Cor. 4.10 (v) / [FrdI] Ex. 6.3. In MR20 the
+      `Φ_v` are the fixed `phiAt v` of `C^⊩_mod`, and global isomorphisms do not act on them. That
+      isomorphisms of global realified Frobenioids act on the `Φ_v` *only* through one scalar is not proved.
+    - **By construction / definition (not proofs of the paper's statements).**
+      - The Gaussian generator is *defined* by the formula `q̲_v^{j²}`. WP-B2a proves that these are the
+        theta values only for MR14's Tate-curve class, up to `μ_ℓ`, on the `Cor312` side (`gaussGen`). That
+        result is not connected to this definition in Lean.
+      - The normalisation `C` of `C^⊩_gau` relative to `C^⊩_mod` is a parameter. So `scale_eq`
+        (scale `= C`) reflects how `C` enters `thetaPilotData`; it is not a log-volume comparison
+        (III Prop. 3.9, WP-K). The data for different `C` are isomorphic (`thetaPilotData_siso`).
+      - `thetaLinkLGP := thetaLink`. `Ψ_{F_LGP}` (III Prop. 3.4 (ii)) is not constructed, and that its
+        splitting monoid has the Gaussian generators up to torsion is not proved.
+      - The identifications `F^{⊢×μ}_△ ≅ F^{⊢×μ}_gau` of II Cor. 4.10 (iv) are identities: both unit
+        portions are `O^{×μ}_{\bar{ℚ}_p}`.
+      - The constant core of the étale-picture (II Cor. 4.11 (i)) holds because all vertices carry the
+        strips of `D`.
+      - `arrow_perm_eq_add` and `not_swap_adjacent'` (II Cor. 4.10 (vi)) are combinatorics of the graph
+        `ℤ`; they do not use the link.
+      - `etale_core_full` and `etale_core_perm` (II Cor. 4.11 (i), (ii) for the `V^non`-cores) follow from
+        `unitIso_surjective`.
+    - **Not done.**
+      - The strips of an `HT` (the passage `F^⊩ ↦ F^{⊩▶×μ}`, Def. 4.9 (vi)).
+      - The Θ×μ-link of `Ψ_env` (theta monoids).
+      - `V^arc`: Prop. 4.4; the arc constituent is the model one.
+      - The diagonal `μ_{2l}` (here the quotient is by `μ_{2l}` in every label).
+      - Whether every automorphism of `G_v` lifts to `O^{×μ}` (`dLink` is all of `Aut(G_v)`).
+      - Cor. 4.10 (i), (ii) (the `F^⊩`-strips `F^⊩_△`, `F^⊩_env`, `F^⊩_gau` and the evaluation
+        isomorphism) and Cor. 4.10 (v).
+    - **Shells #12, #13** (`ThetaLink/PrimeStrip.lean`, `ThetaLink/Link.lean`) are *superseded* for Phase I,
+      not deleted. Their consumers `LogLink/Lattice.lean` and `ThetaLink/Wall.lean` (the Wall/Cor 3.12
+      track) still import them. The deletion belongs with WP-Λ, which replaces `LogLink/Lattice.lean`.
 - **WP-RAW** (after A3, B2, C, C2) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
   `run`, `alg`, `reg`. **`Pending` is deleted** and `thm311_i` holds for the real output. 0.5–1 k.
   **← From here the real 3.11 (i) is stated over genuine objects.**

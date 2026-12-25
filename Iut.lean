@@ -471,11 +471,14 @@ import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
+import Iut.Multiradial.Global.AutStar
 import Iut.Multiradial.Global.Contracted
+import Iut.Multiradial.Global.CycloRigid
 import Iut.Multiradial.Global.DCirc
 import Iut.Multiradial.Global.InnerH1
 import Iut.Multiradial.Global.KummerMMOD
 import Iut.Multiradial.Global.KummerMod
+import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.LogLink.Arc
@@ -599,6 +602,8 @@ import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
 import Iut.Multiradial.ThetaData
+import Iut.Multiradial.ThetaLink.Link
+import Iut.Multiradial.ThetaLink.PilotStrip
 import Iut.NumberTheory.SixExponentials.Basic
 import Iut.NumberTheory.SixExponentials.ExpPolyZeros
 import Iut.NumberTheory.SixExponentials.InterpolationDeterminant
