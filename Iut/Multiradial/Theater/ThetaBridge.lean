@@ -38,9 +38,9 @@ The genuine evaluation sections `G_v → Π_v` at `v ∈ V^bad` (IUT I, Example 
 arising from the evaluation points, the `μ_-`-translates of the cusps, IUT II Cor 2.4,
 [SemiAnbd] Thm 6.8 (iii)) are **not constructed** for the repository's `Π_v` (the tempered group of
 `X̲_v`): the decomposition group of a place over a `K_v`-rational point gives a section only after
-a change of base point (`PrimeStrip/PivBadH3.lean` does this for the compact lift under
-`PivCountable`, `PivGalSurj`), and the evaluation points are known only in the coordinates of
-MR14's Tate curve (WP-B2a, `EtaleTheta/ThetaEvalPoints.lean`), not on `X̲_v` of `D`. Therefore the
+a change of base point (`PrimeStrip/PivBadH3.lean` does this for the compact lift under the
+countability and Galois-surjectivity inputs there), and the evaluation points are known only in
+the coordinates of MR14's Tate curve (WP-B2a, `EtaleTheta/ThetaEvalPoints.lean`), not on `X̲_v` of `D`. Therefore the
 `V^bad` part of `phiThetaModel`, `DThetaBridge` and `toTheta` is a function of an arbitrary family
 `sec : SectionFamily D` of sets of continuous homomorphisms `G_v → Π_v` (not required to be
 sections). **Nothing here is about the genuine evaluation sections**; the `V^good` statements do
