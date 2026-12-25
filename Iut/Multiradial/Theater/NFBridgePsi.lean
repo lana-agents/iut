@@ -50,12 +50,17 @@ unique poly-morphism `†ψ^NF_⋇ : †F_J → †F^⊚` that lies over `†φ^
 * Only `V^non`: `F^⊚|δ` is not constructed at `V^arc` (see `Theater/FCircLoc.lean`).
 * `ψ^NF` is defined from the other data of `HT` (it is uniquely determined, Definition 5.5 (i)
   (d)); it is **not** a new field of `HT`, and `HT.Iso` is unchanged. The compatibility of
-  isomorphisms of NF-bridges with the `ψ^NF` (Definition 5.5 (i)) is not formalised.
-* **Not proved:** that `ψ^NF_j` is nonempty, i.e. that some `D`-isomorphism class
-  `‡D_j ≅ D(F^⊚|δ)` lies over `‡φ^NF_j`. For `j` with label `1` and `E` the identification of
-  `HT.isNF` this should follow from `A.isNF` and `φ_v ∈ phiNFStarEps D 1 v` (identity of
-  `Aut_ϵ`); for other labels `E` must be twisted by an element of `Aut(D^⊚)` with `χ = j`. Both
-  need composition lemmas for `GalMor` that are not available.
+  isomorphisms of NF-bridges with the `ψ^NF` (Definition 5.5 (i)) is a theorem, proved in
+  `Theater/NFBridgePsiIso.lean` from the compatibility with the `D-NF`-bridges.
+* **Nonemptiness (WP-H2g, `Theater/NFBridgePsiIso.lean`).** For `E = E' ⋙ (conj γ)⁻¹_*`, with
+  `E'` from `HT.isNF` and `γ ∈ Aut(C̲_K)` with `χ(γ) = j`, `ψ^NF_j` is the set of *all* classes
+  of isomorphisms `‡F_j|_{V^non} ≅ F^⊚|δ|_{V^non}` (`HT.psiNF_twist_eq_univ`), hence nonempty
+  (`HT.exists_psiNF_nonempty`, from the inputs of `chi_surjective`; for label `1` with no inputs,
+  `HT.exists_psiNF_eq_univ_one`). `LiesOverNF` constrains only `E`: for every `E`, `ψ^NF_j(E)`
+  is empty or everything (`HT.psiNF_eq_empty_or_univ`), and the uniqueness above is a statement
+  about distinct classes inside this full poly-isomorphism. The compatibility of `HT.Iso` with
+  `ψ^NF` is `HT.Iso.mem_psiNF_iff`,
+  `HT.Iso.psiNF_bijOn` (from `HT.Iso.compat_NF`).
 -/
 
 noncomputable section
