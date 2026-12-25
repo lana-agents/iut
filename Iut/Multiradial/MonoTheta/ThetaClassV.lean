@@ -44,12 +44,13 @@ existence of the system, not its uniqueness; that the class mod `N` is independe
 ## Status (honest)
 
 * The class is a genuine construction (no input class), conditional on the compatibility
-  `ThetaYddCompatV hv`, which is **not proved**. It is not a published theorem: it identifies
-  `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` (graph character of `tateDataV` in the coordinates of `X̲_v`, double
-  cover `√(x − e)`) with the preimage under `ι` of MR14's `Π^tp_Y ∩ Π^tp_{L 0}` (graph character of
-  `tateDataX`, level `L 0` of the chosen system). Expected true (naturality of tfg's graph
-  character along the cover and along the transport, plus `L 0 ⊆` the field of `√(x − e)`), but
-  unverified in Lean; flagged in `scripts/debts.txt` and the plan.
+  `ThetaYddCompatV hv`, which is **not proved**. It is not a published theorem: it says that `ι`
+  maps `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` (graph character of `tateDataV` in the coordinates of `X̲_v`,
+  double cover `√(x − e)`, `e = X(q_v^{1/2})`) into MR14's `Π^tp_Y ∩ Π^tp_{L 0}` (graph character
+  of `tateDataX`, level `L 0` of the chosen system). Expected true (argument in the docstring of
+  `CoordChange.ThetaYddCompat`: naturality of tfg's graph character, which tfg does not provide,
+  and `Π^tp_Y ∩ Ker ε_v = Π^tp_Y ∩ Π^tp_Ẍ ⊆ Π^tp_{L 0}` by the Weil pairing), but unverified in
+  Lean and possibly false as formalised; flagged in `scripts/debts.txt` and the plan.
 * `hx13` ([EtTh] Prop 1.3: the class vanishes on `thetaKV`) **is proved** (`hx13_thetaClassV`),
   from MR14's Prop 1.3 for the chosen system and `ι(Kθ of the cover) ⊆ Kθ`
   (`EtaleTheta/ThetaClassPullKer.lean`); hence `etThCor219Cyc_thetaClassV` reduces the cyclotomic

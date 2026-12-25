@@ -14,13 +14,15 @@ a Tate parameter `t` with `s² = q`, the closed unit ball `O`, an elliptic curve
 change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)` over `X = E ∖ {O}`
 (`hgp`).
 
-* `thetaSys`: **one** theta system `(L, η)` of MR14 for `E_q ∖ {O}`, chosen (`Classical.choose`)
-  from `exists_thetaClassTemp_thetaKernel` (its levels `L j`, units `η j`, the proof `hC1` of C1
-  at every base point, and [EtTh] Prop 1.3 in the form "`classAt η j n` vanishes on
-  `Π^tp_Ÿ ∩ Kθ`", `thetaSys_kerTheta`; the other facts of the existential are not exposed).
+* `thetaSys…`: **one** theta system `(L, η)` of MR14 for `E_q ∖ {O}`, chosen (`Classical.choose`)
+  from `exists_thetaSys` (= the conclusions of MR14's `exists_thetaClassTemp_thetaKernel` plus
+  `L 0 ≤ K(E_q[2])`, same proof): its levels `L j`, units `η j`, the proof `hC1` of C1 at every
+  base point, [EtTh] Prop 1.3 in the form "`classAt η j n` vanishes on `Π^tp_Ÿ ∩ Kθ`"
+  (`thetaSys_kerTheta`) and `thetaSys_L0`. The chosen system is known to satisfy only these
+  conclusions (not every property of MR14's construction).
   This is a *choice*: MR14 does not single out a system; the class mod `N` does not depend on
   it by [EtTh] Thm 1.6-type rigidity, which is not proved here.
-* `ThetaYddCompat hgp hC hO hs h12 hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
+* `ThetaYddCompat h2 h12 hs hO hgp hC hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
   (`ι = iota`: `Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` of `ThetaClassTransport.lean`, `Π^tp_Ÿ = piYddotX`
   of the chosen system and MR14's Tate data `tateDataX`). A statement about constructed objects
   (no class in it); not proved here, see its docstring.
@@ -56,31 +58,79 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 local notation "Ωq" => FFClosure (curveE t.tateCurve)
 local notation "τq" => coordT (xN t.tateCurve)
 
-/-- The levels `L j` of the chosen theta system (from `exists_thetaClassTemp_thetaKernel`). -/
+set_option maxHeartbeats 2000000 in
+-- destructuring `exists_etaleThetaSystem` (concrete Tate-curve levels) is slow to unify
+include h2 in
+/-- **The existential the theta system is chosen from**: the conclusions of MR14's
+`exists_thetaClassTemp_thetaKernel` (levels, units, C1, transitions, compatibility, [EtTh]
+Prop 1.3 on `Π^tp_Ÿ ∩ Kθ`) together with `L 0 ≤ K(E_q[2])` (the level `Ÿ'_2` lies in the field
+of the `[2]`-covering) for the **same** system. Same proof as `exists_thetaClassTemp_thetaKernel`
+(from `exists_etaleThetaSystem`), keeping its conjunct `L 0 ≤ mulByNField 2`. -/
+theorem exists_thetaSys :
+    ∃ (L : ℕ → IntermediateField (K₀ K τq) Ωq)
+      (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)))
+      (_ : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j))
+      (_ : ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R)
+      (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+      (hC1 : ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O),
+        LevelsDominated V hV (tateDataX O hO hs h12) hL),
+      ThetaTransitions (transcendental_tau t.tateCurve) hL η ∧
+      (∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O),
+        ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
+          (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
+      (∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O) (j n : ℕ) [NeZero n],
+        n ∣ 2 * (j + 1) →
+        ∀ (γ : piYddotX V hV (tateDataX O hO hs h12) hL)
+          (hγ : (γ : TempPi (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+              (hemiL_open t)) O V hV) ∈
+            thetaKernelTemp (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
+              (hemiL_open t)) O V hV),
+          ContH1.evalTriv γ (thetaKernelTemp_smul_mu hγ n) (classAt η (hC1 V hV) j n) = 1) ∧
+      L 0 ≤ mulByNField t.tateCurve 2 := by
+  obtain ⟨L, hL, h₁, η, het, -, -, -, htr, -, hF, hL02, hsup, -⟩ :=
+    exists_etaleThetaSystem h2 h12 hs
+  haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
+  haveI het' : ∀ j, Algebra.Etale (DX t).R
+      (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R := fun j =>
+    etale_fieldData (transcendental_tau t.tateCurve) (hemiL_open t) (L j) (hL j) (het j)
+  have hC1 : ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O),
+      LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
+    levelsDominated_tate h2 h12 hs O hO V hV hsup
+  refine ⟨L, hL, hX, het', η, hC1, htr,
+    fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr, fun V hV j n _ hn γ hγ => ?_, hL02⟩
+  obtain ⟨hLB, hF2⟩ := hF j n hn
+  refine classAt_eq_one_of_thetaKernel η (hC1 V hV) j n _ hLB (fun σ hσ ρ hρ x hx => ?_)
+    (fun σ hσ => ?_) γ hγ
+  · exact commutator_fix_mulByNField t.tateCurve _ (deltaAut_fix_hemiL hσ) (deltaAut_fix_hemiL hρ)
+      (fun z hz => deltaAut_fix_algebraic hσ hz) (fun z hz => deltaAut_fix_algebraic hρ hz) x hx
+  · obtain ⟨c, h, hh, e⟩ := hF2 σ (deltaAut_fix_hemiL hσ)
+    exact ⟨algebraMap K Ωq c, isAlgebraic_algebraMap c, h, hh, e⟩
+
+/-- The levels `L j` of the chosen theta system (from `exists_thetaSys`). -/
 def thetaSysL : ℕ → IntermediateField (K₀ K τq) Ωq :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose
+  (exists_thetaSys h2 h12 hs O hO).choose
 
 /-- The levels are open. -/
 theorem thetaSysL_open :
     ∀ j, IsOpen ((thetaSysL h2 h12 hs O hO j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)) :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose
 
 /-- `L_X ≤ L j`. -/
 theorem thetaSysL_fact : ∀ j, Fact ((hemiData t.tateCurve).L ≤ thetaSysL h2 h12 hs O hO j) :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose
 
 /-- The levels are étale over `R_X`. -/
 theorem thetaSysL_etale :
     haveI := thetaSysL_fact h2 h12 hs O hO
     ∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve)
       (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j)).R :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec.choose
 
 /-- The units `η j` of the chosen theta system. -/
 def thetaSysEta :
     ∀ j, units (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
       (thetaSysL_open h2 h12 hs O hO j)) :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
     |>.choose_spec.choose
 
 /-- C1 for the chosen system at every base point (proved in MR14: `levelsDominated_tate`). -/
@@ -89,11 +139,11 @@ theorem thetaSysC1 :
     haveI := thetaSysL_etale h2 h12 hs O hO
     ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O),
       LevelsDominated V hV (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO) :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
     |>.choose_spec.choose_spec.choose
 
-/-- **[EtTh] Prop 1.3 for the chosen system** (the last conjunct of
-`exists_thetaClassTemp_thetaKernel`, proved in MR14): `classAt η j n` vanishes on
+/-- **[EtTh] Prop 1.3 for the chosen system** (the Prop 1.3 conjunct of `exists_thetaSys`, proved
+as in MR14's `exists_thetaClassTemp_thetaKernel`): `classAt η j n` vanishes on
 `Π^tp_Ÿ ∩ Kθ` for `n ∣ N_j`. -/
 theorem thetaSys_kerTheta :
     haveI := thetaSysL_fact h2 h12 hs O hO
@@ -107,8 +157,13 @@ theorem thetaSys_kerTheta :
             (hemiL_open t)) O V hV),
         ContH1.evalTriv γ (thetaKernelTemp_smul_mu hγ n)
           (classAt (thetaSysEta h2 h12 hs O hO) (thetaSysC1 h2 h12 hs O hO V hV) j n) = 1 :=
-  (exists_thetaClassTemp_thetaKernel h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
-    |>.choose_spec.choose_spec.choose_spec.2.2
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose_spec.2.2.1
+
+/-- **`L 0 ≤ K(E_q[2])`** for the chosen system (from `exists_thetaSys`). -/
+theorem thetaSys_L0 : thetaSysL h2 h12 hs O hO 0 ≤ mulByNField t.tateCurve 2 :=
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose_spec.2.2.2
 
 end System
 
@@ -127,10 +182,15 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 /-- **`ι(P) ⊆ Π^tp_Ÿ`** for the chosen theta system: the image of `P ⊆ Π^tp_X̲` under
 `ι : Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` lies in MR14's `Π^tp_Ÿ = Π^tp_Y ∩ Π^tp_{L 0}` (graph character
 of `tateDataX`, level `L 0`). For `P = Ker(χ, ε)` with `χ` the graph character of the Tate data
-of `X̲` in the coordinates of `C` and `ε` the character of `√(x − e)` this is expected true
-(naturality of tfg's graph character along the cover and along `tempPiXEquiv`, and
-`Π^tp_{L 0} ⊇ Ker ε` on `Π^tp_Y`), but **not proved** (flagged; not a published theorem, an
-identification of two constructions of the same subgroup). -/
+of `X̲` in the coordinates of `C` and `ε` the character of `√(x − e)` (`e = X(q^{1/2})`) this
+is expected true, by an argument not formalised:
+(a) naturality of tfg's graph character `TateObject.character` along the cover and along
+`tempPiXEquiv` (tfg has no such lemma), so that `χ = χ_T ∘ ι`; (b) `Π^tp_Y ∩ Ker ε ⊆ Π^tp_{L 0}`:
+`L 0` lies in the field of the `[2]`-covering `Ẍ` (`thetaSys_L0`), and on `Π^tp_Y`
+the kernel of `ε` is `Π^tp_Y ∩ Π^tp_Ẍ` (the image of `Π^tp_Y` in `E[2]` is `μ_2 = ⟨−1⟩`, and the
+Weil pairing of the `2`-torsion point `q^{1/2}` of `ε` with `−1` is nontrivial).
+**Not proved** (flagged; not a published theorem: an inclusion between two constructions of the
+same kind of subgroup; possibly false as formalised if (a) or (b) fails for the Lean objects). -/
 def ThetaYddCompat (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) : Prop :=
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO
