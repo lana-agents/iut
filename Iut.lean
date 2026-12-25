@@ -483,6 +483,7 @@ import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.Input
+import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
 import Iut.Multiradial.Lattice.LogLinkHT

@@ -90,6 +90,25 @@ instance IsmAll.group : ∀ v, Group (IsmAll D v)
 (`Iut.Multiradial.Ind2Group`). -/
 abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 
+/-! ### Named hypotheses of Phase I (moved from `Main.lean`, WP-Λ2) -/
+
+variable (D) in
+/-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
+`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
+`PivCountable` ([SemiAnbd] Prop 3.2) and `PivGalSurj` (tempered Galois theory). -/
+def Phase1StripHyp : Prop :=
+  (∀ v : Vnon D, DeltaCharacteristic D v) ∧
+    ∀ v : Vnon D, v ∈ D.VBad → PivCountable D v ∧ PivGalSurj D v
+
+variable {D} in
+/-- The quotient `Π_v ↠ G_v` (debt H3) at every `v ∈ V^non`, from `Phase1StripHyp`. -/
+theorem Phase1StripHyp.piToGQuotient (h : Phase1StripHyp D) (v : Vnon D) :
+    PiToGQuotient D v := by
+  by_cases hv : v ∈ D.VBad
+  · obtain ⟨hc, hs⟩ := h.2 v hv
+    exact piToGQuotient_of_pivCountable D v hv hc hs
+  · exact piToGQuotient_of_not_mem_VBad D v hv
+
 end Iut.Multiradial
 
 end
