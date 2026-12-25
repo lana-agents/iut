@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Input
+import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -32,21 +33,33 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   (Ind2)-group `LogShell.Ind2At P` of each input (the copies of `Ism` are built from the input;
   `RawOutput` takes an input-dependent group since WP-RAW, because a fixed group cannot act
   naturally, `LogShell/Packet.lean`). What is genuine and what is missing, precisely:
-  * (a) the log-shells `𝓘(P_{j,t,v})` at all places, with the genuine (Ind2)-action, and the
-    log-volumes of the tensor packets at `V^non`, natural by WP-A3's proved `packetVol_map`;
-    **missing:** the `ℚ`-spans `I^ℚ ⊇ 𝓘` as the datum, the action of `Ism` on the packets, the
-    archimedean packets, the procession-normalised (weighted) volume;
+  * (a) the log-shells `𝓘(P_{j,t,v})` at all places, with the genuine (Ind2)-action; the
+    log-volumes of the tensor packets at `V^non`, natural by WP-A3's proved `packetVol_map`; since
+    WP-RAW2 the integral structures `I(P_j)_p ⊆ I^ℚ(P_j)_p` of the tensor packets (IUT III,
+    Prop. 3.2 (ii); proved to span the packet over `ℚ` and to be natural) and the packet- and
+    procession-normalised log-volumes (Prop. 3.9 (i), (ii), with the weights of Rem. 3.1.1 (ii));
+    **missing:** the action of `Ism` on the packets, the archimedean packets;
   * (b) WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` at `V^non` with their generator
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
-    are not constructed (WP-B0b, WP-B2a), and are not used;
-  * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**; its embedding into
-    the packets of `P` and the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` are not constructed;
-  * the (Ind2)-group acts trivially on (a'), (b), (c) in Lean; this is a gap, not a claim of the
-    paper.
-* **Theorem 3.11 (i)** for this raw output (`thm311_i`). Formal given `run` ("follow immediately
-  from the definitions", proof of Theorem 3.11); the content is the naturality of `run`.
+    are not constructed (WP-B0b, WP-B2a; the theta class WP-B0c, PR #73, is not merged), and
+    are not used;
+  * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
+    its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
+    Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
+    `F^⊛_MOD ≅ F^⊛_mod` are not constructed;
+  * the (Ind2)-group acts trivially on all components except the log-shells in Lean; this is a
+    gap, not a claim of the paper (the model-level invariances are proved,
+    `LogShell.componentVol_proj_modelAut`, but `Ism` is not transported to the packets).
+* **Theorem 3.11 (i)** for this raw output. The functoriality and étale-picture part
+  (`thm311_i_functorial`) is formal given `run` ("follow immediately from the definitions",
+  proof of Theorem 3.11); the content is the naturality of `run`. `thm311_i` adds the **last
+  clause** (WP-Λ2): compatibility with the bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of
+  Theorem 1.5 (iii) (`Lattice/BiCoric.lean`), for the `V^non`-parts of the `D⊢`-prime-strips,
+  under the Phase I hypotheses. Its content is that a horizontal arrow of the log-theta-lattice
+  induces the full poly-isomorphism of `D⊢_△` (IUT II, Cor. 4.10 (iv)), proved by lifting
+  automorphisms of `G_v` to `O^{×μ}` (`liftFmu`).
 * **Proved pieces of Theorem 3.11 (ii)** about genuine objects:
   * the field-level ingredient of IUT III, Proposition 3.5 (ii)(a) at one place `v ∈ V^non`:
     the iterated `log` of the units stays in `ι(𝓘_{K_v}) ⊆ \bar{ℚ}_p`
@@ -65,7 +78,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
 
 ## Named hypotheses (Phase I)
 
-`Phase1StripHyp D` bundles classical inputs that are already named debts of `scripts/debts.txt`:
+`Phase1StripHyp D` (defined in `Multiradial/Input.lean` since WP-Λ2, so that `Lattice/` can be
+imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
 `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivCountable` (countability in [SemiAnbd]
 Prop 3.2) and `PivGalSurj` (tempered Galois theory, [André]). It has a line of its own in
 `scripts/debts.txt`. (The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`,
@@ -85,22 +99,31 @@ variable (D : InitialThetaData.{0})
 /-! ### The raw output, the algorithm and the multiradial representation (WP-RAW) -/
 
 /-- **The raw output of IUT III, Theorem 3.11 (i)**, computed from `D` (WP-RAW): the functor
-`P ↦ (a) × (a') × (b) × (c)` on the input groupoid, with the (Ind2)-group `LogShell.Ind2At P` of
-each input (independent copies of `Ism(P_{j,t,v})`, `v ∈ V^non`, and `ℤ/2`, `v ∈ V^arc`, one for
-each factor `P_{j,t}`, built from the input; `LogShell/Packet.lean`). The components
+`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c')` on the input groupoid, with the
+(Ind2)-group `LogShell.Ind2At P` of each input (independent copies of `Ism(P_{j,t,v})`,
+`v ∈ V^non`, and `ℤ/2`, `v ∈ V^arc`, one for each factor `P_{j,t}`, built from the input;
+`LogShell/Packet.lean`). The components
 (`Multiradial/Raw.lean`, which says what each depends on):
 
 * (a) `Raw.shellsF`: regions of the log-shells `∏_{j,t,v} 𝓘(P_{j,t,v})` (WP-A1, WP-A2);
 * (a') `Raw.volF`: log-volume functions on the tensor packets of WP-A3 (`V^non`);
 * (b) `Raw.gaussF`: WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau(P_{j,t,v})` (`V^non`);
   **not** the splitting monoids `Ψ^⊥_LGP` of IUT III Prop. 3.5 (ii)(c);
-* (c) `Raw.modF`: subsets of `∏_{v ∈ V} K_v`; independent of `P` (its datum is `M^⊛_MOD(∘D^⊚)`).
+* (c) `Raw.modF`: subsets of `∏_{v ∈ V} K_v`; independent of `P` (its datum is `M^⊛_MOD(∘D^⊚)`);
+* (a'') `Raw.integralF` (WP-RAW2): regions of the tensor packets `I^ℚ(P_j)_p`; datum the integral
+  structures `I(P_j)_p` (IUT III Prop. 3.2 (ii));
+* (a''') `Raw.nvolF` (WP-RAW2): procession-normalised log-volume functions (IUT III
+  Prop. 3.9 (i), (ii));
+* (c') `Raw.modPosF` (WP-RAW2): label-indexed regions of the packets; datum the positions of
+  `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications.
 
 The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and **trivially on the
-other components**. The latter is not the paper's action: the action of `Ism` on the packets, and
-the embeddings of (b), (c) into the packets on which (Ind2) would act, are not constructed. -/
+other components**. The latter is not the paper's action: the action of `Ism` on the packets is
+not constructed ((b) is not in the packets at all). -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
-  F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D) (Raw.modF D)))
+  F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
+    (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
+      (Raw.pairF (Raw.nvolF D) (Raw.modPosF D))))))
   act _ :=
     { smul := fun β x => (β • x.1, x.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) rfl
@@ -109,16 +132,26 @@ def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1) rfl
 
 /-- **The algorithm** (IUT III, Theorem 3.11 (i)): the data (a)–(c) constructed from the input
-procession `P` (`Raw.shellsRun`, `Raw.volRun`, `Raw.gaussRun`, `Raw.modRun`), natural in `P`.
+procession `P` (`Raw.shellsRun`, `Raw.volRun`, `Raw.gaussRun`, `Raw.modRun`, and since WP-RAW2
+`Raw.integralRun`, `Raw.nvolRun`, `Raw.modPosRun`), natural in `P`.
 Naturality of the components: (a) the images of the whole log-shells under bijections; (a')
 WP-A3's `packetVol_map` (a proved invariance of the log-volume); (b) the generator is fixed by
 `Aut(G_v)` and reads the same through every identification (`[Mzk2]` Prop. 3.2, proved); (c)
 **holds by construction** (the same datum for every input). (a) is also by construction: its
-datum is the whole log-shell, so naturality only uses that bijections preserve `Set.univ`. -/
+datum is the whole log-shell, so naturality only uses that bijections preserve `Set.univ`.
+(a'') `TensorPacket.map_image_packetIntegral` (proved: `⊗_t ⊕_v 𝓘_v` is stable under relabelling;
+independence of the identifications by construction, the datum being the union over all of them;
+`Aut(G_v)`-stability gives that each reading is exactly the lattice,
+`reading_packetIntegral`); (a''') `Raw.procNormVol_map` and `packetVol_map` (proved); (c')
+`Raw.modPosF_map_run` (relabelling proved; independence of the identifications by construction,
+the datum being the union over all of them). -/
 def run : (raw D).F.sections :=
-  ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P), fun {_ _} f =>
+  ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
+      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P), fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
-      (Prod.ext (Raw.gaussF_map_run D f) (Raw.modF_map_run D f)))⟩
+      (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
+        (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
+          (Raw.modPosF_map_run D f))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
@@ -148,17 +181,41 @@ the étale-picture poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` ca
 `alg (Prc(n',∘D⊢_T))`. **Formal given `run`** (the paper: "follow immediately from the
 definitions"): this is `thm311iShape_of_isFunctorial` applied to the naturality of `run`. The
 content is in the construction and naturality of `run`; what the raw output does and does not
-contain is listed in `raw` and `Multiradial/Raw.lean`.
-
-**Not stated (not formalized):** the last clause of IUT III Thm 3.11 (i): the induced
-poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` are "moreover
-compatible with the poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the bi-coricity
-poly-isomorphisms of Theorem 1.5 (iii) [cf. also [IUTchII], Corollaries 4.10 (iv); 4.11 (i)]".
-WP-Λ builds the log-theta-lattice, but this clause is still open: it needs the bi-coricity
-poly-isomorphisms of Theorem 1.5 (iii) (the vertical part and the `D⊢_△`/Kummer
-identifications), which are not constructed. -/
-theorem thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) :=
+contain is listed in `raw` and `Multiradial/Raw.lean`. Unconditional; the full statement with
+the last clause is `thm311_i`. -/
+theorem thm311_i_functorial : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) :=
   thm311iShape_of_isFunctorial (IsFunctorialAlg.of_section (run D)) _ _
+
+/-- **IUT III, Theorem 3.11 (i)**, with its last clause (WP-Λ2). The first conjunct is
+`thm311_i_functorial`. The last clause of the paper: the induced poly-isomorphisms
+`Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` "are, moreover, compatible with the
+bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of Theorem 1.5, (iii) [cf. also [IUTchII],
+Corollaries 4.10, (iv); 4.11, (i)]" (`references/iut3.txt`, l.9040–9053). Here (second conjunct),
+for all `n, n'`:
+
+* the isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the étale-picture poly-isomorphism (the
+  component at the label `0` of the capsule `S^±_1 = {0}`, `restrict0`) are **exactly** the
+  bi-coricity poly-isomorphism `biCoric h (n, 0) (n', 0)` (`Lattice/BiCoric.lean`: composites
+  along paths of the log-theta-lattice of the isomorphisms of `D⊢_△` induced by the vertical and
+  horizontal arrows);
+* every member of the bi-coricity poly-isomorphism is induced by a member `f` of the étale-picture
+  poly-isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP`.
+
+**Scope.** Only the `V^non`-parts of the `D⊢`-prime-strips: WP-T's `F^{⊢×μ}`-strips do not record
+the `TM^⊢`-objects at `V^arc` (IUT II, Def. 4.9 (v)), so the horizontal arrows induce nothing on the
+`V^arc`-parts. Proved from `restrict0_etalePicture` (which rests on `biCoric_eq_univ`: the
+horizontal arrows induce the full poly-isomorphism of `D⊢_△`, `horizVdash_surjective`) and
+`thm311_i_functorial`. Under the Phase I hypotheses `h` (used for the mono-analyticisation in the
+vertical arrows and for the existence of vertical arrows). -/
+theorem thm311_i (h : Phase1StripHyp D) :
+    Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
+      ∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h (n, 0) (n', 0) ∧
+        ∀ c ∈ biCoric h (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
+          MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n') := by
+  refine ⟨thm311_i_functorial, fun n n' => ⟨restrict0_etalePicture h n n', fun c hc => ?_⟩⟩
+  rw [← restrict0_etalePicture h n n'] at hc
+  obtain ⟨f, hf, rfl⟩ := hc
+  exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
 
 /-! ### Proved pieces of Theorem 3.11 (ii) -/
 
@@ -176,22 +233,6 @@ theorem thm311_ii_a_upperSemi_non (v : Vnon D) (m : ℕ) :
     UpperSemi (LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v))
       (LogLink.logIterSet (FStrip.ofThetaData D) v m) :=
   LogLink.logIterSet_subset_logShell _ v m
-
-variable (D) in
-/-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
-`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
-`PivCountable` ([SemiAnbd] Prop 3.2) and `PivGalSurj` (tempered Galois theory). -/
-def Phase1StripHyp : Prop :=
-  (∀ v : Vnon D, DeltaCharacteristic D v) ∧
-    ∀ v : Vnon D, v ∈ D.VBad → PivCountable D v ∧ PivGalSurj D v
-
-/-- The quotient `Π_v ↠ G_v` (debt H3) at every `v ∈ V^non`, from `Phase1StripHyp`. -/
-theorem Phase1StripHyp.piToGQuotient (h : Phase1StripHyp D) (v : Vnon D) :
-    PiToGQuotient D v := by
-  by_cases hv : v ∈ D.VBad
-  · obtain ⟨hc, hs⟩ := h.2 v hv
-    exact piToGQuotient_of_pivCountable D v hv hc hs
-  · exact piToGQuotient_of_not_mem_VBad D v hv
 
 /-- **Kummer theory of prime-strips** (IUT I, Corollary 5.3 (ii) over all of `V`; used in IUT III,
 Theorem 3.11 (ii) to relate the Frobenius-like data to the étale-like data): for genuine

@@ -273,7 +273,10 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # Merge with main after #36/#37 (both 40 at DeltaCharacteristic): 40 + 3 = 43 (recounted with shell_lint.sh --debts).
 # WP-Λ (PR #81): Phase1StripHyp 7 -> 8, the section variable of Thm 1.5 (i), (iv) in
 # Multiradial/Lattice/Lattice.lean (vert_toD_bijective, vertCoric, vert_nonempty, dVdash, logShell).
-Phase1StripHyp	8	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+# WP-Λ2 (PR #85): definition moved Main.lean -> Input.lean (count unchanged); 8 -> 10: the section
+# variable of Lattice/BiCoric.lean (vertVdash, biCoric, restrict0_etalePicture, biCoricLogShell) and
+# the hypothesis of thm311_i (Main.lean), which now includes the last clause of Thm 3.11 (i).
+Phase1StripHyp	10	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities

@@ -497,6 +497,7 @@ import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
+import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
 import Iut.Multiradial.Lattice.LogLinkHT
@@ -513,6 +514,7 @@ import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
+import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket
