@@ -23,9 +23,9 @@ record the `TM^⊢`-object. This file builds the constituent **from** a `TM^⊢`
   `ker_kummerArcN`, proved; surjective), compatible with `oxMuT T = C^×/(torsion)`
   (`oxMuNToOxMu`, `oxMuNToOxMu_kummerArcN`, proved);
 * `blackArcOf T = {1} ↷ C→ × C^×/(torsion)`, the `F^{⊢▶×μ}`-data determined by `T`;
-* `blackArcMap f`: every isomorphism `f : T ≅ T'` of `TM^⊢` induces an isomorphism of these data
-  (functorial: `blackArcMap_trans`, `blackArcMap_refl`), compatible with the Kummer surjections
-  (`kummerArcN_map`, proved);
+* `blackArcOfMap f`: every isomorphism `f : T ≅ T'` of `TM^⊢` induces an isomorphism of these
+  data (functorial: `blackArcOfMap_trans`, `blackArcOfMap_refl`), compatible with the Kummer
+  surjections (`kummerArcN_map`, proved);
 * `blackArcOfModel : blackArcOf tmModel ≅ fBlackArcModel` (proved: `(O^▷_ℂ)^× ≅ S¹`,
   `unitsOrhdCircle`), hence `DVdashArcComp.toBlack : DVdashArcComp → FBlackArcComp` and
   `DVdashStrip.blackArc`.
@@ -120,22 +120,23 @@ theorem kummerArcN_map (f : T.Iso T') (N : ℕ) (u : (T.M)ˣ) :
 
 /-- **The isomorphism of `F^{⊢▶×μ}`-data induced by an isomorphism of `TM^⊢`** (functorial
 algorithm in `D⊢_w`). -/
-def blackArcMap (f : T.Iso T') : (blackArcOf T).Iso (blackArcOf T') :=
+def blackArcOfMap (f : T.Iso T') : (blackArcOf T).Iso (blackArcOf T') :=
   ⟨ContinuousMulEquiv.refl _, (rayIso f).prodCongr (oxMuIso f), fun _ _ => rfl⟩
 
-theorem blackArcMap_apply (f : T.Iso T') (x : T.ray) (u : (T.M)ˣ) :
-    (blackArcMap f).M (x, (u : oxMuT T)) = (rayIso f x, ((unitsIso f u : (T'.M)ˣ) : oxMuT T')) :=
+theorem blackArcOfMap_apply (f : T.Iso T') (x : T.ray) (u : (T.M)ˣ) :
+    (blackArcOfMap f).M (x, (u : oxMuT T)) = (rayIso f x, ((unitsIso f u : (T'.M)ˣ) : oxMuT T')) :=
   rfl
 
 /-- **Functoriality: composites** (proved). -/
-theorem blackArcMap_trans (f : T.Iso T') (g : T'.Iso T'') (x : (blackArcOf T).M) :
-    (blackArcMap (f.trans g)).M x = (blackArcMap g).M ((blackArcMap f).M x) := by
+theorem blackArcOfMap_trans (f : T.Iso T') (g : T'.Iso T'') (x : (blackArcOf T).M) :
+    (blackArcOfMap (f.trans g)).M x = (blackArcOfMap g).M ((blackArcOfMap f).M x) := by
   obtain ⟨r, u⟩ := x
   induction u using QuotientGroup.induction_on with
   | H u => rfl
 
 /-- **Functoriality: identities** (proved). -/
-theorem blackArcMap_refl (x : (blackArcOf T).M) : (blackArcMap (TMVdash.Iso.refl T)).M x = x := by
+theorem blackArcOfMap_refl (x : (blackArcOf T).M) :
+    (blackArcOfMap (TMVdash.Iso.refl T)).M x = x := by
   obtain ⟨r, u⟩ := x
   induction u using QuotientGroup.induction_on with
   | H u => rfl
@@ -168,7 +169,7 @@ def blackArcOfModel : (blackArcOf tmModel).Iso fBlackArcModel :=
 /-- **The `F^{⊢▶×μ}`-constituent of a `D⊢`-constituent** at `w ∈ V^arc` (IUT II, Def. 4.9 (v),
 read as an algorithm in `D⊢_w`; depends only on the `TM^⊢`-object). -/
 def DVdashArcComp.toBlack (X : DVdashArcComp) : FBlackArcComp :=
-  ⟨blackArcOf X.T, X.equiv_model.map fun f => (blackArcMap f).trans blackArcOfModel⟩
+  ⟨blackArcOf X.T, X.equiv_model.map fun f => (blackArcOfMap f).trans blackArcOfModel⟩
 
 variable {D : InitialThetaData.{0}}
 

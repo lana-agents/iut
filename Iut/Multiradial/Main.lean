@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.Input
 import Iut.Multiradial.Lattice.BiCoric
+import Iut.Multiradial.Lattice.BiCoricArc
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -28,7 +29,7 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   (IUT I, Definition 4.1 (iii), (iv), isomorphisms of IUT I, §0), the processions `Input D`,
   `Prc(n,∘D⊢_T)` (`coricProc`), the étale-picture symmetries (`etalePicture`).
   **Caveat H5 (WP-ARC):** the input only sees `TM^⊢`-objects at `V^arc`; the archimedean `D_v`
-  of `D`-/`F`-strips is now `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under
+  of `D`- and `F`-strips is now `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under
   `LatticeUniformization`), not one fixed `E_{Λ₀}`; its comparison with the orbispace of `E_v`
   is not formalised.
 * **The raw output, computed from `D`** (`raw`, components in `Multiradial/Raw.lean`), with the
@@ -209,21 +210,41 @@ for all `n, n'`:
 * every member of the bi-coricity poly-isomorphism is induced by a member `f` of the étale-picture
   poly-isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP`.
 
-**Scope.** Only the `V^non`-parts of the `D⊢`-prime-strips: WP-T's `F^{⊢×μ}`-strips do not record
-the `TM^⊢`-objects at `V^arc` (IUT II, Def. 4.9 (v)), so the horizontal arrows induce nothing on the
-`V^arc`-parts. Proved from `restrict0_etalePicture` (which rests on `biCoric_eq_univ`: the
-horizontal arrows induce the full poly-isomorphism of `D⊢_△`, `horizVdash_surjective`) and
+* (WP-ARC) **the whole strip, with its `V^arc`-part**: the pairs (`V^non`-part, `V^arc`-part)
+  induced by the étale-picture poly-isomorphism are exactly
+  `biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`, and every such pair is induced by a member `f`
+  of the étale-picture poly-isomorphism carrying `n,∘R^LGP` to `n',∘R^LGP`
+  (`restrict0Full_etalePicture`, `Lattice/BiCoricArc.lean`).
+
+**Scope.** At `V^non`, bi-coricity uses the vertical and the horizontal arrows (WP-Λ2). At `V^arc`
+(WP-ARC) only the **horizontal** arrows enter (`biCoricArc`: horizontal paths of the row `0`): the
+mono-analyticisation `D_v ↦ D⊢_v` at `V^arc` is defined on objects only, so the vertical arrows
+induce nothing there. The archimedean portion of a horizontal arrow is read with the `D⊢_w`-data
+of IUT II, Def. 4.9 (v) (`horizArc`, the full poly-isomorphism of the constituents
+`blackArcOf D⊢_w`; a modelling choice, not derived from WP-T's `horiz D a`, whose archimedean
+constituents do not record `D⊢_w`); its fullness on `D⊢_w` holds **by construction**. Proved from
+`restrict0_etalePicture` (which rests on `biCoric_eq_univ`: the horizontal arrows induce the full
+poly-isomorphism of `D⊢_△`, `horizVdash_surjective`), `restrict0Full_etalePicture` and
 `thm311_i_functorial`. Under the Phase I hypotheses `h` (used for the mono-analyticisation in the
 vertical arrows and for the existence of vertical arrows). -/
 theorem thm311_i (h : Phase1StripHyp D) :
     Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
-      ∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h (n, 0) (n', 0) ∧
+      (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h (n, 0) (n', 0) ∧
         ∀ c ∈ biCoric h (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
+          MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
+      ∀ n n' : ℤ, (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
+          biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧
+        ∀ c ∈ biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n', ∃ f ∈ etalePicture D n n',
+          (restrict0 f, restrict0Arc f) = c ∧
           MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n') := by
-  refine ⟨thm311_i_functorial, fun n n' => ⟨restrict0_etalePicture h n n', fun c hc => ?_⟩⟩
-  rw [← restrict0_etalePicture h n n'] at hc
-  obtain ⟨f, hf, rfl⟩ := hc
-  exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
+  refine ⟨thm311_i_functorial, fun n n' => ⟨restrict0_etalePicture h n n', fun c hc => ?_⟩,
+    fun n n' => ⟨restrict0Full_etalePicture h n n', fun c hc => ?_⟩⟩
+  · rw [← restrict0_etalePicture h n n'] at hc
+    obtain ⟨f, hf, rfl⟩ := hc
+    exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
+  · rw [← restrict0Full_etalePicture h n n'] at hc
+    obtain ⟨f, hf, rfl⟩ := hc
+    exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
 
 /-! ### Proved pieces of Theorem 3.11 (ii) -/
 
