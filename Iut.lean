@@ -190,6 +190,8 @@ import Iut.EtaleTheta.Env.CycRigidity
 import Iut.EtaleTheta.Env.CycTransport
 import Iut.EtaleTheta.Env.Envelope
 import Iut.EtaleTheta.Env.EtThThm16
+import Iut.EtaleTheta.Env.Evaluation
+import Iut.EtaleTheta.Env.GaussMonoid
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
@@ -203,6 +205,7 @@ import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
+import Iut.EtaleTheta.Env.ThetaCover
 import Iut.EtaleTheta.Env.ThetaLTors
 import Iut.EtaleTheta.Env.ThetaMonoid
 import Iut.EtaleTheta.Env.ThetaSystem
@@ -247,6 +250,7 @@ import Iut.EtaleTheta.ThetaCuspPoints
 import Iut.EtaleTheta.ThetaCuspTame
 import Iut.EtaleTheta.ThetaDelta
 import Iut.EtaleTheta.ThetaDivision
+import Iut.EtaleTheta.ThetaEvalPoints
 import Iut.EtaleTheta.ThetaIsogeny
 import Iut.EtaleTheta.ThetaKerTheta
 import Iut.EtaleTheta.ThetaLevel
@@ -279,6 +283,7 @@ import Iut.Frobenioid.Angular.Frobenioid
 import Iut.Frobenioid.Angular.Kummer
 import Iut.Frobenioid.Angular.Props
 import Iut.Frobenioid.Arch
+import Iut.Frobenioid.ArithDivRigid
 import Iut.Frobenioid.BaseEquiv
 import Iut.Frobenioid.Basic
 import Iut.Frobenioid.Cor411Rlf
@@ -321,6 +326,7 @@ import Iut.Frobenioid.Model
 import Iut.Frobenioid.ModelFib
 import Iut.Frobenioid.ModelFrobenioid
 import Iut.Frobenioid.ModelTypes
+import Iut.Frobenioid.NFKummerRigid
 import Iut.Frobenioid.NaiveFrob
 import Iut.Frobenioid.OrbitMap
 import Iut.Frobenioid.OrhdField
@@ -357,13 +363,18 @@ import Iut.Frobenioid.Tempered.EllTateCusp
 import Iut.Frobenioid.Tempered.EllTheta
 import Iut.Frobenioid.Tempered.EnvChoice
 import Iut.Frobenioid.Tempered.EnvTransport
+import Iut.Frobenioid.Tempered.FieldFrob
+import Iut.Frobenioid.Tempered.FieldKummer
 import Iut.Frobenioid.Tempered.FracPair
+import Iut.Frobenioid.Tempered.GaloisFieldPrimes
+import Iut.Frobenioid.Tempered.GaloisKummerRoots
 import Iut.Frobenioid.Tempered.Hull
 import Iut.Frobenioid.Tempered.HullEquiv
 import Iut.Frobenioid.Tempered.KbarCompletion
 import Iut.Frobenioid.Tempered.KummerTransport
 import Iut.Frobenioid.Tempered.PadicEmbed
 import Iut.Frobenioid.Tempered.PiTpONS
+import Iut.Frobenioid.Tempered.PoleOrder
 import Iut.Frobenioid.Tempered.PrimeDiv
 import Iut.Frobenioid.Tempered.RatFunAnnulus
 import Iut.Frobenioid.Tempered.RatFunBase
@@ -416,6 +427,7 @@ import Iut.Frobenioid.Wall
 import Iut.HodgeTheater.Bridge
 import Iut.HodgeTheater.DStar
 import Iut.HodgeTheater.DStarCKu
+import Iut.HodgeTheater.DStarCmodAut
 import Iut.HodgeTheater.DStarConj
 import Iut.HodgeTheater.DStarCore
 import Iut.HodgeTheater.DStarDescent
@@ -461,6 +473,7 @@ import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.Global.AutStar
 import Iut.Multiradial.Global.Contracted
+import Iut.Multiradial.Global.CycloRigid
 import Iut.Multiradial.Global.DCirc
 import Iut.Multiradial.Global.InnerH1
 import Iut.Multiradial.Global.KummerMMOD
@@ -487,12 +500,16 @@ import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
+import Iut.Multiradial.MonoTheta.GaussMonoid
+import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
+import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcLogShell
+import Iut.Multiradial.PrimeStrip.ArcMonoAn
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
@@ -505,9 +522,14 @@ import Iut.Multiradial.PrimeStrip.Cor53Vdash
 import Iut.Multiradial.PrimeStrip.DeltaCharEt
 import Iut.Multiradial.PrimeStrip.FRlf
 import Iut.Multiradial.PrimeStrip.FRlfBlack
+import Iut.Multiradial.PrimeStrip.FaithfulTempFrob
 import Iut.Multiradial.PrimeStrip.FibreIso
+import Iut.Multiradial.PrimeStrip.FieldAutRigid
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
+import Iut.Multiradial.PrimeStrip.GalModelLift
+import Iut.Multiradial.PrimeStrip.GalModelLiftComap
+import Iut.Multiradial.PrimeStrip.GalModelRigid
 import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.IsoClass
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -525,6 +547,8 @@ import Iut.Multiradial.PrimeStrip.LocalNFDescent
 import Iut.Multiradial.PrimeStrip.LocalNFPoints
 import Iut.Multiradial.PrimeStrip.LocalNFStage
 import Iut.Multiradial.PrimeStrip.LocalOpenBridge
+import Iut.Multiradial.PrimeStrip.ModelAutKummer
+import Iut.Multiradial.PrimeStrip.ModelAutPsi
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
 import Iut.Multiradial.PrimeStrip.MonoAn
 import Iut.Multiradial.PrimeStrip.Mu
@@ -545,6 +569,7 @@ import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.Rebase
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.Strip
+import Iut.Multiradial.PrimeStrip.TauLiftBad
 import Iut.Multiradial.PrimeStrip.TempDeckAut
 import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
@@ -565,10 +590,12 @@ import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.HT
+import Iut.Multiradial.Theater.HTProc
 import Iut.Multiradial.Theater.LabCuspModel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
+import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
@@ -769,6 +796,7 @@ import Iut.Reconstruction.Uchida.Basic
 import Iut.Reconstruction.Uchida.FunctionField
 import Iut.Reconstruction.Uchida.KappaCoric
 import Iut.ThetaLink.Gauss
+import Iut.ThetaLink.GaussEval
 import Iut.ThetaLink.Kummer
 import Iut.ThetaLink.Link
 import Iut.ThetaLink.PrimeStrip
