@@ -226,6 +226,7 @@ import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
+import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
 import Iut.EtaleTheta.TemperedActsBy
