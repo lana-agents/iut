@@ -72,7 +72,18 @@ fetch_asset() {
   if [ -n "${LAKE_CACHE_LOCAL:-}" ]; then
     cat "$LAKE_CACHE_LOCAL/$2"
   else
-    curl -fsSL --retry 3 "https://github.com/$repo/releases/download/$1/$2"
+    # A release that is being republished may answer 404 for a moment: retry a few times.
+    local i=1 status=0
+    while :; do
+      status=0
+      curl -fsSL --retry 3 "https://github.com/$repo/releases/download/$1/$2" || status=$?
+      # exit status 22 is an HTTP error (404 included); data already written is not repeated
+      # because the 404 body is not output with -f.
+      if [ "$status" -ne 22 ] || [ "$i" -ge "${LAKE_CACHE_404_TRIES:-4}" ]; then return "$status"; fi
+      log "download of $2 failed (HTTP error), retrying in $((i * 5))s"
+      sleep $((i * 5))
+      i=$((i + 1))
+    done
   fi
 }
 
