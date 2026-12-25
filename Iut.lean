@@ -494,6 +494,7 @@ import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
+import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
 import Iut.Multiradial.Lattice.LogLinkHT
