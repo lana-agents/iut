@@ -88,10 +88,12 @@ variable {k : Type} [Field k] [CharZero k] {X : Orbicurve k}
 /-- **The `±`-label of a cuspidal place**: the class of its torsion point in `Q = E(k)[ℓ]/M`. -/
 def cuspQ (c : CuspPlace X) : X.Q := X.toQ c.T
 
+omit [CharZero k] in
 /-- Without the `±`-flag, the cusps of `X` are the elements of `Q`. -/
 lemma cuspOf_injective (hpm : X.pm = false) : Function.Injective X.cuspOf := by
   intro a b h
   have h' := Quot.eqvGen_exact h
+  clear h
   induction h' with
   | rel x y hxy =>
     rcases hxy with e | ⟨e, -⟩
@@ -101,6 +103,7 @@ lemma cuspOf_injective (hpm : X.pm = false) : Function.Injective X.cuspOf := by
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
+omit [CharZero k] in
 lemma cuspQ_eq_iff (hpm : X.pm = false) {c c' : CuspPlace X} :
     cuspQ c = cuspQ c' ↔ c.cusp = c'.cusp :=
   ⟨congrArg X.cuspOf, fun h => cuspOf_injective hpm h⟩

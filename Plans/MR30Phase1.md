@@ -243,6 +243,7 @@ transiently.
 | `PivRatPoint` | `Nonempty (RatPoint (DGv D v))`: a place of `Ω` over a `K_v`-rational point of `X̲_v` | **PROVED** (P-PivRatPoint, PR #60): `PrimeStrip.pivRatPoint` from `Genuine.nonempty_ratPoint` (`Anabelian/Genuine/RatPoint.lean`), for any `(E, ℓ, M, ±)` over a field of characteristic 0: a Chevalley extension to `Ω` of the place at infinity of `k(E)` along the embedding `k(E) → Ω` sending the generic point to `Q_ℓ`; `F_X ⊆ k(Q_ℓ)`, so residues on `F_X` are rational. Depends on `D` only through the curve `X̲_v` over `K_v`; no published theorem assumed (Mathlib, `elliptic-curves` `exists_const_ordInfty_sub_pos`, tfg `ValuationSubring.exists_comap_eq`, `curves-jacobian` `isIntegral_residueField_of_rational`). Its debts.txt line is deleted; it is no longer a conjunct of `Phase1StripHyp` nor a hypothesis of `resInputs_phase1…`, `HT.isoToD_bijective_phase1`, `piToGQuotient_of_pivCountable`. Note: tfg's `RatPoint` only asks for a place with rational residues on `F_X`; it is the paper's "rational point" in that form |
 | `LevelsDominated` | C1: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j` (a structural fact about the tempered coverings; no exact published statement found in `references/etth.txt`, `references/semianbd.txt`) | **Discharged (P-LevelsDominated, 2026-12-23): proved, not assumed.** `levelsDominated_tate` (`EtaleTheta/TemperedNGonInput.lean`) proves it for the Tate curve `X = E_q ∖ {O}` over a complete nonarchimedean `K` of characteristic `0` with `‖2‖ = 1` and `s² = q`, at every base point `V` over the unit ball `O`, for every system of levels with `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` (it depends on the levels only through this inclusion). It is `levelsDominated_of_zM` applied to `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, from the explicit `2N_j`-gon models of `E_{q^{N_j}}` over the Tate `2`-gon and tfg's `NGon.exists_object`/`FourGon.exists_object`, TFGD runs 6–9). No named hypothesis is used. The theta system of `exists_etaleThetaSystem` satisfies the inclusion, so C1 is exposed as a *proved* binder `hC1` (by `levelsDominated_tate`) in all theta-system existentials: `exists_thetaClassTemp_points`, `exists_thetaClassTemp_cusps`, `exists_thetaClassTemp_deltaTheta`, `exists_thetaClassTemp_thetaKernel`, `exists_thetaClassTemp_prop13` (all in `EtaleTheta/ThetaKerTheta.lean`; the first three were moved there from `ThetaTemperedPoint/Cusp/Prop13.lean`, which `TemperedNGonInput.lean` imports), `exists_thetaRep_inputs`, `exists_thetaEnv(U)_rigidity(_cX)`; their classes are taken at `hC1 V hV`, with no remaining premise `∀ hC1`. Not yet done: (a) the statement for the genuine `Π_v` of `D` at `v ∈ V^bad` is not stated, because the theta class at `v` is still the argument `x` of `envD` (WP-B0b transports the Tate-curve system to `Π_v`; IUT I Def. 3.1 (b) gives odd residue characteristic at `V^bad`, hence `‖2‖ = 1`; WP-B0b must also supply `s`); (b) `piYddotX` (`Π^tp_Y ∩ Π^tp_{L 0}`) agrees with [EtTh]'s `Π^tp_Ÿ` by an argument in the `piYddotX` docstring, not by a Lean proof. The debts.txt line is deleted. The remaining occurrences of `LevelsDominated` are hypotheses of generic lemmas (arbitrary Tate data and levels, where C1 is false in general) |
 | `PiYFIOpen` (MR13) | "every finite-index subgroup of `Π^tp_Y` is open" (`EtaleTheta/FISlimReduction.lean`); with `TempSlimPiX` it gives `FISlim Π^tp_Y` | no published source known, and possibly false (`Π^tp_Y` is not topologically finitely generated). **Remove** it by moving the `FISlim` consumers to the open-subgroup form of [EtTh] Prop 2.11 with continuous isomorphisms, or by a dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`) |
+| `Aut_+(D_v)`, `D-Θ^±`-, `D-Θ`-bridges (WP-H2e) | IUT I Def 6.1 (iii), 6.4, 4.6 (ii), Prop 6.7 | **partly done, PR #75** (§4 WP-H2e): `Aut_+` from local `±`-labels at the genuine `Π_v` (separation proved at `V^good` only; labels from the Galois model, not group-theoretic); bridges by transport of the model (`nonempty_iso` by construction); Prop 6.7 proved at `V^good`; at `V^bad` the evaluation sections are an input (`SectionFamily`), not constructed. No new named debt |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1. **WP-T (PR #74):** IUT II Cor 4.10 (iii) (nonempty full poly-iso), (iv) at `V^non` (unit portions are the full poly-iso), Rem 4.10.3 (iii), IUT III Def 3.8 (i) / Rem 3.8.1 (Θ-pilot ↦ q-pilot) are proved for the strips of `D`, with no hypotheses, relative to the modelling choice `FRlfBlackData.SIso` (`ℝ_{>0}`-scaled global part, Cor 4.10 (v)). Cor 4.10 (vi) and Cor 4.11 hold by construction or are combinatorial. Not yet for the strips of an `HT` (§4 WP-T) |
 
@@ -614,6 +615,44 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `G_v → Π_v` at `V^bad` for the genuine `Π_v`; WP-B2a has them only for MR14's Tate curve.
       The gluings (Cor 5.6 (iii), 6.12 (ii), Prop 6.7) need both. None of this depends on `V^bad`
       Frobenioid rigidity (#67, WP-H2d).
+- **WP-H2e** (after WP-H2c part 2) *`Θ^±`- and `Θ`-bridges and the gluings* (IUT I Def 4.6, 6.1 (iii),
+  6.4, 6.11; Cor 5.6 (iii), 6.12 (ii), Prop 6.7).
+  - *Status (2026-12-25, PR #75, branch `wp-h2e`): partly done.* All at `v ∈ V^non`, objects level.
+    - **Blocker (a), done in the following form.** `Theater/PlusAut.lean` (generic group theory):
+      `Aut_+` / `Aut_±` for a group with decomposition groups over labels in an abelian group `Q`
+      (automorphisms acting on labels by `z ↦ z + b` resp. `z ↦ ±z + b`), inner automorphisms positive
+      (`DecConj`), the sign with kernel `Aut_+` under separation `Sep`, pull-back of `DecConj`/`Sep`
+      along homomorphisms. `Theater/LocalPmLabel.lean`: the instance at the genuine `Π_v` with the
+      cuspidal places of `X̲_v` and the preimages of the cuspidal decomposition groups of `π₁(X̲_v)`
+      (`decV`; tempered-to-étale at `V^bad`). Proved: `DecConj` at all `v`, `Sep` ([AbsTopI] Lemma
+      4.5 (v)) at `V^good` (`sepV_of_good`), hence the sign `signV` with kernel `autPlusV` there.
+      At `V^bad`, `Sep` only under an unproved density hypothesis (`sepV_of_dense`, no consumer).
+      `PrimeStrip/XvTorsion.lean`: `|E(K_v)[ℓ]| = ℓ²` (`card_torsion_Xv`). **Deviations:** labels
+      are read off the Galois model of `Π_v`, not group-theoretically from an abstract `†D_v`; that
+      every automorphism lies in `Aut_±` is not proved; `Aut_+` allows translations of the labels
+      (the model `X̲_v` has automorphisms translating the cusps); at `V^bad` the repository's `Π_v` is
+      the tempered group of `X̲_v`, not of `X̲̲_v`.
+    - **`D-Θ^±`-bridges, done (model level, by transport).** `Theater/ThetaPmBridge.lean`: signed
+      `+`-full poly-automorphisms of `B(P)⁰` (members are isomorphisms; signs multiply;
+      `Aut_+ ∘ signed = signed = signed ∘ Aut_+`), at `D_v`; the model `φ^Θ±` (Ex 6.2 (i)) and
+      Ex 6.2 (ii), (iii) compatibilities (`negOne_compat`, `signed_compat`; nonemptiness of the
+      negative poly-automorphism is not proved); `DPmBridge` (Def 6.4 (i)) with isomorphisms,
+      `ofThetaData`, `nonempty_iso`; `DPmEllHT` (Def 6.4 (iii), with `phiEllT` of `DHT`), `toPmBridge`,
+      `ofThetaData`, `nonempty_iso`. The `nonempty_iso`s hold by construction (every bridge is a
+      transport of the model); not proofs of Cor 6.12 / Prop 6.6.
+    - **`D-Θ`-bridges and Prop 6.7: done at `V^good`, `V^bad` blocked by (b).**
+      `Theater/ThetaBridge.lean`: `PolyMor.pull_full`; the model `φ^Θ` (Ex 4.4) with the `V^bad`
+      part a function of an input family `sec` of homomorphisms `G_v → Π_v`; `DThetaBridge`
+      (Def 4.6 (ii)); `DThetaBridge.phi_good` (at `V^good` every constituent is the full
+      poly-isomorphism, choice-free); `DPmBridge.toTheta` (Prop 6.7) with `toTheta_phi_good` and
+      `phi_subset_toTheta_good` (the `+`-full constituents lie in the full ones). At `V^bad`,
+      `toTheta` depends on isomorphisms chosen from `isPm` and on `sec`.
+    - **Not done.** (b) genuine evaluation sections `G_v → Π_v` at `V^bad` (needs a change of base
+      point for the tempered `Π_v`, cf. `PrimeStrip/PivBadH3.lean`, and the evaluation points on
+      `X̲_v` of `D`, which WP-B2a has only on MR14's Tate curve); the gluing of the `D-Θ`-bridge with
+      the `D-NF`-bridge of `DHT` (Cor 5.6 (iii), 6.12 (ii); `†D_J` is still independent of `†D_T`);
+      the identification `†D_≻ = †D_0` of Prop 6.7, well-definedness/functoriality of `toTheta`;
+      replacing `full` by `Aut_+` in the model `φ^Θell` (Ex 6.3 (i)); the `F`-level bridges of `HT`.
 - **WP-H2d** (after P-Cor53iv) *A faithful tempered Frobenioid at `V^bad`.*
   - *Status (2026-12-24, PR #69, branch `wp-h2d-faithful-tempfrob`): (1) done, (2) reduced, (3) done.*
     Design note: `Plans/WPH2dFaithfulTempFrob.md`.

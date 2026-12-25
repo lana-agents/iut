@@ -12,6 +12,11 @@
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
 # (no consumer yet), so it has no line either.
+# WP-H2e (2026-12-25, PR #75, Theater/{PlusAut,LocalPmLabel,ThetaPmBridge,ThetaBridge}.lean): no named
+# debt added. Two unproved inputs are explicit arguments, not debts (no consumer reaches Main): the
+# density hypothesis `hdense` of `sepV_of_dense` (Sep at V^bad; expected true from the comparison of
+# tempered and profinite cuspidal decomposition groups, source not checked) and the section family
+# `sec : SectionFamily D` (the genuine evaluation sections at V^bad are not constructed).
 # WP-C3 (PR #59) adds hDGC +22, hEl +21 on top of main's 404 / 99 (see the WP-C3 note below).
 hDGC	426	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	120	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
