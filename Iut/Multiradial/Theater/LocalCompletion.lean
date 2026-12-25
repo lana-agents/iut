@@ -273,20 +273,25 @@ instance : AddCommGroup (LocMul L π ι) := inferInstanceAs (AddCommGroup (locMu
 /-- The underlying element of `\bar{ℚ}_p^×`. -/
 def val (x : LocMul L π ι) : PAdicGalois.Mul p := (show locMul L ι from x).1
 
+omit [IsAlgClosed Fb] [CharZero Fb] [Algebra.IsAlgebraic ℚ Fb] in
 lemma val_mem (x : LocMul L π ι) : x.val ∈ locMul L ι := (show locMul L ι from x).2
 
 /-- The element given by a unit of `L(ι(F̄))`. -/
 def mk (m : PAdicGalois.Mul p) (hm : m ∈ locMul L ι) : LocMul L π ι :=
   (⟨m, hm⟩ : locMul L ι)
 
+omit [IsAlgClosed Fb] [CharZero Fb] [Algebra.IsAlgebraic ℚ Fb] in
 @[simp] lemma val_mk (m : PAdicGalois.Mul p) (hm : m ∈ locMul L ι) :
     (mk (π := π) m hm).val = m := rfl
 
+omit [IsAlgClosed Fb] [CharZero Fb] [Algebra.IsAlgebraic ℚ Fb] in
 lemma val_injective : Function.Injective (val (π := π) (ι := ι)) :=
   fun _ _ h => Subtype.ext h
 
+omit [IsAlgClosed Fb] [CharZero Fb] [Algebra.IsAlgebraic ℚ Fb] in
 @[simp] lemma val_add (x y : LocMul L π ι) : (x + y).val = x.val + y.val := rfl
 
+omit [IsAlgClosed Fb] [CharZero Fb] [Algebra.IsAlgebraic ℚ Fb] in
 @[simp] lemma val_zero : (0 : LocMul L π ι).val = 0 := rfl
 
 /-- `σ ∈ G_L` maps `L(ι(F̄))` into itself. -/

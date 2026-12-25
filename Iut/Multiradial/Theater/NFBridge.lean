@@ -85,8 +85,9 @@ This file builds these from initial Θ-data `D` and records them at object level
   `CmodSemiAbsConj` (a consequence of [AbsTopIII] Thm. 1.9 functoriality for `C_{F_mod}` together
   with an elementary field-of-moduli argument, see its docstring).
 * The lift `ψ^NF : ‡F_J → ‡F^⊚` of the `D-NF`-bridge (Definition 5.5 (i) (d)) is not here. Its
-  target is defined through the localisations `‡F^⊚|δ` at the `δ`-valuations (Example 5.4 (iv)),
-  and these need the decomposition groups and the local Frobenioids of `F^⊚`.
+  target is defined through the localisations `‡F^⊚|δ` at the `δ`-valuations (Example 5.4 (iv)).
+  WP-H2f: `Theater/FCircLoc.lean` (the localisations at `V^non`) and `Theater/NFBridgePsi.lean`
+  (`HT.psiNF`).
 * The model `†D^⊛` is `B(π₁(C_{F_mod}))⁰` with the genuine `π₁` of the algebro-geometric model
   `C_{F_mod}` (`HodgeTheater/DStar.lean`), not the group reconstructed from `π₁(†D^⊚)`
   ([AbsTopII] Cor. 3.3 (i); characterised in `HodgeTheater/DStarCore.lean`).

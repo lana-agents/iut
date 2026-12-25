@@ -36,7 +36,8 @@ of `K` over `v ∈ V_mod^non` whose decomposition groups are the images of `Π_v
 * **`DecompEmbExists D`** (named input, **not proved**; see its docstring and
   `scripts/debts.txt`): `LocEmb D v` is nonempty for every `v ∈ V^non`.
 * **`fCircLocFrob D v ι`**: the localisation `F^⊚|_v` at `v ∈ V^non`, the Galois model Frobenioid
-  over `D_v = B^{(temp)}(Π_v)⁰` of the `Π_v`-module `L_v(ι(F̄))^×` (the completion of `F̄` along `ι`,
+  over `D_v = B^{(temp)}(Π_v)⁰` of the `Π_v`-module `L_v(ι(F̄))^×` (the completion of `F̄` along
+  `ι`,
   `LocMul`) with `Φ = ord(O^▷)^{pf} ≅ ℚ_{≥0}`.
 * **`fCircLoc_level`**: its rational functions at level `Π_v/U` are exactly the units of
   `L_v(ι(F̄^{ρ(U)}))`, **the completion of the fixed field `F̄^{ρ(U)}`**; the fixed fields
@@ -92,13 +93,14 @@ instance isAlgebraic_rat_fbar : Algebra.IsAlgebraic ℚ D.Fbar :=
 
 variable (v : Vnon D)
 
-/-- **The decomposition map `Π_v → Gal(F̄/F_mod)`**: `Π_v → π₁(C̲_K) → π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`
+/-- **The decomposition map `Π_v → Gal(F̄/F_mod)`**:
+`Π_v → π₁(C̲_K) → π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)`
 (`piToCK`, IUT I, Example 4.3 (ii); `piCKuCmod`; `piCmodPr`). -/
 def decompGal : (Piv D v).carrier →* GalG (Fmod D) D.Fbar :=
   (piCmodPr D).comp ((piCKuCmod D).toMonoidHom.comp (piToCK D v).toMonoidHom)
 
-/-- **Equivariant embeddings `ι : F̄ ↪ \bar{ℚ}_{p_v}`**: `ι(ρ(g) y) = π(g) ι(y)` for the decomposition
-map `ρ = decompGal D v` and `π = piToG D v : Π_v → G_v`. Such an `ι` is the place `p₀` of `F̄` over
+/-- **Equivariant embeddings `ι : F̄ ↪ \bar{ℚ}_{p_v}`**: `ι(ρ(g) y) = π(g) ι(y)` for the
+decomposition map `ρ = decompGal D v` and `π = piToG D v : Π_v → G_v`. Such an `ι` is the place `p₀` of `F̄` over
 `v̲` of IUT I, Example 5.4 (iv), together with `F̄_{p₀} ⊆ \bar{ℚ}_{p_v}`. -/
 def LocEmb : Type :=
   {ι : D.Fbar →+* PadicAlgCl (pv D v) // ∀ g y, ι (decompGal D v g y) = piToG D v g (ι y)}
@@ -139,8 +141,8 @@ theorem fCircLoc_level (ι : LocEmb D v) (U : Subgroup (Piv D v).carrier) (x : L
       PadicAlgCl (pv D v)) ∈ locField (Lv D v) ι.1 (decompGal D v) U :=
   LocMul.fixed_iff_mem_locField ι.2 U x
 
-/-- **`F^⊚|_v ≅ C_v`** (IUT I, Example 5.4 (iv) with Examples 3.2 (iii), 3.3 (i)): the isomorphism of
-Galois model Frobenioids given by `L_v(ι(F̄))^× = \bar{ℚ}_{p_v}^×` (`LocMul.equiv`, from
+/-- **`F^⊚|_v ≅ C_v`** (IUT I, Example 5.4 (iv) with Examples 3.2 (iii), 3.3 (i)): the isomorphism
+of Galois model Frobenioids given by `L_v(ι(F̄))^× = \bar{ℚ}_{p_v}^×` (`LocMul.equiv`, from
 `locUnion_eq_top`), the identity on `Π_v` and on `Φ`. -/
 def fCircLocIso (ι : LocEmb D v) : (fCircLocFrob D v ι).Iso (cvFrob D v) :=
   GaloisModel.isoOf (ContinuousMulEquiv.refl _)
