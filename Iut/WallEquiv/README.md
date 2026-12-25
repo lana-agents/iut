@@ -9,8 +9,9 @@ this repository — and the equivalences between them that hold in the models bu
 
 > **WP-Λ (2026-12-25, PR #81).** With the model lattice and the model Θ-links deleted (shells
 > #12/#13/#17), `Lana91` quantifies over the elements of WP-T's `thetaLink D 1` (built from `D`, the
-> same set for every pair of theaters) instead of P19's `ThetaLinkIso`; `xi_iff_ss_model`,
-> `wallEquiv` take model columns `L : ModelColumns D`; `NonDerivable.ofThetaData D K` no longer
+> same set for every pair of theaters) instead of P19's `ThetaLinkIso`; `xi_iff_ss_model` and the
+> (xi) clause of `wallEquiv` quantify over Kummer data `K : LatticeKummer D` only (the lattice
+> binder was unused); `NonDerivable.ofThetaData D K` no longer
 > takes a lattice, and `structural` is `Thm311LGP L K ∧ Thm311iii M` (`Thm15v` and
 > `BiCoricKummer` are deleted). Mentions of the deleted names below are historical.
 
