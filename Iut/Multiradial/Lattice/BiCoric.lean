@@ -82,7 +82,8 @@ the horizontal arrows induce nothing there.
 The `F⊢×μ`-level of Thm. 1.5 (iii) is not done: the strips `F⊢×μ_△(n,mD⊢_△)` as a functorial
 algorithm in `D⊢`, the Kummer isomorphisms `n,mF⊢×μ_△ ⥲ F⊢×μ_△(n,mD⊢_△)`, and "strictly
 smaller". The `F^{⊢×μ}` row of (iv) and its compatibility with Prop. 1.2 (viii) are not done.
-Neither are `V^arc` and Thm. 1.5 (v). Prop. 1.3 (iii) is only restated for (viii) (`prop13_iii_viii`).
+Neither are `V^arc` and Thm. 1.5 (v). Prop. 1.3 (iii) is only restated for (viii)
+(`prop13_iii_viii`).
 -/
 
 noncomputable section
