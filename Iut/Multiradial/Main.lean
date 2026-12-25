@@ -76,7 +76,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips (`kumConj_image`; both sides are full
   poly-isomorphisms), the `F^{⊢×μ}`-level of Theorem 1.5 (iii) (`fmuInduced_not_full`,
   `fmuInduced_subset_kumConj`), and the `F_mod`-insulation used in (d) (`fmod_unit_insulated`).
-  (b), (c) and (d) except the `F_mod`-insulation are not stated: they need Theorem 2.2 for the genuine theta monoids.
+  (b), (c) and (d) except the `F_mod`-insulation are not stated:
+  they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer
   isomorphisms, MR27) and Theorem 3.11 (iii) (b), (c). Their intended Lean form is in
   `Plans/MR30Phase1.md` §1.
