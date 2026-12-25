@@ -9,19 +9,19 @@ import Iut.Multiradial.PrimeStrip.Full
 /-!
 # Archimedean mono-analytic tensor packets and their integral structures (MR30 WP-ARC)
 
-IUT III, Proposition 3.2 (`references/iut3.txt`, l.5489–5590): for `v_ℚ = ∞` the tensor packet of an
-`n`-capsule `{αD⊢}_{α ∈ A}` is `log(A D⊢_∞) = ⊗_{α ∈ A} ⊕_{v ∈ V^arc} log(αD⊢_v)`, and "by regarding the
-mono-analytic log-shell `I_{†D⊢_v}` of Proposition 1.2, (vii), as the 'closed unit ball' of a
-Hermitian metric on `log(†D⊢_v)`, and considering the induced direct sum Hermitian metric on
-`log(αD⊢_{v_ℚ})`, together with the induced tensor product Hermitian metric on `log(AD⊢_{v_ℚ})`, one
-obtains Hermitian metrics […] whose associated closed unit balls `I(αD⊢_{v_ℚ})`, `I(AD⊢_{v_ℚ})` […] may
-be regarded as integral structures".
+IUT III, Proposition 3.2 (`references/iut3.txt`, l.5489–5590): for `v_ℚ = ∞` the tensor packet of
+an `n`-capsule `{αD⊢}_{α ∈ A}` is `log(A D⊢_∞) = ⊗_{α ∈ A} ⊕_{v ∈ V^arc} log(αD⊢_v)`, and "by
+regarding the mono-analytic log-shell `I_{†D⊢_v}` of Proposition 1.2, (vii), as the 'closed unit
+ball' of a Hermitian metric on `log(†D⊢_v)`, and considering the induced direct sum Hermitian metric
+on `log(αD⊢_{v_ℚ})`, together with the induced tensor product Hermitian metric on
+`log(AD⊢_{v_ℚ})`, one obtains Hermitian metrics […] whose associated closed unit balls
+`I(αD⊢_{v_ℚ})`, `I(AD⊢_{v_ℚ})` […] may be regarded as integral structures".
 
 ## What is constructed (in the coordinates of the model)
 
-`log(D⊢_v) ≅ ℂ` through an identification of `D⊢_v` with `tmModel = (O^▷_ℂ, (0, 1])`; the log-shell is
-the closed disc of radius `π` (WP-A2, `ArcLogShell.equivClosedBall`), so the Hermitian metric with
-unit ball `I_{D⊢_v}` is `|z|/π`. In the coordinate `z/π`:
+`log(D⊢_v) ≅ ℂ` through an identification of `D⊢_v` with `tmModel = (O^▷_ℂ, (0, 1])`; the
+log-shell is the closed disc of radius `π` (WP-A2, `ArcLogShell.equivClosedBall`), so the
+Hermitian metric with unit ball `I_{D⊢_v}` is `|z|/π`. In the coordinate `z/π`:
 
 * `ArcPkt D j = EuclideanSpace ℝ (Fin (j+1) → V^arc × Fin 2)`: the real Hilbert space
   `⊗_{t ≤ j} ⊕_{v ∈ V^arc} ℂ` in the orthonormal basis of tensors of the coordinates `(re, im)`;
