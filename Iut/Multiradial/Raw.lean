@@ -8,7 +8,7 @@ import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.MonoTheta.GaussSS
 
 /-!
-# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW)
+# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW, WP-RAW2)
 
 IUT III, Theorem 3.11 (i) lists the data (a), (b), (c) of the multiradial representation, "regarded
 up to the indeterminacies (Ind1), (Ind2)". This file builds, as functors on the input groupoid
@@ -24,14 +24,33 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   i.e. the log-shells themselves (`Set.univ`). The (Ind2)-group `Ind2At P` (independent copies of
   `Ism(P_{j,t,v})` and `ℤ/2`, one for each factor) acts by images (`capsuleShells_map_smul`).
   The datum is fixed by it, as in the paper (`Ism` preserves the log-shell); in Lean this holds
-  by construction (the datum is the whole set). **Not** the
-  `ℚ`-spans `I^ℚ` with `𝓘 ⊆ I^ℚ`: the factors are the log-shells only.
+  by construction (the datum is the whole set). These are the *factors*; the tensor packets with
+  their integral structures are the next component.
+* **(a), integral structures of the tensor packets** (`integralF`, datum `integralRun`, WP-RAW2):
+  `P ↦ ∏_{j,p} Set (I^ℚ(P_j)_p)` with `I^ℚ(P_j)_p = ⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` WP-A3's
+  `TensorPacket P j p`; the datum is the integral structure `I(P_j)_p` of IUT III, Proposition 3.2
+  (ii) (`LogShell.packetIntegral`: read through any identifications it is the `ℤ_p`-span
+  `⊗_t ⊕_v 𝓘_v`). Proved about this object: it spans the packet over `ℚ`
+  (`exists_pow_smul_mem_packetIntegral`, so the packet *is* `I^ℚ`), its projection to each summand
+  is `⊗_t 𝓘_{c t}` (`packetProj_image_modelLattice`), and it is natural
+  (`TensorPacket.map_image_packetIntegral`). It depends on `P` only through the constituents
+  `P_{j,t,v}`, `v ∣ p`, of the capsule `j` and the identifications `P_{j,t,v} ≌ B(G_v)⁰`. Places
+  `V^non` only (no archimedean packets).
 * **(a), log-volumes** (`volF`, datum `volRun`): the function `(j, p, c, S) ↦ packetVol P j p c S`,
   the log-volume (IUT III, Proposition 3.9 (i)) of a region `S` of the tensor packet
   `⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` of WP-A3 in the summand `⊗_t K_{c t}`. Places `V^non` only.
   Its naturality is WP-A3's `packetVol_map`, a proved theorem (invariance of the log-volume under
-  the identifications `P_{j,t,v} ≌ B(G_v)⁰`, `packetVol_eq`). The weighted sum over the summands
-  (the *procession-normalised* volume of Prop. 3.9 (ii)) is not formed.
+  the identifications `P_{j,t,v} ≌ B(G_v)⁰`, `packetVol_eq`).
+* **(a), procession-normalised log-volumes** (`nvolF`, datum `nvolRun`, WP-RAW2): IUT III,
+  Proposition 3.9 (i), (ii). The packet-normalised volume `packetNormVol μ j p S = ∑_c w(c) μ(c, S)`
+  with the normalised weights `w(c) = ∏_t [(F_mod)_{c t} : ℚ_p]/[F_mod : ℚ]` of Remark 3.1.1 (ii)
+  (`summandWeight`, summing to `1`), and its average over the capsules `j = 0, …, ℓ*`
+  (`procNormVol`). Naturality is proved from that of `packetVol` (`procNormVol_map`: the weights
+  are invariant under relabelling). The volume of `I(P_j)_p` is computed from `D`
+  (`packetNormVol_packetIntegral`). Deviations: the functions are defined on all subsets (the paper
+  uses nonempty compact open subsets, where the values are meaningful); `componentVol` is
+  normalised by `μ^log(R_I) = 0` (WP-A3) rather than by the "adjustment" of Remark 3.9.1; places
+  `V^non` only.
 * **(b), Gaussian monoids** (`gaussF`, datum `gaussRun`): WP-B2b's semi-simplified, mono-analytic
   Gaussian monoid `Ψ^ss_gau(G_v) = diag(O^×_{k̄}(G_v)) × ℝ_{≥0} · (…, j² log p_v, …)` (IUT II
   Prop. 4.1 (iv), Cor. 4.5 (iv), (v)) at every `v ∈ V^non` and every component of every capsule
@@ -42,21 +61,40 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   formal `j² log p_v` (IUT II Prop. 4.1 (iv): "a formal symbol"), not theta values, and the log-link
   (the "L" of LGP) is not applied. The étale-like Gaussian monoids at `V^bad`
   (`MonoTheta/GaussMonoid.lean`) need the theta class and the evaluation sections of `Π_v` as
-  inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output.
+  inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output. WP-RAW2 kept this: the
+  theta class of the genuine `Π_v` (WP-B0c, PR #73) is not merged, and `Ψ^ss_gau` has no field
+  values that could be placed into the packets (its values are formal symbols), so (b) is not
+  embedded into the packets either.
 * **(c), the number field** (`modF`, datum `modRun`): the input-independent functor with value
   `Set (∏_{w fin} K_w × ∏_{w arc} K_w)` and datum `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk` at the
   tautological `∘D^⊚`, i.e. the Kummer classes of `F_mod^×`, localised). It **does not depend on
   the input `P`** at all: the paper's (c) is a function of the D-Hodge theater, which is coric;
   the only dependence on `P` in the paper is the position of `M^⊛_MOD` inside
-  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ})` (`Plans/MR30Phase1.md` §1), and that embedding is **not
-  constructed**. One copy (not one per label `j`); the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` of (c) are
+  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ})` (`Plans/MR30Phase1.md` §1); that position is the next component
+  (WP-RAW2). One copy (not one per label `j`); the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` of (c) are
   not part of the datum. The subset is the model's image of `F_mod^×` (WP-C2 "not done").
+* **(c), inside the packets** (`modPosF`, datum `modPosRun`, WP-RAW2): for every capsule `j`,
+  prime `p` and label `t ≤ j`, the positions of `M^⊛_MOD(∘D^⊚)` in the factor `t` of
+  `I^ℚ(P_j)_p`, `x ↦ 1 ⊗ ⋯ ⊗ (x_v)_{v ∣ p} ⊗ ⋯ ⊗ 1` (IUT III, Proposition 3.10 (ii): the copy
+  labelled `α` lies in `∏_v I^ℚ(A,α F_v)`), **read through all identifications** (the union over
+  them: `Aut(G_v)` does not act on `K_v` by field automorphisms, so one identification would give
+  a position depending on it). Naturality, with the relabelling of `t`, is proved
+  (`modPosF_map_run`, from `reindex_modelModEmb`); the independence of the identifications holds
+  by construction (it is the union over all of them). Theorem 3.11 (i)(c) uses the label `j`; all
+  labels are kept because isomorphisms of processions permute the labels of a capsule. Finite
+  places only.
 
-The (Ind2)-group acts on the integral-structure component only. On the other components its
-action in `Main.lean` is the identity. This is **not** a claim of the paper: the action of `Ism`
-on the packets (hence on the log-volumes, and on (b), (c) through their positions in the
-packets) is not constructed (WP-A3 "not done"), so the corresponding invariances (e.g. IUT III,
-Prop. 3.9 (i) under `Ism`) are not stated.
+The (Ind2)-group acts on the log-shell component (a) only. On the other components its action
+in `Main.lean` is the identity. This is **not** a claim of the paper: the action of the copies of
+`Ism(P_{j,t,v})` on the packets (hence on `I(P_j)_p`, the log-volumes and the positions of (c)) is
+not constructed. The model-level invariances it would need are proved in
+`LogShell/PacketIntegral.lean` (`modelAut_mem_modelLattice`, `componentVol_proj_modelAut`: a
+family of `ℚ_p`-linear automorphisms of the factors preserving the log-shells preserves
+`⊗_t ⊕_v 𝓘_v` and all summand log-volumes). What is missing is the passage from `IsmOn`, which acts
+on the group-theoretic log-shell `𝓘(G_v) ⊆ ℚ ⊗ O^{×μ}(G_v)` of WP-A1, to such families on the
+factors `K_v` of the packets (which are read through the Kummer identification of
+`Reconstruction`, `kvAct`). So IUT III, Prop. 3.9 (i) under `Ism` is not stated for the genuine
+packets.
 -/
 
 noncomputable section

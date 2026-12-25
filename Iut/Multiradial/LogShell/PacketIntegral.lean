@@ -32,7 +32,7 @@ contracted product of the identifications `P_{j,t,v} ≌ B(G_v)⁰`), and proves
 * **`exists_pow_smul_mem_packetIntegral`**: the `ℚ`-span of `I(P_j)_p` is the whole packet: every
   element, read through any identifications, lies in `p⁻ⁿ · I(P_j)_p` for some `n` (so
   `I^ℚ(P_j)_p` is the packet itself, and `I(P_j)_p` is an integral structure on it);
-* **`packetProj_image_packetLattice`**: the projection of `I(P_j)_p` to the summand
+* **`packetProj_image_modelLattice`**: the projection of `I(P_j)_p` to the summand
   `⊗_t K_{c t}` is the concrete tensor product of the log-shells `⊗_t 𝓘_{c t}`
   (`LocalConstruct.tensorLogShell`); hence **`packetVol_packetIntegral`**: its log-volume in that
   summand is `componentVol (⊗_t 𝓘_{c t})`, a number computed from `D`;
@@ -41,7 +41,11 @@ contracted product of the identifications `P_{j,t,v} ≌ B(G_v)⁰`), and proves
   dimension-normalised `componentVol`), which sum to `1` (`∑_{w ∣ p} [(F_mod)_w : ℚ_p] =
   [F_mod : ℚ]`, `LocalConstruct.sum_localDeg`); they are invariant under relabelling
   (`summandWeight_comp`). The packet- and procession-normalised log-volumes built from them are
-  in `Multiradial/Raw.lean`.
+  in `Multiradial/Raw.lean`;
+* **`modelAut_mem_modelLattice`, `componentVol_proj_modelAut`**: a family `b = (b_{t,v})` of
+  `ℚ_p`-linear automorphisms of the factors `K_v` mapping each `𝓘_v` onto itself acts on the
+  model packet by `⊗_t ⊕_v b_{t,v}`, preserving `⊗_t ⊕_v 𝓘_v` and the log-volume of every summand.
+  These are the invariances that the (Ind2)-action on the packets needs.
 
 The generic part (`LinAutFamily.packetLattice`, `Packet.region`) is for an arbitrary functorial
 linear action `A` and arbitrary subsets `L_v ⊆ F_v` stable under `A`.
@@ -50,13 +54,21 @@ linear action `A` and arbitrary subsets `L_v ⊆ F_v` stable under `A`.
 
 `I(P_j)_p` depends on `P` only through the constituents `P_{j,t,v}` (`v ∣ p`) of the capsule `j`,
 via the identifications `P_{j,t,v} ≌ B(G_v)⁰` (all of them: it is the union over all of them,
-and `reading_packetIntegral` shows that each one gives the same reading). It does not use any
-Frobenius-like data.
+and `reading_packetIntegral` shows that each one gives the same reading; that every reading is
+the same is a proved statement, from the stability of `⊗_t ⊕_v 𝓘_v` under `∏_{t,v} Aut(G_v)`).
+It does not use any Frobenius-like data. `exists_pow_smul_mem_packetIntegral` and
+`packetVol_packetIntegral` are statements about this genuine object (not about the model with a
+dummy argument).
 
 ## Not done here
 
 * The archimedean packets (`v_ℚ ∈ V^arc_ℚ`, Hermitian metrics with closed unit balls).
-* The action of `Ism(P_{j,t,v})` on the packets (see `LogShell/TensorPacket.lean`).
+* The action of `Ism(P_{j,t,v})` on the packets. `IsmOn` (WP-A1) acts on the group-theoretic
+  log-shell `𝓘(G_v) ⊆ ℚ ⊗ O^{×μ}(G_v)` (`monoShell'`), while the factors of the packets are read
+  through the Kummer identification `unitsQ(G_v) ≅ K_v` of `Reconstruction` (`kvAct`). Neither the
+  comparison of the two identifications nor the (unique) `ℚ`-linear extension of an element of
+  `Ism` from `𝓘(G_v)` to `K_v` is formalised, so `componentVol_proj_modelAut` is not applied to
+  `Ism`.
 -/
 
 noncomputable section
@@ -543,6 +555,74 @@ theorem summandWeight_comp {j : ℕ} {p : Nat.Primes} (c : Fin (j + 1) → Vp D 
   Equiv.prod_comp π fun t => placeWt (c t).1
 
 end Weights
+
+/-! ### Factorwise automorphisms of the model packet (the invariances needed for (Ind2)) -/
+
+section FactorAut
+
+variable {D : InitialThetaData.{0}} {j : ℕ} {p : Nat.Primes}
+
+/-- A family `b = (b_{t,v})` of `ℚ_p`-linear automorphisms of the factors `K_v`, one for every
+label `t ≤ j` and every place `v ∣ p` ("independent copies … on each of the direct summands of
+the `j+1` factors", IUT III, Theorem 3.11 (i), (Ind2)). -/
+abbrev FactorAuts (D : InitialThetaData.{0}) (j : ℕ) (p : Nat.Primes) : Type :=
+  ∀ (_ : Fin (j + 1)) (v : Vp D p),
+    Factor D.Kt p (placeOf v.1) ≃ₗ[ℚ_[p]] Factor D.Kt p (placeOf v.1)
+
+/-- **The action of `b` on the model packet**: `⊗_t ⊕_v b_{t,v}`. -/
+def modelAut (b : FactorAuts D j p) :
+    (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) →ₗ[ℚ_[p]]
+      ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
+  PiTensorProduct.map fun t => LinearMap.pi fun v => (b t v).toLinearMap ∘ₗ LinearMap.proj v
+
+theorem modelAut_tprod (b : FactorAuts D j p)
+    (a : Fin (j + 1) → ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
+    modelAut b (PiTensorProduct.tprod ℚ_[p] a) =
+      PiTensorProduct.tprod ℚ_[p] fun t v => b t v (a t v) :=
+  PiTensorProduct.map_tprod _ a
+
+/-- **The projection to the summand `c` intertwines `⊗_t ⊕_v b_{t,v}` with `⊗_t b_{t, c t}`.** -/
+theorem packetProj_modelAut (b : FactorAuts D j p) (c : Fin (j + 1) → Vp D p)
+    (x : ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
+    LinAutFamily.packetProj ℚ_[p] c (modelAut b x) =
+      PiTensorProduct.congr (fun t => b t (c t)) (LinAutFamily.packetProj ℚ_[p] c x) := by
+  induction x using PiTensorProduct.induction_on with
+  | smul_tprod r a =>
+    rw [map_smul, modelAut_tprod, map_smul, map_smul, LinAutFamily.packetProj,
+      PiTensorProduct.map_tprod, PiTensorProduct.map_tprod, LinearEquiv.map_smul,
+      PiTensorProduct.congr_tprod]
+    rfl
+  | add x y hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
+
+/-- **`⊗_t ⊕_v b_{t,v}` preserves the integral structure** if every `b_{t,v}` preserves `𝓘_v`. -/
+theorem modelAut_mem_modelLattice (b : FactorAuts D j p)
+    (hb : ∀ t v y, y ∈ factorShells D p v → b t v y ∈ factorShells D p v) {x}
+    (hx : x ∈ modelLattice D j p) : modelAut b x ∈ modelLattice D j p := by
+  refine AddSubgroup.map_mem_closure_of_forall (modelAut b).toAddMonoidHom ?_ hx
+  rintro _ ⟨r, hr, a, ha, rfl⟩
+  refine ⟨r, hr, fun t v => b t v (a t v), fun t v => hb t v _ (ha t v), ?_⟩
+  change modelAut b (r • PiTensorProduct.tprod ℚ_[p] a) = _
+  rw [map_smul, modelAut_tprod]
+
+/-- **`⊗_t ⊕_v b_{t,v}` preserves the log-volume of every summand** if every `b_{t,v}` maps `𝓘_v`
+onto itself (its modulus is `1`, `componentVol_image_congr`, WP-A3). This is the invariance of the
+log-volumes under (Ind2) of IUT III, Proposition 3.9 (i), (ii), **for such families `b`**; that
+the copies of `Ism(P_{j,t,v})` act on the packets through such families is not formalised (see
+the module docstring of `Multiradial/Raw.lean`). -/
+theorem componentVol_proj_modelAut (b : FactorAuts D j p)
+    (hb : ∀ t v y, b t v y ∈ factorShells D p v ↔ y ∈ factorShells D p v)
+    (c : Fin (j + 1) → Vp D p)
+    (T : Set (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1))) :
+    componentVol (.finite p) (fun t => placeOf (c t).1)
+        (LinAutFamily.packetProj ℚ_[p] c '' (modelAut b '' T)) =
+      componentVol (.finite p) (fun t => placeOf (c t).1)
+        (LinAutFamily.packetProj ℚ_[p] c '' T) := by
+  rw [Set.image_image]
+  simp_rw [packetProj_modelAut]
+  rw [← Set.image_image (PiTensorProduct.congr fun t => b t (c t))]
+  exact componentVol_image_congr (fun t => b t (c t)) (fun t y => hb t (c t) y) _
+
+end FactorAut
 
 end Iut.Multiradial.LogShell
 
