@@ -90,7 +90,9 @@ categories that induce an isomorphism of the associated `D`-bridges.
   `HT`. WP-H2f defines it from the data of an `HT` (`HT.psiNF`, `Theater/NFBridgePsi.lean`) at
   `V^non`, with target the localisations `F^⊚|δ` (`Theater/FCircLoc.lean`; they need an
   equivariant embedding `ι ∈ LocEmb D v`; one exists, `decompEmbExists`).
-  Not done: `V^arc`, nonemptiness of `ψ^NF`, compatibility of `HT.Iso` with `ψ^NF`.
+  WP-H2g (`Theater/NFBridgePsiIso.lean`): `ψ^NF_j` is the full poly-isomorphism for a suitable
+  `δ`, hence nonempty, and isomorphisms of `HT`s are compatible with `ψ^NF` (both proved).
+  Not done: `V^arc`.
 * The `Θ`-bridge `†F_J → †HT^Θ` and the `Θ^±`-bridge `†F_T → †F_≻` (Definitions 5.5 (ii),
   6.11 (i)), and the gluings of Corollaries 5.6 (iii), 6.12 (ii) and Proposition 6.7: they need the
   corresponding `D`-bridges. WP-H2e built them separately (`Theater/ThetaPmBridge.lean`,
