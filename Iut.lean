@@ -576,6 +576,7 @@ import Iut.Multiradial.PrimeStrip.Transport
 import Iut.Multiradial.PrimeStrip.TransportNat
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
+import Iut.Multiradial.Raw
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
 import Iut.Multiradial.Theater.AutScalar
