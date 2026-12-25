@@ -133,7 +133,8 @@ WP-A3's `packetVol_map` (a proved invariance of the log-volume); (b) the generat
 datum is the whole log-shell, so naturality only uses that bijections preserve `Set.univ`.
 (a'') `TensorPacket.map_image_packetIntegral` (proved: `⊗_t ⊕_v 𝓘_v` is stable under relabelling;
 independence of the identifications by construction, the datum being the union over all of them;
-`Aut(G_v)`-stability gives that each reading is exactly the lattice, `reading_packetIntegral`); (a''') `Raw.procNormVol_map` and `packetVol_map` (proved); (c')
+`Aut(G_v)`-stability gives that each reading is exactly the lattice,
+`reading_packetIntegral`); (a''') `Raw.procNormVol_map` and `packetVol_map` (proved); (c')
 `Raw.modPosF_map_run` (relabelling proved; independence of the identifications by construction,
 the datum being the union over all of them). -/
 def run : (raw D).F.sections :=
