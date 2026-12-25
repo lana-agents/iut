@@ -29,7 +29,7 @@
 # compatibility) use no named hypothesis. No new debt.
 # WP-K (2026-12-25, PR #83, Multiradial/Kummer/{Mod,Lattice}.lean): hDGC +13, hEl +13 (442 -> 455, 136 -> 149),
 # pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
-# the lattice vertices ht D a and thm311_ii_partial (c), plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
+# the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
 hDGC	455	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	149	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod

@@ -14,7 +14,7 @@ import Iut.Multiradial.Lattice.Lattice
 The constructions of `Kummer/Region.lean`, `Kummer/Split.lean`, `Kummer/Mod.lean` are made for an
 arbitrary vertex `A : HT D` (resp. column `H : ℤ → HT D`). This file instantiates them at the
 vertices `ht D a` of WP-Λ's Gaussian log-theta-lattice (`Lattice/Lattice.lean`) and collects the
-parts of IUT III, Theorem 3.11 (ii) that are proved for them (`thm311_ii_partial`).
+parts of IUT III, Theorem 3.11 (ii) that are proved for them (`thm311_ii_*`).
 
 * `kumRegion D (n, m)`: the region of the vertex `(n, m)` in the coordinates of `Prc(n,∘D⊢_T)`,
   for the column `m ↦ ht D (n, m)` (`Kummer.kumRegion`).
@@ -25,7 +25,8 @@ parts of IUT III, Theorem 3.11 (ii) that are proved for them (`thm311_ii_partial
 * `kumMOD D a`: `F_mod^× ≃ M^⊛_mod((ht D a).Dcirc)` (`Kummer.kumMOD`), conditional on the
   Phase I hypotheses `hEl`, `hDGC` (`hS` derived, `hj` a condition on `D`).
 
-**`thm311_ii_partial`** is **not** IUT III, Theorem 3.11 (ii). It is the conjunction of
+**`thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_b_gen`,
+`thm311_ii_c_MOD`** are **not** IUT III, Theorem 3.11 (ii). They are
 * (a) `kumRegion_upperSemiCompatible` (holds by construction: the possible images of the output
   region are the whole log-shells) and `kummer_image_kumRegionV` (proved: the Kummer isomorphism
   maps the étale-like region of each factor onto the Frobenius-like units and log-iterates of
@@ -76,39 +77,40 @@ variable (hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar))
 def kumMOD (a : ℤ × ℤ) : (Fmod D)ˣ ≃ MmodKum D (ht D a).Dcirc :=
   Kummer.kumMOD hEl hS hDGC hj (ht D a)
 
-/-- **The parts of IUT III, Theorem 3.11 (ii) proved for the lattice built from `D`**, for the
-column `n`. **Not** Theorem 3.11 (ii) itself; which conjuncts are proofs and which hold by
-construction is listed in the module docstring.
-
-(a) the regions `kumRegion D (n, m)` are upper semi-compatible with the possible images of the
-region of `alg D (coricProc D n)` (by construction), and at every factor the Kummer isomorphism
-maps the étale-like region onto the Frobenius-like region of the column (proved);
-(b) `kumSplit` is `G_v`-equivariant (proved) and sends the Frobenius-like generator to the
-generator whose formal evaluation is the datum (b) of the raw output (by construction);
-(c) the localisations of `kumMOD`, over all of `F_mod^×`, form the datum (c) of the raw output. -/
-theorem thm311_ii_partial (n : ℤ) :
+/-- (a) of the partial Theorem 3.11 (ii), upper semi-compatibility. Holds by construction. -/
+theorem thm311_ii_a_upperSemi (n : ℤ) :
     UpperSemiCompatible (fun m => kumRegion D (n, m))
-        (MRRep.possibleRegion (reg D (coricProc D n)) (alg D (coricProc D n))) ∧
-      (∀ (m : ℤ) (t : ZMod D.ℓ) (v : Vnon D),
-        kummerTaut' v '' Kummer.kumRegionV (fun m' => ht D (n, m')) m t v =
-          Kummer.frobRegion (fun m' => ht D (n, m')) m t v) ∧
-      (∀ (m : ℤ) (v : Vnon D) (σ : Gv D v) (x : Kummer.FrobSSMu v),
-        kumSplit D (n, m) v (σ • x.1, x.2) =
-          (oxMuMap (conjCont σ) (kumSplit D (n, m) v x).1, (kumSplit D (n, m) v x).2)) ∧
-      (∀ (m : ℤ) (v : Vnon D) (j : Fin (lstar D + 1)) (t : Fin (j + 1)),
-        kumSplit D (n, m) v (1, Multiplicative.ofAdd 1) =
-            Kummer.envSSMu (Gv D v) (1, Multiplicative.ofAdd 1) ∧
-          Raw.gaussRun D (coricProc D n) j t v =
-            Shell.mk CategoryTheory.Equivalence.refl
-              (formalEval (Gv D v) (Fin (lstar D)) (gaussWt D) (1, Multiplicative.ofAdd 1))) ∧
-      ∀ m : ℤ, Set.range (fun x : (Fmod D)ˣ =>
-        locMod D (Kummer.kumModEt (ht D (n, m)) (kumMOD hEl hS hDGC hj (n, m) x) : Fmod D)) =
-          Raw.modRun D (coricProc D n) :=
-  ⟨Kummer.kumRegion_upperSemiCompatible _ n,
-    fun m t v => Kummer.kummer_image_kumRegionV _ m t v,
-    fun _ v σ x => Kummer.kumSplit_smul v σ x,
-    fun _ v j t => ⟨Kummer.kumSplit_gen v, Kummer.gaussRun_coric v n j t⟩,
-    fun m => Kummer.kumMOD_MOD hEl hS hDGC hj (ht D (n, m)) (coricProc D n)⟩
+      (MRRep.possibleRegion (reg D (coricProc D n)) (alg D (coricProc D n))) :=
+  Kummer.kumRegion_upperSemiCompatible (fun m => ht D (n, m)) n
+
+/-- (a) of the partial Theorem 3.11 (ii), the Kummer image of each factor (proved). -/
+theorem thm311_ii_a_kummer (n m : ℤ) (t : ZMod D.ℓ) (v : Vnon D) :
+    kummerTaut' v '' Kummer.kumRegionV (fun m' => ht D (n, m')) m t v =
+      Kummer.frobRegion (fun m' => ht D (n, m')) m t v :=
+  Kummer.kummer_image_kumRegionV (fun m' => ht D (n, m')) m t v
+
+/-- (b) of the partial Theorem 3.11 (ii), `G_v`-equivariance of `kumSplit` (proved). -/
+theorem thm311_ii_b_equivariant (a : ℤ × ℤ) (v : Vnon D) (σ : Gv D v) (x : Kummer.FrobSSMu v) :
+    kumSplit D a v (σ • x.1, x.2) =
+      (oxMuMap (conjCont σ) (kumSplit D a v x).1, (kumSplit D a v x).2) :=
+  Kummer.kumSplit_smul v σ x
+
+/-- (b) of the partial Theorem 3.11 (ii), generator and raw datum (b). Holds by construction. -/
+theorem thm311_ii_b_gen (a : ℤ × ℤ) (v : Vnon D) (j : Fin (lstar D + 1)) (t : Fin (j + 1)) :
+    kumSplit D a v (1, Multiplicative.ofAdd 1) =
+        Kummer.envSSMu (Gv D v) (1, Multiplicative.ofAdd 1) ∧
+      Raw.gaussRun D (coricProc D a.1) j t v =
+        Shell.mk CategoryTheory.Equivalence.refl
+          (formalEval (Gv D v) (Fin (lstar D)) (gaussWt D) (1, Multiplicative.ofAdd 1)) :=
+  ⟨Kummer.kumSplit_gen v, Kummer.gaussRun_coric v a.1 j t⟩
+
+/-- (c) of the partial Theorem 3.11 (ii): the localisations of `kumMOD` at the vertex `a`, over
+all of `F_mod^×`, form the datum (c) of the raw output (from the unconditional `MMODk_vertex`). -/
+theorem thm311_ii_c_MOD (a : ℤ × ℤ) (P : Input D) :
+    Set.range (fun x : (Fmod D)ˣ =>
+      locMod D (Kummer.kumModEt (ht D a) (kumMOD hEl hS hDGC hj a x) : Fmod D)) =
+        Raw.modRun D P :=
+  Kummer.kumMOD_MOD hEl hS hDGC hj (ht D a) P
 
 end Phase1
 
