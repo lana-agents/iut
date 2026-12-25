@@ -199,7 +199,7 @@ theorem liesOverNF_twist (A : HT D) (ι : ∀ v : Vnon D, LocEmb D v) (j : JStar
   let α : Dv D v ≌ Dv D v := (f j v).symm.trans β
   refine ⟨GalMor.mk ⟨α, CategoryTheory.Equivalence.refl,
     (ContinuousMonoidHom.toContinuousMonoidHom σ).comp (piToCK D v)⟩, ?_, ?_⟩
-  · show _ ∈ (((PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
+  · change _ ∈ (((PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
       {phiNFDot D v}).comp (autEpsPoly D)).comp (actStar D (nonzeroAbsEquiv D.ℓ j))
     refine ⟨GalMor.mk ⟨α, CategoryTheory.Equivalence.refl, piToCK D v⟩,
       ⟨_, mk_mem_full_comp α _ _, autMorN hι he 1, autMorN_one_mem_autEpsPoly,
