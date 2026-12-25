@@ -48,8 +48,9 @@ the form in which MR14 provides the étale theta class). The transport to `X̲, 
 
 Remaining hypotheses (Layer-B debts, `MR15-plan.md`; C1 = `LevelsDominated` is no longer one: it
 is a proved binder `hC1` of the existential, `levelsDominated_tate`):
-`FISlim (piY …)` (obligation 1, M2-GEA + MR2), center-freeness of `G_k` (`hG`; for `k` a finite
-extension of `ℚ_p` this is `PAdicGalois.isSlimGroup`, once `Gk k Ω` is identified with
+`TempSlim (piY …)` (obligation 1; follows from the published `TempSlimPiX`, [SemiAnbd]
+Ex. 3.10, by `TateObject.tempSlim_piY_of_tempSlimPiX`), center-freeness of `G_k` (`hG`; for `k`
+a finite extension of `ℚ_p` this is `PAdicGalois.isSlimGroup`, once `Gk k Ω` is identified with
 `GK p E`), the Prop. 2.12(i)-type generation `hL`, and, for `hηL`, the debt `CuspInertiaWeil`
 (G5c+G5d) (MR14 run 16 discharged `InertiaFixesLevel (L 0)`). `Π^tp_Y ↠ G_k` (`hsurj`,
 obligation 5) is discharged at base points over a `k`-rational point (`surj_augT_of_ratPoint`,
@@ -364,11 +365,12 @@ theorem repCocycle_eq_one_of_thetaK {x : ContH1 PYddg (Mu n Ω)}
 (`Π|_{Δ_Θ}`, `Ker(Π ↠ Π|_{(Π_Y)^Θ})`, `Π|_{Δ_Y}`), the algorithmic isomorphism of cyclotomes of
 `M` is carried to `s^alg(l) ↦ x(l)⁻¹` on `L = Π^tp_Ÿ ∩ (preimage of Δ_Θ)`.
 
-Named hypotheses (Layer-B debts): `hPY` (`FISlim Π^tp_Y`, obligation 1), `hG` (`G_k`
+Named hypotheses (Layer-B debts): `hPY` (`TempSlim Π^tp_Y`, obligation 1; from `TempSlimPiX`
+by `TateObject.tempSlim_piY_of_tempSlimPiX`), `hG` (`G_k`
 center-free), `hsurj` (`Π^tp_Y ↠ G_k`, obligation 5; holds at a rational base point,
 `surj_augT_of_ratPoint`), `hLgen` (Prop. 2.12(i)-type generation of `L` by `Kθ` and geometric
 commutators). -/
-theorem cyclotomicRigidity_thetaEnv (hPY : Envelope.FISlim PYg)
+theorem cyclotomicRigidity_thetaEnv (hPY : Iut.EtaleTheta.TempSlim PYg)
     (hG : ∀ τ : Gk k Ω, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : Gk k Ω, ∃ h ∈ PYg, augg h = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaL T hL ∧ ∃ a b, augg a = 1 ∧ b ∈ PYg ∧ augg b = 1 ∧
@@ -401,7 +403,7 @@ theorem cyclotomicRigidity_thetaEnv (hPY : Envelope.FISlim PYg)
 Cor. 2.18(iv), via Cor. 2.19(i)), for the model environment of a class `x` vanishing on `Kθ`
 and mapping `L` onto `μ_n` (`hxL`: in [EtTh], the restriction of the theta class to `Δ_Θ` is
 the natural surjection `Δ_Θ ↠ μ_n`, Prop. 1.3). -/
-theorem ker_autPY_inlY_eq_thetaEnv (hPY : Envelope.FISlim PYg)
+theorem ker_autPY_inlY_eq_thetaEnv (hPY : Iut.EtaleTheta.TempSlim PYg)
     (hG : ∀ τ : Gk k Ω, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : Gk k Ω, ∃ h ∈ PYg, augg h = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaL T hL ∧ ∃ a b, augg a = 1 ∧ b ∈ PYg ∧ augg b = 1 ∧
@@ -486,7 +488,8 @@ of the étale theta system** (`X = E_q ∖ {O}`, `Δ_Θ`; Layer B). For the thet
 
 `O` is a complete discrete valuation ring (`K` a local field). Obligation 5 (`hsurj`,
 `Π^tp_Y ↠ G_K`) is discharged here by the rational base point (`surj_augT_of_ratPoint`). The
-remaining hypotheses are the Layer-B debts `hPY` (`FISlim Π^tp_Y`), `hG` (`G_K` center-free)
+remaining hypotheses are the Layer-B debts `hPY` (`TempSlim Π^tp_Y`; from `TempSlimPiX`),
+`hG` (`G_K` center-free)
 and `hLgen` (Prop. 2.12(i)-type generation). -/
 theorem exists_thetaEnv_rigidity :
     ∃ (L : ℕ → IntermediateField (K₀ K τ) Ω)
@@ -502,7 +505,8 @@ theorem exists_thetaEnv_rigidity :
         ThetaClassCompatible (ht := transcendental_tau t.tateCurve)
           (LX := (hemiData t.tateCurve).L) (hLX := hemiL_open t) V hV (tateDataX O hO hs h12) η) ∧
       (∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (n : ℕ) [NeZero n]
-        (hPY : Envelope.FISlim (TateObject.piY (A := (DXc).A) (tateDataX O hO hs h12) V hV))
+        (hPY : Iut.EtaleTheta.TempSlim
+          (TateObject.piY (A := (DXc).A) (tateDataX O hO hs h12) V hV))
         (_ : ∀ τ' : Gk K Ω, (∀ σ, τ' * σ = σ * τ') → τ' = 1)
         (_ : Subgroup.closure {c | c ∈ thetaL (tateDataX O hO hs h12) hL ∧ ∃ a b,
             augT DXc O V hV a = 1 ∧

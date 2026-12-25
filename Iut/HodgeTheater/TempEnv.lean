@@ -82,7 +82,7 @@ include ψ Kum hψ hKum ι hact hKumF hKumF' hη hKummer in
 open scoped commutatorElement in
 /-- **Cyclotomic rigidity of `tempEnvF` is the Kummer class of the theta function** (IUT II,
 Prop. 1.3; [EtTh], Cor. 2.19(i), Prop. 5.5; `isCyc_envF_iff_kummerUnit`). -/
-theorem tempEnvF_isCyc_iff_kummerUnit [Finite μ] (hPY : Envelope.FISlim Θ.PY)
+theorem tempEnvF_isCyc_iff_kummerUnit (hPY : EtaleTheta.TempSlim Θ.PY)
     (hG : ∀ τ : Gk, (∀ σ, τ * σ = σ * τ) → τ = 1) (hsurj : ∀ σ : Gk, ∃ h ∈ Θ.PY, aug h = σ)
     (L Kθ : Subgroup (Piv D v).carrier) (hKL : Kθ ≤ L) (hLdd : L ≤ Θ.PYdd)
     (hLg : ∀ l ∈ L, aug l = 1) (hη13 : ∀ k (hk : k ∈ Θ.PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)

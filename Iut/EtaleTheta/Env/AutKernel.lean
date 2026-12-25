@@ -16,12 +16,14 @@ fibres of cardinality 1 (resp. 2) for `N` odd (resp. even); in the proof, the ke
 Cor. 2.19(i) also on `μ_N`, and is identified with `Hom(Π_Y̲/Π_Ÿ̲, μ_N)`.
 
 This file treats the model environment `modelEnv` of the abstract theta setting
-(`Env/Model.lean`), for finite `μ` and `Π_Y̲ = PY` with `FISlim PY` (finite-index slimness; the
-shell-#29 debt, lead decision 2026-10-26):
+(`Env/Model.lean`), for discrete `μ` and `Π_Y̲ = PY` temp-slim (`TempSlim PY`, the hypothesis
+of [EtTh], Prop. 2.11; for `Π^tp_Y` it follows from [SemiAnbd] Ex. 3.10,
+`TateObject.tempSlim_piY_of_tempSlimPiX`):
 
-* `mem_fiCentralizers_envY`, `apply_mem_range_inlY_iff`: every group automorphism of `Π_Y[μ]`
-  preserves `μ` ([EtTh], Prop. 2.11(ii), finite-index form);
-* `indPY`: the automorphism of `Π_Y = Π_Y[μ]/μ` induced by an automorphism of `Π_Y[μ]`;
+* `apply_mem_range_inlY_iff`: every automorphism of *topological* groups of `Π_Y[μ]` preserves
+  `μ` ([EtTh], Prop. 2.11(ii)); `PreservesMu`: the property used below;
+* `indPY`: the automorphism of `Π_Y = Π_Y[μ]/μ` induced by an automorphism of `Π_Y[μ]`
+  preserving `μ`;
   `autPY : Aut(modelEnv) →* Aut(Π_Y)` (the action on `Π_Y`; `Π_X̲` is recovered from it by
   `PiX.lean`, Cor. 2.18(iii));
 * `ker_autPY_apply`: elements of the kernel lie over the identity of `Π_Y`;
@@ -55,26 +57,41 @@ section Induced
 
 variable {PY : Subgroup PX}
 
-/-- **[EtTh], Prop. 2.11(ii), finite-index form, for `Π_Y[μ]`**: `μ` is the union of the
-centralizers of the finite-index subgroups. -/
-theorem mem_fiCentralizers_envY [Finite μ] (hPY : Envelope.FISlim PY) (x : envY aug ψ PY) :
-    x ∈ fiCentralizers (envY aug ψ PY) ↔ x ∈ (inlY aug ψ PY).range := by
-  rw [← apply_mem_fiCentralizers_iff (envYEquiv aug ψ PY)]
-  change (∃ V : Subgroup (μ ⋊[(act aug ψ).comp PY.subtype] PY), V.FiniteIndex ∧
-    envYEquiv aug ψ PY x ∈
-      Subgroup.centralizer (V : Set (μ ⋊[(act aug ψ).comp PY.subtype] PY))) ↔ _
-  refine (Envelope.mem_range_inl_iff_finiteIndex hPY _).symm.trans ⟨?_, ?_⟩
-  · rintro ⟨m, hm⟩
-    exact ⟨m, (envYEquiv aug ψ PY).injective hm⟩
-  · rintro ⟨m, rfl⟩
-    exact ⟨m, rfl⟩
+section Topology
 
-/-- **Every automorphism of `Π_Y[μ]` preserves `μ`.** -/
-theorem apply_mem_range_inlY_iff [Finite μ] (hPY : Envelope.FISlim PY)
-    (α : envY aug ψ PY ≃* envY aug ψ PY) (x : envY aug ψ PY) :
+open scoped Envelope
+
+variable [TopologicalSpace PX] [TopologicalSpace μ] [DiscreteTopology μ]
+
+/-- **[EtTh], Prop. 2.11(ii) for `Π_Y[μ]`: every automorphism of topological groups of `Π_Y[μ]`
+preserves `μ`**, for `Π_Y` temp-slim, `μ` discrete and the action on `μ` with open kernel
+(`μ` is the union of the centralizers of the open subgroups, `mem_openCentralizers_envY`). -/
+theorem apply_mem_range_inlY_iff (hψ : IsOpen ((act aug ψ).ker : Set PX)) (hPY : TempSlim PY)
+    (α : envY aug ψ PY ≃ₜ* envY aug ψ PY) (x : envY aug ψ PY) :
     α x ∈ (inlY aug ψ PY).range ↔ x ∈ (inlY aug ψ PY).range := by
-  rw [← mem_fiCentralizers_envY aug ψ hPY, ← mem_fiCentralizers_envY aug ψ hPY]
-  exact apply_mem_fiCentralizers_iff α x
+  rw [← mem_openCentralizers_envY aug ψ hψ hPY, ← mem_openCentralizers_envY aug ψ hψ hPY]
+  exact apply_mem_openCentralizers_iff α x
+
+end Topology
+
+/-- An automorphism of `Π_Y[μ]` **preserves `μ`** if it maps `inl(μ)` onto `inl(μ)`. By
+`apply_mem_range_inlY_iff` this holds for every automorphism of topological groups when `Π_Y`
+is temp-slim. -/
+def PreservesMu (α : envY aug ψ PY ≃* envY aug ψ PY) : Prop :=
+  ∀ x, α x ∈ (inlY aug ψ PY).range ↔ x ∈ (inlY aug ψ PY).range
+
+variable {aug ψ} in
+lemma PreservesMu.symm {α : envY aug ψ PY ≃* envY aug ψ PY} (hα : PreservesMu aug ψ α) :
+    PreservesMu aug ψ α.symm := fun x => by
+  rw [← hα, MulEquiv.apply_symm_apply]
+
+variable {aug ψ} in
+lemma PreservesMu.mul {α β : envY aug ψ PY ≃* envY aug ψ PY} (hα : PreservesMu aug ψ α)
+    (hβ : PreservesMu aug ψ β) : PreservesMu aug ψ (α * β) := fun x => by
+  rw [MulAut.mul_apply, hα, hβ]
+
+lemma preservesMu_one : PreservesMu aug ψ (1 : envY aug ψ PY ≃* envY aug ψ PY) := fun _ =>
+  Iff.rfl
 
 lemma eq_inlY_mul_salg (z : envY aug ψ PY) :
     z = inlY aug ψ PY (z : EnvX aug ψ).left * salg aug ψ PY (rightPY aug ψ PY z) := by
@@ -87,44 +104,44 @@ lemma eq_inlY_mul_salg (z : envY aug ψ PY) :
 
 @[simp] lemma rightPY_salg (h : PY) : rightPY aug ψ PY (salg aug ψ PY h) = h := rfl
 
-lemma rightPY_apply [Finite μ] (hPY : Envelope.FISlim PY) (α : envY aug ψ PY ≃* envY aug ψ PY)
+lemma rightPY_apply {α : envY aug ψ PY ≃* envY aug ψ PY} (hα : PreservesMu aug ψ α)
     (z : envY aug ψ PY) :
     rightPY aug ψ PY (α z) = rightPY aug ψ PY (α (salg aug ψ PY (rightPY aug ψ PY z))) := by
   conv_lhs => rw [eq_inlY_mul_salg aug ψ z]
   rw [map_mul, map_mul]
-  obtain ⟨m, hm⟩ := (apply_mem_range_inlY_iff aug ψ hPY α _).2 ⟨(z : EnvX aug ψ).left, rfl⟩
+  obtain ⟨m, hm⟩ := (hα _).2 ⟨(z : EnvX aug ψ).left, rfl⟩
   rw [← hm, rightPY_inlY, one_mul]
 
 /-- **The automorphism of `Π_Y = Π_Y[μ]/μ` induced by an automorphism of `Π_Y[μ]`.** -/
-def indPY [Finite μ] (hPY : Envelope.FISlim PY) (α : envY aug ψ PY ≃* envY aug ψ PY) :
+def indPY (α : envY aug ψ PY ≃* envY aug ψ PY) (hα : PreservesMu aug ψ α) :
     MulAut PY where
   toFun h := rightPY aug ψ PY (α (salg aug ψ PY h))
   invFun h := rightPY aug ψ PY (α.symm (salg aug ψ PY h))
   left_inv h := by
     change rightPY aug ψ PY (α.symm (salg aug ψ PY (rightPY aug ψ PY (α (salg aug ψ PY h))))) = h
-    rw [← rightPY_apply aug ψ hPY α.symm, MulEquiv.symm_apply_apply, rightPY_salg]
+    rw [← rightPY_apply aug ψ hα.symm, MulEquiv.symm_apply_apply, rightPY_salg]
   right_inv h := by
     change rightPY aug ψ PY (α (salg aug ψ PY (rightPY aug ψ PY (α.symm (salg aug ψ PY h))))) = h
-    rw [← rightPY_apply aug ψ hPY α, MulEquiv.apply_symm_apply, rightPY_salg]
+    rw [← rightPY_apply aug ψ hα, MulEquiv.apply_symm_apply, rightPY_salg]
   map_mul' h h' := by simp only [map_mul]
 
-lemma indPY_apply [Finite μ] (hPY : Envelope.FISlim PY) (α : envY aug ψ PY ≃* envY aug ψ PY)
-    (h : PY) : indPY aug ψ hPY α h = rightPY aug ψ PY (α (salg aug ψ PY h)) := rfl
+lemma indPY_apply (α : envY aug ψ PY ≃* envY aug ψ PY) (hα : PreservesMu aug ψ α)
+    (h : PY) : indPY aug ψ α hα h = rightPY aug ψ PY (α (salg aug ψ PY h)) := rfl
 
-lemma indPY_mul [Finite μ] (hPY : Envelope.FISlim PY) (α β : envY aug ψ PY ≃* envY aug ψ PY) :
-    indPY aug ψ hPY (α * β) = indPY aug ψ hPY α * indPY aug ψ hPY β :=
-  MulEquiv.ext fun h => rightPY_apply aug ψ hPY α (β (salg aug ψ PY h))
+lemma indPY_mul {α β : envY aug ψ PY ≃* envY aug ψ PY} (hα : PreservesMu aug ψ α)
+    (hβ : PreservesMu aug ψ β) :
+    indPY aug ψ (α * β) (hα.mul hβ) = indPY aug ψ α hα * indPY aug ψ β hβ :=
+  MulEquiv.ext fun h => rightPY_apply aug ψ hα (β (salg aug ψ PY h))
 
-lemma indPY_one [Finite μ] (hPY : Envelope.FISlim PY) : indPY aug ψ hPY 1 = 1 :=
+lemma indPY_one : indPY aug ψ (1 : envY aug ψ PY ≃* envY aug ψ PY) (preservesMu_one aug ψ) = 1 :=
   MulEquiv.ext fun _ => rfl
 
 /-- `indPY α = 1` iff `α` lies over the identity of `Π_Y`. -/
-lemma indPY_eq_one_iff [Finite μ] (hPY : Envelope.FISlim PY)
-    (α : envY aug ψ PY ≃* envY aug ψ PY) :
-    indPY aug ψ hPY α = 1 ↔ ∀ z, rightPY aug ψ PY (α z) = rightPY aug ψ PY z := by
+lemma indPY_eq_one_iff (α : envY aug ψ PY ≃* envY aug ψ PY) (hα : PreservesMu aug ψ α) :
+    indPY aug ψ α hα = 1 ↔ ∀ z, rightPY aug ψ PY (α z) = rightPY aug ψ PY z := by
   constructor
   · intro h z
-    rw [rightPY_apply aug ψ hPY α z, ← indPY_apply aug ψ hPY, h]
+    rw [rightPY_apply aug ψ hα z, ← indPY_apply aug ψ α hα, h]
     rfl
   · intro h
     exact MulEquiv.ext fun x => (h _).trans (rightPY_salg aug ψ x)
@@ -176,34 +193,43 @@ section Model
 variable [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ]
   (Kum : Subgroup (G → μ)) {PY PYdd : Subgroup PX} (hle : PYdd ≤ PY)
   (hψ : IsOpen ((act aug ψ).ker : Set PX)) (hKum : ∀ κ ∈ Kum, IsCocycle ψ κ)
-  {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) [Finite μ] (hPY : Envelope.FISlim PY)
+  {η : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η) (hPY : TempSlim PY)
 
 /-- The automorphism of `Π_Y[μ]` underlying an automorphism of the model environment. -/
 abbrev autE (a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)) :
     envY aug ψ PY ≃* envY aug ψ PY :=
   (MonoThetaEnv.homIso a.hom).e.toMulEquiv
 
+include hPY in
+/-- Automorphisms of the model environment preserve `μ` (they are automorphisms of topological
+groups; `apply_mem_range_inlY_iff`). -/
+lemma preservesMu_autE (a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)) :
+    PreservesMu aug ψ (autE aug ψ Kum hle hψ hKum hη a) :=
+  apply_mem_range_inlY_iff aug ψ hψ hPY (MonoThetaEnv.homIso a.hom).e
+
 /-- **The action of `Aut(M)` on `Π_Y`** ([EtTh], Cor. 2.18(iii),(iv): the map
 `Aut(M) → Aut(Π_X̲)` factors through it, `Π_X̲` being recovered from `Π_Y̲` and `D`). -/
 def autPY : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη) →* MulAut PY where
-  toFun a := indPY aug ψ hPY (autE aug ψ Kum hle hψ hKum hη a)
-  map_one' := indPY_one aug ψ hPY
+  toFun a := indPY aug ψ (autE aug ψ Kum hle hψ hKum hη a)
+    (preservesMu_autE aug ψ Kum hle hψ hKum hη hPY a)
+  map_one' := indPY_one aug ψ
   map_mul' a b := by
     rw [CategoryTheory.Aut.Aut_mul_def]
-    exact indPY_mul aug ψ hPY _ _
+    exact indPY_mul aug ψ (preservesMu_autE aug ψ Kum hle hψ hKum hη hPY a)
+      (preservesMu_autE aug ψ Kum hle hψ hKum hη hPY b)
 
 lemma autPY_apply (a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)) :
-    autPY aug ψ Kum hle hψ hKum hη hPY a = indPY aug ψ hPY (autE aug ψ Kum hle hψ hKum hη a) :=
+    autPY aug ψ Kum hle hψ hKum hη hPY a = indPY aug ψ (autE aug ψ Kum hle hψ hKum hη a)
+      (preservesMu_autE aug ψ Kum hle hψ hKum hη hPY a) :=
   rfl
 
 /-- Elements of the kernel lie over the identity of `Π_Y`. -/
 theorem ker_autPY_apply {a : CategoryTheory.Aut (modelEnv aug ψ Kum hle hψ hKum hη)}
     (ha : a ∈ (autPY aug ψ Kum hle hψ hKum hη hPY).ker) (z : envY aug ψ PY) :
     rightPY aug ψ PY (autE aug ψ Kum hle hψ hKum hη a z) = rightPY aug ψ PY z :=
-  (indPY_eq_one_iff aug ψ hPY _).1 ha z
+  (indPY_eq_one_iff aug ψ _ (preservesMu_autE aug ψ Kum hle hψ hKum hη hPY a)).1 ha z
 
-omit [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ]
-  [Finite μ] in
+omit [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ] in
 /-- The image of the theta section is a member of datum (c). -/
 lemma range_thetaSection_mem :
     (thetaSection aug ψ hle hη).range ∈ thetaSubgroups aug ψ hle hη := by
@@ -211,7 +237,6 @@ lemma range_thetaSection_mem :
   ext z
   simp
 
-omit [Finite μ] in
 /-- An automorphism of the model environment maps the image of the theta section to a
 `μ`-conjugate of it. -/
 theorem exists_map_range_thetaSection
@@ -227,8 +252,7 @@ theorem exists_map_range_thetaSection
     exact ⟨_, range_thetaSection_mem aug ψ hle hη, rfl⟩
   exact (mem_thetaSubgroups_iff aug ψ hle hη _).1 hmem
 
-omit [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ]
-  [Finite μ] in
+omit [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ] in
 /-- `s^alg(g) = η(g) · s^Θ(g)` on `Π_Ÿ`. -/
 lemma salg_eq_inlY_mul_thetaSection (g : PYdd) :
     salg aug ψ PY ⟨g, hle g.2⟩ = inlY aug ψ PY (η g) * thetaSection aug ψ hle hη g := by
@@ -283,7 +307,7 @@ variable (aug ψ Kum hle hψ hKum hη hPY)
 /-- **[EtTh], Cor. 2.18(iv), finiteness of the kernel**: if `Π_Ÿ̲` has finite index in `Π_Y̲`,
 the automorphisms of the model environment lying over the identity of `Π_Y̲` form a finite
 group. -/
-theorem finite_ker_autPY [(PYdd.subgroupOf PY).FiniteIndex] :
+theorem finite_ker_autPY [Finite μ] [(PYdd.subgroupOf PY).FiniteIndex] :
     Finite (autPY aug ψ Kum hle hψ hKum hη hPY).ker := by
   classical
   let Q := PY ⧸ PYdd.subgroupOf PY
