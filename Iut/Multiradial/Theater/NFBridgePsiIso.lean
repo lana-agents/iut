@@ -37,6 +37,10 @@ show that this set is ever nonempty.
   from the named classical inputs of `chi_surjective` (`χ` surjective, IUT I,
   Example 4.3 (i)); for `j` with `χ`-label `1` with no inputs at all
   (`HT.exists_psiNF_eq_univ_one`).
+* **`HT.psiNF_eq_empty_or_univ`**: for **every** `E`, `ψ^NF_j(E)` is empty or the full
+  poly-isomorphism: `‡φ^NF_j` is stable under pre-composition with automorphisms of `‡D_{j,v}`
+  (`HT.phiNF_pullCls_left_subset`, from `HT.isNF` and `phiNFStarEps_pull_left`), so if one class
+  lies over `‡φ^NF_j`, all do (`HT.liesOverNF_of_liesOverNF`).
 * **`HT.liesOverNF_iso`**, **`HT.Iso.mem_psiNF_iff`**, **`HT.Iso.psiNF_bijOn`**: compatibility of
   isomorphisms of `HT`s with `ψ^NF` (IUT I, Definition 5.5 (i), Corollary 5.6 (ii)): for
   `x : A.Iso h B`, a representative `e` of the induced class `†D^⊚ ≅ ‡D^⊚` and any `E` for `B`,
@@ -49,7 +53,7 @@ show that this set is ever nonempty.
 
 ## What this does and does not say (honesty)
 
-* `HT.psiNF_twist_eq_univ` shows that the condition `LiesOverNF` (an **inclusion** of the
+* `HT.psiNF_eq_empty_or_univ` shows that the condition `LiesOverNF` (an **inclusion** of the
   transported `{φ_v}` in `A.phiNF j v`) constrains only `E`, not the class of isomorphisms of
   `F`-prime-strips: `A.phiNF j v` is stable under `Aut(‡D_{j,v})`. So `ψ^NF_j(E)` is either empty
   or everything. This matches Example 5.4 (iv) (`ψ^NF_j` is a *full* poly-isomorphism onto
@@ -148,6 +152,39 @@ lemma PolyMor.pullCls_subset_iff (a : CatIsom C₁' C₁) (b : CatIsom C₂' C�
   exact Set.image_subset_image_iff (GalMor.pull_injective e k)
 
 end PullClsLaws
+
+/-! ### Stability under pre-composition with automorphisms -/
+
+section PreStable
+
+universe u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
+
+variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
+  {C₃ : Type u₃} [Category.{v₃} C₃] {C₁' : Type u₄} [Category.{v₄} C₁']
+  {G₁ G₂ G₃ : Type} [Group G₁] [TopologicalSpace G₁] [Group G₂] [TopologicalSpace G₂]
+  [Group G₃] [TopologicalSpace G₃]
+
+/-- **The transport of an isomorphism along `(α, id)` is an isomorphism** (induced by
+`α ⋙ E`). -/
+lemma IsIsom.pull_left (α : C₁' ≌ C₁) {x : GalMor C₁ C₂ G₁ G₂} (hx : IsIsom x) :
+    IsIsom (GalMor.pull α CategoryTheory.Equivalence.refl x) := by
+  obtain ⟨E, t, σ, rfl, hf, ⟨i⟩⟩ := hx
+  exact ⟨α.trans E, t.pull α CategoryTheory.Equivalence.refl, σ, rfl, hf,
+    ⟨Functor.isoWhiskerLeft _ (Functor.leftUnitor t.e₂.functor) ≪≫ Functor.associator _ _ _ ≪≫
+      Functor.isoWhiskerLeft α.functor i ≪≫ (Functor.associator _ _ _).symm⟩⟩
+
+/-- **Stability under transport along `(α, id)` passes from `P` to `P ∘ Q`** (`IsComp.pull`). -/
+lemma PolyMor.pull_left_mem_comp (α : C₁ ≌ C₁) {P : PolyMor C₁ C₂ G₁ G₂}
+    {Q : PolyMor C₂ C₃ G₂ G₃}
+    (hP : ∀ a ∈ P, GalMor.pull α CategoryTheory.Equivalence.refl a ∈ P)
+    {c : GalMor C₁ C₃ G₁ G₃} (hc : c ∈ P.comp Q) :
+    GalMor.pull α CategoryTheory.Equivalence.refl c ∈ P.comp Q := by
+  obtain ⟨a, ha, b, hb, h⟩ := hc
+  have h' := h.pull α CategoryTheory.Equivalence.refl CategoryTheory.Equivalence.refl
+  rw [GalMor.pull_refl] at h'
+  exact ⟨_, hP a ha, b, hb, h'⟩
+
+end PreStable
 
 variable {D : InitialThetaData.{0}}
 
@@ -280,6 +317,63 @@ theorem ofThetaData_psiNF_eq_univ (ι : ∀ v : Vnon D, LocEmb D v) (j : JStar D
   psiNF_twist_eq_univ (ofThetaData D) ι j (fun _ _ => CategoryTheory.Equivalence.refl)
     CategoryTheory.Equivalence.refl (fun _ _ => (PolyMor.pull_refl _).symm) 1
     (by rw [QuotientGroup.mk_one, map_one, hj1])
+
+/-! ### `ψ^NF_j(E)` is empty or everything -/
+
+/-- **The model bridge `φ^NF_⋇` is stable under pre-composition with automorphisms of `D_v`**:
+its elements are composites `α' ∘ φ_v ∘ ε ∘ γ` with `α'` an isomorphism, and `α' ∘ α` is again one
+(`IsIsom.pull_left`, `PolyMor.pull_left_mem_comp`). -/
+theorem phiNFStarEps_pull_left (v : Vnon D) (j : FlStar D.ℓ) (α : Dv D v ≌ Dv D v)
+    {m : GalMor (Dv D v) (dCircModel D) (Piv D v).carrier (PiCK D)}
+    (hm : m ∈ phiNFStarEps D j v) :
+    GalMor.pull α CategoryTheory.Equivalence.refl m ∈ phiNFStarEps D j v := by
+  have hm' : m ∈ (((PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
+      {phiNFDot D v}).comp (autEpsPoly D)).comp (actStar D j) := hm
+  exact PolyMor.pull_left_mem_comp α (fun _ ha => PolyMor.pull_left_mem_comp α
+    (fun _ hb => PolyMor.pull_left_mem_comp α (fun _ hc => IsIsom.pull_left α hc) hb) ha) hm'
+
+/-- **`‡φ^NF_j` is stable under pre-composition with automorphisms of `‡D_{j,v}`** (from
+`HT.isNF` and `phiNFStarEps_pull_left`). -/
+theorem phiNF_pullCls_left_subset (A : HT D) (j : JStar D) (v : Vnon D)
+    (c : CatIsom (((A.FJ j).toD).non.comp v).C (((A.FJ j).toD).non.comp v).C) :
+    PolyMor.pullCls c (CatIsom.refl _) (A.phiNF j v) ⊆ A.phiNF j v := by
+  obtain ⟨f, E', hE⟩ := A.isNF
+  obtain ⟨κ, rfl⟩ := CatIsom.mk_surjective c
+  rw [CatIsom.refl, PolyMor.pullCls_mk, hE j v]
+  rintro _ ⟨_, ⟨m, hm, rfl⟩, rfl⟩
+  refine ⟨GalMor.pull ((f j v).symm.trans (κ.trans (f j v))) CategoryTheory.Equivalence.refl m,
+    phiNFStarEps_pull_left v _ _ hm, ?_⟩
+  rw [GalMor.pull_pull, GalMor.pull_pull]
+  exact GalMor.pull_congr
+    ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (f j v).unitIso.symm _ ≪≫
+      Functor.leftUnitor _)
+    (Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm) m
+
+/-- **If one class of `D`-isomorphisms lies over `‡φ^NF_j`, all do** (for the same `E`): two
+classes differ by an automorphism of `‡D_j` (`phiNF_pullCls_left_subset`). -/
+theorem liesOverNF_of_liesOverNF (A : HT D) (ι : ∀ v : Vnon D, LocEmb D v) (j : JStar D)
+    (E : A.Dcirc.C ≌ dCircModel D) {b : (A.FJ j).non.toD.IsoClass (fCircLocNon D ι).toD}
+    (hb : A.LiesOverNF ι j E b) (b' : (A.FJ j).non.toD.IsoClass (fCircLocNon D ι).toD) :
+    A.LiesOverNF ι j E b' := by
+  intro v
+  have key : b' v = ((b' v).trans (b v).symm).trans (b v) := by
+    rw [CatIsom.trans_assoc, CatIsom.symm_trans, CatIsom.trans_refl]
+  calc PolyMor.pullCls (b' v) (CatIsom.mk E) {phiNFDot D v}
+      = PolyMor.pullCls ((b' v).trans (b v).symm) (CatIsom.refl _)
+          (PolyMor.pullCls (b v) (CatIsom.mk E) {phiNFDot D v}) := by
+        rw [← PolyMor.pullCls_trans, ← key, CatIsom.refl_trans]
+    _ ⊆ PolyMor.pullCls ((b' v).trans (b v).symm) (CatIsom.refl _) (A.phiNF j v) :=
+        (PolyMor.pullCls_subset_iff _ _).2 (hb v)
+    _ ⊆ A.phiNF j v := A.phiNF_pullCls_left_subset j v _
+
+/-- **`ψ^NF_j(E)` is either empty or the full poly-isomorphism** `‡F_j ⥲ F^⊚|δ`, for every `E`
+(`liesOverNF_of_liesOverNF`). So the condition "lies over `φ^NF_j`" constrains only `E`. -/
+theorem psiNF_eq_empty_or_univ (A : HT D) (ι : ∀ v : Vnon D, LocEmb D v) (j : JStar D)
+    (E : A.Dcirc.C ≌ dCircModel D) : A.psiNF ι j E = ∅ ∨ A.psiNF ι j E = Set.univ := by
+  by_cases h : (A.psiNF ι j E).Nonempty
+  · obtain ⟨a, ha⟩ := h
+    exact Or.inr (Set.eq_univ_of_forall fun _ => liesOverNF_of_liesOverNF A ι j E ha _)
+  · exact Or.inl (Set.not_nonempty_iff_eq_empty.1 h)
 
 /-! ### Compatibility of isomorphisms of `HT`s with `ψ^NF` -/
 
