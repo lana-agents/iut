@@ -27,9 +27,10 @@ For a model orbicurve `X = (E, ℓ, M, false)` over a field of characteristic `0
   the places).
 
 At `Π_v` (`PrimeStrip/Local.lean`) with `X = X̲_v`, the decomposition groups are the preimages under
-`pivToPi1Of D v : Π_v → π₁(X̲_v)`: at `v ∈ V^good` this is the identification
-`Π_v = π₁(X̲_v) ≅ pi1Of` (`pi1EquivC`); at `v ∈ V^bad` it is the tempered-to-étale comparison
-`Π_v = Π^tp(X̲_v) → π₁(X̲_v)` followed by it (`Orbicurve.tempToEtale`).
+`piToXvEt D v : Π_v → π₁(X̲_v)` of the decomposition groups `decEt` of `π₁(X̲_v) = pi1C`
+(transported from `pi1Of` along `pi1EquivC`): at `v ∈ V^good` this is the identity; at
+`v ∈ V^bad` it is the tempered-to-étale comparison `Π_v = Π^tp(X̲_v) → π₁(X̲_v)`
+(`Orbicurve.tempToEtale`).
 
 ## What is proved
 
@@ -45,7 +46,7 @@ At `Π_v`, for `v ∈ V^non` (`hcard` for `X̲_v` is `card_torsion_Xv`, `PrimeSt
 
 * **`autPlusV D v`** `= Aut_+(Π_v)`: the automorphisms of `Π_v` acting on the labels by
   translations (`PlusAut.autPlus`; a subgroup, no hypothesis needed). **`conj_mem_autPlusV`**:
-  inner automorphisms are positive (`DecConj` pulled back along `pivToPi1Of`, valid at all `v`).
+  inner automorphisms are positive (`DecConj` pulled back along `piToXvEt`, valid at all `v`).
 * `sepV_of_good`: `Sep` at `v ∈ V^good` (pull-back along a surjection), hence **`signV`**:
   `Aut_±(Π_v) →* {±1}` with kernel `Aut_+(Π_v)` (`ker_signV`), given in addition
   `∃ z ∈ Q, 2 z ≠ 0`.
@@ -149,6 +150,20 @@ theorem sep_cuspDecomp (hpm : X.pm = false) (hcard : Nat.card X.torsion = X.leve
   rintro c c' ⟨γ, e⟩
   exact (cuspQ_eq_iff hpm).2 (CuspPlace.cusp_eq_of_cuspDecomp_le hcard γ e.le)
 
+/-- **The cuspidal decomposition groups in `X.genuinePi1`** (`= pi1C`, identified with the Galois
+model `pi1Of` by `pi1EquivC` in characteristic `0`). -/
+def decEt (c : CuspPlace X) : Subgroup X.genuinePi1 :=
+  (cuspDecomp X c).comap (pi1EquivC X.E X.level X.M X.pm).symm.toMulEquiv.toMonoidHom
+
+theorem decConj_decEt (hpm : X.pm = false) (hcard : Nat.card X.torsion = X.level ^ 2) :
+    PlusAut.DecConj cuspQ (decEt (X := X)) :=
+  (decConj_cuspDecomp hpm hcard).comap _
+
+theorem sep_decEt (hpm : X.pm = false) (hcard : Nat.card X.torsion = X.level ^ 2) :
+    PlusAut.Sep cuspQ (decEt (X := X)) :=
+  (sep_cuspDecomp hpm hcard).comap_of_surjective _
+    (pi1EquivC X.E X.level X.M X.pm).symm.surjective
+
 end Orbicurve
 
 /-! ### The instance at `Π_v` -/
@@ -183,19 +198,9 @@ theorem piToXvEt_surjective_of_good (hv : v ∉ D.VBad) : Function.Surjective (p
   rw [dif_neg hv]
   exact surjective_cast_id D v _ _
 
-/-- **`Π_v → pi1Of(X̲_v)`**, the Galois model of `π₁(X̲_v)`, in which the cuspidal decomposition
-groups are defined. -/
-def pivToPi1Of : (Piv D v).carrier →* pi1Of (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm :=
-  (pi1EquivC (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm).symm.toMulEquiv.toMonoidHom.comp
-    (piToXvEt D v)
-
-lemma pivToPi1Of_surjective_of_good (hv : v ∉ D.VBad) : Function.Surjective (pivToPi1Of D v) :=
-  (pi1EquivC (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm).symm.surjective.comp
-    (piToXvEt_surjective_of_good D v hv)
-
 /-- **The cuspidal decomposition groups of `Π_v`**: preimages of those of `π₁(X̲_v)`. -/
 def decV (c : CuspPlace (Xv D v)) : Subgroup (Piv D v).carrier :=
-  (cuspDecomp (Xv D v) c).comap (pivToPi1Of D v)
+  (decEt c).comap (piToXvEt D v)
 
 /-- **`Aut_+(Π_v)`** (IUT I, Definition 6.1 (iii), in the form of `Theater/PlusAut.lean`): the
 automorphisms of `Π_v` acting on the `±`-labels of the cusps of `X̲_v` by translations. -/
@@ -206,6 +211,9 @@ def autPmV : Subgroup (MulAut (Piv D v).carrier) := PlusAut.autPm cuspQ (decV D 
 
 lemma autPlusV_le_autPmV : autPlusV D v ≤ autPmV D v := PlusAut.autPlus_le_autPm _ _
 
+/-- `X̲_v` has no `±`-flag (as `PrimeStrip.Xv_pm`). -/
+lemma Xv_pm' : (Xv D v).pm = false := D.orb.XKu_type.2.2.1
+
 /-- The level of `X̲_v` is the odd prime `ℓ` of `D`. -/
 instance oddPrime_Xv_level : OddPrime (Xv D v).level := by
   rw [Xv_level]
@@ -214,7 +222,7 @@ instance oddPrime_Xv_level : OddPrime (Xv D v).level := by
 /-- Conjugates of the decomposition groups of `Π_v` are decomposition groups over the same label
 (all `v ∈ V^non`). -/
 theorem decConj_decV : PlusAut.DecConj cuspQ (decV D v) :=
-  (decConj_cuspDecomp (Xv_pm D v) (card_torsion_Xv D v)).comap (pivToPi1Of D v)
+  (decConj_decEt (Xv_pm' D v) (card_torsion_Xv D v)).comap (piToXvEt D v)
 
 /-- **Inner automorphisms of `Π_v` are positive** (all `v ∈ V^non`). -/
 theorem conj_mem_autPlusV (g : (Piv D v).carrier) : MulAut.conj g ∈ autPlusV D v :=
@@ -222,16 +230,16 @@ theorem conj_mem_autPlusV (g : (Piv D v).carrier) : MulAut.conj g ∈ autPlusV D
 
 /-- **[AbsTopI] Lemma 4.5 (v) at `Π_v`, `v ∈ V^good`.** -/
 theorem sepV_of_good (hv : v ∉ D.VBad) : PlusAut.Sep cuspQ (decV D v) :=
-  (sep_cuspDecomp (Xv_pm D v) (card_torsion_Xv D v)).comap_of_surjective _
-    (pivToPi1Of_surjective_of_good D v hv)
+  (sep_decEt (Xv_pm' D v) (card_torsion_Xv D v)).comap_of_surjective _
+    (piToXvEt_surjective_of_good D v hv)
 
 /-- **Separation at `Π_v`, `v ∈ V^bad`, under the density hypothesis `hdense`** (not proved; see
 the module docstring). -/
 theorem sepV_of_dense (hdense : ∀ c, closure
-      (((cuspDecomp (Xv D v) c).comap (pivToPi1Of D v)).map (pivToPi1Of D v) :
-        Set (pi1Of (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm)) = cuspDecomp (Xv D v) c) :
+      (((decEt c).comap (piToXvEt D v)).map (piToXvEt D v) : Set (Xv D v).genuinePi1) =
+        decEt c) :
     PlusAut.Sep cuspQ (decV D v) :=
-  (sep_cuspDecomp (Xv_pm D v) (card_torsion_Xv D v)).comap_of_dense _ hdense
+  (sep_decEt (Xv_pm' D v) (card_torsion_Xv D v)).comap_of_dense _ hdense
 
 /-- **The sign `Aut_±(Π_v) →* {±1}`** (IUT I, Definition 6.1 (iii)), at every `v` where `Sep`
 holds (proved at `V^good`, `sepV_of_good`). -/
