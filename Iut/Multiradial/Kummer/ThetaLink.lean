@@ -79,6 +79,12 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
   construction behind `fmuInduced_subset_kumConj` is WP-Λ2's `liftFmu`. That `liftFmu` *is* the
   Kummer transport of `fmuMap` holds **by definition** of `liftUnits`. The proved inputs are the
   surjectivity of the horizontal arrows on unit portions (WP-T) and [Mzk2], Prop. 3.2.
+* `unitIsoQ_surjective`, `kumConjQ_surjective` (**proved**; IUT III, Thm. 2.2 (i), the second
+  arrow `Aut_{F⊩▶×μ}(−) ↠ Aut_{F⊢×μ}(−)` is surjective and compatible with the Kummer isomorphisms of
+  Thm. 1.5 (iii)). This is proved for WP-T's `q`-pilot strip `qPilotData D` (`F^{⊩▶×μ}_mod`), not for
+  the strips `F⊩▶×μ_env(†D_>)`, `†F⊩▶×μ_env` of the paper, which are not constructed. The
+  automorphism with prescribed unit portions is `qAutOfUnits`. Its `ρ_v`-compatibility is WP-T's
+  rigidity `blackMap_auto`. The first arrow `Aut_{F⊩} → Aut_{F⊩▶×μ}` is not done.
 * `torsion_mk_eq_one`, `oxMu_aut_fixes_torsion` (**by definition of the quotient**). For the
   étale-like `O^×(G_v)`, the composite `μ(G_v) ⊆ O^×(G_v) ↠ O^{×μ}(G_v)` is the zero map. Hence
   every automorphism of `F⊢×μ_△(D⊢_△)` is compatible with the identity on `μ(G_v)`. This is the
@@ -406,6 +412,65 @@ theorem thm311_iii_a (a : ℤ × ℤ) :
       (∀ c : TriIso D, fmuInduced c ⊆ {φ | ∃ L ∈ horiz D a, horizVdash L = c ∧ kumConj L = φ}) ∧
       ∃ φ : ∀ v, (fmuTri D v).Iso (fmuTri D v), ∀ c : TriIso D, φ ∉ fmuInduced c :=
   ⟨kumConj_image a, fmuInduced_subset_kumConj a, fmuInduced_not_full⟩
+
+/-! ### Automorphisms of the `q`-pilot strip (IUT III, Thm. 2.2 (i), second arrow) -/
+
+/-- **The unit portion of an automorphism `f` of the `q`-pilot `F^{⊩▶×μ}`-prime-strip** at
+`v ∈ V^non`: the induced automorphism of the `F^{⊢×μ}`-constituent `G_v ↷ O^{×μ}` (`unitPart`).
+This is the map `Aut_{F⊩▶×μ}(−) → Aut_{F⊢×μ}(−)` of IUT III, Thm. 2.2 (i) (IUT II, Def. 4.9 (vii),
+(viii)), at `v`. -/
+def unitIsoQ (f : (qPilotData D).SIso (qPilotData D)) (v : Vnon D) :
+    (fmuModel D v).Iso (fmuModel D v) :=
+  ⟨(f.strip.1 v).G, unitPart (A := OBlackV D v) (U := OxMuBar (pv D v)) (A' := OBlackV D v)
+    (U' := OxMuBar (pv D v)) (f.strip.1 v).M,
+    fun g u => congrArg Prod.snd ((f.strip.1 v).equivariant g ((1 : OBlackV D v), u))⟩
+
+variable (D) in
+/-- **The automorphism of the `q`-pilot strip with prescribed unit portions** `μ`: `μ v` on
+`G_v ↷ O^{×μ}`, the identity on `O^▶`, on the global data and at `V^arc`, scale `1`. The
+`ρ_v`-compatibility at `V^non` is the rigidity `blackMap_auto` (WP-T). -/
+def qAutOfUnits (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) :
+    (qPilotData D).SIso (qPilotData D) where
+  glob := (FRlfBlackData.SIso.refl (qPilotData D)).glob
+  strip := ⟨fun v => ⟨(μ v).G, MulEquiv.prodCongr (MulEquiv.refl _) (μ v).M,
+      fun g m => Prod.ext rfl ((μ v).equivariant g m.2)⟩, fun _ => GMObj.Iso.refl _⟩
+  scale := 1
+  rhoNon v x := by
+    rw [Units.val_one, phiScale_one]
+    exact blackMap_auto v _ _
+  rhoArc _ x := by
+    rw [Units.val_one, phiScale_one]
+    exact blackArcMap_refl _ _
+
+/-- **IUT III, Thm. 2.2 (i), surjectivity of the second arrow, for the `q`-pilot strip**
+(`V^non`): every family of automorphisms of the `F^{⊢×μ}`-constituents is the unit portion of an
+automorphism of the `F^{⊩▶×μ}`-prime-strip `qPilotData D` (`F^{⊩▶×μ}_mod`, `≅ ‡F^{⊩▶×μ}_△` by
+IUT II, Cor. 4.10 (i)). Proved (`qAutOfUnits`). The paper states this for `F⊩▶×μ_env(†D_>)`,
+`†F⊩▶×μ_env`, which are not constructed; and the first arrow `Aut_{F⊩} → Aut_{F⊩▶×μ}` needs the
+`F^⊩`-prime-strips of a Hodge theater (not done). -/
+theorem unitIsoQ_surjective (μ : ∀ v, (fmuModel D v).Iso (fmuModel D v)) :
+    ∃ f : (qPilotData D).SIso (qPilotData D), ∀ v, unitIsoQ f v = μ v :=
+  ⟨qAutOfUnits D μ, fun _ => GMObj.Iso.ext (fun _ => rfl) (fun _ => rfl)⟩
+
+/-- **The second arrow of IUT III, Thm. 2.2 (i), through the Kummer isomorphisms** (`V^non`):
+the Kummer transports of the unit portions of the automorphisms of the `q`-pilot strip are all
+automorphisms of `F⊢×μ_△(D⊢_△)` ("compatible with the Kummer isomorphisms of […] Theorem 1.5,
+(iii)"). From `unitIsoQ_surjective`. -/
+theorem kumConjQ_surjective (φ : ∀ v, (fmuTri D v).Iso (fmuTri D v)) :
+    ∃ f : (qPilotData D).SIso (qPilotData D),
+      ∀ v, (kumTri v).symm.trans ((unitIsoQ f v).trans (kumTri v)) = φ v := by
+  obtain ⟨f, hf⟩ := unitIsoQ_surjective (kumConjInv φ)
+  refine ⟨f, fun v => ?_⟩
+  rw [hf v]
+  apply GMObj.Iso.ext
+  · intro g
+    change (kumTri v).G ((kumTri v).G.symm ((φ v).G ((kumTri v).G ((kumTri v).G.symm g)))) =
+      (φ v).G g
+    simp only [ContinuousMulEquiv.apply_symm_apply]
+  · intro a
+    change (kumTri v).M ((kumTri v).M.symm ((φ v).M ((kumTri v).M ((kumTri v).M.symm a)))) =
+      (φ v).M a
+    simp only [MulEquiv.apply_symm_apply]
 
 /-! ### `F_mod` and the unit portions (IUT III, Thm. 3.11 (iii)(d), Rem. 2.3.2) -/
 
