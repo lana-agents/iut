@@ -1181,7 +1181,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` are "moreover compatible
       with the poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the bi-coricity poly-isomorphisms of
       Theorem 1.5 (iii) [cf. also [IUTchII], Corollaries 4.10 (iv); 4.11 (i)]". `thm311_i` (`Thm311iShape`)
-      contains only functoriality and the étale-picture symmetries. This clause needs WP-Λ.
+      contains only functoriality and the étale-picture symmetries. WP-Λ (PR #81) builds the
+      lattice, but `thm311_i` is unchanged and this clause remains open: it needs the bi-coricity
+      poly-isomorphisms of Thm 1.5 (iii) (the vertical part and the `D⊢_△`/Kummer identifications), which
+      are not constructed.
     - **`Input.lean`**: the input side of `Main.lean` (`lstar`, `Input`, `coricProc`, `etalePicture`, `Ind2`) is
       moved verbatim, because the raw-output functors (`LogShell/*`, `GaussSS`) import it.
     - **Components** (`Multiradial/Raw.lean`). For each: what it depends on, and why `run` is natural.
@@ -1220,7 +1223,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-Λ** (after H2, L, T) *The LGP-Gaussian log-theta-lattice* `ht`, `vert`, `horiz`; Thm 1.5 (i)–(v)
   (vertical, horizontal and bi-coricity). 1–1.5 k. Removes shells #2, #16, #17, #24.
   - *Status (PR #81, branch `wp-lambda`, 2026-12-25): the lattice is built from `D`; no new debts, no new
-    named hypotheses.* Files `Iut/Multiradial/Lattice/{LogLinkHT,Lattice}.lean`.
+    named hypotheses.* Files `Iut/Multiradial/Lattice/{LogLinkHT,Lattice,LogLine}.lean`.
     - **Inputs used.** `ht D a := HT.ofThetaData D` (depends on `D` only; copies, as `coricProc`).
       `HTLogLink A B` (IUT III Prop 1.3 (i)): an isomorphism `Ξ` of the associated `D`-data (`†D_>` and
       `DHT.IsoClass`, the codomain of `HT.Iso.toD`) and classes `log(†F_□) ≅ ‡F_□` for `†F_>` and the
@@ -1246,6 +1249,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `D⊢`-isomorphisms (`logShellEquiv`, `logShellEquiv_comp`); `not_commute` (Rem 1.4.1 (i)) is
       `log_theta_not_commute` on the model column `logColumnKv` (field level; the maps are not elements of
       `horiz`).
+    - **`thm311_i` is unchanged**: its last clause (compatibility with the bi-coricity poly-isomorphisms
+      of Thm 1.5 (iii)) remains open, since those are not constructed.
     - **Not done.** Prop 1.3 (iii); Thm 1.5 (iii) vertical part (needs `Ψ_cns(D_≻)`, IUT II Cor 4.5 (iii),
       4.10 (i)) and the Kummer isos `n,mF^{⊢×μ}_△ ≅ F^{⊢×μ}_△(n,mD⊢_△)`; (v); `V^arc` in (ii).
     - **Model layer.** Deleted: `Iut/LogLink/Lattice.lean` (shell #17), `Iut/ThetaLink/PrimeStrip.lean`,
@@ -1300,7 +1305,8 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    (i) is listed in §4 WP-RAW: `Ism` on the packets, `Ψ^⊥_LGP` (needs WP-B0b, WP-B2a, the log-link), and the
    embeddings of (b), (c) into the packets. Also not stated: the last clause of (i), compatibility of the
    induced poly-isomorphisms with the bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of Thm 1.5 (iii)
-   (IUT II Cor 4.10 (iv), 4.11 (i)); it needs WP-Λ.
+   (IUT II Cor 4.10 (iv), 4.11 (i)); still open after WP-Λ (`thm311_i` unchanged): it needs the
+   poly-isomorphisms of Thm 1.5 (iii) (vertical part, `D⊢_△`/Kummer identifications), not constructed.
 2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K). The *types* of `kumRegion` etc. depend on
    WP-RAW's raw-output type. Writing them now would mean inventing an abstract interface (a new shell), so
    the skeleton does not do it.

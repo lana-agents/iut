@@ -84,7 +84,8 @@ an isomorphism `Ξ` of the associated `D`-data (`†D_>` and the associated `D-�
 theater, classes in the sense of IUT I, §0), and for each `F`-prime-strip `†F_□` recorded in `HT`
 (`†F_>`, the constituents of `†F_T`, `†F_J`) a class of isomorphisms `log(†F_□) ≅ ‡F_□` lying over
 the class of `D`-prime-strip isomorphisms determined by `Ξ` (the defining condition, fields
-`over_*`). See the module docstring for the strips that are not recorded. -/
+`over_*`). The two components of `Ξ` are not tied by the `D`-Θ-bridge compatibility. See the
+module docstring for the strips that are not recorded. -/
 structure HTLogLink (A B : HT D) where
   /-- The isomorphism `Ξ` of the associated `D`-data: `†D_> ≅ ‡D_>` and
   `†HT^{D-Θ^{±ell}NF} ≅ ‡HT^{D-Θ^{±ell}NF}`. -/

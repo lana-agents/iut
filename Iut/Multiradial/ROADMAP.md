@@ -192,8 +192,8 @@ Line numbers refer to the text files of Appendix A.
 |---|---|---|
 | Def 1.1 (l.1388) | `F^⊢`, `F^{⊢×μ}`, log-shells, the log-link `†F →log ‡F` at `V^non` (on `O^{×μ}_{k̄}` with `Π_v`-action), `V^arc` (mod `Ψ^{μ_N}`), global | P (`LogLink/Local.lean`, local-field model) → **MR26** |
 | Prop 1.2 (l.1915) (i)–(ix) | log-links between F-prime-strips: coricity, ring and volume compatibility, Kummer, holomorphic / mono-analytic log-shells, Ism (vi), order-2 automorphisms (vii); external [AbsTopIII] Cor 5.10, Prop 5.8, 5.7, Cor 5.5 | P (model) → **MR26** (+MR11) |
-| Prop 1.3 (l.2738), Def 1.4 (l.2966) | log-links of Θ^{±ell}NF-HTs; log-theta-lattice | P (`LogLinkHT` records only `Ξ`) → **MR27** |
-| Thm 1.5 (l.3172) (i)–(v) | vertical / horizontal coricity, bi-coric `F^{⊢×μ}`-strips, log-shells, `D^⊩` | P (model) → **MR27** |
+| Prop 1.3 (l.2738), Def 1.4 (l.2966) | log-links of Θ^{±ell}NF-HTs; log-theta-lattice | **partial (WP-Λ, PR #81)**: `Lattice/` (`HTLogLink` over `Ξ` with classes of `F`-strip log-links, `toD_bijective` = Prop 1.3 (i), (ii); `ht`, `vert`, `horiz` from `D`; `LogLine.lean`); Prop 1.3 (iii) not done; no model left |
+| Thm 1.5 (l.3172) (i)–(v) | vertical / horizontal coricity, bi-coric `F^{⊢×μ}`-strips, log-shells, `D^⊩` | **partial (WP-Λ, PR #81)**: (i) proved under `Phase1StripHyp`; (ii) restates WP-T; (iii) horizontal part only (`horizCoric`), vertical part and Kummer isos open; (iv) weak (functoriality of WP-A1 log-shells); (v) not done. The model `Thm15v` is deleted |
 | Prop 2.1 (l.3855), Thm 2.2 (l.4273), Cor 2.3 (l.4771) | Kummer theory of theta monoids, multiradiality of theta monoids, étale-picture, the data `n,∘R` | M → **MR28** |
 | Def 2.4 (l.5778) | `O^⊥ ⊆ O^▷`, `F^{⊩⊥}`, `F^{⊩▶}` | M → **MR20** |
 | Prop 3.2 (l.6466), Prop 3.4 (l.6796) | local mono-analytic tensor packets; packet Frobenioids | P (packets in `Concrete/LocalConstruct/Packet`, not as Frobenioids) → **MR29** |

@@ -75,8 +75,10 @@ non-Gaussian (respectively, Gaussian)."
   (`logShellFunctor`). `logShellEquiv`, `logShellEquiv_comp`: **every** isomorphism of these
   `D⊢`-prime-strips, between any two vertices, induces a bijection of the log-shells, compatibly
   with composition. This is **functoriality of WP-A1's functor**, not the paper's statement for
-  the specific poly-isomorphisms of (iii) (which are not constructed); it gives a set of
-  bijections that contains those of the paper. The compatibility with Prop. 1.2 (viii) and the
+  the specific poly-isomorphisms of (iii) (which are not constructed). It is not shown that
+  the paper's poly-isomorphisms of (iv), which come from (iii) (including the full horizontal
+  poly-isomorphisms of the `F^{⊢×μ}`-strips, not induced by `D⊢`-isomorphisms), are among these
+  bijections. The compatibility with Prop. 1.2 (viii) and the
   holomorphic log-shells `I_{n,mF_△}` are not done.
 * **(v)** (bi-coric global realified Frobenioids `D^⊩(n,mD⊢_△)`): **not done**.
 * **Non-commutativity** (IUT III, Remark 1.4.1 (i), l.2642–2654): `not_commute`, at the
