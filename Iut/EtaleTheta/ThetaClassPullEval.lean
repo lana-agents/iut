@@ -395,8 +395,9 @@ theorem thetaClassPull_eq_res (P : Subgroup (TempPi (galoisData E ℓ M false) O
 MR14's `galoisToTempered_mem_piYddotX`). -/
 lemma galoisToTempered_mem_piYddPre (τ : decompositionGroup (galoisData E ℓ M false).R V)
     (hτ0 : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
-      decompositionGroup (dataX t.tateCurve).R _) : FFClosure (curveE t.tateCurve) ≃ₐ[
-        (dataX t.tateCurve).R] FFClosure (curveE t.tateCurve)) x = x) :
+      decompositionGroup (dataX t.tateCurve).R _) :
+        FFClosure (curveE t.tateCurve) ≃ₐ[(dataX t.tateCurve).R]
+          FFClosure (curveE t.tateCurve)) x = x) :
     galoisToTempered O _ _ hV τ ∈ piYddPre h2 h12 hs hO hgp hC hV := by
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO
