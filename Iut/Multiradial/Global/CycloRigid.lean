@@ -339,13 +339,120 @@ def intUnits (w : Kˣ →* Multiplicative ℤ) : Set Kˣ := {a | 0 ≤ Multiplic
 /-- The Kummer index `n` (characteristic `0`). -/
 def kIdx (n : ℕ) (hn : n ≠ 0) : KummerIndex K := ⟨n, Nat.cast_ne_zero.2 hn⟩
 
+/-- **A power map `z ↦ z^k` (`k ≥ 0`) that is bijective on `Ẑ(1)` is the identity**: `k = 1`.
+Otherwise some `N ≥ 2` divides `k`, and then `χ` kills a primitive `N`-th root of unity in `μ_N`
+(it lifts to `Ẑ(1)`, `zHatOne_proj_surjective`). This is the step "`Ẑ^× ∩ Q_{≥0} = {1}`". -/
+theorem eq_one_of_proj_map_eq_zpow (χ : ZHatOne K Ω ≃* ZHatOne K Ω) {k : ℤ} (hk : 0 ≤ k)
+    (hlev : ∀ i : KummerIndex K, ∀ z, ZHatOne.proj i (χ z) = ZHatOne.proj i z ^ k) : k = 1 := by
+  haveI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
+  by_contra hne
+  -- a level `N ≥ 2` with `N ∣ k`
+  obtain ⟨N, hN2, hNm⟩ : ∃ N : ℕ, 2 ≤ N ∧ (N : ℤ) ∣ k := by
+    rcases eq_or_ne k 0 with h0 | h0
+    · exact ⟨2, le_rfl, h0 ▸ dvd_zero _⟩
+    · refine ⟨k.toNat, by omega, ?_⟩
+      rw [Int.toNat_of_nonneg hk]
+  let iN : KummerIndex K := kIdx N (by omega)
+  haveI : NeZero N := ⟨by omega⟩
+  haveI : NeZero (N : Ω) := ⟨Nat.cast_ne_zero.2 (by omega)⟩
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Ω N
+  let ζN : Mu N Ω := hζ.toRootsOfUnity
+  obtain ⟨y, hy⟩ := Iut.Reconstruction.Thm19.zHatOne_proj_surjective (K := K) (Ω := Ω) iN ζN
+  have h1 : ZHatOne.proj iN y = 1 := by
+    rw [← χ.apply_symm_apply y, hlev]
+    exact (zpow_eq_zpow_of_dvd (x := ZHatOne.proj iN (χ.symm y))
+      (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one]))
+      (show ((iN.n : ℕ) : ℤ) ∣ k - 0 by rw [sub_zero]; exact hNm)).trans
+      (zpow_zero _)
+  have : (ζ : Ω) = 1 := by
+    have h2 : ζN = 1 := hy.symm.trans h1
+    have := congrArg (fun x : Mu N Ω => ((Mu.val x : Ωˣ) : Ω)) h2
+    rw [map_one, Units.val_one] at this
+    change ((hζ.toRootsOfUnity : Ωˣ) : Ω) = 1 at this
+    rwa [IsPrimitiveRoot.val_toRootsOfUnity_coe] at this
+  exact hζ.ne_one (by omega) this
+
+/-- **Cyclotomic rigidity, the variant with `w(f) ≥ 1` (IUT I, Example 5.1 (v):
+"`Q_{>0} ∩ Ẑ^× = {1}`").** Let `χ` be a continuous `Q`-equivariant automorphism of `Ẑ(1)`. If
+`χ_*` maps the Kummer class of some `f` with `w(f) ≥ 1` to the Kummer class of an integral `g`
+(`w(g) ≥ 0`), then `χ` is the identity and `w(g) = w(f)`.
+
+Proof: on `μ_n`, `χ` is a power `λ_n`. The fixed `n`-th root of `f^{λ_n}/g` and the norm from the
+fixed field of `pr(Q)` give `n ∣ λ_{nd} w(f) − w(g)` (`d` the degree of the fixed field), i.e.
+"`λ · w(f) = w(g)` in `Ẑ`". At `n = w(f)` this gives `w(f) ∣ w(g)`; write `w(g) = w(f) k`. At the
+levels `n w(f) d`, `χ(z) = z^k` for all `z`: "`λ = w(g)/w(f) ∈ Q_{≥0} ∩ Ẑ^×`". Bijectivity forces
+`k = 1` (`eq_one_of_proj_map_eq_zpow`). -/
+theorem eq_of_map_kummerQ_mem_of_pos (hpr : Continuous pr)
+    (hopen : IsOpen (pr.range : Set (Ω ≃ₐ[K] Ω))) (w : Kˣ →* Multiplicative ℤ) {f : Kˣ}
+    (hf : 1 ≤ Multiplicative.toAdd (w f)) (χ : ZHatOne K Ω ≃* ZHatOne K Ω)
+    (hχc : Continuous χ) (hχ : ∀ q z, χ (pr q • z) = pr q • χ z) {g : Kˣ} (hg0 : g ∈ intUnits w)
+    (hg : coefMap pr χ.toMonoidHom hχc hχ (kummerQ hpr f) = kummerQ hpr g) :
+    (∀ z, χ z = z) ∧ w g = w f := by
+  obtain ⟨d, hd0, hd⟩ := exists_pow_eq_pow_of_fixed hopen (pr := pr)
+  -- level `n d`: `χ` acts as `z ↦ z^l` with `n ∣ l w(f) - w(g)`
+  have hlev : ∀ n : ℕ, ∀ hn : n ≠ 0, ∃ l : ℤ,
+      (∀ z, ZHatOne.proj (kIdx (K := K) (n * d) (Nat.mul_ne_zero hn hd0.ne')) (χ z) =
+        ZHatOne.proj (kIdx (n * d) (Nat.mul_ne_zero hn hd0.ne')) z ^ l) ∧
+      (n : ℤ) ∣ l * Multiplicative.toAdd (w f) - Multiplicative.toAdd (w g) := by
+    intro n hn
+    let j : KummerIndex K := kIdx (n * d) (Nat.mul_ne_zero hn hd0.ne')
+    obtain ⟨l, hl⟩ := exists_proj_map_eq_zpow χ.toMonoidHom j
+    obtain ⟨β, hβ, hβn⟩ := exists_fixed_root hpr χ.toMonoidHom hχc hχ hg j l hl
+    obtain ⟨b, hb⟩ := hd j.n _ β hβ hβn
+    refine ⟨l, hl, Multiplicative.toAdd (w b), ?_⟩
+    -- apply `w`: `d (l w(f) - w(g)) = n d w(b)`
+    have hw := congrArg (fun x => Multiplicative.toAdd (w x)) hb
+    simp only [map_pow, map_div, map_zpow, toAdd_pow, toAdd_div, toAdd_zpow] at hw
+    have hd' : (d : ℤ) ≠ 0 := by exact_mod_cast hd0.ne'
+    apply mul_left_cancel₀ hd'
+    change (d : ℤ) • (l • Multiplicative.toAdd (w f) - Multiplicative.toAdd (w g)) =
+      ((n * d : ℕ) : ℤ) • Multiplicative.toAdd (w b) at hw
+    simp only [smul_eq_mul] at hw
+    push_cast at hw
+    rw [hw]
+    ring
+  set e : ℤ := Multiplicative.toAdd (w f) with he
+  set m : ℤ := Multiplicative.toAdd (w g) with hm
+  have hm0 : 0 ≤ m := hg0
+  have he0 : e.toNat ≠ 0 := by omega
+  have hecast : ((e.toNat : ℕ) : ℤ) = e := Int.toNat_of_nonneg (by omega)
+  -- `w(f) ∣ w(g)`
+  obtain ⟨k, hk⟩ : e ∣ m := by
+    obtain ⟨l, -, hl⟩ := hlev e.toNat he0
+    rw [hecast] at hl
+    have := dvd_sub (dvd_mul_left e l) hl
+    rwa [sub_sub_cancel] at this
+  -- `χ(z) = z^k`
+  have hlevk : ∀ i : KummerIndex K, ∀ z, ZHatOne.proj i (χ z) = ZHatOne.proj i z ^ k := by
+    intro i z
+    have hn : i.n * e.toNat ≠ 0 := Nat.mul_ne_zero i.n_ne_zero he0
+    obtain ⟨l, hl, hdiv⟩ := hlev (i.n * e.toNat) hn
+    let j : KummerIndex K := kIdx (i.n * e.toNat * d) (Nat.mul_ne_zero hn hd0.ne')
+    have hij : i ≤ j := Dvd.intro (e.toNat * d) (by change _ = i.n * e.toNat * d; ring)
+    have hdiv' : (i.n : ℤ) ∣ l - k := by
+      rw [hk, Nat.cast_mul, hecast, show l * e - e * k = e * (l - k) by ring,
+        mul_comm (i.n : ℤ) e] at hdiv
+      exact (mul_dvd_mul_iff_left (show e ≠ 0 by omega)).1 hdiv
+    have e1 := ZHatOne.transition_proj hij (χ z)
+    rw [← e1, hl, map_zpow, ZHatOne.transition_proj hij z]
+    exact zpow_eq_zpow_of_dvd (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one])) hdiv'
+  have hk0 : 0 ≤ k := by
+    by_contra h
+    have : e * k < 0 := Int.mul_neg_of_pos_of_neg (by omega) (by omega)
+    omega
+  have hk1 := eq_one_of_proj_map_eq_zpow χ hk0 hlevk
+  refine ⟨fun z => ?_, ?_⟩
+  · have hpow : χ z = z ^ k :=
+      Subtype.ext (funext fun i => (hlevk i z).trans (map_zpow (ZHatOne.proj i) z k).symm)
+    rw [hpow, hk1, zpow_one]
+  · apply Multiplicative.toAdd.injective
+    rw [← hm, ← he, hk, hk1, mul_one]
+
 /-- **Cyclotomic rigidity (IUT I, Example 5.1 (v): "`Q_{>0} ∩ Ẑ^× = {1}`").** Let `χ` be a
 continuous `Q`-equivariant automorphism of `Ẑ(1)`. If `χ_*` maps the Kummer class of some `f` with
 `w(f) = 1` to the Kummer class of an integral `g` (`w(g) ≥ 0`), then `χ` is the identity.
 
-Proof (see the module docstring): on `μ_n`, `χ` is a power `λ_n`; the fixed `n`-th root of
-`f^{λ_n}/g` and the norm from the fixed field give `n ∣ d(λ_n − w(g))`; at level `nd` this gives
-`χ(z) = z^{w(g)}`, and bijectivity with `w(g) ≥ 0` forces `w(g) = 1`. -/
+The case `w(f) = 1` of `eq_of_map_kummerQ_mem_of_pos`; see there and the module docstring. -/
 theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
     (hopen : IsOpen (pr.range : Set (Ω ≃ₐ[K] Ω))) (w : Kˣ →* Multiplicative ℤ) {f : Kˣ}
     (hf : w f = Multiplicative.ofAdd 1) (χ : ZHatOne K Ω ≃* ZHatOne K Ω)
@@ -353,67 +460,7 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
     (h : coefMap pr χ.toMonoidHom hχc hχ (kummerQ hpr f) ∈ kummerQ hpr '' intUnits w) :
     ∀ z, χ z = z := by
   obtain ⟨g, hg0, hg⟩ := h
-  set m : ℤ := Multiplicative.toAdd (w g)
-  obtain ⟨d, hd0, hd⟩ := exists_pow_eq_pow_of_fixed hopen (pr := pr)
-  -- level `n`: `χ` acts as `z ↦ z^m`
-  have hlev : ∀ i : KummerIndex K, ∀ z, ZHatOne.proj i (χ z) = ZHatOne.proj i z ^ m := by
-    intro i z
-    let j : KummerIndex K := kIdx (i.n * d) (Nat.mul_ne_zero i.n_ne_zero hd0.ne')
-    have hij : i ≤ j := Dvd.intro d rfl
-    obtain ⟨l, hl⟩ := exists_proj_map_eq_zpow χ.toMonoidHom j
-    obtain ⟨β, hβ, hβn⟩ := exists_fixed_root hpr χ.toMonoidHom hχc hχ hg.symm j l hl
-    have hl' : ∀ z, ZHatOne.proj j (χ z) = ZHatOne.proj j z ^ l := hl
-    obtain ⟨b, hb⟩ := hd j.n _ β hβ hβn
-    -- apply `w`: `d (l - m) = n d w(b)`
-    have hw := congrArg (fun x => Multiplicative.toAdd (w x)) hb
-    simp only [map_pow, map_div, map_zpow, hf, toAdd_pow, toAdd_div, toAdd_zpow, toAdd_ofAdd]
-      at hw
-    have hdiv : (i.n : ℤ) ∣ l - m := by
-      refine ⟨Multiplicative.toAdd (w b), ?_⟩
-      have hd' : (d : ℤ) ≠ 0 := by exact_mod_cast hd0.ne'
-      apply mul_left_cancel₀ hd'
-      change (d : ℤ) • (l • (1 : ℤ) - m) = ((i.n * d : ℕ) : ℤ) • Multiplicative.toAdd (w b) at hw
-      simp only [smul_eq_mul, mul_one] at hw
-      push_cast at hw
-      rw [hw]
-      ring
-    have e := ZHatOne.transition_proj hij (χ z)
-    rw [← e, hl', map_zpow, ZHatOne.transition_proj hij z]
-    exact zpow_eq_zpow_of_dvd (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one])) hdiv
-  have hpow : ∀ z, χ z = z ^ m := fun z =>
-    Subtype.ext (funext fun i => (hlev i z).trans (map_zpow (ZHatOne.proj i) z m).symm)
-  -- `m = 1`
-  have hm0 : 0 ≤ m := hg0
-  haveI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have hm1 : m = 1 := by
-    by_contra hne
-    -- a level `N ≥ 2` with `N ∣ m`
-    obtain ⟨N, hN2, hNm⟩ : ∃ N : ℕ, 2 ≤ N ∧ (N : ℤ) ∣ m := by
-      rcases eq_or_ne m 0 with h0 | h0
-      · exact ⟨2, le_rfl, h0 ▸ dvd_zero _⟩
-      · refine ⟨m.toNat, by omega, ?_⟩
-        rw [Int.toNat_of_nonneg hm0]
-    let iN : KummerIndex K := kIdx N (by omega)
-    haveI : NeZero N := ⟨by omega⟩
-    haveI : NeZero (N : Ω) := ⟨Nat.cast_ne_zero.2 (by omega)⟩
-    obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Ω N
-    let ζN : Mu N Ω := hζ.toRootsOfUnity
-    obtain ⟨y, hy⟩ := Iut.Reconstruction.Thm19.zHatOne_proj_surjective (K := K) (Ω := Ω) iN ζN
-    have h1 : ZHatOne.proj iN y = 1 := by
-      rw [← χ.apply_symm_apply y, hlev]
-      exact (zpow_eq_zpow_of_dvd (x := ZHatOne.proj iN (χ.symm y))
-        (Mu.ext (by rw [map_pow, Mu.val_pow_n, map_one]))
-        (show ((iN.n : ℕ) : ℤ) ∣ m - 0 by rw [sub_zero]; exact hNm)).trans
-        (zpow_zero _)
-    have : (ζ : Ω) = 1 := by
-      have h2 : ζN = 1 := hy.symm.trans h1
-      have := congrArg (fun x : Mu N Ω => ((Mu.val x : Ωˣ) : Ω)) h2
-      rw [map_one, Units.val_one] at this
-      change ((hζ.toRootsOfUnity : Ωˣ) : Ω) = 1 at this
-      rwa [IsPrimitiveRoot.val_toRootsOfUnity_coe] at this
-    exact hζ.ne_one (by omega) this
-  intro z
-  rw [hpow, hm1, zpow_one]
+  exact (eq_of_map_kummerQ_mem_of_pos hpr hopen w (by rw [hf]; simp) χ hχc hχ hg0 hg.symm).1
 
 /-! ### Uniqueness of the isomorphism of cyclotomes -/
 
