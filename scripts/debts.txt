@@ -12,8 +12,9 @@
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
 # (no consumer yet), so it has no line either.
-hDGC	404	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	99	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+# WP-C3 (PR #59) adds hDGC +22, hEl +21 on top of main's 404 / 99 (see the WP-C3 note below).
+hDGC	426	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	120	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -364,6 +365,13 @@ EtThThm16	10	Phase II	[EtTh] Thm. 1.6 (i)-(iii) (Publ. RIMS 45 (2009), pp. 22-23
 # tempSlotV) given a trivial centre of Pi_v (hypothesis of the refutation only, not an input, so no new line).
 # Cor53iv 14 -> 17: the statements of not_cor53iv_tempSlot_of_not_autRigid, not_cor53iv_tempSlotV(_of_center).
 # No debt discharged.
+# Merge with main (#56, #51, #39, #53, #60, then #54, #57) on the WP-C3 branch: main has hDGC 384, hEl 71.
+# WP-C3 (2026-12-23, Multiradial/Global/AutStar.lean): hDGC +22, hEl +21, pass-through only: the Phase I
+# inputs of Theater.exists_normCK_eq (surjectivity of N(pi_1(C_K)) -> Aut(pi_1(C_K))) in autStarEquiv,
+# autToCmod, prStar, isOpen_range_prStar, the continuity lemmas continuous_autStarEquiv_symm /
+# continuous_autToCmod / continuous_prStar and the *_phase1 instances (384 + 22 = 406, 71 + 21 = 92).
+# Transport invariance (transport_eq, kumFmodStar_transport) and Kummer injectivity (kummerStar_injective) are generic in
+# the Galois action and use no named hypothesis. No new debt.
 # WP-H2d (2026-12-24, PR #69): the genuine slot tempSlotV now uses the faithful model tempFrobVF (PrimeStrip/FaithfulTempFrob.lean:
 # Pi_v acting on the function field of all finite etale coverings of X_v, divisors on the cusps). PR #67's refutation is kept for the
 # old model (tempSlotDeck). AutRigid(tempFrobVF) is reduced by a PROVED generic Kummer argument (Frobenioid/Tempered/FieldKummer.lean,

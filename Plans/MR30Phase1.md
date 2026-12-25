@@ -722,6 +722,48 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       reworded (`audit_trust.sh` rejects the word), the duplicate `CatIsom` groupoid laws of
       `HodgeTheater/TempSlotModel.lean` removed (`audit_axioms.sh` manifest), and the six WP-H2
       Prop fields allowlisted as `def` (shell lint).
+- **WP-C3** (after WP-C2; recorded by the review of PR #53) *Genuine coricity of the global data (c).*
+  Reconstruct `π₁(†D^⊛)` and its `H¹(−, Ẑ(1))` from the *abstract* `D^⊚` (not from the model
+  `piCmod`), so that the Kummer reading `kumFmod` and the coricity of IUT I, Ex 5.1 (v) / IUT III,
+  Thm 3.11 (iii)(d) are theorems about the transport induced by an isomorphism of `D^⊚`s (today
+  `kumFmod_map` holds by construction of `HShell.map`). Route: [AbsTopIII] Thm 1.9 / Cor 1.10 style
+  group-theoretic reconstruction; Phase I inputs only from §3.1.
+  - *Status (PR #59, branch `wp-c3-genuine-coricity`, 2026-12-23): partial.* Files
+    `Global/AutStar.lean`, `Global/KummerOpen.lean`.
+    **Done (proved):** `π₁(†D^⊛) := Aut(Π)`, the continuous automorphisms of `Π = π₁(C̲_K)`
+    (`AutStar`, group theory only), with the congruence topology (`congrBasis`; Hausdorff for `Π`
+    profinite; `N(π₁(C̲_K)) ≅ Aut(π₁(C̲_K))` is a homeomorphism, `continuous_autStarHom` with no
+    hypothesis, so `H¹` is continuous cohomology of a profinite group); `Π` represents `π₁(†D^⊚)` with an identification
+    `A ≌ B(Π)⁰`, as in IUT I §0 (l.1854–1863, "up to inner automorphism"). The automorphism
+    `σ = sigmaOfIds eA eB a` of `Π` induced by `a : A ⟶ B` is computed from `a` and *arbitrary*
+    identifications `eA`, `eB` by `orbitEquivRecon_profinite` ([Mzk2] Prop 3.2, proved). The
+    transport on `H¹(Aut(Π), Ẑ(1))` is the map of cocycles induced by `(Aut(σ), σ·)`; it is the
+    identity for every choice (`transportIds_eq`, `transport_eq`, from `ContH1.conjSMul_eq`). That
+    `Aut(σ)` is conjugation by `σ ∈ Aut(Π)` holds **by definition** of `Aut` (`autCongr_self`),
+    so the extension of automorphisms of `π₁(†D^⊚)` to inner automorphisms of `π₁(†D^⊛)` is by
+    construction in this model of `π₁(†D^⊛)`, not an anabelian theorem. Kummer map
+    `F_mod^× ↪ H¹(Aut(Π), Ẑ(1))` injective for any action through a continuous
+    `pr : Aut(Π) → Gal(F̄/F_mod)` with open image (`kummerStar_injective`, via `kummerQ_injective_of_isOpen`: open image ⇒ finite
+    fixed field ⇒ number field ⇒ Kummer-faithful). Transport invariance of the Kummer reading
+    `kumFmodStar_transport` (at the level of `D^⊚`s; not the paper's coricity, see the caveats below), generic in `pr`, no
+    named hypothesis. **Caveats (by construction, review of PR #59):** these hold with `σ_a`
+    replaced by *any* element of `Aut(Π)` (content: `ContH1.conjSMul_eq`; `sigmaOfIds` enters no
+    proof), and the coefficient leg `σ·` on the model `Ẑ(1)` is a choice fixing the `Ẑ^×`
+    indeterminacy that the paper removes by cyclotomic rigidity (IUT I Ex 5.1 (v); [AbsTopIII]
+    Thm 1.9). Coricity in the paper's sense also needs the cyclotome reconstruction: **not done**. Phase I instance `prStar` via
+    `Aut(Π) ≅ N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})` (`autStarEquiv`; surjectivity is
+    `Theater.exists_normCK_eq`: `hEl`, `hDGC`, `hS` (derived), `hj`); `isOpen_range_prStar`;
+    `resStar_kummerMod` compares with WP-C2's classes. Debts: pass-through only (hDGC +22, hEl +21),
+    no new debt.
+    **Not done:** (1) `Π` from the category `A` alone, without a given identification (e.g. as
+    `Aut` of a fibre functor); (2) the full `π₁(C_{F_mod})`: `Aut(π₁(C̲_K)) ≅ N(π₁(C̲_K))` is only
+    an open subgroup of it (needs `π₁(C_K)` from `π₁(C̲_K)`, then `piCmodAutEquiv`); (3) the
+    direct limit over open subgroups of `π₁(†D^⊛)` (only `H¹` of the whole group); (4) the cyclotome `μ^Θ_Ẑ(π₁(†D^⊚))` ([AbsTopIII] Thm 1.9 (b)) — the coefficients are the model
+    `Ẑ(1)` of `F̄`, with the action through `prStar` (model data via Phase I); (5) the
+    group-theoretic characterisation of the *set* of Kummer classes ([AbsTopIII] Thm 1.9 (d), (e));
+    `MmodStar` is the image of the model Kummer map. WP-C2's `kumFmod_map` remains
+    by construction; this package adds the parallel reading `kumFmodStar` with a proved
+    transport invariance.
 - **WP-C4** (after WP-C3, PR #59) *Cyclotomic rigidity for the global data (c).* WP-C3 left two
   points that hold by construction: (a) its transport invariance holds for any `σ ∈ Aut(Π)` (the content
   is `ContH1.conjSMul_eq`), and (b) the coefficient leg `σ·` on the model `Ẑ(1)` is *chosen*. This fixes
