@@ -58,30 +58,35 @@ The inputs are therefore:
 * `intrinsicThetaLV_le_thetaLV`, `intrinsicThetaKV_le_thetaKV`: the subgroups of WP-B0a are
   contained in these.
 
-## Named debts (Phase I, plan §3.1 #13), consolidated
+## Named debt (Phase I, plan §3.1 #13): only the cyclotomic part
 
-* **`EtThCor219 hv N x`** ([EtTh] Cor. 2.19(i), (iii)): `EtThCor219Cyc hv N x` (cyclotomic
-  rigidity of `envD hv N x` with the inputs `thetaLV`, `thetaKV`) and the class-level
-  rigidity of multiples by constants `ThetaAutLift` (PR #40). **The only debt of this file**, with
-  the helper `EtThCor219Cyc` (its first conjunct). Per class: intended (expected true) only for the
-  theta class `η̈^Θ` mod `N` (see the model caveat), which is still an input.
+* **`EtThCor219Cyc hv N x`** ([EtTh] Cor. 2.19(i)): cyclotomic rigidity of `envD hv N x` with the
+  inputs `thetaLV`, `thetaKV`. **The only debt of this file.** Per class: intended (expected true)
+  only for the theta class `η̈^Θ` mod `N` (see the model caveat).
 
-The other statements of WP-B0a are **no longer debts**; they are conclusions:
+Until WP-B0d the debt was `EtThCor219 := EtThCor219Cyc ∧ ThetaAutLift …` ([EtTh] Cor. 2.19(i),
+(iii)). The second conjunct (the class-level form `ThetaAutLift` of constant multiple rigidity,
+Cor. 2.19(iii), which also contains Cor. 2.18(i) and `DeltaCharacteristic`) is no longer a debt:
+
+* here it is an explicit **hypothesis** `hA : ThetaAutLift … (repCocycle x)` of the generic
+  consequences below (it is a statement about the class `x`, false for a general `x`);
+* for the theta class `thetaClassV` it is **derived** from the debt `EtThThm16` ([EtTh] Thm. 1.6,
+  curve `X_v` of type `(1, 1)`), the published [EtTh] Prop. 2.4 (`EtThProp24V`, the cover
+  `X̲_v → X_v`) and the flagged identification `ThetaYCompatV` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
+  `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`; no published source): `thetaAutLift_thetaClassV`
+  (`MonoTheta/ThetaClassVAutLift.lean`). So `EtThThm16` is no longer duplicated by a parallel debt.
+
+The other statements of WP-B0a are **not debts**; they are conclusions:
 
 * `EtThCor218i hv` ([EtTh] Cor. 2.18(i), `Π_Y̲`, `Π_Ÿ̲` characteristic in `Π_v`) follows from
-  the class-level conjunct of `EtThCor219` (`etThCor218i_of_etThCor219`, true by construction: a
-  projection of the `ThetaAutLift` conjunct, which includes the preservation of `Π_Y̲`, `Π_Ÿ̲`);
-* `EtThCor218 hv N x` ([EtTh] Cor. 2.18(iv)) follows from `EtThCor219` and `TempSlim Π^tp_Y̲`
-  (`etThCor218_of_etThCor219`, MR15's `autLiftsToEnv_of_thetaAutLift`; `TempSlim Π^tp_Y̲` follows
-  from the published `TempSlimPiX` at `X̲_v`, `tempSlim_piYTemp`,
-  `etThCor218_of_etThCor219_of_tempSlimPiX`); its consumer `exists_iso_envD` takes these.
+  `hA` (`etThCor218i_of_thetaAutLift`, true by construction: a projection of `ThetaAutLift`, which
+  includes the preservation of `Π_Y̲`, `Π_Ÿ̲`);
+* `EtThCor218 hv N x` ([EtTh] Cor. 2.18(iv)) follows from `hA` and `TempSlim Π^tp_Y̲`
+  (`etThCor218_of_thetaAutLift`, MR15's `autLiftsToEnv_of_thetaAutLift`; `TempSlim Π^tp_Y̲`
+  follows from the published `TempSlimPiX` at `X̲_v`, `tempSlim_piYTemp`,
+  `etThCor218_of_thetaAutLift_of_tempSlimPiX`); its consumer `exists_iso_envD` takes these.
 
-Overlap with the planned debt #14 `EtThThm16` (WP-B1): [EtTh] Thm. 1.6(iii) is the rigidity of
-the theta class of the curve `X_v` of type `(1, 1)`; the class-level conjunct of `EtThCor219`
-is its form for the cover `X̲_v` and the class mod `N` ([EtTh] Cor. 2.19(iii), via Prop. 2.4,
-2.6). WP-B1 must derive this conjunct from `EtThThm16` (and [EtTh] Prop. 2.6) rather
-than add a parallel debt. Cor. 2.19(ii) (discrete rigidity) is about the system of classes over
-`N` and is not stated here (the classes are not constructed yet).
+Cor. 2.19(ii) (discrete rigidity) is about the system of classes over `N` and is not stated here.
 
 ## Consequences
 
@@ -200,7 +205,9 @@ section Debts
 
 variable (hv : v ∈ D.VBad) (N : ℕ) [NeZero N]
 
-/-- The cyclotomic part of `EtThCor219` (a per-class statement; **scope:** intended, expected true,
+/-- **Named debt (Phase I, plan §3.1 #13): [EtTh] Cor. 2.19(i) for the genuine `Π_v`**, the
+cyclotomic rigidity of `envD hv N x` (until WP-B0d the first conjunct of the deleted `EtThCor219`;
+a per-class statement; **scope:** intended, expected true,
 only for `x` = the theta class mod `N`, not for a general `x`: its only justification,
 `etThCor219Cyc_of`, needs the vanishing `hx13` of the class on `thetaKV`, [EtTh] Prop. 1.3, which
 holds only for the theta class): for every mono-theta environment `M` with an isomorphism
@@ -237,30 +244,6 @@ def EtThCor219Cyc (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
       (f.trans (envDIso hv N x)).e t = algSection (augTemp D v) (psiMu N) (piYddTemp_le hv) l ∧
       (f.trans (envDIso hv N x)).e m = inlY (augTemp D v) (psiMu N) (piYTemp hv) (repCocycle x l)⁻¹
 
-/-- **Named debt (Phase I, plan §3.1 #13): [EtTh] Cor. 2.19(i), (iii) for the genuine `Π_v`**:
-
-* (i) cyclotomic rigidity of `envD hv N x` (`EtThCor219Cyc`, with the inputs `thetaLV`,
-  `thetaKV` computed as in [EtTh], through the once-punctured curve `X_v`);
-* (iii) rigidity of multiples by constants, in the class-level form `ThetaAutLift` (PR #40): every
-  automorphism of `Π_v` (Galois presentation), with compatible automorphisms of `G_{K_v}` and
-  `μ_N`, preserves `Π^tp_Y̲`, `Π^tp_Ÿ̲` and the Kummer cocycles, and maps the class `x` to `x` times
-  a Kummer class and an admissible shift ([EtTh] Cor. 2.19(iii), resting on Thm. 1.6 and
-  Prop. 2.4, 2.6; the `μ_l`-indeterminacy of 2.19(iii) is absorbed by the Kummer classes of the
-  constants). `ThetaAutLift` thus bundles Cor. 2.18(i) (`etThCor218i_of_etThCor219`),
-  `DeltaCharacteristic` and Cor. 2.19(iii).
-
-Cor. 2.18(i), (iv) are consequences (`etThCor218i_of_etThCor219`, `etThCor218_of_etThCor219`),
-not separate debts. Cor. 2.19(ii) (discrete rigidity) is about the system of classes over `N`
-and is not included. **Scope:** a statement about a given class `x`, intended (expected true)
-only for `x` = the theta class mod `N` (of standard type, [EtTh] Def. 1.9(ii), 2.7; for the model
-`X̲_v` of `Π_v` this is `η̈^Θ` mod `N` itself, module doc), which is still an input of `envD`
-(WP-B0b); expected false for a general `x`. For the theta
-class, the second conjunct is to be derived from the planned debt #14 `EtThThm16` (WP-B1), not
-counted twice. -/
-def EtThCor219 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
-  EtThCor219Cyc hv N x ∧
-    ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv) (repCocycle x)
-
 end Debts
 
 /-! ### Consequences: [EtTh] Cor. 2.18 -/
@@ -271,7 +254,8 @@ variable (hv : v ∈ D.VBad)
 
 /-- **[EtTh] Cor. 2.18(i) for the genuine `Π_v`** (also Thm. 1.6(i), Prop. 1.8, 2.4): the
 subgroups `Π^tp_Y̲` and `Π^tp_Ÿ̲` of `Π_v` are preserved by every automorphism of the topological
-group `Π_v`. Not a debt: a conclusion of `EtThCor219` (`etThCor218i_of_etThCor219`). The part
+group `Π_v`. Not a debt: a conclusion of `ThetaAutLift` for any class
+(`etThCor218i_of_thetaAutLift`; at the theta class `etThCor218i_thetaClassV`). The part
 `Π_v ↠ G_{K_v}` of Cor. 2.18(i) is `DeltaCharacteristic` and is not repeated. -/
 def EtThCor218i : Prop :=
   IsCharacteristicT (piYV hv) ∧ IsCharacteristicT (piYddV hv)
@@ -282,7 +266,8 @@ variable (N : ℕ) [NeZero N]
 topological group `Π_v` (in its Galois presentation `TempPiv D v`) lifts to an automorphism of the
 environment `envDTemp hv N x` lying over it. By `autLiftsToEnv_iff_functorial` this is the
 functoriality ([EtTh] Cor. 2.18(ii)) of `envD`, see `exists_iso_envD`. Not a debt: a conclusion
-of `EtThCor219` and temp-slimness of `Π^tp_Y̲` (`etThCor218_of_etThCor219`). Per class; intended
+of `ThetaAutLift` for `x` and temp-slimness of `Π^tp_Y̲` (`etThCor218_of_thetaAutLift`). Per class;
+intended
 for the theta class mod `N`. -/
 def EtThCor218 (x : ContH1 (piYddTemp hv) (Mu N (OmV D v))) : Prop :=
   AutLiftsToEnv (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
@@ -301,20 +286,21 @@ lemma isCharacteristicT_of_forall_iff {P : Type*} [Group P] [TopologicalSpace P]
     refine ⟨α.symm y, (h α _).1 ?_, α.apply_symm_apply y⟩
     rwa [α.apply_symm_apply]
 
-/-- **`EtThCor219` gives [EtTh] Cor. 2.18(i)**: the class-level conjunct includes the
-preservation of `Π^tp_Y̲`, `Π^tp_Ÿ̲` by every automorphism of `TempPiv D v`; transport along the
-canonical `pivEquivTemp`. **True by construction**: a projection of the `ThetaAutLift` conjunct of
-`EtThCor219`, which contains this preservation as part of its statement; no mathematical
-content is derived. -/
-theorem etThCor218i_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
-    (h : EtThCor219 hv N x) : EtThCor218i hv := by
+/-- **`ThetaAutLift` gives [EtTh] Cor. 2.18(i)**: `ThetaAutLift` (for any class `x`) includes
+the preservation of `Π^tp_Y̲`, `Π^tp_Ÿ̲` by every automorphism of `TempPiv D v`; transport along
+the canonical `pivEquivTemp`. **True by construction**: a projection of `ThetaAutLift`, which
+contains this preservation as part of its statement; no mathematical content is derived. -/
+theorem etThCor218i_of_thetaAutLift {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
+    (hA : ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+      (repCocycle x)) :
+    EtThCor218i hv := by
   -- `Exists.elim` instead of `obtain`: destructuring the instantiated existential with `rcases`
   -- times out at this concrete instance.
   have h1 : IsCharacteristicT (piYTemp hv) := isCharacteristicT_of_forall_iff fun α y =>
-    (h.2 α).elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 =>
+    (hA α).elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 =>
       h0.elim fun _ h0 => h0.1 y
   have h2 : IsCharacteristicT (piYddTemp hv) := isCharacteristicT_of_forall_iff fun α y =>
-    (h.2 α).elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 =>
+    (hA α).elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 => h0.elim fun _ h0 =>
       h0.elim fun hPYdd _ => hPYdd y
   exact ⟨isCharacteristicT_transportSub h1 (pivEquivTemp D v hv),
     isCharacteristicT_transportSub h2 (pivEquivTemp D v hv)⟩
@@ -330,28 +316,37 @@ theorem tempSlim_piYTemp (hv : v ∈ D.VBad)
     Iut.EtaleTheta.TempSlim (piYTemp hv) :=
   TateObject.tempSlim_piY_of_tempSlimPiX (tateDataV hv) (Vv D v) (Vv_comap D v) h
 
-/-- **Constant multiple rigidity gives the lifting**: `EtThCor219` implies `EtThCor218` under
+/-- **Constant multiple rigidity gives the lifting**: `ThetaAutLift` for `x` implies `EtThCor218`
+under
 `TempSlim Π^tp_Y̲` (via `autLiftsToEnv_of_thetaAutLift`, MR15's `exists_aut_autPY_eq`). -/
-theorem etThCor218_of_etThCor219 {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
-    (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv)) (h : EtThCor219 hv N x) : EtThCor218 hv N x :=
+theorem etThCor218_of_thetaAutLift {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
+    (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv))
+    (hA : ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+      (repCocycle x)) :
+    EtThCor218 hv N x :=
   autLiftsToEnv_of_thetaAutLift hPY
     (fun _ hκ => hκ.2.comp (continuous_augT (DGv D v) (canonicalValuationSubring (Kv D v))
-      (Vv D v) (Vv_comap D v))) h.2
+      (Vv D v) (Vv_comap D v))) hA
 
-/-- `etThCor218_of_etThCor219` with `TempSlim Π^tp_Y̲` replaced by the published `TempSlimPiX` at
-`X̲_v` ([SemiAnbd] Ex. 3.10), via `tempSlim_piYTemp`. `EtThCor219` itself is not discharged. -/
+/-- `etThCor218_of_thetaAutLift` with `TempSlim Π^tp_Y̲` replaced by the published `TempSlimPiX`
+at `X̲_v` ([SemiAnbd] Ex. 3.10), via `tempSlim_piYTemp`. `hA` is not discharged here (at the theta
+class it is `thetaAutLift_thetaClassV`). -/
 theorem etThCor218_of_etThCor219_of_tempSlimPiX {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
-    (h : EtThCor219 hv N x) : EtThCor218 hv N x :=
-  etThCor218_of_etThCor219 (tempSlim_piYTemp hv hPX) h
+    (hA : ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+      (repCocycle x)) :
+    EtThCor218 hv N x :=
+  etThCor218_of_thetaAutLift (tempSlim_piYTemp hv hPX) hA
 
-/-- **Functoriality of `envD`** ([EtTh] Cor. 2.18(ii), (iv)) under `EtThCor219` and
-`TempSlim Π^tp_Y̲`. Its content is `EtThCor218` (`etThCor218_of_etThCor219`) transported along the
+/-- **Functoriality of `envD`** ([EtTh] Cor. 2.18(ii), (iv)) under `ThetaAutLift` for `x` and
+`TempSlim Π^tp_Y̲`. Its content is `EtThCor218` (`etThCor218_of_thetaAutLift`) transported along the
 canonical identification `pivEquivTemp` (`exists_iso_envOf`); not an independent result. Every
 automorphism `α` of the topological group `Π_v` lifts to an automorphism of `envD hv N x` lying
 over `α` (on `Π_Y̲[μ_N] ↠ Π_Y̲ ⊆ Π_v`). -/
 theorem exists_iso_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
-    (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv)) (h : EtThCor219 hv N x)
+    (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv))
+    (hA : ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
+      (repCocycle x))
     (α : (Piv D v).carrier ≃ₜ* (Piv D v).carrier) :
     ∃ i : MonoThetaEnv.Iso (envD hv N x) (envD hv N x),
       ∀ z, (rightPY (pullAug (augTemp D v) (pivEquivTemp D v hv)) (psiMu N)
@@ -361,7 +356,7 @@ theorem exists_iso_envD {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
           (pivEquivTemp D v hv) i z) : (Piv D v).carrier) =
         α (rightPY (pullAug (augTemp D v) (pivEquivTemp D v hv)) (psiMu N)
           (pullSub (pivEquivTemp D v hv) (piYTemp hv)) z : (Piv D v).carrier) :=
-  exists_iso_envOf (etThCor218_of_etThCor219 hPY h) α _ _
+  exists_iso_envOf (etThCor218_of_thetaAutLift hPY hA) α _ _
 
 end Cor218
 

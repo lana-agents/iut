@@ -56,7 +56,9 @@ ambiguity) is [EtTh] Thm 1.6-type rigidity and is **not** proved here.
 * `hx13` ([EtTh] Prop 1.3: the class vanishes on `thetaKV`) **is proved** (`hx13_thetaClassV`),
   from MR14's Prop 1.3 for the chosen system and `ι(Kθ of the cover) ⊆ Kθ`
   (`EtaleTheta/ThetaClassPullKer.lean`); hence `etThCor219Cyc_thetaClassV` reduces the cyclotomic
-  part of `EtThCor219` at this class to the other hypotheses of `cyclotomicRigidity_env`.
+  debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at this class to the other hypotheses of
+  `cyclotomicRigidity_env`. The class-level form of Cor. 2.19(iii) at this class is derived from
+  `EtThThm16` in `MonoTheta/ThetaClassVAutLift.lean` (WP-B0d).
 * Nothing about the class beyond its definition is asserted in this file (in particular no
   paper statement about `η̈^Θ` "carries over").
 -/
@@ -138,7 +140,7 @@ theorem hx13_thetaClassV (h : ThetaYddCompatV hv) :
     (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h N ⟨k, hk⟩
     h'
 
-/-- **The cyclotomic part of `EtThCor219` at the theta class, reduced** to the remaining
+/-- **The debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at the theta class, reduced** to the remaining
 hypotheses of MR15's `cyclotomicRigidity_env`, with `TempSlimPiX` (temp-slimness of `Π^tp_X`,
 [SemiAnbd] Ex 3.10, debt line `TempSlimPiX`) in place of `TempSlim Π^tp_Y̲`; `G_{K_v}`
 center-free; surjectivity; `hLgen`; none discharged here): `etThCor219Cyc_of_tempSlimPiX` with
