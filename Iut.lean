@@ -494,8 +494,8 @@ import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
-import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.ThetaLink
+import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
@@ -635,6 +635,7 @@ import Iut.Multiradial.Theater.ThetaPmBridge
 import Iut.Multiradial.ThetaData
 import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
+import Iut.Multiradial.Thm311
 import Iut.NumberTheory.SixExponentials.Basic
 import Iut.NumberTheory.SixExponentials.ExpPolyZeros
 import Iut.NumberTheory.SixExponentials.InterpolationDeterminant
