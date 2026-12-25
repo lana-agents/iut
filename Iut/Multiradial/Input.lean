@@ -30,8 +30,11 @@ of the former `Main.lean`, so that the downstream files see the same declaration
   uses the input-dependent `LogShell.Ind2At P` instead. `Ind2 D` is kept as the paper's
   description of the group for the tautological input.
 
-Caveat H5 (unchanged): at `v ∈ V^arc` the `D_v` of a `D⊢`-strip is the fixed torus `E_{Λ₀}`,
-not the Aut-holomorphic orbispace of `E_v`.
+Caveat H5 (WP-ARC): the `D⊢`-strips only see `TM^⊢`-objects at `V^arc`, so the input groupoid
+does not depend on the archimedean `D_v`. The `D`- and `F`-strips at `v ∈ V^arc` are modelled on
+`E_{Λ_v}` (`PrimeStrip.lamV`), whose lattice has the invariants of `E_v` under the named
+hypothesis `LatticeUniformization`; the comparison with the orbispace of `E_v` is not formalised
+(`PrimeStrip/ArcLoc.lean`).
 -/
 
 noncomputable section
@@ -53,8 +56,8 @@ def lstar : ℕ := (D.ℓ - 1) / 2
 /-- **The input groupoid of the multiradial algorithm** (IUT III, Theorem 3.11 (i)): the
 `ℓ^±`-processions of `D⊢`-prime-strips (IUT I, Definition 4.10; Proposition 6.9 (ii)) and their
 isomorphisms (`Procession.groupoid`). Genuine: the `D⊢`-strips are those of `PrimeStrip/Full.lean`
-with the isomorphisms of `PrimeStrip.DVdashStrip.groupoid`, up to the caveat H5 (at `V^arc` the
-`D_v` is the fixed torus `E_{Λ₀}`, not the orbispace of `E_v`). -/
+with the isomorphisms of `PrimeStrip.DVdashStrip.groupoid`, at `V^arc` the constituents are
+`TM^⊢`-objects (caveat H5 does not enter). -/
 abbrev Input : Type 1 := Procession (DVdashStrip D) (lstar D + 1)
 
 /-- **The procession `Prc(n,∘D⊢_T)`** of the vertical line `n` of the log-theta-lattice (IUT III,

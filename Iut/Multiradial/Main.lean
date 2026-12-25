@@ -26,9 +26,11 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
 
 * **The input, computed from `D`** (`Multiradial/Input.lean`): the groupoid of `D⊢`-prime-strips
   (IUT I, Definition 4.1 (iii), (iv), isomorphisms of IUT I, §0), the processions `Input D`,
-  `Prc(n,∘D⊢_T)` (`coricProc`), the étale-picture symmetries (`etalePicture`). **Caveat H5:** at
-  `v ∈ V^arc` the `D_v` is the fixed torus `E_{Λ₀}`, not the Aut-holomorphic orbispace of `E_v`
-  (temporary lead decision, to be lifted in MR10).
+  `Prc(n,∘D⊢_T)` (`coricProc`), the étale-picture symmetries (`etalePicture`).
+  **Caveat H5 (WP-ARC):** the input only sees `TM^⊢`-objects at `V^arc`; the archimedean `D_v`
+  of `D`-/`F`-strips is now `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under
+  `LatticeUniformization`), not one fixed `E_{Λ₀}`; its comparison with the orbispace of `E_v`
+  is not formalised.
 * **The raw output, computed from `D`** (`raw`, components in `Multiradial/Raw.lean`), with the
   (Ind2)-group `LogShell.Ind2At P` of each input (the copies of `Ism` are built from the input;
   `RawOutput` takes an input-dependent group since WP-RAW, because a fixed group cannot act

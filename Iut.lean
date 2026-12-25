@@ -527,8 +527,10 @@ import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
+import Iut.Multiradial.PrimeStrip.ArcBlack
 import Iut.Multiradial.PrimeStrip.ArcCor53
 import Iut.Multiradial.PrimeStrip.ArcLattice
+import Iut.Multiradial.PrimeStrip.ArcLoc
 import Iut.Multiradial.PrimeStrip.ArcLogShell
 import Iut.Multiradial.PrimeStrip.ArcMonoAn
 import Iut.Multiradial.PrimeStrip.ArcRigid

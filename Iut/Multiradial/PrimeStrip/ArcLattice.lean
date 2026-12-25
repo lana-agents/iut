@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Iut.LogLink.Global
+import Iut.Cor312.ThetaData.Basic
 
 /-!
 # The period lattice of `E_v`, `v ∈ V^arc` (MR30 WP-ARC, caveat H5)
@@ -15,7 +15,7 @@ once-punctured torus `E_{Λ₀}` of the fixed lattice `Λ₀ = ℤ + ℤi` at ev
 `Plans/MR30Phase1.md`). This file attaches to every `w ∈ V_mod^arc` a lattice `lamV D w` computed
 from `D`, which is the period lattice of `E_v` *under the classical uniformization theorem*.
 
-* `sigmaV D w : F →+* ℂ`: the complex embedding of `F` through the place `v = sectInf w ∈ V`
+* `sigmaArc D w : F →+* ℂ`: the complex embedding of `F` through the place `v = sectInf w ∈ V`
   over `w` (the embedding `K → ℂ` of the infinite place `v` of `K`, restricted to `F`).
 * `EvC D w = E_F ⊗_{σ_v} ℂ` (a Weierstrass curve over `ℂ`); `g2V = c₄/12`, `g3V = c₆/216`, the
   invariants `g₂, g₃` of the model `y² = 4x³ - g₂x - g₃` of `EvC D w`; `g2V_cube_sub` :
@@ -101,32 +101,32 @@ variable (D : InitialThetaData.{0})
 
 /-- **The complex embedding `σ_v : F → ℂ`** at `v = sectInf w ∈ V`, `w ∈ V_mod^arc`: the
 embedding of the infinite place `v` of `K` (`InfinitePlace.embedding`), restricted to `F`. -/
-def sigmaV (w : InfinitePlace D.Fmod) : D.F →+* ℂ :=
+def sigmaArc (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) : D.F →+* ℂ :=
   (D.V.sectInf w).embedding.comp (algebraMap D.F D.Kt)
 
 /-- **`E_v = E_F ⊗_{σ_v} ℂ`**, the Weierstrass curve of `X_v` over `K_v ≅ ℂ`. -/
-def EvC (w : InfinitePlace D.Fmod) : WeierstrassCurve ℂ := D.E.map (sigmaV D w)
+def EvC (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) : WeierstrassCurve ℂ := D.E.map (sigmaArc D w)
 
 /-- `g₂(E_v) = c₄(E_v)/12`. -/
-def g2V (w : InfinitePlace D.Fmod) : ℂ := (EvC D w).c₄ / 12
+def g2V (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) : ℂ := (EvC D w).c₄ / 12
 
 /-- `g₃(E_v) = c₆(E_v)/216`. -/
-def g3V (w : InfinitePlace D.Fmod) : ℂ := (EvC D w).c₆ / 216
+def g3V (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) : ℂ := (EvC D w).c₆ / 216
 
 /-- `g₂³ - 27 g₃² = Δ(E_v)` (proved). -/
-theorem g2V_cube_sub (w : InfinitePlace D.Fmod) :
+theorem g2V_cube_sub (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) :
     g2V D w ^ 3 - 27 * g3V D w ^ 2 = (EvC D w).Δ := by
   have h := (EvC D w).c_relation
   simp only [g2V, g3V]
   linear_combination (-1 / 1728 : ℂ) * h
 
 /-- `Δ(E_v) ≠ 0`, since `E_F` is elliptic (proved). -/
-theorem EvC_Δ_ne_zero (w : InfinitePlace D.Fmod) : (EvC D w).Δ ≠ 0 := by
+theorem EvC_Δ_ne_zero (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) : (EvC D w).Δ ≠ 0 := by
   rw [EvC, WeierstrassCurve.map_Δ]
   exact (map_ne_zero _).mpr D.E.isUnit_Δ.ne_zero
 
 /-- `g₂³ - 27 g₃² ≠ 0` for `E_v` (proved). -/
-theorem g2V_cube_sub_ne_zero (w : InfinitePlace D.Fmod) :
+theorem g2V_cube_sub_ne_zero (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) :
     g2V D w ^ 3 - 27 * g3V D w ^ 2 ≠ 0 := by
   rw [g2V_cube_sub]; exact EvC_Δ_ne_zero D w
 
@@ -135,23 +135,24 @@ model): a lattice with `(g₂, g₃) = (c₄(E_v)/12, c₆(E_v)/216)`, chosen by
 one exists. Its properties hold under `LatticeUniformization` (`lamV_g₂`, `lamV_g₃`); without
 that hypothesis it may be the junk default `ℤ + ℤi`. Depends on `D` only through `E_F`, the
 section `V` and the embedding of the infinite place `sectInf w` of `K`. -/
-def lamV (w : InfinitePlace D.Fmod) : PeriodPair := latticeOf (g2V D w) (g3V D w)
+def lamV (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) : PeriodPair := latticeOf (g2V D w) (g3V D w)
 
 variable {D}
 
 /-- `g₂(Λ_v) = c₄(E_v)/12`, under `LatticeUniformization` (proved from it). -/
-theorem lamV_g₂ (hU : LatticeUniformization) (w : InfinitePlace D.Fmod) :
+theorem lamV_g₂ (hU : LatticeUniformization) (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) :
     (lamV D w).g₂ = g2V D w :=
   (latticeOf_spec (hU _ _ (g2V_cube_sub_ne_zero D w))).1
 
 /-- `g₃(Λ_v) = c₆(E_v)/216`, under `LatticeUniformization` (proved from it). -/
-theorem lamV_g₃ (hU : LatticeUniformization) (w : InfinitePlace D.Fmod) :
+theorem lamV_g₃ (hU : LatticeUniformization) (w : InfinitePlace ↥(fieldOfModuli D.F D.E)) :
     (lamV D w).g₃ = g3V D w :=
   (latticeOf_spec (hU _ _ (g2V_cube_sub_ne_zero D w))).2
 
 /-- **`℘` of `Λ_v` parametrises points of `E_v`** (under `LatticeUniformization`; proved from
 it and `uniformization_equation`). -/
-theorem lamV_equation (hU : LatticeUniformization) (w : InfinitePlace D.Fmod) {z : ℂ}
+theorem lamV_equation (hU : LatticeUniformization) (w : InfinitePlace ↥(fieldOfModuli D.F D.E))
+    {z : ℂ}
     (hz : z ∉ (lamV D w).lattice) :
     (EvC D w).toAffine.Equation (℘[lamV D w] z - (EvC D w).b₂ / 12)
       ((℘'[lamV D w] z - (EvC D w).a₁ * (℘[lamV D w] z - (EvC D w).b₂ / 12) -

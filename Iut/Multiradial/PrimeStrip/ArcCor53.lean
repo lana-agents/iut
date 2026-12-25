@@ -13,7 +13,7 @@ import Iut.AutHolomorphic.Elliptic.EllNat
 
 IUT I, Corollary 5.3 (ii) (`Inter-universal Teichmuller Theory I.txt`, l.9891–9894) cites
 [AbsTopIII], Proposition 4.2 (i) (`Topics in Absolute Anabelian Geometry III.txt`, l.6210–6225)
-at `V^arc`. Here, for the constituents `F_v = (C_v, E_{Λ₀}, κ_v)` (`Arc.lean`, deviation H5):
+at `V^arc`. Here, for the constituents `F_v = (C_v, E_Λ, κ_v)` (`Arc.lean`):
 
 * `elem_isIso_div_deg`, `elem_eq_of_isIso`: isomorphisms in `F_{ℝ_{≥0}}` over `Pt` have divisor
   `0` and degree `1`, so parallel isomorphisms coincide;
@@ -46,6 +46,8 @@ namespace Multiradial
 namespace PrimeStrip
 
 open CategoryTheory Iut.Frobenioid Iut.AutHol Set Pointwise
+
+variable {Λ : PeriodPair}
 
 /-! ### Isomorphisms in `F_{ℝ_{≥0}}` over the one-morphism category -/
 
@@ -156,7 +158,7 @@ end Angular
 open Angular in
 /-- **The conjugation autoequivalence of the Frobenioid of angular regions as an automorphism of
 the Frobenioid `C_v`** (`v ∈ V^arc`; identity on the base `Pt` and on `Φ = ℝ_{≥0}`). -/
-def conjFrobIso : fArcModel.F.Iso fArcModel.F where
+def conjFrobIso : (fArcModel Λ).F.Iso (fArcModel Λ).F where
   C := conjEquiv
   D := CategoryTheory.Equivalence.refl
   phi _ := AddEquiv.refl _
@@ -165,8 +167,8 @@ def conjFrobIso : fArcModel.F.Iso fArcModel.F where
   phiInv _ := AddEquiv.refl _
   phiInv_pos _ _ := Iff.rfl
   phiInv_pb _ _ := rfl
-  phi_unit A x := fArcModel.F.Φ.pb_id A x
-  phi_counit B y := fArcModel.F.Φ.pb_id B y
+  phi_unit A x := (fArcModel Λ).F.Φ.pb_id A x
+  phi_counit B y := (fArcModel Λ).F.Φ.pb_id B y
   commP := conjCommP
   commPInv := conjCommP
   commP_counit B := elem_iso_hom_eq
@@ -196,39 +198,41 @@ open CategoryTheory Iut.Frobenioid Iut.AutHol
 /-! ### `c_S`: independence of the point and the cocycle relation -/
 
 /-- `c_p` does not depend on `p` (`A_p ∪ {0}` is the same set of endomorphisms for every `p`). -/
-lemma ellConj_indep (S : ellModel.Iso ellModel) (p q : ellModel.X) : ellConj S p = ellConj S q :=
+lemma ellConj_indep (S : (ellModel Λ).Iso (ellModel Λ)) (p q : (ellModel Λ).X) :
+    ellConj S p = ellConj S q :=
   RingHom.ext fun _ => rfl
 
 /-- `c_p(ellEquiv p x) = ellEquiv_{S} p x`. -/
-lemma ellConj_ellEquiv (S : ellModel.Iso ellModel) (p : ellModel.X)
-    (x : Ell.EllField ellModel.A p) :
+lemma ellConj_ellEquiv (S : (ellModel Λ).Iso (ellModel Λ)) (p : (ellModel Λ).X)
+    (x : Ell.EllField (ellModel Λ).A p) :
     ellConj S p (Ell.ellEquiv isIso_refl_model p x) =
       Ell.ellEquiv (S.hol.trans isIso_refl_model) p x := by
   simp [ellConj]
 
 /-- **`c_S` through the transport along `S`** (naturality of `ellEquiv`). -/
-lemma ellEquiv_ellTransport (S : ellModel.Iso ellModel) (p : ellModel.X)
-    (x : Ell.EllField ellModel.A p) :
+lemma ellEquiv_ellTransport (S : (ellModel Λ).Iso (ellModel Λ)) (p : (ellModel Λ).X)
+    (x : Ell.EllField (ellModel Λ).A p) :
     Ell.ellEquiv isIso_refl_model (S.e p) (Ell.ellTransport S.hol p x) =
       ellConj S p (Ell.ellEquiv isIso_refl_model p x) :=
   (Ell.ellEquiv_trans_apply S.hol isIso_refl_model p x).symm.trans (ellConj_ellEquiv S p x).symm
 
 /-- **Cocycle relation** `c_{S ≫ T} = c_T ∘ c_S`. -/
-lemma ellConj_trans (S T : ellModel.Iso ellModel) (p : ellModel.X) (z : ℂ) :
+lemma ellConj_trans (S T : (ellModel Λ).Iso (ellModel Λ)) (p : (ellModel Λ).X) (z : ℂ) :
     ellConj (S.trans T) p z = ellConj T (S.e p) (ellConj S p z) := by
   obtain ⟨x, rfl⟩ := (Ell.ellEquiv isIso_refl_model p).surjective z
   rw [ellConj_ellEquiv, ← ellEquiv_ellTransport, ellConj_ellEquiv]
   exact Ell.ellEquiv_trans_apply S.hol (T.hol.trans isIso_refl_model) p x
 
 /-- `c_S = id` if `S` is the identity map. -/
-lemma ellConj_of_id (S : ellModel.Iso ellModel) (hS : ∀ x, S.e x = x) (p : ellModel.X) (z : ℂ) :
+lemma ellConj_of_id (S : (ellModel Λ).Iso (ellModel Λ)) (hS : ∀ x, S.e x = x) (p : (ellModel Λ).X)
+    (z : ℂ) :
     ellConj S p z = z := by
   obtain ⟨x, rfl⟩ := (Ell.ellEquiv isIso_refl_model p).surjective z
   rw [ellConj_ellEquiv]
-  have h : (S.e.trans (Homeomorph.refl ellModel.X)) = Homeomorph.refl ellModel.X :=
+  have h : (S.e.trans (Homeomorph.refl (ellModel Λ).X)) = Homeomorph.refl (ellModel Λ).X :=
     Homeomorph.ext hS
-  have key : ∀ {φ : ellModel.X ≃ₜ Ell.punct lam0}
-      (hφ : AutHol.IsIso ellModel.A (Ell.ellStr lam0) φ), φ = Homeomorph.refl ellModel.X →
+  have key : ∀ {φ : (ellModel Λ).X ≃ₜ Ell.punct Λ}
+      (hφ : AutHol.IsIso (ellModel Λ).A (Ell.ellStr Λ) φ), φ = Homeomorph.refl (ellModel Λ).X →
         Ell.ellEquiv hφ p x = Ell.ellEquiv isIso_refl_model p x := by
     intro φ hφ hφe
     subst hφe
@@ -236,7 +240,7 @@ lemma ellConj_of_id (S : ellModel.Iso ellModel) (hS : ∀ x, S.e x = x) (p : ell
   exact key _ h
 
 /-- **`c_{S⁻¹} = c_S`** (both are `id` or `conj`, and `c_{S⁻¹} ∘ c_S = id`). -/
-lemma ellConj_symm (S : ellModel.Iso ellModel) (p q : ellModel.X) :
+lemma ellConj_symm (S : (ellModel Λ).Iso (ellModel Λ)) (p q : (ellModel Λ).X) :
     ellConj S.symm q = ellConj S p := by
   have h1 : ∀ z, ellConj S.symm (S.e p) (ellConj S p z) = z := fun z => by
     rw [← ellConj_trans]
@@ -249,25 +253,25 @@ lemma ellConj_symm (S : ellModel.Iso ellModel) (p q : ellModel.X) :
 /-! ### Lifting automorphisms of `D_v` to `F_v` -/
 
 /-- Kummer compatibility for the model from `μ(e') = c_S(μ(e))`. -/
-lemma kappa_of_val (S : ellModel.Iso ellModel) (p : ellModel.X) (A : Angular.Obj)
+lemma kappa_of_val (S : (ellModel Λ).Iso (ellModel Λ)) (p : (ellModel Λ).X) (A : Angular.Obj)
     (hA : IsIsotropic Angular.P A) (e : Orhd Angular.P A) (A' : Angular.Obj)
     (hA' : IsIsotropic Angular.P A') (e' : Orhd Angular.P A')
     (hv : Angular.val e'.1 = ellConj S ptE (Angular.val e.1)) (L : PeriodPair)
-    (ψ : ellModel.X ≃ₜ Ell.punct L) (hψ : AutHol.IsIso ellModel.A (Ell.ellStr L) ψ) :
-    Ell.ellEquiv (S.hol.trans hψ) p (fArcModel.kappa p A hA e) =
-      Ell.ellEquiv hψ (S.e p) (fArcModel.kappa (S.e p) A' hA' e') := by
+    (ψ : (ellModel Λ).X ≃ₜ Ell.punct L) (hψ : AutHol.IsIso (ellModel Λ).A (Ell.ellStr L) ψ) :
+    Ell.ellEquiv (S.hol.trans hψ) p ((fArcModel Λ).kappa p A hA e) =
+      Ell.ellEquiv hψ (S.e p) ((fArcModel Λ).kappa (S.e p) A' hA' e') := by
   refine (Ell.ellEquiv_trans_apply S.hol hψ p _).trans (congrArg _ ?_)
   apply (Ell.ellEquiv isIso_refl_model (S.e p)).injective
   refine (ellEquiv_ellTransport S p _).trans ?_
   refine ((congrArg (ellConj S p) (Angular.ellEquiv_kummerEll
-    (AutHol.IsIso.refl (Ell.ellStr lam0)) p hA e)).trans ?_).trans
-      (Angular.ellEquiv_kummerEll (AutHol.IsIso.refl (Ell.ellStr lam0)) (S.e p) hA' e').symm
+    (AutHol.IsIso.refl (Ell.ellStr Λ)) p hA e)).trans ?_).trans
+      (Angular.ellEquiv_kummerEll (AutHol.IsIso.refl (Ell.ellStr Λ)) (S.e p) hA' e').symm
   rw [hv, ellConj_indep S p ptE]
 
 /-- **An automorphism of `F_v` over a given automorphism `S` of `D_v`** from an automorphism of
 the Frobenioid `C_v` preserving isotropic objects and `O^▷`, acting on `μ` of linear
 endomorphisms of isotropic objects by `c_S`. -/
-def FArcData.Iso.ofS (S : ellModel.Iso ellModel) (F : fArcModel.F.Iso fArcModel.F)
+def FArcData.Iso.ofS (S : (ellModel Λ).Iso (ellModel Λ)) (F : (fArcModel Λ).F.Iso (fArcModel Λ).F)
     (hiso : ∀ A, IsIsotropic Angular.P A → IsIsotropic Angular.P (F.C.functor.obj A))
     (horhd : ∀ A (e : A ⟶ A), e ∈ Orhd Angular.P A →
       F.C.functor.map e ∈ Orhd Angular.P (F.C.functor.obj A))
@@ -278,7 +282,7 @@ def FArcData.Iso.ofS (S : ellModel.Iso ellModel) (F : fArcModel.F.Iso fArcModel.
       Angular.val (F.C.functor.map e.1) = ellConj S ptE (Angular.val e.1))
     (hval' : ∀ A (_ : IsIsotropic Angular.P A) (e : Orhd Angular.P A),
       Angular.val (F.C.inverse.map e.1) = ellConj S ptE (Angular.val e.1)) :
-    FArcData.Iso fArcModel fArcModel where
+    FArcData.Iso (fArcModel Λ) (fArcModel Λ) where
   F := F
   S := S
   map_iso := hiso
@@ -293,8 +297,8 @@ def FArcData.Iso.ofS (S : ellModel.Iso ellModel) (F : fArcModel.F.Iso fArcModel.
 of `D_v` lifts to an automorphism of `F_v` (by the identity of `C_v` if `c_S = id`, by the
 conjugation autoequivalence if `c_S = conj`; [AbsTopIII] Prop 4.2 (i)). -/
 theorem FArcData.IsoClass.toD_surjective_model :
-    Function.Surjective (FArcData.IsoClass.toD : FArcData.IsoClass fArcModel fArcModel →
-      ellModel.Iso ellModel) := by
+    Function.Surjective (FArcData.IsoClass.toD : FArcData.IsoClass (fArcModel Λ) (fArcModel Λ) →
+      (ellModel Λ).Iso (ellModel Λ)) := by
   intro S
   rcases ellConj_eq S ptE with h | h
   · refine ⟨FArcData.IsoClass.mk (FArcData.Iso.ofS S (FrobCat.Iso.refl _) (fun _ h => h)
@@ -310,7 +314,7 @@ theorem FArcData.IsoClass.toD_surjective_model :
 
 /-- **IUT I, Corollary 5.3 (ii), surjectivity at `v ∈ V^arc`**: for constituents `‡F_v`, `‡F'_v`
 of `F`-prime-strips, `Isom(‡F_v, ‡F'_v) → Isom(‡D_v, ‡D'_v)` is surjective. -/
-theorem FArcComp.isoClassToD_surjective (X Y : FArcComp) :
+theorem FArcComp.isoClassToD_surjective (X Y : FArcComp Λ) :
     Function.Surjective (FArcData.IsoClass.toD : FArcData.IsoClass X.X Y.X → X.X.S.Iso Y.X.S) := by
   intro S
   obtain ⟨a, ha⟩ := FArcData.IsoClass.toD_surjective_model
