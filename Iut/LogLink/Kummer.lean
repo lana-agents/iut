@@ -36,7 +36,7 @@ elementary tensor `⊗_j a_j` of factor units `a_j` whose scalings are unit-indu
   `not_unitInducedScaling_qScale_zpow` (the `q`-power identifications of the drifting M3 rows
   are not: they move value-group data into the unit portion);
 * **`LatticeKummer`**: unit-induced Kummer identifications at every vertex `(n, m) ∈ ℤ × ℤ` of the
-  lattice (the vertices are copies of P18's theater built from `D`, `HodgeTheater.chain`; until
+  lattice (the vertices are copies of P18's theater built from `D`, `latticeTheaters`; until
   WP-Λ this structure was indexed by a model `LogThetaLattice`, whose data it did not use beyond
   the theaters); its rows are P19 `LinkedChain`s (`toLinkedChain`), and in its multi-container
   model (`model`: P18's η-algorithm over the vertices) the distortion of the transport between
@@ -246,6 +246,11 @@ theorem not_unitInducedScaling_qScale_zpow {m : ℤ} (hm : m ≠ 0) :
 variable {D}
 
 variable (D) in
+/-- **The Hodge theaters of the vertices of the lattice model**: copies of P18's theater built
+from `D`, indexed by `ℤ × ℤ` (until WP-Λ: the field `H` of the model `LogThetaLattice`). -/
+noncomputable def latticeTheaters : ℤ × ℤ → ThetaPmEllNFHT D := fun _ => ThetaPmEllNFHT.ofData D
+
+variable (D) in
 /-- **Unit-induced Kummer identifications at every vertex of the lattice** (the Kummer
 isomorphisms of IUT III, Theorem 3.11(ii)(a), in the model). -/
 structure LatticeKummer where
@@ -269,7 +274,7 @@ def toLinkedChain (m : ℤ) : LinkedChain D :=
 
 /-- **The multi-container model of the lattice**: P18's η-algorithm whose sides are the vertices
 of the lattice, with the Kummer identifications `K.kum`. -/
-def model : MultiContainer D := ⟨theaterAlg D (chain D), K.kum⟩
+def model : MultiContainer D := ⟨theaterAlg D (latticeTheaters D), K.kum⟩
 
 theorem model_kummerVolCompat : K.model.KummerVolCompat := fun a =>
   shift_eq_zero_of_unitInduced D (K.unit a)

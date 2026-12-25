@@ -1152,7 +1152,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `Thm311.thetaCompat`, the (a), (b), `cd_stable` fields of `Thm311iii`. Retargeted: the model
       statements of `Iut/LogLink/Thm311*.lean`, `GalKummer*.lean`, `Iut/WallEquiv` take model columns
       `ModelColumns D` (shell #16, unchanged) instead of a lattice; the Kummer-data structures no longer
-      take a lattice (they used only its theaters, now `HodgeTheater.chain D`); `Lana91` quantifies over
+      take a lattice (they used only its theaters, now `latticeTheaters D`, copies of P18's theater); `Lana91` quantifies over
       WP-T's `thetaLink D 1`. Shells #2 and #16 remain.
 - **WP-K** (after Λ, RAW) *Kummer isomorphisms* `kumRegion`, `kumSplit`, `kumMOD` (II Cor 4.6 (iii), 4.8;
   III Prop 3.5 (i), 3.10 (i)). **← From here (ii) and (iii) are stated.** 1.5–2 k.

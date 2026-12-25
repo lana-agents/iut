@@ -46,7 +46,7 @@ computes the `q`-pilot of the target (up to the indeterminacies). In the model t
 explicit hypothesis and never assumed.
 
 * **`variant_of_thm311`**: `Thm311 L K` and `XiPrinciple K` imply the Corollary 3.12 variant;
-* **`wall_of_thm311`**: they give the input of `Iut/Wall`: `Wall D (theaterAlg D (chain D))`;
+* **`wall_of_thm311`**: they give the input of `Iut/Wall`: `Wall D (theaterAlg D (latticeTheaters D))`;
 * **`classicalABC_of_thm311`**: for families over all initial Θ-data, Theorem 3.11 (as
   `Thm311`) and Step (xi) (as `XiPrinciple`) imply `ClassicalABC`, through
   `Wall.classicalABC_of_wall`;
@@ -183,7 +183,7 @@ theorem model_multiradial3 : K.model.Multiradial3 := by
   congr 1
   group
 
-theorem model_thetaShift : K.model.alg.ThetaShift := theaterAlg_thetaShift D (chain D)
+theorem model_thetaShift : K.model.alg.ThetaShift := theaterAlg_thetaShift D (latticeTheaters D)
 
 end LatticeKummer
 
@@ -221,9 +221,9 @@ theorem xi_iff_ss (h : Thm311 L K) : XiPrinciple K ↔ SSIneq D :=
     horizRel_nonempty
 
 /-- **Theorem 3.11 and Step (xi) give the input of `Iut/Wall`**: the wall `Wall D A` for the
-η-algorithm `A = theaterAlg D (chain D)` over the vertices of the lattice. -/
+η-algorithm `A = theaterAlg D (latticeTheaters D)` over the vertices of the lattice. -/
 theorem wall_of_thm311 (h : Thm311 L K) (hx : XiPrinciple K) :
-    Iut.Wall D (theaterAlg D (chain D)) := by
+    Iut.Wall D (theaterAlg D (latticeTheaters D)) := by
   have hV := model_volCompat_of_thm311 h
   refine (K.model.wall3_iff_wall_of_volCompat hV).mp ?_
   exact (K.model.wallOn_iff_ss_of_volCompat K.model_thetaShift hV ⟨(0, 0), (0, 0), trivial⟩).mpr
@@ -235,7 +235,7 @@ Kummer data over all initial Θ-data, Theorem 3.11 (`Thm311`) and Step (xi)
 theorem classicalABC_of_thm311 (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
     (K : ∀ D, LatticeKummer D) (h : ∀ D, Thm311 (L D) (K D)) (hx : ∀ D, XiPrinciple (K D)) :
     ClassicalABC :=
-  classicalABC_of_wall (fun D => theaterAlg D (chain D)) fun D => wall_of_thm311 (h D) (hx D)
+  classicalABC_of_wall (fun D => theaterAlg D (latticeTheaters D)) fun D => wall_of_thm311 (h D) (hx D)
 
 /-- Since Theorem 3.11 holds in the model, Step (xi) alone (for some Kummer data over every
 initial Θ-data) implies the ABC conjecture. -/

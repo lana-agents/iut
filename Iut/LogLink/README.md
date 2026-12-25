@@ -14,7 +14,7 @@ P15–P19, and the connection of Theorem 3.11 to the wall (`Iut/Wall/`).
 > The model statements below now take model local columns `L : ModelColumns D` (`ModelColumns.lean`,
 > shell #16 data; the former field `loc`); `LatticeKummer D`, `AnabelianKummer D`, `GalKummer D`,
 > `FullKummer D`, `FullGalKummer D` no longer take a lattice (they used it only through its
-> theaters, now the copies `HodgeTheater.chain D`); `LGPLattice` has a field `loc` instead of
+> theaters, now the copies `latticeTheaters D`); `LGPLattice` has a field `loc` instead of
 > extending `LogThetaLattice`. Deleted with the shells #12/#13: `Thm311.thetaCompat`,
 > `BiCoricKummer` (shell #24), `Thm15v`, the fields (a), (b), `cd_stable` of `Thm311iii`,
 > `thetaLink_congr_bijective`. Mentions of these names below are historical.
