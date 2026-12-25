@@ -7,7 +7,7 @@ import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.MonoTheta.ThetaClassV
 
 /-!
-# Theta monoids of the genuine environment and IUT III, Thm. 3.11 (iii)(b)–(d) (MR30 Phase I, WP-iii2)
+# Genuine theta monoids and IUT III, Thm. 3.11 (iii)(b)–(d) (MR30 Phase I, WP-iii2)
 
 Work in progress.
 -/
