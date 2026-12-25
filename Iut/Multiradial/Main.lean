@@ -128,7 +128,7 @@ def alg (P : Input D) : MRRep (raw D) P :=
 /-- **The region of (a)** of a raw output: its log-shell component, a region of
 `∏_{j,t,v} 𝓘(P_{j,t,v})`, in the coordinates of the input `P` itself. The comparison with the
 Frobenius-like regions through the Kummer isomorphisms of the coric data (Theorem 3.11 (ii)) is
-WP-K and is not constructed. -/
+WP-K's `kumRegion` (`Kummer/Region.lean`, `Kummer/Lattice.lean`, downstream of this file). -/
 def reg (P : Input D) : (raw D).F.obj P → Set ((LogShell.capsuleShells D).obj P) :=
   fun x => x.1
 
@@ -168,7 +168,8 @@ the units `O^×_{K_v}` and all their images under the iterated `log` lie in the 
 
 This is `LogLink.logIterSet_subset_logShell` at the tautological `F`-prime-strip, restated. It
 is **not** the (Ind3) clause of Theorem 3.11 (ii)(a): that clause is about the output region,
-through the Kummer isomorphisms, which do not exist yet (work package WP-K). The log-links are
+through the Kummer isomorphisms (WP-K, `Kummer/Lattice.lean`, which has only its shape, by
+construction, and a single-factor form of Prop. 3.5 (ii)(a)). The log-links are
 built from the strip (WP-L), but the field `k∼` of each level is the model's, read through the
 Kummer identifications, so the statement does not depend on the strip. -/
 theorem thm311_ii_a_upperSemi_non (v : Vnon D) (m : ℕ) :
