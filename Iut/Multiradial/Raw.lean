@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Global.KummerMMOD
-import Iut.Multiradial.LogShell.TensorPacket
+import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.MonoTheta.GaussSS
 
 /-!
-# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW)
+# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW, WP-RAW2)
 
 IUT III, Theorem 3.11 (i) lists the data (a), (b), (c) of the multiradial representation, "regarded
 up to the indeterminacies (Ind1), (Ind2)". This file builds, as functors on the input groupoid
@@ -24,14 +24,33 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   i.e. the log-shells themselves (`Set.univ`). The (Ind2)-group `Ind2At P` (independent copies of
   `Ism(P_{j,t,v})` and `ℤ/2`, one for each factor) acts by images (`capsuleShells_map_smul`).
   The datum is fixed by it, as in the paper (`Ism` preserves the log-shell); in Lean this holds
-  by construction (the datum is the whole set). **Not** the
-  `ℚ`-spans `I^ℚ` with `𝓘 ⊆ I^ℚ`: the factors are the log-shells only.
+  by construction (the datum is the whole set). These are the *factors*; the tensor packets with
+  their integral structures are the next component.
+* **(a), integral structures of the tensor packets** (`integralF`, datum `integralRun`, WP-RAW2):
+  `P ↦ ∏_{j,p} Set (I^ℚ(P_j)_p)` with `I^ℚ(P_j)_p = ⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` WP-A3's
+  `TensorPacket P j p`; the datum is the integral structure `I(P_j)_p` of IUT III, Proposition 3.2
+  (ii) (`LogShell.packetIntegral`: read through any identifications it is the `ℤ_p`-span
+  `⊗_t ⊕_v 𝓘_v`). Proved about this object: it spans the packet over `ℚ`
+  (`exists_pow_smul_mem_packetIntegral`, so the packet *is* `I^ℚ`), its projection to each summand
+  is `⊗_t 𝓘_{c t}` (`packetProj_image_modelLattice`), and it is natural
+  (`TensorPacket.map_image_packetIntegral`). It depends on `P` only through the constituents
+  `P_{j,t,v}`, `v ∣ p`, of the capsule `j` and the identifications `P_{j,t,v} ≌ B(G_v)⁰`. Places
+  `V^non` only (no archimedean packets).
 * **(a), log-volumes** (`volF`, datum `volRun`): the function `(j, p, c, S) ↦ packetVol P j p c S`,
   the log-volume (IUT III, Proposition 3.9 (i)) of a region `S` of the tensor packet
   `⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` of WP-A3 in the summand `⊗_t K_{c t}`. Places `V^non` only.
   Its naturality is WP-A3's `packetVol_map`, a proved theorem (invariance of the log-volume under
-  the identifications `P_{j,t,v} ≌ B(G_v)⁰`, `packetVol_eq`). The weighted sum over the summands
-  (the *procession-normalised* volume of Prop. 3.9 (ii)) is not formed.
+  the identifications `P_{j,t,v} ≌ B(G_v)⁰`, `packetVol_eq`).
+* **(a), procession-normalised log-volumes** (`nvolF`, datum `nvolRun`, WP-RAW2): IUT III,
+  Proposition 3.9 (i), (ii). The packet-normalised volume `packetNormVol μ j p S = ∑_c w(c) μ(c, S)`
+  with the normalised weights `w(c) = ∏_t [(F_mod)_{c t} : ℚ_p]/[F_mod : ℚ]` of Remark 3.1.1 (ii)
+  (`summandWeight`, summing to `1`), and its average over the capsules `j = 0, …, ℓ*`
+  (`procNormVol`). Naturality is proved from that of `packetVol` (`procNormVol_map`: the weights
+  are invariant under relabelling). The volume of `I(P_j)_p` is computed from `D`
+  (`packetNormVol_packetIntegral`). Deviations: the functions are defined on all subsets (the paper
+  uses nonempty compact open subsets, where the values are meaningful); `componentVol` is
+  normalised by `μ^log(R_I) = 0` (WP-A3) rather than by the "adjustment" of Remark 3.9.1; places
+  `V^non` only.
 * **(b), Gaussian monoids** (`gaussF`, datum `gaussRun`): WP-B2b's semi-simplified, mono-analytic
   Gaussian monoid `Ψ^ss_gau(G_v) = diag(O^×_{k̄}(G_v)) × ℝ_{≥0} · (…, j² log p_v, …)` (IUT II
   Prop. 4.1 (iv), Cor. 4.5 (iv), (v)) at every `v ∈ V^non` and every component of every capsule
@@ -42,21 +61,40 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   formal `j² log p_v` (IUT II Prop. 4.1 (iv): "a formal symbol"), not theta values, and the log-link
   (the "L" of LGP) is not applied. The étale-like Gaussian monoids at `V^bad`
   (`MonoTheta/GaussMonoid.lean`) need the theta class and the evaluation sections of `Π_v` as
-  inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output.
+  inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output. WP-RAW2 kept this: the
+  theta class of the genuine `Π_v` (WP-B0c, PR #73) is not merged, and `Ψ^ss_gau` has no field
+  values that could be placed into the packets (its values are formal symbols), so (b) is not
+  embedded into the packets either.
 * **(c), the number field** (`modF`, datum `modRun`): the input-independent functor with value
   `Set (∏_{w fin} K_w × ∏_{w arc} K_w)` and datum `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk` at the
   tautological `∘D^⊚`, i.e. the Kummer classes of `F_mod^×`, localised). It **does not depend on
   the input `P`** at all: the paper's (c) is a function of the D-Hodge theater, which is coric;
   the only dependence on `P` in the paper is the position of `M^⊛_MOD` inside
-  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ})` (`Plans/MR30Phase1.md` §1), and that embedding is **not
-  constructed**. One copy (not one per label `j`); the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` of (c) are
+  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ})` (`Plans/MR30Phase1.md` §1); that position is the next component
+  (WP-RAW2). One copy (not one per label `j`); the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` of (c) are
   not part of the datum. The subset is the model's image of `F_mod^×` (WP-C2 "not done").
+* **(c), inside the packets** (`modPosF`, datum `modPosRun`, WP-RAW2): for every capsule `j`,
+  prime `p` and label `t ≤ j`, the positions of `M^⊛_MOD(∘D^⊚)` in the factor `t` of
+  `I^ℚ(P_j)_p`, `x ↦ 1 ⊗ ⋯ ⊗ (x_v)_{v ∣ p} ⊗ ⋯ ⊗ 1` (IUT III, Proposition 3.10 (ii): the copy
+  labelled `α` lies in `∏_v I^ℚ(A,α F_v)`), **read through all identifications** (the union over
+  them: `Aut(G_v)` does not act on `K_v` by field automorphisms, so one identification would give
+  a position depending on it). Naturality, with the relabelling of `t`, is proved
+  (`modPosF_map_run`, from `reindex_modelModEmb`); the independence of the identifications holds
+  by construction (it is the union over all of them). Theorem 3.11 (i)(c) uses the label `j`; all
+  labels are kept because isomorphisms of processions permute the labels of a capsule. Finite
+  places only.
 
-The (Ind2)-group acts on the integral-structure component only. On the other components its
-action in `Main.lean` is the identity. This is **not** a claim of the paper: the action of `Ism`
-on the packets (hence on the log-volumes, and on (b), (c) through their positions in the
-packets) is not constructed (WP-A3 "not done"), so the corresponding invariances (e.g. IUT III,
-Prop. 3.9 (i) under `Ism`) are not stated.
+The (Ind2)-group acts on the log-shell component (a) only. On the other components its action
+in `Main.lean` is the identity. This is **not** a claim of the paper: the action of the copies of
+`Ism(P_{j,t,v})` on the packets (hence on `I(P_j)_p`, the log-volumes and the positions of (c)) is
+not constructed. The model-level invariances it would need are proved in
+`LogShell/PacketIntegral.lean` (`modelAut_mem_modelLattice`, `componentVol_proj_modelAut`: a
+family of `ℚ_p`-linear automorphisms of the factors preserving the log-shells preserves
+`⊗_t ⊕_v 𝓘_v` and all summand log-volumes). What is missing is the passage from `IsmOn`, which acts
+on the group-theoretic log-shell `𝓘(G_v) ⊆ ℚ ⊗ O^{×μ}(G_v)` of WP-A1, to such families on the
+factors `K_v` of the packets (which are read through the Kummer identification of
+`Reconstruction`, `kvAct`). So IUT III, Prop. 3.9 (i) under `Ism` is not stated for the genuine
+packets.
 -/
 
 noncomputable section
@@ -64,8 +102,8 @@ noncomputable section
 namespace Iut.Multiradial
 
 open CategoryTheory NumberField Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.Theater
-  Iut.Multiradial.PrimeStrip Iut.Multiradial.LogShell Iut.Multiradial.MonoTheta
-open scoped Pointwise
+  Iut.Multiradial.PrimeStrip Iut.Multiradial.LogShell Iut.Multiradial.MonoTheta Iut.LocalConstruct
+open scoped Pointwise TensorProduct
 
 namespace Raw
 
@@ -189,21 +227,6 @@ def VolData (P : Input D) : Type :=
   ∀ (j : Fin (lstar D + 1)) (p : Nat.Primes), (Fin (j + 1) → Vp D p) →
     Set (TensorPacket P j p) → ℝ
 
-theorem tensorPacket_map_id_apply {P : Input D} (j : Fin (lstar D + 1)) (p : Nat.Primes)
-    (x : TensorPacket P j p) : TensorPacket.map (𝟙 P) j p x = x := by
-  refine Packet.map_id' (A := factorFamily D p) (X := capsuleCat P j p) _ (fun s v => ?_) x
-  change ((Procession.Hom.isoAt (𝟙 P) j s).hom : (P.obj j s).IsoClass (P.obj j s)).1 v.1 = _
-  rw [Procession.Hom.isoAt_id]
-  rfl
-
-theorem tensorPacket_map_comp_apply {P Q S : Input D} (f : P ⟶ Q) (g : Q ⟶ S)
-    (j : Fin (lstar D + 1)) (p : Nat.Primes) (x : TensorPacket P j p) :
-    TensorPacket.map (f ≫ g) j p x = TensorPacket.map g j p (TensorPacket.map f j p x) := by
-  refine Packet.map_comp (A := factorFamily D p) _ _ _ _ _ (fun s v => ?_) x
-  change ((Procession.Hom.isoAt (f ≫ g) j s).hom : _).1 v.1 = _
-  rw [Procession.Hom.isoAt_comp]
-  rfl
-
 /-- **(a), the log-volumes as a functor**: a volume function on the packets of `P` is transported
 to `Q` along `f : P ⟶ Q` by `(f_* μ)(c, S) = μ(c ∘ π, f⁻¹ S)` (`π` the label bijection of `f`). -/
 def volF : Input D ⥤ Type where
@@ -215,7 +238,7 @@ def volF : Input D ⥤ Type where
     intro μ
     funext j p c S
     change μ j p (c ∘ Equiv.refl _) (TensorPacket.map (𝟙 P) j p ⁻¹' S) = μ j p c S
-    have h : ∀ x, TensorPacket.map (𝟙 P) j p x = x := tensorPacket_map_id_apply D j p
+    have h : ∀ x, TensorPacket.map (𝟙 P) j p x = x := TensorPacket.map_id_apply j p
     congr 1
     ext x
     rw [Set.mem_preimage, h]
@@ -228,19 +251,13 @@ def volF : Input D ⥤ Type where
       μ j p ((c ∘ Procession.Hom.perm g j) ∘ Procession.Hom.perm f j)
         (TensorPacket.map f j p ⁻¹' (TensorPacket.map g j p ⁻¹' S))
     have h : ∀ x, TensorPacket.map (f ≫ g) j p x =
-        TensorPacket.map g j p (TensorPacket.map f j p x) := tensorPacket_map_comp_apply D f g j p
+        TensorPacket.map g j p (TensorPacket.map f j p x) := TensorPacket.map_comp_apply f g j p
     congr 1
     ext x
     rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, h]
 
 /-- **The datum of (a), log-volumes**: WP-A3's `packetVol` (IUT III, Proposition 3.9 (i)). -/
 def volRun (P : Input D) : (volF D).obj P := fun j p c S => packetVol P j p c S
-
-/-- The transport of packets along an isomorphism of processions is surjective. -/
-theorem tensorPacket_map_surjective {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1))
-    (p : Nat.Primes) : Function.Surjective (TensorPacket.map f j p) := fun y => by
-  refine ⟨TensorPacket.map (inv f) j p y, ?_⟩
-  rw [← tensorPacket_map_comp_apply, IsIso.inv_hom_id, tensorPacket_map_id_apply]
 
 /-- **The log-volumes are natural** in isomorphisms of processions. This is WP-A3's
 `packetVol_map` (a proved theorem: the log-volume is invariant under relabelling and under all
@@ -250,7 +267,7 @@ theorem volF_map_run {P Q : Input D} (f : P ⟶ Q) : (volF D).map f (volRun D P)
   change packetVol P j p (c ∘ Procession.Hom.perm f j) (TensorPacket.map f j p ⁻¹' S) =
     packetVol Q j p c S
   have h := packetVol_map f j p (c ∘ Procession.Hom.perm f j) (TensorPacket.map f j p ⁻¹' S)
-  rw [Set.image_preimage_eq S (tensorPacket_map_surjective D f j p)] at h
+  rw [Set.image_preimage_eq S (TensorPacket.map_surjective f j p)] at h
   rw [← h]
   congr 1
   funext t
@@ -321,6 +338,221 @@ def modRun (_P : Input D) : (modF D).obj _P := Global.MMODk (DCircCat.ofThetaDat
 every input). -/
 theorem modF_map_run {P Q : Input D} (f : P ⟶ Q) : (modF D).map f (modRun D P) = modRun D Q :=
   rfl
+
+/-! ### (a) The integral structures `I ⊆ I^ℚ` of the tensor packets (WP-RAW2) -/
+
+/-- **(a), regions of the tensor packets**: `P ↦ ∏_{j, p} Set (I^ℚ(P_j)_p)`, transported by
+images (`I^ℚ(P_j)_p = TensorPacket P j p`, the `ℚ`-span of `I(P_j)_p`,
+`exists_pow_smul_mem_packetIntegral`). -/
+def integralF : Input D ⥤ Type where
+  obj P := ∀ (j : Fin (lstar D + 1)) (p : Nat.Primes), Set (TensorPacket P j p)
+  map f := TypeCat.ofHom fun S j p => TensorPacket.map f j p '' S j p
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j p
+    change TensorPacket.map (𝟙 P) j p '' S j p = S j p
+    rw [show (TensorPacket.map (𝟙 P) j p : _ → _) = id from funext (TensorPacket.map_id_apply j p),
+      Set.image_id]
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j p
+    change TensorPacket.map (f ≫ g) j p '' S j p =
+      TensorPacket.map g j p '' (TensorPacket.map f j p '' S j p)
+    rw [Set.image_image]
+    exact Set.image_congr fun x _ => TensorPacket.map_comp_apply f g j p x
+
+/-- **The datum of (a), integral structures**: `I(P_j)_p ⊆ I^ℚ(P_j)_p` for every capsule `j` and
+prime `p` (IUT III, Proposition 3.2 (ii); `LogShell.packetIntegral`). -/
+def integralRun (P : Input D) : (integralF D).obj P := fun j p => packetIntegral P j p
+
+/-- **The integral structures are natural** (`TensorPacket.map_image_packetIntegral`: the lattice
+`⊗_t ⊕_v 𝓘_v` is stable under relabelling, `reindex_mem_modelLattice`; independence of the
+identifications holds by construction, `packetIntegral` being the union over all of them, as for
+`modPosRun`; `Aut(G_v)`-stability is what makes each reading exactly the lattice,
+`reading_packetIntegral`). -/
+theorem integralF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (integralF D).map f (integralRun D P) = integralRun D Q := by
+  funext j p
+  exact TensorPacket.map_image_packetIntegral f j p
+
+/-! ### (a) The packet- and procession-normalised log-volumes (WP-RAW2) -/
+
+variable {D} in
+/-- **The packet-normalised log-volume** (IUT III, Proposition 3.9 (i), (ii); Remark 3.1.1 (ii))
+of a region `S` of `I^ℚ(P_j)_p`, from a family `μ` of log-volumes of the summands:
+`∑_c w(c) · μ(c, S)` with the normalised weights `w(c) = summandWeight c` (they sum to `1`,
+`sum_summandWeight`). -/
+def packetNormVol {P : Input D} (μ : VolData D P) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+    (S : Set (TensorPacket P j p)) : ℝ :=
+  ∑ c : Fin (j + 1) → Vp D p, summandWeight c * μ j p c S
+
+variable {D} in
+/-- **The procession-normalised log-volume** (IUT III, Proposition 3.9 (i), (ii)): the average
+over the capsules `j = 0, …, ℓ*` of the packet-normalised log-volumes ("normalize by taking the
+average, over the various capsules under consideration"). -/
+def procNormVol {P : Input D} (μ : VolData D P) (p : Nat.Primes)
+    (S : ∀ j : Fin (lstar D + 1), Set (TensorPacket P j p)) : ℝ :=
+  (∑ j, packetNormVol μ j p (S j)) / (lstar D + 1 : ℕ)
+
+/-- **(a), procession-normalised log-volume functions**:
+`P ↦ (p ↦ (∏_j Set (I^ℚ(P_j)_p) → ℝ))`, transported by preimages. -/
+def nvolF : Input D ⥤ Type where
+  obj P := ∀ p : Nat.Primes, (∀ j : Fin (lstar D + 1), Set (TensorPacket P j p)) → ℝ
+  map f := TypeCat.ofHom fun ν p S => ν p fun j => TensorPacket.map f j p ⁻¹' S j
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro ν
+    funext p S
+    change ν p (fun j => TensorPacket.map (𝟙 P) j p ⁻¹' S j) = ν p S
+    congr 1
+    funext j
+    ext x
+    rw [Set.mem_preimage, TensorPacket.map_id_apply]
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro ν
+    funext p S
+    change ν p (fun j => TensorPacket.map (f ≫ g) j p ⁻¹' S j) =
+      ν p (fun j => TensorPacket.map f j p ⁻¹' (TensorPacket.map g j p ⁻¹' S j))
+    congr 1
+    funext j
+    ext x
+    rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, TensorPacket.map_comp_apply]
+
+/-- **The normalised log-volumes commute with the transport**: normalising the transported
+volume function is transporting the normalised one (reindexing of the summands `c ↦ c ∘ π`,
+which preserves the weights, `summandWeight_comp`). -/
+theorem procNormVol_map {P Q : Input D} (f : P ⟶ Q) (μ : VolData D P) :
+    procNormVol ((volF D).map f μ) = (nvolF D).map f (procNormVol μ) := by
+  funext p S
+  change (∑ j, packetNormVol ((volF D).map f μ) j p (S j)) / _ =
+    (∑ j, packetNormVol μ j p (TensorPacket.map f j p ⁻¹' S j)) / _
+  congr 1
+  refine Finset.sum_congr rfl fun j _ => ?_
+  refine Fintype.sum_equiv ((Procession.Hom.perm f j).symm.arrowCongr (Equiv.refl _)) _ _
+    fun c => ?_
+  change summandWeight c * μ j p (c ∘ Procession.Hom.perm f j) _ =
+    summandWeight (c ∘ _) * μ j p (c ∘ _) _
+  rw [Equiv.symm_symm, summandWeight_comp]
+
+/-- **The datum of (a), procession-normalised log-volumes**: `procNormVol` of WP-A3's packet
+log-volumes `packetVol`. -/
+def nvolRun (P : Input D) : (nvolF D).obj P := procNormVol (volRun D P)
+
+/-- The procession-normalised log-volumes are natural (from `procNormVol_map` and the naturality
+of the packet log-volumes, `volF_map_run`, i.e. WP-A3's `packetVol_map`). -/
+theorem nvolF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (nvolF D).map f (nvolRun D P) = nvolRun D Q := by
+  rw [nvolRun, ← procNormVol_map, volF_map_run]
+  rfl
+
+/-- **The packet-normalised log-volume of the integral structure** `I(P_j)_p`: the weighted sum
+`∑_c w(c) · μ^log(⊗_t 𝓘_{c t})` of the concrete log-volumes of the tensor products of the
+log-shells (`packetVol_packetIntegral`), a number computed from `D` that does not depend on `P`
+(cf. IUT III, Remark 3.9.1 (i): these log-volumes may be computed "entirely in terms of the given
+initial Θ-data"). -/
+theorem packetNormVol_packetIntegral (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes) :
+    packetNormVol (volRun D P) j p (packetIntegral P j p) =
+      ∑ c : Fin (j + 1) → Vp D p, summandWeight c *
+        componentVol (.finite p) (fun t => placeOf (c t).1)
+          (tensorLogShell p fun t => placeOf (c t).1) :=
+  Finset.sum_congr rfl fun c _ => by rw [volRun, packetVol_packetIntegral]
+
+/-! ### (c) The number field inside the tensor packets (WP-RAW2) -/
+
+variable {D} in
+/-- The `p`-component `(x_v)_{v ∣ p} ∈ ⊕_{v ∣ p} K_v` of `x ∈ ∏_{w fin} K_w × ∏_{w arc} K_w`. -/
+def locAt (p : Nat.Primes) (x : ModAmbient D) : ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
+  fun v => factorMk p (placeOf v.1) (x.1 v.1)
+
+variable {D} in
+/-- **The model embedding of the label `t`**: `x ↦ 1 ⊗ ⋯ ⊗ (x_v)_{v ∣ p} ⊗ ⋯ ⊗ 1` (the factor `t`),
+`∏_v K_v → ⊗_{t' ≤ j} ⊕_{v ∣ p} K_v`. Its image of a number field is the copy labelled `t`
+inside `I^ℚ(^A F_v)` of IUT III, Proposition 3.10 (ii) ("`(†M^⊛_MOD)_α ⊆ ∏_v I^ℚ(A,α F_v)`"). -/
+def modelModEmb (j : ℕ) (p : Nat.Primes) (t : Fin (j + 1)) (x : ModAmbient D) :
+    ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
+  PiTensorProduct.tprod ℚ_[p] fun u => if u = t then locAt p x else 1
+
+theorem reindex_modelModEmb (j : ℕ) (p : Nat.Primes) (π : Fin (j + 1) ≃ Fin (j + 1))
+    (t : Fin (j + 1)) (x : ModAmbient D) :
+    PiTensorProduct.reindex ℚ_[p] (fun _ => ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) π
+      (modelModEmb j p t x) = modelModEmb j p (π t) x := by
+  rw [modelModEmb, PiTensorProduct.reindex_tprod, modelModEmb]
+  congr 1
+  funext u
+  simp only [Equiv.symm_apply_eq]
+
+/-- **(c), label-indexed regions of the tensor packets**:
+`P ↦ ∏_{j,p} (Fin (j+1) → Set (I^ℚ(P_j)_p))`,
+transported by images, with the relabelling of `t`. -/
+def modPosF : Input D ⥤ Type where
+  obj P := ∀ (j : Fin (lstar D + 1)) (p : Nat.Primes), Fin (j + 1) → Set (TensorPacket P j p)
+  map f := TypeCat.ofHom fun S j p s =>
+    TensorPacket.map f j p '' S j p ((Procession.Hom.perm f j).symm s)
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j p s
+    change TensorPacket.map (𝟙 P) j p '' S j p s = S j p s
+    rw [show (TensorPacket.map (𝟙 P) j p : _ → _) = id from funext (TensorPacket.map_id_apply j p),
+      Set.image_id]
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j p s
+    change TensorPacket.map (f ≫ g) j p ''
+        S j p ((Procession.Hom.perm f j).symm ((Procession.Hom.perm g j).symm s)) =
+      TensorPacket.map g j p '' (TensorPacket.map f j p ''
+        S j p ((Procession.Hom.perm f j).symm ((Procession.Hom.perm g j).symm s)))
+    rw [Set.image_image]
+    exact Set.image_congr fun x _ => TensorPacket.map_comp_apply f g j p x
+
+/-- **The datum of (c) inside the packets**: for every capsule `j`, prime `p` and label `t ≤ j`,
+the positions of `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk`) in the factor `t` of `I^ℚ(P_j)_p`
+(`modelModEmb`), **read through all identifications** `P_{j,t',v} ≌ B(G_v)⁰`: the classes
+`[(e, 1 ⊗ ⋯ ⊗ x_p ⊗ ⋯ ⊗ 1)]` for all `e` and all `x ∈ M^⊛_MOD`.
+
+The union over the identifications is needed: `Aut(G_v)` acts on `K_v` through the Kummer
+identification (`kvAct`), not by field automorphisms, so a single identification would give a
+position that depends on it. The union is the orbit of one position under `∏_{t,v} Aut(G_v)`.
+The paper puts the field into the packets "via the natural poly-isomorphisms" `I^ℚ(D⊢_v) ⥲
+I^ℚ(F_v)` (IUT III, Theorem 3.11 (i)(b), (c)), i.e. up to the same indeterminacy. This depends
+on `P` only through the constituents `P_{j,t',v}` (`v ∣ p`) of the capsule `j`; the field itself
+is the input-independent datum `Raw.modRun`. -/
+def modPosRun (P : Input D) : (modPosF D).obj P := fun j p t =>
+  {s | ∃ (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p)),
+    ∃ x ∈ Global.MMODk (DCircCat.ofThetaData D), s = Packet.mk e (modelModEmb j p t x)}
+
+theorem modPos_map_subset {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+    (s : Fin (j + 1)) :
+    TensorPacket.map f j p '' modPosRun D P j p ((Procession.Hom.perm f j).symm s) ⊆
+      modPosRun D Q j p s := by
+  rintro _ ⟨_, ⟨e, x, hx, rfl⟩, rfl⟩
+  refine ⟨fun s v => (isoAtClass f j p s v).out.symm.trans (e _ v), x, hx, ?_⟩
+  change Packet.mk _ (PiTensorProduct.reindex ℚ_[p] _ (Procession.Hom.perm f j)
+    (modelModEmb j p ((Procession.Hom.perm f j).symm s) x)) = _
+  rw [reindex_modelModEmb, Equiv.apply_symm_apply]
+
+/-- **The positions of `M^⊛_MOD` in the packets are natural** (with the relabelling of the
+factors). Proved from `reindex_modelModEmb`; the invariance under the identifications holds by
+construction (the datum is the union over all of them). -/
+theorem modPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (modPosF D).map f (modPosRun D P) = modPosRun D Q := by
+  funext j p s
+  refine (modPos_map_subset D f j p s).antisymm fun y hy => ?_
+  refine ⟨TensorPacket.map (inv f) j p y, ?_, ?_⟩
+  · have h := modPos_map_subset D (inv f) j p ((Procession.Hom.perm f j).symm s)
+    have hperm : (Procession.Hom.perm (inv f) j).symm ((Procession.Hom.perm f j).symm s) = s := by
+      have h1 : (Procession.Hom.perm (inv f) j).trans (Procession.Hom.perm f j) =
+          Equiv.refl _ :=
+        congrArg (fun g => Procession.Hom.perm g j) (IsIso.inv_hom_id f)
+      rw [← Equiv.symm_trans_apply, h1]
+      rfl
+    rw [hperm] at h
+    exact h ⟨y, hy, rfl⟩
+  · rw [← TensorPacket.map_comp_apply, IsIso.inv_hom_id, TensorPacket.map_id_apply]
 
 end Raw
 
