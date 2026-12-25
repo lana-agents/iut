@@ -1232,7 +1232,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       contains only functoriality and the étale-picture symmetries. WP-Λ (PR #81) builds the
       lattice, but `thm311_i` is unchanged and this clause remains open: it needs the bi-coricity
       poly-isomorphisms of Thm 1.5 (iii) (the vertical part and the `D⊢_△`/Kummer identifications), which
-      are not constructed.
+      are not constructed. **(Done in WP-Λ2, PR #85: second conjunct of `thm311_i` under `Phase1StripHyp`,
+      for the `V^non`-parts of the `D⊢`-prime-strips; `Lattice/BiCoric.lean`.)**
     - **`Input.lean`**: the input side of `Main.lean` (`lstar`, `Input`, `coricProc`, `etalePicture`, `Ind2`) is
       moved verbatim, because the raw-output functors (`LogShell/*`, `GaussSS`) import it.
     - **Components** (`Multiradial/Raw.lean`). For each: what it depends on, and why `run` is natural.
@@ -1251,7 +1252,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         every input** (naturality `rfl`, by construction).
     - `reg D P x := x.1`: the region of (a) in the coordinates of `P`. `possibleRegion_alg`: the possible region
       is everything (by construction).
-    - `thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)`, from
+    - `thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)` (WP-Λ2, PR #85, adds the last
+      clause as a second conjunct; `thm311_i_functorial` is this one), from
       `IsFunctorialAlg.of_section (run D)`. It is formal given `run`, as in the paper.
     - **Genuine vs. missing in (a)–(c)** (also in the docstrings of `raw`, `Raw.lean`, `Main.lean`):
       - Genuine: the log-shells at all places with the (Ind2)-action, and the packet log-volumes at `V^non`.
@@ -1298,9 +1300,11 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `log_theta_not_commute` on the model column `logColumnKv` (field level; the maps are not elements of
       `horiz`).
     - **`thm311_i` is unchanged**: its last clause (compatibility with the bi-coricity poly-isomorphisms
-      of Thm 1.5 (iii)) remains open, since those are not constructed.
+      of Thm 1.5 (iii)) remains open, since those are not constructed. **(Done in WP-Λ2, PR #85: the second conjunct of `thm311_i`
+      and `Lattice/BiCoric.lean` construct them at the `V^non`-level.)**
     - **Not done.** Prop 1.3 (iii); Thm 1.5 (iii) vertical part (needs `Ψ_cns(D_≻)`, IUT II Cor 4.5 (iii),
-      4.10 (i)) and the Kummer isos `n,mF^{⊢×μ}_△ ≅ F^{⊢×μ}_△(n,mD⊢_△)`; (v); `V^arc` in (ii).
+      4.10 (i); the `V^non`-part of `D⊢_△` is done in WP-Λ2, PR #85, `Lattice/BiCoric.lean`; Prop 1.3 (iii) is
+      restated there as `prop13_iii_viii`) and the Kummer isos `n,mF^{⊢×μ}_△ ≅ F^{⊢×μ}_△(n,mD⊢_△)`; (v); `V^arc` in (ii).
     - **Model layer.** Deleted: `Iut/LogLink/Lattice.lean` (shell #17), `Iut/ThetaLink/PrimeStrip.lean`,
       `Iut/ThetaLink/Link.lean` (shells #12/#13), `BiCoricKummer` (shell #24), `Thm15v`,
       `Thm311.thetaCompat`, the (a), (b), `cd_stable` fields of `Thm311iii`. Retargeted: the model

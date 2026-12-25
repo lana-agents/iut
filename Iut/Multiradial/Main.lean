@@ -165,7 +165,7 @@ theorem thm311_i_functorial : Thm311iShape (raw D) (alg D) (coricProc D) (etaleP
 `thm311_i_functorial`. The last clause of the paper: the induced poly-isomorphisms
 `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` "are, moreover, compatible with the
 bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of Theorem 1.5, (iii) [cf. also [IUTchII],
-Corollaries 4.10, (iv); 4.11, (i)]" (`references/iut3.txt`, l.1108–1121). Here (second conjunct),
+Corollaries 4.10, (iv); 4.11, (i)]" (`references/iut3.txt`, l.9040–9053). Here (second conjunct),
 for all `n, n'`:
 
 * the isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the étale-picture poly-isomorphism (the
