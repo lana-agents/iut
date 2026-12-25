@@ -329,8 +329,21 @@ theorem phiNFStarEps_pull_left (v : Vnon D) (j : FlStar D.ℓ) (α : Dv D v ≌ 
     GalMor.pull α CategoryTheory.Equivalence.refl m ∈ phiNFStarEps D j v := by
   have hm' : m ∈ (((PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
       {phiNFDot D v}).comp (autEpsPoly D)).comp (actStar D j) := hm
-  exact PolyMor.pull_left_mem_comp α (fun _ ha => PolyMor.pull_left_mem_comp α
-    (fun _ hb => PolyMor.pull_left_mem_comp α (fun _ hc => IsIsom.pull_left α hc) hb) ha) hm'
+  have h1 : ∀ a ∈ PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier,
+      GalMor.pull α CategoryTheory.Equivalence.refl a ∈
+        PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier :=
+    fun _ ha => IsIsom.pull_left α ha
+  have h2 : ∀ a ∈ (PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
+      {phiNFDot D v}, GalMor.pull α CategoryTheory.Equivalence.refl a ∈
+        (PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
+          {phiNFDot D v} :=
+    fun _ ha => PolyMor.pull_left_mem_comp α h1 ha
+  have h3 : ∀ a ∈ ((PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
+      {phiNFDot D v}).comp (autEpsPoly D), GalMor.pull α CategoryTheory.Equivalence.refl a ∈
+        ((PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier).comp
+          {phiNFDot D v}).comp (autEpsPoly D) :=
+    fun _ ha => PolyMor.pull_left_mem_comp α h2 ha
+  exact PolyMor.pull_left_mem_comp α h3 hm'
 
 /-- **`‡φ^NF_j` is stable under pre-composition with automorphisms of `‡D_{j,v}`** (from
 `HT.isNF` and `phiNFStarEps_pull_left`). -/
@@ -343,11 +356,15 @@ theorem phiNF_pullCls_left_subset (A : HT D) (j : JStar D) (v : Vnon D)
   rintro _ ⟨_, ⟨m, hm, rfl⟩, rfl⟩
   refine ⟨GalMor.pull ((f j v).symm.trans (κ.trans (f j v))) CategoryTheory.Equivalence.refl m,
     phiNFStarEps_pull_left v _ _ hm, ?_⟩
+  have i₁ : ((f j v).trans ((f j v).symm.trans (κ.trans (f j v)))).functor ≅
+      (κ.trans (f j v)).functor :=
+    (Functor.associator (f j v).functor (f j v).inverse (κ.trans (f j v)).functor).symm ≪≫
+      Functor.isoWhiskerRight (f j v).unitIso.symm _ ≪≫ Functor.leftUnitor _
+  have i₂ : (E'.trans CategoryTheory.Equivalence.refl).functor ≅
+      (CategoryTheory.Equivalence.refl.trans E').functor :=
+    Functor.rightUnitor E'.functor ≪≫ (Functor.leftUnitor E'.functor).symm
   rw [GalMor.pull_pull, GalMor.pull_pull]
-  exact GalMor.pull_congr
-    ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (f j v).unitIso.symm _ ≪≫
-      Functor.leftUnitor _)
-    (Functor.rightUnitor _ ≪≫ (Functor.leftUnitor _).symm) m
+  exact GalMor.pull_congr i₁ i₂ m
 
 /-- **If one class of `D`-isomorphisms lies over `‡φ^NF_j`, all do** (for the same `E`): two
 classes differ by an automorphism of `‡D_j` (`phiNF_pullCls_left_subset`). -/
@@ -358,13 +375,12 @@ theorem liesOverNF_of_liesOverNF (A : HT D) (ι : ∀ v : Vnon D, LocEmb D v) (j
   intro v
   have key : b' v = ((b' v).trans (b v).symm).trans (b v) := by
     rw [CatIsom.trans_assoc, CatIsom.symm_trans, CatIsom.trans_refl]
-  calc PolyMor.pullCls (b' v) (CatIsom.mk E) {phiNFDot D v}
-      = PolyMor.pullCls ((b' v).trans (b v).symm) (CatIsom.refl _)
-          (PolyMor.pullCls (b v) (CatIsom.mk E) {phiNFDot D v}) := by
-        rw [← PolyMor.pullCls_trans, ← key, CatIsom.refl_trans]
-    _ ⊆ PolyMor.pullCls ((b' v).trans (b v).symm) (CatIsom.refl _) (A.phiNF j v) :=
-        (PolyMor.pullCls_subset_iff _ _).2 (hb v)
-    _ ⊆ A.phiNF j v := A.phiNF_pullCls_left_subset j v _
+  have e1 : PolyMor.pullCls (b' v) (CatIsom.mk E) {phiNFDot D v} =
+      PolyMor.pullCls ((b' v).trans (b v).symm) (CatIsom.refl _)
+        (PolyMor.pullCls (b v) (CatIsom.mk E) {phiNFDot D v}) := by
+    rw [← PolyMor.pullCls_trans, ← key, CatIsom.refl_trans]
+  exact Set.Subset.trans (Eq.subset e1) (Set.Subset.trans
+    ((PolyMor.pullCls_subset_iff _ _).2 (hb v)) (A.phiNF_pullCls_left_subset j v _))
 
 /-- **`ψ^NF_j(E)` is either empty or the full poly-isomorphism** `‡F_j ⥲ F^⊚|δ`, for every `E`
 (`liesOverNF_of_liesOverNF`). So the condition "lies over `φ^NF_j`" constrains only `E`. -/
