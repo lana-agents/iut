@@ -34,7 +34,7 @@ show that this set is ever nonempty.
   `F^⊚|δ` is isomorphic to `C_v`, `fCircLocIso`).
 * **`HT.exists_psiNF_eq_univ`**, **`HT.exists_psiNF_nonempty`**: for every `HT` `A` and every
   `j ∈ J` there is an `E` (a `δ`) with `ψ^NF_j = Isom(‡F_j, F^⊚|δ)`, nonempty: for every `j`
-  from the named inputs of `chi_surjective` (`hEl`, `hS`, `hDGC`, `hj`; `χ` surjective, IUT I,
+  from the named classical inputs of `chi_surjective` (`χ` surjective, IUT I,
   Example 4.3 (i)); for `j` with `χ`-label `1` with no inputs at all
   (`HT.exists_psiNF_eq_univ_one`).
 * **`HT.liesOverNF_iso`**, **`HT.Iso.mem_psiNF_iff`**, **`HT.Iso.psiNF_bijOn`**: compatibility of
