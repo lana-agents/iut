@@ -84,6 +84,84 @@ lemma genuinePi1EqEquiv_mkX {X Y : Orbicurve k} (h : X = Y) (τ : Gal X.E)
   subst h
   exact ⟨hτ, rfl⟩
 
+/-- **Base change on representatives**: the class of `ρ` maps to the class of `resGal ρ`. -/
+lemma genuinePi1BaseChange_mkX {L : Type} [Field L] [CharZero k] [CharZero L] (f : k →+* L)
+    (X : Orbicurve k) {ℓ : ℕ} (hX : X.IsTypeOneEllTors ℓ) (ρ : Gal (X.E.map f))
+    (hρ : ρ ∈ Hgp (X.baseChange f).E (X.baseChange f).level (X.baseChange f).M
+      (X.baseChange f).pm) :
+    ∃ h', genuinePi1BaseChange f X hX (mkX (X.baseChange f) ρ hρ) =
+      mkX X (GenuineBaseChange.resGal f X.E ρ) h' :=
+  ⟨_, rfl⟩
+
+/-- **`piConstX` on representatives**: the class of `τ` acts on the constants as `τ`. -/
+lemma piConstX_mkX [CharZero k] (X : Orbicurve k) (τ : Gal X.E)
+    (hτ : τ ∈ Hgp X.E X.level X.M X.pm) (a : kbar X) :
+    ((piConstX X (mkX X τ hτ) a : kbar X) : Ω X.E) = τ a := by
+  change ((CurvesJacobian.Cusp.galResConst (xG X.E) (galEquiv X.E τ) a :
+    CurvesJacobian.Cusp.ConstField₂ k (Ω X.E)) : Ω X.E) = τ a
+  rw [CurvesJacobian.Cusp.galResConst_apply, galEquiv_apply]
+
+/-- **`piToGX` on representatives.** -/
+lemma piToGX_mkX [CharZero k] (X : Orbicurve k) (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k]
+    [Algebra.IsAlgebraic ℚ_[p] k] (τ : Gal X.E) (hτ : τ ∈ Hgp X.E X.level X.M X.pm)
+    (a : kbar X) :
+    piToGX X p (mkX X τ hτ) (kbarEquiv X p a) = kbarEquiv X p (piConstX X (mkX X τ hτ) a) :=
+  Reconstruction.HemiGenuine.galConj_apply' _ (kbarEquiv_mem_range X p) _ _
+
 end Generic
+
+
+/-! ### `Π_v` at good and bad places -/
+
+section Piv
+
+variable (D : InitialThetaData.{0}) (v : Vnon D)
+
+lemma mpr_apply {P Q : TopGrp} {T : Type} [Group T] [TopologicalSpace T] (e : P = Q)
+    (b : {f : Q.carrier →* T // Continuous f}) (g : P.carrier) :
+    (Eq.mpr (congrArg (fun P : TopGrp => {f : P.carrier →* T // Continuous f}) e) b).1 g =
+      b.1 (cast (congrArg TopGrp.carrier e) g) := by
+  subst e; rfl
+
+lemma sigma_apply {T : Type} [Group T] [TopologicalSpace T]
+    {S S' : Σ G : TopGrp, {f : G.carrier →* T // Continuous f}} (e : S = S') (g : S.1.carrier) :
+    S.2.1 g = S'.2.1 (cast (congrArg (fun S : Σ G : TopGrp, {f : G.carrier →* T //
+      Continuous f} => S.1.carrier) e) g) := by
+  subst e; rfl
+
+set_option maxHeartbeats 1000000 in
+/-- **Every element of `Π_v` comes from `π₁(X̲_v)`** compatibly with `Π_v → π₁(X̲_K)` and
+`Π_v → G_v` (through `π₁^temp → π₁^et` at `V^bad`). -/
+lemma exists_piv_rep (g : (Piv D v).carrier) :
+    ∃ g' : (Xv D v).genuinePi1, piToXK D v g = piXvToXK D v g' ∧
+      (letI := padicAlg D v
+       haveI := isAlgebraic_padicAlg D v
+       piToG D v g = piToGX (Xv D v) (pv D v) g') := by
+  classical
+  letI := padicAlg D v
+  haveI := isAlgebraic_padicAlg D v
+  by_cases hv : v ∈ D.VBad
+  · have e : piData D v = ⟨⟨(Xv D v).temperedPi1⟩, piTempToGX (Xv D v) (pv D v),
+        continuous_piTempToGX (Xv D v) (pv D v)⟩ := by
+      unfold piData; exact if_pos hv
+    refine ⟨(Xv D v).tempToEtale
+      (cast (congrArg TopGrp.carrier (piv_of_bad D v hv)) g : (Xv D v).temperedPi1), ?_, ?_⟩
+    · change (piToXKData D v).1 g = _
+      unfold piToXKData
+      rw [dif_pos hv]
+      exact mpr_apply (piv_of_bad D v hv) _ _
+    · exact sigma_apply e g
+  · have e : piData D v = ⟨⟨(Xv D v).genuinePi1⟩, piToGX (Xv D v) (pv D v),
+        continuous_piToGX (Xv D v) (pv D v)⟩ := by
+      unfold piData; exact if_neg hv
+    refine ⟨(cast (congrArg TopGrp.carrier (piv_of_good D v hv)) g : (Xv D v).genuinePi1), ?_,
+      ?_⟩
+    · change (piToXKData D v).1 g = _
+      unfold piToXKData
+      rw [dif_neg hv]
+      exact mpr_apply (piv_of_good D v hv) _ _
+    · exact sigma_apply e g
+
+end Piv
 
 end Iut.Multiradial.Theater
