@@ -173,7 +173,8 @@ theorem exists_tempPointSection_eq (g : Gk k Ω) :
 
 /-- **`s_x` is a section of `augT : Π^tp → G_k`.** -/
 theorem augT_tempPointSection (g : Gk k Ω) :
-    Iut.EtaleTheta.Env.augT D O V hV (tempPointSection D O V hV A hk hkres hrat hHL hVA ht g) = g := by
+    Iut.EtaleTheta.Env.augT D O V hV
+      (tempPointSection D O V hV A hk hkres hrat hHL hVA ht g) = g := by
   obtain ⟨σ, rfl, h⟩ := exists_tempPointSection_eq D O V hV A hk hkres hrat hHL hVA ht g
   rw [h]
   rfl
