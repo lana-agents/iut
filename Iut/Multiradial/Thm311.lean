@@ -65,7 +65,7 @@ been discharged.
 ## Axioms
 
 `#print axioms thm311` (checked when this file was written; see `Plans/Phase1Status.md` §5):
-`propext`, `Classical.choice`, `Quot.sound`. No `sorryAx`, no other axiom. -/
+`propext`, `Classical.choice`, `Quot.sound`. Nothing else (in particular no `sorryAx`). -/
 
 noncomputable section
 
