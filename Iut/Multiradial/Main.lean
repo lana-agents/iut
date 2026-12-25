@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Input
+import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -45,8 +46,14 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
     the packets of `P` and the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` are not constructed;
   * the (Ind2)-group acts trivially on (a'), (b), (c) in Lean; this is a gap, not a claim of the
     paper.
-* **Theorem 3.11 (i)** for this raw output (`thm311_i`). Formal given `run` ("follow immediately
-  from the definitions", proof of Theorem 3.11); the content is the naturality of `run`.
+* **Theorem 3.11 (i)** for this raw output. The functoriality and étale-picture part
+  (`thm311_i_functorial`) is formal given `run` ("follow immediately from the definitions",
+  proof of Theorem 3.11); the content is the naturality of `run`. `thm311_i` adds the **last
+  clause** (WP-Λ2): compatibility with the bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of
+  Theorem 1.5 (iii) (`Lattice/BiCoric.lean`), for the `V^non`-parts of the `D⊢`-prime-strips,
+  under the Phase I hypotheses. Its content is that a horizontal arrow of the log-theta-lattice
+  induces the full poly-isomorphism of `D⊢_△` (IUT II, Cor. 4.10 (iv)), proved by lifting
+  automorphisms of `G_v` to `O^{×μ}` (`liftFmu`).
 * **Proved pieces of Theorem 3.11 (ii)** about genuine objects:
   * the field-level ingredient of IUT III, Proposition 3.5 (ii)(a) at one place `v ∈ V^non`:
     the iterated `log` of the units stays in `ι(𝓘_{K_v}) ⊆ \bar{ℚ}_p`
@@ -65,7 +72,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
 
 ## Named hypotheses (Phase I)
 
-`Phase1StripHyp D` bundles classical inputs that are already named debts of `scripts/debts.txt`:
+`Phase1StripHyp D` (defined in `Multiradial/Input.lean` since WP-Λ2, so that `Lattice/` can be
+imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
 `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivCountable` (countability in [SemiAnbd]
 Prop 3.2) and `PivGalSurj` (tempered Galois theory, [André]). It has a line of its own in
 `scripts/debts.txt`. (The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`,
@@ -148,17 +156,41 @@ the étale-picture poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` ca
 `alg (Prc(n',∘D⊢_T))`. **Formal given `run`** (the paper: "follow immediately from the
 definitions"): this is `thm311iShape_of_isFunctorial` applied to the naturality of `run`. The
 content is in the construction and naturality of `run`; what the raw output does and does not
-contain is listed in `raw` and `Multiradial/Raw.lean`.
-
-**Not stated (not formalized):** the last clause of IUT III Thm 3.11 (i): the induced
-poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` are "moreover
-compatible with the poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the bi-coricity
-poly-isomorphisms of Theorem 1.5 (iii) [cf. also [IUTchII], Corollaries 4.10 (iv); 4.11 (i)]".
-WP-Λ builds the log-theta-lattice, but this clause is still open: it needs the bi-coricity
-poly-isomorphisms of Theorem 1.5 (iii) (the vertical part and the `D⊢_△`/Kummer
-identifications), which are not constructed. -/
-theorem thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) :=
+contain is listed in `raw` and `Multiradial/Raw.lean`. Unconditional; the full statement with
+the last clause is `thm311_i`. -/
+theorem thm311_i_functorial : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) :=
   thm311iShape_of_isFunctorial (IsFunctorialAlg.of_section (run D)) _ _
+
+/-- **IUT III, Theorem 3.11 (i)**, with its last clause (WP-Λ2). The first conjunct is
+`thm311_i_functorial`. The last clause of the paper: the induced poly-isomorphisms
+`Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` "are, moreover, compatible with the
+bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of Theorem 1.5, (iii) [cf. also [IUTchII],
+Corollaries 4.10, (iv); 4.11, (i)]" (`references/iut3.txt`, l.9040–9053). Here (second conjunct),
+for all `n, n'`:
+
+* the isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the étale-picture poly-isomorphism (the
+  component at the label `0` of the capsule `S^±_1 = {0}`, `restrict0`) are **exactly** the
+  bi-coricity poly-isomorphism `biCoric h (n, 0) (n', 0)` (`Lattice/BiCoric.lean`: composites
+  along paths of the log-theta-lattice of the isomorphisms of `D⊢_△` induced by the vertical and
+  horizontal arrows);
+* every member of the bi-coricity poly-isomorphism is induced by a member `f` of the étale-picture
+  poly-isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP`.
+
+**Scope.** Only the `V^non`-parts of the `D⊢`-prime-strips: WP-T's `F^{⊢×μ}`-strips do not record
+the `TM^⊢`-objects at `V^arc` (IUT II, Def. 4.9 (v)), so the horizontal arrows induce nothing on the
+`V^arc`-parts. Proved from `restrict0_etalePicture` (which rests on `biCoric_eq_univ`: the
+horizontal arrows induce the full poly-isomorphism of `D⊢_△`, `horizVdash_surjective`) and
+`thm311_i_functorial`. Under the Phase I hypotheses `h` (used for the mono-analyticisation in the
+vertical arrows and for the existence of vertical arrows). -/
+theorem thm311_i (h : Phase1StripHyp D) :
+    Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
+      ∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h (n, 0) (n', 0) ∧
+        ∀ c ∈ biCoric h (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
+          MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n') := by
+  refine ⟨thm311_i_functorial, fun n n' => ⟨restrict0_etalePicture h n n', fun c hc => ?_⟩⟩
+  rw [← restrict0_etalePicture h n n'] at hc
+  obtain ⟨f, hf, rfl⟩ := hc
+  exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
 
 /-! ### Proved pieces of Theorem 3.11 (ii) -/
 
@@ -176,22 +208,6 @@ theorem thm311_ii_a_upperSemi_non (v : Vnon D) (m : ℕ) :
     UpperSemi (LogLink.iotaV v '' Iut.logShell (Kv D v) (pv D v))
       (LogLink.logIterSet (FStrip.ofThetaData D) v m) :=
   LogLink.logIterSet_subset_logShell _ v m
-
-variable (D) in
-/-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
-`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
-`PivCountable` ([SemiAnbd] Prop 3.2) and `PivGalSurj` (tempered Galois theory). -/
-def Phase1StripHyp : Prop :=
-  (∀ v : Vnon D, DeltaCharacteristic D v) ∧
-    ∀ v : Vnon D, v ∈ D.VBad → PivCountable D v ∧ PivGalSurj D v
-
-/-- The quotient `Π_v ↠ G_v` (debt H3) at every `v ∈ V^non`, from `Phase1StripHyp`. -/
-theorem Phase1StripHyp.piToGQuotient (h : Phase1StripHyp D) (v : Vnon D) :
-    PiToGQuotient D v := by
-  by_cases hv : v ∈ D.VBad
-  · obtain ⟨hc, hs⟩ := h.2 v hv
-    exact piToGQuotient_of_pivCountable D v hv hc hs
-  · exact piToGQuotient_of_not_mem_VBad D v hv
 
 /-- **Kummer theory of prime-strips** (IUT I, Corollary 5.3 (ii) over all of `V`; used in IUT III,
 Theorem 3.11 (ii) to relate the Frobenius-like data to the étale-like data): for genuine
