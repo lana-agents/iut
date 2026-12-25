@@ -1310,7 +1310,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   III Prop 3.5 (i), 3.10 (i)). **← From here (ii) and (iii) are stated.** 1.5–2 k.
   **Done in part (2026-12-25, PR #83, branch `wp-k`; files `Iut/Multiradial/Kummer/{Region,Split,Mod}.lean`).**
   All three are built for an arbitrary vertex `A : HT D` (resp. column `H : ℤ → HT D`), so they apply to
-  WP-Λ's `ht D a` once PR #81 lands; the instantiation at the lattice is not in this PR.
+  WP-Λ's `ht D a`; the instantiation at the lattice (PR #81 has merged) is in `Kummer/Lattice.lean`.
   - `kumRegion H n m` (`Kummer/Region.lean`; IUT III Prop 3.5 (i), (ii)(a)): the Kummer isomorphism of
     log-shells is WP-A1's `kummerTaut'` (`𝓘(∘D⊢_v) → \bar{ℚ}_p`, injective onto `ι(𝓘_{K_v})`, Prop 1.2 (viii)).
     `frobRegion H m t v` is the union over `m′ ≥ 0` of the `m′`-th log-iterates (WP-L `logIterSet`) of the units
@@ -1327,15 +1327,20 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     `oxMuGalEquiv_conj`). **By construction:** `kumSplit_gen`, `gaussRun_coric` (the Frobenius-like generator goes
     to the generator whose formal evaluation is WP-RAW's datum (b)). **Not** the splitting monoid
     `Ψ^⊥_{F_LGP}` of Prop 3.5 (ii)(c), not Cor 4.6 (iii) on the full `Ψ_cns`: the HTs carry no Gaussian monoids,
-    the theta class / evaluation sections of the genuine `Π_v` are open (WP-B0b/B0c, WP-B2a).
+    the evaluation sections at the genuine `Π_v` are open (WP-B2a). The theta class `thetaClassV` (PR #73)
+    now exists, conditional on the flagged `ThetaYddCompatV`, and is not used here; missing are the Gaussian
+    monoids on the HTs (WP-H2) and the evaluation sections.
   - `kumMOD A` (`Kummer/Mod.lean`; IUT III Prop 3.10 (i), IUT II Cor 4.8 (ii)): `F_mod^× ≃ M^⊛_mod(A.Dcirc)`,
     the inverse of WP-C2's `kumFmodEquiv`, conditional on `hEl`, `hDGC` (+ `hS` derived, `hj` a condition on
     `D`). Depends on `A` only through `A.Dcirc`; the Frobenius-like side is the model's `F_mod^×`.
     **Proved, unconditional:** `kumModEt_surjective`, `MMODk_vertex` / `frobMOD_eq_modRun` (`M^⊛_MOD` of every
-    vertex equals WP-RAW's datum (c)). **By construction:** `kumModEt_kumMOD`, `kumMOD_loc`; `kumMOD_MOD` follows.
+    vertex equals WP-RAW's datum (c)). **By construction:** `kumModEt_kumMOD`, `kumMOD_loc`; `kumMOD_MOD` follows
+    from `frobMOD_eq_modRun` and `kumMOD_loc`, not from `MMODk_vertex`.
   - **Not done:** tensor products over `|t|` (packets), `I^ℚ`, volumes (Prop 3.9), `V^arc` (Prop 3.5 (ii)(b)),
     `Ψ^⊥` at `V^bad` (Prop 3.5 (ii)(c)), per-label copies of `M^⊛_MOD`, Frobenioids `F^⊛_mod`, `F⊩`-strips;
-    the statement `thm311_ii` in `Main.lean` (needs WP-Λ's `ht` and the instantiation). No new named debt.
+    the statement `thm311_ii`, which is **not stated**: `Kummer/Lattice.lean` has only the partial lemmas
+    `thm311_ii_a_upperSemi`, `_a_kummer`, `_b_equivariant`, `_b_gen`, `_c_MOD`, which are not Thm 3.11 (ii).
+    No new named debt.
 - **WP-ii** (after K) *Proof of (ii)*: (a) from `logIterSet_subset_logShell` generalised to packets
   (Prop 3.5 (ii)(a), (b)) and Prop 3.9 volumes; (b) Prop 3.5 (ii)(c) on genuine splitting monoids; (c)
   Prop 3.10. 1.5–2 k.
@@ -1381,7 +1386,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    induced poly-isomorphisms with the bi-coricity poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` of Thm 1.5 (iii)
    (IUT II Cor 4.10 (iv), 4.11 (i)); still open after WP-Λ (`thm311_i` unchanged): it needs the
    poly-isomorphisms of Thm 1.5 (iii) (vertical part, `D⊢_△`/Kummer identifications), not constructed.
-2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K; **PR #83** gives `kumRegion`, `kumSplit`, `kumMOD` for any vertex/column, scope in §4 WP-K; their instantiation at `ht D a` and the statement `thm311_ii` are in `Kummer/Lattice.lean`). The *types* of `kumRegion` etc. depend on
+2. **(ii):** needs the lattice (WP-Λ) and the Kummer isos (WP-K; **PR #83** gives `kumRegion`, `kumSplit`, `kumMOD` for any vertex/column, scope in §4 WP-K; their instantiation at `ht D a` is in `Kummer/Lattice.lean`, with only the partial lemmas `thm311_ii_a_upperSemi`, `_a_kummer`, `_b_equivariant`, `_b_gen`, `_c_MOD`; the statement `thm311_ii` is not stated). The *types* of `kumRegion` etc. depend on
    WP-RAW's raw-output type. Writing them now would mean inventing an abstract interface (a new shell), so
    the skeleton does not do it.
 3. **(iii):** needs the Θ×μ_LGP-link (WP-T) and the bi-coric `F^{⊢×μ}`-strips of the lattice (WP-Λ).
