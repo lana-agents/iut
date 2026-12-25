@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.Theater.DHT
 import Iut.Multiradial.Theater.LocalPmLabel
+import Iut.Multiradial.PrimeStrip.VdashRes
 
 /-!
 # `D-Θ^±`-bridges and `D-Θ^{±ell}`-Hodge theaters (MR30 Phase I, WP-H2e)
@@ -67,7 +68,7 @@ noncomputable section
 
 namespace Iut.Multiradial.Theater
 
-open CategoryTheory NumberField Iut.HodgeTheater PmTorsor PrimeStrip Iut.Anabelian
+open CategoryTheory NumberField Iut.HodgeTheater PmTorsor PrimeStrip Iut.Anabelian Iut.Frobenioid
 
 /-! ### Signed `+`-full poly-automorphisms (generic) -/
 
@@ -358,7 +359,7 @@ def toPmBridge (A : DPmEllHT D) : DPmBridge D where
   Dsucc := A.Dsucc
   phi := A.phiPm
   isPm := by
-    obtain ⟨f, g, -, h⟩ := A.isHT
+    obtain ⟨f, g, _E, h⟩ := A.isHT
     exact ⟨f, g, fun t v => (h t v).1⟩
 
 /-- **An isomorphism of `D-Θ^{±ell}`-Hodge theaters** (IUT I, Definition 6.4 (iii), by

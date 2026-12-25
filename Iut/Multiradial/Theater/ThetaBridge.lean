@@ -51,9 +51,9 @@ not depend on `sec`.
 * `DThetaBridge.ofThetaData` (model) and `toTheta`'s `isTheta` hold by construction.
 * Not proved: that `toTheta` is well defined up to a unique isomorphism, its functoriality
   (Proposition 6.7 "functorial algorithm"), and the gluing of the `D-Θ`-bridge with the
-  `D-NF`-bridge of a `DHT` (Corollaries 5.6 (iii), 6.12 (ii); the capsule `†D_J` of `DHT` is still independent
-  of `†D_T`). The identification of `†D_≻` with `†D_0` via `†φ^Θ±_0` (Proposition 6.7) is not
-  made: `†D_>` is `†D_≻`.
+  `D-NF`-bridge of a `DHT` (Corollaries 5.6 (iii), 6.12 (ii); the capsule `†D_J` of `DHT` is
+  still independent of `†D_T`). The identification of `†D_≻` with `†D_0` via `†φ^Θ±_0`
+  (Proposition 6.7) is not made: `†D_>` is `†D_≻`.
 -/
 
 noncomputable section
@@ -106,6 +106,8 @@ end Full
 
 /-! ### The model `D-Θ`-bridge -/
 
+attribute [local instance low] Classical.propDecidable
+
 variable (D : InitialThetaData.{0})
 
 /-- The prime `ℓ` of initial Θ-data is an odd prime. -/
@@ -136,8 +138,10 @@ def phiThetaModel (sec : SectionFamily D) (j : JStar D) (v : Vnon D) :
   else PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier
 
 lemma phiThetaModel_good (sec : SectionFamily D) (j : JStar D) {v : Vnon D} (hv : v ∉ D.VBad) :
-    phiThetaModel D sec j v = PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier :=
-  dif_neg hv
+    phiThetaModel D sec j v =
+      PolyMor.full (Dv D v) (Dv D v) (Piv D v).carrier (Piv D v).carrier := by
+  unfold phiThetaModel
+  exact dif_neg hv
 
 /-! ### `D-Θ`-bridges -/
 
@@ -215,8 +219,9 @@ theorem phi_subset_toTheta_good (B : DPmBridge D) (sec : SectionFamily D) (j : J
     {v : Vnon D} (hv : v ∉ D.VBad) : B.phi (B.rep j) v ⊆ (B.toTheta sec).phi j v := by
   rw [toTheta_phi_good B sec j hv]
   obtain ⟨f, g, h⟩ := B.isPm
-  rw [h, ← PolyMor.pull_full (f (B.rep j) v) (g v)]
-  exact PolyMor.pull_mono _ _ (PlusAut.signedPoly_subset_full _ _ 1)
+  rw [h]
+  exact (PolyMor.pull_mono _ _ (PlusAut.signedPoly_subset_full _ _ 1)).trans
+    (PolyMor.pull_full (f (B.rep j) v) (g v)).le
 
 end DPmBridge
 
