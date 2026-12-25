@@ -91,6 +91,22 @@ theorem exists_rep_of_map (φ : H →* G) (hφ : Continuous φ) (f : M →* N) (
   rw [hm h]
   exact (div_mul_cancel _ _).symm
 
+/-- **Pull-back along a restriction**: if `φ_P = φ_Q ∘ (P ⊆ Q)`, the pull-back along `φ_P` is the
+restriction of the pull-back along `φ_Q`. -/
+theorem map_eq_map_inclusion {P Q : Subgroup H} (hPQ : P ≤ Q) (φP : P →* G) (hφP : Continuous φP)
+    (φQ : Q →* G) (hφQ : Continuous φQ) (h : ∀ γ, φP γ = φQ (Subgroup.inclusion hPQ γ))
+    (f : M →* N) (hf : Continuous f) (hcompP : ∀ h m, f (φP h • m) = h • f m)
+    (hcompQ : ∀ h m, f (φQ h • m) = h • f m) (x : ContH1 G M) :
+    ContH1.map φP hφP f hf hcompP x =
+      ContH1.map (Subgroup.inclusion hPQ) (continuous_subtype_val.subtype_mk _) (MonoidHom.id _)
+        continuous_id (fun _ _ => rfl) (ContH1.map φQ hφQ f hf hcompQ x) := by
+  induction x using ContH1.induction_on with
+  | h c =>
+    rw [ContH1.map_mk, ContH1.map_mk, ContH1.map_mk]
+    congr 1
+    ext γ
+    simp only [ContH1.cocyclesMap_apply, MonoidHom.id_apply, h]
+
 end ContH1Rep
 
 /-! ### The pulled-back class on Galois elements -/
@@ -193,5 +209,184 @@ theorem classOfIotaP_galois (j : ℕ) (b : K)
   field_simp
 
 end Galois
+
+end Iut.EtaleTheta.CoordChange
+
+/-! ### The chosen system at the evaluation points -/
+
+namespace Iut.EtaleTheta.CoordChange
+
+attribute [local instance low] Classical.propDecidable
+
+open Anabelian Anabelian.Genuine CurvesJacobian CurvesJacobian.Cusp
+
+section Chosen
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
+  {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+  {i : Kˣ} (hi : i ^ 2 = -1)
+
+local notation "Ωq" => FFClosure (curveE t.tateCurve)
+
+set_option maxHeartbeats 2000000 in
+-- destructuring `thetaSys_points` (concrete Tate-curve levels) is slow to unify
+/-- **WP-B2a's theorem for the chosen theta system** (IUT II Cor. 2.5 (ii), Rem. 2.5.1 (i);
+[EtTh] Prop. 1.4 (ii), (iii)): for every label `a`, level `N = 2(j+1)` and `K`-point `u` of `Ÿ'_N`
+over the evaluation point `s^a·i` (`u^N = s^a·i`), there is a `K`-rational point `x` of the level
+`L j` of the chosen system lying over `u` (residues = values at `u`), base points `V ≤ x.A` over
+`O` exist, and at each of them, for `n ∣ N`, the class `classAt η j n` of the chosen system
+satisfies `ClassAtPoint` with value **`s^{−a²}·Θ̈(i)`**. From `thetaSys_points` exactly as
+`exists_thetaClassTemp_evalPoints` from `exists_thetaClassTemp_points`. -/
+theorem thetaSys_evalPoints (a : ℤ) (j : ℕ) (u : Kˣ) (hu : u ^ (2 * (j + 1)) = evalPoint s i a) :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j)))
+      (hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
+        mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A),
+      (∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
+        algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1)))
+          (offOrbit_of_pow_eq_evalPoint two_ne_zero hs hi hu)
+          (evalTate_psiN_ne_zero h2 h12 (even_two_mul _)
+            (offOrbit_of_pow_eq_evalPoint two_ne_zero hs hi hu)
+            (offOrbit_pow_two_mul_of_pow_eq_evalPoint two_ne_zero hs hi hu)) b)) ∧
+      (∃ V : ValuationSubring Ωq, V ≤ x.A ∧ V.comap (algebraMap K Ωq) = O) ∧
+      ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O), V ≤ x.A →
+      ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+        ClassAtPoint V hV (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO)
+          (thetaSysEta h2 h12 hs O hO) (thetaSysC1 h2 h12 hs O hO V hV) j n
+          ((s : K) ^ (-a ^ 2) * etaleTheta t i) := by
+  have h2' : (2 : K) ≠ 0 := two_ne_zero
+  obtain ⟨-, x, hmem, hres, hV, hcls⟩ := thetaSys_points h2 h12 hs O hO j u
+    (offOrbit_of_pow_eq_evalPoint h2' hs hi hu)
+    (evalTate_psiN_ne_zero h2 h12 (even_two_mul _) (offOrbit_of_pow_eq_evalPoint h2' hs hi hu)
+      (offOrbit_pow_two_mul_of_pow_eq_evalPoint h2' hs hi hu))
+  refine ⟨x, hmem, hres, hV, fun V hV' hVA n _ hn => ?_⟩
+  have h := hcls V hV' hVA n hn
+  rwa [hu, etaleTheta_evalPoint hs hi] at h
+
+end Chosen
+
+section PullEval
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
+  {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+  {i : Kˣ} (hi : i ^ 2 = -1)
+  {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} (hC : C • E = t.tateCurve)
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- **Base points of `Ω(E)` over a place of MR14's `Ω`**: for a valuation subring `W ⊆ K(Ē_q)^alg`
+over `O`, `φ⁻¹(W)` is a base point of `Ω(E)` over `O` with `φ(φ⁻¹(W)) = W`. -/
+lemma exists_valX_eq (W : ValuationSubring (FFClosure (curveE t.tateCurve)))
+    (hW : W.comap (algebraMap K (FFClosure (curveE t.tateCurve))) = O) :
+    ∃ (V : ValuationSubring (Ω E)) (_ : V.comap (algebraMap K (Ω E)) = O),
+      valX hC (V := V) = W := by
+  refine ⟨W.comap (omegaEquiv hC).toRingEquiv.toRingHom, ?_, ?_⟩
+  · rw [← hW]
+    ext c
+    simp only [ValuationSubring.mem_comap]
+    change (omegaEquiv hC) (algebraMap K (Ω E) c) ∈ W ↔ _
+    rw [AlgEquiv.commutes]
+  · ext x
+    change (omegaEquiv hC) ((omegaEquiv hC).symm x) ∈ W ↔ x ∈ W
+    rw [AlgEquiv.apply_symm_apply]
+
+set_option maxHeartbeats 2000000 in
+-- unifying the chosen system's data with the generic variables of `classOfIotaP_galois` is slow
+include hi in
+/-- **The pulled-back theta class at the evaluation points is the Gaussian** (the transport of
+WP-B2a's theorem to `thetaClassPull`, the class used for the genuine `thetaClassV`): for every
+label `a`, level `N = 2(j+1)` and `u ∈ K^×` with `u^N = s^a·i`, there is MR14's `K`-rational point
+`x` of the level `L j` of the chosen system over `u` such that for every base point `V` of `Ω(E)`
+**with `φ(V) ≤ x.A`** (such `V` exist: `exists_valX_eq`), every `P ⊆ Π^tp_X̲` with
+`ι(P) ⊆ Π^tp_Ÿ` and every `n ∣ N`, every representative `c` of `thetaClassPull … P h1 n` is, on
+the Galois elements `galoisToTempered τ ∈ P` (`τ ∈ D_V` with `φ τ φ⁻¹` fixing `L 0`, `L j`), the
+Kummer cocycle `τ ↦ τβ/β` of an `n`-th root `β` of **`s^{−a²}·Θ̈(i)`**, up to a coboundary. -/
+theorem thetaClassPull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j))),
+      (∃ W : ValuationSubring (FFClosure (curveE t.tateCurve)), W ≤ x.A ∧
+        W.comap (algebraMap K (FFClosure (curveE t.tateCurve))) = O) ∧
+      ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O),
+      valX hC (V := V) ≤ x.A →
+      ∀ (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+        (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+      ∀ (c : ContH1.cocycles P (Mu n (Ω E)))
+        (_ : ContH1.mk c = thetaClassPull h2 h12 hs hO hgp hC hV P h1 n),
+      ∃ β ζ : Ω E, β ^ n = algebraMap K (Ω E) ((s : K) ^ (-a ^ 2) * etaleTheta t i) ∧ β ≠ 0 ∧
+        ζ ^ n = 1 ∧ ζ ≠ 0 ∧
+        ∀ (τ : decompositionGroup (galoisData E ℓ M false).R V)
+          (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
+            decompositionGroup (dataX t.tateCurve).R _) : FFClosure (curveE t.tateCurve) ≃ₐ[
+              (dataX t.tateCurve).R] FFClosure (curveE t.tateCurve)) x = x)
+          (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO j, ((conjIota hgp hC τ :
+            decompositionGroup (dataX t.tateCurve).R _) : FFClosure (curveE t.tateCurve) ≃ₐ[
+              (dataX t.tateCurve).R] FFClosure (curveE t.tateCurve)) x = x)
+          (hP : galoisToTempered O _ _ hV τ ∈ P),
+          ((Mu.val (c ⟨_, hP⟩) : (Ω E)ˣ) : Ω E) =
+            (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) β / β *
+              ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) ζ / ζ) := by
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  obtain ⟨x, -, -, hW, hcls⟩ := thetaSys_evalPoints h2 h12 hs hO hi a j u hu
+  refine ⟨x, hW, fun V hV hVx P h1 n _ hn c hc => ?_⟩
+  exact classOfIotaP_galois hgp hC O hV (tateDataX O hO hs h12) (thetaSysEta h2 h12 hs O hO)
+    (thetaSysC1 h2 h12 hs O hO _ _) P h1 n j _ (hcls _ _ hVx n hn)
+    (thetaClassTemp_eq (thetaSysC1 h2 h12 hs O hO _ _) (thetaSys_transitions h2 h12 hs O hO) n j
+      hn) c hc
+
+/-! ### The class on the full preimage `ι⁻¹(Π^tp_Ÿ)` -/
+
+variable {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+
+/-- **`ι⁻¹(Π^tp_Ÿ)`**, the largest subgroup of `Π^tp_X̲` on which MR14's class (chosen system) can
+be pulled back along `ι`. -/
+def piYddPre : Subgroup (TempPi (galoisData E ℓ M false) O V hV) :=
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  (piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
+    (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO)).comap (iota hgp hC O hV)
+
+/-- `ThetaYddCompat` holds for `ι⁻¹(Π^tp_Ÿ)` **by definition**. -/
+lemma thetaYddCompat_piYddPre :
+    ThetaYddCompat h2 h12 hs hO hgp hC hV (piYddPre h2 h12 hs hO hgp hC hV) :=
+  fun _ hγ => hγ
+
+/-- **`ThetaYddCompat P` is the inclusion `P ⊆ ι⁻¹(Π^tp_Ÿ)`** (by definition). -/
+lemma thetaYddCompat_iff_le (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) :
+    ThetaYddCompat h2 h12 hs hO hgp hC hV P ↔ P ≤ piYddPre h2 h12 hs hO hgp hC hV :=
+  Iff.rfl
+
+/-- **The pulled-back theta class on `ι⁻¹(Π^tp_Ÿ)`**: `thetaClassPull` on the full preimage. It
+needs **no** compatibility hypothesis (`thetaYddCompat_piYddPre`). A construction; no property is
+asserted here. -/
+def thetaClassFull (N : ℕ) [NeZero N] :
+    ContH1 (piYddPre h2 h12 hs hO hgp hC hV) (Mu N (Ω E)) :=
+  thetaClassPull h2 h12 hs hO hgp hC hV _ (thetaYddCompat_piYddPre h2 h12 hs hO hgp hC hV) N
+
+set_option maxHeartbeats 1000000 in
+-- unifying the chosen system's data at the two subgroups is slow
+/-- **`thetaClassPull … P h1` is the restriction of `thetaClassFull`** to `P ⊆ ι⁻¹(Π^tp_Ÿ)` (both
+are pull-backs of the same class along `ι`; `ContH1Rep.map_eq_map_inclusion`). So `ThetaYddCompat` is needed
+only to restrict the hypothesis-free class `thetaClassFull` to `P`. -/
+theorem thetaClassPull_eq_res (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (N : ℕ) [NeZero N] :
+    thetaClassPull h2 h12 hs hO hgp hC hV P h1 N =
+      ContH1.map (Subgroup.inclusion (show P ≤ piYddPre h2 h12 hs hO hgp hC hV from h1))
+        (continuous_subtype_val.subtype_mk _) (MonoidHom.id _) continuous_id (fun _ _ => rfl)
+        (thetaClassFull h2 h12 hs hO hgp hC hV N) := by
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  exact ContH1Rep.map_eq_map_inclusion (show P ≤ piYddPre h2 h12 hs hO hgp hC hV from h1) _ _ _ _
+    (fun _ => rfl) _ _ _ _ _
+
+end PullEval
 
 end Iut.EtaleTheta.CoordChange
