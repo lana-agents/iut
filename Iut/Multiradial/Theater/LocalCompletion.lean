@@ -52,7 +52,7 @@ noncomputable section
 
 namespace Iut.Multiradial.Theater
 
-open IntermediateField PrimeStrip
+open IntermediateField PrimeStrip Iut.Frobenioid
 
 variable {p : ℕ} [Fact p.Prime] {L : IntermediateField ℚ_[p] (PadicAlgCl p)}
 
@@ -67,15 +67,8 @@ instance isAlgebraic_qbar : Algebra.IsAlgebraic ℚ (qbar p) :=
 instance isAlgClosure_qbar : IsAlgClosure ℚ (qbar p) :=
   algebraicClosure.isAlgClosure (F := ℚ) (E := PadicAlgCl p)
 
-instance isAlgebraic_qbar : Algebra.IsAlgebraic ℚ (qbar p) :=
-  algebraicClosure.isAlgebraic (F := ℚ) (E := PadicAlgCl p)
-
-instance isAlgClosure_qbar : IsAlgClosure ℚ (qbar p) :=
-  algebraicClosure.isAlgClosure (F := ℚ) (E := PadicAlgCl p)
-
 instance isGalois_qbar : IsGalois ℚ (qbar p) where
   to_isSeparable := Algebra.IsAlgebraic.isSeparable_of_perfectField
-  to_normal := IsAlgClosure.normal ℚ (qbar p)
   to_normal := IsAlgClosure.normal ℚ (qbar p)
 
 variable (L) in
