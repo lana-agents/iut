@@ -216,4 +216,92 @@ theorem exists_extend_iota (h : EtThProp24 E hgp O hV)
 
 end Prop24
 
+/-! ### Constant multiple rigidity of the pulled-back class from [EtTh] Thm. 1.6 -/
+
+section Main
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
+  {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+  {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} (hC : C • E = t.tateCurve)
+  {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+
+/-- **`ι⁻¹(Π^tp_Y) = P_Y` and `ι⁻¹(Π^tp_Ÿ) = P_Ÿ`** for subgroups `P_Y`, `P_Ÿ` of `Π^tp_X̲`
+(`ι = iota`, `Π^tp_Y`, `Π^tp_Ÿ` of MR14's Tate data `tateDataX` and the chosen theta system).
+**Not a published statement; flagged, not proved** (an identification of two constructions of
+the same subgroups, like `ThetaYddCompat`, which is the `→` direction of the second conjunct, see
+`thetaYddCompat_of_thetaYCompat`). For `P_Y = Ker χ`, `P_Ÿ = Ker(χ, ε)` of the genuine `Π_v` it is
+expected true: (a) naturality of tfg's graph character along the cover and along `tempPiXEquiv`
+(not in tfg), and the fact that the `ℤ`-covering `Y → X` factors through `X̲` with `Y → X̲` the
+universal combinatorial covering of `X̲` (the quotient defining `X̲` factors through the graph
+character, [EtTh] Def. 2.5(i)), so `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`; (b) for `Ÿ`, the argument of
+`ThetaYddCompat` (Weil pairing) and `[Π^tp_Y : Π^tp_Ÿ] = 2 = [Π^tp_Y̲ : Π^tp_Ÿ̲]`. Unverified in Lean;
+**possibly false as formalised**. -/
+def ThetaYCompat (PY PYdd : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) : Prop :=
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  (∀ γ, iota hgp hC O hV γ ∈ TateObject.piY (A := (dataX t.tateCurve).A) (tateDataX O hO hs h12)
+      (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) ↔ γ ∈ PY) ∧
+    ∀ γ, iota hgp hC O hV γ ∈
+      piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
+        (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO) ↔ γ ∈ PYdd
+
+/-- `ThetaYCompat` implies `ThetaYddCompat` (its second conjunct, `→`). -/
+theorem thetaYddCompat_of_thetaYCompat {PY PYdd : Subgroup (TempPi (galoisData E ℓ M false) O V hV)}
+    (h : ThetaYCompat h2 h12 hs hO hgp hC hV PY PYdd) : ThetaYddCompat h2 h12 hs hO hgp hC hV PYdd :=
+  fun γ hγ => (h.2 γ).2 hγ
+
+/-- **[EtTh] Cor. 2.19(iii) (class-level form `ThetaAutLift`) for the pulled-back theta class
+`thetaClassPull` on `P_Ÿ ⊆ Π^tp_X̲`, from [EtTh] Thm. 1.6 for `X = E_q ∖ {O}`.** Hypotheses:
+
+* `h16 : EtThThm16 …` — the named (verify) debt [EtTh] Thm. 1.6 (`Env/EtThThm16.lean`) for MR14's
+  class `thetaClassTemp` of the **chosen** theta system (`thetaSysEta`, `thetaSysC1`) at the base
+  point `φ(V)`, mod `N`;
+* `h24 : EtThProp24 …` — the named debt [EtTh] Prop. 2.4 (published) for the cover `X̲ → X`;
+* `hY : ThetaYCompat …` — the flagged identification `ι⁻¹(Π^tp_Y) = P_Y`, `ι⁻¹(Π^tp_Ÿ) = P_Ÿ`
+  (not published); `h1 : ThetaYddCompat …` is needed for the class to exist and follows from
+  `hY` (`thetaYddCompat_of_thetaYCompat`).
+
+The proof is `thetaAutLift_pull` (formal) at `ι`, `gkEquivOf (omegaEquiv hC)` and `muMap`, with
+`augT_iota`, `muEquiv_psiMu`, `mem_contCocycles_iff_transport` (proved here) and
+`exists_extend_iota` (from `h24`), followed by `thetaAutLift_of_cohomologous` and
+`cohomologous_repCocycle_map`, because `thetaClassPull` is by definition `ContH1.map` of
+`thetaClassTemp` along `ι` and `muMap`. The variance between Thm. 1.6 (for `X`, type `(1, 1)`) and
+Cor. 2.19 (for `X̲`) is handled by `h24` and `hY`. -/
+theorem thetaAutLift_thetaClassPull (PY PYdd : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    [PY.Normal] (hle : PYdd ≤ PY) (hY : ThetaYCompat h2 h12 hs hO hgp hC hV PY PYdd)
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV PYdd) (N : ℕ) [NeZero N]
+    (h24 : EtThProp24 E hgp O hV)
+    (h16 : haveI := thetaSysL_fact h2 h12 hs O hO
+      haveI := thetaSysL_etale h2 h12 hs O hO
+      Env.EtThThm16 (thetaSysEta h2 h12 hs O hO)
+        (thetaSysC1 h2 h12 hs O hO (valX hC (V := V))
+          (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)) N) :
+    Env.ThetaAutLift (Env.augT (galoisData E ℓ M false) O V hV) (Env.psiMu N)
+      (Env.contCocycles (Env.psiMu N)) hle
+      (Env.repCocycle (thetaClassPull h2 h12 hs hO hgp hC hV PYdd h1 N)) := by
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  have hρ : ∀ (g : PYdd) (ζ : Mu N (Ω E)),
+      Env.actDD (Env.augT (galoisData E ℓ M false) O V hV) (Env.psiMu N) PYdd g ζ = g • ζ :=
+    fun g ζ => Env.act_augT_psiMu (galoisData E ℓ M false) O V hV N
+      (g : TempPi (galoisData E ℓ M false) O V hV) ζ
+  refine Env.thetaAutLift_of_cohomologous
+    (Env.cohomologous_repCocycle_map (ρ := Env.actDD (Env.augT (galoisData E ℓ M false) O V hV)
+      (Env.psiMu N) PYdd) hρ
+      (iotaP hgp hC O hV (tateDataX O hO hs h12) PYdd h1)
+      (continuous_iotaP hgp hC O hV (tateDataX O hO hs h12) PYdd h1)
+      (muMap hC N).toMonoidHom continuous_of_discreteTopology
+      (fun γ ζ => muMap_iota_smul hgp hC O hV N γ ζ) _) ?_
+  exact Env.thetaAutLift_pull (ι := iota hgp hC O hV)
+    (gG := (gkEquivOf (omegaEquiv hC)).toMulEquiv) (m := muMap hC N)
+    (continuous_iota hgp hC O hV) (augT_iota hgp hC O hV) (muEquiv_psiMu (omegaEquiv hC) N)
+    (mem_contCocycles_iff_transport (gkEquivOf (omegaEquiv hC)) (muMap hC N)
+      (muEquiv_psiMu (omegaEquiv hC) N))
+    hY.1 hY.2 (exists_extend_iota hC h24) h16
+
+end Main
+
 end Iut.EtaleTheta.CoordChange
