@@ -1,8 +1,8 @@
 # MR30 Phase I: status of the formalised IUT III, Theorem 3.11
 
 *2026-12-25, WP-30 (PR #89, branch `wp-30`). Lean: `Iut/Multiradial/Thm311.lean`. This is the state of
-`main` plus the open PRs #84 (WP-RAW2), #85 (WP-Λ2), #86 (WP-iii) and #87 (WP-ii), which this branch
-contains. If one of them changes before it merges, this document has to be updated.*
+`main` (which contains WP-Λ2, #85) plus the open PRs #84 (WP-RAW2), #86 (WP-iii) and #87 (WP-ii), which
+this branch contains. If one of them changes before it merges, this document has to be updated.*
 
 **Summary.** `thm311 (h : Phase1Hyp D)` is a theorem about objects computed from
 `D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of four named, published
