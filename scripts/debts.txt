@@ -31,8 +31,8 @@
 # pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
 # the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
-hDGC	455	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	149	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	463	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	154	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -54,11 +54,11 @@ KummerLift	19	MR21	[AbsTopIII] Prop 3.2 (iv)
 # WP-Λ (PR #81): DeltaCharacteristic 50 -> 53, PivCountable 67 -> 70, pass-through of Cor 5.3 (ii)
 # (FStrip.isoClassToD_bijective) in HTLogLink.toD_bijective, fullLogLink_toD_image, fullLogLink_nonempty
 # (Multiradial/Lattice/LogLinkHT.lean). No new debt.
-DeltaCharacteristic	53	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	55	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-H2f (PR #76): PivCountable 64 -> 67, pass-through of Cor 5.3 (ii) (FStripNon.isoClassToD_bijective) in
 # HT.exists_psiNF_of_toD, HT.psiNF_toD_bijOn (Theater/NFBridgePsi.lean) and its docstring.
-PivCountable	70	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	72	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -118,7 +118,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	27	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	29	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -197,7 +197,7 @@ LocalNFStageConjAt	13	MR9	instance of the debt LocalNFStageConj at K_v, E_K (sam
 # CanLift27ArithNonCM: an UNPROVED, statement-only pi1 hypothesis ([CanLift] Prop 2.7 input for the two non-CM
 # exceptional j), pre-existing since MR8. Needed for the j-condition `hj` of wave 8 track A
 # (`DStarCore.j_notMem_excJ`), hence `hj` for initial Theta-data rests on it. Removed by: pi1 (dependency).
-CanLift27ArithNonCM	4	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj
+CanLift27ArithNonCM	8	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj
 # Wave 8 track B (2026-12-21): LocalNFStageConj reduced to LocalNFConstKummer (PrimeStrip/LocalNFConstKummer.lean,
 # localNFStageConj_of_localNFConstKummer, from the generic Thm19/NFConjAssembly.lean: the Galois equivariance on
 # Qbar and the restriction to the constants, i.e. the global nfConst_galois / kbarRestrict steps, over any torally
@@ -267,7 +267,14 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-Λ2 (PR #85): definition moved Main.lean -> Input.lean (count unchanged); 8 -> 10: the section
 # variable of Lattice/BiCoric.lean (vertVdash, biCoric, restrict0_etalePicture, biCoricLogShell) and
 # the hypothesis of thm311_i (Main.lean), which now includes the last clause of Thm 3.11 (i).
-Phase1StripHyp	10	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+Phase1StripHyp	13	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Main.lean
+# WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC ∧
+# CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
+# hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
+# the definition of the bundle, its projections Phase1Hyp.hEl/.hDGC/.hj/.belyiCuspSpec, the pass-through to
+# thm311_i / thm311_ii_c_MOD, and docstrings. No new consumer of a new theorem. hS is derived from hDGC
+# (Phase1Hyp.belyiCuspSpec) and hj from CanLift27ArithNonCM (Phase1Hyp.hj); neither is assumed.
+Phase1Hyp	20	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities

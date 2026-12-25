@@ -10,9 +10,9 @@ import Iut.Multiradial.Kummer.ThetaLink
 # IUT III, Theorem 3.11 as currently formalised, under the Phase I hypotheses (MR30 WP-30)
 
 This file collects what the library states and proves about IUT III, Theorem 3.11
-(`references/iut3.txt`, l.8946–9230) into one statement `thm311`. The only free variable is
-`D : InitialThetaData.{0}`, and the only hypothesis is `h : Phase1Hyp D`. Nothing here is new
-mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW, WP-Λ2),
+(`references/iut3.txt`, l.8925–9322; proof l.9323) into one statement `thm311`. The only free
+variable is `D : InitialThetaData.{0}`, and the only hypothesis is `h : Phase1Hyp D`. Nothing
+here is new mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW, WP-Λ2),
 `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and `Kummer/ThetaLink.lean`
 (WP-iii). A full account, with every deviation from the paper, is `Plans/Phase1Status.md`.
 
@@ -55,10 +55,12 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   identification of these four classes with the `j`-invariants `excJ`, and the form over an
   arbitrary field of characteristic 0, are not verbatim in [CanLift]: **(verify)**.
 
-No IUT-internal claim and no flagged unpublished debt enters `Phase1Hyp`. In particular
-`Cor53iv`, `TauLift` at `V^bad`, `CuspDivFixed`, `ThetaYddCompatV` and `EtThCor219` are **not**
-used by `thm311`: the constructions that need them (Hodge-theater isomorphisms at `V^bad`, the
-theta class) are not consumed by the statement.
+No IUT-internal claim and no flagged unpublished debt enters `Phase1Hyp` (the flagged debts
+that are not used, e.g. IUT I Cor. 5.3 (iv) at `V^bad` and the compatibility hypothesis of the
+theta class, are listed in `Plans/Phase1Status.md` §3.3). This is because the constructions that
+need them (Hodge-theater isomorphisms at `V^bad`, the theta class, the theta monoids) are not
+consumed by the statement: the short list reflects how little is stated, not that the rest has
+been discharged.
 
 ## Axioms
 
