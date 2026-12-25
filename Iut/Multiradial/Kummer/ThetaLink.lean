@@ -423,7 +423,8 @@ theorem fmod_unit_insulated (A : DCircCat D) (s : Global.MmodKum D A)
     {p : ℕ} [Fact p.Prime] (ι : (HodgeTheater.Fmod D)ˣ →* unitsOneBar p)
     (φ : OxMuBar p ≃* OxMuBar p) :
     (QuotientGroup.mk (ι (Global.kumFmod A s)) : OxMuBar p) = 1 ∧
-      φ (QuotientGroup.mk (ι (Global.kumFmod A s))) = QuotientGroup.mk (ι (Global.kumFmod A s)) := by
+      φ (QuotientGroup.mk (ι (Global.kumFmod A s))) =
+        QuotientGroup.mk (ι (Global.kumFmod A s)) := by
   obtain ⟨n, hn, hxn⟩ := (Global.nonInterference A s).mp hint
   have h1 : (QuotientGroup.mk (ι (Global.kumFmod A s)) : OxMuBar p) = 1 := by
     rw [QuotientGroup.eq_one_iff, CommGroup.mem_torsion, isOfFinOrder_iff_pow_eq_one]
