@@ -6,6 +6,19 @@ LGP-monoids, the log-Kummer correspondence and (Ind3), also at the archimedean p
 3.11 as a statement, including (ii)(b), (c) and (iii)(a)–(d), and Theorem 1.5(v)), on top of
 P15–P19, and the connection of Theorem 3.11 to the wall (`Iut/Wall/`).
 
+
+> **WP-Λ (2026-12-25, PR #81).** `Lattice.lean` (the model `LogThetaLattice`, shell #17, which took
+> the theaters, the vertical and horizontal links and the local lines as data; and `LogLinkHT`) is
+> **deleted**. The genuine log-theta-lattice built from `D` is `Iut.Multiradial.ht`, `vert`, `horiz`
+> (`Iut/Multiradial/Lattice/`), with the log-links of Hodge theaters `HTLogLink` (IUT III Prop 1.3).
+> The model statements below now take model local columns `L : ModelColumns D` (`ModelColumns.lean`,
+> shell #16 data; the former field `loc`); `LatticeKummer D`, `AnabelianKummer D`, `GalKummer D`,
+> `FullKummer D`, `FullGalKummer D` no longer take a lattice (they used it only through its
+> theaters, now the copies `latticeTheaters D`); `LGPLattice` has a field `loc` instead of
+> extending `LogThetaLattice`. Deleted with the shells #12/#13: `Thm311.thetaCompat`,
+> `BiCoricKummer` (shell #24), `Thm15v`, the fields (a), (b), `cd_stable` of `Thm311iii`,
+> `thetaLink_congr_bijective`. Mentions of these names below are historical.
+
 Inputs: the `p`-adic logarithm `PadicLogVolume.padicLog` and the log-shell `Iut.logShell`
 (`Iut/Concrete/LocalConstruct/LocalLogShell.lean`, `LogShell.lean`: `map_padicLog`,
 `RingHom.image_logShell_subset`, `closedBall_subset_logShell`, the tensor log-shells

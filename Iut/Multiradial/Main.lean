@@ -177,7 +177,9 @@ contain is listed in `raw` and `Multiradial/Raw.lean`.
 poly-isomorphisms `Prc(n,∘D⊢_T) ⥲ Prc(n',∘D⊢_T)` and `n,∘R^LGP ⥲ n',∘R^LGP` are "moreover
 compatible with the poly-isomorphisms `n,∘D⊢_0 ⥲ n',∘D⊢_0` induced by the bi-coricity
 poly-isomorphisms of Theorem 1.5 (iii) [cf. also [IUTchII], Corollaries 4.10 (iv); 4.11 (i)]".
-It needs the log-theta-lattice (WP-Λ). -/
+WP-Λ builds the log-theta-lattice, but this clause is still open: it needs the bi-coricity
+poly-isomorphisms of Theorem 1.5 (iii) (the vertical part and the `D⊢_△`/Kummer
+identifications), which are not constructed. -/
 theorem thm311_i : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) :=
   thm311iShape_of_isFunctorial (IsFunctorialAlg.of_section (run D)) _ _
 

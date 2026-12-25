@@ -464,8 +464,8 @@ import Iut.LogLink.Galois
 import Iut.LogLink.GaloisArch
 import Iut.LogLink.Global
 import Iut.LogLink.Kummer
-import Iut.LogLink.Lattice
 import Iut.LogLink.Local
+import Iut.LogLink.ModelColumns
 import Iut.LogLink.Split
 import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
@@ -483,6 +483,9 @@ import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.Input
+import Iut.Multiradial.Lattice.Lattice
+import Iut.Multiradial.Lattice.LogLine
+import Iut.Multiradial.Lattice.LogLinkHT
 import Iut.Multiradial.LogLink.Arc
 import Iut.Multiradial.LogLink.ArcFrob
 import Iut.Multiradial.LogLink.Column
@@ -814,8 +817,6 @@ import Iut.Reconstruction.Uchida.KappaCoric
 import Iut.ThetaLink.Gauss
 import Iut.ThetaLink.GaussEval
 import Iut.ThetaLink.Kummer
-import Iut.ThetaLink.Link
-import Iut.ThetaLink.PrimeStrip
 import Iut.ThetaLink.Wall
 import Iut.Torsion.Count
 import Iut.Torsion.Divisible

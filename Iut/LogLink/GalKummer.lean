@@ -357,16 +357,18 @@ theorem not_galInducedScaling_qScale_zpow {m : ℤ} (hm : m ≠ 0) :
 
 variable {D}
 
+variable (D) in
 /-- **Kummer data arising from the reconstruction** (`F^{⊢×μ}`-data) at every vertex of a
 log-theta-lattice. -/
-structure AnabelianKummer (L : LogThetaLattice D) where
+structure AnabelianKummer where
   /-- The Kummer identification of the container of the vertex `(n, m)`. -/
   kum : ℤ × ℤ → Scaling D
   /-- It is induced by automorphisms of the unit groups. -/
   anab : ∀ a, AnabelianScaling D (kum a)
 
+variable (D) in
 /-- **Kummer data induced by Galois isomorphisms** (`D^⊢`-data) at every vertex. -/
-structure GalKummer (L : LogThetaLattice D) where
+structure GalKummer where
   /-- The Kummer identification of the container of the vertex `(n, m)`. -/
   kum : ℤ × ℤ → Scaling D
   /-- It is induced by topological automorphisms of the local Galois groups. -/
@@ -374,10 +376,10 @@ structure GalKummer (L : LogThetaLattice D) where
 
 namespace AnabelianKummer
 
-variable {L : LogThetaLattice D} (K : AnabelianKummer L)
+variable (K : AnabelianKummer D)
 
 /-- **The unit-inducedness field of `LatticeKummer` is discharged.** -/
-def toLatticeKummer : LatticeKummer L := ⟨K.kum, fun a => (K.anab a).unitInduced⟩
+def toLatticeKummer : LatticeKummer D := ⟨K.kum, fun a => (K.anab a).unitInduced⟩
 
 theorem distortion_eq_zero (a b : ℤ × ℤ) : K.toLatticeKummer.model.distortion a b = 0 :=
   K.toLatticeKummer.distortion_eq_zero a b
@@ -385,35 +387,35 @@ theorem distortion_eq_zero (a b : ℤ × ℤ) : K.toLatticeKummer.model.distorti
 /-- **Step (xi) is the Scholze–Stix inequality**, unconditionally on the Kummer data (Theorem
 3.11 holds in the model, `thm311_model`). -/
 theorem xi_iff_ss : XiPrinciple K.toLatticeKummer ↔ SSIneq D :=
-  LogLink.xi_iff_ss (thm311_model L K.toLatticeKummer)
+  LogLink.xi_iff_ss (thm311_model (ModelColumns.taut D) K.toLatticeKummer)
 
 /-- **No Kummer identification of the lattice is a `q`-power identification.** -/
 theorem kum_ne_qScale_zpow (a : ℤ × ℤ) {m : ℤ} (hm : m ≠ 0) : K.kum a ≠ qScale D ^ m :=
   fun h => not_anabelianScaling_qScale_zpow D hm (h ▸ K.anab a)
 
-variable (L) in
+variable (D) in
 /-- **P20's alien Kummer data arise from the reconstruction**: `x ↦ −x` (by the inversion of the
 units) at the vertices with `n + m` odd, the identity elsewhere. -/
-def alt : AnabelianKummer L :=
-  ⟨(LatticeKummer.alt L).kum, fun a => by
+def alt : AnabelianKummer D :=
+  ⟨(LatticeKummer.alt D).kum, fun a => by
     classical
     change AnabelianScaling D (if Even (a.1 + a.2) then 1 else negScale D)
     split_ifs
     · exact (galInducedScaling_one D).anabelian
     · exact anabelianScaling_negScale D⟩
 
-theorem alt_toLatticeKummer : (alt L).toLatticeKummer = LatticeKummer.alt L := rfl
+theorem alt_toLatticeKummer : (alt D).toLatticeKummer = LatticeKummer.alt D := rfl
 
 end AnabelianKummer
 
 namespace GalKummer
 
-variable {L : LogThetaLattice D} (K : GalKummer L)
+variable (K : GalKummer D)
 
-def toAnabelianKummer : AnabelianKummer L := ⟨K.kum, fun a => (K.gal a).anabelian⟩
+def toAnabelianKummer : AnabelianKummer D := ⟨K.kum, fun a => (K.gal a).anabelian⟩
 
 /-- **The unit-inducedness field of `LatticeKummer` is discharged.** -/
-def toLatticeKummer : LatticeKummer L := K.toAnabelianKummer.toLatticeKummer
+def toLatticeKummer : LatticeKummer D := K.toAnabelianKummer.toLatticeKummer
 
 theorem distortion_eq_zero (a b : ℤ × ℤ) : K.toLatticeKummer.model.distortion a b = 0 :=
   K.toAnabelianKummer.distortion_eq_zero a b
@@ -424,35 +426,35 @@ theorem xi_iff_ss : XiPrinciple K.toLatticeKummer ↔ SSIneq D :=
 theorem kum_ne_qScale_zpow (a : ℤ × ℤ) {m : ℤ} (hm : m ≠ 0) : K.kum a ≠ qScale D ^ m :=
   K.toAnabelianKummer.kum_ne_qScale_zpow a hm
 
-variable (L) in
+variable (D) in
 /-- **The trivial Kummer data are induced by the identity of the Galois groups.** -/
-def trivial : GalKummer L := ⟨fun _ => 1, fun _ => galInducedScaling_one D⟩
+def trivial : GalKummer D := ⟨fun _ => 1, fun _ => galInducedScaling_one D⟩
 
-theorem trivial_toLatticeKummer : (trivial L).toLatticeKummer = LatticeKummer.trivial L := rfl
+theorem trivial_toLatticeKummer : (trivial D).toLatticeKummer = LatticeKummer.trivial D := rfl
 
 end GalKummer
 
 /-- **`classicalABC_of_thm311` with the unit-inducedness field discharged**: Theorem 3.11 and
 Step (xi) for lattices with Kummer data arising from the reconstruction imply `ClassicalABC`. -/
-theorem classicalABC_of_thm311_anabelian (L : ∀ D : InitialThetaData.{0}, LogThetaLattice D)
-    (K : ∀ D, AnabelianKummer (L D)) (h : ∀ D, Thm311 (L D) (K D).toLatticeKummer)
+theorem classicalABC_of_thm311_anabelian (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
+    (K : ∀ D, AnabelianKummer D) (h : ∀ D, Thm311 (L D) (K D).toLatticeKummer)
     (hx : ∀ D, XiPrinciple (K D).toLatticeKummer) : ClassicalABC :=
   classicalABC_of_thm311 L (fun D => (K D).toLatticeKummer) h hx
 
 /-- The same for Kummer data induced by Galois isomorphisms. -/
-theorem classicalABC_of_thm311_gal (L : ∀ D : InitialThetaData.{0}, LogThetaLattice D)
-    (K : ∀ D, GalKummer (L D)) (h : ∀ D, Thm311 (L D) (K D).toLatticeKummer)
+theorem classicalABC_of_thm311_gal (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
+    (K : ∀ D, GalKummer D) (h : ∀ D, Thm311 (L D) (K D).toLatticeKummer)
     (hx : ∀ D, XiPrinciple (K D).toLatticeKummer) : ClassicalABC :=
   classicalABC_of_thm311 L (fun D => (K D).toLatticeKummer) h hx
 
 /-- Since Theorem 3.11 holds in the model, Step (xi) for lattices with Galois-induced Kummer
 data alone implies `ClassicalABC`; by `GalKummer.xi_iff_ss` this hypothesis is `SSIneq`. -/
 theorem classicalABC_of_xi_gal
-    (hx : ∀ D : InitialThetaData.{0}, ∃ (L : LogThetaLattice D) (K : GalKummer L),
-      XiPrinciple K.toLatticeKummer) : ClassicalABC :=
+    (hx : ∀ D : InitialThetaData.{0}, ∃ K : GalKummer D, XiPrinciple K.toLatticeKummer) :
+    ClassicalABC :=
   classicalABC_of_xi fun D => by
-    obtain ⟨L, K, h⟩ := hx D
-    exact ⟨L, K.toLatticeKummer, h⟩
+    obtain ⟨K, h⟩ := hx D
+    exact ⟨K.toLatticeKummer, h⟩
 
 end
 
