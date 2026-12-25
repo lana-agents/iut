@@ -212,6 +212,7 @@ import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.EtaleTheta.Env.ThetaTower
 import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
+import Iut.EtaleTheta.GaloisDataTransport
 import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
@@ -221,11 +222,13 @@ import Iut.EtaleTheta.MulByNInversion
 import Iut.EtaleTheta.MulByNTorsion
 import Iut.EtaleTheta.MulByTwoInertia
 import Iut.EtaleTheta.RigidSystems
+import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
+import Iut.EtaleTheta.TemperedActsBy
 import Iut.EtaleTheta.TemperedBlockIntegral
 import Iut.EtaleTheta.TemperedCoeffNorms
 import Iut.EtaleTheta.TemperedCovering
@@ -238,8 +241,12 @@ import Iut.EtaleTheta.TemperedLevelGalois
 import Iut.EtaleTheta.TemperedLevelTrans
 import Iut.EtaleTheta.TemperedLevelTwo
 import Iut.EtaleTheta.TemperedNGonInput
+import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
+import Iut.EtaleTheta.ThetaClassPull
+import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
+import Iut.EtaleTheta.ThetaClassTransport
 import Iut.EtaleTheta.ThetaCohomology
 import Iut.EtaleTheta.ThetaCuspInertia
 import Iut.EtaleTheta.ThetaCuspIsogeny
@@ -511,6 +518,7 @@ import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcCor53
