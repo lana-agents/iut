@@ -236,6 +236,7 @@ transiently.
 | ~~`Cor53i`~~ **proved** | IUT I Cor 5.3 (i) for the models `F^⊚`, `F^⊛` | introduced in WP-H2b (`Theater/NFBridge.lean`) as the hypothesis of `NFGlobal.Iso.toD_bijective` (`AutRigid`, `AutLift` of `fCircFrob D`, `fStarFrob D`). WP-H2c (PR #58): **proved** (`cor53i_of_cmod`). `AutRigid`: no named hypotheses (`fStarFrob_autRigid`, `fCircFrob_autRigid`). `AutLift`: from the §3.1 inputs `hEl`, `hS`, `hDGC`, `hj` and #19 `CmodSemiAbsConj` (`fCircFrob_autLift`, `fStarFrob_autLift`). No longer a debt |
 | cyclotomic rigidity of the global data (c) (uniqueness of `μ^Θ_Ẑ(π₁(†D^⊚)) ≅ μ_Ẑ(†M^⊛)`) | IUT I Ex 5.1 (v) ("`Q_{>0} ∩ Ẑ^× = {1}`", the paper's for `∞κ`; adapted here to `K^×` with one valuation; for `F^×` the paper cites [AbsTopIII] Thm 1.9 (d)) | **uniqueness proved, generically (WP-C4, PR #68, `Global/CycloRigid.lean`)**: `eq_of_map_kummerQ_mem`, `rigidIso_unique` (any cyclotome `Λ`), `legs_unique`, `compatibleLegs_conj`. Hypotheses: characteristic `0`, `pr : Q → Gal(Ω/K)` with open image, a valuation with a uniformiser; no named input. **WP-C5 (PR #79):** variant with `w(f) ≥ 1` (`eq_of_map_kummerQ_mem_of_pos`: `χ = id`, `w(g) = w(f)`); restriction to an open subgroup (`eq_of_map_resQ_kummerQ`) and Kummer classes of a field `L` (`eq_of_map_kummerQ_ext`, generic; the instance at the fixed field of an open `H` is not done); **Phase I instance** at `Aut(π₁(C̲_K))`, `prStar` (`Global/CycloRigidStar.lean`): the Kummer-compatible legs over `conj σ_a` are exactly `{σ_a·}` (`compatibleLegsStar(_phase1)`, `compatibleLegsAllStar(_phase1)`), and `kumFmodStar_legMap(_phase1)` restates `kumFmodStar_transport` with the derived leg. All relative to the **model** cyclotome and Kummer classes, so this is not coricity in the paper's sense. **Existence** of the isomorphism for the group-theoretic cyclotome is [AbsTopIII] Thm 1.9 (b), (d) (published) and is *not* assumed (no consumer yet; the group-theoretic `μ^Θ_Ẑ(π₁(C̲_K))` is not constructed). Not used by the proof of `Cor53i` in WP-H2c (PR #58, `cor53i_of_cmod`), which proceeds through the models |
 | ~~`DecompEmbExists`~~ **proved** (WP-H2f) | none: a compatibility of the repository's constructions | `Theater/DecompEmb.lean`, `decompEmbExists` (`Theater/FCircLoc.lean`): for every `v ∈ V^non` there is an embedding `ι : F̄ ↪ \bar{ℚ}_{p_v}` with `ι(decompGal(g) y) = piToG(g) ι(y)`. **Proved, no named hypotheses** (`exists_decompEmb`): every map in `decompGal D v` and `piToG D v` is followed on the fields of constants (`genuinePi1BaseChange`: `resGal` along `ιΩ`; `genuinePi1Cover`: inclusion of the `H`'s, transported along the equalities of curves; `piCKToCmod`: the ring isomorphism `ψ` of `PiCKConstCompat`; `piCmodPr`: `constFmodEquiv`; `piToG`: `kbarEquiv`); `ι = kbarEquiv ∘ ιΩ ∘ transport ∘ ψ⁻¹ ∘ constFmodEquiv⁻¹`. No longer a debt |
+| `ψ^NF` (WP-H2f, WP-H2g) | IUT I Ex 5.4 (iv), (v), Def 5.5 (i) (d), Cor 5.6 (ii) | `Theater/NFBridgePsi.lean`, `Theater/NFBridgePsiIso.lean`, at `V^non` only. **Proved, no new debt:** for a suitable `δ` (`E = twistE E' γ`, `χ(γ) = j`), `ψ^NF_j` is the full poly-isomorphism `‡F_j ⥲ F^⊚|δ` (`HT.psiNF_twist_eq_univ`), so it is nonempty. For label `1` this needs no hypotheses; for every `j` it uses the §3.1 inputs of `chi_surjective` (`HT.exists_psiNF_nonempty`). Isomorphisms of `HT`s are compatible with `ψ^NF` (`HT.Iso.psiNF_bijOn`, from `compat_NF`). "Lies over" is an inclusion, so it constrains only `δ`. Not done: equality of the induced poly-morphism with `φ^NF_j`, the claim that other `δ` give the empty set, `V^arc` (blocked by H5) |
 | `PFixedLift`, `TauLift` | IUT I Ex 3.3 (iii), Ex 3.2 (vi)(f) | already *consequences* of `FieldLift…` (`pFixedLift_of_fieldLiftEt`, `tauLift_of_fieldLiftEt`); with #12 assumed they are theorems, **except `TauLift` at `V^bad`** (WP-S deviation): it is NOT a consequence of #12 (IUT I Ex 3.2 (vi)(f) is IUT-internal); it stays an input. **P-TauLiftBad (2026-12-24): reduced exactly to `FieldLiftFixesJ`; proved only when `ι(j(E_v)) ∈ ℚ_p`** (`PrimeStrip/TauLiftBad.lean`). Proved equivalences: (1) the `μ_{2l}`-orbit of `q̲_v` is the set of `G_v`-fixed `x` with `x^{2l} = q_v` (`mem_tauOrbit_bad_iff`); so, given `Π_v ↠ G_v`, `TauLift ↔ TateParamLift` (the lifts can be chosen to fix `q_v`; the direction `→` needs no hypothesis). (2) With `KummerRigid` (the lift is unique: [AbsTopIII] Prop 3.2 (iv), proved from `Π_v ↠ G_v`) and the existence of lifts, `TauLift ↔ TateParamFixed` (every lift fixes `q_v`). (3) With `FieldLift`, `TauLift ↔ FieldLiftFixesQ`: every continuous field automorphism `τ` of `\bar{ℚ}_p` compatible with some `σ ∈ Aut(Π_v)` fixes `ι(q_v)`. (4) `FieldLiftFixesQ ↔ FieldLiftFixesJ` (`τ` fixes `ι(j(E_v))`). This step uses `tateJ_map`, proved here (`j(E_q)` commutes with continuous ring maps), and `TateParameter.tateJ_injective`; it also uses that a compatible `τ` preserves `ι(K_v)`. Phase I forms: `tauLift_bad_iff_fieldLiftFixesQ_phase1` and `tauLift_bad_iff_fieldLiftFixesJ_phase1`, from rows #12, #8 `TempAutExtends`, #7 `PivCountable`, `PivGalSurj`. **Proved case:** `tauLift_bad_of_mem_padic_phase1` proves `TauLift` at such `v` from the same rows when `ι(j(E_v)) ∈ ℚ_p` (continuous `τ` fixes `ℚ_p`); `tauLift_bad_of_j_rat_phase1` is the case `j(E_F) ∈ ℚ`; `resInputs_of_bad_of_mem_padic` gives `ResInputs` without the input `TauLift`. This is a condition on `D` and it fails in general. The statement as formalised is not shown to be false or ill-posed, and it does not depend on the chosen root `q̲_v`. **What remains in general is `FieldLiftFixesJ`.** No §3.1 row as formalised gives it: #12 yields some field automorphism normalising `G_v`, with no information about the curve. Two routes are expected to prove it: (i) the absolute `p`-adic GC for `X̲_v` (Mochizuki, J. Math. Kyoto Univ. 47 (2007), Cor 2.12), with `TempAutExtends`: `σ` is then induced by a `τ`-semilinear automorphism of `X̲_v`, so `τ` fixes `j(E_v)`; (ii) IUT's route via [EtTh] Thm 1.6, Cor 2.8 (rows #13/#14). Neither is formalised for the genuine `Π_v`. Adding (i) as a §3.1 row needs two things: a Lean statement of semilinear automorphisms of `X̲_v` acting on `π₁`, and Christian's sign-off. `TauLift` is not a debt of its own (it is an IUT I claim). `TauLift` stays the hypothesis of `resInputs_of_bad` |
 | `hEvalKummer` | restates IUT II Prop 1.4 (iii)-type data for an abstract `η` | remove when WP-B0 constructs the environment; then prove |
 | `IsThetaRootModel` (weakened def) | IUT I Def 3.1 / [EtTh] Def 2.5 | MR1 left-over; definitional, not a theorem; fix when `Δ^ell_X ≅ E[ℓ]` exists. **PR #39 (open) changes it** (refined to [EtTh] Def 2.5 (i) + Def 2.1 on the curve; the tempered-π₁ form still needs MR13/MR14), so this row must be updated when #39 lands. **Consequence (WP-B0b, 2026-12-23):** with the record model, `Π_v` at `V^bad` is `Π^tp` of the curve of type `(1, ℤ/ℓℤ)`, not of `X̿_v` of type `(1, (ℤ/ℓℤ)^Θ)` (IUT I Def 3.1 (e)); see §4 WP-B0b |
@@ -712,11 +713,49 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   - **Not done.** (b) `V^arc`: IUT I uses
     [AbsTopIII] Cor 2.8, 2.9; the archimedean `D_v` is the fixed `E_{Λ₀}` (caveat H5). (c) Nonemptiness
     of `ψ^NF_j` (needs composition lemmas for `GalMor`; for labels `j ≠ 1`, `E` must be twisted by an
-    element of `Aut(D^⊚)` with `χ = j`). (d) Compatibility of `HT.Iso` with `ψ^NF`. (e) Other
+    element of `Aut(D^⊚)` with `χ = j`) — **done in WP-H2g**. (d) Compatibility of `HT.Iso` with
+    `ψ^NF` — **done in WP-H2g**. (e) Other
     `δ`-valuations (the fibre of `V^{±un} → V_mod`).
 - **WP-H2g** (after WP-H2f) *`ψ^NF` nonempty, `HT.Iso` compatibility, `V^arc`* (IUT I Ex 5.4 (iv),
   (v), Def 5.5 (i) (d), Cor 5.6).
-  - *Status (2026-12-25, branch `wp-h2g`): in progress.*
+  - *Status (2026-12-25, PR #80, branch `wp-h2g`): (1) and (2) done (proved, no new debt); (3) `V^arc`
+    not done (blocked by H5, see below); (4) not done.*
+  - **(1) `ψ^NF_j` nonempty** (`Theater/NFBridgePsiIso.lean`). `HT.liesOverNF_twist`: for `(f, E')`
+    from `HT.isNF` and `γ ∈ N(π₁(C̲_K))` with `χ(γ) = j`, put `E = twistE E' γ = E' ⋙ (conj γ)⁻¹_*`.
+    Then **every** class `‡D_j|_{V^non} ≅ D(F^⊚|δ)|_{V^non}` lies over `‡φ^NF_j`. Proof: the
+    transported `φ_v` is the composite `α ∘ φ_v ∘ id ∘ γ` (`α ∈ Aut(D_v)`, `id ∈ Aut_ϵ`, `χ(γ) = j`),
+    an element of the model `φ^NF_⋇` at `j`. This uses the composition lemmas `isComp_mk_of_eq`
+    and `mk_mem_full_comp` (generic). Hence `HT.psiNF_twist_eq_univ`: `ψ^NF_j(E)` = all classes
+    (the *full* poly-isomorphism of IUT I Ex 5.4 (iv)). `HT.psiNF_twist_nonempty` (every constituent
+    is isomorphic to `C_v`). `HT.exists_psiNF_eq_univ_one`: for label `1`, with no named
+    hypotheses, for **every** `HT`. `HT.exists_psiNF_nonempty`: for every `j` and every `HT`,
+    from the inputs `hEl`, `hS`, `hDGC`, `hj` of `chi_surjective`. `HT.ofThetaData_psiNF_eq_univ`:
+    the model. **Honest reading:** `LiesOverNF` (an inclusion) constrains only `E`, so
+    `ψ^NF_j(E)` is empty or everything. The uniqueness of WP-H2f (`psiNF_toD_injective`) is about
+    classes inside this full poly-isomorphism. That the other `E` give the empty set is not
+    proved.
+  - **(2) `HT.Iso` and `ψ^NF`.** `HT.liesOverNF_iso`, `HT.Iso.mem_psiNF_iff`, `HT.Iso.psiNF_bijOn`:
+    for `x : A.Iso h B` and a representative `e` of `x.nf.Fcirc.toD`, pre-composition with
+    `x.FJ j` maps `B.psiNF ι j E` bijectively onto `A.psiNF ι j (e ⋙ E)`. Proved from
+    `x.compat_NF` (generic `PolyMor.pullCls_trans`, `PolyMor.pullCls_subset_iff`). So the
+    `ψ^NF`-compatibility of Def 5.5 (i) follows from the `D`-compatibility (as in Cor 5.6), and
+    `HT.Iso` needs no `ψ^NF`-field.
+  - **(3) `V^arc`: not done; blocked by H5.** IUT I Ex 5.4 (iv) (iut1.txt l.9077–9082) builds
+    `F^⊚|_v` at archimedean `v` "by applying the functorial algorithm for reconstructing the
+    corresponding Aut-holomorphic orbispace at v given in [AbsTopIII], Corollaries 2.8, 2.9". An
+    archimedean `F`-constituent (`FArcComp`) must be isomorphic to `fArcModel = (C_v, E_{Λ₀}, κ_v)`.
+    Its `D`-part is the fixed torus `E_{Λ₀}` (caveat H5), not `E_v(ℂ)`. A localisation of `F^⊚`
+    along a complex embedding of `F̄` produces data attached to `E_v(ℂ)`. It can be compared with
+    an `FArcComp` only through an isomorphism `E_v(ℂ) ≅ E_{Λ₀}` of Aut-holomorphic spaces, which
+    exists only if `j(E_v) = 1728`. Putting the tautological archimedean constituent in its place
+    would be a stand-in. So `V^arc` needs H5 resolved first (the period lattice of `E_v`, MR10
+    side). It does not need a new §3.1 input.
+  - **(4) "lies over" as equality: not done.** Ex 5.4 (iv) says a poly-morphism `‡F → †F^⊚` "may
+    be thought of as 'lying over' an induced poly-morphism `‡D → †D^⊚`". It "is fixed by […]
+    post-composition with automorphisms `∈ Aut_ϵ(†F^⊚)`" (l.9115–9119). So the induced
+    poly-morphism of the full poly-isomorphism is the `Aut(D_v)`-orbit of `φ_v`, saturated by
+    `Aut_ϵ(D^⊚)`. Proving that this saturation equals `φ^NF_j` (and not only lies in it) needs
+    `act_j ∘ Aut_ϵ ⊆ Aut_ϵ ∘ act_j` and a description of the induced poly-morphism. Not formalised.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
