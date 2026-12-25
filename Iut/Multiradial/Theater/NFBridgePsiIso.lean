@@ -73,7 +73,8 @@ noncomputable section
 
 namespace Iut.Multiradial.Theater
 
-open CategoryTheory NumberField Iut.Frobenioid PrimeStrip Iut.HodgeTheater
+open CategoryTheory NumberField Iut.HodgeTheater Iut.Frobenioid PrimeStrip Iut.Anabelian
+  Iut.Reconstruction Iut.Reconstruction.Thm19 Belyi.Anabelian
 
 /-! ### Generic lemmas on presentations of morphisms -/
 
@@ -149,6 +150,10 @@ lemma PolyMor.pullCls_subset_iff (a : CatIsom C₁' C₁) (b : CatIsom C₂' C�
 end PullClsLaws
 
 variable {D : InitialThetaData.{0}}
+
+/-- The prime `ℓ` of initial Θ-data is an odd prime. -/
+local instance oddPrimeEllPsi : HodgeTheater.OddPrime D.ℓ :=
+  ⟨D.prime.ℓ_prime, by have := D.prime.five_le; change 2 < D.prime.ℓ; omega⟩
 
 /-! ### `ψ^NF_j` for the twisted identification -/
 
@@ -292,6 +297,7 @@ theorem liesOverNF_iso {A B : HT D} (x : A.Iso h B) (ι : ∀ v : Vnon D, LocEmb
         (fun v => ((FStrip.isoClassToD (x.FJ j)).1 v).trans (b v)) ↔
       B.LiesOverNF ι j E b := by
   refine forall_congr' fun v => ?_
+  dsimp only
   rw [x.compat_NF j v, ← he, ← CatIsom.trans_mk, PolyMor.pullCls_trans,
     PolyMor.pullCls_subset_iff]
 
