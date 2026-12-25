@@ -134,7 +134,8 @@ namespace Iut.Multiradial
 
 open CategoryTheory NumberField Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.Theater
   Iut.Multiradial.PrimeStrip Iut.Multiradial.LogShell Iut.LocalConstruct Iut.HodgeTheater
-open scoped TensorProduct
+  PadicLogVolume PadicField
+open scoped TensorProduct Valued
 
 namespace Kummer
 
@@ -191,7 +192,7 @@ theorem factorMk_mem_factorShells {p : Nat.Primes} (v : Vp D p) {x : Kv D v.1}
 def frobLattice (H : ℤ → HT D) (m : ℤ) (j : ℕ) (p : Nat.Primes) :
     AddSubgroup (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :=
   AddSubgroup.closure {z | ∃ r ∈ padicIntSet p, ∃ x : Fin (j + 1) → ∀ v : Vp D p, Kv D v.1,
-    (∀ t v, x t v ∈ frobK H m ((t : ℕ) : ZMod D.ℓ) v.1) ∧
+    (∀ (t : Fin (j + 1)) (v : Vp D p), x t v ∈ frobK H m ((t : ℕ) : ZMod D.ℓ) v.1) ∧
       z = r • PiTensorProduct.tprod ℚ_[p] fun t v => factorMk p (placeOf v.1) (x t v)}
 
 /-- **The Frobenius-like tensor packet lies in the integral structure `⊗_t ⊕_v 𝓘_v` of the model
@@ -302,7 +303,7 @@ intersected with the elements integral at every `v ∈ V`, is the set of local i
 of unity of `F_mod`. Proved, from WP-C2's `MMODk_eq` and `LogLink.nonInterference` (a nonzero
 element of a number field integral at every place is a root of unity, [Lang] p. 144). -/
 theorem modRun_inter_integral (P : Input D) :
-    Raw.modRun D P ∩ integralAll D =
+    (Raw.modRun D P : Set (Raw.ModAmbient D)) ∩ integralAll D =
       {y | ∃ x : (Fmod D)ˣ, (∃ n : ℕ, 0 < n ∧ (x : Fmod D) ^ n = 1) ∧
         y = Global.locMod D (x : Fmod D)} := by
   change Global.MMODk (DCircCat.ofThetaData D) ∩ _ = _
@@ -391,7 +392,7 @@ theorem thm311_ii_b_log (a : ℤ × ℤ) (t : ZMod D.ℓ) (v : Vnon D)
 /-- **Theorem 3.11 (ii)(c) / Proposition 3.10 (ii), non-interference**, for the datum (c) of the
 raw output at `Prc(n,∘D⊢_T)` (`Kummer.modRun_inter_integral`). -/
 theorem thm311_ii_c_nonInterference (n : ℤ) :
-    Raw.modRun D (coricProc D n) ∩ Kummer.integralAll D =
+    (Raw.modRun D (coricProc D n) : Set (Raw.ModAmbient D)) ∩ Kummer.integralAll D =
       {y | ∃ x : (Fmod D)ˣ, (∃ k : ℕ, 0 < k ∧ (x : Fmod D) ^ k = 1) ∧
         y = Global.locMod D (x : Fmod D)} :=
   Kummer.modRun_inter_integral (coricProc D n)
