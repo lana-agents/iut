@@ -368,7 +368,10 @@ prime `p` (IUT III, Proposition 3.2 (ii); `LogShell.packetIntegral`). -/
 def integralRun (P : Input D) : (integralF D).obj P := fun j p => packetIntegral P j p
 
 /-- **The integral structures are natural** (`TensorPacket.map_image_packetIntegral`: the lattice
-`⊗_t ⊕_v 𝓘_v` is stable under `∏ Aut(G_v)` and under relabelling; a proved statement). -/
+`⊗_t ⊕_v 𝓘_v` is stable under relabelling, `reindex_mem_modelLattice`; independence of the
+identifications holds by construction, `packetIntegral` being the union over all of them, as for
+`modPosRun`; `Aut(G_v)`-stability is what makes each reading exactly the lattice,
+`reading_packetIntegral`). -/
 theorem integralF_map_run {P Q : Input D} (f : P ⟶ Q) :
     (integralF D).map f (integralRun D P) = integralRun D Q := by
   funext j p
