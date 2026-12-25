@@ -32,7 +32,9 @@ non-Gaussian (respectively, Gaussian)."
   identifications). Data-free. WP-L's tautological vertical line `logIter P`, `logIterLink`
   (`log(F_n) = F_{n+1}`, identity links) is a vertical line of `F`-prime-strips, not of Hodge
   theaters; the vertices here are copies of one theater, so the arrows are the full log-links
-  between copies, as in Definition 1.4.
+  between copies, as in Definition 1.4. Its `HT`-level analogue is `HT.logIter`, `HT.logIterLink`
+  (`Lattice/LogLine.lean`): `HT.logLinkCan A : HTLogLink A (HT.log A)` exists with no hypotheses,
+  whereas the nonemptiness of `vert D a` (between copies of one theater) uses IUT I, Cor. 5.3 (ii).
 * **`horiz D a`**: the horizontal arrow `n,mHT → n+1,mHT`, the `Θ^{×μ}_gau`-link of WP-T,
   `thetaLink D 1` (`Multiradial/ThetaLink/Link.lean`), the full poly-isomorphism from the Θ-pilot
   data `thetaPilotData D 1` to the `q`-pilot data `qPilotData D`. **Dependency:** WP-T's pilot

@@ -32,9 +32,9 @@ that hold, in the models built in `Iut/Wall`, `Iut/HodgeTheater`, `Iut/ThetaLink
 * **(9-1) on the BPS layer** (`Wall D A`, `Iut/Wall/EtaAlg.lean`), for an η-algorithm `A`.
 * **(9-1) as an equation of numbers** (`Exists91 D`): there is an (Ind3)-choice `S` with
   `log-vol(LGP·S) = −|log q|` (the identified-copies output law).
-* **(xi)** the (xi)-principle `XiPrinciple K` for a log-theta-lattice with Kummer data
-  (IUT III, proof of Corollary 3.12, Step (xi); `Iut/LogLink/Thm311.lean`), also for
-  LGP-Gaussian lattices (`Iut/LogLink/Thm311LGP.lean`).
+* **(xi)** the (xi)-principle `XiPrinciple K` for unit-induced Kummer data on the lattice model
+  (IUT III, proof of Corollary 3.12, Step (xi); `Iut/LogLink/Thm311.lean`), also through the
+  LGP-Gaussian model (`Iut/LogLink/Thm311LGP.lean`).
 * **(M3)** the multi-container walls `Wall3`, `WallOn` (`Iut/Wall/MultiContainer.lean`) of the
   identified-copies model and of the model over Hodge theaters.
 * **(Var)** the **Corollary 3.12 variant** `Corollary312Variant (concreteVariantData D)`, i.e. the
@@ -47,8 +47,8 @@ that hold, in the models built in `Iut/Wall`, `Iut/HodgeTheater`, `Iut/ThetaLink
 ## Results
 
 * **`wallEquiv`**: (SS) ⇔ (9-1) on Hodge theaters ⇔ (9-1) on the BPS layer for `theaterAlg` ⇔
-  (9-1) for the identified-copies algorithm ⇔ the numerical (9-1) `Exists91` ⇔ (xi) for every
-  log-theta-lattice with Kummer data ⇔ (xi) for every LGP-Gaussian lattice ⇔ `Wall3` of the
+  (9-1) for the identified-copies algorithm ⇔ the numerical (9-1) `Exists91` ⇔ (xi) for all
+  unit-induced Kummer data (`xi_iff_ss_model`; also `xi_iff_ss_lgp_model`) ⇔ `Wall3` of the
   identified-copies model and of the model over any family of Hodge theaters.
 * **`wall_iff_ss_of_thetaShift`**: for *every* η-algorithm whose outputs obey the
   identified-copies law (`ThetaShift`: `log-vol(LGP·S) = −s·|log q| + log-vol(S)`), (9-1) is (SS);
@@ -139,12 +139,12 @@ theorem wall_iff_ss_of_thetaShift (A : EtaAlg D) (hS : A.ThetaShift) : Wall D A 
     ((MultiContainer.ofAlg A).wallOn_iff_ss_of_volCompat hS (MultiContainer.ofAlg_volCompat A)
       ⟨h, h, trivial⟩)
 
-/-- **(xi) is (SS)** for all model columns and unit-induced Kummer data. -/
-theorem xi_iff_ss_model (L : ModelColumns D) (K : LatticeKummer D) :
-    XiPrinciple K ↔ SSIneq D :=
-  xi_iff_ss (thm311_model L K)
+/-- **(xi) is (SS)** for all unit-induced Kummer data (through `thm311_model` at any model
+columns, e.g. the tautological ones). -/
+theorem xi_iff_ss_model (K : LatticeKummer D) : XiPrinciple K ↔ SSIneq D :=
+  xi_iff_ss (thm311_model (ModelColumns.taut D) K)
 
-/-- **(xi) is (SS)** for all LGP-Gaussian model data. -/
+/-- **(xi) is (SS)** through `Thm311LGP`, for all LGP-Gaussian model data `L`. -/
 theorem xi_iff_ss_lgp_model (L : LGPLattice D) (K : LatticeKummer D) :
     XiPrinciple K ↔ SSIneq D :=
   xi_iff_ss_lgp (thm311LGP_model L K)
@@ -159,12 +159,11 @@ theorem wallEquiv :
     (∀ (σ : Type) [Nonempty σ] (H : σ → ThetaPmEllNFHT D),
       (SSIneq D ↔ Lana91 D H) ∧ (SSIneq D ↔ Wall D (theaterAlg D H)) ∧
       (SSIneq D ↔ (theaterModel D H).Wall3)) ∧
-    (∀ (L : ModelColumns D) (K : LatticeKummer D), SSIneq D ↔ XiPrinciple K) ∧
-    (∀ (L : LGPLattice D) (K : LatticeKummer D), SSIneq D ↔ XiPrinciple K) :=
+    (∀ K : LatticeKummer D, SSIneq D ↔ XiPrinciple K) :=
   ⟨exists91_iff_ss.symm, (wall_idAlg_iff D).symm, fun σ _ => (wall3_idModel_iff D σ).symm,
     fun _ _ H => ⟨(lana91_iff_ss H).symm, (wall_theaterAlg_iff_ss H).symm,
       (wall3_theaterModel_iff D H).symm⟩,
-    fun L K => (xi_iff_ss_model L K).symm, fun L K => (xi_iff_ss_lgp_model L K).symm⟩
+    fun K => (xi_iff_ss_model K).symm⟩
 
 /-! ### (SS) and the Corollary 3.12 variant -/
 

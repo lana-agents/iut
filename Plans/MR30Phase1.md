@@ -1134,6 +1134,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       vertices**, so `horiz` does not depend on `a`; normalisation `C = 1` is a choice. WP-L's
       `logIter`/`logIterLink` is a vertical line of `F`-prime-strips, not of Hodge theaters; it is not used
       as `vert` (the vertices are copies of one HT, so the arrows are the full log-links between copies).
+      Its HT-level analogue is `Lattice/LogLine.lean`: `HT.log A` (the `F`-prime-strips replaced by their
+      `logLink`, bridges kept since `logLink_toD` is `rfl`; hull classes followed by a chosen class
+      `†F_v ≅ log(†F_v)`), `HT.logLinkCan A : HTLogLink A (HT.log A)` over the identity (no hypotheses),
+      `HT.logIter`, `logIter_FJ` (WP-L's `logIter` of the strips, by construction), `logIter_toDHT`.
     - **Proved.** `HTLogLink.toD_bijective` (Prop 1.3 (i) "uniquely determines", (ii) "coincides"), from
       IUT I Cor 5.3 (ii) for genuine `F`-prime-strips with its Phase I inputs; `fullLogLink_toD_image`,
       `fullLogLink_nonempty`; Thm 1.5 (i): `vert_toD_bijective`, `vertCoric` (the vertical arrows induce

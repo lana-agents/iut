@@ -46,7 +46,8 @@ computes the `q`-pilot of the target (up to the indeterminacies). In the model t
 explicit hypothesis and never assumed.
 
 * **`variant_of_thm311`**: `Thm311 L K` and `XiPrinciple K` imply the Corollary 3.12 variant;
-* **`wall_of_thm311`**: they give the input of `Iut/Wall`: `Wall D (theaterAlg D (latticeTheaters D))`;
+* **`wall_of_thm311`**: they give the input of `Iut/Wall`:
+  `Wall D (theaterAlg D (latticeTheaters D))`;
 * **`classicalABC_of_thm311`**: for families over all initial Θ-data, Theorem 3.11 (as
   `Thm311`) and Step (xi) (as `XiPrinciple`) imply `ClassicalABC`, through
   `Wall.classicalABC_of_wall`;
@@ -235,7 +236,8 @@ Kummer data over all initial Θ-data, Theorem 3.11 (`Thm311`) and Step (xi)
 theorem classicalABC_of_thm311 (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
     (K : ∀ D, LatticeKummer D) (h : ∀ D, Thm311 (L D) (K D)) (hx : ∀ D, XiPrinciple (K D)) :
     ClassicalABC :=
-  classicalABC_of_wall (fun D => theaterAlg D (latticeTheaters D)) fun D => wall_of_thm311 (h D) (hx D)
+  classicalABC_of_wall (fun D => theaterAlg D (latticeTheaters D)) fun D =>
+    wall_of_thm311 (h D) (hx D)
 
 /-- Since Theorem 3.11 holds in the model, Step (xi) alone (for some Kummer data over every
 initial Θ-data) implies the ABC conjecture. -/

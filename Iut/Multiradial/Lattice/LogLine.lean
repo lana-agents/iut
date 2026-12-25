@@ -82,11 +82,12 @@ theorem log_toDHT (A : HT D) : (log A).toDHT = A.toDHT := rfl
 of the associated `D`-data, and its log-links are the identity classes of the `log(†F_□)`. No
 hypotheses. -/
 def logLinkCan (A : HT D) : HTLogLink A (log A) where
-  Ξ := (FStrip.isoClassToD (FStrip.Iso.cls (FStrip.Iso.refl (logLink A.theta.F))),
-    (DHT.Iso.refl A.toDHT).toClass)
-  F := FStrip.Iso.cls (FStrip.Iso.refl _)
-  FT t := FStrip.Iso.cls (FStrip.Iso.refl (logLink (A.FT t)))
-  FJ j := FStrip.Iso.cls (FStrip.Iso.refl (logLink (A.FJ j)))
+  Ξ := ((FStrip.isoClassToD (P := logLink A.theta.F) (Q := logLink A.theta.F)
+      (FStrip.Iso.cls (FStrip.Iso.refl _)) : A.theta.toD.IsoClass (log A).theta.toD),
+    ((DHT.Iso.refl A.toDHT).toClass : DHT.IsoClass A.toDHT (log A).toDHT))
+  F := FStrip.Iso.cls (P := logLink A.theta.F) (Q := logLink A.theta.F) (FStrip.Iso.refl _)
+  FT t := FStrip.Iso.cls (P := logLink (A.FT t)) (Q := logLink (A.FT t)) (FStrip.Iso.refl _)
+  FJ j := FStrip.Iso.cls (P := logLink (A.FJ j)) (Q := logLink (A.FJ j)) (FStrip.Iso.refl _)
   over_F := rfl
   over_FT _ := rfl
   over_FJ _ := rfl
