@@ -43,8 +43,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
-    are not constructed (WP-B0b, WP-B2a; the theta class `thetaClassV` of WP-B0c exists,
-    conditional on a flagged compatibility hypothesis, and is not used here), and are not used;
+    are not constructed (WP-B0b, WP-B2a; the theta class WP-B0c, PR #73, is not merged), and
+    are not used;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
@@ -72,9 +72,15 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   * the Kummer theory between the Frobenius-like `F`-prime-strips and the étale-like
     `D`-prime-strips (IUT I, Corollary 5.3 (ii) over all of `V`), conditional on the named
     hypothesis `Phase1StripHyp` (`kummer_isoClassToD_bijective`).
+* **Theorem 3.11 (iii), in part** (WP-iii, `Kummer/ThetaLink.lean`, downstream of this file):
+  (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips (`kumConj_image`; both sides are full
+  poly-isomorphisms), the `F^{⊢×μ}`-level of Theorem 1.5 (iii) (`fmuInduced_not_full`,
+  `fmuInduced_subset_kumConj`), and the `F_mod`-insulation used in (d) (`fmod_unit_insulated`).
+  (b), (c) and (d) except the `F_mod`-insulation are not stated:
+  they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer
-  isomorphisms, MR27) and Theorem 3.11 (iii) (it needs the Θ×μ_LGP-links, MR25, MR29). Their
-  intended Lean form is in `Plans/MR30Phase1.md` §1. The parts of (ii) that are proved for the
+  isomorphisms, MR27) and Theorem 3.11 (iii) (b), (c). Their intended Lean form is in
+  `Plans/MR30Phase1.md` §1. The parts of (ii) that are proved for the
   lattice built from `D` (WP-K, WP-ii) are downstream of this file, in `Kummer/Lattice.lean` and
   `Kummer/Thm311ii.lean`. They cover: (a) tensor packets inside the integral structures, (Ind3)
   `⊆` at `V^non`, and log-volumes (Prop. 3.9 (ii)); (b) only the log-links on torsion units; (c)
