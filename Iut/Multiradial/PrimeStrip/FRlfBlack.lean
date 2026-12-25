@@ -35,8 +35,9 @@ data.
   `V^arc`, `ρ_v` of `F^⊩_mod` followed by `t ↦ e^{-t} ∈ (0, 1]`.
 
 Not formalised: the pilot object itself (an object of `∗C^⊩` of negative degree, [FrdI],
-Theorem 6.4), and the passage `F^⊩ ↦ F^{⊩▶×μ}`; the wall's value-group BPSs
-(`ThetaLink/PrimeStrip.lean` `RlfMuStrip`) are not yet replaced by these strips (MR25).
+Theorem 6.4), and the passage `F^⊩ ↦ F^{⊩▶×μ}`. (The model strips `RlfMuStrip` of the wall track,
+`ThetaLink/PrimeStrip.lean`, were deleted in WP-Λ; the wall's value-group BPSs remain in
+`Iut/Wall`.)
 -/
 
 noncomputable section

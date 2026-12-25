@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.LogLink.Thm311LGP
+import Iut.Multiradial.ThetaLink.Link
 import Iut.Wall.Checks
 import Iut.Concrete.Literal
 
@@ -21,17 +22,19 @@ that hold, in the models built in `Iut/Wall`, `Iut/HodgeTheater`, `Iut/ThetaLink
   (`Iut/Wall/MultiContainer.lean`), with IUT's container volume, the log-volume of the
   holomorphic hull of the log-shell container (`Iut/WallEquiv/VcI.md`); the no-hull wall
   `SSIneqNoHull D` (`≤ log-vol(VC(I))`) implies it (`ssIneq_of_noHull`).
-* **(9-1) literal, on Hodge theaters** (`Lana91 H`): for every P19 Θ-link
-  `ThetaLinkIso D (H h₁) (H h₂)` between P18 Hodge theaters `H h₁`, `H h₂`, there are a choice
+* **(9-1) literal, on Hodge theaters** (`Lana91 H`): for every element of the Θ-link
+  between P18 Hodge theaters `H h₁`, `H h₂` (WP-T's `Θ^{×μ}_gau`-link `thetaLink D 1`, the full
+  poly-isomorphism of the pilot strips built from `D`, which does not depend on the theaters;
+  until WP-Λ: P19's model link `ThetaLinkIso` of the deleted shell #13), there are a choice
   `ι` and an (Ind3)-choice `S` with **`η^anab_{ι,S} = η_q`** as pointed linear maps
   `R_val → R_ss ≅ ℝ` ([LANA], §9.2, pp. 45–46: "there exists some suitable `S` such that
   `η_q = η^anab_S`"), for the η-algorithm `theaterAlg D H` whose sides are the theaters.
 * **(9-1) on the BPS layer** (`Wall D A`, `Iut/Wall/EtaAlg.lean`), for an η-algorithm `A`.
 * **(9-1) as an equation of numbers** (`Exists91 D`): there is an (Ind3)-choice `S` with
   `log-vol(LGP·S) = −|log q|` (the identified-copies output law).
-* **(xi)** the (xi)-principle `XiPrinciple K` for a log-theta-lattice with Kummer data
-  (IUT III, proof of Corollary 3.12, Step (xi); `Iut/LogLink/Thm311.lean`), also for
-  LGP-Gaussian lattices (`Iut/LogLink/Thm311LGP.lean`).
+* **(xi)** the (xi)-principle `XiPrinciple K` for unit-induced Kummer data on the lattice model
+  (IUT III, proof of Corollary 3.12, Step (xi); `Iut/LogLink/Thm311.lean`), also through the
+  LGP-Gaussian model (`Iut/LogLink/Thm311LGP.lean`).
 * **(M3)** the multi-container walls `Wall3`, `WallOn` (`Iut/Wall/MultiContainer.lean`) of the
   identified-copies model and of the model over Hodge theaters.
 * **(Var)** the **Corollary 3.12 variant** `Corollary312Variant (concreteVariantData D)`, i.e. the
@@ -44,8 +47,8 @@ that hold, in the models built in `Iut/Wall`, `Iut/HodgeTheater`, `Iut/ThetaLink
 ## Results
 
 * **`wallEquiv`**: (SS) ⇔ (9-1) on Hodge theaters ⇔ (9-1) on the BPS layer for `theaterAlg` ⇔
-  (9-1) for the identified-copies algorithm ⇔ the numerical (9-1) `Exists91` ⇔ (xi) for every
-  log-theta-lattice with Kummer data ⇔ (xi) for every LGP-Gaussian lattice ⇔ `Wall3` of the
+  (9-1) for the identified-copies algorithm ⇔ the numerical (9-1) `Exists91` ⇔ (xi) for all
+  unit-induced Kummer data (`xi_iff_ss_model`; also `xi_iff_ss_lgp_model`) ⇔ `Wall3` of the
   identified-copies model and of the model over any family of Hodge theaters.
 * **`wall_iff_ss_of_thetaShift`**: for *every* η-algorithm whose outputs obey the
   identified-copies law (`ThetaShift`: `log-vol(LGP·S) = −s·|log q| + log-vol(S)`), (9-1) is (SS);
@@ -75,10 +78,11 @@ variable (D : InitialThetaData.{0})
 /-! ### (9-1) with Hodge theaters and Θ-links -/
 
 /-- **The LANA report's (9-1), literally, on the Hodge theaters `H`** ([LANA], §9.2): for every
-Θ-link between two of the theaters (P19's `ThetaLinkIso`), there is an `S` (with a choice `ι`
-of Step 1) such that `η_q = η^anab_S` as pointed linear maps `R_val → R_ss ≅ ℝ`. -/
+element of the Θ-link between two of the theaters (WP-T's `thetaLink D 1`, built from `D`, the
+same set for every pair of theaters), there is an `S` (with a choice `ι` of Step 1) such that
+`η_q = η^anab_S` as pointed linear maps `R_val → R_ss ≅ ℝ`. -/
 def Lana91 {σ : Type} [Nonempty σ] (H : σ → ThetaPmEllNFHT D) : Prop :=
-  ∀ (h₁ h₂ : σ) (_lk : ThetaLinkIso D (H h₁) (H h₂)),
+  ∀ (h₁ h₂ : σ), ∀ _lk ∈ Multiradial.ThetaLink.thetaLink D 1,
     ∃ (ι : (theaterAlg D H).Choice ((theaterAlg D H).qBPS h₂) h₁) (S : Ind3 D),
       (theaterAlg D H).etaAnab ι S = etaQ D
 
@@ -90,15 +94,16 @@ def Exists91 : Prop :=
 variable {D}
 
 /-- **(9-1) on Hodge theaters is (9-1) on the BPS layer** for the η-algorithm over the theaters:
-the Θ-links exist (`nonempty_thetaLink`), so the quantifiers over them are vacuous on both
-sides ([LANA], Remark 8.2.1). -/
+the Θ-link is nonempty (WP-T's `thetaLink_nonempty`), so the quantifiers over its elements are
+vacuous on both sides ([LANA], Remark 8.2.1). -/
 theorem lana91_iff_wall {σ : Type} [Nonempty σ] (H : σ → ThetaPmEllNFHT D) :
     Lana91 D H ↔ Wall D (theaterAlg D H) := by
   rw [wall_iff_forall]
   constructor
   · intro h h₁ h₂
-    exact h h₁ h₂ (ThetaLink.nonempty_thetaLink (H h₁) (H h₂)).some
-  · intro h h₁ h₂ _
+    obtain ⟨lk, hlk⟩ := Multiradial.ThetaLink.thetaLink_nonempty D 1
+    exact h h₁ h₂ lk hlk
+  · intro h h₁ h₂ _ _
     exact h h₁ h₂
 
 /-- **(9-1) on the BPS layer, for the η-algorithm over Hodge theaters, is (SS).** -/
@@ -134,13 +139,13 @@ theorem wall_iff_ss_of_thetaShift (A : EtaAlg D) (hS : A.ThetaShift) : Wall D A 
     ((MultiContainer.ofAlg A).wallOn_iff_ss_of_volCompat hS (MultiContainer.ofAlg_volCompat A)
       ⟨h, h, trivial⟩)
 
-/-- **(xi) is (SS)** for every log-theta-lattice with unit-induced Kummer data. -/
-theorem xi_iff_ss_model (L : LogThetaLattice D) (K : LatticeKummer L) :
-    XiPrinciple K ↔ SSIneq D :=
-  xi_iff_ss (thm311_model L K)
+/-- **(xi) is (SS)** for all unit-induced Kummer data (through `thm311_model` at any model
+columns, e.g. the tautological ones). -/
+theorem xi_iff_ss_model (K : LatticeKummer D) : XiPrinciple K ↔ SSIneq D :=
+  xi_iff_ss (thm311_model (ModelColumns.taut D) K)
 
-/-- **(xi) is (SS)** for every LGP-Gaussian log-theta-lattice. -/
-theorem xi_iff_ss_lgp_model (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice) :
+/-- **(xi) is (SS)** through `Thm311LGP`, for all LGP-Gaussian model data `L`. -/
+theorem xi_iff_ss_lgp_model (L : LGPLattice D) (K : LatticeKummer D) :
     XiPrinciple K ↔ SSIneq D :=
   xi_iff_ss_lgp (thm311LGP_model L K)
 
@@ -154,12 +159,11 @@ theorem wallEquiv :
     (∀ (σ : Type) [Nonempty σ] (H : σ → ThetaPmEllNFHT D),
       (SSIneq D ↔ Lana91 D H) ∧ (SSIneq D ↔ Wall D (theaterAlg D H)) ∧
       (SSIneq D ↔ (theaterModel D H).Wall3)) ∧
-    (∀ (L : LogThetaLattice D) (K : LatticeKummer L), SSIneq D ↔ XiPrinciple K) ∧
-    (∀ (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice), SSIneq D ↔ XiPrinciple K) :=
+    (∀ K : LatticeKummer D, SSIneq D ↔ XiPrinciple K) :=
   ⟨exists91_iff_ss.symm, (wall_idAlg_iff D).symm, fun σ _ => (wall3_idModel_iff D σ).symm,
     fun _ _ H => ⟨(lana91_iff_ss H).symm, (wall_theaterAlg_iff_ss H).symm,
       (wall3_theaterModel_iff D H).symm⟩,
-    fun L K => (xi_iff_ss_model L K).symm, fun L K => (xi_iff_ss_lgp_model L K).symm⟩
+    fun K => (xi_iff_ss_model K).symm⟩
 
 /-! ### (SS) and the Corollary 3.12 variant -/
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.ThetaLink.Link
+import Iut.HodgeTheater.Wall
 import Iut.Wall.MultiConstraints
 
 /-!
@@ -16,21 +16,27 @@ identified-copies log-volumes, the wall along a relation `L` of Hodge theaters i
 the transport `κ_{h₂} ∘ κ_{h₁}⁻¹` between the containers of the two theaters. The open point was
 what the transport *along a Θ-link* is.
 
-Here the sides are the Hodge theaters of a **Frobenius-picture** `n ↦ ⁿHT` with actual Θ-links
-`ⁿHT → ⁿ⁺¹HT` (`Link.lean`), and the Kummer identification of each theater's log-shell
-container with the coric one is required to be **log-shell compatible**:
+Here the sides are the Hodge theaters of a chain `n ↦ ⁿHT` (copies of the theater built from `D`,
+`HodgeTheater.chain`), linked by Θ-links `ⁿHT → ⁿ⁺¹HT`, and the Kummer identification of each
+theater's log-shell container with the coric one is required to be **log-shell compatible**:
 `κ_n(VC(I)) = VC(I)` (`LogShellCompat`). The justification is the structure of the Θ-link: the
-only data it transports are the unit portions (`ThetaLinkIso.unitEquiv`: a Θ-link *is* an
-isomorphism of the `F^{⊢×μ}`-prime-strips), the log-shells are constructed from the unit
-portions (IUT III, Proposition 1.2(vi), (vii), Definition 1.1), and the comparison of volumes on
-the two sides goes through the coricity of the units (IUT II, Remark 4.10.3(i); IUT III,
-Proposition 3.9(ii)). The value-group portion, which the Θ-link rescales by `1/s`
-(`ThetaLinkIso.val_apply`), does not act on the containers.
+only data it transports are the unit portions (for the genuine `Θ^{×μ}_gau`-link of WP-T,
+`Multiradial/ThetaLink/Link.lean`, `unitIso_surjective`: the unit portions of its elements are all
+automorphisms of the `F^{⊢×μ}`-constituents at `V^non`), the log-shells are constructed from the
+unit portions (IUT III, Proposition 1.2(vi), (vii), Definition 1.1), and the comparison of volumes
+on the two sides goes through the coricity of the units (IUT II, Remark 4.10.3(i); IUT III,
+Proposition 3.9(ii)). The value-group portion, which the Θ-link rescales (WP-T, `map_thetaPilot`:
+`C·Θ-pilot = q-pilot`), does not act on the containers.
+
+(Until WP-Λ a `LinkedChain` carried a Frobenius-picture of the model Θ-links `ThetaLinkIso` of the
+deleted shells `ThetaLink/PrimeStrip.lean`, `ThetaLink/Link.lean`; those links were not used by any
+result below except the restatement of their pilot degrees in `answer`, which is dropped. The
+genuine links are WP-T's and the lattice's, `Iut.Multiradial.horiz`.)
 
 ## Results (the answer to the work package question (5))
 
-For every `LinkedChain D` (a Frobenius-picture of theaters with log-shell compatible Kummer
-identifications):
+For every `LinkedChain D` (log-shell compatible Kummer identifications of the theaters of the
+chain):
 
 * `kummerVolCompat`, `volCompat`: the Kummer identifications preserve log-volume (C11, IUT III,
   Proposition 3.9(ii)) — `shift_eq_zero_of_logShellCompat`;
@@ -38,9 +44,8 @@ identifications):
   two theaters) is `0`**;
 * **`wallOn_thetaRow_iff`: the wall along the Θ-links is the Scholze–Stix inequality**
   `SSIneq D`, and so is the wall for all pairs (`wall3_iff`);
-* `answer`: the value-group portion of each Θ-link rescales the pilot degree by `s`
-  (`s·|log q| ↦ |log q|`), the unit portion is identified, the distortion is `0`, and the wall
-  along the Θ-links is `SSIneq D`.
+* `answer`: the distortion along `n → n + 1` is `0`, and the wall along the Θ-links is
+  `SSIneq D`.
 
 The examples: the chain built from `D` with identity Kummer identifications (`ofData`) is P18's
 `HodgeTheater.chainModel` (`toModel_ofData`, `rfl`); the chain with alternating identifications
@@ -192,12 +197,10 @@ theorem act_hull_vcI {w : Scaling D} (hw : LogShellCompat D w) :
 
 /-! ### Θ-linked chains of Hodge theaters -/
 
-/-- **A Θ-linked chain of Hodge theaters with log-shell compatible Kummer identifications**: a
-Frobenius-picture (theaters `n ↦ ⁿHT`, Θ-links `ⁿHT → ⁿ⁺¹HT`) and, for each theater, the Kummer
-identification of its log-shell container with the coric one. -/
+/-- **Log-shell compatible Kummer identifications along the chain of Hodge theaters**
+`n ↦ ⁿHT` (`HodgeTheater.chain`, copies of the theater built from `D`): for each theater, the
+Kummer identification of its log-shell container with the coric one. -/
 structure LinkedChain where
-  /-- The Frobenius-picture. -/
-  pic : FrobeniusPicture D
   /-- The Kummer identifications. -/
   kum : ℤ → Scaling D
   /-- They are log-shell compatible (see the module docstring). -/
@@ -209,12 +212,7 @@ variable {D} (C : LinkedChain D)
 
 /-- **The multi-container model of the chain**: P18's η-algorithm over the theaters
 (`HodgeTheater.theaterAlg`), with the chain's Kummer identifications. -/
-def toModel : MultiContainer D := ⟨theaterAlg D C.pic.H, C.kum⟩
-
-/-- The BPS-level Θ-link of the wall along the Θ-link `n → n + 1` of the chain. -/
-def wallLink (n : ℤ) :
-    BPS.Iso ((theaterAlg D C.pic.H).thetaBPS n) ((theaterAlg D C.pic.H).qBPS (n + 1)) :=
-  ThetaLinkIso.toWallLink C.pic.H (C.pic.link n)
+def toModel : MultiContainer D := ⟨theaterAlg D (chain D), C.kum⟩
 
 /-- **(C11) holds**: every Kummer identification preserves log-volume. -/
 theorem kummerVolCompat : C.toModel.KummerVolCompat := fun n =>
@@ -230,29 +228,19 @@ theorem distortion_eq_zero (m n : ℤ) : C.toModel.distortion m n = 0 :=
 
 /-- **The wall along the Θ-links of the chain is the Scholze–Stix inequality.** -/
 theorem wallOn_thetaRow_iff : C.toModel.WallOn thetaRow ↔ SSIneq D :=
-  C.toModel.wallOn_iff_ss_of_volCompat (theaterAlg_thetaShift D C.pic.H) C.volCompat
+  C.toModel.wallOn_iff_ss_of_volCompat (theaterAlg_thetaShift D (chain D)) C.volCompat
     ⟨(0 : ℤ), (1 : ℤ), (zero_add 1).symm⟩
 
 /-- The wall for all pairs is the Scholze–Stix inequality as well. -/
 theorem wall3_iff : C.toModel.Wall3 ↔ SSIneq D :=
-  C.toModel.wallOn_iff_ss_of_volCompat (theaterAlg_thetaShift D C.pic.H) C.volCompat
+  C.toModel.wallOn_iff_ss_of_volCompat (theaterAlg_thetaShift D (chain D)) C.volCompat
     ⟨(0 : ℤ), (0 : ℤ), trivial⟩
 
-/-- **The answer to (5)**: along the Θ-link `n → n + 1`, the value-group portion sends the pilot
-of degree `s·|log q|` to the pilot `|log q|` (rescaling by `s`), the unit portion is an
-isomorphism of the `F^{⊢×μ}`-prime-strips (and every such isomorphism occurs), the transport of
-containers has distortion `0`, and the wall along the Θ-links is the Scholze–Stix inequality. -/
+/-- **The answer to (5)**: the transport of containers along `n → n + 1` has distortion `0`, and
+the wall along the Θ-links is the Scholze–Stix inequality. -/
 theorem answer (n : ℤ) :
-    (degTheta D.bpsDegrees D.wallS_ne_zero (gauStrip D (C.pic.H n)).pilot =
-        D.wallS * D.qPilot.absLogQ ∧
-      ThetaLinkIso.qCoord ((C.pic.link n).val.toLinearEquiv (gauStrip D (C.pic.H n)).pilot) =
-        D.qPilot.absLogQ) ∧
-    Function.Surjective
-      (ThetaLinkIso.dLink : ThetaLinkIso D (C.pic.H n) (C.pic.H (n + 1)) → _) ∧
-    C.toModel.distortion n (n + 1) = 0 ∧
-    (C.toModel.WallOn thetaRow ↔ SSIneq D) :=
-  ⟨ThetaLinkIso.pilot_degrees (C.pic.link n), ThetaLinkIso.dLink_surjective,
-    C.distortion_eq_zero n (n + 1), C.wallOn_thetaRow_iff⟩
+    C.toModel.distortion n (n + 1) = 0 ∧ (C.toModel.WallOn thetaRow ↔ SSIneq D) :=
+  ⟨C.distortion_eq_zero n (n + 1), C.wallOn_thetaRow_iff⟩
 
 end LinkedChain
 
@@ -260,7 +248,7 @@ end LinkedChain
 
 /-- **The chain built from `D`** with the identity Kummer identifications. -/
 def LinkedChain.ofData : LinkedChain D :=
-  ⟨FrobeniusPicture.ofData D, fun _ => 1, fun _ => logShellCompat_one D⟩
+  ⟨fun _ => 1, fun _ => logShellCompat_one D⟩
 
 /-- Its model is P18's `HodgeTheater.chainModel`. -/
 theorem LinkedChain.toModel_ofData : (LinkedChain.ofData D).toModel = HodgeTheater.chainModel D :=
@@ -269,7 +257,7 @@ theorem LinkedChain.toModel_ofData : (LinkedChain.ofData D).toModel = HodgeTheat
 open scoped Classical in
 /-- **The chain with alternating Kummer identifications** `1`, `x ↦ −x` (at the bad primes). -/
 def LinkedChain.negChain : LinkedChain D :=
-  ⟨FrobeniusPicture.ofData D, fun n => if Even n then 1 else negScale D, fun n => by
+  ⟨fun n => if Even n then 1 else negScale D, fun n => by
     split_ifs
     · exact logShellCompat_one D
     · exact logShellCompat_negScale D⟩
