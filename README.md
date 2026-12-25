@@ -916,14 +916,11 @@ decisions and simplifications. Not imported by the comparator challenge.
   monoid of the theta values `q_v^{j²}` and the `q`-pilot monoid at a bad place, the Θ-link on
   monoids (`gaussLink`, the identity at the label `1` only), value profiles (`isValueProfile_iff`,
   `gauss_pow_eq`), degrees (`avgDeg_gaussGen`: factor `s`).
-* `PrimeStrip.lean`, `Link.lean`: `RlfMuStrip` (unit portion `F^{⊢×μ}` + realified value-group
-  line); `ThetaLinkIso H₁ H₂`, the full poly-isomorphism `†F^{⊩▶×μ}_gau ≅ ‡F^{⊩▶×μ}_Δ`:
-  nonempty, `unitEquiv` (its indeterminacy is exactly the unit portion), value part unique and
-  rescaling degrees by `1/s` (`val_apply`), compatible with isomorphisms of theaters (`congr`);
-  the pilot objects of `C^⊩` are related only by the scaling `1/s` (`scaling_iff`).
+* `PrimeStrip.lean`, `Link.lean` (`RlfMuStrip`, `ThetaLinkIso`, shells #12/#13): **deleted in
+  WP-Λ**, superseded by `Iut/Multiradial/ThetaLink/` (WP-T: pilot strips from `D`, `thetaLink`).
 * `Kummer.lean`: the unit portion is Kummer compatible; the value-group portion is Kummer
   compatible at a label `j` iff `ζ·q^{j²−1}` is an `n`-th power (`kummer_gauss_compat_iff`).
-* `Wall.lean`: Θ-linked chains with log-shell compatible Kummer identifications
+* `Wall.lean`: chains of theaters with log-shell compatible Kummer identifications
   (`LinkedChain`): distortion `0` along every Θ-link and wall along the Θ-links `↔ SSIneq D`
   (`LinkedChain.answer`); the drifting M3 rows are not of this form.
 
@@ -941,8 +938,9 @@ log-shell compatibility and the formal chain "Theorem 3.11 + Step (xi) ⇒ ABC";
 * `Column.lean`: vertical lines (`LogColumn`), upper semi-compatibility (`upperSemiCompat`),
   translation invariance, non-commutation of log-link and Gaussian Θ-link
   (`log_theta_not_commute`).
-* `Lattice.lean`: log-links of Hodge theaters (`LogLinkHT`), the lattice (`LogThetaLattice`),
-  vertical/horizontal/bi-coricity.
+* `ModelColumns.lean`: model local vertical lines at the finite places (`ModelColumns D`). The
+  model lattice `LogThetaLattice` (`Lattice.lean`, shell #17) was deleted in WP-Λ; the genuine
+  log-theta-lattice is `Iut/Multiradial/Lattice/` (`ht`, `vert`, `horiz`, IUT III Thm 1.5 (i)).
 * `Kummer.lean`: `logShellCompat_of_unitInduced` (P19's hypothesis derived from unit-induced
   tensor Kummer data), `unitInducedScaling_negScale`, `LatticeKummer`, zero distortion.
 * `Thm311.lean`: `Thm311` (holds in the model, `thm311_model`), `XiPrinciple` (Step (xi), a

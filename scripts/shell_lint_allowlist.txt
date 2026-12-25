@@ -206,6 +206,10 @@ Iut.Multiradial.Theater.HT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.HT.Iso.compat_NF	def
 Iut.Multiradial.Theater.HT.isEll	def
 Iut.Multiradial.Theater.HT.isNF	def
+# WP-Λ (PR #81): the defining condition "lies over Ξ" of a log-link of Hodge theaters (IUT III Prop 1.3 (i)).
+Iut.Multiradial.Theater.HTLogLink.over_F	def
+Iut.Multiradial.Theater.HTLogLink.over_FJ	def
+Iut.Multiradial.Theater.HTLogLink.over_FT	def
 Iut.Reconstruction.Thm19.GStage.fin	def
 Iut.Reconstruction.Thm19.GStage.hτ₀	def
 Iut.Reconstruction.Thm19.GStage.htV	def
@@ -301,15 +305,9 @@ Iut.LogLink.LocalLogLink.cont	shell
 Iut.LogLink.LocalLogLink.cont_symm	shell
 Iut.LogLink.LogColumn.kum_cont	shell
 Iut.LogLink.LogColumn.kum_cont_symm	shell
-Iut.LogLink.Thm15v.cocycle	statement
-Iut.LogLink.Thm15v.frobScale	statement
-Iut.LogLink.Thm15v.horizScale	statement
-Iut.LogLink.Thm15v.rpos	statement
-Iut.LogLink.Thm15v.unique	statement
 Iut.LogLink.Thm311.ind12	statement
 Iut.LogLink.Thm311.logShell	statement
 Iut.LogLink.Thm311.multiradial	statement
-Iut.LogLink.Thm311.thetaCompat	statement
 Iut.LogLink.Thm311.upperSemi	statement
 Iut.LogLink.Thm311.volCompat	statement
 Iut.LogLink.Thm311LGP.arcSurj	statement
@@ -320,13 +318,8 @@ Iut.LogLink.Thm311LGP.modKernel	statement
 Iut.LogLink.Thm311LGP.splitCompat	statement
 Iut.LogLink.Thm311LGP.splitCoric	statement
 Iut.LogLink.Thm311LGP.splitDeg	statement
-Iut.LogLink.Thm311iii.a_biCoric	statement
-Iut.LogLink.Thm311iii.a_full	statement
-Iut.LogLink.Thm311iii.a_kummer	statement
-Iut.LogLink.Thm311iii.b_env	statement
 Iut.LogLink.Thm311iii.c_cyc	statement
 Iut.LogLink.Thm311iii.cd_labels	statement
-Iut.LogLink.Thm311iii.cd_stable	statement
 Iut.LogLink.Thm311iii.d_fmod	statement
 Iut.LogVolumeData.componentVol_archBall	baseline
 Iut.LogVolumeData.componentVol_integral_nonarch	baseline

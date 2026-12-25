@@ -48,7 +48,8 @@ non-Gaussian (respectively, Gaussian)."
   **full** poly-isomorphism of the associated `D`-data (`†D_>` and the
   `D-Θ^{±ell}NF`-Hodge theaters), and an element of `vert D a` is determined by the isomorphism it
   induces. **Proved** from `HTLogLink.toD_bijective`, i.e. from IUT I, Corollary 5.3 (ii) for
-  genuine `F`-prime-strips, under `Phase1StripHyp` (Phase I named hypotheses, `Main.lean`).
+  genuine `F`-prime-strips, under the Phase I named hypotheses of `Main.lean` (the conjunction
+  used for Corollary 5.3 (ii) there).
   `vert_nonempty`: likewise. `ht_toDHT`: all vertices have the same associated
   `D-Θ^{±ell}NF`-Hodge theater on the nose, **by construction** (the vertices are copies).
 * **(ii) horizontal coricity**: `horizCoric`: the unit portions of the elements of a horizontal
@@ -65,7 +66,7 @@ non-Gaussian (respectively, Gaussian)."
   of the vertex, the mono-analyticisation (IUT I, Def. 4.1 (iv); `DStrip.toVdash`, WP-H2c) of the
   `D`-prime-strip `†D_>` of its Θ-Hodge theater (the paper uses `n,mD⊢_△`, which it identifies
   with this one, IUT III Thm. 1.5 (iii), "natural identification isomorphism"; the identification
-  is not formalised). `logShell h a` is WP-A1's `𝓘(n,mD⊢_△) = ∏_{v ∈ V^non} 𝓘(D⊢_v)`
+  is not formalised). `vertexLogShell h a` is WP-A1's `𝓘(n,mD⊢_△) = ∏_{v ∈ V^non} 𝓘(D⊢_v)`
   (`logShellFunctor`). `logShellEquiv`, `logShellEquiv_comp`: **every** isomorphism of these
   `D⊢`-prime-strips, between any two vertices, induces a bijection of the log-shells, compatibly
   with composition. This is **functoriality of WP-A1's functor**, not the paper's statement for
@@ -115,25 +116,31 @@ def horiz (_a : ℤ × ℤ) : Set ((thetaPilotData D 1).SIso (qPilotData D)) := 
 
 /-! ### Theorem 1.5 (i): vertical coricity -/
 
+section Phase1
+
+variable (h : Phase1StripHyp D)
+
 /-- **All vertices have the same associated `D-Θ^{±ell}NF`-Hodge theater**, on the nose. True by
 construction (`rfl`): the vertices are copies of `HT.ofThetaData D`. -/
 theorem ht_toDHT (a b : ℤ × ℤ) : (ht D a).toDHT = (ht D b).toDHT := rfl
 
 variable {D}
 
+include h in
 /-- **IUT III, Theorem 1.5 (i), vertical coricity, with uniqueness** (Prop. 1.3 (i), (ii)): an
 element of the vertical arrow `n,mHT →log n,m+1HT` is determined by the isomorphism of the
 associated `D`-data that it induces, and every such isomorphism is induced. From IUT I,
 Corollary 5.3 (ii) for genuine `F`-prime-strips (`HTLogLink.toD_bijective`), under the Phase I
-hypotheses `Phase1StripHyp`. -/
-theorem vert_toD_bijective (h : Phase1StripHyp D) (a : ℤ × ℤ) :
+hypotheses `h` (the conjunction of `Main.lean`). -/
+theorem vert_toD_bijective (a : ℤ × ℤ) :
     Function.Bijective (HTLogLink.toD : HTLogLink (ht D a) (ht D (a.1, a.2 + 1)) → _) :=
   HTLogLink.toD_bijective h.1 h.piToGQuotient fun v hv => (h.2 v hv).1
 
+include h in
 /-- **IUT III, Theorem 1.5 (i), vertical coricity**: the vertical arrows induce the full
 poly-isomorphism between the associated `D-Θ^{±ell}NF`-Hodge theaters (and between the
-associated `D`-prime-strips `†D_>`). Under `Phase1StripHyp`. -/
-theorem vertCoric (h : Phase1StripHyp D) (a : ℤ × ℤ) :
+associated `D`-prime-strips `†D_>`). Under `h`. -/
+theorem vertCoric (a : ℤ × ℤ) :
     HTLogLink.toD '' vert D a = Set.univ ∧
       (fun L => (HTLogLink.toD L).2) '' vert D a = Set.univ := by
   have h1 : HTLogLink.toD '' vert D a = Set.univ :=
@@ -143,8 +150,9 @@ theorem vertCoric (h : Phase1StripHyp D) (a : ℤ × ℤ) :
   obtain ⟨L, hL, hLΞ⟩ := h1.symm ▸ Set.mem_univ (d.1, Ξ)
   exact ⟨L, hL, congrArg Prod.snd hLΞ⟩
 
-/-- **The vertical arrows are nonempty** (under `Phase1StripHyp`). -/
-theorem vert_nonempty (h : Phase1StripHyp D) (a : ℤ × ℤ) : (vert D a).Nonempty :=
+include h in
+/-- **The vertical arrows are nonempty** (under `h`). -/
+theorem vert_nonempty (a : ℤ × ℤ) : (vert D a).Nonempty :=
   fullLogLink_nonempty h.1 h.piToGQuotient (fun v hv => (h.2 v hv).1) _ _
 
 /-! ### Theorem 1.5 (ii): horizontal coricity -/
@@ -166,37 +174,39 @@ theorem horiz_nonempty (a : ℤ × ℤ) : (horiz D a).Nonempty :=
 
 /-- **The `D⊢`-prime-strip of the vertex `a`**: the mono-analyticisation (IUT I, Def. 4.1 (iv))
 of the `D`-prime-strip `†D_>` of the Θ-Hodge theater of `ht D a`, with the inputs at `V^non` from
-`Phase1StripHyp`. -/
-def dVdash (h : Phase1StripHyp D) (a : ℤ × ℤ) : DVdashStrip D :=
+`h`. -/
+def dVdash (a : ℤ × ℤ) : DVdashStrip D :=
   DStrip.toVdash D (ht D a).theta.toD (fun v => ⟨h.1 v, fun hv => (h.2 v hv).1⟩)
     h.piToGQuotient
 
 /-- **The mono-analytic log-shell of the vertex `a`** (IUT III, Thm. 1.5 (iv), `I_{n,mD⊢_△}`, with
 `†D⊢_>` in place of `n,mD⊢_△`): `∏_{v ∈ V^non} 𝓘(D⊢_v)` of WP-A1. -/
-def logShell (h : Phase1StripHyp D) (a : ℤ × ℤ) : Type :=
+def vertexLogShell (a : ℤ × ℤ) : Type :=
   (LogShell.logShellFunctor D).obj (dVdash h a)
 
 /-- Any two vertices have isomorphic `D⊢`-prime-strips (all `D⊢`-prime-strips are isomorphic). -/
-theorem nonempty_dVdash_hom (h : Phase1StripHyp D) (a b : ℤ × ℤ) :
+theorem nonempty_dVdash_hom (a b : ℤ × ℤ) :
     Nonempty (dVdash h a ⟶ dVdash h b) :=
   let f := Classical.choice (DVdashStrip.nonempty_iso (dVdash h a) (dVdash h b))
   ⟨show dVdash h a ⟶ dVdash h b from ((fun v => CatIsom.mk (f.1 v)), f.2)⟩
 
 /-- **The bijection of log-shells induced by an isomorphism of the `D⊢`-prime-strips** of two
 vertices (functoriality of WP-A1's `logShellFunctor` on the groupoid of `D⊢`-prime-strips). -/
-def logShellEquiv (h : Phase1StripHyp D) {a b : ℤ × ℤ} (f : dVdash h a ⟶ dVdash h b) :
-    logShell h a ≃ logShell h b :=
+def logShellEquiv {a b : ℤ × ℤ} (f : dVdash h a ⟶ dVdash h b) :
+    vertexLogShell h a ≃ vertexLogShell h b :=
   ((LogShell.logShellFunctor D).mapIso (Groupoid.isoEquivHom _ _ |>.symm f)).toEquiv
 
 /-- **Compatibility with composition**: the bijections of log-shells along a path of vertices
 compose (functoriality). -/
-theorem logShellEquiv_comp (h : Phase1StripHyp D) {a b c : ℤ × ℤ} (f : dVdash h a ⟶ dVdash h b)
+theorem logShellEquiv_comp {a b c : ℤ × ℤ} (f : dVdash h a ⟶ dVdash h b)
     (g : dVdash h b ⟶ dVdash h c) :
     logShellEquiv h (f ≫ g) = (logShellEquiv h f).trans (logShellEquiv h g) := by
   ext x
   change (LogShell.logShellFunctor D).map (f ≫ g) x =
     (LogShell.logShellFunctor D).map g ((LogShell.logShellFunctor D).map f x)
   rw [Functor.map_comp, types_comp_apply]
+
+end Phase1
 
 /-! ### Non-commutativity (IUT III, Remark 1.4.1 (i); field level) -/
 

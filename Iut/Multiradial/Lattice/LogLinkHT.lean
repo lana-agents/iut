@@ -50,9 +50,9 @@ coincides with the log-link constructed in (i) from this [poly-]isomorphism […
   "uniquely determines" and (ii) "coincides with the log-link constructed in (i)"): a log-link is
   determined by `Ξ`, and every `Ξ` underlies one. **Proved** from IUT I, Corollary 5.3 (ii) for
   genuine `F`-prime-strips, `FStrip.isoClassToD_bijective` (`PrimeStrip/ArcRigid.lean`), whose
-  inputs at `V^non` are the Phase I hypotheses `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), the
-  quotient `Π_v ↠ G_v` (`PiToGQuotient`) and `PivCountable` at `V^bad` (§3.1 of
-  `Plans/MR30Phase1.md`); nothing else is assumed. The proof applies Cor. 5.3 (ii) to the strips
+  inputs at `V^non` are Phase I hypotheses (`Plans/MR30Phase1.md` §3.1: [AbsAnab] Lemma 1.3.8
+  for `Δ_v ⊆ Π_v`, the quotient `Π_v ↠ G_v`, and countability of `Π_v` at `V^bad`, [SemiAnbd]);
+  nothing else is assumed. The proof applies Cor. 5.3 (ii) to the strips
   `log(†F_□)`, whose `D`-prime-strip is that of `†F_□` by construction (`logLink_toD`, `rfl`).
 * **`fullLogLink_toD_image`** (the full log-link lies over the full poly-isomorphism of the
   associated `D`-data), **`fullLogLink_nonempty`**: corollaries of `toD_surjective` with
