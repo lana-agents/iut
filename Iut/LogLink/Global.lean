@@ -221,8 +221,8 @@ theorem fmodLogKummer (C : ∀ w : FinitePlace D.Fmod, LogColumn (Kfin D w)) {x 
 end ThetaData
 
 /-- **The global log-Kummer correspondence along model columns** (IUT III, Theorem
-3.11(ii)(c), in the model): along the `n`-th column, the elements of `F_mod^×` related by the log-links are
-roots of unity, with vanishing log-link images. -/
+3.11(ii)(c), in the model): along the `n`-th column, the elements of `F_mod^×` related by the
+log-links are roots of unity, with vanishing log-link images. -/
 theorem ModelColumns.globalLogKummer {D : InitialThetaData.{0}} (L : ModelColumns D)
     (n : ℤ) {x : D.Fmod} (hx : x ≠ 0) (hfin : ∀ w : FinitePlace D.Fmod, ‖embFin D w x‖ ≤ 1)
     (hinf : ∀ w : InfinitePlace D.Fmod, D.V.sectInf w (algebraMap D.Fmod D.Kt x) ≤ 1) :

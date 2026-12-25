@@ -390,7 +390,8 @@ def ofThetaData (D : InitialThetaData.{0}) (K : LatticeKummer D) :
     have h := thm311_full_model L K M
     ⟨h.1, h.2.1⟩
 
-theorem ss_ofThetaData_iff (D : InitialThetaData.{0}) (K : LatticeKummer D) : (ofThetaData D K).SS ↔ SSIneq D := Iff.rfl
+theorem ss_ofThetaData_iff (D : InitialThetaData.{0}) (K : LatticeKummer D) :
+    (ofThetaData D K).SS ↔ SSIneq D := Iff.rfl
 
 /-- **Step (xi) of the package of Kummer data is Step (xi) of the lattice model.** -/
 theorem xi_ofThetaData_iff (D : InitialThetaData.{0}) (K : LatticeKummer D) :

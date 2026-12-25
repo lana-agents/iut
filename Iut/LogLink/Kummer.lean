@@ -38,8 +38,8 @@ elementary tensor `⊗_j a_j` of factor units `a_j` whose scalings are unit-indu
   lattice (the vertices are copies of P18's theater built from `D`, `HodgeTheater.chain`; until
   WP-Λ this structure was indexed by a model `LogThetaLattice`, whose data it did not use beyond
   the theaters); its rows are P19 `LinkedChain`s (`toLinkedChain`), and in its multi-container
-  model (`model`: P18's η-algorithm over the vertices) the distortion of the transport between any two
-  vertices is `0` (`distortion_eq_zero`), along horizontal (Θ-link) and vertical (log-link)
+  model (`model`: P18's η-algorithm over the vertices) the distortion of the transport between
+  any two vertices is `0` (`distortion_eq_zero`), along horizontal (Θ-link) and vertical (log-link)
   arrows alike.
 
 **What further input is needed.** The derivation uses exactly the hypothesis that each Kummer
