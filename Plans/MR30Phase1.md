@@ -618,6 +618,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-H2e** (after WP-H2c part 2) *`Θ^±`- and `Θ`-bridges and the gluings* (IUT I Def 4.6, 6.1 (iii),
   6.4, 6.11; Cor 5.6 (iii), 6.12 (ii), Prop 6.7).
   - *Status (2026-12-25, PR #75, branch `wp-h2e`): partly done.* All at `v ∈ V^non`, objects level.
+    New files: `Theater/{PlusAut,LocalPmLabel,ThetaPmBridge,ThetaBridge}.lean`,
+    `PrimeStrip/XvTorsion.lean`. No new named debt; no `sorry`/axiom. Lesson: compiling these files
+    locally needs the elaboration to stay generic (the first version of `LocalPmLabel`, which
+    composed `pi1EquivC` at the concrete `Π_v`, exhausted 12 GB); now each file builds in seconds.
     - **Blocker (a), done in the following form.** `Theater/PlusAut.lean` (generic group theory):
       `Aut_+` / `Aut_±` for a group with decomposition groups over labels in an abelian group `Q`
       (automorphisms acting on labels by `z ↦ z + b` resp. `z ↦ ±z + b`), inner automorphisms positive
