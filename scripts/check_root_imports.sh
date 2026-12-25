@@ -9,6 +9,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The comparator roots live in `Comparator/` (`srcDir = "Comparator"` in `lakefile.toml`); a
+# tracked root-level `Challenge.lean` or `Solution.lean` is always an accident.
+stray="$(git ls-files -- Challenge.lean Solution.lean)"
+if [ -n "$stray" ]; then
+  echo "stray root-level files are tracked (the real ones are in Comparator/):" >&2
+  echo "$stray" >&2
+  exit 1
+fi
+
 check_root_imports() {
   local lib="$1"
   local root="$lib.lean"
