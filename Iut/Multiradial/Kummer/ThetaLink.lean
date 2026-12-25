@@ -139,12 +139,14 @@ variable {G G' : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
 omit [CompactSpace G] in
 lemma conjCont_one : conjCont (1 : G) = ContinuousMulEquiv.refl G := by
   ext x
-  simp [Iut.Reconstruction.conjCont_apply]
+  change (1 : G) * x * 1⁻¹ = x
+  group
 
 omit [CompactSpace G] in
 lemma conjCont_mul (g h : G) : conjCont (g * h) = (conjCont h).trans (conjCont g) := by
   ext x
-  simp [Iut.Reconstruction.conjCont_apply, mul_assoc]
+  change g * h * x * (g * h)⁻¹ = g * (h * x * h⁻¹) * g⁻¹
+  group
 
 /-- **The action of `G` on `O^{×μ}(G)`** through the inner automorphisms (IUT II, Def. 4.9 (i)). -/
 @[reducible] def oxMuAct : MulDistribMulAction G (OxMuG G) where
