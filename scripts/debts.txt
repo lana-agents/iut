@@ -448,3 +448,7 @@ ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a 
 # Cor53iv 17 -> 18, TempAutLift 15 -> 17: cor53iv_tempSlotV_of_kummer, HT docstrings, FaithfulTempFrob docstring (pass-through).
 # WP-H2f (2026-12-25, PR #76): DecompEmbExists (equivariant embeddings Fbar -> Qbar_p for the
 # decomposition maps) is PROVED with no named hypothesis (decompEmbExists, Theater/DecompEmb.lean); no line.
+# WP-ARC (2026-12-25, PrimeStrip/ArcLattice.lean): caveat H5. The archimedean lattice Lambda_v of E_v (lamV D w)
+# is computed from D; that it has the invariants g2 = c4/12, g3 = c6/216 of E_v is proved from the named classical
+# hypothesis below (and from nothing else).
+LatticeUniformization	13	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)
