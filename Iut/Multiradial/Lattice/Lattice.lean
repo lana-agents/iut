@@ -141,7 +141,7 @@ theorem vertCoric (h : Phase1StripHyp D) (a : ℤ × ℤ) :
   refine ⟨h1, Set.eq_univ_of_forall fun Ξ => ?_⟩
   obtain ⟨d⟩ := nonempty_toD (ht D a) (ht D (a.1, a.2 + 1))
   obtain ⟨L, hL, hLΞ⟩ := h1.symm ▸ Set.mem_univ (d.1, Ξ)
-  exact ⟨L, hL, by rw [hLΞ]⟩
+  exact ⟨L, hL, congrArg Prod.snd hLΞ⟩
 
 /-- **The vertical arrows are nonempty** (under `Phase1StripHyp`). -/
 theorem vert_nonempty (h : Phase1StripHyp D) (a : ℤ × ℤ) : (vert D a).Nonempty :=
@@ -179,7 +179,8 @@ def logShell (h : Phase1StripHyp D) (a : ℤ × ℤ) : Type :=
 /-- Any two vertices have isomorphic `D⊢`-prime-strips (all `D⊢`-prime-strips are isomorphic). -/
 theorem nonempty_dVdash_hom (h : Phase1StripHyp D) (a b : ℤ × ℤ) :
     Nonempty (dVdash h a ⟶ dVdash h b) :=
-  ⟨(HT.dvdashIso _ _).hom⟩
+  let f := Classical.choice (DVdashStrip.nonempty_iso (dVdash h a) (dVdash h b))
+  ⟨show dVdash h a ⟶ dVdash h b from ((fun v => CatIsom.mk (f.1 v)), f.2)⟩
 
 /-- **The bijection of log-shells induced by an isomorphism of the `D⊢`-prime-strips** of two
 vertices (functoriality of WP-A1's `logShellFunctor` on the groupoid of `D⊢`-prime-strips). -/
@@ -193,7 +194,9 @@ theorem logShellEquiv_comp (h : Phase1StripHyp D) {a b c : ℤ × ℤ} (f : dVda
     (g : dVdash h b ⟶ dVdash h c) :
     logShellEquiv h (f ≫ g) = (logShellEquiv h f).trans (logShellEquiv h g) := by
   ext x
-  simp [logShellEquiv, Groupoid.isoEquivHom]
+  change (LogShell.logShellFunctor D).map (f ≫ g) x =
+    (LogShell.logShellFunctor D).map g ((LogShell.logShellFunctor D).map f x)
+  rw [Functor.map_comp, types_comp_apply]
 
 /-! ### Non-commutativity (IUT III, Remark 1.4.1 (i); field level) -/
 

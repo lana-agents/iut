@@ -39,14 +39,11 @@ with the `ℝ_{>0}`-orbits of the isomorphisms `n,mC^⊩_△ ≅ D^⊩(n,mD^⊢_
   `F^{⊢×μ}`-prime-strips give a bijection `Iso(P, P') ≃ Iso(Q, Q')`, functorial (`fmuConj_trans`,
   `fmuConj_comp`). This is the precise form of "relative to the Kummer isomorphisms, the full
   poly-isomorphism is compatible with the full poly-isomorphism".
-* **(a), (b), Theorem 1.5(iii)** (`BiCoricKummer`: coric strips `cor n`, Kummer isomorphisms
-  `kum n m`, environment strips `env n` with natural isomorphisms `envIso n`):
-  `horizCor` (a bijection from the Θ-links `(n, m) → (n + 1, m)` onto the full poly-isomorphism
-  of the coric strips, **`horizCor_bijective`**), `kum_comm` (the Kummer square commutes),
-  `horizEnv`, **`horizEnv_eq`** (compatibility relative to the natural isomorphisms);
-  `vertCor` (the vertical poly-isomorphisms of Theorem 1.5(iii), first line) and
-  **`biCoric_square`** (Θ-links of different rows inducing the same coric isomorphism commute
-  with the vertical isomorphisms); `BiCoricKummer.ofLattice` (every lattice carries such data).
+* **(a), (b), Theorem 1.5(iii)**: until WP-Λ, `BiCoricKummer` (shell #24: coric strips, Kummer
+  isomorphisms and environment strips as data) stated these for the model links `ThetaLinkIso` of
+  the deleted shells #12/#13. It is deleted with them. For the genuine lattice
+  (`Iut/Multiradial/Lattice/Lattice.lean`) only the horizontal coricity at `V^non`
+  (`Iut.Multiradial.horizCoric`, a restatement of WP-T's `unitIso_surjective`) is available.
 * **(c)** (`MonoThetaKummer`: Frobenius-like mono-theta environments `envF (n, m) w` at the bad
   places, étale-like ones `envD n w`, the inputs of the cyclotomic rigidity algorithm of each
   environment, Kummer isomorphisms of environments and the isomorphisms `perm n w` of the
@@ -64,10 +61,11 @@ with the `ℝ_{>0}`-orbits of the isomorphisms `n,mC^⊩_△ ≅ D^⊩(n,mD^⊢_
   environment** (`isCyc_of_rigid`). The theta values themselves (the generators
   `{q_v^{j²}}_j` of the splitting monoids) are fixed by the Kummer isomorphisms of an
   LGP-lattice (`LGPLattice.kum_gen`, used in `Thm311LGP.splitCoric`).
-* **(c), (d), stabilization**: Θ-links are permuted by arbitrary automorphisms of the domain and
-  codomain theaters (`thetaLink_congr_bijective`), and every automorphism of the
-  `D-Θ^{±ell}NF`-Hodge theater (the étale-like side on which `n,◦R` and the `κ`-coric data are
-  constructed) is the label part of such an automorphism (`labels_realized`).
+* **(c), (d), stabilization**: every automorphism of the `D-Θ^{±ell}NF`-Hodge theater (the
+  étale-like side on which `n,◦R` and the `κ`-coric data are constructed) is the label part of an
+  automorphism of P18's `Θ^{±ell}NF`-Hodge theater (`labels_realized`). (The stabilization of the
+  model Θ-links by automorphisms of domain and codomain, `thetaLink_congr_bijective`, is deleted
+  with shell #13; for WP-T's `thetaLink D C`, a full poly-isomorphism, it holds by definition.)
 * **(d)** for `F_mod` (`fmodOxMu`: the image of `x ∈ F_mod` with `|x|_v = 1` in
   `O^{×μ}(K_v)`): **an element of `F_mod^×` integral at every place of `V` maps to `1` in
   `O^{×μ}(K_v)` at every `v ∈ V^non`** (`fmodOxMu_eq_one`, from Proposition 3.10(ii),
@@ -75,26 +73,22 @@ with the `ℝ_{>0}`-orbits of the isomorphisms `n,mC^⊩_△ ≅ D^⊩(n,mD^⊢_
   `F^{⊢×μ}`-prime-strips, the only data the horizontal arrows transport (`unitEquiv`); `F_mod`
   enters the horizontal compatibility only through the étale-like side, where it is stabilized
   by all automorphisms (previous item).
-* **Theorem 1.5(v)** (`Thm15v`): for families of value-group BPSs (the model of the collections
-  `(D^⊩, Prime(D^⊩) ≅ V, {ρ_v})`: a realified line with local pilots indexed by the places) with
-  equal product formulas, **the isomorphism between any two members exists and is unique**
-  (`rlf_unique`), hence induced independently of the chosen member of a poly-isomorphism of
-  `D^⊢`-strips, and the isomorphisms form a cocycle (`rlf_cocycle`); the `ℝ_{>0}`-orbits
-  (`RposOrbit`: linear isomorphisms sending each local pilot to the same positive multiple of the
-  corresponding one) are exactly the positive multiples of the unique isomorphism
+* **Theorem 1.5(v)**, lattice-free part: for families of value-group BPSs (the model of the
+  collections `(D^⊩, Prime(D^⊩) ≅ V, {ρ_v})`: a realified line with local pilots indexed by the
+  places) with equal product formulas, **the isomorphism between any two members exists and is
+  unique** (`rlf_unique`), and the isomorphisms form a cocycle (`rlf_cocycle`); the
+  `ℝ_{>0}`-orbits (`RposOrbit`) are exactly the positive multiples of the unique isomorphism
   (`mem_rposOrbit_iff`), and the unique isomorphisms are compatible with them up to `ℝ_{>0}`
-  (**`rposOrbit_compat`**). For a lattice, `rlfData L a` is the value-group portion of
-  `n,mF^{⊩▶×μ}_△`; the Θ-links act on value groups by the positive scaling `1/s` in degree
-  coordinates (`ThetaLinkIso.val_apply`) and, on the global realified Frobenioid, exactly the
-  `ℝ_{>0}`-scaling `1/s` carries the Θ-pilot object to the `q`-pilot object
-  (`ThetaLink.scaling_iff`). **`thm15v_model`**.
-* **`thm311iii_model`**: `Thm311iii` (all of the above for (iii)(a)–(d)) holds for every lattice,
-  every bi-coric Kummer data and every mono-theta Kummer data.
+  (**`rposOrbit_compat`**). The statement `Thm15v` about a model lattice (whose collections were
+  the value-group portions of the model strips of shell #12, the same `qVal` at every vertex) is
+  deleted with the shells.
+* **`thm311iii_model`**: `Thm311iii` ((iii)(c), (d) as above) holds for every mono-theta Kummer
+  data.
 
 ## What is not formalised (precisely)
 
 * The coric strips `F^{⊢×μ}_△(n,◦D^⊢_△)`, the environment strips and the mono-theta
-  environments are **data** of `BiCoricKummer` / `MonoThetaKummer`, not constructed from the
+  environments are **data** of `MonoThetaKummer`, not constructed from the
   `D^⊢`-prime-strips or from the tempered Frobenioids of the theaters (P18's theaters do not
   carry tempered Frobenioids; on the genuine prime-strips, the lifting of isomorphisms of
   `D^⊢`-prime-strips (IUT I Cor. 5.3(iii)) and `F ↦ F^⊢` are `Iut/Multiradial/PrimeStrip/`
@@ -165,97 +159,6 @@ theorem fmuConj_comp {P P' Q Q' R R' : FMuStrip D} (κ : P.Iso Q) (κ' : P'.Iso 
     fun m => by
       simp [fmuConj_apply]
       rfl⟩
-
-/-! ### (a), (b): bi-coric Kummer data (Theorem 1.5(iii)) -/
-
-/-- **Bi-coric Kummer data** of a log-theta-lattice (IUT III, Theorem 1.5(iii); Theorem
-3.11(iii)(a), (b)): coric `F^{⊢×μ}`-prime-strips of the columns, Kummer isomorphisms from the
-`F^{⊢×μ}`-prime-strips of the vertices, and the environment strips with their natural
-isomorphisms. -/
-structure BiCoricKummer (L : LogThetaLattice D) where
-  /-- `F^{⊢×μ}_△(n,◦D^⊢_△)`: the coric `F^{⊢×μ}`-prime-strip of the `n`-th column. -/
-  cor : ℤ → FMuStrip D
-  /-- The Kummer isomorphisms `n,mF^{⊢×μ}_△ ≅ F^{⊢×μ}_△(n,◦D^⊢_△)`. -/
-  kum : ∀ n m : ℤ, (L.H (n, m)).Fmu.Iso (cor n)
-  /-- `F^{⊢×μ}_env(n,◦D_>)`: the `F^{⊢×μ}`-prime-strip of the mono-theta environments. -/
-  env : ℤ → FMuStrip D
-  /-- The natural isomorphisms `F^{⊢×μ}_△(n,◦D^⊢_△) ≅ F^{⊢×μ}_env(n,◦D_>)` (Proposition
-  2.1(vi)). -/
-  envIso : ∀ n : ℤ, (cor n).Iso (env n)
-
-namespace BiCoricKummer
-
-variable {L : LogThetaLattice D} (B : BiCoricKummer L)
-
-/-- **Every lattice carries bi-coric Kummer data** (all `F^{⊢×μ}`-prime-strips are
-isomorphic): the coric strips are the tautological ones. -/
-def ofLattice (L : LogThetaLattice D) : BiCoricKummer L where
-  cor _ := FMuStrip.ofThetaData D
-  kum _ _ := (FMuStrip.nonempty_iso _ _).some
-  env _ := FMuStrip.ofThetaData D
-  envIso _ := FMuStrip.Iso.refl _
-
-/-- **The coric isomorphism induced by a horizontal arrow** (Theorem 3.11(iii)(a)): a Θ-link
-`(n, m) → (n + 1, m)` induces, through the Kummer isomorphisms, an isomorphism
-`F^{⊢×μ}_△(n,◦D^⊢_△) ≅ F^{⊢×μ}_△(n+1,◦D^⊢_△)`. -/
-def horizCor (n m : ℤ) :
-    ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m)) ≃ (B.cor n).Iso (B.cor (n + 1)) :=
-  (ThetaLinkIso.unitEquiv _ _).trans (fmuConj (B.kum n m) (B.kum (n + 1) m))
-
-/-- **Theorem 3.11(iii)(a)**: relative to the Kummer isomorphisms, the full poly-isomorphism of
-the coric strips is exactly the full poly-isomorphism induced by the horizontal arrows. -/
-theorem horizCor_bijective (n m : ℤ) : Function.Bijective (B.horizCor n m) :=
-  (B.horizCor n m).bijective
-
-/-- **The Kummer square commutes**: `θ ∘ κ_{n+1,m} = κ_{n,m} ∘ horizCor θ`. -/
-theorem kum_comm (n m : ℤ) (θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m))) :
-    FMuStrip.Iso.trans (ThetaLinkIso.unitEquiv _ _ θ) (B.kum (n + 1) m) =
-      FMuStrip.Iso.trans (B.kum n m) (B.horizCor n m θ) :=
-  FMuIso.ext fun x => ⟨fun a => by
-      simp [horizCor, fmuConj_apply],
-    fun m => by
-      simp [horizCor, fmuConj_apply]⟩
-
-/-- The isomorphism of environment strips induced by a horizontal arrow. -/
-def horizEnv (n m : ℤ) :
-    ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m)) ≃ (B.env n).Iso (B.env (n + 1)) :=
-  (B.horizCor n m).trans (fmuConj (B.envIso n) (B.envIso (n + 1)))
-
-/-- **Theorem 3.11(iii)(b)**: relative to the natural isomorphisms `F^{⊢×μ}_△ ≅ F^{⊢×μ}_env` and
-the Kummer isomorphisms, the full poly-isomorphism of the environment strips is the full
-poly-isomorphism induced by the horizontal arrows. -/
-theorem horizEnv_eq (n m : ℤ) (θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m))) :
-    B.horizEnv n m θ = fmuConj (FMuStrip.Iso.trans (B.kum n m) (B.envIso n))
-      (FMuStrip.Iso.trans (B.kum (n + 1) m) (B.envIso (n + 1)))
-      (ThetaLinkIso.unitEquiv _ _ θ) :=
-  (fmuConj_comp _ _ _ _ _).symm
-
-theorem horizEnv_bijective (n m : ℤ) : Function.Bijective (B.horizEnv n m) :=
-  (B.horizEnv n m).bijective
-
-/-- **The vertical isomorphisms of Theorem 1.5(iii)** (first line of the fifth display): the
-`F^{⊢×μ}`-prime-strips of two vertices of a column are identified through the coric strip. -/
-def vertCor (n m m' : ℤ) : (L.H (n, m)).Fmu.Iso (L.H (n, m')).Fmu :=
-  FMuStrip.Iso.trans (B.kum n m) (B.kum n m').symm
-
-/-- **Bi-coricity** (Theorem 1.5(iii)): Θ-links of the rows `m` and `m'` that induce the same
-coric isomorphism commute with the vertical isomorphisms. -/
-theorem biCoric_square (n m m' : ℤ) (θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m)))
-    (θ' : ThetaLinkIso D (L.H (n, m')) (L.H (n + 1, m')))
-    (h : B.horizCor n m θ = B.horizCor n m' θ') :
-    FMuStrip.Iso.trans (B.vertCor n m m') (ThetaLinkIso.unitEquiv _ _ θ') =
-      FMuStrip.Iso.trans (ThetaLinkIso.unitEquiv _ _ θ) (B.vertCor (n + 1) m m') := by
-  have h' : ThetaLinkIso.unitEquiv _ _ θ' =
-      (fmuConj (B.kum n m') (B.kum (n + 1) m')).symm
-        (fmuConj (B.kum n m) (B.kum (n + 1) m) (ThetaLinkIso.unitEquiv _ _ θ)) := by
-    rw [Equiv.eq_symm_apply]
-    exact h.symm
-  rw [h']
-  exact FMuIso.ext fun x => ⟨fun a => by
-      simp [vertCor, fmuConj],
-    fun m => by simp [vertCor, fmuConj]⟩
-
-end BiCoricKummer
 
 /-! ### (c): mono-theta environments and cyclotomic rigidity -/
 
@@ -402,13 +305,6 @@ end MonoThetaKummer
 
 /-! ### (c), (d): stabilization by automorphisms of the domain and codomain -/
 
-/-- **The Θ-links are permuted by arbitrary automorphisms of the domain and codomain** (Theorem
-3.11(iii)(c), (d): "stabilized/equivariant/functorial with respect to arbitrary automorphisms of
-the domain and codomain of these horizontal arrows"). -/
-theorem thetaLink_congr_bijective {A B : ThetaPmEllNFHT D} (f : A.Iso A) (g : B.Iso B) :
-    Function.Bijective (ThetaLinkIso.congr f g) :=
-  (ThetaLinkIso.congr f g).bijective
-
 /-- **Every automorphism of the étale-like side is realized**: every automorphism of the
 associated `D-Θ^{±ell}NF`-Hodge theater (on which `n,◦R` and the `κ`-coric data are
 constructed) is the label part of an automorphism of the `Θ^{±ell}NF`-Hodge theater. -/
@@ -520,70 +416,12 @@ theorem rposOrbit_compat {Ca Cb Da Db : ValBPS V bad} (hCD : Ca.PF = Da.PF)
 
 end Rlf
 
-/-- **The collection `(D^⊩(n,mD^⊢_△), Prime ≅ V, {ρ_v})` of a vertex**, in the model: the
-value-group portion of `n,mF^{⊩▶×μ}_△`. -/
-def rlfData (L : LogThetaLattice D) (a : ℤ × ℤ) : ValBPS (Pl D) D.bpsDegrees.bad :=
-  (qStrip D (L.H a)).val
-
-/-- **IUT III, Theorem 1.5(v), as a statement about a log-theta-lattice.** -/
-structure Thm15v (L : LogThetaLattice D) : Prop where
-  /-- An isomorphism of the collections between any two vertices, and only one. -/
-  unique : ∀ a b : ℤ × ℤ, Nonempty (Unique ((rlfData L a).Iso (rlfData L b)))
-  /-- The isomorphisms are compatible with composition. -/
-  cocycle : ∀ (a b c : ℤ × ℤ) (e₁ : (rlfData L a).Iso (rlfData L b))
-    (e₂ : (rlfData L b).Iso (rlfData L c)) (e₃ : (rlfData L a).Iso (rlfData L c)),
-      e₁.trans e₂ = e₃
-  /-- Compatibility with the `ℝ_{>0}`-orbits of identifications `C^⊩_△ ≅ D^⊩` (for
-  Frobenius-like collections `C` with the product formula of `D^⊩`). -/
-  rpos : ∀ (a b : ℤ × ℤ) (Ca Cb : ValBPS (Pl D) D.bpsDegrees.bad),
-    Ca.PF = (rlfData L a).PF → ∀ {φ : Ca.C ≃ₗ[ℝ] (rlfData L a).C}
-      {ψ : Cb.C ≃ₗ[ℝ] (rlfData L b).C}, φ ∈ RposOrbit Ca (rlfData L a) →
-      ψ ∈ RposOrbit Cb (rlfData L b) → ∀ (e : (rlfData L a).Iso (rlfData L b))
-      (c : Ca.Iso Cb), ∃ r : ℝ, 0 < r ∧ ∀ x, e.toLinearEquiv (φ x) = r • ψ (c.toLinearEquiv x)
-  /-- Relative to the horizontal arrows, the value groups are identified by the positive scaling
-  `1/s` in degree coordinates. -/
-  horizScale : ∀ (n m : ℤ) (θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m)))
-    (x : (gauStrip D (L.H (n, m))).val.C),
-      ThetaLinkIso.qCoord (θ.val.toLinearEquiv x) =
-        D.wallS⁻¹ * degTheta D.bpsDegrees D.wallS_ne_zero x ∧ 0 < D.wallS⁻¹
-  /-- On the global realified Frobenioid, exactly the `ℝ_{>0}`-scaling `1/s` carries the
-  Θ-pilot object to the `q`-pilot object. -/
-  frobScale : ∀ (c : ℝ) (hc : 0 < c),
-    Nonempty ((Frobenioid.GlobalRealified.scale c hc).obj (Frobenioid.thetaPilotObj D) ≅
-      Frobenioid.qPilotObj D) ↔ c = D.wallS⁻¹
-
-/-- **Theorem 1.5(v) holds in the model.** -/
-theorem thm15v_model (L : LogThetaLattice D) : Thm15v L where
-  unique _ _ := rlf_unique _ _ rfl
-  cocycle _ _ _ e₁ e₂ e₃ := rlf_cocycle e₁ e₂ e₃
-  rpos _ _ _ _ hCD _ _ hφ hψ e c := rposOrbit_compat hCD hφ hψ e c
-  horizScale _ _ θ x := ⟨ThetaLinkIso.val_apply θ x, inv_pos.mpr (D.one_lt_wallS.trans' one_pos)⟩
-  frobScale c hc := scaling_iff D c hc
-
 /-! ### Theorem 3.11(iii) -/
 
-/-- **IUT III, Theorem 3.11(iii)(a)–(d), as a statement** about a log-theta-lattice `L` with
-bi-coric Kummer data `B` and mono-theta Kummer data `M` (see the module docstring). -/
-structure Thm311iii (L : LogThetaLattice D) (B : BiCoricKummer L) (M : MonoThetaKummer D) :
-    Prop where
-  /-- (a) The horizontal arrows induce exactly the full poly-isomorphism of the coric strips. -/
-  a_full : ∀ n m : ℤ, Function.Bijective (B.horizCor n m)
-  /-- (a) The Kummer isomorphisms commute with the horizontal arrows. -/
-  a_kummer : ∀ (n m : ℤ) (θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m))),
-    FMuStrip.Iso.trans (ThetaLinkIso.unitEquiv _ _ θ) (B.kum (n + 1) m) =
-      FMuStrip.Iso.trans (B.kum n m) (B.horizCor n m θ)
-  /-- (a), Theorem 1.5(iii): bi-coricity. -/
-  a_biCoric : ∀ (n m m' : ℤ) (θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m)))
-    (θ' : ThetaLinkIso D (L.H (n, m')) (L.H (n + 1, m'))),
-    B.horizCor n m θ = B.horizCor n m' θ' →
-      FMuStrip.Iso.trans (B.vertCor n m m') (ThetaLinkIso.unitEquiv _ _ θ') =
-        FMuStrip.Iso.trans (ThetaLinkIso.unitEquiv _ _ θ) (B.vertCor (n + 1) m m')
-  /-- (b) The full poly-isomorphism of the environment strips, relative to the natural and the
-  Kummer isomorphisms. -/
-  b_env : ∀ n m : ℤ, Function.Bijective (B.horizEnv n m) ∧
-    ∀ θ, B.horizEnv n m θ = fmuConj (FMuStrip.Iso.trans (B.kum n m) (B.envIso n))
-      (FMuStrip.Iso.trans (B.kum (n + 1) m) (B.envIso (n + 1)))
-      (ThetaLinkIso.unitEquiv _ _ θ)
+/-- **IUT III, Theorem 3.11(iii)(c), (d), as a statement** about mono-theta Kummer data `M` (see
+the module docstring; (a), (b) and the lattice-level part of (c), (d) were stated for the model
+links `ThetaLinkIso` of the deleted shells #12/#13 and are dropped). -/
+structure Thm311iii (M : MonoThetaKummer D) : Prop where
   /-- (c) Cyclotomic rigidity of the mono-theta environments is compatible with the horizontal
   arrows, after arbitrary automorphisms of domain and codomain. -/
   c_cyc : M.Compatible → ∀ (n m : ℤ) (w : FinitePlace D.Fmod) (hw : w ∈ D.VBad)
@@ -594,39 +432,25 @@ structure Thm311iii (L : LogThetaLattice D) (B : BiCoricKummer L) (M : MonoTheta
     ∀ t x : (M.envF (n, m) w hw).G,
       (M.inF (n + 1, m) w hw).IsCyc (β.e (M.horizMap n m w hw (α.e t)))
           (β.e (M.horizMap n m w hw (α.e x))) ↔ (M.inF (n, m) w hw).IsCyc t x
-  /-- (c), (d) The Θ-links are stabilized by arbitrary automorphisms of domain and codomain. -/
-  cd_stable : ∀ (n m : ℤ) (f : (L.H (n, m)).Iso (L.H (n, m)))
-    (g : (L.H (n + 1, m)).Iso (L.H (n + 1, m))), Function.Bijective (ThetaLinkIso.congr f g)
   /-- (c), (d) Every automorphism of the étale-like `D-Θ^{±ell}NF`-Hodge theater is realized. -/
-  cd_labels : ∀ (a : ℤ × ℤ) (σ : (L.H a).labels.Iso (L.H a).labels),
-    ∃ f : (L.H a).Iso (L.H a), f.labels = σ
+  cd_labels : ∀ (A : ThetaPmEllNFHT D) (σ : A.labels.Iso A.labels), ∃ f : A.Iso A, f.labels = σ
   /-- (d) The global units of `F_mod` are trivial in the unit portions. -/
   d_fmod : ∀ {x : D.Fmod}, x ≠ 0 → (∀ w : FinitePlace D.Fmod, ‖embFin D w x‖ ≤ 1) →
     (∀ w : InfinitePlace D.Fmod, D.V.sectInf w (algebraMap D.Fmod D.Kt x) ≤ 1) →
       ∀ w : FinitePlace D.Fmod, ∃ h : ‖embFin D w x‖ = 1, fmodOxMu w x h = 1
 
-/-- **Theorem 3.11(iii) holds in the model**, for every lattice, every bi-coric Kummer data and
-every mono-theta Kummer data. -/
-theorem thm311iii_model (L : LogThetaLattice D) (B : BiCoricKummer L) (M : MonoThetaKummer D) :
-    Thm311iii L B M where
-  a_full := B.horizCor_bijective
-  a_kummer := B.kum_comm
-  a_biCoric := B.biCoric_square
-  b_env n m := ⟨B.horizEnv_bijective n m, B.horizEnv_eq n m⟩
+/-- **Theorem 3.11(iii)(c), (d) holds in the model**, for every mono-theta Kummer data. -/
+theorem thm311iii_model (M : MonoThetaKummer D) : Thm311iii M where
   c_cyc := MonoThetaKummer.isCyc_horizMap_aut
-  cd_stable _ _ f g := thetaLink_congr_bijective f g
-  cd_labels a σ := labels_realized (L.H a) σ
+  cd_labels A σ := labels_realized A σ
   d_fmod hx hfin hinf w := fmodOxMu_eq_one hx hfin hinf w
 
-/-- **Theorem 3.11 in full in the model**: parts (i), (ii)(a)–(c) (`Thm311LGP`), (iii)(a)–(d)
-(`Thm311iii`) and Theorem 1.5(v) (`Thm15v`) hold for every LGP-Gaussian log-theta-lattice with
-unit-induced, bi-coric and mono-theta Kummer data; Step (xi) is still the Scholze–Stix
-inequality. -/
-theorem thm311_full_model (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice)
-    (B : BiCoricKummer L.toLogThetaLattice) (M : MonoThetaKummer D) :
-    Thm311LGP L K ∧ Thm311iii L.toLogThetaLattice B M ∧ Thm15v L.toLogThetaLattice ∧
-      (XiPrinciple K ↔ SSIneq D) :=
-  ⟨thm311LGP_model L K, thm311iii_model _ B M, thm15v_model _, xi_iff_ss_lgp (thm311LGP_model L K)⟩
+/-- **Theorem 3.11 in the model**: parts (i), (ii)(a)–(c) (`Thm311LGP`) and (iii)(c), (d)
+(`Thm311iii`) hold for all LGP-Gaussian model data with unit-induced and mono-theta Kummer data;
+Step (xi) is still the Scholze–Stix inequality. -/
+theorem thm311_full_model (L : LGPLattice D) (K : LatticeKummer D) (M : MonoThetaKummer D) :
+    Thm311LGP L K ∧ Thm311iii M ∧ (XiPrinciple K ↔ SSIneq D) :=
+  ⟨thm311LGP_model L K, thm311iii_model M, xi_iff_ss_lgp (thm311LGP_model L K)⟩
 
 end
 

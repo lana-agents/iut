@@ -3,7 +3,6 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.LogLink.Lattice
 import Iut.ThetaLink.Wall
 
 /-!
@@ -35,9 +34,11 @@ elementary tensor `⊗_j a_j` of factor units `a_j` whose scalings are unit-indu
   identification `x ↦ −x` at the bad primes is unit-induced, by the inversion of the units), and
   `not_unitInducedScaling_qScale_zpow` (the `q`-power identifications of the drifting M3 rows
   are not: they move value-group data into the unit portion);
-* **`LatticeKummer`**: unit-induced Kummer identifications at every vertex of a log-theta-lattice;
-  its rows are P19 `LinkedChain`s (`toLinkedChain`), and in its multi-container model
-  (`model`: P18's η-algorithm over the vertices) the distortion of the transport between any two
+* **`LatticeKummer`**: unit-induced Kummer identifications at every vertex `(n, m) ∈ ℤ × ℤ` of the
+  lattice (the vertices are copies of P18's theater built from `D`, `HodgeTheater.chain`; until
+  WP-Λ this structure was indexed by a model `LogThetaLattice`, whose data it did not use beyond
+  the theaters); its rows are P19 `LinkedChain`s (`toLinkedChain`), and in its multi-container
+  model (`model`: P18's η-algorithm over the vertices) the distortion of the transport between any two
   vertices is `0` (`distortion_eq_zero`), along horizontal (Θ-link) and vertical (log-link)
   arrows alike.
 
@@ -243,9 +244,10 @@ theorem not_unitInducedScaling_qScale_zpow {m : ℤ} (hm : m ≠ 0) :
 
 variable {D}
 
-/-- **Unit-induced Kummer identifications at every vertex of a log-theta-lattice** (the Kummer
+variable (D) in
+/-- **Unit-induced Kummer identifications at every vertex of the lattice** (the Kummer
 isomorphisms of IUT III, Theorem 3.11(ii)(a), in the model). -/
-structure LatticeKummer (L : LogThetaLattice D) where
+structure LatticeKummer where
   /-- The Kummer identification of the container of the vertex `(n, m)`. -/
   kum : ℤ × ℤ → Scaling D
   /-- It is unit-induced. -/
@@ -253,7 +255,7 @@ structure LatticeKummer (L : LogThetaLattice D) where
 
 namespace LatticeKummer
 
-variable {L : LogThetaLattice D} (K : LatticeKummer L)
+variable (K : LatticeKummer D)
 
 /-- The Kummer identifications are log-shell compatible. -/
 theorem logShellCompat (a : ℤ × ℤ) : LogShellCompat D (K.kum a) :=
@@ -262,11 +264,11 @@ theorem logShellCompat (a : ℤ × ℤ) : LogShellCompat D (K.kum a) :=
 /-- **The `m`-th row as a P19 `LinkedChain`**: the hypothesis field `logShell` of P19 is now
 derived. -/
 def toLinkedChain (m : ℤ) : LinkedChain D :=
-  ⟨L.row m, fun n => K.kum (n, m), fun n => K.logShellCompat (n, m)⟩
+  ⟨fun n => K.kum (n, m), fun n => K.logShellCompat (n, m)⟩
 
 /-- **The multi-container model of the lattice**: P18's η-algorithm whose sides are the vertices
 of the lattice, with the Kummer identifications `K.kum`. -/
-def model : MultiContainer D := ⟨theaterAlg D L.H, K.kum⟩
+def model : MultiContainer D := ⟨theaterAlg D (chain D), K.kum⟩
 
 theorem model_kummerVolCompat : K.model.KummerVolCompat := fun a =>
   shift_eq_zero_of_unitInduced D (K.unit a)
@@ -289,15 +291,15 @@ theorem distortion_vert (n m : ℤ) : K.model.distortion (n, m) (n, m + 1) = 0 :
 theorem toLinkedChain_toModel_kum (m n : ℤ) :
     (K.toLinkedChain m).toModel.kum n = K.model.kum (n, m) := rfl
 
-variable (L) in
+variable (D) in
 /-- The trivial Kummer data (identity identifications). -/
-def trivial : LatticeKummer L := ⟨fun _ => 1, fun _ => unitInducedScaling_one D⟩
+def trivial : LatticeKummer D := ⟨fun _ => 1, fun _ => unitInducedScaling_one D⟩
 
 open scoped Classical in
-variable (L) in
+variable (D) in
 /-- **Alien Kummer data**: `x ↦ −x` at the vertices with `n + m` odd, the identity elsewhere. The
 transports along all arrows of the lattice are not ring isomorphisms, yet unit-induced. -/
-def alt : LatticeKummer L :=
+def alt : LatticeKummer D :=
   ⟨fun a => if Even (a.1 + a.2) then 1 else negScale D, fun a => by
     split_ifs
     · exact unitInducedScaling_one D

@@ -47,12 +47,13 @@ exactly `(−∞, V]`), the LGP-action of the identified-copies output law
 log-theta-lattice `ℤ × ℤ` with Kummer identifications that are log-shell compatible and
 volume-preserving (unit-inducedness, Theorem 3.11(ii), Proposition 3.9(iv)), Θ-links and
 choices of Step 1 (nonempty: Lemma 4.1.7 of [LANA]); the multiradiality of Theorem 3.11(i) is a
-field. The remaining conclusions of Theorem 3.11 and Theorem 1.5(v) proved in the model
-(`LogLink.thm311_full_model`: Theorem 3.11(i), (ii)(a)–(c), (iii)(a)–(d), Theorem 1.5(v)) do
+field. The remaining conclusions of Theorem 3.11 proved in the model
+(`LogLink.thm311_full_model`: Theorem 3.11(i), (ii)(a)–(c), (iii)(c), (d); the model statements
+of (iii)(a), (b) and Theorem 1.5(v) were deleted with the shells #12/#13 in WP-Λ) do
 not involve the log-volumes or degrees of a package: they hold for every initial Θ-data and
 every choice of Kummer data. They are recorded as the field `structural`: a closed
 proposition, provable outright, which places no constraint on the other fields. Its numeric parts
-(`Thm15v.horizScale`/`frobScale`: the factor `1/s`; `Thm311LGP.splitDeg`) refer to the quantified
+(`Thm311LGP.splitDeg`) refer to the quantified
 `D`, not to the package's numbers; their package-level counterparts are `vol_lgp`,
 `vol_qRegion`, `one_lt_s`, `hexagon`, `pilots_ne`. The value-group facts (the pilots `s·a` and
 `a`, the hexagon `deg_Θ = s·(Θ-link)` with `s ≠ 1`, the non-isomorphism of the pilot objects of
@@ -200,13 +201,11 @@ structure Thm311Package where
   agree up to a bijection of the (Ind3)-choices (as regions). -/
   multiradial : ∀ v v' w S, Adelic S → Sub S cont → ∃ S', Adelic S' ∧ Sub S' cont ∧
     act (kum w * (kum v')⁻¹) (lgp S') = act (kum w * (kum v)⁻¹) (lgp S)
-  /-- **The remaining conclusions of Theorem 3.11 and Theorem 1.5(v) in the model**: a closed
+  /-- **The remaining conclusions of Theorem 3.11 in the model**: a closed
   proposition, provable outright (`thm311_full_model`), constraining nothing else in the package;
   its numeric parts concern the quantified `D` (see the module docstring). -/
   structural : ∀ (D : InitialThetaData.{0}) (L : LGPLattice D)
-    (K : LatticeKummer L.toLogThetaLattice) (B : BiCoricKummer L.toLogThetaLattice)
-    (M : MonoThetaKummer D),
-      Thm311LGP L K ∧ Thm311iii L.toLogThetaLattice B M ∧ Thm15v L.toLogThetaLattice
+    (K : LatticeKummer D) (M : MonoThetaKummer D), Thm311LGP L K ∧ Thm311iii M
 
 namespace Thm311Package
 
@@ -322,9 +321,9 @@ def toInd3 (D : InitialThetaData.{0}) (S : Region D) (hS : IsAdelic D S)
     (hsub : ∀ i, S i ≤ hullOf D (vcI D) i) : Ind3 D :=
   ⟨S, hS, hsub⟩
 
-/-- **The package of a log-theta-lattice with unit-induced Kummer data over genuine initial
-Θ-data**: every field is a theorem of the repository. -/
-def ofThetaData (D : InitialThetaData.{0}) {L : LogThetaLattice D} (K : LatticeKummer L) :
+/-- **The package of unit-induced Kummer data over genuine initial Θ-data**: every field is a
+theorem of the repository. -/
+def ofThetaData (D : InitialThetaData.{0}) (K : LatticeKummer D) :
     Thm311Package where
   ell := D.ℓ
   ell_prime := D.prime.ℓ_prime
@@ -387,17 +386,16 @@ def ofThetaData (D : InitialThetaData.{0}) {L : LogThetaLattice D} (K : LatticeK
       (K.model.alg.nonempty_choice v w).some (K.model.alg.nonempty_choice v' w).some
     have := hτ ⟨S, hS, hsub⟩
     exact ⟨(τ ⟨S, hS, hsub⟩).1, (τ ⟨S, hS, hsub⟩).2.1, (τ ⟨S, hS, hsub⟩).2.2, this.symm⟩
-  structural _ L K B M :=
-    have h := thm311_full_model L K B M
-    ⟨h.1, h.2.1, h.2.2.1⟩
+  structural _ L K M :=
+    have h := thm311_full_model L K M
+    ⟨h.1, h.2.1⟩
 
-theorem ss_ofThetaData_iff (D : InitialThetaData.{0}) {L : LogThetaLattice D}
-    (K : LatticeKummer L) : (ofThetaData D K).SS ↔ SSIneq D := Iff.rfl
+theorem ss_ofThetaData_iff (D : InitialThetaData.{0}) (K : LatticeKummer D) : (ofThetaData D K).SS ↔ SSIneq D := Iff.rfl
 
-/-- **Step (xi) of the package of a lattice is Step (xi) of the lattice.** -/
-theorem xi_ofThetaData_iff (D : InitialThetaData.{0}) {L : LogThetaLattice D}
-    (K : LatticeKummer L) : (ofThetaData D K).Xi ↔ XiPrinciple K := by
-  rw [xi_iff, ss_ofThetaData_iff, xi_iff_ss (thm311_model L K)]
+/-- **Step (xi) of the package of Kummer data is Step (xi) of the lattice model.** -/
+theorem xi_ofThetaData_iff (D : InitialThetaData.{0}) (K : LatticeKummer D) :
+    (ofThetaData D K).Xi ↔ XiPrinciple K := by
+  rw [xi_iff, ss_ofThetaData_iff, xi_iff_ss (thm311_model (ModelColumns.taut D) K)]
 
 /-! ### Non-derivability -/
 
@@ -463,9 +461,9 @@ def family (ell : ℕ) (hp : ell.Prime) (h5 : 5 ≤ ell) (logQ : ℝ) (hq : 0 < 
   Choice _ _ := Unit
   choice_nonempty _ _ := ⟨()⟩
   multiradial _ _ _ S _ hsub := ⟨S, trivial, hsub, rfl⟩
-  structural _ L K B M :=
-    have h := thm311_full_model L K B M
-    ⟨h.1, h.2.1, h.2.2.1⟩
+  structural _ L K M :=
+    have h := thm311_full_model L K M
+    ⟨h.1, h.2.1⟩
 
 /-- **Step (xi) fails in the family exactly when the Scholze–Stix inequality fails**: for every
 prime `ℓ ≥ 5`, `log q > 0` and `V < (s − 1)·a` (any `R ≥ V − s·a`), the package with these numbers
@@ -545,8 +543,8 @@ theorem not_forall_xi : ¬ ∀ P : Thm311Package, P.Xi := fun h =>
 
 /-- **Step (xi) for all genuine data gives the ABC conjecture** (`classicalABC_of_thm311`), so
 the input beyond the package that a proof of Step (xi) needs is of ABC strength. -/
-theorem classicalABC_of_forall_xi (L : ∀ D : InitialThetaData.{0}, LogThetaLattice D)
-    (K : ∀ D, LatticeKummer (L D)) (hx : ∀ D, (ofThetaData D (K D)).Xi) : ClassicalABC :=
+theorem classicalABC_of_forall_xi (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
+    (K : ∀ D, LatticeKummer D) (hx : ∀ D, (ofThetaData D (K D)).Xi) : ClassicalABC :=
   classicalABC_of_thm311 L K (fun D => thm311_model (L D) (K D))
     fun D => (xi_ofThetaData_iff D (K D)).mp (hx D)
 
@@ -554,11 +552,11 @@ theorem classicalABC_of_forall_xi (L : ∀ D : InitialThetaData.{0}, LogThetaLat
 (xi) is equivalent to `(s − 1)·a ≤ V` over the package, and it is independent of the package
 (neither it nor its negation is a consequence). -/
 theorem nonDerivability :
-    (∀ (D : InitialThetaData.{0}) (L : LogThetaLattice D) (K : LatticeKummer L),
+    (∀ (D : InitialThetaData.{0}) (K : LatticeKummer D),
       (ofThetaData D K).Xi ↔ XiPrinciple K) ∧
     (∀ P : Thm311Package, P.Xi ↔ (P.s - 1) * P.a ≤ P.V) ∧
     (¬ ∀ P : Thm311Package, P.Xi) ∧ (¬ ∀ P : Thm311Package, ¬ P.Xi) :=
-  ⟨fun D _ K => xi_ofThetaData_iff D K, fun P => P.xi_iff, not_forall_xi,
+  ⟨fun D K => xi_ofThetaData_iff D K, fun P => P.xi_iff, not_forall_xi,
     fun h => exists_package_xi.elim fun P hP => h P hP⟩
 
 end

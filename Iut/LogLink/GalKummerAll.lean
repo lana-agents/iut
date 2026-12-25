@@ -42,7 +42,7 @@ added.
   `fullAct`: the action on regions, with `fullAct_mul`, `fullAct_one`, `isAdelic_fullAct`.
 * **`logVol_fullAct`**: `log-vol(W·S) = log-vol(W_non·S)`: the archimedean components do not
   change log-volumes; so `log-vol(W·S) = shift(W_non) + log-vol(S)` (`logVol_fullAct_adelic`).
-* `FullKummer L` (resp. `FullGalKummer L`): Kummer data at every vertex of a log-theta-lattice and
+* `FullKummer D` (resp. `FullGalKummer D`): Kummer data at every vertex of a log-theta-lattice and
   every place, with the nonarchimedean components arising from automorphisms of the unit groups
   (resp. Galois groups) and the archimedean components from `{±1} × Aut` (resp. `Gal(ℂ/ℝ)`).
   **`FullKummer.logVol_transport`**: the transport between any two vertices, over all places,
@@ -532,18 +532,20 @@ variable {D}
 /-- **Kummer data at every vertex and every place**: nonarchimedean components arising from
 automorphisms of the unit groups (`AnabelianKummer`), archimedean components given by the factor
 indeterminacies (the unit-induced, log-shell preserving factor maps). -/
-structure FullKummer (L : LogThetaLattice D) where
+variable (D) in
+structure FullKummer where
   /-- The Kummer data at `V^non`. -/
-  non : AnabelianKummer L
+  non : AnabelianKummer D
   /-- The Kummer identifications at `V^arc`. -/
   arc : ℤ × ℤ → ArcScaling D
 
 /-- **Galois-induced Kummer data at every vertex and every place**: at `V^non` induced by
 automorphisms of the local Galois groups (`GalKummer`); at `V^arc` by `Gal(ℂ/ℝ)` on the factors
 (all signs `ε_j = 1`). -/
-structure FullGalKummer (L : LogThetaLattice D) where
+variable (D) in
+structure FullGalKummer where
   /-- The Kummer data at `V^non`. -/
-  non : GalKummer L
+  non : GalKummer D
   /-- The Kummer identifications at `V^arc`. -/
   arc : ℤ × ℤ → ArcScaling D
   /-- They are Galois automorphisms of the factors. -/
@@ -551,13 +553,13 @@ structure FullGalKummer (L : LogThetaLattice D) where
 
 namespace FullKummer
 
-variable {L : LogThetaLattice D} (K : FullKummer L)
+variable (K : FullKummer D)
 
 /-- The Kummer identification of the vertex `a`, at all places. -/
 def kum (a : ℤ × ℤ) : FullScaling D := (K.non.kum a, K.arc a)
 
 /-- The `LatticeKummer` data at `V^non` (unit-inducedness discharged). -/
-def toLatticeKummer : LatticeKummer L := K.non.toLatticeKummer
+def toLatticeKummer : LatticeKummer D := K.non.toLatticeKummer
 
 /-- **The archimedean factor maps are unit-induced and log-shell preserving.** -/
 theorem arc_factor (a : ℤ × ℤ) (i : Fin (nC D))
@@ -613,26 +615,26 @@ theorem distortion_eq_zero (a b : ℤ × ℤ) : K.toLatticeKummer.model.distorti
 theorem xi_iff_ss : XiPrinciple K.toLatticeKummer ↔ SSIneq D :=
   K.non.xi_iff_ss
 
-variable (L) in
+variable (D) in
 /-- The trivial Kummer data at all places. -/
-def trivial : FullKummer L := ⟨(GalKummer.trivial L).toAnabelianKummer, 1⟩
+def trivial : FullKummer D := ⟨(GalKummer.trivial D).toAnabelianKummer, 1⟩
 
-variable (L) in
+variable (D) in
 /-- **Alien Kummer data at all places**: P20's alien data at `V^non` (`AnabelianKummer.alt`) and
 the inversion of the units (`ε = −1` at the label `1`, i.e. `x ↦ −x`) at `V^arc` at the vertices
 with `n + m` odd. -/
-def alt : FullKummer L where
-  non := AnabelianKummer.alt L
+def alt : FullKummer D where
+  non := AnabelianKummer.alt D
   arc a := fun i _ => (1, if Even (a.1 + a.2) then 1 else Pi.mulSingle (labOne D i) (-1))
 
 end FullKummer
 
 namespace FullGalKummer
 
-variable {L : LogThetaLattice D} (K : FullGalKummer L)
+variable (K : FullGalKummer D)
 
 /-- Galois-induced Kummer data at all places are Kummer data at all places. -/
-def toFullKummer : FullKummer L := ⟨K.non.toAnabelianKummer, K.arc⟩
+def toFullKummer : FullKummer D := ⟨K.non.toAnabelianKummer, K.arc⟩
 
 /-- **The archimedean components are Galois automorphisms of the packets.** -/
 theorem arc_mem_galAut (a : ℤ × ℤ) (i : Fin (nC D))
@@ -648,26 +650,26 @@ theorem arc_mem_galAut (a : ℤ × ℤ) (i : Fin (nC D))
 theorem xi_iff_ss : XiPrinciple K.toFullKummer.toLatticeKummer ↔ SSIneq D :=
   K.toFullKummer.xi_iff_ss
 
-variable (L) in
+variable (D) in
 /-- The trivial Galois-induced Kummer data at all places. -/
-def trivial : FullGalKummer L := ⟨GalKummer.trivial L, 1, fun _ _ _ _ => rfl⟩
+def trivial : FullGalKummer D := ⟨GalKummer.trivial D, 1, fun _ _ _ _ => rfl⟩
 
 end FullGalKummer
 
 /-- **`classicalABC_of_thm311` for Kummer data at all places.** -/
-theorem classicalABC_of_thm311_full (L : ∀ D : InitialThetaData.{0}, LogThetaLattice D)
-    (K : ∀ D, FullKummer (L D)) (h : ∀ D, Thm311 (L D) (K D).toLatticeKummer)
+theorem classicalABC_of_thm311_full (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
+    (K : ∀ D, FullKummer D) (h : ∀ D, Thm311 (L D) (K D).toLatticeKummer)
     (hx : ∀ D, XiPrinciple (K D).toLatticeKummer) : ClassicalABC :=
   classicalABC_of_thm311_anabelian L (fun D => (K D).non) h hx
 
 /-- Step (xi) for lattices with Galois-induced Kummer data at all places implies
 `ClassicalABC`; by `FullGalKummer.xi_iff_ss` this hypothesis is `SSIneq`. -/
 theorem classicalABC_of_xi_full
-    (hx : ∀ D : InitialThetaData.{0}, ∃ (L : LogThetaLattice D) (K : FullGalKummer L),
+    (hx : ∀ D : InitialThetaData.{0}, ∃ K : FullGalKummer D,
       XiPrinciple K.toFullKummer.toLatticeKummer) : ClassicalABC :=
   classicalABC_of_xi_gal fun D => by
-    obtain ⟨L, K, h⟩ := hx D
-    exact ⟨L, K.non, h⟩
+    obtain ⟨K, h⟩ := hx D
+    exact ⟨K.non, h⟩
 
 end
 

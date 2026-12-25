@@ -33,7 +33,7 @@ bicontinuous ring isomorphisms.
   (`logKummer_shift`).
 * **The log-link and the Gaussian Θ-link do not commute** (IUT III, Definition 1.4: the
   log-theta-lattice is far from commutative; Remark 1.4.1): `log_theta_not_commute`. A Θ-link
-  identifies the units (P19, `ThetaLinkIso.unitEquiv`) and sends `q^N ↦ q^{N·j²}` at the label
+  identifies the units (its unit portion; WP-T's `unitIso`) and sends `q^N ↦ q^{N·j²}` at the label
   `j` (P19, `gaussLink`); the log-link sends some unit to `q^N`. So for `j² ≠ 1` no pair of maps
   with these properties makes the square commute on that unit.
 -/

@@ -64,7 +64,8 @@ and these are "[nonempty!] sets of isomorphisms". IUT III, Definition 3.8 (ii)
 * **Frobenius-picture** (Cor. 4.10 (vi)): `frobeniusPicture D C n := thetaLink D C` for the arrow
   `n → n + 1`. `arrow_perm_eq_add`, `not_swap_adjacent'` are facts about the oriented graph
   `… → • → • → …` (a permutation of `ℤ` respecting the arrows is a translation); they do not use
-  the link (**combinatorial**, the same statements as in the old `Iut/ThetaLink/Link.lean`).
+  the link (**combinatorial**, the same statements as in the old `Iut/ThetaLink/Link.lean`,
+  deleted in WP-Λ).
 * **Étale-picture** (Cor. 4.11 (i), (ii)): the mono-analytic core of every vertex is the same
   family `fmuModel D v` (**by construction**: the strips of all vertices are those of `D`), and
   `etale_core_full`: every automorphism of the core is induced by an element of the link from any
