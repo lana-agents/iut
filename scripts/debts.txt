@@ -27,12 +27,12 @@
 # pass-through only: HT.exists_psiNF_nonempty (ψ^NF_j nonempty for every label j) uses
 # chi_surjective. The other WP-H2g results (ψ^NF_j full for a suitable δ, label 1, HT.Iso
 # compatibility) use no named hypothesis. No new debt.
-# WP-K (2026-12-25, PR #83, Multiradial/Kummer/Mod.lean): hDGC +8, hEl +8 (442 -> 450, 136 -> 144),
-# pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the three statements about it, plus the
-# section variable line and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
+# WP-K (2026-12-25, PR #83, Multiradial/Kummer/{Mod,Lattice}.lean): hDGC +13, hEl +13 (442 -> 455, 136 -> 149),
+# pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
+# the lattice vertices ht D a and thm311_ii_partial (c), plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
-hDGC	450	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	144	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	455	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	149	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
