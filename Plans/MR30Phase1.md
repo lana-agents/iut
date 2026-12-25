@@ -1222,6 +1222,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   (vertical, horizontal and bi-coricity). 1–1.5 k. Removes shells #2, #16, #17, #24.
 - **WP-K** (after Λ, RAW) *Kummer isomorphisms* `kumRegion`, `kumSplit`, `kumMOD` (II Cor 4.6 (iii), 4.8;
   III Prop 3.5 (i), 3.10 (i)). **← From here (ii) and (iii) are stated.** 1.5–2 k.
+  **Started 2026-12-25 (branch `wp-k`, PR open; status below is updated as the work lands).**
 - **WP-ii** (after K) *Proof of (ii)*: (a) from `logIterSet_subset_logShell` generalised to packets
   (Prop 3.5 (ii)(a), (b)) and Prop 3.9 volumes; (b) Prop 3.5 (ii)(c) on genuine splitting monoids; (c)
   Prop 3.10. 1.5–2 k.
