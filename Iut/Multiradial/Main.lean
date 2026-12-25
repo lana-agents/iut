@@ -44,7 +44,7 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
     are not constructed (WP-B0b, WP-B2a; the theta class `thetaClassV` of WP-B0c exists,
-    conditional on the flagged `ThetaYddCompatV`, and is not used here), and are not used;
+    conditional on a flagged compatibility hypothesis, and is not used here), and are not used;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
