@@ -14,7 +14,8 @@ This file collects what the library states and proves about IUT III, Theorem 3.1
 variable is `D : InitialThetaData.{0}`, and the only hypothesis is `h : Phase1Hyp D`. Nothing
 here is new mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW,
 WP-Λ2), `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and
-`Kummer/ThetaLink.lean` (WP-iii). A full account, with every deviation from the paper, is `Plans/Phase1Status.md`.
+`Kummer/ThetaLink.lean` (WP-iii). A full account, with every deviation from the paper, is
+`Plans/Phase1Status.md`.
 
 **`thm311` is not IUT III, Theorem 3.11.** It is much weaker. The main gaps:
 
