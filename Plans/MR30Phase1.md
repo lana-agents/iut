@@ -557,8 +557,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     construction in this model of `π₁(†D^⊛)`, not an anabelian theorem. Kummer map
     `F_mod^× ↪ H¹(Aut(Π), Ẑ(1))` injective for any action through a continuous
     `pr : Aut(Π) → Gal(F̄/F_mod)` with open image (`kummerStar_injective`, via `kummerQ_injective_of_isOpen`: open image ⇒ finite
-    fixed field ⇒ number field ⇒ Kummer-faithful). Coricity of the Kummer reading
-    `kumFmodStar_transport` (transport invariance at the level of `D^⊚`s), generic in `pr`, no
+    fixed field ⇒ number field ⇒ Kummer-faithful). Transport invariance of the Kummer reading
+    `kumFmodStar_transport` (at the level of `D^⊚`s; not the paper's coricity, see the caveats below), generic in `pr`, no
     named hypothesis. **Caveats (by construction, review of PR #59):** these hold with `σ_a`
     replaced by *any* element of `Aut(Π)` (content: `ContH1.conjSMul_eq`; `sigmaOfIds` enters no
     proof), and the coefficient leg `σ·` on the model `Ẑ(1)` is a choice fixing the `Ẑ^×`
