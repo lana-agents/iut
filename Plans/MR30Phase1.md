@@ -1371,6 +1371,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
   Prop 3.10. 1.5–2 k.
 - **WP-iii** ∥ (after K, B1) *Proof of (iii)* (a)–(d): Thm 1.5 (iii), (iv); Thm 2.2 (multiradiality of theta
   monoids) and Cor 2.3. 1.5–2.5 k. **May need splitting** (Thm 2.2 alone is MR28-sized).
+  - *Status (branch `wp-iii`, started 2026-12-25): in progress.* Builds on WP-K (PR #83) and WP-Λ2
+    (PR #85), both merged into the branch. File `Iut/Multiradial/Thm311iii.lean` (planned).
 - **WP-30** (after ii, iii) *Final assembly.* `Phase1Hyp D`; `thm311 (h : Phase1Hyp D)`; `#print axioms`;
   `shell_lint.sh --report Iut.Multiradial.Main` with no `shell`/`statement`/`baseline` entries in the closure;
   a comparator challenge file; the comparison with `thetaPilotOn` (shell #40). 0.5–1 k.
