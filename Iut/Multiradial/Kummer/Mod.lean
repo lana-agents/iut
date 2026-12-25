@@ -59,7 +59,7 @@ noncomputable section
 namespace Iut.Multiradial.Kummer
 
 open CategoryTheory NumberField Iut.HodgeTheater Iut.Multiradial.Theater Iut.Multiradial.Global
-  Iut.Frobenioid Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19
+  Iut.Frobenioid Iut.Anabelian Iut.Reconstruction Iut.Reconstruction.Thm19 Belyi.Anabelian
 
 variable {D : InitialThetaData.{0}}
 
