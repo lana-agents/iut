@@ -95,7 +95,8 @@ def reg (P) : (raw D).F.obj P → Set ((LogShell.capsuleShells D).obj P)
                                                    -- ⏳ the region in the Frobenius-like container
                                                    -- through the Kummer isos (WP-K)
 
--- ⏳ lattice and Kummer isomorphisms (MR22–MR29)
+-- ✅ lattice (WP-Λ, PR #81); Kummer isomorphisms partly (WP-K, PR #83, `Kummer/Lattice.lean`; the
+-- actual Lean types differ from the sketch below, see §4 WP-K)
 def ht (a : ℤ × ℤ) : HT D                          -- genuine Θ^{±ell}NF-Hodge theater (bridges)
 def vert (a) : LogLinkHom (ht D a).F (ht D (a.1, a.2+1)).F            -- log-link (genuine, MR26)
 def horiz (a) : ThetaLGPLink (ht D a) (ht D (a.1+1, a.2))             -- Θ×μ_LGP-link (MR25/MR29)
