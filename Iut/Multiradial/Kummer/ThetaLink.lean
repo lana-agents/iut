@@ -75,10 +75,10 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
 * `kumConj_dLink`, `fmuInduced_subset_kumConj` (**proved**; Thm. 1.5 (iii): the Kummer isomorphisms
   "are compatible with the poly-isomorphisms of (ii)"). Every member of `fmuInduced c` is the
   Kummer transport of the unit portion of an element `L` of the horizontal arrow that lies over
-  `c`, i.e. with `horizVdash L = c`. Conversely, `kumConj L` lies over `horizVdash L`. The
-  construction behind `fmuInduced_subset_kumConj` is WP-Λ2's `liftFmu`. That `liftFmu` *is* the
-  Kummer transport of `fmuMap` holds **by definition** of `liftUnits`. The proved inputs are the
-  surjectivity of the horizontal arrows on unit portions (WP-T) and [Mzk2], Prop. 3.2.
+  `c`, i.e. with `horizVdash L = c`. Conversely, `kumConj L` lies over `horizVdash L`. The element
+  `L` is WP-T's `ofUnits` with unit portions `kumConjInv φ`. For `φ = fmuMap σ` these unit portions
+  unfold to WP-Λ2's `liftFmu σ` (**by definition** of `liftUnits`; the proof does not use this).
+  The proved input is the surjectivity of the horizontal arrows on unit portions (WP-T).
 * `unitIsoQ_surjective`, `kumConjQ_surjective` (**proved**; IUT III, Thm. 2.2 (i), the second
   arrow `Aut_{F⊩▶×μ}(−) ↠ Aut_{F⊢×μ}(−)` is surjective and compatible with the Kummer
   isomorphisms of Thm. 1.5 (iii)). This is proved for WP-T's `q`-pilot strip `qPilotData D`
