@@ -168,6 +168,12 @@ theorem exists_primeVal_eq_one (v : HeightOneSpectrum (𝓞 K)) :
   rw [e2]
   rfl
 
+/-- **A number field has a prime**: `𝓞_K` is not a field, so a maximal ideal is nonzero. -/
+theorem nonempty_heightOneSpectrum : Nonempty (HeightOneSpectrum (𝓞 K)) := by
+  obtain ⟨M, hM⟩ := Ideal.exists_maximal (𝓞 K)
+  exact ⟨⟨M, hM.isPrime,
+    Ring.ne_bot_of_isMaximal_of_not_isField hM (NumberField.RingOfIntegers.not_isField K)⟩⟩
+
 end NumberField
 
 /-! ### Endomorphisms of `Ẑ(1)` act on `μ_n` as powers -/
@@ -461,6 +467,40 @@ theorem eq_of_map_kummerQ_mem (hpr : Continuous pr)
     ∀ z, χ z = z := by
   obtain ⟨g, hg0, hg⟩ := h
   exact (eq_of_map_kummerQ_mem_of_pos hpr hopen w (by rw [hf]; simp) χ hχc hχ hg0 hg.symm).1
+
+/-! ### Restriction to an open subgroup (one piece of the limit form) -/
+
+/-- **Restriction `H¹(Q, Ẑ(1)) → H¹(H, Ẑ(1))`** to a subgroup `H ≤ Q`, which acts on `Ẑ(1)` through
+`pr ∘ ι_H` (`ContH1.map` along the inclusion; by definition). -/
+def resQ (H : Subgroup Q) : HQ pr →* HQ (pr.comp H.subtype) :=
+  ContH1.map H.subtype continuous_subtype_val
+    (MonoidHom.id (ZHatOne K Ω) : Coef pr →* Coef (pr.comp H.subtype)) continuous_id
+    fun _ _ => rfl
+
+/-- **The Kummer map of `H` is the restriction of that of `Q`**: `res_H ∘ κ_Q = κ_H` (unfolding;
+both are inflations of `kummerZHat`). -/
+theorem resQ_kummerQ (hpr : Continuous pr) (H : Subgroup Q) (f : Kˣ) :
+    resQ H (kummerQ hpr f) =
+      kummerQ (pr := pr.comp H.subtype) (hpr.comp continuous_subtype_val) f := by
+  obtain ⟨c, hc⟩ := ContH1.mk_surjective (kummerZHat K Ω f)
+  simp only [kummerQ, MonoidHom.comp_apply, ← hc, infl, resQ, ContH1.map_mk]
+  rfl
+
+/-- **Rigidity on an open subgroup `H` (one piece of the limit form of IUT I, Example 5.1 (v)).**
+The paper's compatibility is for the direct limit `lim→_H H¹(H, −)` over the open subgroups `H`.
+It suffices to have it for one `H` whose image in `Gal(Ω/K)` is open, with the classes of `K^×`
+restricted to `H` (`resQ_kummerQ`): a `Q`-equivariant automorphism `χ` of `Ẑ(1)` with
+`χ_*(κ(f)|_H) = κ(g)|_H`, `w(f) ≥ 1`, `w(g) ≥ 0`, is the identity, and `w(g) = w(f)`. This is
+`eq_of_map_kummerQ_mem_of_pos` applied to `pr ∘ ι_H` (a specialisation). -/
+theorem eq_of_map_resQ_kummerQ (hpr : Continuous pr) (H : Subgroup Q)
+    (hopen : IsOpen ((pr.comp H.subtype).range : Set (Ω ≃ₐ[K] Ω))) (w : Kˣ →* Multiplicative ℤ)
+    {f : Kˣ} (hf : 1 ≤ Multiplicative.toAdd (w f)) (χ : ZHatOne K Ω ≃* ZHatOne K Ω)
+    (hχc : Continuous χ) (hχ : ∀ q z, χ (pr q • z) = pr q • χ z) {g : Kˣ} (hg0 : g ∈ intUnits w)
+    (hg : coefMap (pr.comp H.subtype) χ.toMonoidHom hχc (fun q z => hχ q z)
+      (resQ H (kummerQ hpr f)) = resQ H (kummerQ hpr g)) :
+    (∀ z, χ z = z) ∧ w g = w f := by
+  rw [resQ_kummerQ, resQ_kummerQ] at hg
+  exact eq_of_map_kummerQ_mem_of_pos _ hopen w hf χ hχc _ hg0 hg
 
 /-! ### Uniqueness of the isomorphism of cyclotomes -/
 
