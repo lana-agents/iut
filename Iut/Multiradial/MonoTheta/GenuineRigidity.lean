@@ -331,7 +331,7 @@ theorem etThCor218_of_thetaAutLift {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
 /-- `etThCor218_of_thetaAutLift` with `TempSlim Π^tp_Y̲` replaced by the published `TempSlimPiX`
 at `X̲_v` ([SemiAnbd] Ex. 3.10), via `tempSlim_piYTemp`. `hA` is not discharged here (at the theta
 class it is `thetaAutLift_thetaClassV`). -/
-theorem etThCor218_of_etThCor219_of_tempSlimPiX {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
+theorem etThCor218_of_thetaAutLift_of_tempSlimPiX {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hA : ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)
       (repCocycle x)) :

@@ -64,8 +64,8 @@ def EtThProp24V (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.
   CoordChange.EtThProp24 (Xv D v).E hgp_Xv_le (canonicalValuationSubring (Kv D v)) (Vv_comap D v)
 
 /-- **`ι⁻¹(Π^tp_Y) = Π^tp_Y̲` and `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲` at `v ∈ V^bad`**
-(`CoordChange.ThetaYCompat` at the data of `X̲_v`, `P_Y = piYTemp hv`, `P_Ÿ = piYddTemp hv`). **Flagged, not proved; not a
-published statement** (expected true, possibly false as formalised; see the generic docstring),
+(`CoordChange.ThetaYCompat` at the data of `X̲_v`, `P_Y = piYTemp hv`, `P_Ÿ = piYddTemp hv`).
+**Flagged, not proved; not a published statement** (expected true, possibly false as formalised; see the generic docstring),
 recorded in `scripts/debts.txt`. -/
 def ThetaYCompatV : Prop :=
   CoordChange.ThetaYCompat (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
