@@ -22,7 +22,9 @@
 # is stale, with --deps-strict if a module of a dependency (not of iut itself) is stale.
 #
 # Environment: LAKE_CACHE_REPO (default lana-agents/iut); LAKE_CACHE_LOCAL=DIR takes the
-# assets from DIR (output of scripts/lake-cache-pack.sh) instead of downloading them (CI test).
+# assets from DIR (output of scripts/lake-cache-pack.sh) instead of downloading them (CI test);
+# LAKE_CACHE_404_TRIES (default 4) is the number of attempts per asset when GitHub answers with
+# an HTTP error such as 404, as happens briefly while a release is being republished.
 set -euo pipefail
 
 force=false
@@ -124,7 +126,8 @@ else
   rm -f "$stamp"
   mkdir -p "$root/.lake"
   # xz verifies the integrity of the stream; a truncated or corrupt download fails here.
-  # A broken connection mid-stream (or a release being republished) restarts the extraction.
+  # A broken connection mid-stream (or a release being republished) restarts the extraction,
+  # after re-fetching the manifest: the part names change when the release is republished.
   extract_ok=false
   for attempt in 1 2 3; do
     if for part in "${parts[@]}"; do
@@ -135,6 +138,14 @@ else
     fi
     log "download or extraction failed (attempt $attempt of 3)"
     sleep $((attempt * 5))
+    if new="$(fetch_asset "$tag" lake-cache-manifest.txt 2>/dev/null)" && [ -n "$new" ] \
+        && [ "$new" != "$manifest" ]; then
+      log "the manifest of $tag changed (republished); using the new parts"
+      manifest="$new"
+      mapfile -t parts < <(sed -n 's/^part \([^ ]*\) .*/\1/p' <<<"$manifest")
+      [ "${#parts[@]}" -gt 0 ] || die "the manifest of $tag lists no parts"
+      stamp_value="$tag $(sha256sum <<<"$manifest" | cut -c1-64)"
+    fi
   done
   $extract_ok || die "download or extraction of $tag failed (rerun to retry)"
   echo "$stamp_value" > "$stamp"
