@@ -502,6 +502,97 @@ theorem eq_of_map_resQ_kummerQ (hpr : Continuous pr) (H : Subgroup Q)
   rw [resQ_kummerQ, resQ_kummerQ] at hg
   exact eq_of_map_kummerQ_mem_of_pos _ hopen w hf χ hχc _ hg0 hg
 
+/-! ### Kummer classes of a finite extension (the `F̄^×` form of the limit) -/
+
+section Transfer
+
+variable {L : Type} [Field L] [CharZero L]
+
+variable (K) in
+/-- The index `n` of `KummerIndex L` as an index of `KummerIndex K` (characteristic `0`). -/
+def reIdx {L : Type} [Field L] (j : KummerIndex L) : KummerIndex K :=
+  ⟨j.n, Nat.cast_ne_zero.2 j.n_ne_zero⟩
+
+variable (K L Ω) in
+/-- **The canonical identification `Ẑ(1)_K = Ẑ(1)_L`** for two fields of characteristic `0`: both
+are `lim_n μ_n(Ω)` over all `n ≥ 1` (`KummerIndex K` and `KummerIndex L` are both `{n ≠ 0}`); the
+map is the reindexing `(z_n)_n ↦ (z_n)_n` (by definition). -/
+def zHatOneTransfer : ZHatOne K Ω ≃ₜ* ZHatOne L Ω where
+  toFun z := ⟨fun j => (z : ∀ i : KummerIndex K, Mu i.n Ω) (reIdx K j),
+    fun i j h => z.2 (reIdx K i) (reIdx K j) h⟩
+  invFun z := ⟨fun i => (z : ∀ j : KummerIndex L, Mu j.n Ω) (reIdx L i),
+    fun i j h => z.2 (reIdx L i) (reIdx L j) h⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' _ _ := rfl
+  continuous_toFun := Continuous.subtype_mk
+    (continuous_pi fun j => ((continuous_apply (reIdx K j)).comp continuous_subtype_val :
+      Continuous fun z : ZHatOne K Ω => (z : ∀ i : KummerIndex K, Mu i.n Ω) (reIdx K j))) _
+  continuous_invFun := Continuous.subtype_mk
+    (continuous_pi fun i => ((continuous_apply (reIdx L i)).comp continuous_subtype_val :
+      Continuous fun z : ZHatOne L Ω => (z : ∀ j : KummerIndex L, Mu j.n Ω) (reIdx L i))) _
+
+/-- The identification commutes with every Galois action (by definition of the actions). -/
+lemma zHatOneTransfer_smul {F : Type} [Field F] [Algebra F Ω] (σ : Ω ≃ₐ[F] Ω) (z : ZHatOne K Ω) :
+    zHatOneTransfer K Ω L (σ • z) = σ • zHatOneTransfer K Ω L z := rfl
+
+variable (L) in
+/-- **An automorphism `χ` of `Ẑ(1)_K`, read on `Ẑ(1)_L`** (conjugation by `zHatOneTransfer`; by
+definition). -/
+def transferAut (χ : ZHatOne K Ω ≃* ZHatOne K Ω) : ZHatOne L Ω ≃* ZHatOne L Ω :=
+  ((zHatOneTransfer K Ω L).toMulEquiv.symm.trans χ).trans (zHatOneTransfer K Ω L).toMulEquiv
+
+lemma continuous_transferAut {χ : ZHatOne K Ω ≃* ZHatOne K Ω} (hχc : Continuous χ) :
+    Continuous (transferAut L χ) :=
+  (zHatOneTransfer K Ω L).continuous.comp (hχc.comp (zHatOneTransfer K Ω L).symm.continuous)
+
+variable [Algebra L Ω] {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
+  {prL : H →* (Ω ≃ₐ[L] Ω)}
+
+/-- `χ` read on `Ẑ(1)_L` is `H`-equivariant if `H` acts on `Ẑ(1)` through `Q` (`hact`). -/
+lemma transferAut_smul (ι : H →* Q) (hact : ∀ h (z : ZHatOne K Ω), prL h • z = pr (ι h) • z)
+    {χ : ZHatOne K Ω ≃* ZHatOne K Ω} (hχ : ∀ q z, χ (pr q • z) = pr q • χ z) (h : H)
+    (z : ZHatOne L Ω) : transferAut L χ (prL h • z) = prL h • transferAut L χ z := by
+  change zHatOneTransfer K Ω L (χ ((zHatOneTransfer K Ω L).symm (prL h • z))) =
+    prL h • zHatOneTransfer K Ω L (χ ((zHatOneTransfer K Ω L).symm z))
+  rw [← zHatOneTransfer_smul, hact, ← hχ, ← hact]
+  rfl
+
+variable [IsGalois L Ω]
+
+/-- **Cyclotomic rigidity with the Kummer classes of a finite extension (the `F̄^×` form of IUT I,
+Example 5.1 (v), generic).** In the paper the Kummer subset consists of the classes of `F̄^×` in
+`lim→_H H¹(H, μ_Ẑ)`, i.e. of elements of the fixed fields `L` of the open subgroups `H`. Here:
+`H` is a topological group acting on `Ω` over a field `L` (`prL : H → Gal(Ω/L)`, continuous with
+open image) and on `Ẑ(1)` through a homomorphism `ι : H → Q` (`hact`). Let `χ` be a continuous
+`Q`-equivariant automorphism of `Ẑ(1)`, read on `Ẑ(1)_L` by the canonical identification
+(`transferAut`). If `χ_*` maps the Kummer class in `H¹(H, Ẑ(1))` of some `f ∈ L^×` with
+`w(f) ≥ 1` to that of an integral `g ∈ L^×` (`w : L^× → ℤ`), then `χ = id` and `w(g) = w(f)`.
+
+This is `eq_of_map_kummerQ_mem_of_pos` over `L`. The case of a finite extension `L ⊆ Ω` of `K` with
+`H ≤ Q` open is an instance once `prL` (`pr` restricted to `H`, read in `Gal(Ω/L)`) is shown to be
+continuous with open image; that instantiation (`IntermediateField.fixingSubgroupEquiv` as a
+homeomorphism) is **not done**. -/
+theorem eq_of_map_kummerQ_ext (hprL : Continuous prL)
+    (hopen : IsOpen (prL.range : Set (Ω ≃ₐ[L] Ω))) (ι : H →* Q)
+    (hact : ∀ h (z : ZHatOne K Ω), prL h • z = pr (ι h) • z) (w : Lˣ →* Multiplicative ℤ)
+    {f g : Lˣ} (hf : 1 ≤ Multiplicative.toAdd (w f)) (hg0 : g ∈ intUnits w)
+    (χ : ZHatOne K Ω ≃* ZHatOne K Ω) (hχc : Continuous χ)
+    (hχ : ∀ q z, χ (pr q • z) = pr q • χ z)
+    (hg : coefMap prL (transferAut L χ).toMonoidHom (continuous_transferAut hχc)
+      (transferAut_smul ι hact hχ) (kummerQ hprL f) = kummerQ hprL g) :
+    (∀ z, χ z = z) ∧ w g = w f := by
+  obtain ⟨hid, hw⟩ := eq_of_map_kummerQ_mem_of_pos hprL hopen w hf (transferAut L χ)
+    (continuous_transferAut hχc) (transferAut_smul ι hact hχ) hg0 hg
+  refine ⟨fun z => ?_, hw⟩
+  have := hid (zHatOneTransfer K Ω L z)
+  change zHatOneTransfer K Ω L (χ ((zHatOneTransfer K Ω L).symm (zHatOneTransfer K Ω L z))) =
+    zHatOneTransfer K Ω L z at this
+  rw [ContinuousMulEquiv.symm_apply_apply] at this
+  exact (zHatOneTransfer K Ω L).injective this
+
+end Transfer
+
 /-! ### Uniqueness of the isomorphism of cyclotomes -/
 
 /-- **`ψ_* : H¹(Q, Λ) → H¹(Q, Ẑ(1))`** for a continuous `Q`-equivariant homomorphism
