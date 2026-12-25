@@ -66,6 +66,13 @@ structure LogColumn where
 
 namespace LogColumn
 
+variable (k) in
+/-- The tautological local vertical line: tautological log-links, identity Kummer
+isomorphisms. -/
+def taut : LogColumn k :=
+  ⟨fun _ => ⟨RingEquiv.refl k, continuous_id, continuous_id⟩, fun _ => RingEquiv.refl k,
+    fun _ => continuous_id, fun _ => continuous_id⟩
+
 variable (C : LogColumn k)
 
 /-- **The images of the iterates of the log-links**: `iter 0 m` is the unit group `O^×` of

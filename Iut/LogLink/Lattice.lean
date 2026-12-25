@@ -78,13 +78,6 @@ theorem nonempty_logLinkHT (H₁ H₂ : ThetaPmEllNFHT D) : Nonempty (LogLinkHT 
 
 /-! ### The log-theta-lattice -/
 
-/-- The tautological local vertical line: tautological log-links, identity Kummer
-isomorphisms. -/
-def LogColumn.taut (k : Type*) [Field k] [Valued k (WithZero (Multiplicative ℤ))] :
-    LogColumn k :=
-  ⟨fun _ => ⟨RingEquiv.refl k, continuous_id, continuous_id⟩, fun _ => RingEquiv.refl k,
-    fun _ => continuous_id, fun _ => continuous_id⟩
-
 variable (D) in
 /-- **The (Gaussian) log-theta-lattice** (IUT III, Definition 1.4). -/
 structure LogThetaLattice where
