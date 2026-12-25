@@ -243,6 +243,7 @@ import Iut.EtaleTheta.TemperedLevelTwo
 import Iut.EtaleTheta.TemperedNGonInput
 import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
+import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassSystem
 import Iut.EtaleTheta.ThetaClassTransport
 import Iut.EtaleTheta.ThetaCohomology
