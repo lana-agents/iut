@@ -113,7 +113,8 @@ theorem kumMOD_loc (A : HT D) (x : (Fmod D)ˣ) :
 
 /-- **IUT III, Prop. 3.10 (i), `M^⊛_MOD`, compatibility with the raw output (c)**: the Kummer
 isomorphism at any vertex `A` carries the Frobenius-like `F_mod^×` into the datum (c)
-(`Raw.modRun`), and every element of the datum is reached. From `MMODk_vertex`. -/
+(`Raw.modRun`), and every element of the datum is reached. From `frobMOD_eq_modRun` and `kumMOD_loc`
+(by construction), not from `MMODk_vertex`. -/
 theorem kumMOD_MOD (A : HT D) (P : Input D) :
     Set.range (fun x : (Fmod D)ˣ => locMod D (kumModEt A (kumMOD hEl hS hDGC hj A x) : Fmod D)) =
       Raw.modRun D P := by

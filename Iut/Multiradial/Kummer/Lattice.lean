@@ -17,7 +17,7 @@ vertices `ht D a` of WP-Λ's Gaussian log-theta-lattice (`Lattice/Lattice.lean`)
 parts of IUT III, Theorem 3.11 (ii) that are proved for them (`thm311_ii_*`).
 
 * `kumRegion D (n, m)`: the region of the vertex `(n, m)` in the coordinates of `Prc(n,∘D⊢_T)`,
-  for the column `m ↦ ht D (n, m)` (`Kummer.kumRegion`).
+  for the column `m ↦ ht D (n, m)` (`Kummer.kumRegion`). The region is the same for every `m`.
 * `kumSplit D a v`: the Kummer isomorphism of the semi-simplified monoids modulo `μ` at
   `v ∈ V^non` (`Kummer.kumSplit v`). **It does not depend on the vertex `a`**: the Frobenius-like
   units are the model's (see `Kummer/Split.lean`); the argument `a` is kept to match the
@@ -34,11 +34,12 @@ parts of IUT III, Theorem 3.11 (ii) that are proved for them (`thm311_ii_*`).
 * (b) `kumSplit_gen` with `gaussRun_coric` (holds by construction) and `kumUnits_smul` (proved,
   `G_v`-equivariance);
 * (c) `kumMOD_MOD` (`M^⊛_MOD` of every vertex, through the Kummer isomorphism, is the datum (c)
-  of the raw output; from the unconditional `MMODk_vertex`).
+  of the raw output; from `frobMOD_eq_modRun` and `kumMOD_loc`, by construction).
 
 Missing for Theorem 3.11 (ii): the log-volume clause of (a) (Prop. 3.9), the tensor packets and
 `V^arc`, the splitting monoids `Ψ^⊥_{F_LGP}` of (b), and the non-compatibility of `M_mod` in (c)
-(work package WP-ii, and the open WP-B0b/B0c, WP-B2a for (b)).
+(work package WP-ii; for (b) also the Gaussian monoids on the HTs and the evaluation sections at
+the genuine `Π_v`, WP-H2 and WP-B2a; `thetaClassV` of WP-B0c exists but is not used here).
 -/
 
 noncomputable section
@@ -105,7 +106,7 @@ theorem thm311_ii_b_gen (a : ℤ × ℤ) (v : Vnon D) (j : Fin (lstar D + 1)) (t
   ⟨Kummer.kumSplit_gen v, Kummer.gaussRun_coric v a.1 j t⟩
 
 /-- (c) of the partial Theorem 3.11 (ii): the localisations of `kumMOD` at the vertex `a`, over
-all of `F_mod^×`, form the datum (c) of the raw output (from the unconditional `MMODk_vertex`). -/
+all of `F_mod^×`, form the datum (c) of the raw output (`frobMOD_eq_modRun`, `kumMOD_loc`). -/
 theorem thm311_ii_c_MOD (a : ℤ × ℤ) (P : Input D) :
     Set.range (fun x : (Fmod D)ˣ =>
       locMod D (Kummer.kumModEt (ht D a) (kumMOD hEl hS hDGC hj a x) : Fmod D)) =
