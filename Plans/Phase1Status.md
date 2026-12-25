@@ -1,8 +1,7 @@
 # MR30 Phase I: status of the formalised IUT III, Theorem 3.11
 
 *2026-12-25, WP-30 (PR #89, branch `wp-30`). Lean: `Iut/Multiradial/Thm311.lean`. This is the state of
-`main` (which contains WP-Λ2, #85) plus the open PRs #84 (WP-RAW2), #86 (WP-iii) and #87 (WP-ii), which
-this branch contains. If one of them changes before it merges, this document has to be updated.*
+`main` after WP-K (#83), WP-RAW2 (#84), WP-Λ2 (#85), WP-iii (#86, partial) and WP-ii (#87), all merged.*
 
 **Summary.** `thm311 (h : Phase1Hyp D)` is a theorem about objects computed from
 `D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of four named, published
@@ -11,9 +10,18 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
 
 - (i) is stated for a raw output that lacks the splitting monoids `Ψ^⊥_LGP`, the action of `Ism` on the
   packets and the archimedean packets. Its functoriality part is formal given `run`, as in the paper.
-- (ii) and (iii) are conjunctions of partial results. Several of them hold by construction, the
-  Frobenius-like sides are taken from a model, and large parts ((ii)(b), the Frobenioids of (ii)(c),
-  (iii)(b), (c), most of (iii)(d), everything at `V^arc`) are not stated at all.
+- (ii) and (iii) are conjunctions of partial results. There is no single theorem `thm311_ii` or
+  `thm311_iii` in the library. (ii) is the conjunction of the separate WP-K lemmas
+  `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
+  lemmas `thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`, `thm311_ii_c_nonInterference`,
+  `thm311_ii_c_logKummer`. (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
+  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. Several conjuncts hold
+  by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
+  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), everything at `V^arc`) are not
+  stated at all.
+- **`thm311` may be vacuous.** The library constructs no `InitialThetaData` (IUT I Def 3.1), so it is not
+  shown that any `D` exists. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
+  formalised (§3.1).
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
 over" beyond what is stated and proved in Lean for the objects named below.
@@ -32,7 +40,8 @@ theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D
 ```
 
 `Thm311i`, `Thm311ii`, `Thm311iii` are `def … : Prop` in `Thm311.lean`. Each is the conjunction of the
-statements of existing theorems, written out (no new mathematics). The proofs are the existing theorems.
+statements of existing theorems, written out (no new mathematics). The proofs are the existing theorems
+(`thm311_i_of_phase1Hyp`, `thm311_ii_pieces`, `thm311_iii_pieces` just conjoin them).
 The paper statement is `references/iut3.txt` l.8925–9322. Its proof (l.9323) is: "The various assertions
 of Theorem 3.11 follow immediately from the definitions and the references quoted in the statements of
 these assertions."
@@ -67,7 +76,7 @@ at `Prc(n,∘D⊢_T) = coricProc D n`.
 | `packetVol … (kumPacket '' S) = componentVol … (packetProj '' S)` (`thm311_ii_a_vol`) | Prop 3.9 (ii) for the Kummer isomorphism of packets | **Proved** (WP-A3's `packetVol_eq`, injectivity of `modelEquiv`) |
 | `kumSplit D (n, m) v (σ • x) = …` (`thm311_ii_b_equivariant`) | (b), unit portions modulo `μ` only | **Proved** (`G_v`-equivariance, local class field theory). `kumSplit` does not depend on the vertex |
 | log-link of the strip kills `u` iff `u` is torsion (`thm311_ii_b_log`) | (b), "roots of unity" clause on unit portions (Prop 3.5 (ii)(c)) | **Proved** (kernel of the `p`-adic logarithm on units) |
-| `range (locMod ∘ kumModEt ∘ kumMOD …) = Raw.modRun …` (`thm311_ii_c_MOD`) | (c), the number field `M^⊛_MOD` | Proved from the unconditional `MMODk_vertex`. Datum (c) is the same for every input (**by construction**, `Raw.modF_map_run` is `rfl`). Uses `hEl`, `hS`, `hDGC`, `hj` through `kumMOD` |
+| `range (locMod ∘ kumModEt ∘ kumMOD …) = Raw.modRun …` (`thm311_ii_c_MOD`) | (c), the number field `M^⊛_MOD` | **By construction**: `kumMOD_MOD`, from `frobMOD_eq_modRun` and `kumMOD_loc` (`kumModEt_kumMOD`). Datum (c) is the same for every input (**by construction**, `Raw.modF_map_run` is `rfl`). Uses `hEl`, `hS`, `hDGC`, `hj` through `kumMOD` (pass-through only) |
 | `integralAll ∩ Raw.modRun = locMod '' μ(F_mod)` (`thm311_ii_c_nonInterference`) | Prop 3.10 (ii), first display | **Proved** (WP-C2's `MMODk_eq`, Kronecker via `LogLink.nonInterference`) |
 | log-links kill the units of integral elements of datum (c) (`thm311_ii_c_logKummer`) | (c), log-Kummer clause | **Proved** (non-interference + `thm311_ii_b_log`) |
 
@@ -79,8 +88,8 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 
 | Conjunct (Lean source) | Paper | How it holds |
 |---|---|---|
-| `kumConj '' horiz D a = Set.univ` (`kumConj_image`) | (iii)(a), `V^non`, `F^{⊢×μ}`-level | **Proved**, but **both sides are full**: the content is WP-T's `unitIso_surjective` (IUT II Cor 4.10 (iv)) and the equivariance of `kumTri` |
-| `fmuInduced c ⊆ {kumConj L : L ∈ horiz D a, horizVdash L = c}` (`fmuInduced_subset_kumConj`) | Thm 1.5 (iii): Kummer isos compatible with the poly-isos of (ii) | **Proved** (surjectivity of the horizontal arrows on unit portions) |
+| `kumConj '' horiz D a = Set.univ` (`kumConj_image`) | (iii)(a), `V^non`, `F^{⊢×μ}`-level | **Proved**, but **both sides are full**: `horiz D a = thetaLink D 1 = Set.univ` **by definition**, so the content is WP-T's `unitIso_surjective` (IUT II Cor 4.10 (iv)) and the equivariance of `kumTri` |
+| `fmuInduced c ⊆ {kumConj L : L ∈ horiz D a, horizVdash L = c}` (`fmuInduced_subset_kumConj`) | Thm 1.5 (iii): Kummer isos compatible with the poly-isos of (ii) | **Proved** (surjectivity of the horizontal arrows on unit portions; again from the fullness of `horiz`, which holds by definition) |
 | some `φ` is induced by no isomorphism of `D⊢_△` (`fmuInduced_not_full`) | Thm 1.5 (iii): "not full" (IUT II Rem 1.8.1) | **Proved** (`1 + p` is a non-torsion unit) |
 | integral Kummer classes of `M^⊛_mod(†D^⊚)` have trivial image in `O^{×μ}` (`fmod_unit_insulated`) | (iii)(d), insulation of Rem 2.3.2 | **Proved** from Prop 3.10 (ii) (WP-C2's `nonInterference`). For an arbitrary homomorphism `F_mod^× → O^×`, not the embedding at `v` |
 
@@ -132,7 +141,8 @@ None of these is a proof of the corresponding paper statement:
 `thm311_i` part 1 (formal given `run`); `possibleRegion_alg` and hence `thm311_ii_a_upperSemi`;
 `Raw.modF_map_run` (`rfl`); the independence of `modPosRun` and `packetIntegral` of the identifications;
 `frobRegion_eq`; `kumPacket` = identity on each factor; `kumSplit_gen`, `gaussRun_coric`;
-`kumModEt_kumMOD`, `kumMOD_loc`; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
+`kumModEt_kumMOD`, `kumMOD_loc`, `kumMOD_MOD` and hence `thm311_ii_c_MOD`; `kumSplit` independent of the
+vertex; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
 `oxMu_aut_fixes_torsion`; `etalePicture := Set.univ`; `thetaLink := Set.univ`.
 
 ---
@@ -141,14 +151,23 @@ None of these is a proof of the corresponding paper statement:
 
 ### 3.1 The hypothesis `Phase1Hyp D`
 
-Each conjunct is a named `Prop` about genuine objects with a line in `scripts/debts.txt`.
+Each conjunct is a named `Prop` about genuine objects with a line in `scripts/debts.txt`. None is proved
+in the library. The bundle itself has the line
+`Phase1Hyp 20 MR30 Phase II bundle Phase1StripHyp and hEl … the hypothesis of thm311`.
 
-| Conjunct | Used by | Source | Status |
-|---|---|---|---|
-| `Phase1StripHyp D` = `DeltaCharacteristic` (all `v ∈ V^non`) ∧ `PivCountable`, `PivGalSurj` (`v ∈ V^bad`) | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`) | `DeltaCharacteristic`: [AbsAnab] Lemma 1.3.8. `PivCountable`, `PivGalSurj`: André, Duke 2003, §4; [SemiAnbd] Prop 3.2 | published; exact form of the tempered statements **(verify)** (plan §3.1 row 7) |
-| `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `Thm311ii` (`kumMOD`) | [AbsTopI] Thm 1.7 (iii) | published |
-| `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `Thm311ii` (`kumMOD`); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published |
-| `AffOrbicurve.CanLift27ArithNonCM` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)** |
+| Conjunct | debts.txt line (name, owner, source as recorded) | Used by | Source | Status; possibly false / vacuous? |
+|---|---|---|---|---|
+| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
+| … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
+| … `PivCountable D v`, `v ∈ V^bad` | `PivCountable MR18 countability in [SemiAnbd] Prop 3.2` | via `Phase1StripHyp` | André, Duke 2003, §4; [SemiAnbd] Prop 3.2 | published; exact form **(verify)** (plan §3.1 row 7); not flagged as possibly false |
+| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. Expected true; not shown possibly false |
+| `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
+| `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
+| `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
+
+**Vacuity.** Apart from the possibly false conjunct above: the library constructs no
+`InitialThetaData` (IUT I Def 3.1; this needs an elliptic curve with the required level structure and
+places), so `thm311` is not shown to apply to any `D`. It is a statement `∀ D, Phase1Hyp D → …`.
 
 ### 3.2 Derived, not assumed
 
@@ -187,7 +206,7 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 ## 5. Axioms
 
-`#print axioms Iut.Multiradial.thm311` (run locally on this branch at the head of PR #89 with `lake env lean` on a copy of `Thm311.lean`; CI builds the file with `--wfail`):
+`#print axioms Iut.Multiradial.thm311` (run locally on this branch before the merge of main with #86/#87, with `lake env lean` on a copy of `Thm311.lean`; the Lean statements of #86/#87 did not change in review, only docstrings; CI builds the file with `--wfail`):
 
 ```
 'Iut.Multiradial.thm311' depends on axioms: [propext, Classical.choice, Quot.sound]

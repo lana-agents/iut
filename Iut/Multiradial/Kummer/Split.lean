@@ -47,8 +47,9 @@ by `v ∈ V` determined by the 'Kummer-theoretic' isomorphisms of Propositions 4
 
 * **This is not the splitting monoid `Ψ^⊥_{F_LGP}` of IUT III, Proposition 3.5 (ii)(c)**, nor
   the Kummer isomorphism `Ψ_cns(n,mF_≻)_t ⥲ Ψ_cns(n,∘D_≻)_t` of IUT II, Cor. 4.6 (iii) on the full
-  monoids: the Hodge theaters of the lattice carry no Gaussian monoids (WP-H2), the theta class
-  and the evaluation sections of the genuine `Π_v` are not constructed (WP-B0b/B0c, WP-B2a), and
+  monoids: the Hodge theaters of the lattice carry no Gaussian monoids (WP-H2), and the evaluation
+  sections at the genuine `Π_v` are not constructed (WP-B2a). The theta class `thetaClassV`
+  (WP-B0c) exists, conditional on a flagged compatibility hypothesis, but is not used here; and
   `Ψ_cns` itself (`≅ O^▷`) is not constructed (WP-B2b). Only the unit portions modulo torsion
   carry a genuine Kummer isomorphism here.
 * `V^arc` (Prop. 4.4 (ii)) and the `F^⋊±_l`-symmetrizing isomorphisms of Cor. 4.6 (iii).

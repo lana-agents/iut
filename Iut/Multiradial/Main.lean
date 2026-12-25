@@ -43,8 +43,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
-    are not constructed (WP-B0b, WP-B2a), and are not used (the theta class `thetaClassV` of
-    WP-B0c exists but is not used here);
+    are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
+    merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
@@ -76,14 +76,16 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
   (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips (`kumConj_image`; both sides are full
   poly-isomorphisms), the `F^{⊢×μ}`-level of Theorem 1.5 (iii) (`fmuInduced_not_full`,
   `fmuInduced_subset_kumConj`), and the `F_mod`-insulation used in (d) (`fmod_unit_insulated`).
-  (b), (c) and the rest of (d) are not stated: they need Theorem 2.2 for the genuine theta monoids.
+  (b), (c) and (d) except the `F_mod`-insulation are not stated:
+  they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer
   isomorphisms, MR27) and Theorem 3.11 (iii) (b), (c). Their intended Lean form is in
-  `Plans/MR30Phase1.md` §1. The parts of (ii) that are proved for the lattice built from `D`
-  (WP-K, WP-ii) are downstream of this file, in `Kummer/Lattice.lean` and `Kummer/Thm311ii.lean`.
-  They cover: (a) tensor packets inside the integral structures, (Ind3) `⊆` at `V^non`, and
-  log-volumes (Prop. 3.9 (ii)); (b) only the log-links on torsion units; (c) non-interference
-  (Prop. 3.10 (ii)). The splitting monoids of (b) and the Frobenioids of (c) are not constructed.
+  `Plans/MR30Phase1.md` §1. The parts of (ii) that are proved for the
+  lattice built from `D` (WP-K, WP-ii) are downstream of this file, in `Kummer/Lattice.lean` and
+  `Kummer/Thm311ii.lean`. They cover: (a) tensor packets inside the integral structures, (Ind3)
+  `⊆` at `V^non`, and log-volumes (Prop. 3.9 (ii)); (b) only the log-links on torsion units; (c)
+  non-interference (Prop. 3.10 (ii)). The splitting monoids of (b) and the Frobenioids of (c) are
+  not constructed.
 
 ## Named hypotheses (Phase I)
 
