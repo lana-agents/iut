@@ -100,8 +100,8 @@ def decompGal : (Piv D v).carrier →* GalG (Fmod D) D.Fbar :=
   (piCmodPr D).comp ((piCKuCmod D).toMonoidHom.comp (piToCK D v).toMonoidHom)
 
 /-- **Equivariant embeddings `ι : F̄ ↪ \bar{ℚ}_{p_v}`**: `ι(ρ(g) y) = π(g) ι(y)` for the
-decomposition map `ρ = decompGal D v` and `π = piToG D v : Π_v → G_v`. Such an `ι` is the place `p₀` of `F̄` over
-`v̲` of IUT I, Example 5.4 (iv), together with `F̄_{p₀} ⊆ \bar{ℚ}_{p_v}`. -/
+decomposition map `ρ = decompGal D v` and `π = piToG D v : Π_v → G_v`. Such an `ι` is the place
+`p₀` of `F̄` over `v̲` of IUT I, Example 5.4 (iv), together with `F̄_{p₀} ⊆ \bar{ℚ}_{p_v}`. -/
 def LocEmb : Type :=
   {ι : D.Fbar →+* PadicAlgCl (pv D v) // ∀ g y, ι (decompGal D v g y) = piToG D v g (ι y)}
 
