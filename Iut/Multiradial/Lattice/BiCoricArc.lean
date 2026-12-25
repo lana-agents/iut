@@ -250,7 +250,8 @@ of the tautological strip (the unit part of `blackArcOfModel`). -/
 def kumArc : oxMuT tmModel ≃* OxMuArc :=
   QuotientGroup.congr _ _ unitsOrhdCircle (MulEquiv.map_torsion _)
 
-variable {D}
+/-- The class of a unit of `O^▷_ℂ` in `O^{×μ}(D⊢_w) = (O^▷_ℂ)^×/(torsion)`. -/
+abbrev mkArc (u : (orhdC)ˣ) : oxMuT tmModel := QuotientGroup.mk u
 
 /-- **The automorphism of `O^{×μ}_ℂ` induced by an element of a horizontal arrow at `w ∈ V^arc`**,
 read through the Kummer isomorphisms `kumArc` on both sides (the archimedean analogue of
@@ -261,11 +262,11 @@ def fmuArcInduced (L : HorizArcElt D) (w : Varc D) : OxMuArc ≃* OxMuArc :=
 /-- **The induced automorphisms are `x ↦ x^{±1}`** (proved, from `units_map_eq_or`). -/
 theorem fmuArcInduced_eq_or (L : HorizArcElt D) (w : Varc D) :
     (∀ x, fmuArcInduced L w x = x) ∨ ∀ x, fmuArcInduced L w x = x⁻¹ := by
-  have key : ∀ u : (orhdC)ˣ, fmuArcInduced L w (kumArc (u : oxMuT tmModel)) =
-      kumArc ((Units.map ((L.d w).e : orhdC →* orhdC) u : (orhdC)ˣ) : oxMuT tmModel) := fun u => by
+  have key : ∀ u : (orhdC)ˣ, fmuArcInduced L w (kumArc (mkArc u)) =
+      kumArc (mkArc (unitsIso (L.d w) u)) := fun u => by
     simp only [fmuArcInduced, MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
     rfl
-  have hs : ∀ x : OxMuArc, ∃ u : (orhdC)ˣ, kumArc (u : oxMuT tmModel) = x := by
+  have hs : ∀ x : OxMuArc, ∃ u : (orhdC)ˣ, kumArc (mkArc u) = x := by
     intro x
     obtain ⟨y, rfl⟩ := kumArc.surjective x
     induction y using QuotientGroup.induction_on with
@@ -273,16 +274,19 @@ theorem fmuArcInduced_eq_or (L : HorizArcElt D) (w : Varc D) :
   rcases units_map_eq_or (L.d w).e with h | h
   · refine Or.inl fun x => ?_
     obtain ⟨u, rfl⟩ := hs x
-    rw [key, h]
+    exact (key u).trans (congrArg (fun v => kumArc (mkArc v)) (h u))
   · refine Or.inr fun x => ?_
     obtain ⟨u, rfl⟩ := hs x
-    rw [key, h, QuotientGroup.mk_inv, map_inv]
+    refine (key u).trans ((congrArg (fun v => kumArc (mkArc v)) (h u)).trans ?_)
+    show kumArc (QuotientGroup.mk u⁻¹) = (kumArc (QuotientGroup.mk u))⁻¹
+    rw [QuotientGroup.mk_inv, map_inv]
 
 /-- `exp(2π√2) ∈ S¹` has infinite order. -/
 theorem circleExp_sqrt_two_pow_ne_one (m : ℕ) (hm : 0 < m) :
     Circle.exp (√2 * (2 * Real.pi)) ^ m ≠ 1 := by
-  rw [← Circle.exp_natCast_mul, Circle.exp_eq_one]
-  rintro ⟨n, hn⟩
+  rw [← Circle.exp_natCast_mul]
+  intro h
+  obtain ⟨n, hn⟩ := Circle.exp_eq_one.1 h
   have h2 : (m : ℝ) * √2 = n := by
     have hpi : (2 * Real.pi) ≠ 0 := by positivity
     apply mul_right_cancel₀ hpi
@@ -342,7 +346,7 @@ theorem fmuArcInduced_not_full : ∃ σ : OxMuArc ≃* OxMuArc, ∀ (L : HorizAr
     apply xSqrtTwo_pow_ne_one 1 one_pos
     rw [pow_one]
     have h2 : xSqrtTwo ^ 2 * xSqrtTwo⁻¹ = xSqrtTwo * xSqrtTwo⁻¹ := by rw [h1]
-    rwa [pow_two, mul_assoc, mul_inv_cancel, mul_one, mul_inv_cancel] at h2
+    rwa [pow_two, mul_assoc, mul_inv_cancel, mul_one] at h2
   · have h1 := h xSqrtTwo
     rw [hL, hx] at h1
     apply xSqrtTwo_pow_ne_one 3 (by norm_num)
