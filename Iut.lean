@@ -472,6 +472,7 @@ import Iut.LogLink.Thm311LGP
 import Iut.LogLink.Thm311Rest
 import Iut.MainTheorem
 import Iut.Multiradial.Global.Contracted
+import Iut.Multiradial.Global.CycloRigid
 import Iut.Multiradial.Global.DCirc
 import Iut.Multiradial.Global.InnerH1
 import Iut.Multiradial.Global.KummerMMOD
