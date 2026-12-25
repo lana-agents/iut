@@ -12,9 +12,9 @@ import Iut.Multiradial.Kummer.ThetaLink
 This file collects what the library states and proves about IUT III, Theorem 3.11
 (`references/iut3.txt`, l.8925–9322; proof l.9323) into one statement `thm311`. The only free
 variable is `D : InitialThetaData.{0}`, and the only hypothesis is `h : Phase1Hyp D`. Nothing
-here is new mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW, WP-Λ2),
-`Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and `Kummer/ThetaLink.lean`
-(WP-iii). A full account, with every deviation from the paper, is `Plans/Phase1Status.md`.
+here is new mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW,
+WP-Λ2), `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and
+`Kummer/ThetaLink.lean` (WP-iii). A full account, with every deviation from the paper, is `Plans/Phase1Status.md`.
 
 **`thm311` is not IUT III, Theorem 3.11.** It is much weaker. The main gaps:
 
@@ -123,10 +123,14 @@ theorem Phase1Hyp.hj (h : Phase1Hyp D) : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ 
 /-- **The Belyi cuspidalisation `hS`** ([AbsTopII] Cor. 3.7, 3.8) for the once-punctured curve
 `(E_F)_K ∖ {O}`, from `Phase1Hyp`: `belyiCuspSpec_oncePunctured` (curves-jacobian's
 `belyiCusp_spec`), whose only input is `hDGC`, with `E_K[2]` rational by IUT I Def. 3.1 (b)
-(`splits_Ψ₂Sq_XKu`). Not an assumption. -/
+(`splits_Ψ₂Sq_of_sixTorsionRational`, as in `splits_Ψ₂Sq_XKu`). Not an assumption. -/
 theorem Phase1Hyp.belyiCuspSpec (h : Phase1Hyp D) :
-    BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out :=
-  belyiCuspSpec_oncePunctured (AlgebraicClosure D.Kt) h.hDGC (splits_Ψ₂Sq_XKu D)
+    BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) (factEK D).out := by
+  have hE : (EK D).Ψ₂Sq.Splits := by
+    haveI : IsAlgClosed D.Fbar := IsAlgClosure.isAlgClosed D.F
+    rw [WeierstrassCurve.map_Ψ₂Sq]
+    exact (splits_Ψ₂Sq_of_sixTorsionRational D.global.six_torsion_rational).map _
+  exact belyiCuspSpec_oncePunctured (AlgebraicClosure D.Kt) h.hDGC hE
 
 variable (D)
 
@@ -250,9 +254,9 @@ theorem thm311_i' (h : Phase1Hyp D) : Thm311i D h :=
 
 /-- (ii) of `thm311`: the WP-K and WP-ii results at the `n`-th column. -/
 theorem thm311_ii' (h : Phase1Hyp D) : Thm311ii D h := fun n =>
-  ⟨thm311_ii_a_upperSemi D n, fun m t v => thm311_ii_a_kummer D n m t v,
+  ⟨thm311_ii_a_upperSemi n, fun m t v => thm311_ii_a_kummer n m t v,
     fun m j p => thm311_ii_a_packet D n m j p, fun j p c S => thm311_ii_a_vol D n j p c S,
-    fun m v σ x => thm311_ii_b_equivariant D (n, m) v σ x,
+    fun m v σ x => thm311_ii_b_equivariant (n, m) v σ x,
     fun m t v u => thm311_ii_b_log D (n, m) t v u,
     fun m => thm311_ii_c_MOD h.hEl h.belyiCuspSpec h.hDGC h.hj (n, m) (coricProc D n),
     thm311_ii_c_nonInterference D n,
@@ -261,7 +265,7 @@ theorem thm311_ii' (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 variable (D) in
 /-- (iii) of `thm311`: the WP-iii results. Unconditional. -/
 theorem thm311_iii' : Thm311iii D :=
-  ⟨fun a => Kummer.thm311_iii_a a, fun A s hint p _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ⟩
+  ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named

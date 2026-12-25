@@ -154,7 +154,7 @@ Each conjunct is a named `Prop` about genuine objects with a line in `scripts/de
 
 - `hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) _` ([AbsTopII] Cor 3.7, 3.8):
   `Phase1Hyp.belyiCuspSpec`, from `belyiCuspSpec_oncePunctured` (curves-jacobian's `belyiCusp_spec`, only
-  input `hDGC`) and `E_K[2] ⊆ E(K)` (`splits_Ψ₂Sq_XKu`, IUT I Def 3.1 (b)).
+  input `hDGC`) and `E_K[2] ⊆ E(K)` (`splits_Ψ₂Sq_of_sixTorsionRational`, from the rational 6-torsion of IUT I Def 3.1 (b)).
 - `hj : j(E_F) ∉ excJ` (IUT I Def 3.1): `Phase1Hyp.hj`. `j ∉ {0, 1728}` is proved from the multiplicative
   reduction at `V^bad`; the two non-CM values need `CanLift27ArithNonCM`.
 
@@ -187,7 +187,7 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 ## 5. Axioms
 
-`#print axioms Iut.Multiradial.thm311` (run locally on this branch, see the PR):
+`#print axioms Iut.Multiradial.thm311` (run locally on this branch at the head of PR #89 with `lake env lean` on a copy of `Thm311.lean`; CI builds the file with `--wfail`):
 
 ```
 'Iut.Multiradial.thm311' depends on axioms: [propext, Classical.choice, Quot.sound]
