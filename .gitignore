@@ -1,3 +1,7 @@
 /.lake
 /.cache-home
 /.pi/
+
+# The comparator roots live in `Comparator/`; stray root-level copies are always accidental.
+/Challenge.lean
+/Solution.lean
