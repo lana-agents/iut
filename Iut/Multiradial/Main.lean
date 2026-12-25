@@ -100,7 +100,9 @@ The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and **
 other components**. The latter is not the paper's action: the action of `Ism` on the packets, and
 the embeddings of (b), (c) into the packets on which (Ind2) would act, are not constructed. -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
-  F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D) (Raw.modF D)))
+  F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
+    (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
+      (Raw.pairF (Raw.nvolF D) (Raw.modPosF D))))))
   act _ :=
     { smul := fun β x => (β • x.1, x.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) rfl
@@ -116,9 +118,12 @@ WP-A3's `packetVol_map` (a proved invariance of the log-volume); (b) the generat
 **holds by construction** (the same datum for every input). (a) is also by construction: its
 datum is the whole log-shell, so naturality only uses that bijections preserve `Set.univ`. -/
 def run : (raw D).F.sections :=
-  ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P), fun {_ _} f =>
+  ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
+      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P), fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
-      (Prod.ext (Raw.gaussF_map_run D f) (Raw.modF_map_run D f)))⟩
+      (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
+        (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
+          (Raw.modPosF_map_run D f))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/

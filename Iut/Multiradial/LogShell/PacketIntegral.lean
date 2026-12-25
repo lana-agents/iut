@@ -134,10 +134,13 @@ theorem smul_mem_packetLattice (hΛ : ∀ r ∈ Λ, ∀ s ∈ Λ, r * s ∈ Λ) 
 /-- **The `ℚ`-span of the lattice is the whole packet** (if it is so factorwise): if every
 element of every `F_v` lies in `r⁻ⁿ · L_v` for some `n`, then every element of the packet lies in
 `r⁻ⁿ · (⊗_t ⊕_v L_v)` for some `n`. -/
-theorem exists_pow_smul_mem_packetLattice [Fintype ι] [DecidableEq ι] [Nonempty ι] [Fintype V]
-    [DecidableEq V] (hΛ1 : (1 : R) ∈ Λ) (hΛ : ∀ r ∈ Λ, ∀ s ∈ Λ, r * s ∈ Λ) {r : R} (hr : r ∈ Λ)
+theorem exists_pow_smul_mem_packetLattice [Finite ι] [Nonempty ι] [Finite V] (hΛ1 : (1 : R) ∈ Λ)
+    (hΛ : ∀ r ∈ Λ, ∀ s ∈ Λ, r * s ∈ Λ) {r : R} (hr : r ∈ Λ)
     (h0 : ∀ v, (0 : F v) ∈ L v) (hL : ∀ v (y : F v), ∃ n : ℕ, r ^ n • y ∈ L v)
     (x : ⨂[R] _ : ι, ∀ v, F v) : ∃ n : ℕ, r ^ n • x ∈ packetLattice ι Λ L := by
+  classical
+  haveI := Fintype.ofFinite ι
+  haveI := Fintype.ofFinite V
   have hpow : ∀ n : ℕ, r ^ n ∈ Λ := fun n => by
     induction n with
     | zero => simpa using hΛ1
@@ -180,7 +183,8 @@ theorem exists_pow_smul_mem_packetLattice [Fintype ι] [DecidableEq ι] [Nonempt
   have htprod : ∀ a : ι → ∀ v, F v,
       ∃ n : ℕ, r ^ n • PiTensorProduct.tprod R a ∈ packetLattice ι Λ L := by
     intro a
-    have ha : a = fun t => ∑ v, Pi.single v (a t v) := funext fun t => (Finset.univ_sum_single _).symm
+    have ha : a = fun t => ∑ v, Pi.single v (a t v) :=
+      funext fun t => (Finset.univ_sum_single _).symm
     rw [ha, MultilinearMap.map_sum]
     refine Finset.sum_induction _ (fun y => ∃ n : ℕ, r ^ n • y ∈ packetLattice ι Λ L) hadd
       ⟨0, by rw [smul_zero]; exact AddSubgroup.zero_mem _⟩ fun c _ => hsingle c (fun t => a t (c t))
@@ -304,8 +308,10 @@ theorem exists_pow_smul_mem_factorShells {p : Nat.Primes} (v : Vp D p)
     (y : Factor D.Kt p (placeOf v.1)) :
     ∃ n : ℕ, ((p : ℕ) : ℚ_[p]) ^ n • y ∈ factorShells D p v := by
   obtain ⟨x, rfl⟩ := factorMk_surjective p (placeOf v.1) y
-  have hp1 : ‖((p : ℕ) : completionAt D.Kt (finPart D.Kt (placeOf v.1)))‖ < 1 := norm_natCast_lt_one_completion v.2
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, ‖((p : ℕ) : completionAt D.Kt (finPart D.Kt (placeOf v.1)))‖ ^ n * ‖x‖ ≤ 1 := by
+  have hp1 : ‖((p : ℕ) : completionAt D.Kt (finPart D.Kt (placeOf v.1)))‖ < 1 :=
+    norm_natCast_lt_one_completion v.2
+  obtain ⟨n, hn⟩ :
+      ∃ n : ℕ, ‖((p : ℕ) : completionAt D.Kt (finPart D.Kt (placeOf v.1)))‖ ^ n * ‖x‖ ≤ 1 := by
     rcases eq_or_ne ‖x‖ 0 with h | h
     · exact ⟨0, by rw [h, mul_zero]; exact zero_le_one⟩
     · obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (inv_pos.2 ((norm_nonneg x).lt_of_ne' h)) hp1
@@ -315,7 +321,8 @@ theorem exists_pow_smul_mem_factorShells {p : Nat.Primes} (v : Vp D p)
       exact this.le
   refine ⟨n, ?_⟩
   have hsmul : ((p : ℕ) : ℚ_[p]) ^ n • factorMk p (placeOf v.1) x =
-      factorMk p (placeOf v.1) (((p : ℕ) : completionAt D.Kt (finPart D.Kt (placeOf v.1))) ^ n * x) := by
+      factorMk p (placeOf v.1)
+        (((p : ℕ) : completionAt D.Kt (finPart D.Kt (placeOf v.1))) ^ n * x) := by
     rw [← Nat.cast_pow, Nat.cast_smul_eq_nsmul, ← map_nsmul, nsmul_eq_mul, Nat.cast_pow]
   rw [hsmul]
   refine factorMk_mem_factorLogShell_of_norm_le_one p (placeOf v.1) _ ?_
@@ -361,7 +368,8 @@ theorem mk_mem_packetIntegral_iff (P : Input D) (j : Fin (lstar D + 1)) (p : Nat
     (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (x : ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
     (Packet.mk e x : TensorPacket P j p) ∈ packetIntegral P j p ↔ x ∈ modelLattice D j p :=
-  Packet.mem_region_mk (fun σ _ hx => packetAct_mem_modelLattice (D := D) (j := j) (p := p) σ hx) e x
+  Packet.mem_region_mk
+    (fun σ _ hx => packetAct_mem_modelLattice (D := D) (j := j) (p := p) σ hx) e x
 
 /-- **The `ℚ`-span of `I(P_j)_p` is the whole packet**: every element of the packet, read
 through any identifications, lies in `p⁻ⁿ · I(P_j)_p` for some `n`. So `I^ℚ(P_j)_p` is the
@@ -400,7 +408,8 @@ theorem TensorPacket.map_surjective {P Q : Input D} (f : P ⟶ Q) (j : Fin (lsta
 theorem TensorPacket.map_image_packetIntegral_subset {P Q : Input D} (f : P ⟶ Q)
     (j : Fin (lstar D + 1)) (p : Nat.Primes) :
     TensorPacket.map f j p '' packetIntegral P j p ⊆ packetIntegral Q j p :=
-  Packet.map_image_region_subset (fun π _ hx => reindex_mem_modelLattice (D := D) (j := j) (p := p) π hx) _ _
+  Packet.map_image_region_subset
+    (fun π _ hx => reindex_mem_modelLattice (D := D) (j := j) (p := p) π hx) _ _
 
 /-- **`I(P_j)_p` is natural in isomorphisms of processions.** -/
 theorem TensorPacket.map_image_packetIntegral {P Q : Input D} (f : P ⟶ Q)
@@ -494,8 +503,8 @@ def placeWt (v : Vnon D) : ℝ := Iut.placeWeight _ v
 /-- **The normalised weight of the summand `⊗_t K_{c t}`**: `∏_t [(F_mod)_{c t} : ℚ_p]/[F_mod : ℚ]`.
 Since `componentVol` is already divided by `dim_{ℚ_p} ⊗_t K_{c t} = ∏_t [K_{c t} : ℚ_p]`, this is
 the normalised weight `1/(∏_t [K_{c t} : (F_mod)_{c t}] · ∑_{(w_t)} ∏_t [(F_mod)_{w_t} : ℚ_p])` of
-IUT III, Remark 3.1.1 (ii), applied to the unnormalised log-volume (`∑_{(w_t)} ∏_t [(F_mod)_{w_t} : ℚ_p]
-= [F_mod : ℚ]^{j+1}`). -/
+IUT III, Remark 3.1.1 (ii), applied to the unnormalised log-volume
+(`∑_{(w_t)} ∏_t [(F_mod)_{w_t} : ℚ_p] = [F_mod : ℚ]^{j+1}`). -/
 def summandWeight {j : ℕ} {p : Nat.Primes} (c : Fin (j + 1) → Vp D p) : ℝ :=
   ∏ t, placeWt (c t).1
 
@@ -507,7 +516,8 @@ def vpEquiv (p : Nat.Primes) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **The weights of the places over `p` sum to `1`** (`∑_{w ∣ p} [(F_mod)_w : ℚ_p] = [F_mod : ℚ]`). -/
+/-- **The weights of the places over `p` sum to `1`**
+(`∑_{w ∣ p} [(F_mod)_w : ℚ_p] = [F_mod : ℚ]`). -/
 theorem sum_placeWt (p : Nat.Primes) : ∑ v : Vp D p, placeWt v.1 = 1 := by
   classical
   haveI : Fintype {w : FinitePlace (↥(fieldOfModuli D.F D.E)) // Iut.residueChar w = (p : ℕ)} :=
