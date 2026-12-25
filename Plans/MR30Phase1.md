@@ -1093,6 +1093,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (IUT II Prop. 2.2(i), Cor. 2.4 via [SemiAnbd] Thm 6.8(iii)); the decomposition group of the
       point of `Ÿ` itself (here: an open subgroup, at a rational point of a finite level; vacuous
       over `K` if `K` lacks the root); the `l`-th root; Cor. 3.5/3.6 (Gaussian monoids).
+  - *Status (WP-B2c, genuine evaluation sections and Gaussian values at `Π_v`, branch `wp-b2c`,
+    2026-12-25): in progress.* See the WP-B2c status entry below once filled in.
   - *Status (WP-B2b, Gaussian monoids, PR #70, branch `wp-b2b-gauss-monoids`, 2026-12-24): partly done.
     No new debts and no new named hypotheses. Everything is finite-level, uses cocycles, and does not
     depend on PR #65 (nothing is imported from it).* Three files:
