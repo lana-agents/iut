@@ -297,9 +297,10 @@ def ThetaAutLift (aug : PX →* G) (ψ : G →* MulAut μ) (Kum : Subgroup (G �
         (pullEta α u hPYdd η)
 
 /-- **`ThetaAutLift` implies `AutLiftsToEnv`** (via `exists_aut_autPY_eq` and the fact that
-automorphisms of `Π_Y[μ]` preserve `μ`, `rightPY_apply`), for finite `μ`, normal `Π_Y` with
-`FISlim Π_Y` and continuous Kummer cocycles. -/
-theorem autLiftsToEnv_of_thetaAutLift [Finite μ] [PY.Normal] (hPYfi : Envelope.FISlim PY)
+automorphisms of topological groups of `Π_Y[μ]` preserve `μ`, `preservesMu_autE`), for finite
+`μ`, normal `Π_Y` with `TempSlim Π_Y` and continuous Kummer cocycles. -/
+theorem autLiftsToEnv_of_thetaAutLift [Finite μ] [PY.Normal]
+    (hPYfi : Iut.EtaleTheta.TempSlim PY)
     (hKc : ∀ κ ∈ Kum, Continuous fun g : PX => κ (aug g))
     (h : ThetaAutLift aug ψ Kum hle η) : AutLiftsToEnv aug ψ Kum hle hψ hKum hη := by
   intro α
@@ -307,7 +308,7 @@ theorem autLiftsToEnv_of_thetaAutLift [Finite μ] [PY.Normal] (hPYfi : Envelope.
   obtain ⟨a, ha⟩ := exists_aut_autPY_eq α σ u haug hu hPYdd hKum hKc hle hψ hη hPYfi hPY hKumMap
     hκ hδY hδc hconj hcoh
   refine ⟨MonoThetaEnv.homIso a.hom, fun w => ?_⟩
-  rw [rightPY_apply aug ψ hPYfi]
+  rw [rightPY_apply aug ψ (apply_mem_range_inlY_iff aug ψ hψ hPYfi (MonoThetaEnv.homIso a.hom).e)]
   exact ha (rightPY aug ψ PY w)
 
 end Functorial
@@ -418,7 +419,7 @@ theorem exists_iso_monoThetaEnvTemp {x : ContH1 PYddg (Mu n Ω)}
 isomorphic to `monoThetaEnvTemp P` (through `f`) and input subgroups corresponding, along
 `f` followed by `monoThetaEnvTemp_equiv`, to those of the model, the algorithmic isomorphism of
 cyclotomes is `s^alg(l) ↦ x(l)⁻¹`. Same named hypotheses as `cyclotomicRigidity_thetaEnv`. -/
-theorem cyclotomicRigidity_monoThetaEnvTemp (hPY : Envelope.FISlim PYg)
+theorem cyclotomicRigidity_monoThetaEnvTemp (hPY : Iut.EtaleTheta.TempSlim PYg)
     (hG : ∀ τ : Gk k Ω, (∀ σ, τ * σ = σ * τ) → τ = 1)
     (hsurj : ∀ σ : Gk k Ω, ∃ h ∈ PYg, augg h = σ)
     (hLgen : Subgroup.closure {c | c ∈ thetaL T hL ∧ ∃ a b, augg a = 1 ∧ b ∈ PYg ∧ augg b = 1 ∧
@@ -457,7 +458,7 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω} {ht : Tran
   [hX : ∀ j, Fact (LX ≤ L j)]
   (x : ∀ n, ContH1 (piYddotX V hV T hL) (Mu (levelN n) Ω))
   (hx : ∀ n, transTemp T hL (levelN_dvd n) (x (n + 1)) = x n)
-  (hPY : Envelope.FISlim
+  (hPY : Iut.EtaleTheta.TempSlim
     (Iut.EtaleTheta.TateObject.piY (A := (fieldData ht LX hLX).A) T V hV))
 
 /-- **[EtTh], Cor. 2.19(ii) (discrete rigidity) for the genuine environments**: every projective

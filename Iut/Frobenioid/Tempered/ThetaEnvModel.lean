@@ -933,7 +933,7 @@ open scoped commutatorElement in
 the input subgroups transported from the model, is the Frobenioid-theoretic isomorphism of
 Proposition 5.5: `s⊓-Π_N(l) ↦ δ(l)` (`δ(l)` = the inverse Kummer unit, `deltaE_eq_kummer`). The
 hypotheses are those of `Env.cyclotomicRigidity_env` (MR15's Layer-B obligations). -/
-theorem frobEnv_isCyc [PY.Normal] [Finite (muN Y N)] (hPY : Envelope.FISlim PY)
+theorem frobEnv_isCyc [PY.Normal] [Finite (muN Y N)] (hPY : EtaleTheta.TempSlim PY)
     (hG : ∀ τ : G, (∀ σ, τ * σ = σ * τ) → τ = 1) (hsurj : ∀ σ : G, ∃ h ∈ PY, aug h = σ)
     (L Kθ : Subgroup PX) (hKL : Kθ ≤ L) (hLdd : L ≤ PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ PYdd), k ∈ Kθ → deltaE hs ht hb π hsfix N htfix hFN ⟨k, hk⟩ = 1)

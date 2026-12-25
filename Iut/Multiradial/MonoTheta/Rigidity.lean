@@ -70,7 +70,7 @@ model environments (`Env.envTower`, with reductions `μ_{n+1} ↠ μ_n`).
 
 * No new hypotheses. The hypotheses are those of `kummer` (`hact`, `hKumF`, `hKumF'`,
   `hKummer`, see `Env.lean`) at every level, and those of `Env.discreteRigidity_env`: the
-  tower data (`red`, `hker`, `hKumRed`, `hηred`, `FISlim`) and `hlift` (the surjectivity half
+  tower data (`red`, `hker`, `hKumRed`, `hηred`, `TempSlim PY`) and `hlift` (the surjectivity half
   of [EtTh], Cor. 2.18(iv), a Layer-B obligation of MR15).
 * Constant multiple rigidity ([EtTh], Cor. 2.19(iii); IUT II, Cor. 1.12) is **not** proved
   (`TODO(MR23)` below): the environment-level statement is open; the normalisation of the
@@ -321,7 +321,7 @@ variable {T : TemperedFrobenioidData G} (Θ : ℕ → FrobThetaData T) (htf : �
   (hψ : ∀ n, IsOpen ((act aug (ψ n)).ker : Set G)) (hKum : ∀ n, ∀ κ ∈ Kum n, IsCocycle (ψ n) κ)
   {η : ∀ n, PYdd → μ n} (hη : ∀ n, IsCocycle (actDD aug (ψ n) PYdd) (η n))
   (hηred : ∀ n g, η n g = red n (η (n + 1) g))
-  (hPY : Envelope.FISlim PY)
+  (hPY : EtaleTheta.TempSlim PY)
   /- The Frobenioid theta data of all levels have the same `Π^tp_Y`, `Π^tp_Ÿ`. -/
   (hPYn : ∀ n, (Θ n).PY = PY) (hPYddn : ∀ n, (Θ n).PYdd = PYdd)
 

@@ -382,7 +382,7 @@ theorem isCyc_of_rigid (hM : M.Compatible) {p : ℕ} [Fact p.Prime]
     {hle : PYdd ≤ PY} {hψ : IsOpen ((Env.act aug ψ).ker : Set PX)}
     {hKum : ∀ κ ∈ Kum, EtaleTheta.IsCocycle ψ κ} {η : PYdd → μ}
     {hη : EtaleTheta.IsCocycle (Env.actDD aug ψ PYdd) η}
-    (hPY : Envelope.FISlim PY) (hsurj : ∀ σ, ∃ h ∈ PY, aug h = σ)
+    (hPY : EtaleTheta.TempSlim PY) (hsurj : ∀ σ, ∃ h ∈ PY, aug h = σ)
     {L Kθ : Subgroup PX} (hKL : Kθ ≤ L) (hLdd : L ≤ PYdd) (hLg : ∀ l ∈ L, aug l = 1)
     (hη13 : ∀ k (hk : k ∈ PYdd), k ∈ Kθ → η ⟨k, hk⟩ = 1)
     (hL : Subgroup.closure {c | c ∈ L ∧ ∃ a b, aug a = 1 ∧ b ∈ PY ∧ aug b = 1 ∧ c = ⁅a, b⁆} ⊔
