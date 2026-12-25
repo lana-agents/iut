@@ -84,7 +84,8 @@ Everything is at `v ∈ V^non`. `V^arc` is not covered, because WP-T's `F^{⊢×
   every automorphism of `F⊢×μ_△(D⊢_△)` is compatible with the identity on `μ(G_v)`. This is the
   formal shape of the zero-map statements of IUT III, Thm. 2.2 (ii) ("each of the various composite
   maps `∞Ψ_env(†D_>)^μ_v → Ψ^ss_cns(†F⊢_△)^{×μ}_v` is equal to the zero map") for the **constant
-  monoids** `O^×(G_v)`. It is not Thm. 2.2 (ii) for the theta monoids, which is not done (see below).
+  monoids** `O^×(G_v)`. It is not Thm. 2.2 (ii) for the theta monoids, which is not done (see
+  below).
 * `fmod_unit_insulated` (**proved** from WP-C2's `nonInterference`, IUT III, Prop. 3.10 (ii); the
   insulation of IUT III, Rem. 2.3.2, cited in Thm. 3.11 (iii)(d)). A Kummer class of `M^⊛_mod(†D^⊚)`
   that is integral at every place is a root of unity. So its image in `O^{×μ}` under **any**
@@ -130,14 +131,14 @@ variable {G G' : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
 
 lemma conjCont_one : conjCont (1 : G) = ContinuousMulEquiv.refl G := by
   ext x
-  simp [conjCont_apply]
+  simp [Iut.Reconstruction.conjCont_apply]
 
 lemma conjCont_mul (g h : G) : conjCont (g * h) = (conjCont h).trans (conjCont g) := by
   ext x
-  simp [conjCont_apply, mul_assoc]
+  simp [Iut.Reconstruction.conjCont_apply, mul_assoc]
 
 /-- **The action of `G` on `O^{×μ}(G)`** through the inner automorphisms (IUT II, Def. 4.9 (i)). -/
-def oxMuAct : MulDistribMulAction G (OxMuG G) where
+@[reducible] def oxMuAct : MulDistribMulAction G (OxMuG G) where
   smul g a := oxMuMap (conjCont g) a
   one_smul a := by
     change oxMuMap (conjCont 1) a = a
@@ -166,7 +167,7 @@ def fmuMap (ψ : G ≃ₜ* G') : (fmuAlg G).Iso (fmuAlg G') :=
 /-- **The inversion automorphism** `(id, u ↦ u⁻¹)` of `F⊢×μ_△(G)`. It is equivariant because
 `G` acts by group automorphisms of the commutative group `O^{×μ}(G)`. -/
 def fmuInv : (fmuAlg G).Iso (fmuAlg G) :=
-  ⟨ContinuousMulEquiv.refl G, MulEquiv.inv (OxMuG G),
+  ⟨ContinuousMulEquiv.refl G, _root_.MulEquiv.inv (OxMuG G),
     fun g a => (map_inv (oxMuMap (conjCont g)) a).symm⟩
 
 /-- In `O^{×μ}(G)`, an element whose square is `1` is `1` (the quotient by the torsion subgroup
@@ -218,9 +219,9 @@ variable (p : ℕ) [Fact p.Prime]
 
 /-- `‖1 + p‖ = 1` in `ℚ_p`. -/
 lemma norm_one_add_p : ‖(1 + p : ℚ_[p])‖ = 1 := by
-  have hp : ‖(p : ℚ_[p])‖ < 1 := padicNormE.norm_p_lt_one
+  have hp : ‖(p : ℚ_[p])‖ < 1 := Padic.norm_p_lt_one
   have hne : ‖(1 : ℚ_[p])‖ ≠ ‖(p : ℚ_[p])‖ := by rw [norm_one]; exact hp.ne'
-  rw [padicNormE.add_eq_max_of_ne hne, norm_one]
+  rw [Padic.add_eq_max_of_ne hne, norm_one]
   exact max_eq_left hp.le
 
 /-- **`1 + p` as a unit of norm one of `\bar{ℚ}_p`.** -/
@@ -264,7 +265,7 @@ theorem oxMuBar_nontrivial : Nontrivial (OxMuBar p) :=
 theorem oxMuG_nontrivial (K : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] K] :
     Nontrivial (OxMuG (PAdicGalois.GK p K)) :=
   haveI := oxMuBar_nontrivial p
-  (kumUnitsGen K).symm.injective.nontrivial
+  (kumUnitsGen K).injective.nontrivial
 
 end Nontrivial
 
@@ -386,7 +387,7 @@ theorem fmuInduced_subset_kumConj (a : ℤ × ℤ) (c : TriIso D) :
     change (φ v).G g = σ v g
     rw [hφ v]
     rfl
-  change CatIsom.mk (OrbitObj.equivOfIso (dLink L v)) = c v
+  unfold horizVdash
   rw [hG, hσ v]
 
 /-- **IUT III, Theorem 3.11 (iii)(a), in part** (`V^non`-level of the `F^{⊢×μ}`-prime-strips),
@@ -415,10 +416,12 @@ underlying element of `F_mod^×` in `O^{×μ}_{\bar{ℚ}_p}` is trivial. So ever
 unit portion fixes it. Proved from WP-C2's `nonInterference`: such an element is a root of
 unity. -/
 theorem fmod_unit_insulated (A : DCircCat D) (s : Global.MmodKum D A)
-    (hint : (∀ w : FinitePlace (Fmod D),
-        ‖(Global.locMod D (Global.kumFmod A s : Fmod D)).1 w‖ ≤ 1) ∧
-      ∀ w : InfinitePlace (Fmod D), ‖(Global.locMod D (Global.kumFmod A s : Fmod D)).2 w‖ ≤ 1)
-    {p : ℕ} [Fact p.Prime] (ι : (Fmod D)ˣ →* unitsOneBar p) (φ : OxMuBar p ≃* OxMuBar p) :
+    (hint : (∀ w : FinitePlace (HodgeTheater.Fmod D),
+        ‖(Global.locMod D (Global.kumFmod A s : HodgeTheater.Fmod D)).1 w‖ ≤ 1) ∧
+      ∀ w : InfinitePlace (HodgeTheater.Fmod D),
+        ‖(Global.locMod D (Global.kumFmod A s : HodgeTheater.Fmod D)).2 w‖ ≤ 1)
+    {p : ℕ} [Fact p.Prime] (ι : (HodgeTheater.Fmod D)ˣ →* unitsOneBar p)
+    (φ : OxMuBar p ≃* OxMuBar p) :
     (QuotientGroup.mk (ι (Global.kumFmod A s)) : OxMuBar p) = 1 ∧
       φ (QuotientGroup.mk (ι (Global.kumFmod A s))) = QuotientGroup.mk (ι (Global.kumFmod A s)) := by
   obtain ⟨n, hn, hxn⟩ := (Global.nonInterference A s).mp hint
