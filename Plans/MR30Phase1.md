@@ -125,7 +125,9 @@ theorem thm311_ii (h : Phase1Hyp D) (n : ℤ) :
     -- (c) M_MOD compatible, M_mod not compatible (Prop 3.10)
     ∧ (∀ m, kumMOD D (n, m) is compatible) ∧ ¬ (M_mod compatible)
 -- ✅ partly (WP-iii, PR #86, `Kummer/ThetaLink.lean`, V^non): `thm311_iii_a` (= `kumConj_image`,
--- `fmuInduced_subset_kumConj`, `fmuInduced_not_full`), `fmod_unit_insulated` for (d); (b), (c) open
+-- `fmuInduced_subset_kumConj`, `fmuInduced_not_full`), `fmod_unit_insulated` for (d); WP-iii2 (PR #90,
+-- `Kummer/ThetaLink2.lean`): (b) at the F^{⊢×μ}-level (`envConj_image`, both sides full), theta classes /
+-- theta monoids of `envDTheta` compatible in N (V^bad); collected in `thm311_iii_partial`; (c) open
 theorem thm311_iii (h : Phase1Hyp D) (a : ℤ × ℤ) :
     -- (a) horiz a induces the full poly-iso on the bi-coric D⊢-strips (Thm 1.5 (iii))
     -- (b) horiz a is compatible with the bi-coric F^{⊢×μ}-strips and their Kummer isos
@@ -267,7 +269,7 @@ transiently.
 | Thm 3.11 (ii) (WP-ii) | IUT III Thm 3.11 (ii); Prop 3.5 (ii)(a), (c); 3.9 (ii); 3.10 (ii) | **Not a debt; no named hypothesis** (`Kummer/Thm311ii.lean`, PR #87). **Proved** for the raw output at `Prc(n,∘D⊢_T)` and the column `m ↦ ht D (n, m)`: (a) tensor-packet form of Prop 3.5 (ii)(a). The Kummer image of the `ℤ_p`-span of tensors of units and log-iterates lies in `I(Prc_j)_p = Raw.integralRun` for every `m`, which is the (Ind3) `⊆` at `V^non` (`thm311_ii_a_packet`). (a) Prop 3.9 (ii) for `kumPacket` (`thm311_ii_a_vol`). (b) The log-link kills exactly the roots of unity among the units (`thm311_ii_b_log`). (c) Prop 3.10 (ii) for the datum (c) (`thm311_ii_c_nonInterference`) and the log-Kummer clause (`thm311_ii_c_logKummer`). **By construction:** `kumPacket` is the identity on each factor `K_v`. The Frobenius-like region does not depend on the vertex (WP-K `frobRegion_eq`). `thm311_ii_a_logVol` restates WP-L. **Not done:** `Ψ^⊥` and (b) itself, `V^arc`, Prop 3.9 (iv) for packets, the Frobenioids of (c), and the non-compatibility of `M_mod` (§4 WP-ii) |
 | `Aut_+(D_v)`, `D-Θ^±`-, `D-Θ`-bridges (WP-H2e) | IUT I Def 6.1 (iii), 6.4, 4.6 (ii), Prop 6.7 | **partly done, PR #75** (§4 WP-H2e): `Aut_+` from local `±`-labels at the genuine `Π_v` (separation proved at `V^good` only; labels from the Galois model, not group-theoretic); bridges by transport of the model (`nonempty_iso` by construction); Prop 6.7: construction `toTheta`, constituents computed at `V^good` (full poly-isos); `†D_≻ = †D_0`, well-definedness, functoriality not done; at `V^bad` the evaluation sections are an input (`SectionFamily`), not constructed. No new named debt |
 | Kummer isomorphisms `kumRegion`, `kumSplit`, `kumMOD` (WP-K) | IUT II Cor 4.6 (i)–(iii), 4.8 (ii); IUT III Prop 3.5 (i), (ii), 3.10 (i) | **No new named hypothesis** (PR #83). Proved: `kummer_image_kumRegionV` (Prop 3.5 (ii)(a) single factor, `j = 0`, `V^non`), `kumUnits_smul`, `MMODk_vertex`. By construction (not proofs of the paper): `frobRegion_eq`, `kumRegion_upperSemiCompatible`, `kumSplit_gen`, `gaussRun_coric`, `kumMOD_loc`. `kumMOD` uses the §3.1 inputs `hEl`, `hDGC` (pass-through via `kumFmodEquiv`). Frobenius-like sides are the model's (no extraction of `O^▷(†C_v)` or of the field of `†F^⊚`); see §4 WP-K |
-| bi-coric `F^{⊢×μ}`-strips, `Θ×μ_LGP`-link compatibility (WP-iii) | IUT III Thm 1.5 (iii), Thm 3.11 (iii)(a), (d); Rem 2.3.2; IUT II Rem 1.8.1 | **No new named hypothesis** (PR #86, `Kummer/ThetaLink.lean`, `V^non`). **Proved:** `fmuInduced_not_full` (the induced poly-isos of `F⊢×μ_△(D⊢_△)` are not full), `fmuInduced_subset_kumConj` (Kummer isos compatible with the horizontal arrows over each `D⊢`-iso), `kumConj_image` ((iii)(a); **both sides full**, content = WP-T's `unitIso_surjective` + equivariance of the Kummer iso), `unitIsoQ_surjective` (Thm 2.2 (i), second arrow, for the `q`-pilot strip), `fmod_unit_insulated` ((d) insulation, from `nonInterference`). **By construction / by definition** (not proofs of the paper): `fmuTri`, `kumTri` are the same at every vertex; `oxMu_aut_fixes_torsion` (zero map `μ → O^{×μ}`). `F⊢×μ_△(−)` is applied to the group `G_v`, with `D⊢`-isos entering through [Mzk2] Prop 3.2. **Not done:** Thm 2.2 for the theta monoids of `envDTheta` (needs Frobenius-like theta monoids, `lim_N`, `EtThCor219`), (iii)(b), (c), most of (d), `V^arc` |
+| bi-coric `F^{⊢×μ}`-strips, `Θ×μ_LGP`-link compatibility (WP-iii) | IUT III Thm 1.5 (iii), Thm 3.11 (iii)(a), (d); Rem 2.3.2; IUT II Rem 1.8.1 | **No new named hypothesis** (PR #86, `Kummer/ThetaLink.lean`, `V^non`). **Proved:** `fmuInduced_not_full` (the induced poly-isos of `F⊢×μ_△(D⊢_△)` are not full), `fmuInduced_subset_kumConj` (Kummer isos compatible with the horizontal arrows over each `D⊢`-iso), `kumConj_image` ((iii)(a); **both sides full**, content = WP-T's `unitIso_surjective` + equivariance of the Kummer iso), `unitIsoQ_surjective` (Thm 2.2 (i), second arrow, for the `q`-pilot strip), `fmod_unit_insulated` ((d) insulation, from `nonInterference`). **By construction / by definition** (not proofs of the paper): `fmuTri`, `kumTri` are the same at every vertex; `oxMu_aut_fixes_torsion` (zero map `μ → O^{×μ}`). `F⊢×μ_△(−)` is applied to the group `G_v`, with `D⊢`-isos entering through [Mzk2] Prop 3.2. **Not done:** Thm 2.2 for the theta monoids of `envDTheta` (needs Frobenius-like theta monoids, `lim_N`, `EtThCor219`), (iii)(b), (c), most of (d), `V^arc` **WP-iii2 (PR #90, `Kummer/ThetaLink2.lean`):** no new named hypothesis; the flagged `ThetaYddCompatV` is passed through (`thetaClassV` needs it). **Proved:** `transV_thetaClassV` (the genuine theta classes are compatible in `N`, i.e. `∞θ_env ∈ lim_N H¹(Π^tp_Ÿ̲, μ_N)`, from MR14's `thetaClassCompatible_tate` + naturality of the pull-back along `ι`); `map_transition_thetaMonoidTheta` (the theta monoids of `envDTheta` form a projective system); `envConj_image` ((iii)(b) at the `F^{⊢×μ}`-level, `V^non`; **both sides full**, content = `unitIso_surjective`). **By construction:** `fmuEnv = fmuAlg(G_{K_v})` (the group `envD` is built over, not reconstructed from the environment), `natEnv` (via the chosen `galK`), `envConj_eq`. `thm311_iii_partial` collects (a), (b) and the `V^bad` results; it is **not** Thm 3.11 (iii). **Not done:** `lim_N` monoids `∞Ψ_env`, `∞Ψ^μ`, `∞Ψ^⊥` (at finite `N`, `×μ` is trivial), (dv) splittings (evaluation sections are inputs), Frobenius-like `Ψ_{F_env}`, `F⊩_env`, `gkvEquiv ∘ augV = piToG`, (iii)(c) beyond the theta data (cyclotomic rigidity = debt `EtThCor219`), (iii)(d) `∞κ`-coric structures, `V^arc` |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1. **WP-T (PR #74):** IUT II Cor 4.10 (iii) (nonempty full poly-iso), (iv) at `V^non` (unit portions are the full poly-iso), Rem 4.10.3 (iii), IUT III Def 3.8 (i) / Rem 3.8.1 (Θ-pilot ↦ q-pilot) are proved for the strips of `D`, with no hypotheses, relative to the modelling choice `FRlfBlackData.SIso` (`ℝ_{>0}`-scaled global part, Cor 4.10 (v)). Cor 4.10 (vi) and Cor 4.11 hold by construction or are combinatorial. Not yet for the strips of an `HT` (§4 WP-T). **WP-Λ (PR #81):** IUT III Prop 1.3 (i), (ii) (a log-link of Hodge theaters is determined by, and exists over, every isomorphism `Ξ` of the associated `D`-data: `HTLogLink.toD_bijective`) and Thm 1.5 (i) (vertical coricity, full: `vert_toD_bijective`, `vertCoric`) are **proved** for the object-level `HT`, from IUT I Cor 5.3 (ii) (`FStrip.isoClassToD_bijective`) with the Phase I inputs of `Phase1StripHyp`; no new hypothesis. Thm 1.5 (ii) (`horizCoric`) is a restatement of WP-T; `ht_toDHT` holds by construction (copies); Thm 1.5 (iv) only as functoriality of WP-A1's log-shells for all `D⊢`-isomorphisms (not the paper's specific poly-isomorphisms); non-commutativity (Rem 1.4.1 (i)) only at the field level (`log_theta_not_commute` on `logColumnKv`). Not done: Prop 1.3 (iii), Thm 1.5 (iii) vertical part and Kummer isos, (v). **WP-Λ2 (PR #85, `Lattice/BiCoric.lean`), all at the `V^non`-parts of the `D⊢`-prime-strips.** Proved with no new hypothesis: IUT II Cor 4.10 (iv), last sentence (`horiz_dLink_surjective`, `horizVdash_surjective`: the horizontal arrows induce the full poly-iso of `D⊢_△`). The proof lifts `Aut(G_v)` to `G_v ↷ O^{×μ}` through the group-theoretic `O^{×μ}(G_v)` and local class field theory (`liftFmu`). Also proved: Cor 4.11 (i) / Thm 1.5 (iii) at the `D⊢`-level (`biCoric_eq_univ`: the composites along paths of the lattice are the full poly-iso; it uses `vert_nonempty`, under `Phase1StripHyp`). Proved: IUT III Thm 3.11 (i) last clause (`restrict0_etalePicture`, `thm311_i`). Since both sides are full, its content is `biCoric_eq_univ`. `vertVdash_image` (vertical part, from `vertCoric`). Thm 1.5 (iv) `D⊢` row (`biCoricLogShell_eq`, functoriality of WP-A1). **By construction:** `n,mD⊢_△` is the tautological `D⊢`-strip for every vertex, because WP-T's strips are built from `D`. Not done: the `F^{⊢×μ}`-level of (iii) (the functorial `F⊢×μ_△(D⊢)`, the Kummer isos `n,mF⊢×μ_△ ⥲ F⊢×μ_△(n,mD⊢_△)`, "strictly smaller"), `V^arc` (WP-T's `F^{⊢×μ}`-strips carry no `TM^⊢`-object), (iv) `F^{⊢×μ}` row and compatibility with Prop 1.2 (viii), (v), Prop 1.3 (iii) |
 
@@ -1507,6 +1509,35 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         reconstruction of IUT I Ex 5.1 (v).
       - Also not done: `×μ`-Kummer structures, `V^arc`, "strictly smaller" in Thm 1.5 (iii)
         (non-geometric automorphisms, [AbsTopIII] §I3), and the `F^{⊢×μ}` row of Thm 1.5 (iv).
+  - *Status WP-iii2 (PR #90, branch `wp-iii2`, 2026-12-25): follow-up, done in part.* New file
+    `Iut/Multiradial/Kummer/ThetaLink2.lean`. No new named hypothesis. The flagged `ThetaYddCompatV` is
+    passed through: `thetaClassV` needs it to exist. Counts are in debts.txt.
+    - **Inputs.** `transV` (transition `μ_n ↠ μ_m` on `H¹(Π^tp_Ÿ̲, −)`). `gkvEquiv D v = galK`:
+      `G_{K_v} ≃ₜ* G_v`, conjugation by a *chosen* extension `k̄ ≃ \bar{ℚ}_p` of `ι`. `fmuEnv D v =
+      fmuAlg (G_{K_v})`: the group `envD` is built over, **not** reconstructed from the abstract
+      environment. `natEnv = fmuMap gkvEquiv⁻¹` (**by construction**). `envConj L` depends on `L` only
+      through `unitIso L`.
+    - **Proved.**
+      - `transP_thetaClassPull` / `transV_thetaClassV`: the genuine theta classes are compatible in
+        `N`, so they define `∞θ_env ∈ lim_N H¹`. Source: MR14's `thetaClassCompatible_tate` for the
+        chosen system, plus the naturality of the pull-back along `ι`.
+      - `map_transition_thetaMonoidTheta`: the theta monoids of `envDTheta` form a projective system.
+        This discharges WP-B1's compatibility hypothesis.
+      - `envConj_image`: Thm 3.11 (iii)(b) at the `V^non`-level of the `F^{⊢×μ}`-constituents. **Both
+        sides are full**; the content is `unitIso_surjective`, as for (a).
+      - `thm311_iii_partial`: (a) + (b) + the two `V^bad` results. It is **not** Thm 3.11 (iii).
+    - **Not done.**
+      - `lim_N` monoid `∞Ψ_env`, `∞Ψ^μ`, `∞Ψ^⊥`. At finite `N`, `×μ` is trivial, so the (av)–(dv)
+        clauses of Thm 2.2 (ii) are empty there.
+      - The (dv) splittings: the evaluation sections at `V^bad` are inputs (WP-B2a).
+      - The Frobenius-like theta monoids `Ψ_{F_env}` and their Kummer isomorphisms (IUT II Prop 3.3,
+        3.4; III Prop 2.1 (ii), (iii)).
+      - `F⊩_env`.
+      - `gkvEquiv ∘ augV = piToG` (that `natEnv` is induced by the identity of `Π_v`).
+      - (iii)(c): only the theta data at `V^bad`. Cyclotomic rigidity is still the debt `EtThCor219`.
+        Evaluation maps, Gaussian monoids at the genuine class, and Cor 2.3 (iv) are missing.
+      - (iii)(d): beyond `fmod_unit_insulated`, the `∞κ`-coric structures and IUT II Cor 4.7 (iii).
+      - `V^arc`.
 - **WP-30** (after ii, iii) *Final assembly.* `Phase1Hyp D`; `thm311 (h : Phase1Hyp D)`; `#print axioms`;
   `shell_lint.sh --report Iut.Multiradial.Main` with no `shell`/`statement`/`baseline` entries in the closure;
   a comparator challenge file; the comparison with `thetaPilotOn` (shell #40). 0.5–1 k.
@@ -1562,6 +1593,10 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    Thm 1.5 (iii) (`fmuInduced_not_full`, `fmuInduced_subset_kumConj`) and the `F_mod`-insulation of
    (d) (`fmod_unit_insulated`). What still blocks (b), (c) and the rest of (d) is Thm 2.2 for the
    genuine theta monoids (Frobenius-like theta monoids, `lim_N`, cyclotomic rigidity `EtThCor219`)
-   and the `∞κ`-coric structures (§4 WP-iii).
+   and the `∞κ`-coric structures (§4 WP-iii). **WP-iii2 (PR #90):** (iii)(b) at the
+   `F^{⊢×μ}`-level (`envConj_image`, both sides full), and the compatibility in `N` of the genuine
+   theta classes and theta monoids (`transV_thetaClassV`, `map_transition_thetaMonoidTheta`, under
+   the flagged `ThetaYddCompatV`). Collected in `thm311_iii_partial`. Still missing: the limit
+   monoids, the Frobenius-like side, `F⊩_env`, the evaluation sections, and (c), (d) as above.
 4. **Archimedean caveat H5:** `D_v` at `V^arc` is the fixed torus `E_{Λ₀}`. It does not block the statement,
    but it must be lifted before Phase II (MR10).
