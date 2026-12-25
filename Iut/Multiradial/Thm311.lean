@@ -63,9 +63,10 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   It is used only to derive the `j`-condition `hj : j(E_F) ∉ excJ` of IUT I Def. 3.1
   (`HodgeTheater.j_notMem_excJ`), which `kumMOD` needs. [CanLift] Prop. 2.7
   (`references/canlift.txt` l.572–577) says "there exist precisely 4 isomorphism classes of
-  `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" over an algebraically closed `k` of characteristic 0. The
-  identification of these four classes with the `j`-invariants `excJ`, and the form over an
-  arbitrary field of characteristic 0, are not verbatim in [CanLift]: **(verify)**. As
+  `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" over an
+  algebraically closed `k` of characteristic 0. The identification of these four classes with the
+  `j`-invariants `excJ`, and the form over an arbitrary field of characteristic 0, are not
+  verbatim in [CanLift]: **(verify)**. As
   formalised (over every field `k` of characteristic 0) it is **possibly false** if pi1's
   `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift].
 
