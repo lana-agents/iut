@@ -634,6 +634,15 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       terminality, [AbsAnab] Lemma 1.3.7) or orders of suitable units. `TempAutLift` for `tempFrobVF`
       needs automorphisms of `Π_v` to come from automorphisms of `M_v` ([AbsTopIII] Thm 1.9 / the
       semi-absolute Grothendieck conjecture).
+- **WP-H2f** (after WP-H2c part 2) *The localisations `F^⊚|δ` and `ψ^NF`* (IUT I Ex 5.4 (iv), (v),
+  Def 5.5 (i) (d)).
+  - *Status (2026-12-25, branch `wp-h2f`): in progress.* Design: at `v ∈ V^non`, `F^⊚|δ` is the
+    Galois model Frobenioid over `D_v = B^{(temp)}(Π_v)⁰` of the completion `L_v · ι(F̄) ⊆ \bar{ℚ}_p`
+    of `F̄` along an embedding `ι : F̄ ↪ \bar{ℚ}_p` that is equivariant for the decomposition map
+    `Π_v → π₁(C̲_K) → π₁(C_{F_mod}) ↠ Gal(F̄/F_mod)` and `Π_v → G_v`. At level `Π_v/U` its rational
+    functions are the units of `L_v · ι(F̄^{ρ(U)})`, the completion of the fixed field. The
+    identification with `C_v` is the Galois-theoretic statement `L_v · ι(F̄^{ρ(U)}) = \bar{ℚ}_p^{π(U)}`.
+    `ψ^NF` is then a poly-morphism into these localisations. `V^arc` is blocked by caveat H5.
 - **WP-B1** (after B0) *Theta monoids* (IUT II Prop 3.1, 3.3, 3.4; III Prop 2.1): Kummer classes of the
   étale theta function in `envD`; `EtThThm16` (#14). 1.5–2 k.
   - *Status (2026-12-23, PR #61, branch `wp-b1-theta-monoids`; partly done, no new debt besides #14):*
