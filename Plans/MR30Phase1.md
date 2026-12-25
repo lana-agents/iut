@@ -407,8 +407,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       whose statements involve `envD`/`envDIso`. The pure restatement `cyclotomicRigidity_envD`
       (= `h.1`) was dropped for this reason.
   - *Status (2026-12-25, PR #73, branch `wp-b0c`): **WP-B0c** (steps 1–3 by route (a)): the class is
-    constructed, conditional on **one flagged compatibility** `ThetaYddCompatV` (not proved, not a
-    published theorem); `hx13` is proved for it.*
+    constructed, conditional on **one flagged compatibility** `ThetaYddCompatV` (not proved, no
+    published source, possibly false as formalised); `hx13` is proved for it. Merged with main
+    `ef324c0` (#64, #75, #76, #79) on 2026-12-25; still open: the theta-system independence of the
+    class, the `EtThCor219` hypotheses other than `hx13`, and the WP-B2a evaluation sections at `Π_v`.*
     - **Generic transport (route (a), proved, no hypotheses).** `EtaleTheta/TemperedTransport.lean`
       (tfg's `temperedPi1` along a change of geometric point / coordinate ring), `GaloisDataTransport.lean`
       (`tempPiEquiv`), `TateCoordChange.lean` (`omegaEquiv hC : Ω(E) ≃ₐ[K] K(Ē')^alg` along the Tate
