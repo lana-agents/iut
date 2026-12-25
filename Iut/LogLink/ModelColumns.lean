@@ -25,7 +25,7 @@ namespace Iut
 
 namespace LogLink
 
-open NumberField
+open NumberField HodgeTheater
 
 variable (D : InitialThetaData.{0})
 
