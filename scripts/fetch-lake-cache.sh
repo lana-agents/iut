@@ -124,10 +124,19 @@ else
   rm -f "$stamp"
   mkdir -p "$root/.lake"
   # xz verifies the integrity of the stream; a truncated or corrupt download fails here.
-  for part in "${parts[@]}"; do
-    fetch_asset "$tag" "$part" || exit 1
-  done | xz -dc -T0 | tar -xf - -C "$root" \
-    || die "download or extraction of $tag failed (rerun to retry)"
+  # A broken connection mid-stream (or a release being republished) restarts the extraction.
+  extract_ok=false
+  for attempt in 1 2 3; do
+    if for part in "${parts[@]}"; do
+         fetch_asset "$tag" "$part" || exit 1
+       done | xz -dc -T0 | tar -xf - -C "$root"; then
+      extract_ok=true
+      break
+    fi
+    log "download or extraction failed (attempt $attempt of 3)"
+    sleep $((attempt * 5))
+  done
+  $extract_ok || die "download or extraction of $tag failed (rerun to retry)"
   echo "$stamp_value" > "$stamp"
 fi
 
