@@ -8,9 +8,12 @@ import Iut.LogLink.Kummer
 /-!
 # Theorem 3.11 of IUT III as a statement, and the chain to the ABC conjecture
 
-For a log-theta-lattice `L` (`LogThetaLattice`) with unit-induced Kummer data `K`
-(`LatticeKummer`), the multi-container model `K.model` has the vertices of `L` as Hodge theaters,
-P18's η-algorithm (output `LGP·S`), and the Kummer identifications `K.kum`.
+For model local vertical lines `L : ModelColumns D` (shell #16 data) and unit-induced Kummer data
+`K` (`LatticeKummer`), the multi-container model `K.model` has the vertices `(n, m) ∈ ℤ × ℤ` of
+the lattice as Hodge theaters (copies of P18's theater built from `D`), P18's η-algorithm (output
+`LGP·S`), and the Kummer identifications `K.kum`. (Until WP-Λ, `L` was a model
+`LogThetaLattice`, shell #17, which also took the Hodge theaters and the vertical and horizontal
+links as data; the genuine lattice is `Iut.Multiradial.ht`, `vert`, `horiz`.)
 
 ## Theorem 3.11 (`Thm311`)
 
@@ -25,10 +28,12 @@ The parts of IUT III, Theorem 3.11 that the model objects can express:
   the Kummer isomorphisms of the log-shell containers are compatible with the log-shells
   (`logShell`) and with log-volumes (`volCompat`, Proposition 3.9(iv), the last sentence of
   Theorem 3.11(ii));
-* (iii) **Θ-link compatibility**: the horizontal arrows induce the full poly-isomorphisms of the
-  `F^{⊢×μ}`-prime-strips (`thetaCompat`, Theorem 3.11(iii)(a), via Theorem 1.5(ii)).
+* (iii)(a) **Θ-link compatibility** (the horizontal arrows induce the full poly-isomorphisms of the
+  `F^{⊢×μ}`-prime-strips, via Theorem 1.5(ii)) is no longer a field: it was a restatement of the
+  model link `ThetaLinkIso` of the deleted shell #13. For the genuine lattice it is
+  `Iut.Multiradial.horizCoric` (a restatement of WP-T's `unitIso_surjective`, at `V^non`).
 
-**`thm311_model`: all of this holds in the model**, for every lattice and every unit-induced
+**`thm311_model`: all of this holds in the model**, for all model columns and every unit-induced
 Kummer data. The multiradiality is proved by transporting the (Ind3)-choice along the
 log-shell compatible scaling `κ_{h₁'}·κ_{h₁}⁻¹` (`act_lgp`, `ind3Act`).
 
@@ -41,7 +46,8 @@ computes the `q`-pilot of the target (up to the indeterminacies). In the model t
 explicit hypothesis and never assumed.
 
 * **`variant_of_thm311`**: `Thm311 L K` and `XiPrinciple K` imply the Corollary 3.12 variant;
-* **`wall_of_thm311`**: they give the input of `Iut/Wall`: `Wall D (theaterAlg D L.H)`;
+* **`wall_of_thm311`**: they give the input of `Iut/Wall`:
+  `Wall D (theaterAlg D (latticeTheaters D))`;
 * **`classicalABC_of_thm311`**: for families over all initial Θ-data, Theorem 3.11 (as
   `Thm311`) and Step (xi) (as `XiPrinciple`) imply `ClassicalABC`, through
   `Wall.classicalABC_of_wall`;
@@ -138,7 +144,7 @@ def vertRel (a b : ℤ × ℤ) : Prop := b = (a.1, a.2 + 1)
 
 /-- **IUT III, Theorem 3.11, as a statement about a log-theta-lattice `L` with Kummer data `K`**
 (see the module docstring for the parts). -/
-structure Thm311 (L : LogThetaLattice D) (K : LatticeKummer L) : Prop where
+structure Thm311 (L : ModelColumns D) (K : LatticeKummer D) : Prop where
   /-- (i) (Ind1), (Ind2) act on the (Ind3)-choices. -/
   ind12 : ∀ {B : K.model.alg.BPSA} {h : K.model.HT} (α : EtUnitIso B.et B.et)
     (ι : K.model.alg.Choice B h), ∃ τ : Ind3 D ≃ Ind3 D, ∀ S,
@@ -150,19 +156,15 @@ structure Thm311 (L : LogThetaLattice D) (K : LatticeKummer L) : Prop where
   lines (Ind3). -/
   upperSemi : ∀ (n : ℤ) (w : FinitePlace ↥(fieldOfModuli D.F D.E)) {p : ℕ} (_hp : p.Prime)
     (_hpk : ‖(p : Kfin D w)‖ < 1) (m' : ℕ) (m : ℤ),
-      (L.loc n w).kum m '' (L.loc n w).iter m' m ⊆ Iut.logShell (Kfin D w) p
+      (L n w).kum m '' (L n w).iter m' m ⊆ Iut.logShell (Kfin D w) p
   /-- (ii) The Kummer isomorphisms of the containers are compatible with the log-shells. -/
   logShell : ∀ a, LogShellCompat D (K.kum a)
   /-- (ii) ... and with the log-volumes (Proposition 3.9(iv)). -/
   volCompat : K.model.KummerVolCompat
-  /-- (iii) The horizontal arrows induce the full poly-isomorphisms of the
-  `F^{⊢×μ}`-prime-strips. -/
-  thetaCompat : ∀ (n m : ℤ) (f : (L.H (n, m)).Fmu.Iso (L.H (n + 1, m)).Fmu),
-    ∃ θ : ThetaLinkIso D (L.H (n, m)) (L.H (n + 1, m)), ThetaLinkIso.unitEquiv _ _ θ = f
 
 namespace LatticeKummer
 
-variable {L : LogThetaLattice D} (K : LatticeKummer L)
+variable (K : LatticeKummer D)
 
 theorem model_out {B : K.model.alg.BPSA} {h : K.model.HT} (ι : K.model.alg.Choice B h)
     (S : Ind3 D) : K.model.alg.out ι S = lgp D S.1 := rfl
@@ -182,28 +184,27 @@ theorem model_multiradial3 : K.model.Multiradial3 := by
   congr 1
   group
 
-theorem model_thetaShift : K.model.alg.ThetaShift := theaterAlg_thetaShift D L.H
+theorem model_thetaShift : K.model.alg.ThetaShift := theaterAlg_thetaShift D (latticeTheaters D)
 
 end LatticeKummer
 
 /-- **Theorem 3.11 holds in the model** for every lattice with unit-induced Kummer data. -/
-theorem thm311_model (L : LogThetaLattice D) (K : LatticeKummer L) : Thm311 L K where
+theorem thm311_model (L : ModelColumns D) (K : LatticeKummer D) : Thm311 L K where
   ind12 α ι := K.model.alg.ind12_acts_on_S α ι
   multiradial := K.model_multiradial3
-  upperSemi n w _ hp hpk m' m := (L.loc n w).upperSemiCompat hp hpk m' m
+  upperSemi n w _ hp hpk m' m := (L n w).upperSemiCompat hp hpk m' m
   logShell := K.logShellCompat
   volCompat := K.model_kummerVolCompat
-  thetaCompat n m f := L.horizCoric_full n m f
 
 /-! ### Step (xi) and the chain to ABC -/
 
 /-- **Step (xi) of the proof of Corollary 3.12** (the contested step), in the lattice model: the
 output through each vertex, transported along the Θ-link to the next vertex of its row, computes
 the `q`-pilot of the target up to the indeterminacies. A hypothesis, never assumed. -/
-def XiPrinciple {L : LogThetaLattice D} (K : LatticeKummer L) : Prop :=
+def XiPrinciple (K : LatticeKummer D) : Prop :=
   K.model.WallOn horizRel
 
-variable {L : LogThetaLattice D} {K : LatticeKummer L}
+variable {L : ModelColumns D} {K : LatticeKummer D}
 
 theorem horizRel_nonempty : ∃ a b : ℤ × ℤ, horizRel a b := ⟨(0, 0), (1, 0), rfl⟩
 
@@ -221,33 +222,35 @@ theorem xi_iff_ss (h : Thm311 L K) : XiPrinciple K ↔ SSIneq D :=
     horizRel_nonempty
 
 /-- **Theorem 3.11 and Step (xi) give the input of `Iut/Wall`**: the wall `Wall D A` for the
-η-algorithm `A = theaterAlg D L.H` over the vertices of the lattice. -/
-theorem wall_of_thm311 (h : Thm311 L K) (hx : XiPrinciple K) : Iut.Wall D (theaterAlg D L.H) := by
+η-algorithm `A = theaterAlg D (latticeTheaters D)` over the vertices of the lattice. -/
+theorem wall_of_thm311 (h : Thm311 L K) (hx : XiPrinciple K) :
+    Iut.Wall D (theaterAlg D (latticeTheaters D)) := by
   have hV := model_volCompat_of_thm311 h
   refine (K.model.wall3_iff_wall_of_volCompat hV).mp ?_
   exact (K.model.wallOn_iff_ss_of_volCompat K.model_thetaShift hV ⟨(0, 0), (0, 0), trivial⟩).mpr
     ((xi_iff_ss h).mp hx)
 
-/-- **The formal chain "Theorem 3.11 + Step (xi) ⇒ ABC"**: for families of log-theta-lattices
-with Kummer data over all initial Θ-data, Theorem 3.11 (`Thm311`) and Step (xi)
+/-- **The formal chain "Theorem 3.11 + Step (xi) ⇒ ABC"**: for families of model columns and
+Kummer data over all initial Θ-data, Theorem 3.11 (`Thm311`) and Step (xi)
 (`XiPrinciple`) imply the ABC conjecture, through `Wall.classicalABC_of_wall`. -/
-theorem classicalABC_of_thm311 (L : ∀ D : InitialThetaData.{0}, LogThetaLattice D)
-    (K : ∀ D, LatticeKummer (L D)) (h : ∀ D, Thm311 (L D) (K D)) (hx : ∀ D, XiPrinciple (K D)) :
+theorem classicalABC_of_thm311 (L : ∀ D : InitialThetaData.{0}, ModelColumns D)
+    (K : ∀ D, LatticeKummer D) (h : ∀ D, Thm311 (L D) (K D)) (hx : ∀ D, XiPrinciple (K D)) :
     ClassicalABC :=
-  classicalABC_of_wall (fun D => theaterAlg D (L D).H) fun D => wall_of_thm311 (h D) (hx D)
+  classicalABC_of_wall (fun D => theaterAlg D (latticeTheaters D)) fun D =>
+    wall_of_thm311 (h D) (hx D)
 
-/-- Since Theorem 3.11 holds in the model, Step (xi) alone (for some lattice with Kummer data
-over every initial Θ-data) implies the ABC conjecture. -/
+/-- Since Theorem 3.11 holds in the model, Step (xi) alone (for some Kummer data over every
+initial Θ-data) implies the ABC conjecture. -/
 theorem classicalABC_of_xi
-    (hx : ∀ D : InitialThetaData.{0}, ∃ (L : LogThetaLattice D) (K : LatticeKummer L),
-      XiPrinciple K) : ClassicalABC := by
-  choose L K hK using hx
-  exact classicalABC_of_thm311 L K (fun D => thm311_model (L D) (K D)) hK
+    (hx : ∀ D : InitialThetaData.{0}, ∃ K : LatticeKummer D, XiPrinciple K) : ClassicalABC := by
+  choose K hK using hx
+  exact classicalABC_of_thm311 ModelColumns.taut K
+    (fun D => thm311_model (ModelColumns.taut D) (K D)) hK
 
-/-- Step (xi) for one lattice is equivalent to Step (xi) for any other one. -/
-theorem xi_iff_xi {L' : LogThetaLattice D} (K' : LatticeKummer L') :
-    XiPrinciple K ↔ XiPrinciple K' :=
-  (xi_iff_ss (thm311_model L K)).trans (xi_iff_ss (thm311_model L' K')).symm
+/-- Step (xi) for one choice of Kummer data is equivalent to Step (xi) for any other one. -/
+theorem xi_iff_xi (K' : LatticeKummer D) : XiPrinciple K ↔ XiPrinciple K' :=
+  (xi_iff_ss (thm311_model (ModelColumns.taut D) K)).trans
+    (xi_iff_ss (thm311_model (ModelColumns.taut D) K')).symm
 
 /-! ### The answer to (5) -/
 
@@ -264,16 +267,17 @@ theorem logVol_transport_out (a b : ℤ × ℤ) {B : K.model.alg.BPSA}
 
 /-- **The answer to (5)** in the lattice model: zero distortion along horizontal and vertical
 arrows, the identified-copies output law, and Step (xi) equal to the Scholze–Stix inequality. -/
-theorem answer (L : LogThetaLattice D) (K : LatticeKummer L) :
+theorem answer (K : LatticeKummer D) :
     (∀ n m, K.model.distortion (n, m) (n + 1, m) = 0) ∧
     (∀ n m, K.model.distortion (n, m) (n, m + 1) = 0) ∧
     K.model.alg.ThetaShift ∧ (XiPrinciple K ↔ SSIneq D) :=
-  ⟨K.distortion_horiz, K.distortion_vert, K.model_thetaShift, xi_iff_ss (thm311_model L K)⟩
+  ⟨K.distortion_horiz, K.distortion_vert, K.model_thetaShift,
+    xi_iff_ss (thm311_model (ModelColumns.taut D) K)⟩
 
 /-- In `LatticeKummer.alt`, the transports along the horizontal arrows are not ring
 isomorphisms. -/
-theorem alt_alien_horiz (L : LogThetaLattice D) (n m : ℤ) :
-    ¬ (LatticeKummer.alt L).model.IsRingTransport (n, m) (n + 1, m) := by
+theorem alt_alien_horiz (n m : ℤ) :
+    ¬ (LatticeKummer.alt D).model.IsRingTransport (n, m) (n + 1, m) := by
   classical
   rw [MultiContainer.isRingTransport_iff]
   change (if Even (n + m) then 1 else negScale D) ≠ (if Even (n + 1 + m) then 1 else negScale D)
@@ -286,8 +290,8 @@ theorem alt_alien_horiz (L : LogThetaLattice D) (n m : ℤ) :
     exact negScale_ne_one D
 
 /-- In `LatticeKummer.alt`, the transports along the vertical arrows are not ring isomorphisms. -/
-theorem alt_alien_vert (L : LogThetaLattice D) (n m : ℤ) :
-    ¬ (LatticeKummer.alt L).model.IsRingTransport (n, m) (n, m + 1) := by
+theorem alt_alien_vert (n m : ℤ) :
+    ¬ (LatticeKummer.alt D).model.IsRingTransport (n, m) (n, m + 1) := by
   classical
   rw [MultiContainer.isRingTransport_iff]
   change (if Even (n + m) then 1 else negScale D) ≠ (if Even (n + (m + 1)) then 1 else negScale D)

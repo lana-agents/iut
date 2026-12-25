@@ -1,0 +1,329 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.Global.KummerMMOD
+import Iut.Multiradial.LogShell.TensorPacket
+import Iut.Multiradial.MonoTheta.GaussSS
+
+/-!
+# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW)
+
+IUT III, Theorem 3.11 (i) lists the data (a), (b), (c) of the multiradial representation, "regarded
+up to the indeterminacies (Ind1), (Ind2)". This file builds, as functors on the input groupoid
+`Input D` (processions of `D⊢`-prime-strips), the components of the raw output that the library
+can compute from the input today, each with the section that the algorithm picks. `Main.lean`
+assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
+
+## The components, and what each depends on
+
+* **(a), integral structures** (`shellsF`, datum `shellsRun`): `P ↦ Set (∏_{j,t,v} 𝓘(P_{j,t,v}))`,
+  where `𝓘(P_{j,t,v})` is the mono-analytic log-shell of WP-A1 (`V^non`, in `k∼(G_v)`) and WP-A2
+  (`V^arc`, the closed `π`-disc of `TM^⊢`) (`LogShell.capsuleShells`). The datum is the whole set,
+  i.e. the log-shells themselves (`Set.univ`). The (Ind2)-group `Ind2At P` (independent copies of
+  `Ism(P_{j,t,v})` and `ℤ/2`, one for each factor) acts by images (`capsuleShells_map_smul`).
+  The datum is fixed by it, as in the paper (`Ism` preserves the log-shell); in Lean this holds
+  by construction (the datum is the whole set). **Not** the
+  `ℚ`-spans `I^ℚ` with `𝓘 ⊆ I^ℚ`: the factors are the log-shells only.
+* **(a), log-volumes** (`volF`, datum `volRun`): the function `(j, p, c, S) ↦ packetVol P j p c S`,
+  the log-volume (IUT III, Proposition 3.9 (i)) of a region `S` of the tensor packet
+  `⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` of WP-A3 in the summand `⊗_t K_{c t}`. Places `V^non` only.
+  Its naturality is WP-A3's `packetVol_map`, a proved theorem (invariance of the log-volume under
+  the identifications `P_{j,t,v} ≌ B(G_v)⁰`, `packetVol_eq`). The weighted sum over the summands
+  (the *procession-normalised* volume of Prop. 3.9 (ii)) is not formed.
+* **(b), Gaussian monoids** (`gaussF`, datum `gaussRun`): WP-B2b's semi-simplified, mono-analytic
+  Gaussian monoid `Ψ^ss_gau(G_v) = diag(O^×_{k̄}(G_v)) × ℝ_{≥0} · (…, j² log p_v, …)` (IUT II
+  Prop. 4.1 (iv), Cor. 4.5 (iv), (v)) at every `v ∈ V^non` and every component of every capsule
+  (`MonoTheta.gaussSSProc`). The datum is its generator `(1, (j² log p_v)_j)` (`gaussGen`), which
+  is fixed by `Aut(G_v)` (`gaussGen_fixed`), so it gives a natural section. **This is not the
+  splitting monoid `Ψ^⊥_LGP` of IUT III, Prop. 3.5 (ii)(c)** asked for by Theorem 3.11 (i)(b): it
+  is not a subset of the packets, it is at all of `V^non` rather than `V^bad`, its values are the
+  formal `j² log p_v` (IUT II Prop. 4.1 (iv): "a formal symbol"), not theta values, and the log-link
+  (the "L" of LGP) is not applied. The étale-like Gaussian monoids at `V^bad`
+  (`MonoTheta/GaussMonoid.lean`) need the theta class and the evaluation sections of `Π_v` as
+  inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output.
+* **(c), the number field** (`modF`, datum `modRun`): the input-independent functor with value
+  `Set (∏_{w fin} K_w × ∏_{w arc} K_w)` and datum `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk` at the
+  tautological `∘D^⊚`, i.e. the Kummer classes of `F_mod^×`, localised). It **does not depend on
+  the input `P`** at all: the paper's (c) is a function of the D-Hodge theater, which is coric;
+  the only dependence on `P` in the paper is the position of `M^⊛_MOD` inside
+  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ})` (`Plans/MR30Phase1.md` §1), and that embedding is **not
+  constructed**. One copy (not one per label `j`); the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` of (c) are
+  not part of the datum. The subset is the model's image of `F_mod^×` (WP-C2 "not done").
+
+The (Ind2)-group acts on the integral-structure component only. On the other components its
+action in `Main.lean` is the identity. This is **not** a claim of the paper: the action of `Ism`
+on the packets (hence on the log-volumes, and on (b), (c) through their positions in the
+packets) is not constructed (WP-A3 "not done"), so the corresponding invariances (e.g. IUT III,
+Prop. 3.9 (i) under `Ism`) are not stated.
+-/
+
+noncomputable section
+
+namespace Iut.Multiradial
+
+open CategoryTheory NumberField Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.Theater
+  Iut.Multiradial.PrimeStrip Iut.Multiradial.LogShell Iut.Multiradial.MonoTheta
+open scoped Pointwise
+
+namespace Raw
+
+/-! ### Generic helpers -/
+
+section Generic
+
+variable {C : Type*} [Category C]
+
+/-- **The product of two functors to types**, `P ↦ F₁(P) × F₂(P)`. -/
+def pairF (F₁ F₂ : C ⥤ Type) : C ⥤ Type where
+  obj P := F₁.obj P × F₂.obj P
+  map f := TypeCat.ofHom fun x => (F₁.map f x.1, F₂.map f x.2)
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro x
+    exact Prod.ext (Functor.map_id_apply F₁ P x.1) (Functor.map_id_apply F₂ P x.2)
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro x
+    exact Prod.ext (Functor.map_comp_apply F₁ f g x.1) (Functor.map_comp_apply F₂ f g x.2)
+
+theorem pairF_map_apply (F₁ F₂ : C ⥤ Type) {P Q : C} (f : P ⟶ Q) (x : (pairF F₁ F₂).obj P) :
+    (pairF F₁ F₂).map f x = (F₁.map f x.1, F₂.map f x.2) := rfl
+
+/-- **Subsets of a functor to types**, `P ↦ Set (F(P))`, transported by images. -/
+def setF (F : C ⥤ Type) : C ⥤ Type where
+  obj P := Set (F.obj P)
+  map f := TypeCat.ofHom fun S => F.map f '' S
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    change F.map (𝟙 P) '' S = S
+    rw [show (F.map (𝟙 P) : F.obj P → F.obj P) = id from funext (Functor.map_id_apply F P),
+      Set.image_id]
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    change F.map (f ≫ g) '' S = F.map g '' (F.map f '' S)
+    rw [Set.image_image]
+    exact Set.image_congr fun x _ => Functor.map_comp_apply F f g x
+
+theorem setF_map_apply (F : C ⥤ Type) {P Q : C} (f : P ⟶ Q) (S : (setF F).obj P) :
+    (setF F).map f S = F.map f '' S := rfl
+
+/-- The functor with the fixed value `X` and identity transports. -/
+def constF (X : Type) : C ⥤ Type where
+  obj _ := X
+  map _ := TypeCat.ofHom id
+
+end Generic
+
+/-- **A datum fixed by `Aut(G)` reads the same through every identification** (given the
+reconstruction of self-equivalences of `B(G)⁰`, `OrbitEquivRecon`). -/
+theorem shell_mk_fixed {G : Type} [Group G] [TopologicalSpace G] {S : Type} {A : AutAction G S}
+    {X : Type} [Category.{0} X] (hr : OrbitEquivRecon G G) {x : S}
+    (hx : ∀ σ, A.act σ x = x) (e e' : X ≌ OrbitObj G) :
+    (Shell.mk e x : Shell A X) = Shell.mk e' x := by
+  obtain ⟨σ, hσ⟩ := Shell.exists_mk_eq_mk_act (A := A) hr e e'
+  rw [hσ, hx]
+
+/-- **The transport of a fixed datum is the fixed datum.** -/
+theorem shell_map_mk_fixed {G : Type} [Group G] [TopologicalSpace G] {S : Type}
+    {A : AutAction G S} {X Y : Type} [Category.{0} X] [Category.{0} Y] (hr : OrbitEquivRecon G G)
+    {x : S} (hx : ∀ σ, A.act σ x = x) (c : CatIsom X Y) (e : X ≌ OrbitObj G)
+    (e' : Y ≌ OrbitObj G) : Shell.map c (Shell.mk e x : Shell A X) = Shell.mk e' x := by
+  obtain ⟨f, rfl⟩ := CatIsom.mk_surjective c
+  rw [Shell.map_mk, Shell.mapEquiv_mk]
+  exact shell_mk_fixed hr hx _ _
+
+variable (D : InitialThetaData.{0})
+
+/-! ### (a) The integral structures of the capsules, with the (Ind2)-action -/
+
+/-- **(a), the log-shells of the capsules as regions**: `P ↦ Set (∏_{j,t,v} 𝓘(P_{j,t,v}))`
+(`LogShell.capsuleShells`, WP-A1 at `V^non`, WP-A2 at `V^arc`). -/
+def shellsF : Input D ⥤ Type := setF (capsuleShells D)
+
+/-- **The datum of (a)**: the whole log-shells `𝓘(P_{j,t,v})` (the integral structures
+themselves, IUT III, Proposition 3.2 (ii) at the level of the factors). -/
+def shellsRun (P : Input D) : (shellsF D).obj P := Set.univ
+
+/-- The datum is natural. **Holds by construction**: the image of the whole set under a
+bijection is the whole set. -/
+theorem shellsF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (shellsF D).map f (shellsRun D P) = shellsRun D Q := by
+  change (capsuleShells D).map f '' Set.univ = Set.univ
+  rw [Set.image_univ]
+  refine Set.range_eq_univ.2 fun y => ⟨(capsuleShells D).map (inv f) y, ?_⟩
+  rw [← Functor.map_comp_apply, IsIso.inv_hom_id, Functor.map_id_apply]
+
+/-- **The (Ind2)-group `Ind2At P` acts on (a) by images.** -/
+instance shellsAct (P : Input D) : MulAction (Ind2At P) ((shellsF D).obj P) :=
+  inferInstanceAs (MulAction (Ind2At P) (Set ((capsuleShells D).obj P)))
+
+theorem shells_smul_def {P : Input D} (β : Ind2At P) (S : (shellsF D).obj P) :
+    β • S = (fun x : (capsuleShells D).obj P => β • x) '' S := rfl
+
+/-- **The transport of (a) is (Ind2)-equivariant**, from `capsuleShells_map_smul` (WP-A3). -/
+theorem shellsF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (S : (shellsF D).obj P) :
+    (shellsF D).map f (β • S) = Ind2At.map f β • (shellsF D).map f S := by
+  change (capsuleShells D).map f '' ((fun x => β • x) '' S) =
+    (fun x => Ind2At.map f β • x) '' ((capsuleShells D).map f '' S)
+  rw [Set.image_image, Set.image_image]
+  exact Set.image_congr fun x _ => capsuleShells_map_smul f β x
+
+/-- **The datum of (a) is fixed by the (Ind2)-group.** **Holds by construction** (the datum is
+the whole set, and the group acts by bijections). This matches the paper (`Ism` preserves the
+log-shell), but the Lean statement does not use any property of `Ism`. -/
+theorem smul_shellsRun {P : Input D} (β : Ind2At P) : β • shellsRun D P = shellsRun D P := by
+  change (fun x => β • x) '' Set.univ = Set.univ
+  rw [Set.image_univ]
+  exact Set.range_eq_univ.2 fun y => ⟨β⁻¹ • y, smul_inv_smul β y⟩
+
+/-! ### (a) The log-volumes of the tensor packets -/
+
+/-- The type of log-volume functions on the tensor packets of `P`:
+`(j, p, c, S) ↦ μ(S)` for a region `S` of `⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` and a choice `c`
+of the summand `⊗_t K_{c t}`. -/
+def VolData (P : Input D) : Type :=
+  ∀ (j : Fin (lstar D + 1)) (p : Nat.Primes), (Fin (j + 1) → Vp D p) →
+    Set (TensorPacket P j p) → ℝ
+
+theorem tensorPacket_map_id_apply {P : Input D} (j : Fin (lstar D + 1)) (p : Nat.Primes)
+    (x : TensorPacket P j p) : TensorPacket.map (𝟙 P) j p x = x := by
+  refine Packet.map_id' (A := factorFamily D p) (X := capsuleCat P j p) _ (fun s v => ?_) x
+  change ((Procession.Hom.isoAt (𝟙 P) j s).hom : (P.obj j s).IsoClass (P.obj j s)).1 v.1 = _
+  rw [Procession.Hom.isoAt_id]
+  rfl
+
+theorem tensorPacket_map_comp_apply {P Q S : Input D} (f : P ⟶ Q) (g : Q ⟶ S)
+    (j : Fin (lstar D + 1)) (p : Nat.Primes) (x : TensorPacket P j p) :
+    TensorPacket.map (f ≫ g) j p x = TensorPacket.map g j p (TensorPacket.map f j p x) := by
+  refine Packet.map_comp (A := factorFamily D p) _ _ _ _ _ (fun s v => ?_) x
+  change ((Procession.Hom.isoAt (f ≫ g) j s).hom : _).1 v.1 = _
+  rw [Procession.Hom.isoAt_comp]
+  rfl
+
+/-- **(a), the log-volumes as a functor**: a volume function on the packets of `P` is transported
+to `Q` along `f : P ⟶ Q` by `(f_* μ)(c, S) = μ(c ∘ π, f⁻¹ S)` (`π` the label bijection of `f`). -/
+def volF : Input D ⥤ Type where
+  obj P := VolData D P
+  map f := TypeCat.ofHom fun μ j p c S =>
+    μ j p (c ∘ Procession.Hom.perm f j) (TensorPacket.map f j p ⁻¹' S)
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro μ
+    funext j p c S
+    change μ j p (c ∘ Equiv.refl _) (TensorPacket.map (𝟙 P) j p ⁻¹' S) = μ j p c S
+    have h : ∀ x, TensorPacket.map (𝟙 P) j p x = x := tensorPacket_map_id_apply D j p
+    congr 1
+    ext x
+    rw [Set.mem_preimage, h]
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro μ
+    funext j p c S
+    change μ j p (c ∘ (Procession.Hom.perm f j).trans (Procession.Hom.perm g j))
+        (TensorPacket.map (f ≫ g) j p ⁻¹' S) =
+      μ j p ((c ∘ Procession.Hom.perm g j) ∘ Procession.Hom.perm f j)
+        (TensorPacket.map f j p ⁻¹' (TensorPacket.map g j p ⁻¹' S))
+    have h : ∀ x, TensorPacket.map (f ≫ g) j p x =
+        TensorPacket.map g j p (TensorPacket.map f j p x) := tensorPacket_map_comp_apply D f g j p
+    congr 1
+    ext x
+    rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, h]
+
+/-- **The datum of (a), log-volumes**: WP-A3's `packetVol` (IUT III, Proposition 3.9 (i)). -/
+def volRun (P : Input D) : (volF D).obj P := fun j p c S => packetVol P j p c S
+
+/-- The transport of packets along an isomorphism of processions is surjective. -/
+theorem tensorPacket_map_surjective {P Q : Input D} (f : P ⟶ Q) (j : Fin (lstar D + 1))
+    (p : Nat.Primes) : Function.Surjective (TensorPacket.map f j p) := fun y => by
+  refine ⟨TensorPacket.map (inv f) j p y, ?_⟩
+  rw [← tensorPacket_map_comp_apply, IsIso.inv_hom_id, tensorPacket_map_id_apply]
+
+/-- **The log-volumes are natural** in isomorphisms of processions. This is WP-A3's
+`packetVol_map` (a proved theorem: the log-volume is invariant under relabelling and under all
+identifications `P_{j,t,v} ≌ B(G_v)⁰`), not a definitional identity. -/
+theorem volF_map_run {P Q : Input D} (f : P ⟶ Q) : (volF D).map f (volRun D P) = volRun D Q := by
+  funext j p c S
+  change packetVol P j p (c ∘ Procession.Hom.perm f j) (TensorPacket.map f j p ⁻¹' S) =
+    packetVol Q j p c S
+  have h := packetVol_map f j p (c ∘ Procession.Hom.perm f j) (TensorPacket.map f j p ⁻¹' S)
+  rw [Set.image_preimage_eq S (tensorPacket_map_surjective D f j p)] at h
+  rw [← h]
+  congr 1
+  funext t
+  simp
+
+/-! ### (b) The semi-simplified Gaussian monoids -/
+
+section Gauss
+
+variable (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+  (J : Type) (wt : J → ℕ)
+
+/-- **The generator of `Ψ^ss_gau(G)`**: `(1, (…, wt(j)² log p_G, …))`, the image of
+`(1, 1 · log(p)·log(Θ))` under the formal evaluation. -/
+def gaussGen : gaussSS G J wt :=
+  ⟨(fun _ => 1, Multiplicative.ofAdd (gaussVec G J wt)), ⟨1, rfl⟩, 1, by simp⟩
+
+theorem gaussGen_eq_formalEval :
+    gaussGen G J wt = formalEval G J wt (1, Multiplicative.ofAdd 1) :=
+  Subtype.ext (Prod.ext rfl (by
+    change Multiplicative.ofAdd (gaussVec G J wt) =
+      Multiplicative.ofAdd (((1 : NNReal) : ℝ) • gaussVec G J wt)
+    rw [NNReal.coe_one, one_smul]))
+
+/-- **The generator is fixed by `Aut(G)`** (`unitsBarMap σ 1 = 1`; the real factor is
+group-theoretic). -/
+theorem gaussGen_fixed (σ : G ≃ₜ* G) : (gaussSSAct G J wt).act σ (gaussGen G J wt) =
+    gaussGen G J wt :=
+  Subtype.ext (Prod.ext (funext fun _ => map_one (unitsBarMap σ)) rfl)
+
+end Gauss
+
+/-- **(b), the semi-simplified Gaussian monoids of the strips of the capsules**
+(`MonoTheta.gaussSSProc`, WP-B2b): `P ↦ ∏_{j,t} ∏_{v ∈ V^non} Ψ^ss_gau(P_{j,t,v})`. -/
+def gaussF : Input D ⥤ Type := gaussSSProc D
+
+/-- **The datum of (b)**: the generator `(1, (…, j² log p_v, …))` of `Ψ^ss_gau(P_{j,t,v})`, read
+through any identification `P_{j,t,v} ≌ B(G_v)⁰` (it does not depend on it,
+`shell_mk_fixed`). -/
+def gaussRun (P : Input D) : (gaussF D).obj P := fun j t v =>
+  Shell.mk ((P.obj j t).non.comp v).equiv_model.some (gaussGen (Gv D v) (Fin (lstar D)) (gaussWt D))
+
+/-- The datum of (b) is natural, because the generator is fixed by `Aut(G_v)`
+(`gaussGen_fixed`) and every identification gives the same reading (`shell_mk_fixed`, from the
+reconstruction of `B(G_v)⁰`, [Mzk2] Prop. 3.2, `orbitEquivRecon_of_profinite`). -/
+theorem gaussF_map_run {P Q : Input D} (f : P ⟶ Q) : (gaussF D).map f (gaussRun D P) =
+    gaussRun D Q := by
+  funext j s v
+  exact shell_map_mk_fixed orbitEquivRecon_of_profinite
+    (gaussGen_fixed (Gv D v) (Fin (lstar D)) (gaussWt D)) _ _ _
+
+/-! ### (c) The number field `M^⊛_MOD` -/
+
+/-- The ambient of `M^⊛_MOD`: `∏_{w ∈ V^non} K_w × ∏_{w ∈ V^arc} K_w`. -/
+abbrev ModAmbient : Type :=
+  (∀ w : FinitePlace (Iut.HodgeTheater.Fmod D), Iut.HodgeTheater.Kfin D w) ×
+    (∀ w : InfinitePlace (Iut.HodgeTheater.Fmod D), Iut.HodgeTheater.Karc D w)
+
+/-- **(c), the number field**: the functor with fixed value `Set (ModAmbient D)` (the datum
+does not depend on the input, see the module docstring). -/
+def modF : Input D ⥤ Type := constF (Set (ModAmbient D))
+
+/-- **The datum of (c)**: `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2's `Global.MMODk` at the
+tautological `∘D^⊚`). -/
+def modRun (_P : Input D) : (modF D).obj _P := Global.MMODk (DCircCat.ofThetaData D)
+
+/-- The datum of (c) is natural: **holds by construction** (fixed value, the same datum for
+every input). -/
+theorem modF_map_run {P Q : Input D} (f : P ⟶ Q) : (modF D).map f (modRun D P) = modRun D Q :=
+  rfl
+
+end Raw
+
+end Iut.Multiradial
+
+end

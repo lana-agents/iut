@@ -22,7 +22,9 @@
 # is stale, with --deps-strict if a module of a dependency (not of iut itself) is stale.
 #
 # Environment: LAKE_CACHE_REPO (default lana-agents/iut); LAKE_CACHE_LOCAL=DIR takes the
-# assets from DIR (output of scripts/lake-cache-pack.sh) instead of downloading them (CI test).
+# assets from DIR (output of scripts/lake-cache-pack.sh) instead of downloading them (CI test);
+# LAKE_CACHE_404_TRIES (default 4) is the number of attempts per asset when GitHub answers with
+# an HTTP error such as 404, as happens briefly while a release is being republished.
 set -euo pipefail
 
 force=false
@@ -72,7 +74,18 @@ fetch_asset() {
   if [ -n "${LAKE_CACHE_LOCAL:-}" ]; then
     cat "$LAKE_CACHE_LOCAL/$2"
   else
-    curl -fsSL --retry 3 "https://github.com/$repo/releases/download/$1/$2"
+    # A release that is being republished may answer 404 for a moment: retry a few times.
+    local i=1 status=0
+    while :; do
+      status=0
+      curl -fsSL --retry 3 "https://github.com/$repo/releases/download/$1/$2" || status=$?
+      # exit status 22 is an HTTP error (404 included); data already written is not repeated
+      # because the 404 body is not output with -f.
+      if [ "$status" -ne 22 ] || [ "$i" -ge "${LAKE_CACHE_404_TRIES:-4}" ]; then return "$status"; fi
+      log "download of $2 failed (HTTP error), retrying in $((i * 5))s"
+      sleep $((i * 5))
+      i=$((i + 1))
+    done
   fi
 }
 
@@ -113,10 +126,28 @@ else
   rm -f "$stamp"
   mkdir -p "$root/.lake"
   # xz verifies the integrity of the stream; a truncated or corrupt download fails here.
-  for part in "${parts[@]}"; do
-    fetch_asset "$tag" "$part" || exit 1
-  done | xz -dc -T0 | tar -xf - -C "$root" \
-    || die "download or extraction of $tag failed (rerun to retry)"
+  # A broken connection mid-stream (or a release being republished) restarts the extraction,
+  # after re-fetching the manifest: the part names change when the release is republished.
+  extract_ok=false
+  for attempt in 1 2 3; do
+    if for part in "${parts[@]}"; do
+         fetch_asset "$tag" "$part" || exit 1
+       done | xz -dc -T0 | tar -xf - -C "$root"; then
+      extract_ok=true
+      break
+    fi
+    log "download or extraction failed (attempt $attempt of 3)"
+    sleep $((attempt * 5))
+    if new="$(fetch_asset "$tag" lake-cache-manifest.txt 2>/dev/null)" && [ -n "$new" ] \
+        && [ "$new" != "$manifest" ]; then
+      log "the manifest of $tag changed (republished); using the new parts"
+      manifest="$new"
+      mapfile -t parts < <(sed -n 's/^part \([^ ]*\) .*/\1/p' <<<"$manifest")
+      [ "${#parts[@]}" -gt 0 ] || die "the manifest of $tag lists no parts"
+      stamp_value="$tag $(sha256sum <<<"$manifest" | cut -c1-64)"
+    fi
+  done
+  $extract_ok || die "download or extraction of $tag failed (rerun to retry)"
   echo "$stamp_value" > "$stamp"
 fi
 

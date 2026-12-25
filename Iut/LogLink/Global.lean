@@ -3,7 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.LogLink.Lattice
+import Iut.LogLink.ModelColumns
 import Iut.LogLink.Arch
 import Iut.Concrete.SectionAverage
 
@@ -40,9 +40,9 @@ Proposition 3.10(iii)): the related portion has trivial divisor.
   place is a root of unity, and the Kummer images of its log-link images vanish at every finite
   place: the global actions are mutually compatible.
 * **Initial Θ-data** (`InitialThetaData`): the same statements for `F_mod` read in the local fields
-  `K_v`, `v ∈ V`, of the section `V_mod ≅ V` (`nonInterference_sect`, `fmodLogKummer`); a log-theta
-  lattice `L` gives the global log-Kummer correspondence of its columns
-  (`LogThetaLattice.globalLogKummer`).
+  `K_v`, `v ∈ V`, of the section `V_mod ≅ V` (`nonInterference_sect`, `fmodLogKummer`); model
+  local columns `L : ModelColumns D` give the global log-Kummer correspondence of each column
+  (`ModelColumns.globalLogKummer`).
 -/
 
 namespace Iut
@@ -220,17 +220,17 @@ theorem fmodLogKummer (C : ∀ w : FinitePlace D.Fmod, LogColumn (Kfin D w)) {x 
 
 end ThetaData
 
-/-- **The global log-Kummer correspondence of a log-theta-lattice** (IUT III, Theorem
-3.11(ii)(c)): along the `n`-th column, the elements of `F_mod^×` related by the log-links are
-roots of unity, with vanishing log-link images. -/
-theorem LogThetaLattice.globalLogKummer {D : InitialThetaData.{0}} (L : LogThetaLattice D)
+/-- **The global log-Kummer correspondence along model columns** (IUT III, Theorem
+3.11(ii)(c), in the model): along the `n`-th column, the elements of `F_mod^×` related by the
+log-links are roots of unity, with vanishing log-link images. -/
+theorem ModelColumns.globalLogKummer {D : InitialThetaData.{0}} (L : ModelColumns D)
     (n : ℤ) {x : D.Fmod} (hx : x ≠ 0) (hfin : ∀ w : FinitePlace D.Fmod, ‖embFin D w x‖ ≤ 1)
     (hinf : ∀ w : InfinitePlace D.Fmod, D.V.sectInf w (algebraMap D.Fmod D.Kt x) ≤ 1) :
     (∃ k : ℕ, 0 < k ∧ x ^ k = 1) ∧
       ∀ (w : FinitePlace D.Fmod) (m : ℤ) {p : ℕ}, p.Prime → ‖(p : Kfin D w)‖ < 1 →
         ‖embFin D w x - 1‖ < 1 →
-          (L.loc n w).kum (m + 1) (((L.loc n w).link m).toFun (embFin D w x)) = 0 :=
-  fmodLogKummer D (L.loc n) hx hfin hinf
+          (L n w).kum (m + 1) (((L n w).link m).toFun (embFin D w x)) = 0 :=
+  fmodLogKummer D (L n) hx hfin hinf
 
 end
 

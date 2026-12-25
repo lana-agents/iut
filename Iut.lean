@@ -471,8 +471,8 @@ import Iut.LogLink.Galois
 import Iut.LogLink.GaloisArch
 import Iut.LogLink.Global
 import Iut.LogLink.Kummer
-import Iut.LogLink.Lattice
 import Iut.LogLink.Local
+import Iut.LogLink.ModelColumns
 import Iut.LogLink.Split
 import Iut.LogLink.Thm311
 import Iut.LogLink.Thm311LGP
@@ -489,6 +489,10 @@ import Iut.Multiradial.Global.KummerMod
 import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
+import Iut.Multiradial.Input
+import Iut.Multiradial.Lattice.Lattice
+import Iut.Multiradial.Lattice.LogLine
+import Iut.Multiradial.Lattice.LogLinkHT
 import Iut.Multiradial.LogLink.Arc
 import Iut.Multiradial.LogLink.ArcFrob
 import Iut.Multiradial.LogLink.Column
@@ -585,6 +589,7 @@ import Iut.Multiradial.PrimeStrip.TransportNat
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.PrimeStrip.XvTorsion
+import Iut.Multiradial.Raw
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
 import Iut.Multiradial.Theater.AutScalar
@@ -611,6 +616,7 @@ import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.NFBridgePsi
+import Iut.Multiradial.Theater.NFBridgePsiIso
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.PlusAut
 import Iut.Multiradial.Theater.Pull
@@ -818,8 +824,6 @@ import Iut.Reconstruction.Uchida.KappaCoric
 import Iut.ThetaLink.Gauss
 import Iut.ThetaLink.GaussEval
 import Iut.ThetaLink.Kummer
-import Iut.ThetaLink.Link
-import Iut.ThetaLink.PrimeStrip
 import Iut.ThetaLink.Wall
 import Iut.Torsion.Count
 import Iut.Torsion.Divisible

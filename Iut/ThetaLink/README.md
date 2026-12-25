@@ -7,6 +7,14 @@ IUT III (Definition 3.8) that define **Gaussian monoids**, **`F^{⊩▶×μ}`-pr
 model of the wall (`Iut/Wall/MultiContainer.lean`, M3), which answers the question how much
 volume distortion the Θ-link causes in that model.
 
+
+> **WP-Λ (2026-12-25, PR #81).** `PrimeStrip.lean` (`RlfMuStrip`, shell #12) and `Link.lean`
+> (`ThetaLinkIso`, `FrobeniusPicture`, shell #13) are **deleted**; they were superseded by WP-T's
+> `Iut/Multiradial/ThetaLink/{PilotStrip,Link}.lean` (pilot strips built from `D`, `thetaLink D C`
+> the full poly-isomorphism). `Wall.lean`'s `LinkedChain` no longer carries a Frobenius-picture of
+> model links (its theaters are `HodgeTheater.chain D`); `LinkedChain.answer` drops the two
+> conjuncts about the model links. Mentions of the deleted names below are historical.
+
 Inputs: P15 (`Iut/Frobenioid/`: the global realified Frobenioid, the pilot objects,
 `scale_thetaPilotObj`, `isEmpty_iso_thetaPilot_qPilot`), P16 (`Iut/EtaleTheta/`: theta values
 `thetaRatio`, `lgpValue`, `pow_eq_thetaRatio_inv_iff`), P18 (`Iut/HodgeTheater/`:

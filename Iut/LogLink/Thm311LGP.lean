@@ -10,8 +10,9 @@ import Iut.LogLink.Global
 /-!
 # Theorem 3.11 with LGP-monoids: parts (ii)(b), (ii)(c) and the archimedean (Ind3)
 
-An **LGP-Gaussian log-theta-lattice** (`LGPLattice`, IUT III, Definition 3.8(iii)) is a
-log-theta-lattice (`LogThetaLattice`) together with
+The **LGP-Gaussian model data** (`LGPLattice`, after IUT III, Definition 3.8(iii)) are model
+local vertical lines at the finite places (`loc : ModelColumns D`, shell #16 data; until WP-Λ a
+model `LogThetaLattice`, shell #17) together with
 
 * the **archimedean vertical lines** (`arc`, `ArchColumn`) at the infinite places of `F_mod`;
 * the compatibility of the Kummer isomorphisms of the local vertical lines at the bad places with
@@ -24,7 +25,7 @@ At a bad place `w` the column `n` gives an `LGPColumn` (`lgpCol`); its splitting
 
 ## Theorem 3.11 with LGP-monoids (`Thm311LGP`)
 
-`Thm311LGP L K` contains `Thm311` (the parts (i), (ii)(a) with (Ind3) at `v ∈ V^non`, (iii)(a)) and
+`Thm311LGP L K` contains `Thm311` (the parts (i), (ii)(a) with (Ind3) at `v ∈ V^non`) and
 * **(ii)(b)**: the Kummer isomorphisms of the splitting monoids are isomorphisms onto the one
   coric splitting monoid for every vertex (`splitCoric`); as `m` varies, they are mutually
   compatible relative to the log-links: an element of `Ψ⊥` of level `m` in the domain of the
@@ -38,7 +39,7 @@ At a bad place `w` the column `n` gives an `LGPColumn` (`lgpCol`); its splitting
   closed balls of radius `π` lie in the coric closed ball of radius `π` (`arcUpperSemi`), and the
   closed ball surjects onto the units on which the iterated log-links are defined (`arcSurj`).
 
-**`thm311LGP_model`**: all of this holds for every LGP-Gaussian log-theta-lattice and every
+**`thm311LGP_model`**: all of this holds for all LGP-Gaussian model data and every
 unit-induced Kummer data.
 
 ## (d) Re-check of Step (xi) and of the distortion
@@ -87,10 +88,12 @@ theorem two_mul_ell_ne_zero (D : InitialThetaData.{0}) : 2 * D.ℓ ≠ 0 := by
   omega
 
 variable (D) in
-/-- **An LGP-Gaussian log-theta-lattice** (IUT III, Definition 3.8(iii)): a log-theta-lattice with
-archimedean vertical lines and Kummer isomorphisms compatible with the Gaussian generators at the
-bad places. -/
-structure LGPLattice extends LogThetaLattice D where
+/-- **LGP-Gaussian model data** (after IUT III, Definition 3.8(iii)): model local vertical lines at
+the finite and the infinite places, with Kummer isomorphisms compatible with the Gaussian
+generators at the bad places. -/
+structure LGPLattice where
+  /-- The model local vertical lines of the columns at the finite places. -/
+  loc : ModelColumns D
   /-- The archimedean vertical lines of the `n`-th column at the infinite places. -/
   arc : ℤ → InfinitePlace D.Fmod → ArchColumn
   /-- The Kummer isomorphisms at the bad places fix the Gaussian generator. -/
@@ -112,20 +115,19 @@ theorem lgpCol_toLogColumn (n : ℤ) {w : FinitePlace D.Fmod} (hw : w ∈ D.VBad
     (L.lgpCol n hw).toLogColumn = L.loc n w := rfl
 
 variable (D) in
-/-- **The LGP-Gaussian lattice of copies of the Hodge theater built from `D`**, with tautological
-local vertical lines. -/
+/-- **The tautological LGP-Gaussian model data**: tautological local vertical lines. -/
 def ofData : LGPLattice D where
-  toLogThetaLattice := LogThetaLattice.ofData D
+  loc := ModelColumns.taut D
   arc _ _ := ArchColumn.taut
   kum_gen _ _ _ _ _ := rfl
 
 end LGPLattice
 
-/-- **IUT III, Theorem 3.11 with LGP-monoids**, for an LGP-Gaussian log-theta-lattice `L` with
+/-- **IUT III, Theorem 3.11 with LGP-monoids**, for LGP-Gaussian model data `L` with
 Kummer data `K` (see the module docstring). -/
-structure Thm311LGP (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice) : Prop where
+structure Thm311LGP (L : LGPLattice D) (K : LatticeKummer D) : Prop where
   /-- Theorem 3.11 (i), (ii)(a) with (Ind3) at `v ∈ V^non`, (iii)(a). -/
-  base : Thm311 L.toLogThetaLattice K
+  base : Thm311 L.loc K
   /-- (ii)(b) The Kummer images of the splitting monoids of every level are the coric splitting
   monoid. -/
   splitCoric : ∀ (n : ℤ) (w : FinitePlace D.Fmod) (_ : w ∈ D.VBad) (m : ℤ),
@@ -162,24 +164,24 @@ structure Thm311LGP (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice) :
     ∃ S ⊆ closedBall (0 : ℂ) Real.pi,
       (L.arc n w).back (m' + 1) m '' S = (L.arc n w).iterDom (m' + 1) m
 
-/-- **Theorem 3.11 with LGP-monoids holds in the model**, for every LGP-Gaussian
-log-theta-lattice and every unit-induced Kummer data. -/
-theorem thm311LGP_model (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice) :
+/-- **Theorem 3.11 with LGP-monoids holds in the model**, for all LGP-Gaussian
+model data and every unit-induced Kummer data. -/
+theorem thm311LGP_model (L : LGPLattice D) (K : LatticeKummer D) :
     Thm311LGP L K where
-  base := thm311_model L.toLogThetaLattice K
+  base := thm311_model L.loc K
   splitCoric n _ hw m := (L.lgpCol n hw).image_perpKummer _ m
   splitCompat n _ hw m _ hp hpk x hx j hj := by
     obtain ⟨-, h1, h2⟩ := (L.lgpCol n hw).perp_compat hp hpk (two_mul_ell_ne_zero D) m hx hj
     exact ⟨h1, h2⟩
   splitDeg n _ hw m x hx := (L.lgpCol n hw).avgDeg_kum_of_mem_splitMonoid m hx
-  globalCompat n _ hx hfin hinf := L.toLogThetaLattice.globalLogKummer n hx hfin hinf
+  globalCompat n _ hx hfin hinf := ModelColumns.globalLogKummer L.loc n hx hfin hinf
   modKernel hx := divisor_trivial_iff hx
   arcUpperSemi n w m := (L.arc n w).upperSemiCompat m
   arcSurj n w m' m := (L.arc n w).exists_surj m' m
 
 /-! ### (d) Re-check: Step (xi) and the distortion -/
 
-variable {L : LGPLattice D} {K : LatticeKummer L.toLogThetaLattice}
+variable {L : LGPLattice D} {K : LatticeKummer D}
 
 /-- **Step (xi) is still the Scholze–Stix inequality** for LGP-Gaussian lattices. -/
 theorem xi_iff_ss_lgp (h : Thm311LGP L K) : XiPrinciple K ↔ SSIneq D := xi_iff_ss h.base
@@ -187,15 +189,15 @@ theorem xi_iff_ss_lgp (h : Thm311LGP L K) : XiPrinciple K ↔ SSIneq D := xi_iff
 /-- **Theorem 3.11 with LGP-monoids and Step (xi) imply the ABC conjecture** (bookkeeping, as
 `classicalABC_of_thm311`). -/
 theorem classicalABC_of_thm311LGP (L : ∀ D : InitialThetaData.{0}, LGPLattice D)
-    (K : ∀ D, LatticeKummer (L D).toLogThetaLattice) (h : ∀ D, Thm311LGP (L D) (K D))
+    (K : ∀ D, LatticeKummer D) (h : ∀ D, Thm311LGP (L D) (K D))
     (hx : ∀ D, XiPrinciple (K D)) : ClassicalABC :=
-  classicalABC_of_thm311 (fun D => (L D).toLogThetaLattice) K (fun D => (h D).base) hx
+  classicalABC_of_thm311 (fun D => (L D).loc) K (fun D => (h D).base) hx
 
 /-- **The answer (d)** for LGP-Gaussian lattices: zero distortion along horizontal and vertical
 arrows, the identified-copies output law, Step (xi) equal to the Scholze–Stix inequality, and no
 distortion of the value-group portion of the LGP-monoids along the vertical lines (the Kummer
 isomorphisms preserve the degrees of the Gaussian monoids at every bad place). -/
-theorem answerLGP (L : LGPLattice D) (K : LatticeKummer L.toLogThetaLattice) :
+theorem answerLGP (L : LGPLattice D) (K : LatticeKummer D) :
     (∀ n m, K.model.distortion (n, m) (n + 1, m) = 0) ∧
     (∀ n m, K.model.distortion (n, m) (n, m + 1) = 0) ∧
     K.model.alg.ThetaShift ∧ (XiPrinciple K ↔ SSIneq D) ∧
