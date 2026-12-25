@@ -1,0 +1,244 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.Theater.CuspSep
+import Iut.Multiradial.Theater.LocalToGlobal
+import Iut.Multiradial.Theater.PlusAut
+
+/-!
+# `±`-labels of the local cusps of `Π_v` and `Aut_+(D_v)` (MR30 Phase I, WP-H2e)
+
+IUT I, Definition 6.1 (iii) (`references/iut1.txt` l.9534–9590), at the genuine `Π_v` of initial
+Θ-data `D`, `v ∈ V^non`: the instance of the generic construction of `Theater/PlusAut.lean`.
+
+## The data
+
+For a model orbicurve `X = (E, ℓ, M, false)` over a field of characteristic `0`
+(`Anabelian/Model.lean`), in the Galois model `π₁(X) = Aut(Ω / F_X) ⧸ ⟨⟨inertia⟩⟩`
+(`Genuine.pi1Of`):
+
+* the **cuspidal places** are `CuspPlace X` (places `W` of `Ω` over the cusp of a torsion point `T`,
+  `Theater/CuspPlaces.lean`); the **label** of `c` is the class `cuspQ c ∈ Q = E(k)[ℓ]/M` of `T`
+  (the cusps of `X`, since `X.pm = false`, `cuspOf_injective`);
+* the **decomposition groups** are `cuspDecomp X c ⊆ π₁(X)` (images of the decomposition groups of
+  the places).
+
+At `Π_v` (`PrimeStrip/Local.lean`) with `X = X̲_v`, the decomposition groups are the preimages under
+`pivToPi1Of D v : Π_v → π₁(X̲_v)`: at `v ∈ V^good` this is the identification
+`Π_v = π₁(X̲_v) ≅ pi1Of` (`pi1EquivC`); at `v ∈ V^bad` it is the tempered-to-étale comparison
+`Π_v = Π^tp(X̲_v) → π₁(X̲_v)` followed by it (`Orbicurve.tempToEtale`).
+
+## What is proved
+
+For `X` as above with `ℓ` an odd prime and `|E(k)[ℓ]| = ℓ²` (`hcard`):
+
+* `decConj_cuspDecomp`: conjugates of cuspidal decomposition groups are cuspidal decomposition
+  groups over the same label (`galDecomp_smul`, `CuspPlace.cusp_eq_of_smul`);
+* `sep_cuspDecomp`: **[AbsTopI] Lemma 4.5 (v)** for `X` (conjugate decomposition groups lie over
+  the same label; from `CuspPlace.cusp_eq_of_cuspDecomp_le`, `Theater/CuspSep.lean`);
+* `cuspQ_surjective`: every label is the label of a place (`exists_isCuspPlace`).
+
+At `Π_v`, for `v ∈ V^non` with `hcard` for `X̲_v`:
+
+* **`autPlusV D v`** `= Aut_+(Π_v)`: the automorphisms of `Π_v` acting on the labels by
+  translations (`PlusAut.autPlus`; a subgroup, no hypothesis needed). **`conj_mem_autPlusV`**:
+  inner automorphisms are positive (`DecConj` pulled back along `pivToPi1Of`, valid at all `v`).
+* `sepV_of_good`: `Sep` at `v ∈ V^good` (pull-back along a surjection), hence **`signV`**:
+  `Aut_±(Π_v) →* {±1}` with kernel `Aut_+(Π_v)` (`ker_signV`), given in addition
+  `∃ z ∈ Q, 2 z ≠ 0`.
+* `sepV_of_dense`: `Sep` at `v ∈ V^bad` **under the hypothesis** that every cuspidal decomposition
+  group of `π₁(X̲_v)` is the closure of its intersection with the image of the tempered group. This
+  hypothesis is **not proved** (it is a statement about tempered fundamental groups; in the
+  literature it follows from the comparison of tempered and profinite cuspidal decomposition
+  groups, e.g. [SemiAnbd] §6 — not checked, not recorded as a debt since nothing consumes it).
+
+## Deviations from IUT I (what this is *not*)
+
+* IUT I defines `LabCusp^±(†D_v)` for an *abstract* `D`-prime-strip, group-theoretically from
+  `π₁(†D_v)`, and asserts that *every* automorphism of `†D_v` acts on it through `±1`. Here the
+  labels are defined for the *model* `Π_v` from its construction as a Galois group (places of `Ω`),
+  not group-theoretically; that every automorphism of `Π_v` lies in `Aut_±(Π_v)` is **not** proved
+  (see the module docstring of `Theater/PlusAut.lean`).
+* At `V^bad`, IUT's `Π_v` is the tempered fundamental group of the cover `X̲̲_v` of `X̲_v` and the
+  labels live in `|F_ℓ|` (IUT I, Example 4.4 (i)); here `Π_v` is the tempered group of `X̲_v`
+  itself (as everywhere in the repository, `PrimeStrip/Local.lean`) and the decomposition groups
+  are preimages of the profinite ones, not the tempered decomposition groups.
+* The model `X̲_v` has automorphisms translating the cusps, so `Aut_+` here is the group of
+  automorphisms acting by translations, not by the identity (see `Theater/PlusAut.lean`).
+-/
+
+noncomputable section
+
+namespace Iut.Multiradial.Theater
+
+open WeierstrassCurve Iut.Anabelian Iut.Anabelian.Genuine Iut.HodgeTheater PrimeStrip
+  NumberField
+
+attribute [local instance low] Classical.propDecidable
+
+/-! ### Labels and decomposition groups of the model orbicurves -/
+
+section Orbicurve
+
+variable {k : Type} [Field k] [CharZero k] {X : Orbicurve k}
+
+/-- **The `±`-label of a cuspidal place**: the class of its torsion point in `Q = E(k)[ℓ]/M`. -/
+def cuspQ (c : CuspPlace X) : X.Q := X.toQ c.T
+
+/-- Without the `±`-flag, the cusps of `X` are the elements of `Q`. -/
+lemma cuspOf_injective (hpm : X.pm = false) : Function.Injective X.cuspOf := by
+  intro a b h
+  have h' := Quot.eqvGen_exact h
+  induction h' with
+  | rel x y hxy =>
+    rcases hxy with e | ⟨e, -⟩
+    · exact e
+    · simp [hpm] at e
+  | refl => rfl
+  | symm _ _ _ ih => exact ih.symm
+  | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+lemma cuspQ_eq_iff (hpm : X.pm = false) {c c' : CuspPlace X} :
+    cuspQ c = cuspQ c' ↔ c.cusp = c'.cusp :=
+  ⟨congrArg X.cuspOf, fun h => cuspOf_injective hpm h⟩
+
+/-- **Every label is the label of a cuspidal place.** -/
+theorem cuspQ_surjective (hℓ : X.level ≠ 0) : Function.Surjective (cuspQ (X := X)) := by
+  intro q
+  obtain ⟨T, rfl⟩ := QuotientAddGroup.mk_surjective q
+  have hT : X.level • (T : X.E.toAffine.Point) = 0 :=
+    (AddSubgroup.torsionBy.nsmul_iff (A := X.E.toAffine.Point)).1 T.2
+  obtain ⟨W, hW⟩ := exists_isCuspPlace hℓ hT
+  exact ⟨⟨(W, T), hW⟩, rfl⟩
+
+variable [OddPrime X.level]
+
+open CurvesJacobian.Cusp Iut.Reconstruction.HemiCusp in
+/-- **Conjugates of cuspidal decomposition groups are cuspidal decomposition groups over the same
+label** (in `π₁(X)`; the place `ρ(W)` lies over the same cusp as `W`, `CuspPlace.cusp_eq_of_smul`,
+and its decomposition group is the conjugate, `galDecomp_smul`). -/
+theorem decConj_cuspDecomp (hpm : X.pm = false) (hcard : Nat.card X.torsion = X.level ^ 2) :
+    PlusAut.DecConj cuspQ (cuspDecomp X) := by
+  intro c γ
+  have hℓ : X.level ≠ 0 := ell_ne_zero
+  obtain ⟨ρ, rfl⟩ := galProj_surjective _ _ (isClosed_Hgp X.E X.level X.M X.pm) γ
+  have hT : X.level • (c.T : X.E.toAffine.Point) = 0 :=
+    (AddSubgroup.torsionBy.nsmul_iff (A := X.E.toAffine.Point)).1 c.T.2
+  obtain ⟨ε, hε, S, hS, hρQ⟩ := act_Qpt_eq X.E hℓ hcard (ρ : Gal X.E)
+  have hcus := isCuspPlace_smul hε hρQ c.isCusp
+  have hmem : ε • ((c.T : X.E.toAffine.Point) - S) ∈ X.torsion :=
+    (AddSubgroup.torsionBy.nsmul_iff (A := X.E.toAffine.Point)).2 (by
+      rw [smul_comm, nsmul_sub, hT, hS, sub_zero, zsmul_zero])
+  let c'' : CuspPlace X := ⟨(placeSmul X.E ρ c.W, ⟨_, hmem⟩), hcus⟩
+  have hc'' : c''.cusp = c.cusp := CuspPlace.cusp_eq_of_smul hℓ ρ.2 rfl
+  have hD : cuspDecomp X c'' = (cuspDecomp X c).map
+      (MulAut.conj (galProj _ _ (isClosed_Hgp X.E X.level X.M X.pm) ρ)).toMonoidHom :=
+    galDecomp_smul ρ c.W
+  exact ⟨c'', (cuspQ_eq_iff hpm).2 hc'', hD.symm⟩
+
+/-- **[AbsTopI] Lemma 4.5 (v) for `X`**: conjugate cuspidal decomposition groups lie over the same
+label (`CuspPlace.cusp_eq_of_cuspDecomp_le`). -/
+theorem sep_cuspDecomp (hpm : X.pm = false) (hcard : Nat.card X.torsion = X.level ^ 2) :
+    PlusAut.Sep cuspQ (cuspDecomp X) := by
+  rintro c c' ⟨γ, e⟩
+  exact (cuspQ_eq_iff hpm).2 (CuspPlace.cusp_eq_of_cuspDecomp_le hcard γ e.le)
+
+end Orbicurve
+
+/-! ### The instance at `Π_v` -/
+
+section Theta
+
+variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
+
+/-- `Π_v → π₁(X̲_v)` together with its continuity: the tempered-to-étale comparison at `V^bad`,
+the identity at `V^good`. -/
+def piToXvEtData : {f : (Piv D v).carrier →* (Xv D v).genuinePi1 // Continuous f} :=
+  if hv : v ∈ D.VBad then
+    (piv_of_bad D v hv).symm ▸ ⟨(Xv D v).tempToEtale, (Xv D v).continuous_tempToEtale⟩
+  else (piv_of_good D v hv).symm ▸ ⟨MonoidHom.id _, continuous_id⟩
+
+/-- **`Π_v → π₁(X̲_v)`** (tempered-to-étale at `V^bad`, the identity at `V^good`). -/
+def piToXvEt : (Piv D v).carrier →* (Xv D v).genuinePi1 := (piToXvEtData D v).1
+
+lemma continuous_piToXvEt : Continuous (piToXvEt D v) := (piToXvEtData D v).2
+
+lemma surjective_cast_id {X : Orbicurve (Kv D v)} :
+    ∀ (G : TopGrp) (h : (⟨X.genuinePi1⟩ : TopGrp) = G),
+      Function.Surjective (h ▸ (⟨MonoidHom.id _, continuous_id⟩ :
+        {f : (⟨X.genuinePi1⟩ : TopGrp).carrier →* X.genuinePi1 // Continuous f}) :
+          {f : G.carrier →* X.genuinePi1 // Continuous f}).1 := by
+  rintro G rfl
+  exact Function.surjective_id
+
+/-- At `v ∈ V^good`, `Π_v → π₁(X̲_v)` is surjective (it is the identity). -/
+theorem piToXvEt_surjective_of_good (hv : v ∉ D.VBad) : Function.Surjective (piToXvEt D v) := by
+  unfold piToXvEt piToXvEtData
+  rw [dif_neg hv]
+  exact surjective_cast_id D v _ _
+
+/-- **`Π_v → pi1Of(X̲_v)`**, the Galois model of `π₁(X̲_v)`, in which the cuspidal decomposition
+groups are defined. -/
+def pivToPi1Of : (Piv D v).carrier →* pi1Of (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm :=
+  (pi1EquivC (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm).symm.toMulEquiv.toMonoidHom.comp
+    (piToXvEt D v)
+
+lemma pivToPi1Of_surjective_of_good (hv : v ∉ D.VBad) : Function.Surjective (pivToPi1Of D v) :=
+  (pi1EquivC (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm).symm.surjective.comp
+    (piToXvEt_surjective_of_good D v hv)
+
+/-- **The cuspidal decomposition groups of `Π_v`**: preimages of those of `π₁(X̲_v)`. -/
+def decV (c : CuspPlace (Xv D v)) : Subgroup (Piv D v).carrier :=
+  (cuspDecomp (Xv D v) c).comap (pivToPi1Of D v)
+
+/-- **`Aut_+(Π_v)`** (IUT I, Definition 6.1 (iii), in the form of `Theater/PlusAut.lean`): the
+automorphisms of `Π_v` acting on the `±`-labels of the cusps of `X̲_v` by translations. -/
+def autPlusV : Subgroup (MulAut (Piv D v).carrier) := PlusAut.autPlus cuspQ (decV D v)
+
+/-- **`Aut_±(Π_v)`**: the automorphisms acting on the labels by `z ↦ ±z + b`. -/
+def autPmV : Subgroup (MulAut (Piv D v).carrier) := PlusAut.autPm cuspQ (decV D v)
+
+lemma autPlusV_le_autPmV : autPlusV D v ≤ autPmV D v := PlusAut.autPlus_le_autPm _ _
+
+variable [OddPrime (Xv D v).level]
+
+/-- Conjugates of the decomposition groups of `Π_v` are decomposition groups over the same label
+(all `v ∈ V^non`). -/
+theorem decConj_decV (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2) :
+    PlusAut.DecConj cuspQ (decV D v) :=
+  (decConj_cuspDecomp (Xv_pm D v) hcard).comap (pivToPi1Of D v)
+
+/-- **Inner automorphisms of `Π_v` are positive** (all `v ∈ V^non`). -/
+theorem conj_mem_autPlusV (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2)
+    (g : (Piv D v).carrier) : MulAut.conj g ∈ autPlusV D v :=
+  PlusAut.conj_mem_autPlus (decConj_decV D v hcard) g
+
+/-- **[AbsTopI] Lemma 4.5 (v) at `Π_v`, `v ∈ V^good`.** -/
+theorem sepV_of_good (hv : v ∉ D.VBad) (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2) :
+    PlusAut.Sep cuspQ (decV D v) :=
+  (sep_cuspDecomp (Xv_pm D v) hcard).comap_of_surjective _ (pivToPi1Of_surjective_of_good D v hv)
+
+/-- **Separation at `Π_v`, `v ∈ V^bad`, under the density hypothesis `hdense`** (not proved; see
+the module docstring). -/
+theorem sepV_of_dense (hcard : Nat.card (Xv D v).torsion = (Xv D v).level ^ 2)
+    (hdense : ∀ c, closure (((cuspDecomp (Xv D v) c).comap (pivToPi1Of D v)).map (pivToPi1Of D v) :
+      Set (pi1Of (Xv D v).E (Xv D v).level (Xv D v).M (Xv D v).pm)) = cuspDecomp (Xv D v) c) :
+    PlusAut.Sep cuspQ (decV D v) :=
+  (sep_cuspDecomp (Xv_pm D v) hcard).comap_of_dense _ hdense
+
+/-- **The sign `Aut_±(Π_v) →* {±1}`** (IUT I, Definition 6.1 (iii)), at every `v` where `Sep`
+holds (proved at `V^good`, `sepV_of_good`). -/
+def signV (hs : PlusAut.Sep cuspQ (decV D v)) (h2 : ∃ z : (Xv D v).Q, (2 : ℤ) • z ≠ 0) :
+    autPmV D v →* ℤˣ :=
+  PlusAut.sign hs (cuspQ_surjective ell_ne_zero) h2
+
+/-- **`Aut_+(Π_v)` is the kernel of the sign** (IUT I, Definition 6.1 (iii)). -/
+theorem ker_signV (hs : PlusAut.Sep cuspQ (decV D v)) (h2 : ∃ z : (Xv D v).Q, (2 : ℤ) • z ≠ 0) :
+    (signV D v hs h2).ker = (autPlusV D v).subgroupOf (autPmV D v) :=
+  PlusAut.ker_sign hs _ h2
+
+end Theta
+
+end Iut.Multiradial.Theater

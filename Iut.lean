@@ -592,6 +592,7 @@ import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.HT
 import Iut.Multiradial.Theater.HTProc
 import Iut.Multiradial.Theater.LabCuspModel
+import Iut.Multiradial.Theater.LocalPmLabel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
@@ -601,6 +602,8 @@ import Iut.Multiradial.Theater.PlusAut
 import Iut.Multiradial.Theater.Pull
 import Iut.Multiradial.Theater.Semilinear
 import Iut.Multiradial.Theater.SemilinearCusp
+import Iut.Multiradial.Theater.ThetaBridge
+import Iut.Multiradial.Theater.ThetaPmBridge
 import Iut.Multiradial.ThetaData
 import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
