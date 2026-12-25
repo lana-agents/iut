@@ -386,4 +386,4 @@ ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a 
 # Cor53iv 17 -> 18, TempAutLift 15 -> 17: cor53iv_tempSlotV_of_kummer, HT docstrings, FaithfulTempFrob docstring (pass-through).
 # WP-H2f (2026-12-25, PR #76, Theater/FCircLoc.lean): DecompEmbExists has no consumer yet (all theorems take an
 # element of LocEmb D v); the line records that F^⊚|δ at V^non exists only if LocEmb D v is nonempty, which is not proved.
-DecompEmbExists	3	WP-H2f+	equivariant embeddings F̄ -> Qbar_p for decompGal D v and piToG D v exist (compatibility of the repository's pi_1 maps on the fields of constants; classically SGA 1 Exp. IX Thm 6.1 + choice of a place of F̄ over v); NO published statement in this form, expected true, not proved
+DecompEmbExists	4	WP-H2f+	equivariant embeddings F̄ -> Qbar_p for decompGal D v and piToG D v exist (compatibility of the repository's pi_1 maps on the fields of constants; classically SGA 1 Exp. IX Thm 6.1 + choice of a place of F̄ over v); NO published statement in this form, expected true, not proved
