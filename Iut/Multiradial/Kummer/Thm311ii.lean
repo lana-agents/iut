@@ -57,8 +57,9 @@ No named hypothesis is used.
   (`kumPacket_frobLattice_subset`, `thm311_ii_a_packet`). **Proved.** The `ℤ_p`-span of the
   tensor products `⊗_{t ≤ j} (x_{t,v})_{v ∣ p}` of Frobenius-like elements `x_{t,v} ∈ K_v` whose
   image `ι(x_{t,v})` lies in WP-K's `frobRegion H m t v` (the units `O^×_{K_v}` of the strip
-  with label `t` of the vertex `m` and all their images under the `m′`-th iterates of the
-  log-links, `m′ ≥ 1`: the sets (1) and (2) of Prop. 3.5 (ii)(a)), mapped to the packet of the
+  with label `t` of the vertex `m - m′`, and their images under the `m′`-th iterates of the
+  log-links, for all `m′ ≥ 0`: the sets (1) and (2) of Prop. 3.5 (ii)(a)), mapped to the packet
+  of the
   coric capsule `j` by the tensor product of the Kummer isomorphisms (`kumPacket`), lies in the
   integral structure `I(Prc(n,∘D⊢_T)_j)_p` of WP-RAW2, i.e. in the datum `Raw.integralRun` of
   the raw output. Inputs: WP-L's `logIterSet_subset_logShell` (Prop. 1.2 (v), (vi)) through
