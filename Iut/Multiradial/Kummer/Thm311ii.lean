@@ -278,9 +278,9 @@ theorem logLink_unitOfKv_eq_zero_iff (P : FStrip D) (v : Vnon D)
     (u : unitGroup (pv D v) (Kv D v)) :
     LogLink.logRingEquiv (pv D v) (LogLink.logLinkUnits P v (LogLink.unitOfKv v u)) = 0 ↔
       ∃ n : ℕ, n ≠ 0 ∧ u ^ n = 1 := by
-  rw [LogLink.logRingEquiv_logLinkUnits_unitOfKv, ← map_zero (LogLink.iotaV v),
-    (LogLink.iotaV v).injective.eq_iff]
-  exact logU_eq_zero_iff hball_auto u
+  rw [LogLink.logRingEquiv_logLinkUnits_unitOfKv, ← map_zero (LogLink.iotaV v)]
+  exact ⟨fun h => (logU_eq_zero_iff hball_auto u).1 ((LogLink.iotaV v).injective h),
+    fun h => by rw [(logU_eq_zero_iff hball_auto u).2 h]⟩
 
 /-! ### (c) Non-interference of `M^⊛_MOD` with the local integers -/
 
