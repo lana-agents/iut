@@ -586,12 +586,14 @@ import Iut.Multiradial.Theater.CuspGalConst
 import Iut.Multiradial.Theater.CuspPlaces
 import Iut.Multiradial.Theater.CuspSep
 import Iut.Multiradial.Theater.DHT
+import Iut.Multiradial.Theater.FCircLoc
 import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
 import Iut.Multiradial.Theater.HT
 import Iut.Multiradial.Theater.HTProc
 import Iut.Multiradial.Theater.LabCuspModel
+import Iut.Multiradial.Theater.LocalCompletion
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
