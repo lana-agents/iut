@@ -172,7 +172,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 | `F_mod`, `M_MOD`, `M_mod`, global realified Frobenioids | III Ex 3.6, Prop 3.7, 3.10; IUT I Ex 5.1 | partial: `GlobalRealified`, `GlobalFrobenioid`, `Prime ≅ V` (`Frobenioid/Global*.lean`); κ-coric from [AbsTopIII] Thm 1.9: `Reconstruction/Thm19/RecFunctionField.lean`, `KappaCoric.lean` (with `hS`, `hDGC`) | **WP-C**: `M_MOD`/`M_mod` as functors of `n,∘D^⊚` (`DCircCat D`), via `recFunctionField` on `Π_{C_K}`; Prop 3.10 (ii) exists on fields (`LogLink/Global.lean` `nonInterference`) |
 | Θ^{±ell}NF-Hodge theaters with bridges | IUT I §4–6 (Def 6.13) | partial: étale-like `D^⊚`, `φ^NF`, `φ^Θell`, `Aut_ε(C_K)`, labels from cusps (`Theater/*.lean`); `ThetaPmEllNFHT` has no bridges (shell #9) | **WP-H1** (D-HT): bundle `phiNFStarEps`, `phiEllCsp`, `labCuspCirc` into `DHT D` with D-strips; **WP-H2** (HT): F-strips plus Kummer (`FStrip.ofThetaData`, `kummerLift`) over WP-H1 |
 | log-links of genuine F-strips | III Def 1.1, Prop 1.2 | ✅ at `V^non` (`Multiradial/LogLink/Local.lean` `logLink`, `LogLinkHom`), Prop 1.2 (ii)–(ix) proved at model level. `logLink P` is built over the `D`-strip of `P` plus chosen Kummer identifications, and `V^arc` is constructed (`logArcCompOf`, with `κ_log` from the chosen `T`); Prop 1.2 (ii)–(ix) remain model-level and independent of `P` | **WP-L**: make `logLink P` use the Kummer data of `P` (MR21 classes); `V^arc` with [AbsTopIII] Cor 2.7 assumed (`ArcLog` Phase I name) |
-| F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | partial: `FRlfBlackStrip` (`FRlfBlack.lean`), `ρ_v`; link = shell (`ThetaLink/Link.lean` value BPS) | **WP-T**: the Θ-pilot and q-pilot `F^{⊩▶×μ}`-strips of an HT from WP-B2 / `qGen`; `ThetaLGPLink H H' :=` full poly-iso of these strips (a `Set` of isos, data-free) |
+| F^{⊩▶×μ}-strips, Θ×μ_LGP-link | II Def 4.9, Cor 4.10; III Def 3.8 | ✅ (WP-T, PR #74) from `D`: `ThetaLink/PilotStrip.lean` (`thetaPilotData D C`, `qPilotData D`, scaled isos `FRlfBlackData.SIso`), `ThetaLink/Link.lean` `thetaLink D C := Set.univ` (data-free full poly-iso), pilots, Cor 4.10 (iv) at `V^non`. Strips depend on `D` only, not on an HT (passage `F^⊩ ↦ F^{⊩▶×μ}` not formalised); old shell (`Iut/ThetaLink/Link.lean`) superseded, not deleted | remaining: strips of an HT, `V^arc` (Prop 4.4), `Ψ_{F_LGP}` (III Prop 3.4) |
 | log-theta-lattice `ht`, `vert`, `horiz` | III Def 1.4, 3.8 (iii) | ❌ (model: `LogLink/Lattice.lean` `LogThetaLattice` takes all as data) | **WP-Λ**: the lattice of copies of the tautological HT (as for `coricProc`), `vert := logIterLink`, `horiz :=` the full poly-iso of WP-T. Cheap once WP-H2, WP-L, WP-T exist |
 | Kummer isos lattice → output (`kumRegion`, `kumSplit`, `kumMOD`) | II Cor 4.6 (iii), 4.8; III Prop 3.5 (i), 3.10 (i) | partial: Cor 5.3 (ii) ✅ conditional (`kummer_isoClassToD_bijective`); `MvStr`, `kummerLift` | **WP-K**: compose `Ψ_cns(F) ≅ Ψ_cns(D)` (II Cor 4.6) from WP-B and the strip Kummer isos, with Kummer on log-shells from `LogLink/Prop12.lean` |
 | `Region D`, volumes | IUT IV §1, III Prop 3.9 | ✅ `Wall/Rss.lean` `Region D`, `LocalTheory.vol`, `processionVol` | done (comparison with `thetaPilotOn`, shell #40, is MR30 proper) |
@@ -244,7 +244,7 @@ transiently.
 | `LevelsDominated` | C1: `Π^tp_Ÿ ≤ Π^tp_{Ÿ'_{N_j}}` for all `j` (a structural fact about the tempered coverings; no exact published statement found in `references/etth.txt`, `references/semianbd.txt`) | **Discharged (P-LevelsDominated, 2026-12-23): proved, not assumed.** `levelsDominated_tate` (`EtaleTheta/TemperedNGonInput.lean`) proves it for the Tate curve `X = E_q ∖ {O}` over a complete nonarchimedean `K` of characteristic `0` with `‖2‖ = 1` and `s² = q`, at every base point `V` over the unit ball `O`, for every system of levels with `L j ≤ L 0 ⊔ K(E_{q^{N_j}})` (it depends on the levels only through this inclusion). It is `levelsDominated_of_zM` applied to `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, from the explicit `2N_j`-gon models of `E_{q^{N_j}}` over the Tate `2`-gon and tfg's `NGon.exists_object`/`FourGon.exists_object`, TFGD runs 6–9). No named hypothesis is used. The theta system of `exists_etaleThetaSystem` satisfies the inclusion, so C1 is exposed as a *proved* binder `hC1` (by `levelsDominated_tate`) in all theta-system existentials: `exists_thetaClassTemp_points`, `exists_thetaClassTemp_cusps`, `exists_thetaClassTemp_deltaTheta`, `exists_thetaClassTemp_thetaKernel`, `exists_thetaClassTemp_prop13` (all in `EtaleTheta/ThetaKerTheta.lean`; the first three were moved there from `ThetaTemperedPoint/Cusp/Prop13.lean`, which `TemperedNGonInput.lean` imports), `exists_thetaRep_inputs`, `exists_thetaEnv(U)_rigidity(_cX)`; their classes are taken at `hC1 V hV`, with no remaining premise `∀ hC1`. Not yet done: (a) the statement for the genuine `Π_v` of `D` at `v ∈ V^bad` is not stated, because the theta class at `v` is still the argument `x` of `envD` (WP-B0b transports the Tate-curve system to `Π_v`; IUT I Def. 3.1 (b) gives odd residue characteristic at `V^bad`, hence `‖2‖ = 1`; WP-B0b must also supply `s`); (b) `piYddotX` (`Π^tp_Y ∩ Π^tp_{L 0}`) agrees with [EtTh]'s `Π^tp_Ÿ` by an argument in the `piYddotX` docstring, not by a Lean proof. The debts.txt line is deleted. The remaining occurrences of `LevelsDominated` are hypotheses of generic lemmas (arbitrary Tate data and levels, where C1 is false in general) |
 | `PiYFIOpen` (MR13) | "every finite-index subgroup of `Π^tp_Y` is open" (`EtaleTheta/FISlimReduction.lean`); with `TempSlimPiX` it gives `FISlim Π^tp_Y` | no published source known, and possibly false (`Π^tp_Y` is not topologically finitely generated). **Remove** it by moving the `FISlim` consumers to the open-subgroup form of [EtTh] Prop 2.11 with continuous isomorphisms, or by a dense embedding into a slim Hausdorff group (`fiSlim_of_denseRange`) |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
-| every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1 |
+| every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1. **WP-T (PR #74):** IUT II Cor 4.10 (iii) (nonempty full poly-iso), (iv) at `V^non` (unit portions are the full poly-iso), Rem 4.10.3 (iii), IUT III Def 3.8 (i) / Rem 3.8.1 (Θ-pilot ↦ q-pilot) are proved for the strips of `D`, with no hypotheses, relative to the modelling choice `FRlfBlackData.SIso` (`ℝ_{>0}`-scaled global part, Cor 4.10 (v)). Cor 4.10 (vi) and Cor 4.11 hold by construction or are combinatorial. Not yet for the strips of an `HT` (§4 WP-T) |
 
 **Rule for Phase I.** A new named hypothesis is allowed only if it is a row of §3.1, i.e. it has a citation
 outside IUT I–IV and is stated about genuine objects. Anything else must be proved.
@@ -894,6 +894,69 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-T** (after B2, C) *F^{⊩▶×μ}-strips of an HT* (Θ- and q-pilot, `FRlfBlackStrip`) and the
   *Θ×μ_LGP-link* as a full poly-iso. Frobenius- and étale-pictures (II Cor 4.10, 4.11). 1–1.5 k. Removes
   shells #12, #13.
+  - *Status (WP-T, PR #74, branch `wp-t`, 2026-12-24): the link is built from `D`. No new debts and no
+    new named hypotheses. The strips do not depend on a Hodge theater (see below).* Files
+    `Iut/Multiradial/ThetaLink/{PilotStrip,Link}.lean`.
+    - **Inputs used.** Both strips depend on `D` only, and only through `p_v`, `l`, `τ_v` (`tauUnit`:
+      `q̲_v` at `V^bad`, `p_v` at `V^good`), the model `F^{⊩▶×μ}_mod` of MR20 (`FRlfBlackData.ofThetaData`)
+      and its `ρ_v`. They do **not** depend on an `HT`. The passage `F^⊩ ↦ F^{⊩▶×μ}` (IUT II
+      Def. 4.9 (vi)) on the `F^⊩`-prime-strip of an `HT` is not formalised. IUT II Cor. 4.10 (i)
+      identifies `‡F^⊩_△` with `‡F^⊩_mod` only up to isomorphism. So `thetaLink D C` does not take
+      theaters as arguments. In WP-Λ every horizontal arrow (the lattice of copies of the tautological
+      HT) is this set.
+    - **Genuine constructions, with proofs.**
+      - The Gaussian `O^▶` is generic in `(p, N, τ, e)`: the submonoid of `∏_j \bar{ℚ}_p^×/μ_N` generated
+        by `(τ^{e(j)})_j`. It is `≅ ℕ` when `‖τ‖ < 1` (`gaussBlackNat`). The componentwise Galois action
+        is trivial on it when `τ` is fixed (`actBlack_gaussBlack`).
+      - At `D` the generator is `(τ_v^{j²})_{1≤j≤l^⋇}` (`GaussBlackV`, `gaussGenV`).
+      - The Θ-pilot constituent is `G_v ↷ O^▶_gau × O^{×μ}`. Proved: it is isomorphic to the model
+        (`gaussCompIso`).
+      - Rigidity: `Aut(ℕ) = 1` (`mulEquiv_mnat_apply`). Hence every isomorphism `A × U ≅ A' × U'` with
+        `A, A' ≅ ℕ` sends generator to generator on `M/M^×` (`assocMap_prod_eq`). The unit portion of such
+        an isomorphism is `unitPart`.
+      - `thetaLink D C := Set.univ` is the full poly-isomorphism (data-free) from the Θ-pilot data
+        `thetaPilotData D C` to the `q`-pilot data `qPilotData D`. Proved:
+        - nonempty (`thetaLink_nonempty`, II Cor. 4.10 (iii));
+        - the scale of every element is `C` (`scale_eq`);
+        - every element maps the Θ-pilot to the `q`-pilot after its scale (`map_thetaPilot`, III
+          Def. 3.8 (i) / Rem. 3.8.1);
+        - label `j` is compatible iff `j = 1` (`label_gen_eq_iff`, `label_compat_iff`, II Rem. 4.10.3 (iii));
+        - II Cor. 4.10 (iv) at `V^non`: the unit portions of the elements are *all* families of
+          automorphisms of `G_v ↷ O^{×μ}` (`unitIso_surjective`); the `D`-links are the `G_v`-parts of
+          these (`dLink_surjective_onto`).
+    - **Modelling choice (not proved to agree with the paper).** Scaled isomorphisms
+      `FRlfBlackData.SIso` add to MR20's isomorphisms a common scale `c ∈ ℝ_{>0}` by which the global part
+      acts on all `Φ_v`. This is the `ℝ_{>0}`-action of II Cor. 4.10 (v) / [FrdI] Ex. 6.3. In MR20 the
+      `Φ_v` are the fixed `phiAt v` of `C^⊩_mod`, and global isomorphisms do not act on them. That
+      isomorphisms of global realified Frobenioids act on the `Φ_v` *only* through one scalar is not proved.
+    - **By construction / definition (not proofs of the paper's statements).**
+      - The Gaussian generator is *defined* by the formula `q̲_v^{j²}`. WP-B2a proves that these are the
+        theta values only for MR14's Tate-curve class, up to `μ_ℓ`, on the `Cor312` side (`gaussGen`). That
+        result is not connected to this definition in Lean.
+      - The normalisation `C` of `C^⊩_gau` relative to `C^⊩_mod` is a parameter. So `scale_eq`
+        (scale `= C`) reflects how `C` enters `thetaPilotData`; it is not a log-volume comparison
+        (III Prop. 3.9, WP-K). The data for different `C` are isomorphic (`thetaPilotData_siso`).
+      - `thetaLinkLGP := thetaLink`. `Ψ_{F_LGP}` (III Prop. 3.4 (ii)) is not constructed, and that its
+        splitting monoid has the Gaussian generators up to torsion is not proved.
+      - The identifications `F^{⊢×μ}_△ ≅ F^{⊢×μ}_gau` of II Cor. 4.10 (iv) are identities: both unit
+        portions are `O^{×μ}_{\bar{ℚ}_p}`.
+      - The constant core of the étale-picture (II Cor. 4.11 (i)) holds because all vertices carry the
+        strips of `D`.
+      - `arrow_perm_eq_add` and `not_swap_adjacent'` (II Cor. 4.10 (vi)) are combinatorics of the graph
+        `ℤ`; they do not use the link.
+      - `etale_core_full` and `etale_core_perm` (II Cor. 4.11 (i), (ii) for the `V^non`-cores) follow from
+        `unitIso_surjective`.
+    - **Not done.**
+      - The strips of an `HT` (the passage `F^⊩ ↦ F^{⊩▶×μ}`, Def. 4.9 (vi)).
+      - The Θ×μ-link of `Ψ_env` (theta monoids).
+      - `V^arc`: Prop. 4.4; the arc constituent is the model one.
+      - The diagonal `μ_{2l}` (here the quotient is by `μ_{2l}` in every label).
+      - Whether every automorphism of `G_v` lifts to `O^{×μ}` (`dLink` is all of `Aut(G_v)`).
+      - Cor. 4.10 (i), (ii) (the `F^⊩`-strips `F^⊩_△`, `F^⊩_env`, `F^⊩_gau` and the evaluation
+        isomorphism) and Cor. 4.10 (v).
+    - **Shells #12, #13** (`ThetaLink/PrimeStrip.lean`, `ThetaLink/Link.lean`) are *superseded* for Phase I,
+      not deleted. Their consumers `LogLink/Lattice.lean` and `ThetaLink/Wall.lean` (the Wall/Cor 3.12
+      track) still import them. The deletion belongs with WP-Λ, which replaces `LogLink/Lattice.lean`.
 - **WP-RAW** (after A3, B2, C, C2) *Raw output complete.* `raw D : RawOutput (Input D) (Ind2 D)` with (a)–(c),
   `run`, `alg`, `reg`. **`Pending` is deleted** and `thm311_i` holds for the real output. 0.5–1 k.
   **← From here the real 3.11 (i) is stated over genuine objects.**
