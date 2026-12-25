@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Algebra.Group.Aut
-import Mathlib.Algebra.Group.Int.Units
+import Mathlib.Algebra.Group.End
+import Mathlib.Algebra.Ring.Int.Units
 import Mathlib.Algebra.Module.Basic
 import Mathlib.Tactic.Abel
 
@@ -34,8 +34,8 @@ depends on initial Θ-data; the instance at the genuine `Π_v` is in `Theater/Lo
   some `dec p'` with `cusp p' = f (cusp p)`, i.e. `σ` acts on the labels through `f`.
 * `IsAff cusp dec ε σ`: both `σ` and `σ⁻¹` act on the labels through maps `z ↦ ε • z + b`
   (`ε ∈ {±1} = ℤˣ`); `ε = 1` are the translations of `Q`.
-* **`autPlus cusp dec : Subgroup (MulAut P)`** (`IsAff 1`): the automorphisms acting on the labels by
-  translations. **`autPm cusp dec`**: those acting by some `z ↦ ±z + b`.
+* **`autPlus cusp dec : Subgroup (MulAut P)`** (`IsAff 1`): the automorphisms acting on the labels
+  by translations. **`autPm cusp dec`**: those acting by some `z ↦ ±z + b`.
 * **`sign`**: `autPm →* ℤˣ`, under the separation hypothesis `Sep` (conjugate decomposition groups
   lie over the same label, [AbsTopI] Lemma 4.5 (v)), surjectivity of `cusp` and `∃ z, 2 • z ≠ 0`
   (true for `Q ≅ F_ℓ`, `ℓ` odd). `ker_sign`: its kernel is `autPlus`.
@@ -128,9 +128,11 @@ def IsAff (ε : ℤˣ) (σ : MulAut P) : Prop :=
 
 variable {cusp dec}
 
+omit [AddCommGroup Q] in
 lemma mapsBy_one : MapsBy cusp dec 1 id :=
   fun p => ⟨p, rfl, by rw [map_one_aut]; exact IsConj.refl _⟩
 
+omit [AddCommGroup Q] in
 lemma MapsBy.mul {σ τ : MulAut P} {f f' : Q → Q} (h : MapsBy cusp dec σ f)
     (h' : MapsBy cusp dec τ f') : MapsBy cusp dec (τ * σ) (f' ∘ f) := by
   intro p
@@ -140,6 +142,7 @@ lemma MapsBy.mul {σ τ : MulAut P} {f f' : Q → Q} (h : MapsBy cusp dec σ f)
   rw [map_mul_eq]
   exact (hc.map τ).trans hc'
 
+omit [AddCommGroup Q] in
 lemma MapsBy.congr {σ : MulAut P} {f f' : Q → Q} (h : MapsBy cusp dec σ f) (e : f = f') :
     MapsBy cusp dec σ f' := e ▸ h
 
@@ -158,7 +161,7 @@ lemma IsAff.mul {ε ε' : ℤˣ} {σ τ : MulAut P} (h : IsAff cusp dec ε σ)
   · rw [mul_inv_rev]
     refine (hc'.mul hc).congr (funext fun z => ?_)
     simp only [Function.comp_apply, Units.val_mul, smul_add, mul_smul]
-    rw [mul_comm (ε' : ℤ) (ε : ℤ), mul_smul]
+    rw [smul_comm (ε : ℤ) (ε' : ℤ) z]
     abel
 
 lemma IsAff.inv {ε : ℤˣ} {σ : MulAut P} (h : IsAff cusp dec ε σ) : IsAff cusp dec ε σ⁻¹ :=
@@ -181,7 +184,7 @@ def autPlus : Subgroup (MulAut P) where
 def autPm : Subgroup (MulAut P) where
   carrier := {σ | ∃ ε, IsAff cusp dec ε σ}
   one_mem' := ⟨1, isAff_one_one⟩
-  mul_mem' {_ _} := fun ⟨ε, hσ⟩ ⟨ε', hτ⟩ => ⟨ε' * ε, hτ.mul hσ⟩
+  mul_mem' {_ _} := fun ⟨ε, hσ⟩ ⟨ε', hτ⟩ => ⟨ε * ε', hτ.mul hσ⟩
   inv_mem' := fun ⟨ε, h⟩ => ⟨ε, h.inv⟩
 
 lemma mem_autPlus {σ : MulAut P} : σ ∈ autPlus cusp dec ↔ IsAff cusp dec 1 σ := Iff.rfl
@@ -200,6 +203,7 @@ def DecConj : Prop :=
 
 variable {cusp dec}
 
+omit [AddCommGroup Q] in
 lemma mapsBy_conj (h : DecConj cusp dec) (g : P) : MapsBy cusp dec (MulAut.conj g) id := by
   intro p
   obtain ⟨p', hp', e⟩ := h p g
@@ -220,6 +224,7 @@ def Sep : Prop := ∀ p p', IsConj (dec p) (dec p') → cusp p = cusp p'
 
 variable {cusp dec}
 
+omit [AddCommGroup Q] in
 /-- **The induced map on labels is unique** (given `Sep` and that every label is the label of a
 place). -/
 theorem mapsBy_unique (hs : Sep cusp dec) (hc : Function.Surjective cusp) {σ : MulAut P}
@@ -251,11 +256,15 @@ theorem isAff_unique (hs : Sep cusp dec) (hc : Function.Surjective cusp)
   · exfalso
     apply hz
     simp only [Units.val_one, one_smul, Units.val_neg, neg_smul] at ez
-    rw [two_smul, ez, neg_add_cancel]
+    rw [two_smul]
+    nth_rw 1 [ez]
+    exact neg_add_cancel z
   · exfalso
     apply hz
     simp only [Units.val_one, one_smul, Units.val_neg, neg_smul] at ez
-    rw [two_smul, ← ez, neg_add_cancel]
+    rw [two_smul]
+    nth_rw 1 [← ez]
+    exact neg_add_cancel z
   · rfl
 
 /-- The sign chosen for `σ ∈ Aut_±`. -/
@@ -272,7 +281,6 @@ noncomputable def sign (hs : Sep cusp dec) (hc : Function.Surjective cusp)
   map_one' := isAff_unique hs hc h2 (isAff_signOf 1) isAff_one_one
   map_mul' σ τ := by
     refine isAff_unique hs hc h2 (isAff_signOf (σ * τ)) ?_
-    rw [mul_comm (signOf σ)]
     exact (isAff_signOf τ).mul (isAff_signOf σ)
 
 lemma sign_eq (hs : Sep cusp dec) (hc : Function.Surjective cusp)
