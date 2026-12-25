@@ -1216,6 +1216,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         the paper, §1), as are the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` and the per-`j` copies; the subset is the
         model's image of `F_mod^×` (WP-C2).
       - On (a'), (b), (c) the (Ind2)-action is the identity. This is a gap, not a claim of the paper.
+- **WP-RAW2** (after RAW) *Close the gaps of the raw output* (I^ℚ and tensor packets as datum (a), weighted and
+  procession-normalised log-volume, (b), (c) inside the packets, (Ind2) on the packets, `Ψ^⊥_LGP` if possible).
+  - *Status (branch `wp-raw2`, 2026-12-25): in progress.*
 
 ### Stage 4
 - **WP-Λ** (after H2, L, T) *The LGP-Gaussian log-theta-lattice* `ht`, `vert`, `horiz`; Thm 1.5 (i)–(v)
