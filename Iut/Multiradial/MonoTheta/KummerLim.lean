@@ -111,6 +111,18 @@ theorem kummerCocycleK_one
   apply Mu.ext
   simp only [val_kummerFun, smul_one, div_one, map_one]
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- as for `kummerCocycleK_cohomologous`
+/-- `κ(a, α)(1) = 1`. -/
+theorem kummerCocycleK_apply_one (a : kˣ) (α : (kbar k Ω)ˣ)
+    (hα : α ^ N = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a) :
+    kummerCocycleK N a α hα 1 = 1 := by
+  change muEquiv N (kummerFun α (smul_pow_of_pow_eq hα) 1) = 1
+  rw [← map_one (muEquiv (k := k) (Ω := Ω) N)]
+  congr 1
+  apply Mu.ext
+  simp only [val_kummerFun, one_smul, div_self', map_one]
+
 end Cocycle
 
 /-! ### The Kummer map to `lim_N Cls_N` -/
@@ -204,6 +216,17 @@ theorem kumHom_mem_limSub (a : kˣ) :
   exact mk_eq_of_cohomologous (cohomologous_resAug aug PYdd
     (kummerCocycleK_cohomologous (m : ℕ) a _ _ _ _))
 
+include hroot in
+/-- **The Kummer classes vanish at geometric elements**: for `g ∈ Π_Ÿ` with `aug g = 1`, the
+evaluation of `kumHom a` at `g` (`geomEval`) is trivial (the Kummer cocycles factor through
+`aug`). -/
+theorem geomEval_kumHom (a : kˣ) (N : ℕ+) (g : PYdd) (hg : aug (g : PX) = 1) :
+    geomEval g hg (kumHom aug PYdd root hroot a N) = 1 := by
+  rw [kumHom_apply, geomEval_mk]
+  change kummerCocycleK (N : ℕ) a (root N a) (hroot N a) (aug (g : PX)) = 1
+  rw [hg]
+  exact kummerCocycleK_apply_one _ a _ _
+
 variable (O : ValuationSubring k)
   (S : ∀ N : ℕ+, Submonoid (PYdd → Mu (N : ℕ) Ω))
   (hS : ∀ (N : ℕ+) (κ : Gk k Ω → Mu (N : ℕ) Ω), κ ∈ unitKummerGens k Ω (N : ℕ) O →
@@ -235,6 +258,14 @@ theorem kumHom_mem_torsionOf {a : kˣ} (ha : (a : k) ∈ O ∧ ((a⁻¹ : kˣ) :
       torsionOf (infPsi (fun h => Mu.transition h) transition_psiMu' S) :=
   ⟨kumHom_mem_infPsi aug PYdd root hroot O S hS ha,
     isOfFinOrder_iff_pow_eq_one.2 ⟨M, hM, by rw [← map_pow, haM, map_one]⟩⟩
+
+/-- **The units `O^×`** of a valuation subring `O ⊆ k`, as a subgroup of `k^×`. -/
+def unitsSub : Subgroup kˣ where
+  carrier := {a | (a : k) ∈ O ∧ ((a⁻¹ : kˣ) : k) ∈ O}
+  mul_mem' ha hb := ⟨by rw [Units.val_mul]; exact O.mul_mem _ _ ha.1 hb.1, by
+    rw [mul_inv, Units.val_mul]; exact O.mul_mem _ _ ha.2 hb.2⟩
+  one_mem' := ⟨by simp, by simp⟩
+  inv_mem' ha := ⟨ha.2, by simpa using ha.1⟩
 
 end Lim
 
