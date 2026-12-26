@@ -59,8 +59,8 @@ Thm 1.9) are **not** used: these are the field-theoretic ("Frobenius-like") obje
   (`Theater/LabCuspModel.lean`), with the symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii).
   These are induced by the `F^⋇_l`-poly-action on `†D^⊚` (IUT I, Ex. 4.3 (iv)), i.e. by elements
   of `π₁(†D^⊛)` permuting the cusps of `C_K`. The comparison of `π₁(C_K)` and its cusps with the
-  Galois groups of this file is not formalised. Only the fact that each such element induces an
-  isomorphism of pairs is proved (`pairIso`).
+  Galois groups of this file is not formalised. Only the formal compatibility `pairIso` for
+  `γ ∈ Gal(\bar{L}_C/L_C)` is proved; it says nothing about elements of `π₁(†D^⊛)`.
 -/
 
 open Polynomial

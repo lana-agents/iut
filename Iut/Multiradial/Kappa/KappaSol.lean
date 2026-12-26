@@ -275,7 +275,8 @@ abbrev PiKSol : Subgroup (GalLC L k) := (LCksol L g S).fixingSubgroup
 
 /-- **The tautological exact sequence of IUT I, Rem. 3.1.7 (iv)**:
 `1 → Gal(\bar{L}_C/L_C(κ-sol)) → Gal(\bar{L}_C/L_C) → Gal(L_C(κ-sol)/L_C) → 1`. The restriction
-(Mathlib's `AlgEquiv.restrictNormalHom`) is surjective and its kernel is `Π^{κ-sol}`. Proved
+(Mathlib's `AlgEquiv.restrictNormalHom`) is surjective and its kernel is `PiKSol`
+(= π₁^{rat/κ-sol} = Gal(\bar L_C/L_C(κ-sol))). Proved
 (Mathlib's Galois theory, given `normal_LCksol`). -/
 theorem exact_sequence [Normal L S] {gL : L[X]} (hg : gL ≠ 0) :
     letI := normal_LCksol (S := S) hg
@@ -286,7 +287,8 @@ theorem exact_sequence [Normal L S] {gL : L[X]} (hg : gL ≠ 0) :
   letI := normal_LCksol (S := S) hg
   exact ⟨IntermediateField.restrictNormalHom_ker _, AlgEquiv.restrictNormalHom_surjective _⟩
 
-/-- `Π^{κ-sol}` is normal in `Gal(\bar{L}_C / L_C)`. Proved. -/
+/-- `PiKSol` (= π₁^{rat/κ-sol} = Gal(\bar L_C/L_C(κ-sol))) is normal in
+`Gal(\bar{L}_C / L_C)`. Proved. -/
 instance piKSol_normal [Normal L S] {gL : L[X]} [Fact (gL ≠ 0)] :
     (PiKSol L (gL.map (algebraMap L k)) S).Normal := by
   letI := normal_LCksol (S := S) (Fact.out : gL ≠ 0)
