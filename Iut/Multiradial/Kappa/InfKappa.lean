@@ -434,21 +434,16 @@ lemma fsolNum_mem_lifts {a α : k} (ha : IsAlgebraic ℚ a) (hα : IsAlgebraic �
     map_X, map_C, hg', fsolNum]
   rfl
 
-/-- **IUT I, Rem. 3.1.7 (ii): "there exists a κ-coric `f_sol ∈ L_C` [...] of degree 4".**
-For `g` of degree `3` with coefficients algebraic over `ℚ` and `a` algebraic over `ℚ` with
-`g(a) ≠ 0`, one of `f_sol(a, 1)`, `f_sol(a, 2)` is κ-coric, with its only pole at `a`, of order `4`
-(so of degree `4`). Proved. -/
-theorem exists_fsol_isKappaCoric [IsAlgClosed k] (hg3 : g.natDegree = 3) {a : k}
-    (hga : g.eval a ≠ 0) (ha : IsAlgebraic ℚ a)
-    (hgl : g ∈ Polynomial.lifts (algebraMap (algebraicClosure ℚ k) k)) :
-    ∃ α : k, (α = 1 ∨ α = 2) ∧ IsKappaCoric g (fsol g a α) ∧ ordAt a (fsol g a α) = -4 ∧
+/-- **`f_sol(a, α)` is κ-coric whenever its numerator has two distinct zeroes** (`g` of degree
+`3` with algebraic coefficients, `a`, `α ≠ 0` algebraic over `ℚ`, `g(a) ≠ 0`); its only pole is `a`,
+of order `4`. Proved. -/
+theorem isKappaCoric_fsol_of_two_roots [IsAlgClosed k] (hg3 : g.natDegree = 3) {a α : k}
+    (hga : g.eval a ≠ 0) (ha : IsAlgebraic ℚ a) (hα0 : α ≠ 0) (hαalg : IsAlgebraic ℚ α)
+    (hgl : g ∈ Polynomial.lifts (algebraMap (algebraicClosure ℚ k) k))
+    (h2 : ∃ b c, b ≠ c ∧ (fsolNum g a α).IsRoot b ∧ (fsolNum g a α).IsRoot c) :
+    IsKappaCoric g (fsol g a α) ∧ ordAt a (fsol g a α) = -4 ∧
       ∀ b, b ≠ a → 0 ≤ ordAt b (fsol g a α) := by
-  obtain ⟨α, hα12, b, c, hbc, hb, hc⟩ := exists_two_roots_fsolNum hg3 a
-  have hα0 : α ≠ 0 := by rcases hα12 with rfl | rfl <;> norm_num
-  have hαalg : IsAlgebraic ℚ α := by
-    rcases hα12 with rfl | rfl
-    · exact isAlgebraic_one
-    · simpa using isAlgebraic_algebraMap (R := ℚ) (A := k) 2
+  obtain ⟨b, c, hbc, hb, hc⟩ := h2
   have hNa : (fsolNum g a α).eval a ≠ 0 := by rw [fsolNum_eval]; simp [hα0, hga]
   have hne : ∀ {z}, (fsolNum g a α).IsRoot z → z ≠ a := by
     rintro z hz rfl; exact hNa hz
@@ -462,7 +457,7 @@ theorem exists_fsol_isKappaCoric [IsAlgClosed k] (hg3 : g.natDegree = 3) {a : k}
   -- at a root `e` of `g`: `N(e) = (e - a)⁴ ≠ 0`
   have hroot : ∀ {e}, g.IsRoot e → e ≠ a := by
     rintro e he rfl; exact hga he
-  refine ⟨α, hα12, ?_, hself, hnonneg⟩
+  refine ⟨?_, hself, hnonneg⟩
   exact
     { ne_zero := fsol_ne_zero a α hg3
       poles := fun _ => by
@@ -499,6 +494,23 @@ theorem exists_fsol_isKappaCoric [IsAlgClosed k] (hg3 : g.natDegree = 3) {a : k}
         simp only [eval_pow, eval_sub, eval_X, eval_C]
         rw [div_self (pow_ne_zero _ (sub_ne_zero.2 (hroot he)))]
         exact IsOfFinOrder.one }
+
+/-- **IUT I, Rem. 3.1.7 (ii): "there exists a κ-coric `f_sol ∈ L_C` [...] of degree 4".**
+For `g` of degree `3` with coefficients algebraic over `ℚ` and `a` algebraic over `ℚ` with
+`g(a) ≠ 0`, one of `f_sol(a, 1)`, `f_sol(a, 2)` is κ-coric, with its only pole at `a`, of order `4`
+(so of degree `4`). Proved. -/
+theorem exists_fsol_isKappaCoric [IsAlgClosed k] (hg3 : g.natDegree = 3) {a : k}
+    (hga : g.eval a ≠ 0) (ha : IsAlgebraic ℚ a)
+    (hgl : g ∈ Polynomial.lifts (algebraMap (algebraicClosure ℚ k) k)) :
+    ∃ α : k, (α = 1 ∨ α = 2) ∧ IsKappaCoric g (fsol g a α) ∧ ordAt a (fsol g a α) = -4 ∧
+      ∀ b, b ≠ a → 0 ≤ ordAt b (fsol g a α) := by
+  obtain ⟨α, hα12, h2⟩ := exists_two_roots_fsolNum hg3 a
+  have hα0 : α ≠ 0 := by rcases hα12 with rfl | rfl <;> norm_num
+  have hαalg : IsAlgebraic ℚ α := by
+    rcases hα12 with rfl | rfl
+    · exact isAlgebraic_one
+    · simpa using isAlgebraic_algebraMap (R := ℚ) (A := k) 2
+  exact ⟨α, hα12, isKappaCoric_fsol_of_two_roots hg3 hga ha hα0 hαalg hgl h2⟩
 
 end FSol
 
