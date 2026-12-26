@@ -504,6 +504,7 @@ import Iut.Multiradial.Kappa.KummerLocGenuine
 import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kappa.Values
 import Iut.Multiradial.Kappa.ValuesLocal
+import Iut.Multiradial.Kappa.ValuesSol
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
