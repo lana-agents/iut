@@ -499,6 +499,8 @@ import Iut.Multiradial.Kappa.Kummer
 import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
+import Iut.Multiradial.Kummer.PacketLogLink
+import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
@@ -524,7 +526,9 @@ import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
+import Iut.Multiradial.LogShell.PacketHaar
 import Iut.Multiradial.LogShell.PacketIntegral
+import Iut.Multiradial.LogShell.PacketProduct
 import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket
@@ -533,8 +537,11 @@ import Iut.Multiradial.ModFrob.Basic
 import Iut.Multiradial.ModFrob.Data
 import Iut.Multiradial.ModFrob.Haar
 import Iut.Multiradial.ModFrob.HaarArc
+import Iut.Multiradial.ModFrob.HaarModulus
 import Iut.Multiradial.ModFrob.Lattice
+import Iut.Multiradial.ModFrob.LgpVol
 import Iut.Multiradial.ModFrob.LogVol
+import Iut.Multiradial.ModFrob.PacketDeg
 import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
