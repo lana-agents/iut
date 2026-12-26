@@ -110,65 +110,65 @@ def oneFactorEquiv :
   letI := padicAlgebra h.residueChar_finPart
   (completionAlgEquivFactor p (c i₀) h).trans (oneFactorAlgEquiv p i₀ c).symm
 
-/-- `‖r‖_v ≤ 1` for `r ∈ ℤ_p` (by density of `ℕ` in `ℤ_p`). -/
-lemma norm_padicEmb_le_one {w : FinitePlace K} (hw : residueChar w = (p : ℕ)) (r : ℤ_[p]) :
-    ‖padicEmb hw (r : ℚ_[p])‖ ≤ 1 := by
-  have hcl : IsClosed {r : ℤ_[p] | ‖padicEmb hw (r : ℚ_[p])‖ ≤ 1} :=
-    isClosed_le ((continuous_padicEmb hw).comp continuous_subtype_val).norm continuous_const
+end OneFactor
+
+/-! ### Any `ℚ_p`-algebra isomorphism of an ultrametric field onto a packet -/
+
+section AlgEquiv
+
+variable {K : Type} [Field K] [NumberField K] (p : Nat.Primes) {ι : Type} [Fintype ι]
+  {c : ι → Iut.Place K} {L : Type*} [NormedField L] [IsUltrametricDist L] [ProperSpace L]
+  [Algebra ℚ_[p] L] [FiniteDimensional ℚ_[p] L] [ContinuousSMul ℚ_[p] L]
+
+/-- `‖r‖ ≤ 1` for `r ∈ ℤ_p` in an ultrametric `ℚ_p`-algebra (density of `ℕ` in `ℤ_p`). -/
+lemma norm_algebraMap_padicInt_le_one (r : ℤ_[p]) : ‖algebraMap ℚ_[p] L (r : ℚ_[p])‖ ≤ 1 := by
+  have hcont : Continuous fun r : ℚ_[p] => algebraMap ℚ_[p] L r := by
+    simp_rw [Algebra.algebraMap_eq_smul_one]
+    exact continuous_id.smul continuous_const
+  have hcl : IsClosed {r : ℤ_[p] | ‖algebraMap ℚ_[p] L (r : ℚ_[p])‖ ≤ 1} :=
+    isClosed_le (hcont.comp continuous_subtype_val).norm continuous_const
   refine PadicInt.denseRange_natCast.induction_on r hcl fun n => ?_
-  change ‖padicEmb hw (((n : ℤ_[p]) : ℚ_[p]))‖ ≤ 1
+  change ‖algebraMap ℚ_[p] L (((n : ℤ_[p]) : ℚ_[p]))‖ ≤ 1
   rw [PadicInt.coe_natCast, map_natCast]
   exact IsUltrametricDist.norm_natCast_le_one _ n
 
-/-- `E(O_{K_v})` as a `ℤ_p`-subalgebra of the packet. -/
-def unitBallSubalgebra : Subalgebra ℤ_[p] (Tensor K (.finite p) c) :=
-  letI := padicAlgebra h.residueChar_finPart
-  { carrier := oneFactorEquiv p i₀ h '' closedBall 0 1
-    mul_mem' := by
-      rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
-      refine ⟨a * b, ?_, map_mul _ a b⟩
-      rw [mem_closedBall_zero_iff] at ha hb ⊢
-      rw [norm_mul]
-      exact mul_le_one₀ ha (norm_nonneg _) hb
-    add_mem' := by
-      rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
-      refine ⟨a + b, ?_, map_add _ a b⟩
-      rw [mem_closedBall_zero_iff] at ha hb ⊢
-      exact (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
-    algebraMap_mem' := by
-      intro r
-      refine ⟨algebraMap ℚ_[p] _ (r : ℚ_[p]), ?_, ?_⟩
-      · rw [mem_closedBall_zero_iff, padicAlgebra_algebraMap]
-        exact norm_padicEmb_le_one p h.residueChar_finPart r
-      · rw [AlgEquiv.commutes, algebraMap_padicInt_apply] }
+variable {p} (E : L ≃ₐ[ℚ_[p]] Tensor K (.finite p) c)
 
-lemma coe_unitBallSubalgebra :
-    letI := padicAlgebra h.residueChar_finPart
-    ((unitBallSubalgebra p i₀ h : Set (Tensor K (.finite p) c))) =
-      oneFactorEquiv p i₀ h '' closedBall 0 1 := rfl
+/-- `E(O_L)` as a `ℤ_p`-subalgebra of the packet. -/
+def unitBallSubalgebra : Subalgebra ℤ_[p] (Tensor K (.finite p) c) where
+  carrier := E '' closedBall 0 1
+  mul_mem' := by
+    rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+    refine ⟨a * b, ?_, map_mul _ a b⟩
+    rw [mem_closedBall_zero_iff] at ha hb ⊢
+    rw [norm_mul]
+    exact mul_le_one₀ ha (norm_nonneg _) hb
+  add_mem' := by
+    rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+    refine ⟨a + b, ?_, map_add _ a b⟩
+    rw [mem_closedBall_zero_iff] at ha hb ⊢
+    exact (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
+  algebraMap_mem' := by
+    intro r
+    refine ⟨algebraMap ℚ_[p] L (r : ℚ_[p]), ?_, ?_⟩
+    · rw [mem_closedBall_zero_iff]
+      exact norm_algebraMap_padicInt_le_one p r
+    · rw [AlgEquiv.commutes, algebraMap_padicInt_apply]
 
-/-- **The maximal order of a one-label packet is the unit ball of `K_v`**:
-`E(O_{K_v}) = (R_I)^∼`. -/
-theorem image_closedBall_oneFactorEquiv :
-    letI := padicAlgebra h.residueChar_finPart
-    oneFactorEquiv p i₀ h '' closedBall 0 1 = integral p c := by
-  letI := padicAlgebra h.residueChar_finPart
-  haveI := finite_padicAlgebra h.residueChar_finPart
-  haveI : ContinuousSMul ℚ_[p] (completionAt K (finPart K (c i₀))) :=
-    continuousSMul_of_algebraMap ℚ_[p] _ (continuous_padicEmb h.residueChar_finPart)
-  set E := oneFactorEquiv p i₀ h
+/-- **The maximal order of the packet is the image of the unit ball**: `E(O_L) = (R_I)^∼`, for any
+`ℚ_p`-algebra isomorphism `E` of an ultrametric proper field `L` onto a packet. `⊆`: `E(O_L)` is a
+bounded `ℤ_p`-subalgebra, hence finitely generated (`fg_of_subset_closedBall`). `⊇`: `E⁻¹((R_I)^∼)`
+is a bounded subring of `L`, so it lies in `O_L`. -/
+theorem image_closedBall_algEquiv : E '' closedBall 0 1 = integral p c := by
   have hE : Continuous E := LinearMap.continuous_of_finiteDimensional E.toLinearMap
   have hE' : Continuous E.symm := LinearMap.continuous_of_finiteDimensional E.symm.toLinearMap
   apply Set.Subset.antisymm
-  · -- `E(O_{K_v})` is a bounded `ℤ_p`-subalgebra, hence finitely generated
-    have hcpt : IsCompact (E '' closedBall 0 1) := (isCompact_closedBall _ _).image hE
+  · have hcpt : IsCompact (E '' closedBall 0 1) := (isCompact_closedBall _ _).image hE
     obtain ⟨M, hM⟩ := (isBounded_iff_subset_closedBall 0).1 hcpt.isBounded
-    have hfg : (unitBallSubalgebra p i₀ h).toSubmodule.FG :=
-      fg_of_subset_closedBall p c _ M hM
+    have hfg : (unitBallSubalgebra E).toSubmodule.FG := fg_of_subset_closedBall p c _ M hM
     intro y hy
-    exact IsIntegral.of_mem_of_fg (unitBallSubalgebra p i₀ h) hfg y hy
-  · -- `E⁻¹((R_I)^∼)` is a bounded subring of `K_v`
-    intro y hy
+    exact IsIntegral.of_mem_of_fg (unitBallSubalgebra E) hfg y hy
+  · intro y hy
     have hcpt : IsCompact (E.symm '' integral p c) := (isCompact_integral p c).image hE'
     obtain ⟨M, hM⟩ := (isBounded_iff_forall_norm_le).1 hcpt.isBounded
     refine ⟨E.symm y, ?_, E.apply_symm_apply y⟩
@@ -180,6 +180,64 @@ theorem image_closedBall_oneFactorEquiv :
     have := hM _ ⟨y ^ n, hpow, rfl⟩
     rw [map_pow, norm_pow] at this
     exact absurd this (not_le.2 hn)
+
+variable [MeasurableSpace L] [BorelSpace L]
+
+/-- **The packet log-volume is the Haar log-volume of `L` divided by `[L : ℚ_p]`**:
+`componentVol (E(S)) = logVol_L(S) / [L : ℚ_p]` for every `S ⊆ L`. -/
+theorem componentVol_image_algEquiv (S : Set L) :
+    componentVol (.finite p) c (E '' S) = logVol L S / Module.finrank ℚ_[p] L := by
+  have hE : Continuous E := LinearMap.continuous_of_finiteDimensional E.toLinearMap
+  have hE' : Continuous E.symm := LinearMap.continuous_of_finiteDimensional E.symm.toLinearMap
+  let F : L ≃L[ℚ_[p]] Tensor K (.finite p) c :=
+    { E.toLinearEquiv with continuous_toFun := hE, continuous_invFun := hE' }
+  let ν : Measure L := (haar (.finite p) c).map F.symm
+  have hνU : ∀ U, ν U = haar (.finite p) c (E '' U) := by
+    intro U
+    change Measure.map F.symm.toHomeomorph.toMeasurableEquiv (haar (.finite p) c) U = _
+    rw [MeasurableEquiv.map_apply]
+    congr 1
+    exact (F.toLinearEquiv.image_eq_preimage_symm U).symm
+  have hν : ν = Measure.addHaarScalarFactor ν Measure.addHaar • Measure.addHaar :=
+    Measure.isAddLeftInvariant_eq_smul ν Measure.addHaar
+  set k := Measure.addHaarScalarFactor ν Measure.addHaar
+  have himg : ∀ U, haar (.finite p) c (E '' U) =
+      (k : ENNReal) * (Measure.addHaar : Measure L) U := by
+    intro U
+    rw [← hνU, hν]
+    rfl
+  have hI : integralAt (.finite p) c = E '' closedBall 0 1 := (image_closedBall_algEquiv E).symm
+  have hk : (k : ℝ) ≠ 0 := by
+    intro hk0
+    have hpos := haar_integralAt_pos (vQ := .finite p) (c := c)
+    rw [hI, himg, show (k : ENNReal) = 0 by exact_mod_cast hk0, zero_mul] at hpos
+    exact lt_irrefl _ hpos
+  have hdim : Module.finrank (baseField (.finite p)) (Tensor K (.finite p) c) =
+      Module.finrank ℚ_[p] L :=
+    E.toLinearEquiv.finrank_eq.symm
+  unfold componentVol logVol
+  rw [hI, himg, himg, hdim, ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.coe_toReal,
+    mul_div_mul_left _ _ hk]
+
+end AlgEquiv
+
+/-! ### The one-label packets -/
+
+section OneFactor
+
+variable {K : Type} [Field K] [NumberField K] (p : Nat.Primes) {ι : Type} [Fintype ι]
+  [Subsingleton ι] (i₀ : ι) {c : ι → Iut.Place K} (h : IsOver K p (c i₀))
+
+/-- **The maximal order of a one-label packet is the unit ball of `K_v`**:
+`E(O_{K_v}) = (R_I)^∼`. -/
+theorem image_closedBall_oneFactorEquiv :
+    letI := padicAlgebra h.residueChar_finPart
+    oneFactorEquiv p i₀ h '' closedBall 0 1 = integral p c := by
+  letI := padicAlgebra h.residueChar_finPart
+  haveI := finite_padicAlgebra h.residueChar_finPart
+  haveI : ContinuousSMul ℚ_[p] (completionAt K (finPart K (c i₀))) :=
+    continuousSMul_of_algebraMap ℚ_[p] _ (continuous_padicEmb h.residueChar_finPart)
+  exact image_closedBall_algEquiv _
 
 variable [MeasurableSpace (completionAt K (finPart K (c i₀)))]
   [BorelSpace (completionAt K (finPart K (c i₀)))]
@@ -195,39 +253,7 @@ theorem componentVol_oneFactorEquiv (S : Set (completionAt K (finPart K (c i₀)
   haveI := finite_padicAlgebra h.residueChar_finPart
   haveI : ContinuousSMul ℚ_[p] (completionAt K (finPart K (c i₀))) :=
     continuousSMul_of_algebraMap ℚ_[p] _ (continuous_padicEmb h.residueChar_finPart)
-  set E := oneFactorEquiv p i₀ h
-  have hE : Continuous E := LinearMap.continuous_of_finiteDimensional E.toLinearMap
-  have hE' : Continuous E.symm := LinearMap.continuous_of_finiteDimensional E.symm.toLinearMap
-  let F : completionAt K (finPart K (c i₀)) ≃L[ℚ_[p]] Tensor K (.finite p) c :=
-    { E.toLinearEquiv with continuous_toFun := hE, continuous_invFun := hE' }
-  let ν : Measure (completionAt K (finPart K (c i₀))) := (haar (.finite p) c).map F.symm
-  have hνU : ∀ U, ν U = haar (.finite p) c (E '' U) := by
-    intro U
-    change Measure.map F.symm.toHomeomorph.toMeasurableEquiv (haar (.finite p) c) U = _
-    rw [MeasurableEquiv.map_apply]
-    congr 1
-    exact (F.toLinearEquiv.image_eq_preimage_symm U).symm
-  have hν : ν = Measure.addHaarScalarFactor ν Measure.addHaar • Measure.addHaar :=
-    Measure.isAddLeftInvariant_eq_smul ν Measure.addHaar
-  set k := Measure.addHaarScalarFactor ν Measure.addHaar
-  have himg : ∀ U, haar (.finite p) c (E '' U) =
-      (k : ENNReal) * (Measure.addHaar : Measure (completionAt K (finPart K (c i₀)))) U := by
-    intro U
-    rw [← hνU, hν]
-    rfl
-  have hI : integralAt (.finite p) c = E '' closedBall 0 1 :=
-    (image_closedBall_oneFactorEquiv p i₀ h).symm
-  have hk : (k : ℝ) ≠ 0 := by
-    intro hk0
-    have hpos := haar_integralAt_pos (vQ := .finite p) (c := c)
-    rw [hI, himg, show (k : ENNReal) = 0 by exact_mod_cast hk0, zero_mul] at hpos
-    exact lt_irrefl _ hpos
-  have hdim : Module.finrank (baseField (.finite p)) (Tensor K (.finite p) c) =
-      Module.finrank ℚ_[p] (completionAt K (finPart K (c i₀))) :=
-    E.toLinearEquiv.finrank_eq.symm
-  unfold componentVol logVol
-  rw [hI, himg, himg, hdim, ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.coe_toReal,
-    mul_div_mul_left _ _ hk]
+  exact componentVol_image_algEquiv _ S
 
 /-- `componentVol (E(x · O_{K_v})) = log ‖x‖_v / [K_v : ℚ_p]` (Mathlib's normalised `‖·‖_v`;
 `c_v = 1`, `logVol_adicCompletion`). -/
@@ -239,16 +265,17 @@ theorem componentVol_oneFactorEquiv_smul (x : (completionAt K (finPart K (c i₀
         Module.finrank ℚ_[p] (completionAt K (finPart K (c i₀))) := by
   rw [componentVol_oneFactorEquiv, logVol_adicCompletion]
 
-omit [MeasurableSpace (completionAt K (finPart K (c i₀)))]
+omit [Fintype ι] [MeasurableSpace (completionAt K (finPart K (c i₀)))]
   [BorelSpace (completionAt K (finPart K (c i₀)))] in
 /-- **The local degree formula for Mathlib's normalised norm**: `‖p‖_v = p^{-[K_v : ℚ_p]}` (i.e.
 `e_v f_v = [K_v : ℚ_p]`). Obtained by comparing the scaling law of the packet normalisation
 (`componentVol_prime_preimage'`, `μ^log(p⁻¹ U) = μ^log(U) + log p`) with the Haar modulus
 `Δ = ‖·‖_v` of `K_v` (`logVol_adicCompletion`) via `componentVol_oneFactorEquiv`. -/
-theorem norm_prime_eq :
+theorem norm_prime_eq [Finite ι] :
     letI := padicAlgebra h.residueChar_finPart
     ‖((p : ℕ) : completionAt K (finPart K (c i₀)))‖ =
       (p : ℝ) ^ (-(Module.finrank ℚ_[p] (completionAt K (finPart K (c i₀))) : ℤ)) := by
+  haveI := Fintype.ofFinite ι
   letI := padicAlgebra h.residueChar_finPart
   haveI := finite_padicAlgebra h.residueChar_finPart
   set E := oneFactorEquiv p i₀ h

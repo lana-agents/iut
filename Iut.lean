@@ -499,6 +499,7 @@ import Iut.Multiradial.Kappa.Kummer
 import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
+import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
