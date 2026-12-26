@@ -331,3 +331,27 @@ of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th 
 
 Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
 (need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
+
+## WP-IIID (PR #104, 2026-12-26): the κ-coric part of Theorem 3.11 (iii)(d) at `V^non`
+
+One new named published debt, `AbsTopIIIThm19Rat` (§3.1), now the fifth conjunct of `Phase1Hyp`. It
+says that a continuous surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})`
+exists and is compatible with the projections to `Gal(F̄/F_mod)` (IUT I Ex 5.1 (i); [AbsTopIII] Thm 1.9
+(a), (d), (e); SGA 1 V 8.2). `Thm311iii` now takes `h` and has a third conjunct,
+`Kappa.Genuine.Thm311iiidKappa D h.prRat` (§1.3). What this conjunct states:
+
+- isomorphisms of `D^⊚`s induce nonempty, functorial poly-isomorphisms `kapPoly` of the genuine pair
+  `GalMod D ↷ MInfKappa D`. They are read through identifications with `B(π₁(C̲_K))⁰` and are stable
+  under the kernel of `prRat`. Nonemptiness uses `Mmod.allRelated` (from `hEl`, `hDGC`, `hS`, `hj`) and
+  the surjectivity of `prRat`.
+- the elements of `kapPoly` are automorphisms of `M^{∞κ}` and `M^{∞κ×}`.
+- the action factors through `π₁^{κ-sol}`.
+- the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` is stabilized at every `v ∈ V^non`.
+
+What it does not state:
+
+- It is **not** a faithful (iii)(d). The pair is not reconstructed from an abstract `π₁(†D^⊚)`.
+- There are no labels `j`, no `V^arc`, no Kummer classes in `lim→_H H¹(H, μ_Ẑ)`, and no evaluation maps of (ii)(c).
+- The compatibility with the horizontal arrows holds **by construction**: nothing depends on an
+  `F^{⊢×μ}`-prime-strip.
+
