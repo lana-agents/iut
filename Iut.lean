@@ -545,6 +545,7 @@ import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
+import Iut.Multiradial.ModFrob.ArcPacketHaar
 import Iut.Multiradial.ModFrob.Basic
 import Iut.Multiradial.ModFrob.Data
 import Iut.Multiradial.ModFrob.Haar
