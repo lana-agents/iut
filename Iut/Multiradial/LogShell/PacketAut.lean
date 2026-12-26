@@ -91,7 +91,8 @@ theorem tensorAut_reindex (π : ι ≃ ι) (b : ι → ∀ v, F v ≃ₗ[R] F v)
   PiTensorProduct.map_reindex
     (fun t => LinearMap.pi fun v => (b t v).toLinearMap ∘ₗ LinearMap.proj v) π x
 
-/-- **The projections are equivariant**: `proj_c ∘ (⊗_t ⊕_v b_{t,v}) = (⊗_t b_{t, c t}) ∘ proj_c`. -/
+/-- **The projections are equivariant**:
+`proj_c ∘ (⊗_t ⊕_v b_{t,v}) = (⊗_t b_{t, c t}) ∘ proj_c`. -/
 theorem proj_tensorAut (c : ι → V) (b : ι → ∀ v, F v ≃ₗ[R] F v) (x : ⨂[R] _ : ι, ∀ v, F v) :
     packetProj R c (tensorAut b x) =
       PiTensorProduct.map (fun t => (b t (c t)).toLinearMap) (packetProj R c x) := by

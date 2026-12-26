@@ -52,14 +52,22 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
     are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
     merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
+    since WP-RAW3 also (b') `Raw.splitPosF` (`Multiradial/RawSplit.lean`): the positions in the
+    packets `I^ℚ(P_j)_p` (summand `w`, every label `t`, tensored with `1`'s; IUT III,
+    Prop. 3.1 (ii))
+    of the **field-side** splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at the bad places `w`
+    (IUT III, Prop. 3.5 (ii)(c)), read through all identifications; the generator is computed
+    from `D.qroot`, **not** obtained through the Kummer theory of the étale-like monoids of `Π_w`
+    (so this is `Ψ⊥_FLGP` of `D`, not the vertically coric `Ψ⊥_LGP`), and the multiplicative
+    action on `∏_j I^ℚ(S_{j+1,j})` is not constructed;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
     `F^⊛_MOD ≅ F^⊛_mod` are not constructed;
   * the (Ind2)-group acts on the log-shells and (WP-RAW3) on the packet components (integral
-    structures, log-volumes, positions of (c)); it acts trivially on (b), (c) and the
-    archimedean packets. For (b) and the archimedean packets this is a gap, not a claim of the
-    paper ((b) is not in the packets; the `ℤ/2`-copies at `V^arc` are not made to act).
+    structures, log-volumes, positions of (c) and of `Ψ⊥`); it acts trivially on (b), (c) and the
+    archimedean packets. For (b) (`Ψ^ss_gau`, not in the packets) and the archimedean packets this
+    is a gap, not a claim of the paper (the `ℤ/2`-copies at `V^arc` are not made to act).
 * **Theorem 3.11 (i)** for this raw output. The functoriality and étale-picture part
   (`thm311_i_functorial`) is formal given `run` ("follow immediately from the definitions",
   proof of Theorem 3.11); the content is the naturality of `run`. `thm311_i` adds the **last
@@ -118,7 +126,7 @@ variable (D : InitialThetaData.{0})
 /-! ### The raw output, the algorithm and the multiradial representation (WP-RAW) -/
 
 /-- **The raw output of IUT III, Theorem 3.11 (i)**, computed from `D` (WP-RAW): the functor
-`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c') × (a_∞)` on the input groupoid, with the
+`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c') × (a_∞) × (b')` on the input groupoid, with the
 (Ind2)-group `LogShell.Ind2At P` of each input (independent copies of `Ism(P_{j,t,v})`,
 `v ∈ V^non`, and `ℤ/2`, `v ∈ V^arc`, one for each factor `P_{j,t}`, built from the input;
 `LogShell/Packet.lean`). The components
@@ -136,10 +144,15 @@ variable (D : InitialThetaData.{0})
 * (c') `Raw.modPosF` (WP-RAW2): label-indexed regions of the packets; datum the positions of
   `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications;
 * (a_∞) `Raw.arcIntegralF` (WP-ARC): regions of the archimedean tensor packets in the model
-  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`).
+  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`);
+* (b') `Raw.splitPosF` (WP-RAW3, `Multiradial/RawSplit.lean`): families of packet elements; datum
+  the positions of the field-side splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at `w ∈ V^bad`
+  (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b)), read through all identifications. Not the
+  vertically coric `Ψ⊥_LGP` (no Kummer theory of `Π_w`); no multiplicative action.
 
 The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and, since WP-RAW3, on
-(a'), (a''), (a'''), (c') through the action of the copies of `Ism(P_{j,t,v})` on the tensor packets
+(a'), (a''), (a'''), (c'), (b') through the action of the copies of `Ism(P_{j,t,v})` on the tensor
+packets
 (`LogShell.ismPacket`; naturality `Raw.*_map_smul`, from `TensorPacket.map_ismPacket`). It acts
 **trivially on (b), (c) and (a_∞)**: for (c) this matches the paper (the field is not acted on;
 its copies in the packets are (c')); for (b) and (a_∞) it is a gap ((b) is not in the packets;

@@ -321,7 +321,8 @@ theorem factorIsm_one (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) : factorIsm
 theorem factorIsm_congr (v : Vp D p) {β β' : IsmG (Gv D v.1)} (h : IsmAgree β β')
     (y : Factor D.Kt p (placeOf v.1)) : factorIsm v β y = factorIsm v β' y :=
   (factorIsm_apply v β y).trans
-    ((congrArg (factorMk p (placeOf v.1)) (kvIsm_congr v.1 h _)).trans (factorIsm_apply v β' y).symm)
+    ((congrArg (factorMk p (placeOf v.1)) (kvIsm_congr v.1 h _)).trans
+      (factorIsm_apply v β' y).symm)
 
 end Factor
 
@@ -398,6 +399,19 @@ theorem ind2Copy_map {Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (j : Fin (lstar
       ismOnMap (isoAtClass f j p s v) (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1) :=
   rfl
 
+theorem readIsm_ind2Copy_one {t : Fin (j + 1)} {v : Vnon D}
+    (e : ((P.obj j t).non.comp v).C ≌ OrbitObj (Gv D v)) :
+    IsmAgree (readIsm e (ind2Copy (1 : Ind2At P) j t v)) 1 := by
+  rw [ind2Copy_one]
+  exact readIsm_one e
+
+theorem readIsm_ind2Copy_mul (β γ : Ind2At P) {t : Fin (j + 1)} {v : Vnon D}
+    (e : ((P.obj j t).non.comp v).C ≌ OrbitObj (Gv D v)) :
+    IsmAgree (readIsm e (ind2Copy (β * γ) j t v))
+      (readIsm e (ind2Copy β j t v) * readIsm e (ind2Copy γ j t v)) := by
+  rw [ind2Copy_mul]
+  exact readIsm_mul e _ _
+
 /-- **The family of factor automorphisms of `β ∈ Ind2At P`, read through identifications `e`**:
 at the label `t` and the place `v ∣ p`, the copy `β_{j,t,v} ∈ IsmOn(P_{j,t,v})` read through
 `e_{t,v}` and acting on `K_v` (`factorIsm`). -/
@@ -437,13 +451,13 @@ theorem ismPacket_mk (β : Ind2At P)
 theorem ismPacket_one (s : TensorPacket P j p) : ismPacket 1 s = s :=
   Packet.autMap_of_forall _ _ (fun e t v y =>
     (ismAuts_apply e 1 t v y).trans
-      ((factorIsm_congr v (readIsm_one (e t v)) y).trans (factorIsm_one v y))) s
+      ((factorIsm_congr v (readIsm_ind2Copy_one (e t v)) y).trans (factorIsm_one v y))) s
 
 theorem ismPacket_mul (β γ : Ind2At P) (s : TensorPacket P j p) :
     ismPacket (β * γ) s = ismPacket β (ismPacket γ s) :=
   (Packet.autMap_autMap _ _ _ _ _ _ (fun e t v y =>
     (ismAuts_apply e (β * γ) t v y).trans
-      ((factorIsm_congr v (readIsm_mul (e t v) (ind2Copy β j t v.1) (ind2Copy γ j t v.1)) y).trans
+      ((factorIsm_congr v (readIsm_ind2Copy_mul β γ (e t v)) y).trans
         ((factorIsm_mul v _ _ y).trans
           ((congrArg (factorIsm v (readIsm (e t v) (ind2Copy β j t v.1)))
             (ismAuts_apply e γ t v y).symm).trans (ismAuts_apply e β t v _).symm)))) s).symm

@@ -56,7 +56,8 @@ of the capsules `j ≥ 1` and their identifications with `B(G_w)⁰`; the monoid
   (under the flagged `ThetaYddCompatV`); the existing derivation of `q_v^{ℓ j²}` from an evaluated
   theta class (`ThetaLink.thetaClassAtEvalPoints_badPlace`) is for MR14's class of the Tate curve
   over `K_v`, not for `Π_v`.
-* **Labels.** The paper places the `j`-component in the factor labelled `j` of the capsule `S_{j+1}`.
+* **Labels.** The paper places the `j`-component in the factor labelled `j` of the capsule
+  `S_{j+1}`.
   Isomorphisms of processions permute the labels of a capsule, so the family is recorded at every
   label `t ≤ j` (as for (c)).
 * **No multiplicative action** on `∏_j I^ℚ(S_{j+1,j})` is constructed: the action of `Aut(G_v)` on
@@ -182,7 +183,8 @@ theorem splitPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
   have hperm : ∀ j : Fin (lstar D + 1),
       (Procession.Hom.perm (inv f) j).trans (Procession.Hom.perm f j) = Equiv.refl _ :=
     fun j => congrArg (fun g => Procession.Hom.perm g j) (IsIso.inv_hom_id f)
-  refine ⟨fun j t => TensorPacket.map (inv f) j.1 p (y j ((Procession.Hom.perm (inv f) j.1).symm t)),
+  refine ⟨fun j t =>
+    TensorPacket.map (inv f) j.1 p (y j ((Procession.Hom.perm (inv f) j.1).symm t)),
     splitPos_map_subset D (inv f) p ⟨y, hy, rfl⟩, ?_⟩
   funext j t
   change TensorPacket.map f j.1 p (TensorPacket.map (inv f) j.1 p
