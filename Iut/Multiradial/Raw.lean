@@ -696,7 +696,7 @@ theorem volF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (μ : (volF 
 Proposition 3.9 (ii)): the packet log-volumes are fixed
 by the (Ind2)-group (`LogShell.packetVol_smul`, proved for the genuine packets). -/
 theorem smul_volRun {P : Input D} (β : Ind2At P) : β • volRun D P = volRun D P :=
-  funext fun j => funext fun p => funext fun c => funext fun S => packetVol_smul β⁻¹ c S
+  funext fun _ => funext fun _ => funext fun c => funext fun S => packetVol_smul β⁻¹ c S
 
 /-- **The (Ind2)-group acts on procession-normalised log-volume functions** by
 `(β · ν)(S) = ν(β⁻¹ S)`. -/
@@ -719,12 +719,12 @@ theorem nvolF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (ν : (nvol
 /-- Normalising commutes with the (Ind2)-action. **Holds by definition** (both sides are the
 same weighted average of `μ(c, β⁻¹ S_j)`). -/
 theorem procNormVol_smul {P : Input D} (β : Ind2At P) (μ : (volF D).obj P) :
-    procNormVol (β • μ) = β • (procNormVol μ : (nvolF D).obj P) := rfl
+    procNormVol (β • μ) = β • (show (nvolF D).obj P from procNormVol μ) := rfl
 
 /-- **The procession-normalised log-volumes are fixed by the (Ind2)-group** (IUT III,
 Theorem 3.11 (i)(a) with Proposition 3.9 (ii), for the copies of `Ism`; from `smul_volRun`). -/
-theorem smul_nvolRun {P : Input D} (β : Ind2At P) : β • nvolRun D P = nvolRun D P := by
-  rw [nvolRun, ← procNormVol_smul, smul_volRun]
+theorem smul_nvolRun {P : Input D} (β : Ind2At P) : β • nvolRun D P = nvolRun D P :=
+  (procNormVol_smul D β (volRun D P)).symm.trans (congrArg procNormVol (smul_volRun D β))
 
 /-- **The (Ind2)-group acts on the label-indexed regions** (positions of `M^⊛_MOD`) by images. -/
 noncomputable instance modPosAct (P : Input D) : MulAction (Ind2At P) ((modPosF D).obj P) where
