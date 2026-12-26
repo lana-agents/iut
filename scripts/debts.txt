@@ -475,4 +475,13 @@ ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a 
 # is computed from D; that it has the invariants g2 = c4/12, g3 = c6/216 of E_v is proved from the named classical
 # hypothesis below (and from nothing else).
 # WP-30 (PR #89, merge of #91): 18 -> 19, a docstring line of Thm311.lean saying thm311 does not use it.
-LatticeUniformization	19	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)
+# WP-ARC2 (2026-12-26, PR #98, Theater/FCircLocArc.lean): 19 -> 24: the localisation F^⊚|_v at V^arc (arcLocSpace,
+# arcLocSpaceIso, fCircLocArc, fCircLocArcIso take hU) uses lamV_g2/lamV_g3 for the lattice of the Weierstrass
+# isomorphism (locCurve_g2, locCurve_g3, the section variable, two docstring lines). thm311 still does not use it.
+LatticeUniformization	24	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)
+# WP-ARC2 (2026-12-26, PR #98, Theater/FCircLocArc.lean): the localisation F^⊚|_v ≅ F_v at v in V^arc. The
+# Aut-holomorphic space of F^⊚|_v is computed from E_F ⊗ F̄ and ι : F̄ -> C (affine points of the curve with the
+# analytic structure of C^2, ambStr); its isomorphism with E_{Λ_v} is the named classical hypothesis below. Consumers:
+# arcLocWeier (and its two spec lemmas), arcLocSpace, arcLocSpaceIso, fCircLocArc, fCircLocArcIso, fCircLocArcAll
+# (section variable hW). thm311 does not use it.
+WeierstrassAnalyticIso	5	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Proposition 3.6 (b): for a lattice L, z -> [wp(z), wp'(z), 1] is a complex analytic isomorphism C/L -> E(C) of the curve y^2 = 4x^3 - g2 x - g3; Lean: for W with Δ != 0, g2(L) = c4(W)/12, g3(L) = c6(W)/216, the map weierT (wp in the coordinates of W, Silverman III §1) is a homeomorphism E_L = T_L minus {0} -> affine points of W and an isomorphism of Aut-holomorphic spaces (Ell.ellStr L, ambStr = local restrictions of holomorphic maps of C^2); the comparison of ambStr with the Riemann surface structure of a smooth plane curve (textbook fact) is folded in; published, pre-IUT; not in references/ ((verify) the statement number and edition)

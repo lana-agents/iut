@@ -630,6 +630,7 @@ import Iut.Multiradial.Theater.CuspSep
 import Iut.Multiradial.Theater.DHT
 import Iut.Multiradial.Theater.DecompEmb
 import Iut.Multiradial.Theater.FCircLoc
+import Iut.Multiradial.Theater.FCircLocArc
 import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
