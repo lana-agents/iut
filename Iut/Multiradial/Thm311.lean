@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.ThetaLink
 
@@ -225,6 +226,20 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
         packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
           componentVol (.finite p) (fun t => placeOf (c t).1)
             (LinAutFamily.packetProj ℚ_[p] c '' S)) ∧
+      (∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (hj : (j : ℕ) = 0) (p : Nat.Primes)
+        (c : Fin (j + 1) → Vp D p) [MeasurableSpace (Kv D (c 0).1)] [BorelSpace (Kv D (c 0).1)]
+        (A : Set (Kv D (c 0).1)), MeasurableSet A →
+        A ⊆ Metric.closedBall 1 ‖2 * ((pv D (c 0).1 : ℕ) : Kv D (c 0).1)‖ →
+        ∀ S S' : Set (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)),
+        LinAutFamily.packetProj ℚ_[p] c '' S = Kummer.capsuleEquiv hj c '' (padicLog '' A) →
+        LinAutFamily.packetProj ℚ_[p] c '' S' = Kummer.capsuleEquiv hj c '' A →
+        (∀ x ∈ A, ∃ hx : ‖x - 1‖ < 1,
+            LogLink.logRingEquiv (pv D (c 0).1)
+                (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) (c 0).1
+                  (LogLink.unitOfKv (c 0).1 (principalToUnitGroup hball_auto hx))) =
+              LogLink.iotaV (c 0).1 (padicLog x)) ∧
+          packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
+            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
       (∀ (m : ℤ) (v : Vnon D) (σ : Gv D v) (x : Kummer.FrobSSMu v),
         kumSplit D (n, m) v (σ • x.1, x.2) =
           (oxMuMap (conjCont σ) (kumSplit D (n, m) v x).1, (kumSplit D (n, m) v x).2)) ∧
@@ -295,6 +310,8 @@ single `thm311_ii`). -/
 theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
   ⟨thm311_ii_a_upperSemi n, fun m t v => thm311_ii_a_kummer n m t v,
     fun m j p => thm311_ii_a_packet D n m j p, fun j p c S => thm311_ii_a_vol D n j p c S,
+    fun m t _ hj _ c _ _ _ hA hAS S S' hS hS' =>
+      Kummer.thm311_ii_a_packetLogLink D n m t hj c hA hAS S S' hS hS',
     fun m v σ x => thm311_ii_b_equivariant (n, m) v σ x,
     fun m t v u => thm311_ii_b_log D (n, m) t v u,
     fun m => thm311_ii_c_MOD h.hEl h.belyiCuspSpec h.hDGC h.hj (n, m) (coricProc D n),
