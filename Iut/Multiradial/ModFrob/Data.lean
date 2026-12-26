@@ -45,10 +45,9 @@ tautological `∘D^⊚`, i.e. `M^⊛_MOD(∘D^⊚)`).
   `F^⊛_mod` and `F^⊛_MOD` agree under `thm311_i_c`, isomorphic objects have equal degree, and a
   morphism of Frobenius degree `n` satisfies `n · deg J₁ ≤ deg J₂` (`deg_le_of_hom`).
 
-**Not done here.** The realified Frobenioids `F^{⊛ℝ}_MOD`, `F^{⊛ℝ}_mod` and their isomorphism; the
-computation of the global degree by the **Haar** log-volumes of the packets of (a) (Proposition
-3.9 (iii)); see `ModFrob/Lattice.lean` for the Kummer isomorphisms at the vertices and
-Theorem 3.11 (ii)(c).
+**Elsewhere.** The realified Frobenioids: `ModFrob/Rlf.lean`; the global degree by Haar
+log-volumes of the local fractional ideals at `V^non` (Prop 3.9 (iii)): `ModFrob/Haar.lean`; the
+Kummer isomorphisms at the vertices and Theorem 3.11 (ii)(c): `ModFrob/Lattice.lean`.
 -/
 
 noncomputable section
