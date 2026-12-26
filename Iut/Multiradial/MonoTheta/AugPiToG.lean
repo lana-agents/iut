@@ -29,12 +29,22 @@ i.e. that `natEnv` is induced by the identity of `Π_v`. This file proves it.
   Content: the étale comparison maps of the presentation (`etaleEquiv`, `pi1EquivC`) on
   representatives (`pi1Equiv_symm_mk`, `pi1EquivC_mk`), and the fact that both sides restrict an
   automorphism of `Ω` to the constants `k̄` (`galResConst_apply`, `algebraMap_hToGk_apply`). The
-  two casts (`temperedPresentation_of_charZero`, `X.pm = pm`) are removed by `subst`.
+  cast `X.pm = pm` is removed by `subst`, the cast `temperedPresentation_of_charZero` by the
+  component-wise lemma `sigma_temperedToEtale` (`tempToEtale_eq`); the identification
+  `etaleEquiv ∘ temperedToEtale = pi1Equiv⁻¹ ∘ tempToPi` holds by definition
+  (`etaleEquiv_temperedToEtale`).
 * `piToG_eq_of_bad` (**proved**, unfolding of `piData` at `v ∈ V^bad`, plus the cast
   `piData_fst_of_bad`).
 * **`galK_augV`** (**proved**): `galK (X̲_v) p_v ∘ augV hv = piToG D v` on `Π_v`.
 
 No hypothesis is used (in particular not WP-B0c's flagged compatibility `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ`).
+
+**Lean note.** Proving these by `rw`/`exact` directly at the concrete `Π_v` (letting Lean
+reduce the `Sigma` projections of the presentation, or find `piToG D v g` by `rw`, which
+unifies it against `galK (augV g)`) used more than 11 GB of memory. The proofs therefore go
+through small definitional lemmas stated for abstract groups (`trans_toMonoidHom_apply`,
+`comp_trans_apply`, `piTempToGX_apply`, `augT_apply`) chained by `Eq.trans`; the file now
+elaborates in under 1 GB.
 -/
 
 noncomputable section
