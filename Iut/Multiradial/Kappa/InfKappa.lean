@@ -47,8 +47,8 @@ supplies `F_mod^×` resp. the units of `(F_mod)_v`).
   are just the multiplication of `M`; nothing is to be proved.
 * **Proved:** `IsInfKappaCoricTimes.isInfKappaCoric_iff` (the "one verifies immediately" claim).
   "`f` restricts to a root of unity at `e`" is read as: some power `fⁿ = h ∈ k(x)` has no zero or
-  pole at `e` and `h(e)` is a root of unity. This is independent of the choice of the point over `e`,
-  because roots of unity are closed under `n`-th roots.
+  pole at `e` and `h(e)` is a root of unity. This does not depend on the choice of the point over
+  `e`, because roots of unity are closed under `n`-th roots.
 * **Proved: the radial/coric decoupling of IUT III, Rem. 2.3.2** at the level of the
   pseudo-monoids. The paper: "the reconstruction of ∞κ-coric structures from ∞κ×-structures via
   restriction of Kummer classes [...] may be regarded as a decoupling into radial [...] and coric
