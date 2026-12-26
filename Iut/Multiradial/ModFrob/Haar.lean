@@ -43,8 +43,11 @@ So the global degree of `J` (which agrees with that of its image in `F^⊛_MOD`,
 and is invariant under multiplication by `M^⊛_MOD`, by the product formula `productFormula_MD`) is
 computed at `V^non` by the Haar log-volumes of the local fractional ideals `J_v ⊆ K_v`, with the
 positive scalars `weight_v / c_v`, chosen place by place so that the identity holds. This is not
-the single global normalisation of the text ("a suitable normalization"), and `c_v` is not computed.
-The real content of `deg_eq_logVol` is the Haar scaling law `logVol_v(x·O) = c_v · log ‖x‖`.
+the single global normalisation of the text ("a suitable normalization"), and `c_v` is not computed
+here. The real content of `deg_eq_logVol` is the Haar scaling law `logVol_v(x·O) = c_v · log ‖x‖`.
+**`c_v` is computed in `ModFrob/HaarModulus.lean` (WP-P39): `c_v = 1`** (`cV_eq_one`), i.e. the
+Haar modulus of `K_v` is Mathlib's normalised `‖·‖_v`. So the degree is
+`Σ_{V^non} weight_v · logVol_v(J_v) + Σ_{V^arc} weight_v · log r_v(J)` (`deg_eq_logVol_weight`).
 
 ## Not done
 
@@ -52,8 +55,9 @@ The real content of `deg_eq_logVol` is the Haar scaling law `logVol_v(x·O) = c_
   text's packet normalisation, i.e. by definition). The archimedean Haar computation is
   `ModFrob/HaarArc.lean` (WP-ARC2, `deg_eq_logVol_all`).
 * The log-volumes here are those of the local fields `K_v`, not WP-A3's packet log-volumes
-  `componentVol` of `Raw.volRun`; for `j = 0` the packet factor at `v` is `K_v`, but the
-  identification of the two Haar normalisations is not formalised.
+  `componentVol` of `Raw.volRun`. For the one-label packets (`j = 0`) the two are identified in
+  `LogShell/PacketHaar.lean` (WP-P39): `componentVol (E(S)) = logVol_v(S) / [K_v : ℚ_p]`. For
+  packets with several labels there is no such comparison.
 -/
 
 noncomputable section
