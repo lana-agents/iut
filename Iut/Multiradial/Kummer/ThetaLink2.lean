@@ -49,7 +49,7 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
 
 ## Results, and how they hold
 
-* `ContH1.map_map_comm`, `Env.cohomologous_repCocycle_map`, `Env.cohomologous_pullEtaT`
+* `ContH1.map_map_comm`, `Env.cohomologous_repCocycle_map_id`, `Env.cohomologous_pullEtaT`
   (**proved**, generic cohomology).
 * `CoordChange.thetaSys_compatible`: MR14's compatibility theorem (`thetaClassCompatible_tate`) for
   the theta system chosen in `exists_thetaSys` (a projection of that existential; the content is
@@ -91,8 +91,8 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
 * **(iii)(c)**: the data `n,◦R` of Cor. 2.3 (ii) are represented only by the theta data at `V^bad`
   (classes, monoids, environments). Their cyclotomic rigidity is the named debt `EtThCor219Cyc`,
   reduced by `etThCor219Cyc_thetaClassV`; it is not used here. Its functoriality under automorphisms
-  of `Π_v` is `exists_iso_envD` together with `MonoThetaEnv.Iso.isCyc_iff`, under `EtThCor219Cyc` and
-  `TempSlimPiX`. The evaluation maps of (ii)(b), the Gaussian monoids at the genuine class, and the
+  of `Π_v` is `exists_iso_envD` together with `MonoThetaEnv.Iso.isCyc_iff`, under `EtThCor219Cyc`
+  and `TempSlimPiX`. The evaluation maps of (ii)(b), the Gaussian monoids at the genuine class, and the
   compatibility with the étale-picture permutations (Cor. 2.3 (iv)) are not done.
 * **(iii)(d)** beyond WP-iii's `fmod_unit_insulated`: the `∞κ`-coric structures,
   `π₁^{κ-sol}(D^⊛)`, and the poly-isomorphisms of IUT II Cor. 4.7 (iii) are not constructed.
@@ -139,7 +139,7 @@ variable {P M N : Type*} [Group P] [TopologicalSpace P] [CommGroup M] [Topologic
 /-- **Representatives of a class and of its image under a coefficient map are cohomologous**:
 for `f : M → N` (equivariant), `f ∘ repCocycle x` and `repCocycle (f_* x)` differ by a
 coboundary (`Cohomologous`, for any `MulAut`-valued description `φ` of the action). -/
-theorem cohomologous_repCocycle_map (f : M →* N) (hf : Continuous f)
+theorem cohomologous_repCocycle_map_id (f : M →* N) (hf : Continuous f)
     (hcomp : ∀ (g : P) m, f (MonoidHom.id P g • m) = g • f m) (φ : P →* MulAut N)
     (hφ : ∀ g m, φ g m = g • m) (x : ContH1 P M) :
     Cohomologous φ (fun g => f (repCocycle x g))
@@ -272,7 +272,7 @@ theorem cohomologous_transP (P : Subgroup (TempPi (galoisData E ℓ M false) O V
     (h : m ∣ n) [NeZero m] [NeZero n] (x : ContH1 P (Mu n (Ω E))) :
     Cohomologous (Env.actDD (Env.augT (galoisData E ℓ M false) O V hV) (Env.psiMu m) P)
       (fun g => Mu.transition h (Env.repCocycle x g)) (Env.repCocycle (transP hV P h x)) :=
-  Env.cohomologous_repCocycle_map (Mu.transition h) continuous_of_discreteTopology
+  Env.cohomologous_repCocycle_map_id (Mu.transition h) continuous_of_discreteTopology
     (transP_comp hV P h) _
     (fun g ζ => Env.act_augT_psiMu (galoisData E ℓ M false) O V hV m (g : TempPi _ O V hV) ζ) x
 
