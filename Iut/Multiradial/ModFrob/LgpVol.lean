@@ -32,7 +32,8 @@ is the **ambient product** of Prop 3.7 (v) for the datum (c) of WP-MOD and the l
 * `LgpAmb D P = ∏_{j} F^{⊛ℝ}_mod(∘HT)_j` (`j ∈ Fin l^⋇`, WP-MOD's `FrobRlf D P j`), with the product
   category structure. In WP-MOD's model the realified Frobenioids of `F^⊛_mod` and `F^⊛_MOD` are the
   same category `RlfFrob (MD D P)` **by definition**, so the right-hand vertical arrow of
-  Prop 3.7 (v) is the identity here and the LGP and lgp ambient products coincide.
+  Prop 3.7 (v) is the same category, with the comparison functor naturally isomorphic to the
+  identity (`rlfCompat`), and the LGP and lgp ambient products coincide.
 * `lgpVol X = (1 / l^⋇) Σ_j deg(X_j)`: the procession-normalised global log-volume (average over the
   capsules `j` of the global degrees, Prop 3.9 (i), (iii)). **Definition.**
 * **`lgpVol_ofIdeals`** (proved; the content is Prop 3.9 (iii), i.e. WP-P39's

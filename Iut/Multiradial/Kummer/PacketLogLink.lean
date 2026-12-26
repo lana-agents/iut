@@ -54,7 +54,8 @@ packets `kumPacket` of WP-ii, and the log-link of an `F`-prime-strip `P` of WP-L
 
 **What these statements depend on.** The log-link enters only through its action on the deep units
 of one factor `K_v` (WP-L's `logLinkUnits` of the strip, read through the chosen Kummer
-identification). The statement holds for every `F`-prime-strip alike, so it does not distinguish the
+identification). The statement holds for every `F`-prime-strip alike (the independence of the strip
+holds by definition of `logLinkUnits`), so it does not distinguish the
 vertices of a column: all vertices of WP-Λ's lattice carry the same model local fields. The packet
 side is the coric packet at `Prc(n,∘D⊢_T)` read through `kumPacket`, which is the identity on each
 factor **by construction** (WP-ii).

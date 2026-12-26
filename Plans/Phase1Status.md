@@ -323,7 +323,7 @@ of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th 
   which ignores the strip **by definition**: it does not distinguish the vertices.
 - `ModFrob/LgpVol.lean`: `LgpAmb D P = ∏_j FrobRlf D P j` (ambient product of Prop 3.7 (v); definition),
   `lgpVol` (average over `j` of global degrees; definition), `RlfObj.deg_eq_of_iso`, `lgpVol_eq_of_iso`,
-  `lgpVol_ofIdeals` (content: Prop 3.9 (iii)), `lgpVol_ofIdeals_packet`. The first two facts are in `Thm311ii`.
+  `lgpVol_ofIdeals` (content: Prop 3.9 (iii)), `lgpVol_ofIdeals_packet`. The last two facts (`lgpVol_eq_of_iso`, `lgpVol_ofIdeals`) are in `Thm311ii`.
 
 Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
 (need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
