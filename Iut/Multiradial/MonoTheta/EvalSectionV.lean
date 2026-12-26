@@ -212,4 +212,96 @@ theorem thetaClassV_evalPoint (h : ThetaYddCompatV hv) (a : ℤ) (j : ℕ) (u : 
 
 end Eval
 
+/-! ### Tempered sections of rational points, moved to the base point `Vv` -/
+
+section Section
+
+variable (x : RatPoint (DGv D v)) (ht : Genuine.xG (Xv D v).E ∈ x.A)
+  (V' : ValuationSubring (OmV D v))
+  (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
+  (hV'A : V' ≤ x.A)
+
+/-- **The tempered section of a `K_v`-rational point of `X̲_v` at a base point `V' ≤ x.A`**
+(`Kummer.tempPointSection` at the Galois data of `X̲_v`; IUT I Ex. 4.4 (i)): the descent of
+`galA : D_{x.A} → Π^tp_{V'}` along `D_{x.A} ↠ G_{K_v}` (the inertia dies in `Π^tp`). `ht`: the
+coordinate `t` of `X̲_v` is integral at the place (the point is not at the pole of `t`). -/
+def evalSecAt : GKV D v →* TempPi (DGv D v) (canonicalValuationSubring (Kv D v)) V' hV' :=
+  tempPointSection (DGv D v) _ V' hV' x.A x.hk x.hkres x.hrat (DGv_HL D v) hV'A ht
+
+theorem continuous_evalSecAt : Continuous (evalSecAt x ht V' hV' hV'A) :=
+  continuous_tempPointSection (DGv D v) _ V' hV' x.A x.hk x.hkres x.hrat (DGv_HL D v) hV'A ht
+
+/-- **`evalSecAt` is a section of `augT`** at the base point `V'`. -/
+theorem augT_evalSecAt (σ : GKV D v) :
+    augT (DGv D v) (canonicalValuationSubring (Kv D v)) V' hV' (evalSecAt x ht V' hV' hV'A σ) = σ :=
+  augT_tempPointSection (DGv D v) _ V' hV' x.A x.hk x.hkres x.hrat (DGv_HL D v) hV'A ht σ
+
+variable (η : tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Vv D v)
+    (Vv_comap D v) ≅ tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A V' hV')
+
+/-- The element of `G_{K_v}` by which the change of base point `η` conjugates the augmentation
+(the image of `etaleTransport η`). -/
+def fibreIsoGal : GKV D v :=
+  piToGk (DGv D v) (etaleToPi (DGv D v) (etaleTransport (canonicalValuationSubring (Kv D v))
+    (DGv D v).R (DGv D v).A (Vv D v) (Vv_comap D v) V' hV' η))
+
+/-- **The evaluation section moved to the base point `Vv` of `Π_v`**: for an isomorphism `η` of
+the tempered fibre functors at `Vv` and `V'` (an input; existence: `nonempty_fibreIso_V`),
+`σ ↦ η⁻¹ ∘ s_x(g σ g⁻¹) ∘ η` with `s_x = evalSecAt` and `g = fibreIsoGal η`. A construction; that
+it is a continuous section of `augTemp` is proved below. -/
+def evalSecV : GKV D v →* TempPiv D v :=
+  (FibreIso.conjEquiv η).symm.toMulEquiv.toMonoidHom.comp
+    ((evalSecAt x ht V' hV' hV'A).comp (MulAut.conj (fibreIsoGal V' hV' η)).toMonoidHom)
+
+theorem continuous_evalSecV : Continuous (evalSecV x ht V' hV' hV'A η) :=
+  (FibreIso.conjEquiv η).symm.continuous.comp ((continuous_evalSecAt x ht V' hV' hV'A).comp
+    ((continuous_const.mul continuous_id).mul continuous_const))
+
+/-- **`evalSecV` is a section of `augTemp : Π_v → G_{K_v}`** (the conjugation by `η` on `Π^tp`
+is the conjugation by `fibreIsoGal η` on `G_{K_v}`, `temperedToEtale_conjEquiv`). -/
+theorem augTemp_evalSecV (σ : GKV D v) : augTemp D v (evalSecV x ht V' hV' hV'A η σ) = σ := by
+  set g := fibreIsoGal V' hV' η with hg
+  have h1 := augT_evalSecAt x ht V' hV' hV'A (g * σ * g⁻¹)
+  have h2 : FibreIso.conjEquiv η (evalSecV x ht V' hV' hV'A η σ) =
+      evalSecAt x ht V' hV' hV'A (g * σ * g⁻¹) :=
+    ContinuousMulEquiv.apply_symm_apply _ _
+  have h3 := temperedToEtale_conjEquiv (canonicalValuationSubring (Kv D v)) (DGv D v).R
+    (DGv D v).A (Vv D v) (Vv_comap D v) V' hV' η (evalSecV x ht V' hV' hV'A η σ)
+  rw [h2] at h3
+  change piToGk (DGv D v) (etaleToPi (DGv D v) (temperedToEtale _ _ _ V' hV'
+    (evalSecAt x ht V' hV' hV'A (g * σ * g⁻¹)))) = _ at h1
+  rw [h3, map_mul, map_mul, map_inv, map_mul, map_mul, map_inv] at h1
+  change piToGk (DGv D v) (etaleToPi (DGv D v) (temperedToEtale _ _ _ (Vv D v) (Vv_comap D v)
+    (evalSecV x ht V' hV' hV'A η σ))) = σ
+  exact mul_left_cancel (mul_right_cancel h1)
+
+/-- **The change of base point exists from the two debts** `PivCountable`, `PivGalSurj`
+(`PrimeStrip.exists_tempFibre_iso`; pass-through of both). -/
+theorem nonempty_fibreIso_V (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    Nonempty (tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Vv D v)
+      (Vv_comap D v) ≅
+        tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A V' hV') := by
+  haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
+  haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
+  haveI : Finite (DGv D v).A := inferInstanceAs (Finite (Genuine.galoisData _ _ _ false).A)
+  exact exists_tempFibre_iso (Vv D v) (Vv_comap D v) V' hV'
+    (AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal)
+    (Pi1.Orbifold.GaloisData.ringKrullDim_R _) (hctbl_of_pivCountable D v hc) hs
+
+end Section
+
+/-- **Continuous sections of `augTemp : Π_v → G_{K_v}` from rational points** (pass-through of
+`PivCountable`, `PivGalSurj` for the change of base point): for every `K_v`-rational point `x`
+of `X̲_v` at which the coordinate `t` is integral, `evalSecV` at some base point `V' ≤ x.A` and
+some fibre isomorphism is a continuous section. Not shown: that `x` lies over an evaluation
+point, or that the section takes values in `Π^tp_Ÿ̲`. -/
+theorem exists_evalSecV (hc : PivCountable D v) (hs : PivGalSurj D v) (x : RatPoint (DGv D v))
+    (ht : Genuine.xG (Xv D v).E ∈ x.A) :
+    ∃ s : GKV D v →* TempPiv D v, Continuous s ∧ ∀ σ, augTemp D v (s σ) = σ := by
+  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A)
+    (O := canonicalValuationSubring (Kv D v)) (hk := x.hk) (hkres := fun _ => rfl)
+  obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
+  exact ⟨evalSecV x ht V' hV' hV'A η, continuous_evalSecV x ht V' hV' hV'A η,
+    augTemp_evalSecV x ht V' hV' hV'A η⟩
+
 end Iut.Multiradial.MonoTheta
