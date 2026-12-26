@@ -524,7 +524,7 @@ theorem ismAuts_map :
         (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
       ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
   Eq.trans (Eq.trans (ismAuts_map_left f β e s v y) (ismAuts_map_mid f β e s v y))
-    (ismAuts_map_right β e s v y)
+    (ismAuts_map_right f β e s v y)
 
 end Map
 
