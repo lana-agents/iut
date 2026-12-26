@@ -27,10 +27,12 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
 
 **`thm311` is not IUT III, Theorem 3.11.** It is much weaker. The main gaps:
 
-* (i): the raw output lacks the splitting monoids `Ψ^⊥_LGP` (the datum (b) is WP-B2b's
-  semi-simplified Gaussian monoid with formal values `j² log p_v`), the action of `Ism` on the
-  packets (the (Ind2)-group acts trivially on all components except the log-shells), and the
-  log-volumes of the archimedean packets (WP-ARC's regions are there). The
+* (i): the raw output lacks the vertically coric splitting monoids `Ψ^⊥_LGP` (the datum (b) is
+  WP-B2b's semi-simplified Gaussian monoid with formal values `j² log p_v`; WP-RAW3's (b') only
+  records the positions of the field-side `Ψ⊥` of `D` at `V^bad` in the packets) and the action of
+  the `ℤ/2`-copies on the archimedean packets. Since WP-RAW3 the copies of `Ism` act on the
+  non-archimedean packets and fix `I(P_j)_p` and the log-volumes (`raw_ind2_fixed`); the
+  (Ind2)-action on (b), (c) and the archimedean components is the identity. The
   functoriality part is formal given `run`, as in the paper. The last clause is stated for the
   `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
   horizontal arrows, whose archimedean portion is full **by construction**.
@@ -395,8 +397,8 @@ objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp
 published inputs, two of them with a **(verify)** mark on the exact form; see `Phase1Hyp`).
 
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
-deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP`, without the
-action of `Ism` on the packets, and at `V^arc` its last clause uses only the horizontal arrows
+deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP` (only the
+field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at `V^arc` its last clause uses only the horizontal arrows
 (full by construction); (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a) and the `F_mod`-insulation
