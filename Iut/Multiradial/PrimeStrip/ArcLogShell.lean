@@ -55,7 +55,7 @@ Proposition 5.8 (v). At `v ∈ V^arc` the constituent of a `D⊢`-prime-strip is
 * Only the `ℤ/2` coming from automorphisms of `D⊢_v` is an action here. The full archimedean
   poly-isomorphism of `Iut.LogLink.ArchPolyIso` (independent signs on the radial and angular
   lines) also contains the radial sign, which is not induced by an automorphism of `TM^⊢`.
-* Deviation H5 of `Arc.lean` (the `D_v` at `V^arc` is a fixed torus) does not enter: only the
+* Caveat H5 of `Arc.lean` (the model of the archimedean `D_v`) does not enter: only the
   `TM^⊢`-constituent `D⊢_v` is used.
 * Log-volumes and tensor packets are WP-A3.
 -/
