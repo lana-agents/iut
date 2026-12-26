@@ -484,9 +484,8 @@ theorem ind2_smul_def (β : Ind2At P) (s : TensorPacket P j p) : β • s = ismP
 
 theorem ismAuts_mem_iff (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (β : Ind2At P) (t : Fin (j + 1)) (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
-    ismAuts e β t v y ∈ factorShells D p v ↔ y ∈ factorShells D p v :=
-  (Iff.of_eq (congrArg (· ∈ factorShells D p v) (ismAuts_apply e β t v y))).trans
-    (factorIsm_mem_iff v _ y)
+    ismAuts e β t v y ∈ factorLogShell p (placeOf v.1) ↔ y ∈ factorLogShell p (placeOf v.1) :=
+  factorIsm_mem_iff v (readIsm (e t v) (ind2Copy β j t v.1)) y
 
 /-- **The factor automorphisms of the transported element, read through the transported
 identifications, are the relabelled ones** (`ind2Copy_map`, `readIsm_ismOnMap`). -/
@@ -495,16 +494,14 @@ theorem ismAuts_map {Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
     ismAuts (fun s v => (isoAtClass f j p s v).out.symm.trans
         (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
-      ismAuts e β ((Procession.Hom.perm f j).symm s) v y := by
-  have h1 := ismAuts_apply (fun s v => (isoAtClass f j p s v).out.symm.trans
-    (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y
-  have h2 := ind2Copy_map f β j s v
-  have h3 := factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
-    (e ((Procession.Hom.perm f j).symm s) v)
-    (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y
-  have h4 := ismAuts_apply e β ((Procession.Hom.perm f j).symm s) v y
-  rw [h1, h4, h2]
-  exact h3
+      ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
+  (ismAuts_apply _ (Ind2At.map f β) s v y).trans
+    ((factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
+      (e ((Procession.Hom.perm f j).symm s) v)
+      (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1) :
+      IsmAgree (readIsm ((isoAtClass f j p s v).out.symm.trans
+        (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) _) y).trans
+      (ismAuts_apply e β _ v y).symm)
 
 /-- **The transport of the packets is (Ind2)-equivariant**: for an isomorphism `f : P ⟶ Q` of
 processions, `f_*(β · s) = (Ind2At.map f β) · f_*(s)`. The copy at `P_{j,π⁻¹ s,v}` is
@@ -541,10 +538,8 @@ theorem smul_packetIntegral_subset (β : Ind2At P) :
     β • packetIntegral P j p ⊆ packetIntegral P j p := by
   rintro _ ⟨s, hs, rfl⟩
   obtain ⟨e, x, rfl⟩ := Packet.mk_surjective s
-  change ismPacket β (Packet.mk e x) ∈ packetIntegral P j p
-  rw [ismPacket_mk, mk_mem_packetIntegral_iff]
-  rw [mk_mem_packetIntegral_iff] at hs
-  exact modelAut_mem_modelLattice _ (fun t v y hy => (ismAuts_mem_iff e β t v y).2 hy) hs
+  exact (mk_mem_packetIntegral_iff P j p e _).2 (modelAut_mem_modelLattice (ismAuts e β)
+    (fun t v y hy => (ismAuts_mem_iff e β t v y).2 hy) ((mk_mem_packetIntegral_iff P j p e x).1 hs))
 
 theorem smul_packetIntegral (β : Ind2At P) : β • packetIntegral P j p = packetIntegral P j p := by
   refine (smul_packetIntegral_subset β).antisymm fun s hs => ?_
