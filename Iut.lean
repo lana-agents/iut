@@ -503,6 +503,7 @@ import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
+import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
