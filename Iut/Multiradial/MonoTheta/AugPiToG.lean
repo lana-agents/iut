@@ -43,8 +43,8 @@ No hypothesis is used (in particular not WP-B0c's flagged compatibility `ι(Π^t
 reduce the `Sigma` projections of the presentation, or find `piToG D v g` by `rw`, which
 unifies it against `galK (augV g)`) used more than 11 GB of memory. The proofs therefore go
 through small definitional lemmas stated for abstract groups (`trans_toMonoidHom_apply`,
-`comp_trans_apply`, `piTempToGX_apply`, `augT_apply`) chained by `Eq.trans`; the file now
-elaborates in under 1 GB.
+`comp_trans_toMonoidHom_apply`, `piTempToGX_apply`, `augT_apply`) chained by `Eq.trans`; the
+file now elaborates in under 1 GB.
 -/
 
 noncomputable section
@@ -84,11 +84,6 @@ equivalences of abstract topological groups (by definition). -/
 lemma trans_toMonoidHom_apply {A B C : Type*} [Group A] [Group B] [Group C] [TopologicalSpace A]
     [TopologicalSpace B] [TopologicalSpace C] (e₁ : A ≃ₜ* B) (e₂ : B ≃ₜ* C) (a : A) :
     (e₁.trans e₂).toMulEquiv.toMonoidHom a = e₂ (e₁ a) :=
-  rfl
-
-/-- `e.toMulEquiv.toMonoidHom a = e a` (by definition). -/
-lemma toMonoidHom_apply {A B : Type*} [Group A] [Group B] [TopologicalSpace A]
-    [TopologicalSpace B] (e : A ≃ₜ* B) (a : A) : e.toMulEquiv.toMonoidHom a = e a :=
   rfl
 
 /-! ### `piConstX ∘ tempToEtale` is the augmentation of the Galois presentation -/
@@ -164,7 +159,7 @@ lemma piTempToGX_apply (X : Orbicurve k) (p : ℕ) [Fact p.Prime] [Algebra ℚ_[
   rfl
 
 /-- `f ∘ (e₁ ≫ e₂)` on an element, for abstract topological groups (by definition). -/
-lemma comp_trans_apply {A B C T : Type*} [Group A] [Group B] [Group C] [Group T]
+lemma comp_trans_toMonoidHom_apply {A B C T : Type*} [Group A] [Group B] [Group C] [Group T]
     [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] (f : C →* T) (e₁ : A ≃ₜ* B)
     (e₂ : B ≃ₜ* C) (a : A) : (f.comp (e₁.trans e₂).toMulEquiv.toMonoidHom) a = f (e₂ (e₁ a)) :=
   rfl
@@ -219,7 +214,7 @@ theorem galK_augV (g : (Piv D v).carrier) :
   refine congrArg (galK (Xv D v) (pv D v)) ?_
   refine Eq.trans ?_ (Orbicurve.piConstX_tempToEtale (Xv D v) (Xv_pm D v) _).symm
   refine Eq.trans ?_ (augT_apply _ _ _ _ _)
-  exact comp_trans_apply _ _ _ g
+  exact comp_trans_toMonoidHom_apply _ _ _ g
 
 end Bad
 
