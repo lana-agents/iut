@@ -87,7 +87,7 @@ set_option maxHeartbeats 1000000 in
 /-- **The theta class mod `N` of `X̲_v` at an arbitrary base point `V'`** over `O_v`, on
 `ι⁻¹(Π^tp_Ÿ)` (`CoordChange.thetaClassFull` at the data of `D`). Hypothesis-free. A
 construction; no property is asserted here. -/
-def thetaClassAtV (V' : ValuationSubring (OmV D v))
+noncomputable def thetaClassAtV (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
     (N : ℕ) [NeZero N] :
     ContH1 (piYddPre (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
@@ -239,12 +239,12 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
 
 /-- The element of `G_k` by which the change of base point `η` conjugates the augmentation
 (the image of `etaleTransport η`). -/
-def fibreIsoGal : Gk k Ω :=
+noncomputable def fibreIsoGal : Gk k Ω :=
   piToGk DG (etaleToPi DG (etaleTransport O DG.R DG.A V hV V' hV' η))
 
 /-- **A homomorphism `G_k → Π^tp_{V'}` moved to the base point `V`** along `η`:
 `σ ↦ η⁻¹ ∘ s(g σ g⁻¹) ∘ η`, `g = fibreIsoGal η`. -/
-def moveSection (s : Gk k Ω →* TempPi DG O V' hV') : Gk k Ω →* TempPi DG O V hV :=
+noncomputable def moveSection (s : Gk k Ω →* TempPi DG O V' hV') : Gk k Ω →* TempPi DG O V hV :=
   (FibreIso.conjEquiv η).symm.toMulEquiv.toMonoidHom.comp
     (s.comp (MulAut.conj (fibreIsoGal DG O V hV V' hV' η)).toMonoidHom)
 
@@ -308,7 +308,7 @@ variable (x : RatPoint (DGv D v)) (ht : Genuine.xG (Xv D v).E ∈ x.A)
 (`Kummer.tempPointSection` at the Galois data of `X̲_v`; IUT I Ex. 4.4 (i)): the descent of
 `galA : D_{x.A} → Π^tp_{V'}` along `D_{x.A} ↠ G_{K_v}` (the inertia dies in `Π^tp`). `ht`: the
 coordinate `t` of `X̲_v` is integral at the place (the point is not at the pole of `t`). -/
-def evalSecAt : GKV D v →* TempPi (DGv D v) (canonicalValuationSubring (Kv D v)) V' hV' :=
+noncomputable def evalSecAt : GKV D v →* TempPi (DGv D v) (canonicalValuationSubring (Kv D v)) V' hV' :=
   tempPointSection (DGv D v) _ V' hV' x.A x.hk x.hkres x.hrat (DGv_HL D v) hV'A ht
 
 theorem continuous_evalSecAt : Continuous (evalSecAt x ht V' hV' hV'A) :=
@@ -326,7 +326,7 @@ variable (η : tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D
 the tempered fibre functors at `Vv` and `V'` (an input; existence: `nonempty_fibreIso_V`),
 `σ ↦ η⁻¹ ∘ s_x(g σ g⁻¹) ∘ η` with `s_x = evalSecAt` and `g = fibreIsoGal η` (`moveSection`). A
 construction; that it is a continuous section of `augTemp` is proved below. -/
-def evalSecV : GKV D v →* TempPiv D v :=
+noncomputable def evalSecV : GKV D v →* TempPiv D v :=
   moveSection (DGv D v) _ (Vv D v) (Vv_comap D v) V' hV' η (evalSecAt x ht V' hV' hV'A)
 
 theorem continuous_evalSecV : Continuous (evalSecV x ht V' hV' hV'A η) :=
