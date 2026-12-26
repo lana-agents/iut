@@ -23,9 +23,9 @@ one-label packets `K_v = ⊗_{t ∈ Fin 1} K_v`:
   `deg J = Σ_{v ∈ V^non} weight_v · [K_v : ℚ_{p_v}] · componentVol_v(E_v(J_v))
           + Σ_{v ∈ V^arc} weight_v · log r_v(J)`,
 
-where `E_v : K_v ≅ ⊗_{t ∈ Fin 1} K_v` is `kvPacketEquiv` (WP-A3's factor identification;
-`ℚ_p`-algebra isomorphism) and `weight_v = log N(w) / (e(v|w) · log N(v))` is the weight of the degree
-(`ModFrob/Data.lean`). It is `deg_eq_logVol_weight` combined with
+where `E_v : K_v ≅ ⊗_{t ∈ Fin 1} K_v` is `kvPacketEquiv` (WP-A3's factor identification; a
+`ℚ_p`-algebra isomorphism) and `weight_v = log N(w) / (e(v|w) · log N(v))` is the weight of the
+degree (`ModFrob/Data.lean`). It is `deg_eq_logVol_weight` combined with
 `componentVol (E S) = logVol_v(S) / [K_v : ℚ_p]` (`LogShell.componentVol_image_algEquiv`).
 
 **What this depends on.** Only the datum (c) (`MD D P`), the weights and the concrete packets at the
