@@ -291,11 +291,12 @@ theorem exists_one_lt_valuation :
 
 /-- **IUT I, Rem. 3.1.7 (ii), for `L = (F_mod)_v` of the genuine initial Θ-data: "every element of
 `L` appears as a value of some κ-coric rational function on `C_L` at some `L`-valued point of
-`C_L` that is not critical"** (`\bar{L} = AlgebraicClosure (F_mod)_v`, `g = gModV D v`). For
-every `c ∈ (F_mod)_v` there are `f₀ ∈ F_mod(x)` and `b ∈ (F_mod)_v`, not a root of `g`, such that
-the image of `f₀` lies in `M^κ_v = MKappaV D v`, is regular at `b` and takes the value `c` there;
-`f₀` is even defined over `F_mod` (the paper asks for `L_C = (F_mod)_v(x)`). Proved, no named hypothesis
-(`exists_value_eq_local`, Hensel's lemma for `(F_mod)_v` from Mathlib). -/
+`C_L` that is not critical"** (`\bar{L} = AlgebraicClosure (F_mod)_v`, `g = gModV D v`).
+For every `c ∈ (F_mod)_v` there are `f₀ ∈ F_mod(x)` and `b ∈ (F_mod)_v`, not a root of `g`,
+such that the image of `f₀` lies in `M^κ_v = MKappaV D v`, is regular at `b` and takes the
+value `c` there. `f₀` is even defined over `F_mod` (the paper asks for `L_C = (F_mod)_v(x)`).
+Proved, no named hypothesis (`exists_value_eq_local`; Hensel's lemma for `(F_mod)_v` from
+Mathlib). -/
 theorem exists_value_eq_FmodV (c : FmodV D v) :
     ∃ f₀ : RatFunc (Fmod D), ∃ b : FmodV D v, mapL (ιV D v) f₀ ∈ MKappaV D v ∧
       ¬ (gModV D v).IsRoot (algebraMap (FmodV D v) (FmodVbar D v) b) ∧
