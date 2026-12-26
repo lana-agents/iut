@@ -21,8 +21,10 @@ degrees of `F^⊛_mod`, `deg_eq_logVol`): for every `F`-prime-strip `P` and ever
 deep units `{‖x − 1‖ ≤ ‖2p‖}`, the log-link of `P` maps `A` to `ι(log A)` and
 `logVol (log A) = logVol A`. It is a **corollary (restatement in this normalisation)** of WP-L's
 `LogLink.logLink_prop12_iii_borel` (IUT III, Prop 1.2 (iii)); it holds for every `F`-prime-strip
-alike, so it does not distinguish the vertices of a column. **Not done:** the tensor-packet
-version (the log-link does not act on a tensor product of factors).
+alike, so it does not distinguish the vertices of a column. The version for the packet log-volumes
+of the one-label packets (`j = 0`) is `Kummer.packetVol_logLink` (`Kummer/PacketLogLink.lean`,
+WP-P39). **Not done:** packets with several labels (the log-link does not act on a tensor product
+of factors).
 -/
 
 noncomputable section

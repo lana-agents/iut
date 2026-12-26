@@ -33,8 +33,9 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
   horizontal arrows, whose archimedean portion is full **by construction**.
 * (ii): only pieces are stated. The splitting monoids of (b) and the Frobenioids of (c) are not
-  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv) for packets and the non-compatibility
-  of `M_mod` are not stated. The Frobenius-like sides are the model's (the same for every vertex,
+  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv) is stated only for the one-label packets
+  (WP-P39, `thm311_ii_a_packetLogLink`, which holds for every strip alike); the non-compatibility of
+  `M_mod` is not stated. The Frobenius-like sides are the model's (the same for every vertex,
   **by construction**).
 * (iii): only (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips, the non-fullness of
   Thm. 1.5 (iii), and the `F_mod`-insulation used in (d). (b), (c) and the rest of (d) need
@@ -199,6 +200,13 @@ Conjuncts (with how each holds):
   `kumPacket` is the identity on each factor `K_v` **by construction**.
 * (a) log-volumes, Prop. 3.9 (ii) for the Kummer isomorphism of packets (`thm311_ii_a_vol`;
   proved, from WP-A3's `packetVol_eq`).
+* (a) log-volumes as `m` varies, Prop. 3.9 (iv)(b), **one-label packets only** (capsule `j` with
+  `(j : ℕ) = 0`; WP-P39, `Kummer.thm311_ii_a_packetLogLink`; proved): the log-link of the strip
+  with label `t` of `ht D (n, m)` maps a Borel set `A` of deep units of `K_v` to `ι(log A)`, and the
+  packet log-volumes of the Kummer images of regions with summand projections `E(log A)` and `E(A)`
+  agree. From WP-L's Prop. 1.2 (iii) (`logLink_prop12_iii_borel`) and the comparison
+  `componentVol = logVol_v / [K_v : ℚ_p]` (`LogShell/PacketHaar.lean`). It holds for every
+  `F`-prime-strip alike, so it does not distinguish the vertices of the column.
 * (b) only the unit portions: `G_v`-equivariance of `kumSplit` (`thm311_ii_b_equivariant`;
   proved; `kumSplit` does not depend on the vertex, **by construction**), and the log-links kill
   exactly the torsion units (`thm311_ii_b_log`; proved). The splitting monoids `Ψ^⊥` are not
