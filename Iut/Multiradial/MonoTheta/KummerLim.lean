@@ -43,8 +43,9 @@ IUT II, Prop. 3.1 (i), (ii) (`references/iut2.txt`, l.5127–5215): the theta mo
 For a system `S N` of finite-level theta monoids, `lim_N S_N` is a group (every class has order
 dividing `N`), so `kumHom_mem_unitsOf` there says no more than `kumHom_mem_infPsi`. The genuine
 `∞Ψ_env = M^×_TM · ∞θ^ℕ` and the statement that the unit Kummer classes exhaust its units are in
-`Kummer/ThetaLink3.lean` (`infPsiUnits_eq`). Injectivity of `kumHom` (`∩_N (k^×)^N = 1` for `k` a
-`p`-adic field) is not proved here.
+`Kummer/ThetaLink3.lean`; the latter (`infPsiUnits_eq`) is conditional on the explicit hypothesis
+`ThetaGeomNontriv`. Injectivity of `kumHom` (`∩_N (k^×)^N = 1` for `k` a `p`-adic field) is not
+proved here.
 -/
 
 noncomputable section
