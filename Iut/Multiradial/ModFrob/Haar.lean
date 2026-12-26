@@ -42,7 +42,9 @@ maximal ideal): **`deg_eq_logVol`**: for every object `J` of `F^⊛_mod` of the 
 So the global degree of `J` (which agrees with that of its image in `F^⊛_MOD`, `thm311_i_c_degree`,
 and is invariant under multiplication by `M^⊛_MOD`, by the product formula `productFormula_MD`) is
 computed at `V^non` by the Haar log-volumes of the local fractional ideals `J_v ⊆ K_v`, with the
-explicit positive normalising constants `weight_v / c_v` (the "suitable normalization" of the text).
+positive scalars `weight_v / c_v`, chosen place by place so that the identity holds. This is not
+the single global normalisation of the text ("a suitable normalization"), and `c_v` is not computed.
+The real content of `deg_eq_logVol` is the Haar scaling law `logVol_v(x·O) = c_v · log ‖x‖`.
 
 ## Not done
 
@@ -269,8 +271,8 @@ theorem logVol_J (P : Input D) (J : IdFrob (MD D P)) (w : FinitePlace (Fmod D)) 
 
 /-- **IUT III, Proposition 3.9 (iii), the global degree by log-volumes, at `V^non`**: for an object
 `J` of `F^⊛_mod` of the datum (c), `deg J` is the sum over `v ∈ V^non` of the Haar log-volumes of
-the local fractional ideals `J_v ⊆ K_v`, with the positive normalising constants `weight_v / c_v`,
-plus the archimedean terms `weight_v · log r_v(J)`. -/
+the local fractional ideals `J_v ⊆ K_v`, with the positive scalars `weight_v / c_v` (chosen place
+by place; `c_v` is not computed), plus the archimedean terms `weight_v · log r_v(J)`. -/
 theorem deg_eq_logVol (P : Input D) (J : IdFrob (MD D P)) :
     IdObj.deg (weight D) J =
       (J.logRad.support.preimage Sum.inl Sum.inl_injective.injOn).sum

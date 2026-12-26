@@ -31,14 +31,16 @@ Remark 3.10.1]."
   datum (c), as a subgroup of `∏_v K_v^×`): an element all of whose local components lie in
   `O_{K_v}`, `v ∈ V`, is a root of unity, and conversely (from `LogLink.nonInterference_sect`,
   Kronecker).
-* **`thm311_ii_c_MOD_trivial`** (the Frobenioid form of the compatibility clause above): such an
+* **`thm311_ii_c_MOD_trivial`** (roots of unity act trivially; this is not the `m`-compatibility
+  of the "MOD" Kummer isomorphisms, which holds by construction since `kumFMOD` does not depend on
+  `m`): such an
   element `ζ` has `β_v(ζ) = 0` for all `v`, so it fixes the trivialisations of every object of
   `F^⊛_MOD` (`τ(ζ·t) = τ(t)`) and every local fractional ideal of every object of `F^⊛_mod`
   (`ζ·J_v = J_v`); `rootAut T ζ` is the induced automorphism of Frobenius degree `1` of an object
   `T` of `F^⊛_MOD`, which fixes the global degree. Together with WP-ii's
-  `thm311_ii_c_logKummer` (the log-links send the unit components of such elements to `0`), this is
-  the precise content of "only roots of unity are related via the log-links, [...] i.e., to no
-  indeterminacy" for `F^⊛_MOD`.
+  `thm311_ii_c_logKummer` (the log-links send the unit components of such elements to `0`), this
+  supports "only roots of unity are related via the log-links, [...] i.e., to no indeterminacy"
+  for `F^⊛_MOD`. The `m`-compatibility of the "MOD" Kummer isomorphisms itself is by construction.
 
 ## By construction (not proofs of the paper)
 
@@ -59,7 +61,10 @@ the local monoids `Ψ_log(^{A,α}F_v) ⊆ 𝔩𝔬𝔤(^{A,α}F_v)` in an essent
 are subject to a somewhat more complicated 'log-Kummer correspondence' [...] that revolves around
 'upper semi-compatibility', i.e., in a word, one-sided inclusions, as opposed to precise
 equalities. [...] In particular, one cannot construct log-link-compatible isomorphisms of
-Frobenioids for `(†F^⊛_mod)_α` as in the first display of Proposition 3.10, (iii)." This is a
+Frobenioids for `(†F^⊛_mod)_α` as in the first display of Proposition 3.10, (iii)." (Here
+`FrobMod` is the Ex 3.6 (ii) category on the completions `K_v`, not the one built from
+`Ψ_log(^{A,α}F_v)` of Prop 3.7 (ii) (see `FrobMod` in `Data.lean`); this deviation is why the
+"mod" non-compatibility has no content on these objects.) This is a
 statement that a certain kind of construction does not exist. It is **not formalised**: in this
 library the Frobenius-like local monoids of all vertices of the lattice are the same (WP-L, WP-K:
 the Kummer isomorphisms are the identity on each factor `K_v`), so the transport of an object of
@@ -135,8 +140,9 @@ def rootAut {P : Input D} (T : TorFrob (MD D P)) {u : MD D P} (h : IsOfFinOrder 
   hom_inv_id := TorFrob.hom_ext rfl (funext fun t => inv_smul_smul u t)
   inv_hom_id := TorFrob.hom_ext rfl (funext fun t => smul_inv_smul u t)
 
-/-- **Theorem 3.11 (ii)(c), the compatibility clause for "MOD", at the level of the Frobenioids of
-the datum (c)**: an element `ζ` of `M^⊛_MOD` whose components are integral at all `v ∈ V` (the only
+/-- **Theorem 3.11 (ii)(c), roots of unity act trivially on the Frobenioids of the datum (c)**
+(this is not the `m`-compatibility of the "MOD" Kummer isomorphisms, which holds by construction):
+an element `ζ` of `M^⊛_MOD` whose components are integral at all `v ∈ V` (the only
 elements related to one another via the log-links, Prop 3.10 (ii)) is a root of unity, fixes the
 trivialisations of every object of `F^⊛_MOD`, and fixes every local fractional ideal of every
 object of `F^⊛_mod` (`ζ·J_v ⊆ J_v` and `ζ⁻¹·J_v ⊆ J_v`, i.e. `(1, ζ)` is an automorphism). -/

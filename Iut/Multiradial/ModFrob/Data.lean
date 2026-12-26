@@ -31,6 +31,9 @@ tautological `∘D^⊚`, i.e. `M^⊛_MOD(∘D^⊚)`).
   `F_mod^×`, unconditional). **Inputs:** `MD D P` depends on `P` only through the datum
   `Raw.modRun D P`, which does not depend on `P` (`Raw.modF_map_run`, by construction), so
   `MD D P = MD D Q` holds by `rfl` (`MD_eq`).
+* **Deviation from Prop 3.7 (ii)** (concerns `FrobMod`): the paper builds `(†F^⊛_mod)_α` from
+  `Ψ_log(^{A,α}F_v)`, with `J_v ⊆ I^ℚ(^{A,α}F_v)`. Here `FrobMod` is instead the Ex 3.6 (ii)
+  category on the completions `K_v` (with `O_{K_v}`); it carries no log-Kummer structure.
 * **`FrobMOD D P j := TorFrob (MD D P)`** and **`FrobMod D P j := IdFrob (MD D P)`** for every
   label `j` (the copies labelled by `j ∈ F^⋇_l` are, by definition, the same category; labels
   only), and **`thm311_i_c D P j : FrobMod D P j ≌ FrobMOD D P j`**, IUT III, Example 3.6 (iii) /
@@ -243,7 +246,9 @@ abbrev FrobMOD (P : Input D) (_j : Fin (lstar D)) : Type 1 := TorFrob (MD D P)
 variable (D) in
 /-- **`F^⊛_mod(∘HT)_j`** (IUT III, Ex 3.6 (ii), Prop 3.7 (ii)) for the label `j`: the local
 fractional ideal Frobenioid of `M^⊛_MOD` and the local fields `K_v`, `v ∈ V`. The copies for
-different `j` are, by definition, the same category. -/
+different `j` are, by definition, the same category. **Deviation from Prop 3.7 (ii):** in the paper
+`(†F^⊛_mod)_α` is built from `Ψ_log(^{A,α}F_v)`, with `J_v ⊆ I^ℚ(^{A,α}F_v)`; here we use the
+Ex 3.6 (ii) category on the completions `K_v` (with `O_{K_v}`), the same for every label. -/
 @[nolint unusedArguments]
 abbrev FrobMod (P : Input D) (_j : Fin (lstar D)) : Type := IdFrob (MD D P)
 

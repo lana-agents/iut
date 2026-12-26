@@ -40,7 +40,11 @@ field `F_mod` *together with its local fields* `K_v`, `v ∈ V`:
 By IUT III, Proposition 3.7 (i), (ii), these constructions are applied to "the [number] field given
 by the image `(†M^⊛_MOD)_α`" of `F_mod` in the product of the local fields. This file does the
 constructions **for an arbitrary subgroup `M` of `∏_{i ∈ ι} K_i^×`** (`ι` any index set, `K_i` any
-normed fields), whose elements have norm `1` at almost all `i` (`almostUnits`):
+normed fields), whose elements have norm `1` at almost all `i` (`almostUnits`).
+
+**Deviation from Prop 3.7 (ii):** the paper builds `(†F^⊛_mod)_α` from `Ψ_log(^{A,α}F_v)`, with
+`J_v ⊆ I^ℚ(^{A,α}F_v)`. Here `IdFrob` is the Ex 3.6 (ii) category on the completions `K_v`, with
+`O_{K_v}`, and is used in its place.
 
 * `nlog u = −log ‖u‖`, so `β_i : M → K_i^×/O^×_{K_i}` is `m ↦ nlog (m_i)` (the units of norm `1`
   are `O^×_{K_i}`; we identify `K_i^×/O^×_{K_i}` with the value group `valGrp K i = −log ‖K_i^×‖`);
