@@ -7,6 +7,7 @@ import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.ThetaLink
+import Iut.Multiradial.ModFrob.LgpVol
 
 /-!
 # IUT III, Theorem 3.11 as currently formalised, under the Phase I hypotheses (MR30 WP-30)
@@ -219,6 +220,14 @@ Conjuncts (with how each holds):
   in each coordinate and the product form `μ_T(Φ(∏ A_i)) = κ_Φ ∏ μ_v(A_i)` of the packet's Haar
   measure (`LogShell/PacketProduct.lean`). Only product regions are covered (not `R^ss`); it holds
   for every `F`-prime-strip alike, so it does not distinguish the vertices of the column.
+* (a) log-volumes, Prop. 3.9 (iv)(a), only on the **ambient realified product**
+  `∏_j F^{⊛ℝ}_mod,j` of Prop. 3.7 (v) (WP-P39b, `ModFrob/LgpVol.lean`; `C^⊩_LGP`, `C^⊩_lgp`
+  themselves are not constructed): the procession-normalised log-volume `lgpVol` (a
+  **definition**: average over `j` of the global degrees) is invariant under isomorphisms (proved,
+  from the product formula), and on objects built from local fractional ideals it is the average
+  of `Σ_{V^non} weight_v · logVol_v + Σ_{V^arc} weight_v · log r_v` (proved; content:
+  Prop. 3.9 (iii), `deg_eq_logVol_weight`). The datum (c) does not depend on the input or the
+  vertex (**by construction**), so the log-link plays no role and nothing distinguishes vertices.
 * (b) only the unit portions: `G_v`-equivariance of `kumSplit` (`thm311_ii_b_equivariant`;
   proved; `kumSplit` does not depend on the vertex, **by construction**), and the log-links kill
   exactly the torsion units (`thm311_ii_b_log`; proved). The splitting monoids `Ψ^⊥` are not
@@ -277,6 +286,17 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
               LogLink.iotaV (c α).1 (padicLog x)) ∧
           packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
             packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
+      (∀ (P : Input D) (X Y : ModFrob.LgpAmb D P), (X ≅ Y) →
+        ModFrob.lgpVol X = ModFrob.lgpVol Y) ∧
+      (∀ (P : Input D) [∀ w : FinitePlace (Fmod D), MeasurableSpace (Kfin D w)]
+        [∀ w : FinitePlace (Fmod D), BorelSpace (Kfin D w)]
+        (J : Fin (lstar D) → ModFrob.IdFrob (ModFrob.MD D P)),
+        ModFrob.lgpVol (ModFrob.ofIdeals J) =
+          (∑ j, ((((J j).logRad.support.preimage Sum.inl Sum.inl_injective.injOn).sum
+              fun w => ModFrob.weight D (.inl w) * ModFrob.logVol (Kfin D w) ((J j).J (.inl w))) +
+            ∑ w : InfinitePlace (Fmod D), ModFrob.weight D (.inr w) *
+              Real.log ((J j).rad (.inr w)))) /
+            lstar D) ∧
       (∀ (m : ℤ) (v : Vnon D) (σ : Gv D v) (x : Kummer.FrobSSMu v),
         kumSplit D (n, m) v (σ • x.1, x.2) =
           (oxMuMap (conjCont σ) (kumSplit D (n, m) v x).1, (kumSplit D (n, m) v x).2)) ∧
@@ -355,6 +375,8 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
       Kummer.thm311_ii_a_packetLogLink D n m t hj c hA hAS S S' hS hS',
     fun m t _ _ c α _ _ _ _ Φ _ hA hAS S S' hS hS' =>
       Kummer.thm311_ii_a_packetLogLinkMulti D n m t c α Φ hA hAS S S' hS hS',
+    fun _ _ _ e => ModFrob.lgpVol_eq_of_iso e,
+    fun P _ _ J => ModFrob.lgpVol_ofIdeals P J,
     fun m v σ x => thm311_ii_b_equivariant (n, m) v σ x,
     fun m t v u => thm311_ii_b_log D (n, m) t v u,
     fun m => thm311_ii_c_MOD h.hEl h.belyiCuspSpec h.hDGC h.hj (n, m) (coricProc D n),
