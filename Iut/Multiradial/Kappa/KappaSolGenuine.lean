@@ -7,7 +7,11 @@ import Iut.Multiradial.Kappa.KappaSol
 import Iut.Multiradial.Kappa.KSolAut
 
 /-!
-# `π₁^{κ-sol}` of the genuine initial Θ-data (IUT I, Rem. 3.1.7 (iii), (iv)) (WP-KAPPA2)
+# `π₁^{rat/κ-sol}` and `π₁^{κ-sol}` of the genuine initial Θ-data (IUT I, Rem. 3.1.7) (WP-KAPPA2)
+
+Terminology (IUT I, Ex. 5.1 (v)): `Gal(\bar{L}_C/L_C(κ-sol))` (`PiKSol`, `piKSolMod`) is
+`π₁^{rat/κ-sol}`; `π₁^{κ-sol}` is the quotient `Gal(L_C(κ-sol)/L_C) ≅ Gal(\bar{L}_C/L_C)/PiKSol`;
+`outMap` is the κ-sol-outer representation `π₁^{κ-sol} → Out^{κ-sol}(π₁^{rat/κ-sol})`.
 
 The generic constructions of `Kappa/KappaSol.lean` and `Kappa/KSolAut.lean` at the genuine
 initial Θ-data `D`: `L = F_mod`, `\bar{L} = F̄` (`D.Fbar`), `\bar{L}_C = LbarC D =
@@ -26,7 +30,8 @@ Thm 1.9) are **not** used: these are the field-theoretic ("Frobenius-like") obje
 
 * `normal_Fsol`: `F_sol / F_mod` is normal.
 * `apply_mem_MInfKappa`: `Gal(\bar{L}_C / L_C)` (`L_C = F_mod(x)`) preserves `M^{∞κ} = MInfKappa D`;
-  this is the action underlying `π₁^{κ-sol} ↷ M^⊛_{∞κ}` (IUT I, Ex. 5.1 (v)).
+  the action of the quotient `π₁^{κ-sol}` on `M^{∞κ}` (IUT I, Ex. 5.1 (v)) is induced by it
+  (`PiKSol` acts trivially on `M^{∞κ} ⊆ L_C(κ-sol)`).
 * `LCksolMod D` (`L_C(κ-sol)`, generated over `L_C` by the κ-solvable elements, see the docstring
   of `KSol.LCksol`), `piKSolMod D = Gal(\bar{L}_C/L_C(κ-sol))`: `exact_sequence_mod` (the
   tautological exact sequence of Rem. 3.1.7 (iv)); `MInfKappa D ⊆ L_C(κ-sol)` and
@@ -36,9 +41,11 @@ Thm 1.9) are **not** used: these are the field-theoretic ("Frobenius-like") obje
   `Gal(\bar{L}_C/L_C(κ-sol))` is center-free. The center-freeness (paper: IUT I Lemma 2.7 (vi),
   (vii) and [NodNon] Thm C) is **not proved**; it is a hypothesis of `cartesian_mod` only, with no
   consumer, so it is not a debt.
-* `pairIso`: every `γ ∈ Gal(\bar{L}_C / L_C)` induces an isomorphism of the pair
-  `Gal(\bar{L}_C/L_C(κ-sol)) ↷ M^{∞κ}` (the shape of the `F^⋇_l`-symmetrizing isomorphisms of
-  IUT II, Cor. 4.7 (ii) and of the conjugacy indeterminacies, on the field side).
+* `pairIso`: **only a formal compatibility statement**, not a construction of the symmetrizing
+  isomorphisms. For `γ ∈ Gal(\bar{L}_C / L_C)`: (1) `PiKSol` is normal, (2) `γ` is a bijection of
+  `M^{∞κ}` (`apply_mem_MInfKappa`), (3) the identity `γ (π f) = (γ π γ⁻¹)(γ f)`, which is
+  formal. Since `M^{∞κ} ⊆ L_C(κ-sol)`, `PiKSol` acts trivially on `M^{∞κ}`; the relevant action
+  is that of `Gal(\bar{L}_C/L_C)`, i.e. of its quotient `π₁^{κ-sol}`.
 
 ## Not done
 
@@ -159,12 +166,15 @@ attribute [local instance] KSol.ratAlg
 
 variable (D : InitialThetaData.{0})
 
-/-- **Every `γ ∈ Gal(\bar{L}_C / L_C)` induces an isomorphism of the pair
-`Gal(\bar{L}_C/L_C(κ-sol)) ↷ M^{∞κ}`** (conjugation on the group, `γ` on `M^{∞κ}`): conjugation
-preserves `Gal(\bar{L}_C/L_C(κ-sol))`, `γ` maps `M^{∞κ}` bijectively onto itself, and the actions
-correspond. This is the form of the `F^⋇_l`-symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii)
-for `{π₁^{κ-sol} ↷ M^⊛_{∞κ}}_j` on the field side, and of their conjugacy indeterminacies; which
-`γ` realises a given change of label `j ↦ j'` is **not** determined here. Proved. -/
+/-- **Formal compatibility of `γ ∈ Gal(\bar{L}_C / L_C)` with `PiKSol = π₁^{rat/κ-sol}` and
+`M^{∞κ}`.** Three conjuncts: (1) normality of `PiKSol` (restates `piKSolMod_normal`); (2) `γ`
+maps `M^{∞κ}` bijectively onto itself (restates `apply_mem_MInfKappa`); (3) the identity
+`γ (π f) = (γ π γ⁻¹)(γ f)`, which is purely formal. Note `M^{∞κ} ⊆ L_C(κ-sol)`
+(`mem_LCksolMod_of_mem_MInfKappa`), so `PiKSol` acts trivially on `M^{∞κ}`; the relevant action
+is that of `Gal(\bar{L}_C/L_C)`, i.e. of its quotient `π₁^{κ-sol}`. This is **not** the
+`F^⋇_l`-symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii) (which would need the labelled copies
+and the group-theoretic `M^⊛_{∞κ}`), and which `γ` realises a change of label is not determined
+here. Proved. -/
 theorem pairIso (γ : GalMod D) :
     (∀ π ∈ piKSolMod D, γ * π * γ⁻¹ ∈ piKSolMod D) ∧
     Set.BijOn γ (MInfKappa D) (MInfKappa D) ∧

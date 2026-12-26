@@ -63,7 +63,8 @@ closure `D.Fbar` chosen in `D`), and `L = (F_mod)_v` for a finite place `v` of `
 * The group-theoretic reconstruction `M^⊛_κ(†D^⊚)`, `M^⊛_{∞κ}(†D^⊚)` from `π₁(†D^⊚)` via
   [AbsTopIII] Thm 1.9 (IUT I, Ex. 5.1 (v)). `Reconstruction/Thm19/KappaCoric.lean` has it for the
   Galois model of `C_v` only, and it is not connected to `D⊢`- or `D^⊚`-data.
-* `π₁^{κ-sol}`, `L_C(κ-sol)` and the κ-sol-outer representation (IUT I, Rem. 3.1.7 (iii), (iv)):
+* `π₁^{κ-sol}` (a quotient of `Gal(\bar{L}_C/L_C)`), `π₁^{rat/κ-sol}`, `L_C(κ-sol)` and the
+  κ-sol-outer representation (IUT I, Rem. 3.1.7 (iii), (iv)):
   done on the field side in WP-KAPPA2 (`Kappa/KappaSol.lean`, `Kappa/KSolAut.lean`,
   `Kappa/KappaSolGenuine.lean`); center-freeness and linear disjointness not done.
 * "every element of `L` appears as a value of some κ-coric rational function" (Rem. 3.1.7 (ii)):

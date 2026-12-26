@@ -19,7 +19,9 @@ import Mathlib.GroupTheory.GroupAction.ConjAct
 
 and Rem. 3.1.7 (iv) (l.4058–4064): "Consider the tautological exact sequence of Galois groups
 `1 → Gal(\bar{L}_C/L_C(κ-sol)) → Gal(\bar{L}_C/L_C) → Gal(L_C(κ-sol)/L_C) → 1`".
-`Gal(\bar{L}_C/L_C(κ-sol))` is the group `π₁^{κ-sol}` of IUT I, Ex. 5.1 (v), IUT II, Cor. 4.8 (iii).
+`Gal(\bar{L}_C/L_C(κ-sol))` is `π₁^{rat/κ-sol}`, and `π₁^{κ-sol}` is the quotient
+`Gal(L_C(κ-sol)/L_C) ≅ Gal(\bar{L}_C/L_C)/π₁^{rat/κ-sol}`
+(IUT I, Ex. 5.1 (v); IUT II, Cor. 4.8 (iii)).
 
 **The model (generic).** `L` a field of characteristic `0`, `k = \bar{L}` an algebraically closed
 algebraic extension, `L_C = L(x)` (`RatFunc L`) and `\bar{L}_C = AlgebraicClosure (k(x))` (`Om k`),
@@ -266,8 +268,9 @@ theorem normal_LCksol [Normal L S] {gL : L[X]} (hg : gL ≠ 0) :
   IntermediateField.normal_iff_forall_map_le'.2 fun σ => (map_LCksol hg σ).le
 
 variable (L g S) in
-/-- **`Π^{κ-sol} = Gal(\bar{L}_C / L_C(κ-sol))`** (IUT I, Rem. 3.1.7 (iv)), as a subgroup of
-`Gal(\bar{L}_C / L_C)`. -/
+/-- **`π₁^{rat/κ-sol} = Gal(\bar{L}_C / L_C(κ-sol))`** (IUT I, Ex. 5.1 (v), Rem. 3.1.7 (iv)), as a
+subgroup of `Gal(\bar{L}_C / L_C)`. It is **not** `π₁^{κ-sol}`: that is the quotient
+`Gal(L_C(κ-sol)/L_C) ≅ Gal(\bar{L}_C / L_C) / PiKSol`. -/
 abbrev PiKSol : Subgroup (GalLC L k) := (LCksol L g S).fixingSubgroup
 
 /-- **The tautological exact sequence of IUT I, Rem. 3.1.7 (iv)**:
