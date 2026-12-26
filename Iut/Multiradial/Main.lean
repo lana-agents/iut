@@ -14,6 +14,7 @@ import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.Raw
+import Iut.Multiradial.RawSplit
 import Iut.Multiradial.Spec
 
 /-!
@@ -42,20 +43,32 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     WP-RAW2 the integral structures `I(P_j)_p ⊆ I^ℚ(P_j)_p` of the tensor packets (IUT III,
     Prop. 3.2 (ii); proved to span the packet over `ℚ` and to be natural) and the packet- and
     procession-normalised log-volumes (Prop. 3.9 (i), (ii), with the weights of Rem. 3.1.1 (ii));
-    **missing:** the action of `Ism` on the packets, the archimedean packets;
+    since WP-RAW3 the copies of `Ism` act on the packets (`LogShell/IsmPacket.lean`) and fix
+    `I(P_j)_p` and all log-volumes (`raw_ind2_fixed`; the (Ind2)-invariance implicit in
+    Thm 3.11 (i)(a) and Prop. 3.9 (ii)); **missing:**
+    archimedean log-volumes and the action of the `ℤ/2`-copies on the archimedean packets;
   * (b) WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` at `V^non` with their generator
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
     are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
     merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
+    since WP-RAW3 also (b') `Raw.splitPosF` (`Multiradial/RawSplit.lean`): the positions in the
+    packets `I^ℚ(P_j)_p` (summand `w`, every label `t`, tensored with `1`'s; IUT III,
+    Prop. 3.1 (ii))
+    of the **field-side** splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at the bad places `w`
+    (IUT III, Prop. 3.5 (ii)(c)), read through all identifications; the generator is computed
+    from `D.qroot`, **not** obtained through the Kummer theory of the étale-like monoids of `Π_w`
+    (so this is `Ψ⊥_FLGP` of `D`, not the vertically coric `Ψ⊥_LGP`), and the multiplicative
+    action on `∏_j I^ℚ(S_{j+1,j})` is not constructed;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
     `F^⊛_MOD ≅ F^⊛_mod` are not constructed;
-  * the (Ind2)-group acts trivially on all components except the log-shells in Lean; this is a
-    gap, not a claim of the paper (the model-level invariances are proved,
-    `LogShell.componentVol_proj_modelAut`, but `Ism` is not transported to the packets).
+  * the (Ind2)-group acts on the log-shells and (WP-RAW3) on the packet components (integral
+    structures, log-volumes, positions of (c) and of `Ψ⊥`); it acts trivially on (b), (c) and the
+    archimedean packets. For (b) (`Ψ^ss_gau`, not in the packets) and the archimedean packets this
+    is a gap, not a claim of the paper (the `ℤ/2`-copies at `V^arc` are not made to act).
 * **Theorem 3.11 (i)** for this raw output. The functoriality and étale-picture part
   (`thm311_i_functorial`) is formal given `run` ("follow immediately from the definitions",
   proof of Theorem 3.11); the content is the naturality of `run`. `thm311_i` adds the **last
@@ -114,7 +127,7 @@ variable (D : InitialThetaData.{0})
 /-! ### The raw output, the algorithm and the multiradial representation (WP-RAW) -/
 
 /-- **The raw output of IUT III, Theorem 3.11 (i)**, computed from `D` (WP-RAW): the functor
-`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c') × (a_∞)` on the input groupoid, with the
+`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c') × (a_∞) × (b')` on the input groupoid, with the
 (Ind2)-group `LogShell.Ind2At P` of each input (independent copies of `Ism(P_{j,t,v})`,
 `v ∈ V^non`, and `ℤ/2`, `v ∈ V^arc`, one for each factor `P_{j,t}`, built from the input;
 `LogShell/Packet.lean`). The components
@@ -132,21 +145,54 @@ variable (D : InitialThetaData.{0})
 * (c') `Raw.modPosF` (WP-RAW2): label-indexed regions of the packets; datum the positions of
   `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications;
 * (a_∞) `Raw.arcIntegralF` (WP-ARC): regions of the archimedean tensor packets in the model
-  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`).
+  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`);
+* (b') `Raw.splitPosF` (WP-RAW3, `Multiradial/RawSplit.lean`): families of packet elements; datum
+  the positions of the field-side splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at `w ∈ V^bad`
+  (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b)), read through all identifications. Not the
+  vertically coric `Ψ⊥_LGP` (no Kummer theory of `Π_w`); no multiplicative action.
 
-The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and **trivially on the
-other components**. The latter is not the paper's action: the action of `Ism` on the packets is
-not constructed ((b) is not in the packets at all). -/
+The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and, since WP-RAW3, on
+(a'), (a''), (a'''), (c'), (b') through the action of the copies of `Ism(P_{j,t,v})` on the tensor
+packets
+(`LogShell.ismPacket`; naturality `Raw.*_map_smul`, from `TensorPacket.map_ismPacket`). It acts
+**trivially on (b), (c) and (a_∞)**: for (c) this matches the paper (the field is not acted on;
+its copies in the packets are (c')); for (b) and (a_∞) it is a gap ((b) is not in the packets;
+the `ℤ/2`-copies at `V^arc` do not act on the archimedean packets). -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
     (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
-      (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D) (Raw.arcIntegralF D)))))))
+      (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D)
+        (Raw.pairF (Raw.arcIntegralF D) (Raw.splitPosF D))))))))
   act _ :=
-    { smul := fun β x => (β • x.1, x.2)
-      one_smul := fun x => Prod.ext (one_smul _ x.1) rfl
-      mul_smul := fun β γ x => Prod.ext (mul_smul β γ x.1) rfl }
+    { smul := fun β x => (β • x.1, β • x.2.1, x.2.2.1, x.2.2.2.1, β • x.2.2.2.2.1,
+        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.2)
+      one_smul := fun x => Prod.ext (one_smul _ x.1) (Prod.ext (one_smul _ x.2.1)
+        (Prod.ext rfl (Prod.ext rfl (Prod.ext (one_smul _ x.2.2.2.2.1)
+          (Prod.ext (one_smul _ x.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.1)
+            (Prod.ext rfl (one_smul _ x.2.2.2.2.2.2.2.2))))))))
+      mul_smul := fun β γ x => Prod.ext (mul_smul β γ x.1) (Prod.ext (mul_smul β γ x.2.1)
+        (Prod.ext rfl (Prod.ext rfl (Prod.ext (mul_smul β γ x.2.2.2.2.1)
+          (Prod.ext (mul_smul β γ x.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.1)
+            (Prod.ext rfl (mul_smul β γ x.2.2.2.2.2.2.2.2)))))))) }
   amap _ _ f := LogShell.Ind2At.map f
-  natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1) rfl
+  natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1)
+    (Prod.ext (Raw.volF_map_smul D f β x.2.1) (Prod.ext rfl (Prod.ext rfl
+      (Prod.ext (Raw.integralF_map_smul D f β x.2.2.2.2.1)
+        (Prod.ext (Raw.nvolF_map_smul D f β x.2.2.2.2.2.1)
+          (Prod.ext (Raw.modPosF_map_smul D f β x.2.2.2.2.2.2.1)
+            (Prod.ext rfl (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2))))))))
+
+/-- **The (Ind2)-indeterminacy fixes the integral structures and the log-volumes** of the raw
+output. IUT III, Theorem 3.11 (i), regards the data (a), "equipped with the procession-normalized
+mono-analytic log-volumes of Proposition 3.9, (ii)", up to (Ind2); this invariance is not a separate
+assertion of the paper. Here: for every `β ∈ Ind2At P`, `β` fixes the integral
+structures `I(P_j)_p` (`Raw.smul_integralRun`), the packet log-volumes (`Raw.smul_volRun`) and the
+procession-normalised log-volumes (`Raw.smul_nvolRun`). Proved for the action of `Ism` on the
+genuine packets (`LogShell/IsmPacket.lean`), not by construction; places `V^non`. -/
+theorem raw_ind2_fixed (P : Input D) (β : LogShell.Ind2At P) :
+    β • Raw.integralRun D P = Raw.integralRun D P ∧ β • Raw.volRun D P = Raw.volRun D P ∧
+      β • Raw.nvolRun D P = Raw.nvolRun D P :=
+  ⟨Raw.smul_integralRun D β, Raw.smul_volRun D β, Raw.smul_nvolRun D β⟩
 
 /-- **The algorithm** (IUT III, Theorem 3.11 (i)): the data (a)–(c) constructed from the input
 procession `P` (`Raw.shellsRun`, `Raw.volRun`, `Raw.gaussRun`, `Raw.modRun`, and since WP-RAW2
@@ -164,12 +210,14 @@ independence of the identifications by construction, the datum being the union o
 the datum being the union over all of them). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
-      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P),
+      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P,
+      Raw.splitPosRun D P),
     fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
       (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
         (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
-          (Prod.ext (Raw.modPosF_map_run D f) (Raw.arcIntegralF_map_run D f)))))))⟩
+          (Prod.ext (Raw.modPosF_map_run D f) (Prod.ext (Raw.arcIntegralF_map_run D f)
+            (Raw.splitPosF_map_run D f))))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
