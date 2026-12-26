@@ -17,7 +17,8 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
 - (ii) and (iii) are conjunctions of partial results. There is no single theorem `thm311_ii` or
   `thm311_iii` in the library. (ii) is the conjunction of the separate WP-K lemmas
   `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
-  lemmas `thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`, WP-P39's `thm311_ii_a_packetLogLink`, `thm311_ii_c_nonInterference`,
+  lemmas `thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`, WP-P39's `thm311_ii_a_packetLogLink`, WP-P39b's
+  `thm311_ii_a_packetLogLinkMulti`, `lgpVol_eq_of_iso`, `lgpVol_ofIdeals`, `thm311_ii_c_nonInterference`,
   `thm311_ii_c_logKummer`. (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
   `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. (iii)(b) now exists
   at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a) conjugated by `natEnv`), but is
@@ -94,6 +95,8 @@ at `Prc(n,∘D⊢_T) = coricProc D n`.
 | `kumPacket n j p '' frobLattice … ⊆ Raw.integralRun …` (`thm311_ii_a_packet`) | Prop 3.5 (ii)(a) on tensor packets: (Ind3) `⊆` at `V^non_ℚ` | **Proved**. `kumPacket` is the identity on each factor `K_v` **by construction** (WP-A3's `modelEquiv` at the identity identifications) |
 | `packetVol … (kumPacket '' S) = componentVol … (packetProj '' S)` (`thm311_ii_a_vol`) | Prop 3.9 (ii) for the Kummer isomorphism of packets | **Proved** (WP-A3's `packetVol_eq`, injectivity of `modelEquiv`) |
 | log-link of the strip with label `t` of `ht D (n, m)` maps deep units `A ⊆ K_v` to `ι(log A)`, and `packetVol (kumPacket '' S) = packetVol (kumPacket '' S')` for regions with summand projections `E(log A)`, `E(A)` (`thm311_ii_a_packetLogLink`, WP-P39) | Prop 3.9 (iv)(b) as used in the last sentence of (ii)(a), **one-label packets only** (capsule `j` with `(j : ℕ) = 0`) | **Proved** (WP-L's Prop 1.2 (iii) via `logVol_padicLog_image`; `componentVol = logVol_v / [K_v : ℚ_p]`, `LogShell/PacketHaar.lean`). Holds for every `F`-strip alike, so it does not distinguish the vertices. `E` depends only on `v ∣ p` (concrete packets), not on the vertex |
+| log-link of the strip with label `t` of `ht D (n, m)` maps deep units `A_i ⊆ K_v` (`v = c α`) to `ι(log A_i)`, and `packetVol (kumPacket '' S) = packetVol (kumPacket '' S')` for regions with summand projections `Φ(∏ log A_i)`, `Φ(∏ A_i)`, any `ℚ_p`-linear `Φ : K_v^σ ≅ ⊗_t K_{c t}` (`thm311_ii_a_packetLogLinkMulti`, WP-P39b) | Prop 3.9 (iv)(b) for packets of **every** capsule `j`, on product regions, as in Rem 3.9.4 (v) ("`d_α`-th tensor power" of Prop 1.2 (iii)) | **Proved** (WP-L's Prop 1.2 (iii) in each coordinate; `μ_T(Φ(∏ A_i)) = κ_Φ ∏ μ_v(A_i)`, `LogShell/PacketProduct.lean`). `K_v`-linear `Φ` exist (`exists_kvCoords`) but `Φ` is quantified, not canonical. Holds for every `F`-strip alike; does not distinguish the vertices. `R^ss` and non-product regions not covered |
+| `lgpVol X = lgpVol Y` for `X ≅ Y` in `∏_j F^{⊛ℝ}_mod,j`; `lgpVol (ofIdeals J) = (1/l^⋇) Σ_j (Σ_{V^non} weight_v logVol_v(J_{j,v}) + Σ_{V^arc} weight_v log r_v(J_j))` (`ModFrob.lgpVol_eq_of_iso`, `ModFrob.lgpVol_ofIdeals`, WP-P39b) | Prop 3.9 (iv)(a), only on the ambient realified product of Prop 3.7 (v) (`C^⊩_LGP`, `C^⊩_lgp` not constructed) | **Proved** (product formula; Prop 3.9 (iii) `deg_eq_logVol_weight`). `LgpAmb`, `lgpVol` (average over `j`) are **definitions**; LGP and lgp ambients coincide **by definition** (WP-MOD). Independent of the input and vertex (**by construction**, `MD_eq`); the log-link does not enter |
 | `kumSplit D (n, m) v (σ • x) = …` (`thm311_ii_b_equivariant`) | (b), unit portions modulo `μ` only | **Proved** (`G_v`-equivariance, local class field theory). `kumSplit` does not depend on the vertex |
 | log-link of the strip kills `u` iff `u` is torsion (`thm311_ii_b_log`) | (b), "roots of unity" clause on unit portions (Prop 3.5 (ii)(c)) | **Proved** (kernel of the `p`-adic logarithm on units) |
 | `range (locMod ∘ kumModEt ∘ kumMOD …) = Raw.modRun …` (`thm311_ii_c_MOD`) | (c), the number field `M^⊛_MOD` | **By construction**: `kumMOD_MOD`, from `frobMOD_eq_modRun` and `kumMOD_loc` (`kumModEt_kumMOD`). Datum (c) is the same for every input (**by construction**, `Raw.modF_map_run` is `rfl`). Uses `hEl`, `hS`, `hDGC`, `hj` through `kumMOD` (pass-through only) |
@@ -147,7 +150,8 @@ only through its unit portion.
   the packets; at `V^arc`, the vertical arrows in the last clause (only horizontal ones enter) and
   `F^⊚|_v ≅ C_v` (hence `ψ^NF` at `V^arc`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets
-  with two or more labels (one-label packets: WP-P39);
+  with two or more labels beyond product regions (one-label packets: WP-P39; product regions: WP-P39b);
+  (iv)(a) for `C^⊩_LGP`, `C^⊩_lgp` themselves (only the ambient realified product, WP-P39b);
   the Frobenius-like packets of a vertex as an isomorphism `I(S^±_{j+1}; n,mF_{v_ℚ}) ⥲ I(S^±_{j+1};
   n,∘D⊢_{v_ℚ})`; (b) itself (`Ψ^⊥_{F_LGP} ⥲ Ψ^⊥_LGP`, not constructed); the Frobenioids `F^⊛_MOD`,
   `F^⊛_mod`, `F^{⊛ℝ}` and the `F⊩`-strips of (c); the non-compatibility of `M_mod` with the log-links
@@ -298,9 +302,28 @@ Not done: packets with two or more labels (the log-link is not additive, so it d
 
 ---
 
-## WP-P39b (branch `wp-p39b`, 2026-12-26): Prop 3.9 (iv) for multi-label packets, (iv)(a) — in progress
+## WP-P39b (PR #101, 2026-12-26): Prop 3.9 (iv) for packets with several labels, (iv)(a) at `V^non`
 
-Stacked on WP-P39 (PR #99). Mechanism (IUT III Rem 3.9.4 (i), (v), `references/iut3.txt` l.6914–7330):
-the packet `k_{i_A} = ⊗_α k_{i_α}` is regarded as a product measure space of copies of one factor
-`k_{i_α}` (or of `ℚ_p`), and the log-link compatibility is applied factor by factor (product regions);
-the compatibility for `R^ss(k_{i_A})` is "the `d_α`-th tensor power" of that for `R^ss(k_{i_α})`.
+No named hypothesis, no new debt. `thm311` keeps its hypothesis `Phase1Hyp D`; `Thm311ii` has three more
+conjuncts (§1.2). Mechanism (the paper's, IUT III Rem 3.9.4 (i), (v), `references/iut3.txt` l.6914–7307):
+the packet `k_{i_A} = ⊗_α k_{i_α}` is a `k_{i_α}`-algebra and is regarded as a product measure space of copies
+of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th tensor power" of that for
+`R^ss(k_{i_α})`. New results, with their inputs:
+
+- `LogShell/PacketProduct.lean` (generic; inputs: `T` as a finite-dimensional `ℚ_p`-space with Haar measure and
+  integral structure, a proper normed field `k` finite over `ℚ_p`, `Φ`; nothing from `D` or IUT): for every
+  `ℚ_p`-linear `Φ : k^σ ≅ T`, `μ_T(Φ(∏ A_i)) = κ_Φ ∏ μ_k(A_i)`, `κ_Φ ≠ 0` (`haar_image_pi`, uniqueness of Haar
+  measure); `componentVol_image_pi_congr`; `componentVol_image_pi`
+  (`componentVol (Φ(∏ A_i)) = componentVol (Φ(O_k^σ)) + Σ_i logVol_k(A_i) / [T : ℚ_p]`);
+  `exists_semilinear_coords`; `factorAlgHom`.
+- `Kummer/PacketLogLinkMulti.lean`: `packetVol_logLink_multi` (Prop 3.9 (iv)(b), coric packets of every capsule,
+  product regions; WP-L's `logLink_prop12_iii_borel` in each coordinate), `packetVol_logLink_multi_eq`,
+  `exists_kvCoords` (`K_v`-linear coordinates through the factor `α`, `d = d_α`),
+  `thm311_ii_a_packetLogLinkMulti` (in `Thm311ii`). Depends on the strip only through WP-L's `logLinkUnits`,
+  which ignores the strip **by definition**: it does not distinguish the vertices.
+- `ModFrob/LgpVol.lean`: `LgpAmb D P = ∏_j FrobRlf D P j` (ambient product of Prop 3.7 (v); definition),
+  `lgpVol` (average over `j` of global degrees; definition), `RlfObj.deg_eq_of_iso`, `lgpVol_eq_of_iso`,
+  `lgpVol_ofIdeals` (content: Prop 3.9 (iii)), `lgpVol_ofIdeals_packet`. The first two facts are in `Thm311ii`.
+
+Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
+(need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
