@@ -65,9 +65,11 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
   input is WP-B1's `map_transition_thetaMonoidV`; its compatibility hypothesis is discharged here.
 * `Kummer.envConj_image` (**proved**; Thm. 3.11 (iii)(b), `V^non`, `F^{⊢×μ}`-constituents): relative
   to `natEnv` and `kumTri`, the full poly-isomorphism of `F⊢×μ_env` is exactly the one induced by
-  the horizontal arrow. **Both sides are full**; the content is WP-T's `unitIso_surjective`
-  (IUT II, Cor. 4.10 (iv)), as for (a). `envConj_eq` (**by definition**): `envConj` is `kumConj`
-  read through `natEnv`.
+  the horizontal arrow. **Both sides are full**: `horiz D a = Set.univ` holds by definition, and
+  `fmuEnv` is the same object at every vertex by construction, so the paper's
+  `F⊢×μ_env(n) ⥲ F⊢×μ_env(n+1)` is modelled by automorphisms. `envConj_image` is `kumConj_image`
+  transported along the by-construction `natEnv` (`envConj_eq`, **by definition**), and adds no
+  content beyond (a) (WP-T's `unitIso_surjective`, IUT II, Cor. 4.10 (iv)).
 * `Kummer.thm311_iii_partial`: the conjunction of (a) (WP-iii), (b) and the two `V^bad` results
   above. It is **not** IUT III Thm. 3.11 (iii); see below.
 
@@ -438,9 +440,11 @@ theorem envConj_eq (C : NNRealˣ) (L : (thetaPilotData D C).SIso (qPilotData D))
 /-- **IUT III, Thm. 3.11 (iii)(b)** (`V^non`, at the level of the `F^{⊢×μ}`-constituents):
 relative to the natural isomorphisms `natEnv : F⊢×μ_△(D⊢_△) ⥲ F⊢×μ_env` (Prop. 2.1 (vi)) and the
 Kummer isomorphism `kumTri` of (a), the full poly-isomorphism of `F⊢×μ_env` is exactly the
-poly-isomorphism induced by the horizontal arrow on the unit portions. **Both sides are full**: the
-content is WP-T's `unitIso_surjective` (IUT II, Cor. 4.10 (iv)), as for (a); the natural
-isomorphisms are by construction. -/
+poly-isomorphism induced by the horizontal arrow on the unit portions. **Both sides are full**:
+`horiz D a = Set.univ` holds by definition, and `fmuEnv` is the same object at every vertex by
+construction, so the paper's `F⊢×μ_env(n) ⥲ F⊢×μ_env(n+1)` is modelled by automorphisms. This is
+`kumConj_image` transported along the by-construction `natEnv` (`envConj_eq`); it adds no content
+beyond (a) (the content there is WP-T's `unitIso_surjective`, IUT II, Cor. 4.10 (iv)). -/
 theorem envConj_image (a : ℤ × ℤ) : envConj '' horiz D a = Set.univ := by
   refine Set.eq_univ_of_forall fun φ => ?_
   obtain ⟨L, hL, hLμ⟩ := unitIso_surjective (D := D) 1 (envConjInv φ)
@@ -451,21 +455,23 @@ theorem envConj_image (a : ℤ × ℤ) : envConj '' horiz D a = Set.univ := by
 
 /-! ### The parts of IUT III, Thm. 3.11 (iii) proved so far, collected (`V^non`, `V^bad`) -/
 
-/-- **IUT III, Thm. 3.11 (iii), the parts available, collected** (not the full statement; what is
-missing is listed in the module docstring):
+/-- **Some of the ingredients of IUT III, Thm. 3.11 (iii), collected** (not the full statement;
+what is missing is listed in the module docstring; (d) is not included here, see
+`Thm311.Thm311iii` for `fmod_unit_insulated`):
 
 * (a) at `V^non` (`thm311_iii_a`, WP-iii): relative to `kumTri`, the horizontal arrows induce the
   full poly-isomorphism of `F⊢×μ_△(D⊢_△)` (**both sides full**), every member of the
   poly-isomorphism induced by an isomorphism of `D⊢_△` is realised over it, and these induced
   poly-isomorphisms are not full;
-* (b) at `V^non` (`envConj_image`): the same through the natural isomorphisms
-  `natEnv : F⊢×μ_△ ⥲ F⊢×μ_env` (**both sides full**; `natEnv` by construction);
-* (c), the part about the theta data at `v ∈ V^bad` (under the flagged `ThetaYddCompatV hv`):
-  the genuine theta classes form a compatible system over `N` (`transV_thetaClassV`) and the theta
-  monoids `Ψ_env(envDTheta hv h N)` a projective system (`map_transition_thetaMonoidTheta`).
-  These data are built from `Π_v` alone; that the horizontal arrows do not act on them holds by
-  construction (they do not enter), which is the formal content, here, of "stabilized with respect
-  to arbitrary automorphisms of the domain and codomain of these horizontal arrows". -/
+* (b) at `V^non` (`envConj_image`): (a) conjugated by the by-construction `natEnv`
+  `F⊢×μ_△ ⥲ F⊢×μ_env` (**both sides full**); it adds no content beyond (a);
+* not (iii)(c): two projective-system ingredients at `v ∈ V^bad`, under the flagged
+  `ThetaYddCompatV hv` (IUT II Prop. 3.1 (i), Thm. 2.2): the theta classes of the chosen theta
+  system, in the chosen Galois presentation `galK`, form a compatible system over `N`
+  (`transV_thetaClassV`), and the theta monoids `Ψ_env(envDTheta hv h N)` a projective system
+  (`map_transition_thetaMonoidTheta`). The paper's stabilization of (c) under arbitrary
+  automorphisms of the domain and codomain of the horizontal arrows, and the cyclotomic rigidity
+  itself, are **not formalised**. -/
 theorem thm311_iii_partial (a : ℤ × ℤ) :
     (kumConj '' horiz D a = Set.univ ∧
       (∀ c : TriIso D, fmuInduced c ⊆ {φ | ∃ L ∈ horiz D a, horizVdash L = c ∧ kumConj L = φ}) ∧
