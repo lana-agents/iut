@@ -539,6 +539,7 @@ import Iut.Multiradial.ModFrob.Haar
 import Iut.Multiradial.ModFrob.HaarArc
 import Iut.Multiradial.ModFrob.HaarModulus
 import Iut.Multiradial.ModFrob.Lattice
+import Iut.Multiradial.ModFrob.LgpVol
 import Iut.Multiradial.ModFrob.LogVol
 import Iut.Multiradial.ModFrob.PacketDeg
 import Iut.Multiradial.ModFrob.Rlf
