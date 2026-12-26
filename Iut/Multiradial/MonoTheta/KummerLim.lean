@@ -115,6 +115,23 @@ end Cocycle
 
 /-! ### The Kummer map to `lim_N Cls_N` -/
 
+section Root
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω]
+
+/-- **`N`-th roots exist in `k̄ ⊆ Ω`** (`k̄` is algebraically closed): every `a ∈ k^×` has an `N`-th
+root in `k̄^×`. -/
+lemma exists_root_kbar (N : ℕ+) (a : kˣ) :
+    ∃ α : (kbar k Ω)ˣ, α ^ (N : ℕ) = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a := by
+  obtain ⟨x, hx⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap k (kbar k Ω) (a : k)) N.pos
+  have hx0 : x ≠ 0 := by
+    rintro rfl
+    rw [zero_pow N.ne_zero] at hx
+    exact (map_ne_zero _).2 a.ne_zero hx.symm
+  exact ⟨Units.mk0 x hx0, Units.ext (by simpa using hx)⟩
+
+end Root
+
 section Lim
 
 variable {k Ω PX : Type u} [Field k] [Field Ω] [Algebra k Ω] [Group PX] (aug : PX →* Gk k Ω)

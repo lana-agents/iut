@@ -175,7 +175,7 @@ theorem xmuProj_comp_torsToUnits : (xmuProj M).comp (torsToUnits M) = 1 := by
 homomorphism `φ : M^{×μ} → T` (the shape of the last clause of IUT III, Thm. 2.2 (ii); there `T`
 is `Ψ^ss_cns(†F⊢_△)^{×μ}_v` and `φ` the Kummer poly-isomorphism). **Formal**: both sides are
 trivial by `xmuProj_comp_torsToUnits`. -/
-theorem comp_tors_aut {T : Type*} [Group T] (φ : xmuOf M →* T) (α : T ≃* T) :
+theorem comp_tors_aut {T : Type*} [Monoid T] (φ : xmuOf M →* T) (α : T ≃* T) :
     α.toMonoidHom.comp (φ.comp ((xmuProj M).comp (torsToUnits M))) =
       (φ.comp ((xmuProj M).comp (torsToUnits M))).comp (MonoidHom.id _) := by
   rw [xmuProj_comp_torsToUnits, MonoidHom.comp_one, MonoidHom.comp_one, MonoidHom.one_comp]

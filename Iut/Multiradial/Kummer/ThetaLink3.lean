@@ -115,6 +115,19 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
 
 noncomputable section
 
+universe u
+
+namespace Iut.EtaleTheta.Env
+
+/-- `f = (1 ∘ aug) · f¹ · cob(1)` (the trivial decomposition in `mem_thetaMonoid_iff`), for
+abstract groups. -/
+lemma eq_resAug_one_mul_pow_one {PX G μ : Type u} [Group PX] [Group G] [CommGroup μ]
+    (aug : PX →* G) (ψ : G →* MulAut μ) (PYdd : Subgroup PX) (f : PYdd → μ) :
+    f = resAug aug PYdd 1 * f ^ 1 * cobDD aug ψ PYdd 1 := by
+  rw [map_one, one_mul, pow_one, cobDD_one, mul_one]
+
+end Iut.EtaleTheta.Env
+
 namespace Iut.Multiradial.Kummer
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN Iut.Multiradial.PrimeStrip
@@ -167,7 +180,7 @@ def infTheta (h : ThetaYddCompatV hv) : ∀ N, ClsV hv N :=
 lemma thetaCocV_mem (h : ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
     thetaCocV hv N (thetaClassV hv N h) ∈ thetaMonoidTheta hv N h :=
   (mem_thetaMonoidV_iff hv N _ _).2
-    ⟨1, Subgroup.one_mem _, 1, 1, by rw [map_one, one_mul, pow_one, cobDD_one, mul_one]⟩
+    ⟨1, Subgroup.one_mem _, 1, 1, eq_resAug_one_mul_pow_one _ _ _ _⟩
 
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
@@ -202,26 +215,21 @@ theorem infPsiPerp_le (h : ThetaYddCompatV hv) : infPsiPerp hv h ≤ infPsiEnv h
 /-! ### Kummer classes of the units and roots of unity of `K_v` in `∞Ψ_env` -/
 
 lemma exists_rootV (N : ℕ+) (a : (Kv D v)ˣ) :
-    ∃ α : (kbar (Kv D v) (OmV D v))ˣ,
-      α ^ (N : ℕ) = Units.map (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) :
-        Kv D v →* kbar (Kv D v) (OmV D v)) a := by
-  haveI : IsAlgClosed (kbar (Kv D v) (OmV D v)) := IsAlgClosure.isAlgClosed (Kv D v)
-  obtain ⟨x, hx⟩ := IsAlgClosed.exists_pow_nat_eq
-    (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) (a : Kv D v)) N.pos
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    rw [zero_pow N.ne_zero] at hx
-    exact (map_ne_zero _).2 a.ne_zero hx.symm
-  exact ⟨Units.mk0 x hx0, Units.ext (by simpa using hx)⟩
+    ∃ α : (KummerTheory.Curve.kbar (Kv D v) (OmV D v))ˣ,
+      α ^ (N : ℕ) = Units.map (algebraMap (Kv D v) (KummerTheory.Curve.kbar (Kv D v) (OmV D v)) :
+        Kv D v →* KummerTheory.Curve.kbar (Kv D v) (OmV D v)) a :=
+  exists_root_kbar N a
 
 variable (D v) in
 /-- Chosen `N`-th roots in `k̄ ⊆ Ω` of the elements of `K_v^×` (the Kummer classes do not depend
 on the choice, `kumFam_eq`). -/
-def rootV (N : ℕ+) (a : (Kv D v)ˣ) : (kbar (Kv D v) (OmV D v))ˣ := (exists_rootV N a).choose
+def rootV (N : ℕ+) (a : (Kv D v)ˣ) : (KummerTheory.Curve.kbar (Kv D v) (OmV D v))ˣ :=
+  (exists_rootV N a).choose
 
 lemma rootV_pow (N : ℕ+) (a : (Kv D v)ˣ) :
-    rootV D v N a ^ (N : ℕ) = Units.map (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) :
-      Kv D v →* kbar (Kv D v) (OmV D v)) a :=
+    rootV D v N a ^ (N : ℕ) =
+      Units.map (algebraMap (Kv D v) (KummerTheory.Curve.kbar (Kv D v) (OmV D v)) :
+        Kv D v →* KummerTheory.Curve.kbar (Kv D v) (OmV D v)) a :=
   (exists_rootV N a).choose_spec
 
 /-- **The Kummer map `K_v^× → ∏_N ClsV N`** at `v ∈ V^bad` (`MonoTheta.kumHom` at the genuine
@@ -233,7 +241,7 @@ def kumV : (Kv D v)ˣ →* ∀ N, ClsV hv N :=
 `thetaMonoidTheta`). -/
 lemma resAug_mem_thetaMonoidTheta (h : ThetaYddCompatV hv) (N : ℕ+)
     (κ : GKV D v → Mu (N : ℕ) (OmV D v))
-    (hκ : κ ∈ unitKummerGens (Kv D v) (OmV D v) (N : ℕ) (canonicalValuationSubring (Kv D v))) :
+    (hκ : κ ∈ unitKummerGens (Kv D v) (OmV D v) (N : ℕ) (TemperedFundamentalGroups.canonicalValuationSubring (Kv D v))) :
     resAug (augV hv) (piYddV hv) κ ∈ thetaMonoidTheta hv (N : ℕ) h :=
   Submonoid.subset_closure (Or.inl (Or.inl ⟨κ, Subgroup.subset_closure hκ, rfl⟩))
 
@@ -242,17 +250,17 @@ set_option maxHeartbeats 1000000 in
 /-- **The Kummer classes of the units of `K_v` are units of `∞Ψ_env`** (`v ∈ V^bad`; **proved**,
 `kumHom_mem_unitsOf`; under the flagged `ThetaYddCompatV hv`, needed for `∞Ψ_env` to exist). -/
 theorem kumV_mem_infPsiUnits (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ}
-    (ha : (a : Kv D v) ∈ canonicalValuationSubring (Kv D v) ∧
-      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ canonicalValuationSubring (Kv D v)) :
+    (ha : (a : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v) ∧
+      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v)) :
     kumV hv a ∈ infPsiUnits hv h :=
   kumHom_mem_unitsOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
-    (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
+    (TemperedFundamentalGroups.canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
     (resAug_mem_thetaMonoidTheta hv h) ha
 
 /-- A root of unity of `K_v` has norm `1`, hence lies in `O^×_{K_v}`. -/
 lemma mem_units_of_pow_eq_one {a : (Kv D v)ˣ} {M : ℕ} (hM : 0 < M) (haM : a ^ M = 1) :
-    (a : Kv D v) ∈ canonicalValuationSubring (Kv D v) ∧
-      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ canonicalValuationSubring (Kv D v) := by
+    (a : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v) ∧
+      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v) := by
   have h1 : ‖(a : Kv D v)‖ = 1 := by
     have e : ‖(a : Kv D v)‖ ^ M = 1 := by
       rw [← norm_pow, ← Units.val_pow_eq_pow_val, haM, Units.val_one, norm_one]
@@ -270,7 +278,7 @@ proved. -/
 theorem kumV_mem_infPsiTors (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ} {M : ℕ} (hM : 0 < M)
     (haM : a ^ M = 1) : kumV hv a ∈ infPsiTors hv h :=
   kumHom_mem_torsionOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
-    (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
+    (TemperedFundamentalGroups.canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
     (resAug_mem_thetaMonoidTheta hv h) (mem_units_of_pow_eq_one hM haM) hM haM
 
 /-! ### (cv): the projective system of mono-theta environments -/
@@ -341,13 +349,12 @@ theorem thm22_ii_V (h : ThetaYddCompatV hv) :
     (infTheta hv h ∈ infPsiPerp hv h ∧ infPsiPerp hv h ≤ infPsiEnv hv h) ∧
     ((infPsiTors hv h).toSubmonoid ≤ infPsiPerp hv h ∧ infPsiTors hv h ≤ infPsiUnits hv h) ∧
     (xmuProj (infPsiEnv hv h)).comp (torsToUnits (infPsiEnv hv h)) = 1 ∧
-    ∀ (v' : Vnon D) (_ : v'.1 = v) (φ : infPsiXmu hv h →* (fmuTri D v').M)
-      (α : (fmuTri D v').Iso (fmuTri D v')),
+    ∀ (φ : infPsiXmu hv h →* (fmuTri D v).M) (α : (fmuTri D v).Iso (fmuTri D v)),
       α.M.toMonoidHom.comp (φ.comp ((xmuProj (infPsiEnv hv h)).comp
           (torsToUnits (infPsiEnv hv h)))) =
         φ.comp ((xmuProj (infPsiEnv hv h)).comp (torsToUnits (infPsiEnv hv h))) :=
   ⟨⟨theta_mem_perpOf _ _, infPsiPerp_le hv h⟩,
     ⟨torsionOf_le_perpOf _ _, torsionOf_le_unitsOf _⟩, xmuProj_comp_torsToUnits _,
-    fun _ _ φ α => (comp_tors_aut _ φ α.M).trans (MonoidHom.comp_id _)⟩
+    fun φ α => (comp_tors_aut _ φ α.M).trans (MonoidHom.comp_id _)⟩
 
 end Iut.Multiradial.Kummer
