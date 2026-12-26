@@ -244,6 +244,7 @@ import Iut.EtaleTheta.TemperedLevelTwo
 import Iut.EtaleTheta.TemperedNGonInput
 import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
+import Iut.EtaleTheta.ThetaClassFrob
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem

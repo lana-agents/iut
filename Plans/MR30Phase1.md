@@ -1608,7 +1608,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         (ii), (iii)). The tempered Frobenioid of the genuine Hodge theater at `V^bad` (`tempFrobVF`)
         has no theta function, and `FrobThetaData` has no instance. So `Ψ_{F_env}(†HT^Θ)` cannot be
         built from the Hodge theater. The only Frobenius-like theta data are MR14's level units
-        `η_j`, and `thetaClassV` is by definition their Kummer class pulled back along `ι`. Their
+        `η_j`, and `thetaClassV` is by definition their Kummer class pulled back along `ι` (`EtaleTheta/ThetaClassFrob.lean`: `thetaFrob`, `kumFrob`, `kumFrob_thetaFrob` by `rfl`). Their
         constant part is not compared with `unitKummerV`; that would need `augT ∘ ι`, in PR #92.
       - The Kummer poly-isomorphism `∞Ψ^{×μ} ≅ Ψ^ss_cns^{×μ}`.
       - (bv): `Πμ ⊗ Q/Z ≅ ∞Ψ^μ` needs the direct limit over `J`, which is not formed. That `kumV`

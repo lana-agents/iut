@@ -89,7 +89,12 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   Frobenioid of the genuine Hodge theater at `V^bad` (`PrimeStrip.tempFrobVF`, function field of
   the finite étale covers of `X̲_v` with its admissible units) carries **no theta function**, and
   `TemperedFrobenioidData.FrobThetaData` has no instance; so `Ψ_{F_env}(†HT^Θ)` cannot be built
-  from the Hodge theater.
+  from the Hodge theater. The only Frobenius-like theta data available are MR14's theta level units
+  `η_j` (functions on finite étale covers of `E_q ∖ {O}`); `EtaleTheta/ThetaClassFrob.lean` names
+  them (`thetaFrob`) and the Kummer map `kumFrob` (tempered Kummer map, restriction to `Π^tp_Ÿ`,
+  pull-back along `ι`), with `kumFrob (thetaFrob N) = thetaClassPull … N` **by definition**. The
+  unit part of IUT II Prop. 3.3 (Kummer classes of the constants = restricted unit Kummer classes
+  of `K_v`, needs the compatibility of `ι` with the augmentations) and injectivity are not proved.
 * **The Kummer poly-isomorphism `∞Ψ^{×μ}_env ≅ Ψ^ss_cns(†D⊢_△)^{×μ}_v`** (IUT II Cor. 4.6 (ii)):
   not constructed; `thm22_ii_V` quantifies over all homomorphisms `φ` instead.
 * **(bv)**: the natural isomorphism `Πμ ⊗ Q/Z ≅ ∞Ψ^μ_env` of IUT II Rem. 1.5.2 needs the direct
