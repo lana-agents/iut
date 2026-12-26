@@ -666,6 +666,7 @@ import Iut.Multiradial.Theater.LocalPmLabel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
+import Iut.Multiradial.Theater.NFBridgeArc
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.NFBridgePsi
 import Iut.Multiradial.Theater.NFBridgePsiArc

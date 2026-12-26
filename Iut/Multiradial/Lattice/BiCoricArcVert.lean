@@ -139,34 +139,6 @@ theorem vertArcVdash_id_or_conj {a : ℤ × ℤ} (L : HTLogLink (ht D a) (ht D (
       change ellConj (vertArcD L w) ptE z = _
       rw [h]
 
-section Phase1
-
-variable (h : Phase1StripHyp D)
-
-/-- **The pairs (`V^non`-part, `V^arc`-part) of isomorphisms of `D⊢_△` induced by a vertical
-arrow are the mono-analyticisations of all isomorphisms of `D`-prime-strips**
-`n,mD_> ⥲ n,m+1D_>` (IUT III, Thm. 1.5 (i), (iii)). From the vertical coricity `vertCoric`
-(IUT I, Cor. 5.3 (ii) for genuine `F`-prime-strips, under `h`). -/
-theorem vertArcVdash_image (a : ℤ × ℤ) :
-    (fun L => (vertVdash h L, vertArcVdash L)) '' vert D a =
-      {c | ∃ Ξ : (ht D a).theta.toD.IsoClass (ht D (a.1, a.2 + 1)).theta.toD,
-        c = (fun v => (CatIsom.mk (vdashTaut h a v)).symm.trans
-          ((isoClassToVdash (Ξ.1 v)).trans (CatIsom.mk (vdashTaut h (a.1, a.2 + 1) v))),
-          fun w => arcVdashOfD (Ξ.2 w))} := by
-  ext c
-  constructor
-  · rintro ⟨L, -, rfl⟩
-    exact ⟨(HTLogLink.toD L).1, rfl⟩
-  · rintro ⟨Ξ, rfl⟩
-    obtain ⟨d⟩ := nonempty_toD (ht D a) (ht D (a.1, a.2 + 1))
-    obtain ⟨L, hL, hLΞ⟩ := (vertCoric h a).1.symm ▸ Set.mem_univ (Ξ, d.2)
-    refine ⟨L, hL, ?_⟩
-    change (vertVdash h L, vertArcVdash L) = _
-    unfold vertVdash vertArcVdash vertArcD
-    rw [hLΞ]
-    rfl
-
-end Phase1
 
 /-! ### Vertical arrows do not induce all automorphisms of `D⊢_w` -/
 
@@ -297,6 +269,29 @@ def triAllSymm (c : TriIso D × TriIsoArc D) : TriIso D × TriIsoArc D := (c.1.s
 section Phase1
 
 variable (h : Phase1StripHyp D)
+
+/-- **The pairs (`V^non`-part, `V^arc`-part) of isomorphisms of `D⊢_△` induced by a vertical
+arrow are the mono-analyticisations of all isomorphisms of `D`-prime-strips**
+`n,mD_> ⥲ n,m+1D_>` (IUT III, Thm. 1.5 (i), (iii)). From the vertical coricity `vertCoric`
+(IUT I, Cor. 5.3 (ii) for genuine `F`-prime-strips, under `h`). -/
+theorem vertArcVdash_image (a : ℤ × ℤ) :
+    (fun L => (vertVdash h L, vertArcVdash L)) '' vert D a =
+      {c | ∃ Ξ : (ht D a).theta.toD.IsoClass (ht D (a.1, a.2 + 1)).theta.toD,
+        c = (fun v => (CatIsom.mk (vdashTaut h a v)).symm.trans
+          ((isoClassToVdash (Ξ.1 v)).trans (CatIsom.mk (vdashTaut h (a.1, a.2 + 1) v))),
+          fun w => arcVdashOfD (Ξ.2 w))} := by
+  ext c
+  constructor
+  · rintro ⟨L, -, rfl⟩
+    exact ⟨(HTLogLink.toD L).1, rfl⟩
+  · rintro ⟨Ξ, rfl⟩
+    obtain ⟨d⟩ := nonempty_toD (ht D a) (ht D (a.1, a.2 + 1))
+    obtain ⟨L, hL, hLΞ⟩ := (vertCoric h a).1.symm ▸ Set.mem_univ (Ξ, d.2)
+    refine ⟨L, hL, ?_⟩
+    change (vertVdash h L, vertArcVdash L) = _
+    unfold vertVdash vertArcVdash vertArcD
+    rw [hLΞ]
+    rfl
 
 /-- **One arrow of the log-theta-lattice, read on the whole `D⊢_△`**: the pair induced by an
 element of a vertical arrow (one `L` for both parts), or by elements of a horizontal arrow
