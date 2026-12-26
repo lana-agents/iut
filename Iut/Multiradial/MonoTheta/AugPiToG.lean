@@ -171,8 +171,8 @@ lemma comp_trans_apply {A B C T : Type*} [Group A] [Group B] [Group C] [Group T]
 
 /-- `augT = piToGk ∘ tempToPi` on an element (by definition). -/
 lemma augT_apply {Ω : Type} [Field Ω] [Algebra k Ω] {t : Ω} (DG : GaloisData k t)
-    [IsGalois (AffOrbicurve.K₀ k t) Ω] [IsAlgClosed Ω] (O : ValuationSubring k) (V : ValuationSubring Ω)
-    (hV : V.comap (algebraMap k Ω) = O) (y : Kummer.TempPi DG O V hV) :
+    [IsGalois (AffOrbicurve.K₀ k t) Ω] [IsAlgClosed Ω] (O : ValuationSubring k)
+    (V : ValuationSubring Ω) (hV : V.comap (algebraMap k Ω) = O) (y : Kummer.TempPi DG O V hV) :
     Iut.EtaleTheta.Env.augT DG O V hV y = piToGk DG (Kummer.tempToPi DG O V hV y) :=
   rfl
 
