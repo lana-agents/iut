@@ -1572,6 +1572,10 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         Evaluation maps, Gaussian monoids at the genuine class, and Cor 2.3 (iv) are missing.
       - (iii)(d): beyond `fmod_unit_insulated`, the `∞κ`-coric structures and IUT II Cor 4.7 (iii).
       - `V^arc`.
+  - *Status WP-iii3 (PR pending, branch `wp-iii3`, 2026-12-26): follow-up of WP-iii2, in progress.*
+    Branch = main + merged `origin/wp-iii2` (PR #90 not yet in main). Targets: `lim_N` theta monoids,
+    Frobenius-like theta monoids and their Kummer isomorphisms at `V^bad`, `gkvEquiv ∘ augV = piToG`,
+    IUT III Thm 2.2 (ii) as far as the papers prove it. Status will be recorded here.
 - **WP-ARC** (after Λ2, RAW2, iii) *The archimedean places `V^arc`* (caveat H5; IUT I Ex 3.4, Ex 5.4 (iv);
   IUT II Def 4.9 (v), Cor 4.10 (iv), Prop 4.3, 4.4; IUT III Prop 3.2, Thm 1.5 (iii), Thm 3.11 (i)).
   - *Status (PR #91, branch `wp-arc`, 2026-12-25): (1) H5 partly resolved, with one new §3.1 debt
