@@ -35,8 +35,9 @@ determined only up to `Gal(F̄/F_mod)`.
 
 **Not done.** The compatibility of the localization with the Kummer isomorphisms (IUT II,
 Cor. 4.8 (iii), "compatible, relative to the various [Kummer/"Kummer-theoretic"] isomorphisms of
-(i), (ii)") needs the group-theoretic side (not constructed). The labelled copies (`j`) and the
-`F^⋇_l`-symmetry are not formalised.
+(i), (ii)") needs the group-theoretic side (not constructed); its field-side form (Kummer maps of
+`F̄(x)` and `\bar{(F_mod)_v}(x)`) is `Kappa/KummerLocGenuine.lean` (WP-KAPPA2). The labelled
+copies (`j`) and the `F^⋇_l`-symmetry are not formalised.
 -/
 
 open Polynomial
