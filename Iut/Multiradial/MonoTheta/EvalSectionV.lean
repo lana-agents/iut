@@ -308,7 +308,8 @@ variable (x : RatPoint (DGv D v)) (ht : Genuine.xG (Xv D v).E ∈ x.A)
 (`Kummer.tempPointSection` at the Galois data of `X̲_v`; IUT I Ex. 4.4 (i)): the descent of
 `galA : D_{x.A} → Π^tp_{V'}` along `D_{x.A} ↠ G_{K_v}` (the inertia dies in `Π^tp`). `ht`: the
 coordinate `t` of `X̲_v` is integral at the place (the point is not at the pole of `t`). -/
-noncomputable def evalSecAt : GKV D v →* TempPi (DGv D v) (canonicalValuationSubring (Kv D v)) V' hV' :=
+noncomputable def evalSecAt :
+    GKV D v →* TempPi (DGv D v) (canonicalValuationSubring (Kv D v)) V' hV' :=
   tempPointSection (DGv D v) _ V' hV' x.A x.hk x.hkres x.hrat (DGv_HL D v) hV'A ht
 
 theorem continuous_evalSecAt : Continuous (evalSecAt x ht V' hV' hV'A) :=
