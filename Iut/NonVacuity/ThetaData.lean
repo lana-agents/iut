@@ -15,13 +15,19 @@ quantifying over `D : InitialThetaData.{0}` (such as `thm311` of `Iut/Multiradia
 are therefore not vacuous *because of `InitialThetaData`*; their own hypotheses (`Phase1Hyp D`)
 are a separate question (`Plans/NonVacuity.md`, §3).
 
+Scope: this is non-vacuity of `InitialThetaData` as formalised. Definition 3.1 (a)–(c) are literal;
+(d)–(f) are in the record model, with a genuine `K`-core and record-model type and theta-root
+conditions (debt `IsThetaRootModel`, MR13/MR14). It is not a statement about a stack/tempered
+formalisation of Definition 3.1.
+
 ## The instance
 
 IUT IV, proof of Corollary 2.2, (P7) constructs initial Θ-data from an elliptic curve and a prime
 `ℓ` satisfying (P1)–(P6); the library formalises this as `EllipticCurveData.thetaData`
 (`Iut/Concrete/Existence.lean`), for the Legendre curves of the tripod with the closed term
 `Iut.Tripod.tripodProviders` (stable reduction, rational `6`-torsion, `√−1`, `F/F_mod` Galois of
-degree prime to `ℓ`, torsion bases, Tate parameters; `Iut/Tripod/`). This file chooses:
+degree prime to `ℓ`, torsion bases; `Iut/Tripod/`; the Tate parameters come from `P.tate`). This file
+chooses:
 
 * the point `λ = 3`, i.e. `E₃ : y² = x(x − 1)(x − 3)` with `j(E₃) = 21952/9`, which has
   multiplicative reduction at the places over `3` (`mem_badAll_of_residueChar_eq_three`);

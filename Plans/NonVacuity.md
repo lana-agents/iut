@@ -18,7 +18,7 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
   The existence part of the tripod ABC route (`Iut/Concrete/Existence.lean`,
   `Iut/Anabelian/Existence.lean`, `Iut/Tripod/*`) builds `EllipticCurveData.thetaData : InitialThetaData`
   from a Legendre curve `E_λ : y² = x(x−1)(x−λ)` over its tower field `F_λ`, a prime `ℓ ≥ 7` and
-  five side conditions: (P2) `ℓ ∤ ord_w(q_w)` at every multiplicative place, (P5) a multiplicative
+  four side conditions: (P2) `ℓ ∤ ord_w(q_w)` at every multiplicative place, (P5) a multiplicative
   place of residue characteristic `≠ 2, ℓ`, (P6) `SL₂(𝔽_ℓ) ⊆ im ρ`, and `j(E_λ) ∉ excJ`. All curve-level
   inputs (`tripodProviders`: stable reduction, rational `6`-torsion, `√−1`, `F/F_mod` Galois of
   degree prime to `ℓ`, torsion bases, Tate parameters) are closed terms. (P6) follows from (P2), (P5)
@@ -26,6 +26,10 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
   proved cyclic-subgroup bound `Tripod.cyclicBoundOdd` ([GenEll] Lemma 3.5). What was never written
   down is the choice of one `λ` and one `ℓ` that meets these conditions. WP-NV does this
   (`Iut/NonVacuity/ThetaData.lean`, §5): `λ = 3` and a large prime `ℓ`.
+* **Scope.** Definition 3.1 (a)–(c) are literal in the formalisation. (d)–(f) are in the
+  *record model*: a genuine `K`-core and record-model type and theta-root conditions (debt
+  `IsThetaRootModel`, MR13/MR14). So this shows non-vacuity of the formal structure
+  `InitialThetaData` as formalised, not of a stack/tempered formalisation of Definition 3.1.
 * **No field of `InitialThetaData` is contradictory.** This is proved, not just argued:
   `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`, with only the
   standard three axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -93,8 +97,8 @@ the formalisation takes it as an argument. For `λ ∈ ℚ` it is a computation 
 | `sect` | section `V ⊆ V(K)` of `V(K) ↠ V_mod` | `AdmissiblePrimeData.sect` (Galois action on places, `PlacesOver.lean`) |
 | `local_diagram_cartesian` | local cartesian diagrams | `rfl`-level |
 | `tateX`, `tateC` | Tate uniformisations at `V^bad` | `TateFamily` from Tate's theorem (`tateFamilyOfTorsion`) |
-| `bad_type` | `C_v` of type `(1, ℤ/ℓ)^±` | `localType`: graph line `= M` at the chosen place (uses `SL₂ ⊆ im ρ`, IUT IV proof of Cor. 2.2) |
-| `bad_theta_model` | theta-root model | `localThetaRoot` |
+| `bad_type` | `C_v` of type `(1, ℤ/ℓ)^±` | `localType`: graph line `= M` at the chosen place (uses `SL₂ ⊆ im ρ`, IUT IV proof of Cor. 2.2); record-model condition, not the stack/tempered one (MR13/MR14) |
+| `bad_theta_model` | theta-root model | `localThetaRoot`; record-model `IsThetaRootModel` (debt, MR13/MR14), not the stack/tempered one |
 | `epsilon_graph` | `ε_v` = canonical generator `±1` | proved in `localThetaData` |
 
 Built by `AdmissiblePrimeData.localThetaData` (`Iut/Anabelian/Existence.lean:606`).
@@ -103,8 +107,8 @@ Built by `AdmissiblePrimeData.localThetaData` (`Iut/Anabelian/Existence.lean:606
 
 * Easy: the number field / curve layer, `hj`, (P2), (P5) for a chosen rational `λ`.
 * Big projects, **already done in the library**: stable reduction of `E_λ/F_λ`, the torsion bases,
-  the Galois degree of `F_λ/ℚ(j)`, Tate's theorem, [GenEll] Lemma 3.1 (iii) and 3.5, the anabelian
-  construction of (d)–(f).
+  the Galois degree of `F_λ/ℚ(j)`, Tate's theorem, [GenEll] Lemma 3.1 (iii) and 3.5, the existence
+  construction of (d)–(f) in the record model (not a stack/tempered construction).
 * Contradictory fields: **none** (§5 gives an instance). Points that look dangerous but are not:
   * `q_order_coprime` quantifies over *every* Tate parameter with the right `j`-invariant and every
     uniformizer; by uniqueness of `q_w` (`eq_tateParameterAt`) and independence of the uniformizer
