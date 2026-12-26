@@ -178,24 +178,196 @@ def toNorm : normRat pr →* normCK D where
 
 @[simp] lemma coe_toNorm (γ : normRat pr) : (toNorm pr γ : HodgeTheater.piCmod D) = pr γ.1 := rfl
 
-/-- **Conjugation on `π₁(C̲_K)` by the image of `γ ∈ pr⁻¹(N(π₁(C̲_K)))`.** -/
-def rhoRat : normRat pr →* MulAut (PiCK D) := (conjCK D).comp (toNorm pr)
-
-lemma continuous_rhoRat (γ : normRat pr) : Continuous (rhoRat pr γ) :=
-  continuous_conjCK D (toNorm pr γ)
-
 /-- **The poly-isomorphism of κ-coric pairs induced by an isomorphism `a : A ⟶ B` of `D^⊚`s,
 read through identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`**: the `γ ∈ π₁^{rat}` with
 `pr γ ∈ N(π₁(C̲_K))` such that, for a representative `f` of `a`,
 `eB ≅ (f⁻¹ ⋙ eA) ⋙ (conj (pr γ))_*`. Each such `γ` acts on `π₁^{rat} ↷ M^{∞κ}` by
 `(π, f) ↦ (γπγ⁻¹, γ f)` (`Genuine.pairIso`). A definition; it uses `A`, `B` only through `eA`,
-`eB`, the class `a`, and `pr`. -/
+`eB`, the class `a`, and `pr`, and no `F^{⊢×μ}`-prime-strip. -/
 def kapPoly {A B : DCircCat D} (a : A ⟶ B) (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D) :
     Set (GalMod D) :=
   {γ | ∃ hγ : γ ∈ normRat pr, ∃ f : A.C ≌ B.C, CatIsom.mk f = a ∧
     Nonempty (eB.functor ≅ (f.symm.trans eA).functor ⋙
-      OrbitObj.isoFunctor (contAutOf (rhoRat pr) (continuous_rhoRat pr) ⟨γ, hγ⟩))}
+      OrbitObj.isoFunctor (contAutOf (conjCK D) (continuous_conjCK D) (toNorm pr ⟨γ, hγ⟩)))}
+
+/-- **`kapPoly` depends only on `pr γ`**: with `γ`, every `γ'` with `pr γ' = pr γ` lies in it.
+Proved (formal). -/
+theorem mem_kapPoly_of_pr_eq {A B : DCircCat D} {a : A ⟶ B} {eA : A.C ≌ dCircModel D}
+    {eB : B.C ≌ dCircModel D} {γ γ' : GalMod D} (hγ : γ ∈ kapPoly pr a eA eB)
+    (he : pr γ' = pr γ) : γ' ∈ kapPoly pr a eA eB := by
+  obtain ⟨hn, f, hf, hi⟩ := hγ
+  have hn' : γ' ∈ normRat pr := by
+    change pr γ' ∈ normCK D
+    rw [he]; exact hn
+  have e : toNorm pr ⟨γ', hn'⟩ = toNorm pr ⟨γ, hn⟩ := Subtype.ext he
+  exact ⟨hn', f, hf, by rw [e]; exact hi⟩
+
+/-- **The indeterminacy "inner automorphisms determined by elements of the kernel of this natural
+surjection"** (IUT I, Ex. 5.1 (i)): `kapPoly` is a union of cosets of `ker pr`. Proved. -/
+theorem kapPoly_mul_ker {A B : DCircCat D} {a : A ⟶ B} {eA : A.C ≌ dCircModel D}
+    {eB : B.C ≌ dCircModel D} {γ k : GalMod D} (hγ : γ ∈ kapPoly pr a eA eB)
+    (hk : k ∈ pr.ker) : γ * k ∈ kapPoly pr a eA eB ∧ k * γ ∈ kapPoly pr a eA eB := by
+  rw [MonoidHom.mem_ker] at hk
+  exact ⟨mem_kapPoly_of_pr_eq pr hγ (by rw [map_mul, hk, mul_one]),
+    mem_kapPoly_of_pr_eq pr hγ (by rw [map_mul, hk, one_mul])⟩
+
+/-- **The identity of a `D^⊚` induces the identity of the κ-coric pair** (`1 ∈ kapPoly (𝟙 A)`).
+Proved. -/
+theorem one_mem_kapPoly {A : DCircCat D} (eA : A.C ≌ dCircModel D) :
+    (1 : GalMod D) ∈ kapPoly pr (𝟙 A) eA eA := by
+  have hn : (1 : GalMod D) ∈ normRat pr := (normRat pr).one_mem
+  have e : toNorm pr ⟨1, hn⟩ = 1 := map_one (toNorm pr)
+  refine ⟨hn, CategoryTheory.Equivalence.refl, rfl, ?_⟩
+  rw [e]
+  exact ⟨(Functor.rightUnitor eA.functor).symm ≪≫
+    Functor.isoWhiskerLeft eA.functor (isoFunctorOne (conjCK D) (continuous_conjCK D)).symm⟩
+
+/-- **Functoriality**: `kapPoly b * kapPoly a ⊆ kapPoly (a ≫ b)`. Proved. -/
+theorem kapPoly_comp {A B C : DCircCat D} {a : A ⟶ B} {b : B ⟶ C} {eA : A.C ≌ dCircModel D}
+    {eB : B.C ≌ dCircModel D} {eC : C.C ≌ dCircModel D} {γ γ' : GalMod D}
+    (hγ : γ ∈ kapPoly pr a eA eB) (hγ' : γ' ∈ kapPoly pr b eB eC) :
+    γ' * γ ∈ kapPoly pr (a ≫ b) eA eC := by
+  obtain ⟨hn, f, rfl, ⟨i⟩⟩ := hγ
+  obtain ⟨hn', f', rfl, ⟨j⟩⟩ := hγ'
+  have hm : γ' * γ ∈ normRat pr := (normRat pr).mul_mem hn' hn
+  have e : toNorm pr ⟨γ' * γ, hm⟩ = toNorm pr ⟨γ', hn'⟩ * toNorm pr ⟨γ, hn⟩ :=
+    map_mul (toNorm pr) ⟨γ', hn'⟩ ⟨γ, hn⟩
+  refine ⟨hm, f.trans f', ?_, ?_⟩
+  · rw [DCircCat.comp_def, CatIsom.trans_mk]
+  · rw [e]
+    exact ⟨j ≪≫ Functor.isoWhiskerRight (Functor.isoWhiskerLeft f'.inverse i) _ ≪≫
+      Functor.isoWhiskerLeft (f'.inverse ⋙ f.inverse ⋙ eA.functor)
+        (isoFunctorMul (conjCK D) (continuous_conjCK D) _ _).symm⟩
+
+/-- **Every isomorphism of `D^⊚`s induces a poly-isomorphism of the κ-coric pairs**:
+`kapPoly pr a eA eB` is nonempty, for `pr` surjective and any two identifications of `B` related
+by conjugation by `N(π₁(C̲_K))` (Phase I: `Mmod.allRelated`). Proved: the conjugating element is
+lifted along `pr`. -/
+theorem kapPoly_nonempty (hsurj : Function.Surjective pr) {A B : DCircCat D}
+    (hB : HShell.AllRelated (conjCK D) (continuous_conjCK D) B.C) (a : A ⟶ B)
+    (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D) : (kapPoly pr a eA eB).Nonempty := by
+  obtain ⟨f, hf⟩ := CatIsom.mk_surjective (show CatIsom A.C B.C from a)
+  obtain ⟨g, ⟨i⟩⟩ := hB (f.symm.trans eA) eB
+  obtain ⟨γ, hγ⟩ := hsurj g
+  have hn : γ ∈ normRat pr := by
+    change pr γ ∈ normCK D
+    rw [hγ]; exact g.2
+  have e : toNorm pr ⟨γ, hn⟩ = g := Subtype.ext hγ
+  exact ⟨γ, hn, f, hf, by rw [e]; exact ⟨i⟩⟩
 
 end Poly
+
+/-! ### Every element of `π₁^{rat}` is an automorphism of the κ-coric pairs -/
+
+/-- **`γ ∈ π₁^{rat}` maps `M^{∞κ}` bijectively onto itself.** Proved (WP-KAPPA2's
+`apply_mem_MInfKappa` for `γ` and `γ⁻¹`). -/
+theorem apply_mem_MInfKappa_iff (γ : GalMod D) (f : LbarC D) :
+    γ f ∈ MInfKappa D ↔ f ∈ MInfKappa D := by
+  refine ⟨fun h => ?_, apply_mem_MInfKappa D γ⟩
+  have := apply_mem_MInfKappa D γ⁻¹ h
+  rwa [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply] at this
+
+/-- `γ ∈ π₁^{rat}` fixes the elements of `U_L = F_mod^×` (as scalars in `\bar{L}_C`). Proved. -/
+lemma apply_C_ULmod (γ : GalMod D) {c : D.Fbarˣ} (hc : c ∈ ULmod D) :
+    γ (algebraMap (RatFunc D.Fbar) (LbarC D) (RatFunc.C (c : D.Fbar))) =
+      algebraMap (RatFunc D.Fbar) (LbarC D) (RatFunc.C (c : D.Fbar)) := by
+  obtain ⟨x, rfl⟩ := hc
+  have e : ∀ y : D.Fbar, algebraMap (RatFunc D.Fbar) (LbarC D) (RatFunc.C y) =
+      algebraMap D.Fbar (LbarC D) y := fun y => by
+    rw [← RatFunc.algebraMap_eq_C, ← IsScalarTower.algebraMap_apply]
+  rw [e, ← coef_commutes]
+  congr 1
+  exact (coef γ).commutes (x : Fmod D)
+
+/-- **`γ ∈ π₁^{rat}` maps `M^{∞κ×}` bijectively onto itself.** Proved (`U_L` is fixed). -/
+theorem apply_mem_MInfKappaTimes_iff (γ : GalMod D) (f : LbarC D) :
+    γ f ∈ MInfKappaTimes D ↔ f ∈ MInfKappaTimes D := by
+  have key : ∀ (γ : GalMod D) (f : LbarC D), f ∈ MInfKappaTimes D → γ f ∈ MInfKappaTimes D := by
+    rintro γ f ⟨c, hc, hf⟩
+    refine ⟨c, hc, ?_⟩
+    have := apply_mem_MInfKappa D γ hf
+    rwa [map_mul, apply_C_ULmod γ hc] at this
+  refine ⟨fun h => ?_, key γ f⟩
+  have := key γ⁻¹ _ h
+  rwa [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply] at this
+
+/-! ### The localization poly-morphism at `v ∈ V^non` is stabilized by `π₁^{rat}` -/
+
+section Loc
+
+variable {v : NumberField.FinitePlace (Fmod D)}
+
+/-- **`ι ∘ γ|_{F̄}`**: the twist of an `F_mod`-embedding `ι : F̄ ↪ \bar{(F_mod)_v}` by
+`γ ∈ π₁^{rat}`. -/
+def LocEmb.twist (ι : LocEmb D v) (γ : GalMod D) : LocEmb D v :=
+  ⟨ι.1.comp (coef γ : D.Fbar →+* D.Fbar), by
+    rw [RingHom.comp_assoc, show ((coef γ : D.Fbar →+* D.Fbar)).comp
+      (algebraMap (Fmod D) D.Fbar) = algebraMap (Fmod D) D.Fbar from
+        RingHom.ext fun x => (coef γ).commutes x]
+    exact ι.2⟩
+
+lemma mapRat_mapRat {k k' k'' : Type*} [Field k] [Field k'] [Field k''] (κ : k →+* k')
+    (ι : k' →+* k'') (h : RatFunc k) : mapRat ι (mapRat κ h) = mapRat (ι.comp κ) h := by
+  rw [eq_num_div_denom h, mapRat_div, mapRat_div, mapRat_div, Polynomial.map_map,
+    Polynomial.map_map]
+
+lemma locAlg_apply (ι : LocEmb D v) (h : RatFunc D.Fbar) :
+    letI := locAlg ι
+    algebraMap (RatFunc D.Fbar) (KV D v) h = mapRat ι.1 h := by
+  change RatFunc.mapRingHom _ _ h = _
+  rw [RatFunc.coe_mapRingHom_eq_coe_map]
+
+lemma locAlg_algebraMap_Om (ι : LocEmb D v) (h : RatFunc D.Fbar) :
+    letI := locAlg ι
+    algebraMap (RatFunc D.Fbar) (OmV D v) h = algebraMap (KV D v) (OmV D v) (mapRat ι.1 h) := by
+  letI := locAlg ι
+  change algebraMap (KV D v) (OmV D v) (algebraMap (RatFunc D.Fbar) (KV D v) h) = _
+  rw [locAlg_apply]
+
+lemma locPhi_algebraMap (ι : LocEmb D v) (Φ : LocPhi ι) (h : RatFunc D.Fbar) :
+    Φ.toRingHom (algebraMap (RatFunc D.Fbar) (LbarC D) h) =
+      algebraMap (KV D v) (OmV D v) (mapRat ι.1 h) := by
+  letI := locAlg ι
+  rw [← LocPhi.commutes, locAlg_algebraMap_Om]
+
+/-- **`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`** for every `Φ` over `ι` and `γ ∈ π₁^{rat}`. Proved
+(`γ` acts on `F̄(x)` through its coefficients, `KSol.apply_algebraMap`). -/
+theorem locPhi_comp (ι : LocEmb D v) (Φ : LocPhi ι) (γ : GalMod D) :
+    ∃ Φ' : LocPhi (ι.twist γ), ∀ x, Φ'.toRingHom x = Φ.toRingHom (γ x) := by
+  letI := locAlg (ι.twist γ)
+  refine ⟨{ toRingHom := Φ.toRingHom.comp (γ : LbarC D →+* LbarC D), commutes' := ?_ }, ?_⟩
+  · intro h
+    change Φ.toRingHom (γ (algebraMap (RatFunc D.Fbar) (LbarC D) h)) =
+      algebraMap (RatFunc D.Fbar) (OmV D v) h
+    rw [apply_algebraMap, locPhi_algebraMap, locAlg_algebraMap_Om, mapRat_mapRat]
+    rfl
+  · intro x
+    rfl
+
+/-- **The localization poly-morphism is stabilized by `π₁^{rat}`**: the set of all
+localizations `Φ(f)` (`ι` and `Φ` over `ι` arbitrary) of `γ f` equals that of `f`. Proved. -/
+theorem loc_image_eq (γ : GalMod D) (f : LbarC D) :
+    {y : OmV D v | ∃ (ι : LocEmb D v) (Φ : LocPhi ι), Φ.toRingHom (γ f) = y} =
+      {y | ∃ (ι : LocEmb D v) (Φ : LocPhi ι), Φ.toRingHom f = y} := by
+  ext y
+  constructor
+  · rintro ⟨ι, Φ, rfl⟩
+    obtain ⟨Φ', hΦ'⟩ := locPhi_comp ι Φ γ
+    exact ⟨_, Φ', hΦ' f⟩
+  · rintro ⟨ι, Φ, rfl⟩
+    obtain ⟨Φ', hΦ'⟩ := locPhi_comp ι Φ γ⁻¹
+    refine ⟨_, Φ', ?_⟩
+    rw [hΦ', ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
+
+/-- **Every localization maps `M^{∞κ}` into `M^{∞κ}_v`** (IUT II, Cor. 4.8 (iii), the κ-part of
+`M_{∞κ} → M_{∞κv}`). Proved (`IsInfKappaCoric.map`). -/
+theorem loc_mem_MInfKappaV (ι : LocEmb D v) (Φ : LocPhi ι) {f : LbarC D}
+    (hf : f ∈ MInfKappa D) : Φ.toRingHom f ∈ MInfKappaV D v := by
+  have hg : gMod D ≠ 0 := by
+    intro h; have := natDegree_gMod D; rw [h, Polynomial.natDegree_zero] at this; omega
+  have := IsInfKappaCoric.map ι.1 hg Φ.toRingHom (fun h => locPhi_algebraMap ι Φ h) hf
+  rwa [map_gMod] at this
+
+end Loc
 
 end Iut.Multiradial.Kappa.Genuine
