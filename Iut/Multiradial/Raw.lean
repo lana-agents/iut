@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Global.KummerMMOD
-import Iut.Multiradial.LogShell.ArcPacket
+import Iut.Multiradial.LogShell.ArcPacketVol
 import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.MonoTheta.GaussSS
 
@@ -74,7 +74,12 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   the norm on elementary tensors is proved to be the product of the direct sum metrics,
   `norm_sq_arcTprod`). The value and the datum do not depend on `P`; naturality holds by
   construction; the independence of the identifications (label permutations, id/conj on each
-  factor) is proved (`ArcReading.image_act_arcIntegral`). No archimedean log-volumes.
+  factor) is proved (`ArcReading.image_act_arcIntegral`).
+* **(a), archimedean log-volumes** (`arcNvolF`, datum `arcNvolRun`, WP-ARC2): the
+  procession-normalised log-volume at `v_ℚ = ∞` (`LogShell.arcProcVol`, IUT III, Prop. 3.9 (i),
+  (ii)), in the same coordinates; normalised by the mono-analytic integral structures (not by the
+  local holomorphic ones, see `LogShell/ArcPacketVol.lean`). Naturality holds by construction; the
+  packet-normalisation and the independence of the identifications are proved.
 * **(c), the number field** (`modF`, datum `modRun`): the input-independent functor with value
   `Set (∏_{w fin} K_w × ∏_{w arc} K_w)` and datum `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk` at the
   tautological `∘D^⊚`, i.e. the Kummer classes of `F_mod^×`, localised). It **does not depend on
@@ -581,6 +586,28 @@ def arcIntegralRun (_P : Input D) : (arcIntegralF D).obj _P := fun j => LogShell
 `LogShell.ArcReading.image_act_arcIntegral` (independence of the identifications). -/
 theorem arcIntegralF_map_run {P Q : Input D} (f : P ⟶ Q) :
     (arcIntegralF D).map f (arcIntegralRun D P) = arcIntegralRun D Q :=
+  rfl
+
+/-! ### (a) The procession-normalised log-volumes of the archimedean packets (WP-ARC2) -/
+
+/-- **(a), procession-normalised log-volume functions at `v_ℚ = ∞`**:
+`P ↦ (∏_j Set (log(S_j; D⊢_∞)) → ℝ)`, in the coordinates of the model (as `arcIntegralF`). -/
+def arcNvolF : Input D ⥤ Type :=
+  constF ((∀ j : Fin (lstar D + 1), Set (LogShell.ArcPkt D j)) → ℝ)
+
+/-- **The datum**: the procession-normalised log-volume at `v_ℚ = ∞` (IUT III, Prop. 3.9 (i), (ii);
+`LogShell.arcProcVol`: the average over the capsules of the packet-normalised log-volumes
+`∑_c w(c) · μ^log_c`). Proved about it (`LogShell/ArcPacketVol.lean`): the packet-normalisation
+(`arcProcVol_smul`: scaling by `r > 0` adds `log r`), invariance under every change of the
+identifications (`ArcReading.arcPacketVol_act`) and under `−1` (`arcPacketVol_neg`). Its value on
+the integral structures is `0` **by definition** (`arcProcVol_arcIntegral`). -/
+def arcNvolRun (_P : Input D) : (arcNvolF D).obj _P := LogShell.arcProcVol D
+
+/-- The archimedean log-volume datum is natural: **holds by construction** (fixed value). The
+content is the invariance `LogShell.ArcReading.arcPacketVol_act` (independence of the
+identifications). -/
+theorem arcNvolF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (arcNvolF D).map f (arcNvolRun D P) = arcNvolRun D Q :=
   rfl
 
 end Raw
