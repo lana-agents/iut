@@ -398,8 +398,8 @@ published inputs, two of them with a **(verify)** mark on the exact form; see `P
 
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
 deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP` (only the
-field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at `V^arc` its last clause uses only the horizontal arrows
-(full by construction); (ii) and (iii) are conjunctions of partial results,
+field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at
+`V^arc` its last clause uses only the horizontal arrows (full by construction); (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a) and the `F_mod`-insulation
 of (d), at `V^non`. `InitialThetaData` is nonempty
