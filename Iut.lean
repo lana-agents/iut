@@ -520,6 +520,12 @@ import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
+import Iut.Multiradial.ModFrob.Basic
+import Iut.Multiradial.ModFrob.Data
+import Iut.Multiradial.ModFrob.Haar
+import Iut.Multiradial.ModFrob.Lattice
+import Iut.Multiradial.ModFrob.LogVol
+import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.GaussMonoid
