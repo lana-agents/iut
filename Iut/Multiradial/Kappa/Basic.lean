@@ -62,6 +62,8 @@ open Polynomial
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 namespace Iut.Multiradial.Kappa
 
 variable {k : Type*} [Field k]
@@ -307,5 +309,225 @@ structure IsKappaCoric (g : k[X]) (f : RatFunc k) : Prop where
   avoid_root : ∀ e, g.IsRoot e → ordAt e f = 0
   /-- "`f` restricts to a root of unity at every strictly critical point". -/
   root_of_unity : ∀ e, g.IsRoot e → IsOfFinOrder (value e f)
+
+
+/-! ### Roots of unity in a field -/
+
+section RootsOfUnity
+
+variable {M : Type*} [CommMonoid M]
+
+lemma isOfFinOrder_of_pow {x : M} {n : ℕ} (hn : 0 < n) (h : IsOfFinOrder (x ^ n)) :
+    IsOfFinOrder x := by
+  obtain ⟨m, hm, hxm⟩ := (isOfFinOrder_iff_pow_eq_one).1 h
+  exact (isOfFinOrder_iff_pow_eq_one).2 ⟨n * m, Nat.mul_pos hn hm, by rw [pow_mul, hxm]⟩
+
+lemma isOfFinOrder_mul {x y : M} (hx : IsOfFinOrder x) (hy : IsOfFinOrder y) :
+    IsOfFinOrder (x * y) :=
+  (Commute.all x y).isOfFinOrder_mul hx hy
+
+end RootsOfUnity
+
+lemma isOfFinOrder_inv' {x : k} (hx : IsOfFinOrder x) : IsOfFinOrder x⁻¹ := by
+  obtain ⟨m, hm, hxm⟩ := (isOfFinOrder_iff_pow_eq_one).1 hx
+  exact (isOfFinOrder_iff_pow_eq_one).2 ⟨m, hm, by rw [inv_pow, hxm, inv_one]⟩
+
+lemma ne_zero_of_isOfFinOrder {x : k} (hx : IsOfFinOrder x) : x ≠ 0 := by
+  rintro rfl
+  obtain ⟨m, hm, h0⟩ := (isOfFinOrder_iff_pow_eq_one).1 hx
+  rw [zero_pow hm.ne'] at h0
+  exact zero_ne_one h0
+
+/-! ### Elementary properties of κ-coric functions (IUT I, Rem. 3.1.7 (i), (ii)) -/
+
+variable {g : k[X]}
+
+namespace IsKappaCoric
+
+lemma denom_eval_ne_zero_root {f : RatFunc k} (hf : IsKappaCoric g f) {e : k} (he : g.IsRoot e) :
+    f.denom.eval e ≠ 0 :=
+  Kappa.denom_eval_ne_zero hf.ne_zero (hf.avoid_root e he).ge
+
+/-- **Roots of unity are κ-coric** (constant functions: the first condition is vacuous, the
+divisor is empty). -/
+theorem C_of_isOfFinOrder {c : k} (hc : IsOfFinOrder c) : IsKappaCoric g (RatFunc.C c) where
+  ne_zero := by simpa using ne_zero_of_isOfFinOrder hc
+  poles h := absurd ⟨c, rfl⟩ h
+  algebraic a h := absurd (ordAt_C a (ne_zero_of_isOfFinOrder hc)) h
+  avoid_inf := ordInf_C c
+  avoid_root e _ := ordAt_C e (ne_zero_of_isOfFinOrder hc)
+  root_of_unity e _ := by rwa [value_C]
+
+/-- **A constant κ-coric function is a root of unity** (given a strictly critical point). -/
+theorem isOfFinOrder_of_C {c : k} (h : IsKappaCoric g (RatFunc.C c)) {e : k} (he : g.IsRoot e) :
+    IsOfFinOrder c := by
+  simpa [value_C] using h.root_of_unity e he
+
+/-- **IUT I, Rem. 3.1.7 (i): "if `c ∈ ar{L}` and `f` are such that both `f` and `c · f` are
+κ-coric, then `c` is a root of unity"** (given a strictly critical point `e`, i.e. a root of `g`;
+for the genuine `g` of degree 3 over an algebraically closed field it exists). Proved. -/
+theorem isOfFinOrder_of_mul {f : RatFunc k} {c : k} (hf : IsKappaCoric g f)
+    (hcf : IsKappaCoric g (RatFunc.C c * f)) {e : k} (he : g.IsRoot e) : IsOfFinOrder c := by
+  have hv := hcf.root_of_unity e he
+  rw [value_mul e (by simp) (hf.denom_eval_ne_zero_root he), value_C] at hv
+  have hfv := hf.root_of_unity e he
+  have hne := ne_zero_of_isOfFinOrder hfv
+  have := isOfFinOrder_mul hv (isOfFinOrder_inv' hfv)
+  rwa [mul_assoc, mul_inv_cancel₀ hne, mul_one] at this
+
+lemma ord_pos_iff_pow {f : RatFunc k} (hf : f ≠ 0) {n : ℕ} (hn : 0 < n) (P : Option k) :
+    0 < ord P (f ^ n) ↔ 0 < ord P f := by
+  rw [ord_pow P hf]
+  constructor
+  · intro h; by_contra h'; rw [not_lt] at h'
+    have : (n : ℤ) * ord P f ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) h'
+    omega
+  · intro h; exact mul_pos (by exact_mod_cast hn) h
+
+lemma ord_neg_iff_pow {f : RatFunc k} (hf : f ≠ 0) {n : ℕ} (hn : 0 < n) (P : Option k) :
+    ord P (f ^ n) < 0 ↔ ord P f < 0 := by
+  rw [ord_pow P hf]
+  constructor
+  · intro h; by_contra h'; rw [not_lt] at h'
+    have : 0 ≤ (n : ℤ) * ord P f := mul_nonneg (by positivity) h'
+    omega
+  · intro h; exact mul_neg_of_pos_of_neg (by exact_mod_cast hn) h
+
+/-- A κ-coric function outside `ar{L}` has a pole. -/
+lemma exists_pole {f : RatFunc k} (hf : IsKappaCoric g f) (hc : f ∉ Set.range RatFunc.C) :
+    ∃ P, ord P f < 0 :=
+  ((hf.poles hc).1).exists
+
+/-- Constants have order `0` everywhere. -/
+lemma ord_eq_zero_of_mem_range {f : RatFunc k} (hf : f ≠ 0) (hc : f ∈ Set.range RatFunc.C)
+    (P : Option k) : ord P f = 0 := by
+  obtain ⟨c, rfl⟩ := hc
+  exact ord_C P (by rintro rfl; simp at hf)
+
+/-- **IUT I, Rem. 3.1.7 (i): "whenever `f ∉ ar{L}`, it is never the case that both `f` and
+`f⁻¹` are κ-coric"**: two distinct zeroes of `f` would be two poles of `f⁻¹`. Proved. -/
+theorem not_inv {f : RatFunc k} (hf : IsKappaCoric g f) (hc : f ∉ Set.range RatFunc.C) :
+    ¬ IsKappaCoric g f⁻¹ := by
+  intro hf'
+  obtain ⟨-, P, Q, hPQ, hP, hQ⟩ := hf.poles hc
+  have hc' : f⁻¹ ∉ Set.range RatFunc.C := by
+    rintro ⟨c, hc'⟩
+    exact hc ⟨c⁻¹, by rw [map_inv₀, hc', inv_inv]⟩
+  obtain ⟨⟨R, -, hR⟩, -⟩ := hf'.poles hc'
+  have hP' : ord P f⁻¹ < 0 := by rw [ord_inv P hf.ne_zero]; omega
+  have hQ' : ord Q f⁻¹ < 0 := by rw [ord_inv Q hf.ne_zero]; omega
+  exact hPQ ((hR P hP').trans (hR Q hQ').symm)
+
+/-- **Positive powers of κ-coric functions are κ-coric.** Proved. -/
+theorem pow {f : RatFunc k} (hf : IsKappaCoric g f) {n : ℕ} (hn : 0 < n) :
+    IsKappaCoric g (f ^ n) where
+  ne_zero := pow_ne_zero _ hf.ne_zero
+  poles hc := by
+    have hfc : f ∉ Set.range RatFunc.C := by
+      rintro ⟨c, rfl⟩; exact hc ⟨c ^ n, by rw [map_pow]⟩
+    obtain ⟨⟨P, hP, hu⟩, Q, R, hQR, hQ, hR⟩ := hf.poles hfc
+    refine ⟨⟨P, (ord_neg_iff_pow hf.ne_zero hn P).2 hP, fun P' h =>
+      hu P' ((ord_neg_iff_pow hf.ne_zero hn P').1 h)⟩, Q, R, hQR,
+      (ord_pos_iff_pow hf.ne_zero hn Q).2 hQ, (ord_pos_iff_pow hf.ne_zero hn R).2 hR⟩
+  algebraic a h := hf.algebraic a (by
+    rw [ordAt_pow a hf.ne_zero] at h; intro h0; rw [h0, mul_zero] at h; exact h rfl)
+  avoid_inf := by rw [ordInf_pow hf.ne_zero, hf.avoid_inf, mul_zero]
+  avoid_root e he := by rw [ordAt_pow e hf.ne_zero, hf.avoid_root e he, mul_zero]
+  root_of_unity e he := by
+    rw [value_pow e hf.ne_zero (hf.avoid_root e he).ge]
+    exact (hf.root_of_unity e he).pow
+
+end IsKappaCoric
+
+/-- **Over an algebraically closed field, a rational function without zeroes or poles in `k` is
+constant.** -/
+theorem mem_range_C_of_ordAt_eq_zero [IsAlgClosed k] {f : RatFunc k} (hf : f ≠ 0)
+    (h : ∀ a, ordAt a f = 0) : f ∈ Set.range RatFunc.C := by
+  have hn0 := RatFunc.num_ne_zero hf
+  have hd0 := f.denom_ne_zero
+  have hcop := f.isCoprime_num_denom
+  -- neither `num` nor `denom` has a root
+  have hno : ∀ a, f.num.eval a ≠ 0 ∧ f.denom.eval a ≠ 0 := by
+    intro a
+    have ha := h a
+    unfold ordAt at ha
+    obtain ⟨u, v, huv⟩ := hcop
+    have := congrArg (Polynomial.eval a) huv
+    simp only [eval_add, eval_mul, eval_one] at this
+    constructor
+    · intro h0
+      have h1 : 0 < f.num.rootMultiplicity a := (rootMultiplicity_pos hn0).2 h0
+      have h2 : f.denom.eval a = 0 :=
+        (rootMultiplicity_pos hd0).1 (by omega)
+      rw [h0, h2] at this; simp at this
+    · intro h0
+      have h1 : 0 < f.denom.rootMultiplicity a := (rootMultiplicity_pos hd0).2 h0
+      have h2 : f.num.eval a = 0 :=
+        (rootMultiplicity_pos hn0).1 (by omega)
+      rw [h0, h2] at this; simp at this
+  have hdeg : ∀ p : k[X], (∀ a, p.eval a ≠ 0) → p = Polynomial.C (p.coeff 0) := by
+    intro p hp
+    apply eq_C_of_degree_le_zero
+    by_contra hlt
+    rw [not_le] at hlt
+    obtain ⟨a, ha⟩ := IsAlgClosed.exists_root p (ne_of_gt hlt)
+    exact hp a ha
+  have hn := hdeg _ fun a => (hno a).1
+  have hd := hdeg _ fun a => (hno a).2
+  have hd1 : f.denom = 1 := by
+    have hm := RatFunc.monic_denom f
+    rw [hd] at hm ⊢
+    have : f.denom.coeff 0 = 1 := by
+      have := hm.leadingCoeff
+      rwa [leadingCoeff_C] at this
+    rw [this, map_one]
+  refine ⟨f.num.coeff 0, ?_⟩
+  have e := eq_num_div_denom f
+  rw [hd1, map_one, div_one, hn, RatFunc.algebraMap_C] at e
+  exact e.symm
+
+/-- **IUT I, Rem. 3.1.7 (ii), the step behind "an element `f ∈ ar{L} · L_C` is κ-coric if and
+only if it is ∞κ-coric"**: if a positive power of `f ∈ k(x)` is κ-coric, so is `f`. Proved
+(`k` algebraically closed). -/
+theorem isKappaCoric_of_pow [IsAlgClosed k] {f : RatFunc k} {n : ℕ} (hn : 0 < n) (hf0 : f ≠ 0)
+    (h : IsKappaCoric g (f ^ n)) : IsKappaCoric g f where
+  ne_zero := hf0
+  poles hc := by
+    have hcn : f ^ n ∉ Set.range RatFunc.C := by
+      intro hcn
+      apply hc
+      apply mem_range_C_of_ordAt_eq_zero hf0
+      intro a
+      have := IsKappaCoric.ord_eq_zero_of_mem_range (pow_ne_zero _ hf0) hcn (some a)
+      rw [ord_pow _ hf0] at this
+      simpa [hn.ne'] using this
+    obtain ⟨⟨P, hP, hu⟩, Q, R, hQR, hQ, hR⟩ := h.poles hcn
+    exact ⟨⟨P, (IsKappaCoric.ord_neg_iff_pow hf0 hn P).1 hP, fun P' h' =>
+      hu P' ((IsKappaCoric.ord_neg_iff_pow hf0 hn P').2 h')⟩, Q, R, hQR,
+      (IsKappaCoric.ord_pos_iff_pow hf0 hn Q).1 hQ, (IsKappaCoric.ord_pos_iff_pow hf0 hn R).1 hR⟩
+  algebraic a ha := h.algebraic a (by
+    rw [ordAt_pow a hf0]; exact mul_ne_zero (by exact_mod_cast hn.ne') ha)
+  avoid_inf := by
+    have := h.avoid_inf
+    rw [ordInf_pow hf0] at this
+    simpa [hn.ne'] using this
+  avoid_root e he := by
+    have := h.avoid_root e he
+    rw [ordAt_pow e hf0] at this
+    simpa [hn.ne'] using this
+  root_of_unity e he := by
+    have h0 : ordAt e f = 0 := by
+      have := h.avoid_root e he
+      rw [ordAt_pow e hf0] at this
+      simpa [hn.ne'] using this
+    have := h.root_of_unity e he
+    rw [value_pow e hf0 h0.ge] at this
+    exact isOfFinOrder_of_pow hn this
+
+/-- **Constant κ-coric functions are exactly the roots of unity** (given a strictly critical
+point). -/
+theorem isKappaCoric_C_iff {c : k} {e : k} (he : g.IsRoot e) :
+    IsKappaCoric g (RatFunc.C c) ↔ IsOfFinOrder c :=
+  ⟨fun h => h.isOfFinOrder_of_C he, IsKappaCoric.C_of_isOfFinOrder⟩
 
 end Iut.Multiradial.Kappa
