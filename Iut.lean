@@ -195,6 +195,7 @@ import Iut.EtaleTheta.Env.GaussMonoid
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
+import Iut.EtaleTheta.Env.LimN
 import Iut.EtaleTheta.Env.Model
 import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
@@ -243,6 +244,7 @@ import Iut.EtaleTheta.TemperedLevelTwo
 import Iut.EtaleTheta.TemperedNGonInput
 import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
+import Iut.EtaleTheta.ThetaClassFrob
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
@@ -495,6 +497,8 @@ import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
+import Iut.Multiradial.Kummer.ThetaLink2
+import Iut.Multiradial.Kummer.ThetaLink3
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
@@ -526,12 +530,14 @@ import Iut.Multiradial.ModFrob.Haar
 import Iut.Multiradial.ModFrob.Lattice
 import Iut.Multiradial.ModFrob.LogVol
 import Iut.Multiradial.ModFrob.Rlf
+import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineRigidity
+import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaMonoid
