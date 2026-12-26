@@ -1947,3 +1947,4 @@ Iut.Multiradial.ModFrob.TorHom.integral	def
 Iut.Multiradial.ModFrob.IdObj.principal	def
 Iut.Multiradial.ModFrob.IdObj.almost	def
 Iut.Multiradial.ModFrob.IdHom.integral	def
+Iut.Multiradial.ModFrob.RlfHom.integral	def
