@@ -8,6 +8,14 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-KAPPA (2026-12-26, PR #94, Multiradial/Kappa/*.lean): the κ-, ∞κ-, ∞κ×-coric structures of the
+# genuine Θ-data (IUT I Rem 3.1.7 (i), (ii)), the radial/coric decoupling (IUT III Rem 2.3.2) and the
+# cyclotomic rigidity for κ-coric Kummer classes (IUT I Ex 5.1 (v), IUT III Rem 2.3.3) are PROVED with no
+# named hypothesis; no line added, no count changed (no debt identifier occurs in the new files).
+# WP-MOD (2026-12-26, PR #95, Multiradial/ModFrob/*.lean): no named debt added and no named hypothesis
+# mentioned (counts unchanged). The product formula for the datum (c) is proved from Mathlib's
+# NumberField.prod_abs_eq_one; the "mod" non-compatibility of IUT III Thm 3.11 (ii)(c) / Rem 3.10.1 (i)
+# is not formalised and, having no consumer, is not a debt (reason in ModFrob/Lattice.lean).
 # WP-C4 (2026-12-24, PR #68, Global/CycloRigid.lean): cyclotomic rigidity for the global data (c)
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
@@ -280,7 +288,8 @@ Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # WP-30 merge of main after #91 (WP-ARC, 2026-12-26): Phase1StripHyp 13 + 1 (main's restrict0Full_etalePicture)
 # = 14; LatticeUniformization 18 -> 19 (Thm311.lean, docstring of Thm311i: it is NOT used by thm311). The third
 # conjunct of Thm311i (V^arc, restrict0Full_etalePicture) uses Phase1StripHyp only; Phase1Hyp is unchanged.
-Phase1Hyp	23	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+# PR #90 merge with main (2026-12-26): recount, Phase1Hyp 23 -> 22 lines (no docstring of this PR mentions it).
+Phase1Hyp	22	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities

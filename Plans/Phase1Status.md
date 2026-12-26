@@ -18,12 +18,16 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
   lemmas `thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`, `thm311_ii_c_nonInterference`,
   `thm311_ii_c_logKummer`. (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
-  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. Several conjuncts hold
+  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. (iii)(b) now exists
+  at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a) conjugated by `natEnv`), but is
+  not included in `Thm311iii`/`thm311`; see `Kummer.thm311_iii_partial`. Several conjuncts hold
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
-  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), `V^arc` in (ii) and (iii))
+  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b) in `thm311`, (c), most of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
-- **`thm311` may be vacuous.** The library constructs no `InitialThetaData` (IUT I Def 3.1), so it is not
-  shown that any `D` exists. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
+- **`thm311` may be vacuous.** `InitialThetaData` is nonempty
+  (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
+  as formalised: Def 3.1 (a)–(c) literal, (d)–(f) record model), but no `D` is shown to satisfy
+  `Phase1Hyp D`. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
   formalised (§3.1).
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
@@ -145,7 +149,8 @@ only through its unit portion.
   n,∘D⊢_{v_ℚ})`; (b) itself (`Ψ^⊥_{F_LGP} ⥲ Ψ^⊥_LGP`, not constructed); the Frobenioids `F^⊛_MOD`,
   `F^⊛_mod`, `F^{⊛ℝ}` and the `F⊩`-strips of (c); the non-compatibility of `M_mod` with the log-links
   (Rem 3.10.1 (i)).
-- (iii): (b) (`F⊩_env`, Prop 2.1 (vi)); (c) (`n,∘R` of Cor 2.3 (ii), the evaluation maps, the mono-theta
+- (iii): (b) beyond `Kummer.envConj_image` (`F⊩_env`, Prop 2.1 (vi); `envConj_image` is not in
+  `thm311`, see `thm311_iii_partial`); (c) (`n,∘R` of Cor 2.3 (ii), the evaluation maps, the mono-theta
   environments of the tempered Frobenioids); (d) except the insulation (`∞κ`-coric structures,
   `π₁^{κ-sol}`, the cyclotome of IUT I Ex 5.1 (v)); the `×μ`-Kummer structures; "strictly smaller" in
   Thm 1.5 (iii); `V^arc`. All of these need Theorem 2.2 for the genuine theta monoids (Frobenius-like theta
@@ -183,9 +188,10 @@ in the library. The bundle itself has the line
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
 
-**Vacuity.** Apart from the possibly false conjunct above: the library constructs no
-`InitialThetaData` (IUT I Def 3.1; this needs an elliptic curve with the required level structure and
-places), so `thm311` is not shown to apply to any `D`. It is a statement `∀ D, Phase1Hyp D → …`.
+**Vacuity.** Apart from the possibly false conjunct above: `InitialThetaData` is nonempty
+(`Iut.NonVacuity.exists_initialThetaData`; as formalised: IUT I Def 3.1 (a)–(c) literal, (d)–(f)
+record model), but `thm311` is not shown to apply to any `D`, since no `D` is shown to satisfy
+`Phase1Hyp D`. It is a statement `∀ D, Phase1Hyp D → …`.
 
 ### 3.2 Derived, not assumed
 
@@ -220,7 +226,7 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
    `F^⊚|_v ≅ C_v`, WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
-4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(b), (c), (d).
+4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(c), (d) (and (iii)(b) beyond `Kummer.envConj_image`, see `thm311_iii_partial`).
 5. The Frobenioids of (c) and the non-compatibility of `M_mod`.
 
 ---

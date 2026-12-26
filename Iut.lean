@@ -490,6 +490,13 @@ import Iut.Multiradial.Global.KummerOpen
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.Input
+import Iut.Multiradial.Kappa.Basic
+import Iut.Multiradial.Kappa.Coordinate
+import Iut.Multiradial.Kappa.Genuine
+import Iut.Multiradial.Kappa.GenuineKummer
+import Iut.Multiradial.Kappa.InfKappa
+import Iut.Multiradial.Kappa.Kummer
+import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
@@ -521,6 +528,12 @@ import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
+import Iut.Multiradial.ModFrob.Basic
+import Iut.Multiradial.ModFrob.Data
+import Iut.Multiradial.ModFrob.Haar
+import Iut.Multiradial.ModFrob.Lattice
+import Iut.Multiradial.ModFrob.LogVol
+import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.GaussMonoid
@@ -642,6 +655,7 @@ import Iut.Multiradial.ThetaData
 import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
 import Iut.Multiradial.Thm311
+import Iut.NonVacuity.ThetaData
 import Iut.NumberTheory.SixExponentials.Basic
 import Iut.NumberTheory.SixExponentials.ExpPolyZeros
 import Iut.NumberTheory.SixExponentials.InterpolationDeterminant

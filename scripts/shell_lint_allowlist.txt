@@ -200,6 +200,14 @@ Iut.Frobenioid.IsFrobenioid.preStep_mono	def
 Iut.Frobenioid.IsFrobenioid.preStep_span	def
 Iut.Frobenioid.IsFrobenioid.pullback_lb	def
 Iut.Frobenioid.FracIdealHom.integral	def
+# WP-KAPPA (2026-12-26, PR #94): IsKappaCoric is the definition of a κ-coric function (IUT I Rem 3.1.7 (i),
+# the three displayed conditions); its fields are the defining conditions, tagged `def`.
+Iut.Multiradial.Kappa.IsKappaCoric.algebraic	def
+Iut.Multiradial.Kappa.IsKappaCoric.avoid_inf	def
+Iut.Multiradial.Kappa.IsKappaCoric.avoid_root	def
+Iut.Multiradial.Kappa.IsKappaCoric.ne_zero	def
+Iut.Multiradial.Kappa.IsKappaCoric.poles	def
+Iut.Multiradial.Kappa.IsKappaCoric.root_of_unity	def
 Iut.Multiradial.Theater.DHT.IsoClass.compat_Ell	def
 Iut.Multiradial.Theater.DHT.IsoClass.compat_NF	def
 Iut.Multiradial.Theater.HT.Iso.compat_Ell	def
@@ -1937,3 +1945,14 @@ Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Pm	def
 Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DThetaBridge.isTheta	def
 Iut.Multiradial.HorizArcElt.compat	def
+Iut.Multiradial.ModFrob.TorObj.nonempty	def
+Iut.Multiradial.ModFrob.TorObj.free	def
+Iut.Multiradial.ModFrob.TorObj.trans	def
+Iut.Multiradial.ModFrob.TorObj.τ_val	def
+Iut.Multiradial.ModFrob.TorObj.τ_smul	def
+Iut.Multiradial.ModFrob.TorHom.ψ_smul	def
+Iut.Multiradial.ModFrob.TorHom.integral	def
+Iut.Multiradial.ModFrob.IdObj.principal	def
+Iut.Multiradial.ModFrob.IdObj.almost	def
+Iut.Multiradial.ModFrob.IdHom.integral	def
+Iut.Multiradial.ModFrob.RlfHom.integral	def
