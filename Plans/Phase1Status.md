@@ -292,3 +292,12 @@ conjunct (§1.2, `thm311_ii_a_packetLogLink`). New results, with their inputs:
 
 Not done: packets with two or more labels (the log-link is not additive, so it does not act on
 `⊗_t K_{c t}`), (iv)(a) for the Frobenioids `F^⊩_LGP`, `F^⊩_lgp` of Prop 3.7 (iii), (iv), and `V^arc`.
+
+---
+
+## WP-P39b (branch `wp-p39b`, 2026-12-26): Prop 3.9 (iv) for multi-label packets, (iv)(a) — in progress
+
+Stacked on WP-P39 (PR #99). Mechanism (IUT III Rem 3.9.4 (i), (v), `references/iut3.txt` l.6914–7330):
+the packet `k_{i_A} = ⊗_α k_{i_α}` is regarded as a product measure space of copies of one factor
+`k_{i_α}` (or of `ℚ_p`), and the log-link compatibility is applied factor by factor (product regions);
+the compatibility for `R^ss(k_{i_A})` is "the `d_α`-th tensor power" of that for `R^ss(k_{i_α})`.
