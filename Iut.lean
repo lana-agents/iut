@@ -644,6 +644,7 @@ import Iut.Multiradial.Theater.ThetaPmBridge
 import Iut.Multiradial.ThetaData
 import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
+import Iut.Multiradial.Thm311
 import Iut.NumberTheory.SixExponentials.Basic
 import Iut.NumberTheory.SixExponentials.ExpPolyZeros
 import Iut.NumberTheory.SixExponentials.InterpolationDeterminant

@@ -63,7 +63,8 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   (the "L" of LGP) is not applied. The étale-like Gaussian monoids at `V^bad`
   (`MonoTheta/GaussMonoid.lean`) need the theta class and the evaluation sections of `Π_v` as
   inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output. WP-RAW2 kept this: the
-  theta class of the genuine `Π_v` (WP-B0c, PR #73) is not merged, and `Ψ^ss_gau` has no field
+  theta class `thetaClassV` of the genuine `Π_v` (WP-B0c, PR #73, merged) exists only under the
+  flagged hypothesis `ThetaYddCompatV` and is not used, and `Ψ^ss_gau` has no field
   values that could be placed into the packets (its values are formal symbols), so (b) is not
   embedded into the packets either.
 * **(a), archimedean packets** (`arcIntegralF`, datum `arcIntegralRun`, WP-ARC): `P ↦ ∏_j
