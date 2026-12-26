@@ -29,7 +29,7 @@ Results (all proved here, no hypothesis beyond the listed ones):
 * **`thetaAutLift_pull`**: `ThetaAutLift` for `η'` on `PYdd'` implies `ThetaAutLift` for the
   pulled-back cocycle `m ∘ η' ∘ ι` on `PYdd`;
 * **`thetaAutLift_of_cohomologous`**: `ThetaAutLift` depends only on the class of `η`;
-* `cohomologous_cocyclesMap_repCocycle`: a representative of `ContH1.map … x` is cohomologous to
+* `cohomologous_repCocycle_map`: a representative of `ContH1.map … x` is cohomologous to
   the pull-back of a representative of `x` (so the two results combine for classes).
 
 Nothing here is specific to [EtTh]; the content of the application lies in the hypotheses.

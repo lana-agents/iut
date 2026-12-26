@@ -151,7 +151,7 @@ only through its unit portion.
   environments of the tempered Frobenioids); (d) except the insulation (`∞κ`-coric structures,
   `π₁^{κ-sol}`, the cyclotome of IUT I Ex 5.1 (v)); the `×μ`-Kummer structures; "strictly smaller" in
   Thm 1.5 (iii); `V^arc`. All of these need Theorem 2.2 for the genuine theta monoids (Frobenius-like theta
-  monoids, `lim_N`, cyclotomic rigidity `EtThCor219`), which is not done.
+  monoids, `lim_N`, cyclotomic rigidity `EtThCor219Cyc`), which is not done.
 
 ### 2.3 Results that hold by construction or by definition
 
@@ -204,7 +204,8 @@ No IUT-internal claim and no unpublished or flagged debt is a hypothesis of `thm
 following are **not** used, because the constructions that need them are not consumed by the statement:
 `Cor53iv` (IUT I Cor 5.3 (iv) at `V^bad`; false as formalised for the old slot), `TempAutLift`,
 `CuspDivFixed` (possibly false), `KummerGeomV`, `ConstNoDivV`, `TauLift` at `V^bad`, `ThetaYddCompatV`
-(possibly false as formalised), `EtThCor219`, `EtThThm16`, `CuspDecompFix` (false unrestricted),
+(possibly false as formalised), `EtThCor219Cyc`, `EtThProp24V`, `ThetaYCompatV`, `EtThThm16V`,
+`EtThThm16`, `CuspDecompFix` (false unrestricted),
 `hEvalKummer`, `CmodSemiAbsConj`, `TempToEtInjV`, `AbsTopIIICor110h`, `LatticeUniformization` (WP-ARC,
 Silverman AEC VI Thm 5.1; used only by `lamV_g₂`, `lamV_g₃`, `lamV_equation`, not by the third conjunct
 of `Thm311i`, so `Phase1Hyp` is unchanged by #91), and the §3.1 rows not listed above.

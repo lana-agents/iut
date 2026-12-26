@@ -1560,7 +1560,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         neither used nor asserted about). Three things are missing: (1) the Frobenius-like theta
         monoids and Kummer isomorphisms of IUT II Prop 3.3, 3.4 and IUT III Prop 2.1 (ii), (iii);
         (2) the limit over `N`, `∞Ψ^μ_env` and `∞Ψ^⊥_env`; (3) cyclotomic rigidity, which is the
-        debt `EtThCor219`.
+        debt `EtThCor219Cyc`.
       - Hence (iii)(b) (`F⊩_env`, Prop 2.1 (vi)) and (iii)(c) (`n,∘R` of Cor 2.3 (ii), evaluation
         maps) are not done.
       - Most of (iii)(d) is not done: `∞κ`-coric structures, `π₁^{κ-sol}`, and the cyclotome
@@ -1714,7 +1714,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    (`Kummer/ThetaLink.lean`, `kumConj_image`; both sides full), together with the `F^{⊢×μ}`-level of
    Thm 1.5 (iii) (`fmuInduced_not_full`, `fmuInduced_subset_kumConj`) and the `F_mod`-insulation of
    (d) (`fmod_unit_insulated`). What still blocks (b), (c) and the rest of (d) is Thm 2.2 for the
-   genuine theta monoids (Frobenius-like theta monoids, `lim_N`, cyclotomic rigidity `EtThCor219`)
+   genuine theta monoids (Frobenius-like theta monoids, `lim_N`, cyclotomic rigidity `EtThCor219Cyc`)
    and the `∞κ`-coric structures (§4 WP-iii).
    **WP-KAPPA (PR #94, `Kappa/*.lean`):** the κ-, `∞κ`-, `∞κ×`-coric pseudo-monoids of `D` (at
    `F_mod` and `(F_mod)_v`), the elementary claims of IUT I Rem 3.1.7 (i), (ii) (with `f_sol`), the
