@@ -66,6 +66,10 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   arbitrary automorphisms", as in the paper's one-line proof. It is **not** a proof of the
   diagram of Thm. 2.2 (ii) (see below).
 
+* `envTrans` ((cv); **proved** content `modelEnv_eq_of_cohomologous` + `transV_thetaClassV`): the
+  morphisms `M^Θ_n → M^Θ_m` of the projective system of mono-theta environments at the genuine
+  theta classes, as isomorphisms `(M^Θ_n)_m ⥲ M^Θ_m` ([EtTh] Def. 2.13 (ii)), with the induced
+  environment `(M^Θ_n)_m` formed in the model (`envDTempRed`).
 * `kumV` (the Kummer map `K_v^× → lim_N`, chosen roots; classes independent of the choice),
   `kumV_mem_infPsiUnits` (**proved**): the Kummer classes of `O^×_{K_v}` are units of `∞Ψ_env`;
   `kumV_mem_infPsiTors` (**proved**): the Kummer classes of the roots of unity of `K_v` lie in
@@ -92,9 +96,12 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   limit over the open subgroups `J` (Kummer theory over all finite extensions of `K_v`), which is
   not formed (`Env/LimN.lean`, "Deviations"). At the level `J = Π_v` used here, `∞Ψ^μ_env` can
   contain at most Kummer classes of roots of unity of `K_v`; this is not computed.
-* **(cv)**: the transition morphisms of mono-theta environments `M^Θ_n → M^Θ_m` are not
-  constructed (only the transitions of classes and monoids), so the "projective system of
-  mono-theta environments" exists only as the family `N ↦ envDTheta hv h N`.
+* **(cv)**: the transition morphisms `envTrans` (below) are isomorphisms from the induced
+  environment **formed in the model** (`envDTempRed`: reduce the theta cocycle) to the next
+  environment, on the Galois-presentation side `envDTemp` (`envD = envDTheta` is its transport to
+  `Π_v`, `envDIso`); the induced environment of an abstract environment ([EtTh] Def. 2.13 (ii),
+  a quotient) is not formed. The compatibility of "the identity automorphism" of the system with
+  the automorphisms of `×μ` holds trivially (the system does not involve `×μ`), as in the paper.
 * **(dv)**: the evaluation sections at `V^bad` of the genuine `Π_v` are not constructed (inputs of
   WP-B2a/WP-H2e), so the splittings by restriction to zero-labeled evaluation points are not
   formed.
@@ -260,6 +267,39 @@ theorem kumV_mem_infPsiTors (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ} {M : ℕ} 
   kumHom_mem_torsionOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
     (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
     (resAug_mem_thetaMonoidTheta hv h) (mem_units_of_pow_eq_one hM haM) hM haM
+
+/-! ### (cv): the projective system of mono-theta environments -/
+
+/-- **The mod `m` environment induced by `envDTemp hv n x`** (`m ∣ n`), formed **in the model**:
+the model environment of the genuine theta setting at level `m` (same `Π^tp_Y̲[μ_m]`, `D_Y̲`) whose
+datum (c) is read off from the reduction `μ_n ↠ μ_m` of the theta cocycle of `x`. [EtTh],
+Def. 2.13 (ii) defines the induced environment `M_{N'}` of an abstract environment `M`; here it
+is formed by reducing the cocycle, not as a quotient of the abstract group `Π^tp_Y̲[μ_n]` (a
+modelling choice; no reconstruction of `μ_n ⊆ Π^tp_Y̲[μ_n]` is involved). -/
+def envDTempRed {m n : ℕ+} (hmn : (m : ℕ) ∣ n) (x : ContH1 (piYddTemp hv) (Mu (n : ℕ) (OmV D v))) :
+    MonoThetaEnv.{0} :=
+  modelEnv (augTemp D v) (psiMu (m : ℕ)) (contCocycles (psiMu (m : ℕ))) (piYddTemp_le hv)
+    (isOpen_ker_actTemp (m : ℕ)) (isCocycle_of_mem_contCocycles _)
+    (isCocycle_comp (Mu.transition hmn) (fun g z => transition_psiMu hmn g z)
+      (isCocycle_repV hv (n : ℕ) x))
+
+set_option maxHeartbeats 1000000 in
+-- as for `thetaClassV`
+/-- **(cv): the transition morphisms of the projective system of mono-theta environments**
+`M^Θ_n → M^Θ_m` (`m ∣ n`) at the genuine theta classes, in the sense of [EtTh], Def. 2.13 (ii)
+("we shall refer to as a morphism of mono-theta environments `M → M'` any isomorphism
+`M_{N'} ⥲ M'`, where we write `M_{N'}` for the mod `N'` mono-theta environment induced by `M`"):
+an isomorphism from the induced environment `envDTempRed hmn (thetaClassV n)` to
+`envDTemp m (thetaClassV m)` (the identity of `Π^tp_Y̲[μ_m]`). **Proved** content:
+`modelEnv_eq_of_cohomologous` with WP-iii2's `transV_thetaClassV` (compatibility of the genuine
+theta classes in `N`). Under the flagged `ThetaYddCompatV hv`. The induced environment is formed
+in the model (`envDTempRed`). -/
+def envTrans (h : ThetaYddCompatV hv) {m n : ℕ+} (hmn : (m : ℕ) ∣ n) :
+    MonoThetaEnv.Iso (envDTempRed hv hmn (thetaClassV hv (n : ℕ) h))
+      (envDTemp hv (m : ℕ) (thetaClassV hv (m : ℕ) h)) :=
+  modelEnvIso (augTemp D v) (psiMu (m : ℕ)) (piYddTemp_le hv) (contCocycles (psiMu (m : ℕ)))
+    (isOpen_ker_actTemp (m : ℕ)) (isCocycle_of_mem_contCocycles _) _ (isCocycle_repV hv (m : ℕ) _)
+    (transV_thetaClassV hv h hmn ▸ cohomologous_transV hv hmn (thetaClassV hv (n : ℕ) h))
 
 /-! ### `natEnv` is induced by the identity of `Π_v` -/
 

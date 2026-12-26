@@ -55,6 +55,10 @@ This file forms the **limit over `N`** and the derived objects, generically.
 
 ## Results, and how they hold (honesty requirement (2))
 
+*Model environments*: `modelEnvIso`, the isomorphism (the identity of `Π_Y[μ]`) between the model
+environments of cohomologous cocycles (`modelEnv_eq_of_cohomologous`, from
+`thetaSubgroups_eq_iff`); `isCocycle_comp`: the reduction `r ∘ η` of a cocycle is a cocycle.
+
 * **Proved** (short, generic): `inv_mem_of_isOfFinOrder`, `torsionOf_le_unitsOf`,
   `torsionOf_le_perpOf`, `perpOf_le` (`θ ∈ M`), `mk_eq_of_cohomologous` (cohomologous cocycles have
   the same class), `limSub_of_cohomologous` (a system of cocycles whose transitions are
@@ -275,5 +279,43 @@ theorem mem_infPsi_of_cohomologous (S : ∀ N, Submonoid (PYdd → μ N)) (η : 
   (mem_limMonoid _).2 ⟨limSub_of_cohomologous r hr η hη, fun N => ⟨η N, hηS N, rfl⟩⟩
 
 end Classes
+
+/-! ### Model environments of cohomologous cocycles; reductions of cocycles -/
+
+section Env
+
+variable {PX G μ μ' : Type u} [Group PX] [Group G] [CommGroup μ] [CommGroup μ'] (aug : PX →* G)
+  (ψ : G →* MulAut μ) (ψ' : G →* MulAut μ') {PY PYdd : Subgroup PX} (hle : PYdd ≤ PY)
+
+variable {aug ψ ψ'} in
+/-- **The reduction of a cocycle is a cocycle**: for `r : μ → μ'` compatible with the actions,
+`r ∘ η` is a cocycle if `η` is. -/
+lemma isCocycle_comp (r : μ →* μ') (hr : ∀ g m, r (ψ g m) = ψ' g (r m)) {η : PYdd → μ}
+    (hη : IsCocycle (actDD aug ψ PYdd) η) :
+    IsCocycle (actDD aug ψ' PYdd) (fun g => r (η g)) := fun g h => by
+  change r (η (g * h)) = r (η g) * ψ' (aug (g : PX)) (r (η h))
+  rw [hη g h, map_mul, ← hr]
+  rfl
+
+variable [TopologicalSpace PX] [IsTopologicalGroup PX] [TopologicalSpace μ] [DiscreteTopology μ]
+  (Kum : Subgroup (G → μ)) (hψ : IsOpen ((act aug ψ).ker : Set PX))
+  (hKum : ∀ κ ∈ Kum, IsCocycle ψ κ)
+
+/-- **Model environments of cohomologous cocycles are equal** (datum (c) only depends on the
+class, `thetaSubgroups_eq_iff`). -/
+theorem modelEnv_eq_of_cohomologous {η η' : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η)
+    (hη' : IsCocycle (actDD aug ψ PYdd) η') (h : Cohomologous (actDD aug ψ PYdd) η η') :
+    modelEnv aug ψ Kum hle hψ hKum hη = modelEnv aug ψ Kum hle hψ hKum hη' := by
+  unfold modelEnv
+  rw [(thetaSubgroups_eq_iff aug ψ hle hη hη').2 h]
+
+/-- The isomorphism of model environments of cohomologous cocycles (the identity of `Π_Y[μ]`,
+transported along `modelEnv_eq_of_cohomologous`). -/
+def modelEnvIso {η η' : PYdd → μ} (hη : IsCocycle (actDD aug ψ PYdd) η)
+    (hη' : IsCocycle (actDD aug ψ PYdd) η') (h : Cohomologous (actDD aug ψ PYdd) η η') :
+    MonoThetaEnv.Iso (modelEnv aug ψ Kum hle hψ hKum hη) (modelEnv aug ψ Kum hle hψ hKum hη') :=
+  modelEnv_eq_of_cohomologous aug ψ hle Kum hψ hKum hη hη' h ▸ MonoThetaEnv.Iso.refl _
+
+end Env
 
 end Iut.EtaleTheta.Env.LimN
