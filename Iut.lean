@@ -515,6 +515,7 @@ import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
 import Iut.Multiradial.LogShell.ArcPacket
+import Iut.Multiradial.LogShell.ArcPacketVol
 import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
