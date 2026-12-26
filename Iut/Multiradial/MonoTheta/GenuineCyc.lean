@@ -99,7 +99,7 @@ theorem gkv_center_free (τ : GKV D v) (hτ : ∀ σ, τ * σ = σ * τ) : τ = 
   haveI : FiniteDimensional ℚ_[pv D v] (Kv D v) :=
     LocalConstruct.finite_padicAlgebra (p := pv D v) rfl
   haveI : IsAlgClosure (Kv D v) (kbar (Kv D v) (OmV D v)) :=
-    ⟨isAlgClosed_kbar, algebraicClosure.isAlgebraic⟩
+    ⟨isAlgClosed_kbar, algebraicClosure.isAlgebraic _ _⟩
   exact CurvesJacobian.LocAn.isSlim_galoisGroup_padic (pv D v) (Kv D v)
     (kbar (Kv D v) (OmV D v)) ⊤ τ fun u _ => hτ u
 
