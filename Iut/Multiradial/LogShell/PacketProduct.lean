@@ -162,4 +162,39 @@ theorem componentVol_image_pi (A : σ → Set k)
 
 end Product
 
+/-! ### Coordinates of a packet over one factor (Rem 3.9.4 (v): "`k_{i_A}` as a `k_{i_α}`-algebra") -/
+
+section Coords
+
+/-- **Coordinates over a subfield**: for a `F`-algebra homomorphism `φ : k → T` from a field `k`
+to a finite-dimensional `F`-algebra `T`, there are `d` and an `F`-linear isomorphism
+`Φ : k^d ≅ T` which is `k`-linear for the `k`-module structure of `T` through `φ`
+(`Φ(x • v) = φ(x) Φ(v)`), with `[k : F] · d = [T : F]`. (`Φ` = coordinates of a basis of `T`
+over `k`; it is not unique, and the results of this file hold for every such `Φ`.) -/
+theorem exists_semilinear_coords {F k T : Type*} [Field F] [Field k] [Ring T] [Algebra F k]
+    [Algebra F T] [FiniteDimensional F k] [FiniteDimensional F T] (φ : k →ₐ[F] T) :
+    ∃ (d : ℕ) (Φ : (Fin d → k) ≃ₗ[F] T), (∀ (x : k) (y : Fin d → k), Φ (x • y) = φ x * Φ y) ∧
+      Module.finrank F k * d = Module.finrank F T := by
+  letI : Module k T := Module.compHom T φ.toRingHom
+  haveI : IsScalarTower F k T := ⟨fun r x y => by
+    change φ (r • x) * y = r • (φ x * y)
+    rw [map_smul, smul_mul_assoc]⟩
+  haveI : Module.Finite k T := Module.Finite.of_restrictScalars_finite F k T
+  let b := Module.finBasis k T
+  refine ⟨Module.finrank k T, b.equivFun.symm.restrictScalars F, fun x y => ?_,
+    Module.finrank_mul_finrank F k T⟩
+  change b.equivFun.symm (x • y) = φ x * b.equivFun.symm y
+  rw [map_smul]
+  rfl
+
+variable {K : Type} [Field K] [NumberField K] (p : Nat.Primes) {ι : Type} [Fintype ι]
+  [DecidableEq ι] (c : ι → Iut.Place K)
+
+/-- **The factor inclusion** `K_{c i} → ⊗_t K_{c t}`, `x ↦ 1 ⊗ ⋯ ⊗ x ⊗ ⋯ ⊗ 1` (Mathlib's
+`PiTensorProduct.singleAlgHom`); it makes the packet a `K_{c i}`-algebra. -/
+def factorAlgHom (i : ι) : Factor K p (c i) →ₐ[ℚ_[p]] Tensor K (.finite p) c :=
+  PiTensorProduct.singleAlgHom (R := ℚ_[p]) (A := fun t => Factor K p (c t)) i
+
+end Coords
+
 end Iut.Multiradial.LogShell
