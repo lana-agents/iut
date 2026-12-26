@@ -78,6 +78,8 @@ section Class
 
 variable (hv : v ∈ D.VBad)
 
+set_option maxHeartbeats 1000000 in
+-- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **The theta class mod `N` of `X̲_v` at an arbitrary base point `V'`** over `O_v`, on
 `ι⁻¹(Π^tp_Ÿ)` (`CoordChange.thetaClassFull` at the data of `D`). Hypothesis-free. A
 construction; no property is asserted here. -/
@@ -89,6 +91,8 @@ def thetaClassAtV (V' : ValuationSubring (OmV D v))
   thetaClassFull (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
     (tateS hv).hC hV' N
 
+set_option maxHeartbeats 1000000 in
+-- as for `thetaClassAtV`
 /-- **`ThetaYddCompatV hv` is the inclusion `Π^tp_Ÿ̲ ⊆ ι⁻¹(Π^tp_Ÿ)`** (by definition). -/
 lemma thetaYddCompatV_iff_le :
     ThetaYddCompatV hv ↔ piYddTemp hv ≤ piYddPre (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
