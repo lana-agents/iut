@@ -10,8 +10,8 @@ import Iut.Multiradial.Kappa.Localize
 # Kummer classes of κ-coric functions are compatible with localization at `v` (WP-KAPPA2)
 
 The generic `Kappa/KummerLoc.lean` at the genuine initial Θ-data `D` and a finite place `v` of
-`F_mod`: `K = F̄(x)`, `Ω = \bar{L}_C = LbarC D`, `K' = \bar{(F_mod)_v}(x)`, `Ω'` an algebraic closure
-of `K'`; `K → K'` is the base change along an `F_mod`-embedding `ι : F̄ ↪ \bar{(F_mod)_v}`
+`F_mod`: `K = F̄(x)`, `Ω = \bar{L}_C = LbarC D`, `K' = \bar{(F_mod)_v}(x)`, `Ω'` an algebraic
+closure of `K'`; `K → K'` is the base change along an `F_mod`-embedding `ι : F̄ ↪ \bar{(F_mod)_v}`
 (`LocEmb D v`, `Kappa/Localize.lean`; the indeterminacy of the localization poly-morphism), and
 `Φ : Ω → Ω'` any `K`-embedding (they exist, `nonempty_locPhi`).
 
