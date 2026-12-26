@@ -76,9 +76,11 @@ infinite Galois theory), not a definitional equality: `F^⊚|_v` is not defined 
   the constituents of `F`-prime-strips (IUT I, Definition 5.2 (i)(a)). It does **not** use the
   tempered Frobenioid `tempFrobVF` or its rigidity (#67, #69).
 * `V^arc` is not done: IUT I uses [AbsTopIII] Cor 2.8, 2.9 (the Aut-holomorphic orbispace of
-  `v`). The archimedean `D_v` of the repository is the fixed `E_{Λ₀}` (caveat H5), not built from
-  a complex place of `F̄`, so a localisation of `F^⊚` cannot be compared with it. Using the
-  tautological archimedean constituent would be a stand-in.
+  `v`). WP-ARC (`PrimeStrip/ArcLattice.lean`, `PrimeStrip/ArcLoc.lean`) makes the archimedean
+  model `E_{Λ_v}` depend on `v` (formerly the fixed `E_{Λ₀}`, caveat H5) and proves the
+  field-theoretic steps (equivariant `ι : F̄ ↪ ℂ`, `ι(F̄)` dense, the curve along `ι` is `E_v`);
+  the Aut-holomorphic space of the localisation is still missing (see `ArcLoc.lean` for the
+  precise reason). Using the tautological archimedean constituent would be a stand-in.
 -/
 
 noncomputable section

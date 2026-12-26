@@ -89,7 +89,8 @@ end DVdashStrip.IsoClass
 /-- **The groupoid of `D⊢`-prime-strips** (IUT I, Definition 4.1 (iii), (iv)): isomorphisms in
 the sense of IUT I, §0, i.e. classes of equivalences of the constituents `B(G_v)⁰` at `V^non`
 (`CatIsom`) and isomorphisms of the `TM^⊢`-objects at `V^arc` (`DVdashStrip.IsoClass`).
-Caveat H5: at `V^arc` the `D_v` is the fixed torus `E_{Λ₀}`, not the orbispace of `E_v`. -/
+At `V^arc` the constituents are `TM^⊢`-objects; the archimedean `D_v` (caveat H5) does not
+enter. -/
 instance DVdashStrip.groupoid : Groupoid (DVdashStrip D) where
   Hom P Q := P.IsoClass Q
   id := DVdashStrip.IsoClass.refl

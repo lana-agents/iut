@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Global.KummerMMOD
+import Iut.Multiradial.LogShell.ArcPacket
 import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.MonoTheta.GaussSS
 
@@ -35,7 +36,7 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   is `⊗_t 𝓘_{c t}` (`packetProj_image_modelLattice`), and it is natural
   (`TensorPacket.map_image_packetIntegral`). It depends on `P` only through the constituents
   `P_{j,t,v}`, `v ∣ p`, of the capsule `j` and the identifications `P_{j,t,v} ≌ B(G_v)⁰`. Places
-  `V^non` only (no archimedean packets).
+  `V^non` only; the archimedean packets are the component `arcIntegralF` (WP-ARC).
 * **(a), log-volumes** (`volF`, datum `volRun`): the function `(j, p, c, S) ↦ packetVol P j p c S`,
   the log-volume (IUT III, Proposition 3.9 (i)) of a region `S` of the tensor packet
   `⊗_{t ≤ j} ⊕_{v ∣ p} 𝓘^ℚ(P_{j,t,v})` of WP-A3 in the summand `⊗_t K_{c t}`. Places `V^non` only.
@@ -62,9 +63,18 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   (the "L" of LGP) is not applied. The étale-like Gaussian monoids at `V^bad`
   (`MonoTheta/GaussMonoid.lean`) need the theta class and the evaluation sections of `Π_v` as
   inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output. WP-RAW2 kept this: the
-  theta class of the genuine `Π_v` (WP-B0c, PR #73) is not merged, and `Ψ^ss_gau` has no field
+  theta class `thetaClassV` of the genuine `Π_v` (WP-B0c, PR #73, merged) exists only under the
+  flagged hypothesis `ThetaYddCompatV` and is not used, and `Ψ^ss_gau` has no field
   values that could be placed into the packets (its values are formal symbols), so (b) is not
   embedded into the packets either.
+* **(a), archimedean packets** (`arcIntegralF`, datum `arcIntegralRun`, WP-ARC): `P ↦ ∏_j
+  Set (log(S_j; D⊢_∞))` in the coordinates of the model (`LogShell.ArcPkt`, `⊗_{t ≤ j} ⊕_{v ∈ V^arc}
+  ℂ` as a real Hilbert space); the datum is the closed unit ball of the tensor product Hermitian
+  metric, the integral structure of IUT III, Prop. 3.2 (ii) at `v_ℚ = ∞` (`LogShell.arcIntegral`;
+  the norm on elementary tensors is proved to be the product of the direct sum metrics,
+  `norm_sq_arcTprod`). The value and the datum do not depend on `P`; naturality holds by
+  construction; the independence of the identifications (label permutations, id/conj on each
+  factor) is proved (`ArcReading.image_act_arcIntegral`). No archimedean log-volumes.
 * **(c), the number field** (`modF`, datum `modRun`): the input-independent functor with value
   `Set (∏_{w fin} K_w × ∏_{w arc} K_w)` and datum `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk` at the
   tautological `∘D^⊚`, i.e. the Kummer classes of `F_mod^×`, localised). It **does not depend on
@@ -553,6 +563,25 @@ theorem modPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
     rw [hperm] at h
     exact h ⟨y, hy, rfl⟩
   · rw [← TensorPacket.map_comp_apply, IsIso.inv_hom_id, TensorPacket.map_id_apply]
+
+/-! ### (a) The integral structures of the archimedean tensor packets (WP-ARC) -/
+
+/-- **(a), regions of the archimedean tensor packets**: `P ↦ ∏_j Set (log(S_j; D⊢_∞))`, in the
+coordinates of the model (`LogShell.ArcPkt D j = ⊗_{t ≤ j} ⊕_{v ∈ V^arc} ℂ`, IUT III, Prop. 3.2).
+The value does not depend on `P` (the model coordinates are the same for every procession). -/
+def arcIntegralF : Input D ⥤ Type := constF (∀ j : Fin (lstar D + 1), Set (LogShell.ArcPkt D j))
+
+/-- **The datum**: the integral structures `I(S_j; D⊢_∞)` (closed unit balls of the tensor product
+Hermitian metrics, IUT III, Prop. 3.2 (ii) at `v_ℚ = ∞`; `LogShell.arcIntegral`). That they are
+the same through every change of identifications is proved
+(`LogShell.ArcReading.image_act_arcIntegral`). -/
+def arcIntegralRun (_P : Input D) : (arcIntegralF D).obj _P := fun j => LogShell.arcIntegral D j
+
+/-- The archimedean datum is natural: **holds by construction** (fixed value). The content is
+`LogShell.ArcReading.image_act_arcIntegral` (independence of the identifications). -/
+theorem arcIntegralF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (arcIntegralF D).map f (arcIntegralRun D P) = arcIntegralRun D Q :=
+  rfl
 
 end Raw
 

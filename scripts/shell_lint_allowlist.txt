@@ -1936,3 +1936,4 @@ Iut.Multiradial.Theater.DPmEllHT.isHT	def
 Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Pm	def
 Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DThetaBridge.isTheta	def
+Iut.Multiradial.HorizArcElt.compat	def

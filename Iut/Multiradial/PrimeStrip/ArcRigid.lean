@@ -12,7 +12,7 @@ IUT I, Corollary 5.3 (ii) (`Inter-universal Teichmuller Theory I.txt`, l.9891–
 [AbsTopIII], Proposition 4.2 (i) (`Topics in Absolute Anabelian Geometry III.txt`,
 l.6210–6225) at `V^arc`: `Isom(‡F_v, ‡F'_v) → Isom(‡D_v, ‡D'_v)` is bijective. Surjectivity is
 `ArcCor53.lean`. Injectivity reduces (groupoid laws) to: an automorphism `f` of
-`F_v = (C_v, E_{Λ₀}, κ_v)` over the identity of `D_v` is 2-isomorphic to the identity. Since
+`F_v = (C_v, E_Λ, κ_v)` over the identity of `D_v` is 2-isomorphic to the identity. Since
 `f` is compatible with `κ_v`, it acts trivially on `μ` of the linear endomorphisms of the
 isotropic objects; the content is a natural isomorphism `F ≅ 𝟭` for the autoequivalence `F`
 of the Frobenioid of angular regions ([FrdII], Example 3.3).
@@ -38,7 +38,7 @@ of the Frobenioid of angular regions ([FrdII], Example 3.3).
   `f.F ⟹ id`; **`FArcData.IsoClass.toD_injective_model`**, **`FArcComp.isoClassToD_injective`**,
   `FArcComp.isoClassToD_bijective`;
 * **`FStrip.isoClassToD_bijective`**: IUT I, Corollary 5.3 (ii) over all of `V` (inputs at
-  `V^non` as in `FStripNon.isoClassToD_bijective`; none at `V^arc`; deviation H5 unchanged).
+  `V^non` as in `FStripNon.isoClassToD_bijective`; none at `V^arc`).
 -/
 
 noncomputable section
@@ -52,6 +52,8 @@ namespace PrimeStrip
 namespace Angular
 
 open CategoryTheory Iut.Frobenioid Iut.Frobenioid.Angular Set Pointwise Real
+
+variable {Λ : PeriodPair}
 
 /-! ### Angular parts: complements of points, a quarter arc -/
 
@@ -427,7 +429,7 @@ namespace FArcData.Iso
 
 open Angular
 
-variable (f : FArcData.Iso fArcModel fArcModel)
+variable (f : FArcData.Iso (fArcModel Λ) (fArcModel Λ))
 
 /-- `f` preserves Frobenius degrees and `Div` of all morphisms (`commP`, `phi_apply`). -/
 theorem deg_divVal_map {X A : Obj} (k : X ⟶ A) :
@@ -470,8 +472,8 @@ def hom2OfConjId (hc : ∀ z, f.conjC z = z) : FrobCat.Iso.Hom2 f.F (FrobCat.Iso
     (fun _ => rfl)
   phi_compat A x := (f.phi_apply A x).symm
   commP_compat x := elem_iso_hom_eq
-    (fArcModel.F.P.mapIso ((f.isoId hc).app x) ≪≫
-      (FrobCat.sqIso (FrobCat.Iso.refl fArcModel.F).commP).app x)
+    ((fArcModel Λ).F.P.mapIso ((f.isoId hc).app x) ≪≫
+      (FrobCat.sqIso (FrobCat.Iso.refl (fArcModel Λ).F).commP).app x)
     ((FrobCat.sqIso f.F.commP).app x ≪≫ FrobCat.elemIsoOfBase _)
 
 end FArcData.Iso
@@ -492,8 +494,9 @@ lemma toD_symm (a : IsoClass X Y) : a.symm.toD = a.toD.symm := by
 /-- **IUT I, Corollary 5.3 (ii), injectivity at `v ∈ V^arc`, for the model**: an automorphism of
 `F_v` is determined, up to 2-isomorphism, by the induced automorphism of `D_v`. -/
 theorem toD_injective_model :
-    Function.Injective (toD : IsoClass fArcModel fArcModel → ellModel.Iso ellModel) := by
-  have key : ∀ a : IsoClass fArcModel fArcModel, a.toD = EllSp.Iso.refl _ → a = refl _ := by
+    Function.Injective
+      (toD : IsoClass (fArcModel Λ) (fArcModel Λ) → (ellModel Λ).Iso (ellModel Λ)) := by
+  have key : ∀ a : IsoClass (fArcModel Λ) (fArcModel Λ), a.toD = EllSp.Iso.refl _ → a = refl _ := by
     intro a ha
     obtain ⟨f, rfl⟩ := mk_surjective a
     rw [toD_mk] at ha
@@ -509,7 +512,7 @@ theorem toD_injective_model :
 end FArcData.IsoClass
 
 /-- **IUT I, Corollary 5.3 (ii), injectivity at `v ∈ V^arc`**. -/
-theorem FArcComp.isoClassToD_injective (X Y : FArcComp) :
+theorem FArcComp.isoClassToD_injective (X Y : FArcComp Λ) :
     Function.Injective (FArcData.IsoClass.toD : FArcData.IsoClass X.X Y.X → X.X.S.Iso Y.X.S) := by
   intro a b h
   set mX := FArcData.IsoClass.mk X.model
@@ -527,7 +530,7 @@ theorem FArcComp.isoClassToD_injective (X Y : FArcComp) :
 
 /-- **IUT I, Corollary 5.3 (ii) at `v ∈ V^arc`** ([AbsTopIII], Proposition 4.2 (i)):
 `Isom(‡F_v, ‡F'_v) → Isom(‡D_v, ‡D'_v)` is bijective. -/
-theorem FArcComp.isoClassToD_bijective (X Y : FArcComp) :
+theorem FArcComp.isoClassToD_bijective (X Y : FArcComp Λ) :
     Function.Bijective (FArcData.IsoClass.toD : FArcData.IsoClass X.X Y.X → X.X.S.Iso Y.X.S) :=
   ⟨FArcComp.isoClassToD_injective X Y, FArcComp.isoClassToD_surjective X Y⟩
 

@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.Input
 import Iut.Multiradial.Lattice.BiCoric
+import Iut.Multiradial.Lattice.BiCoricArc
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
@@ -22,13 +23,16 @@ The target file of the multiradial roadmap (`ROADMAP.md` §1.2, `Plans/Multiradi
 `Plans/MR30Phase1.md`). It states as much of IUT III, Theorem 3.11 as the genuine definitions in
 the library support today, with only `D : InitialThetaData.{0}` as free variable. Since WP-RAW,
 Theorem 3.11 (i) is stated for a raw output computed from `D` (no `Pending` structure, no input
-data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
+data). Theorem 3.11 (ii) and (iii) are not stated yet as single theorems (their partial results
+are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 
 * **The input, computed from `D`** (`Multiradial/Input.lean`): the groupoid of `D⊢`-prime-strips
   (IUT I, Definition 4.1 (iii), (iv), isomorphisms of IUT I, §0), the processions `Input D`,
-  `Prc(n,∘D⊢_T)` (`coricProc`), the étale-picture symmetries (`etalePicture`). **Caveat H5:** at
-  `v ∈ V^arc` the `D_v` is the fixed torus `E_{Λ₀}`, not the Aut-holomorphic orbispace of `E_v`
-  (temporary lead decision, to be lifted in MR10).
+  `Prc(n,∘D⊢_T)` (`coricProc`), the étale-picture symmetries (`etalePicture`).
+  **Caveat H5 (WP-ARC):** the input only sees `TM^⊢`-objects at `V^arc`; the archimedean `D_v`
+  of `D`- and `F`-strips is now `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under
+  `LatticeUniformization`), not one fixed `E_{Λ₀}`; its comparison with the orbispace of `E_v`
+  is not formalised.
 * **The raw output, computed from `D`** (`raw`, components in `Multiradial/Raw.lean`), with the
   (Ind2)-group `LogShell.Ind2At P` of each input (the copies of `Ism` are built from the input;
   `RawOutput` takes an input-dependent group since WP-RAW, because a fixed group cannot act
@@ -43,8 +47,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
-    are not constructed (WP-B0b, WP-B2a; the theta class WP-B0c, PR #73, is not merged), and
-    are not used;
+    are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
+    merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
@@ -110,7 +114,7 @@ variable (D : InitialThetaData.{0})
 /-! ### The raw output, the algorithm and the multiradial representation (WP-RAW) -/
 
 /-- **The raw output of IUT III, Theorem 3.11 (i)**, computed from `D` (WP-RAW): the functor
-`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c')` on the input groupoid, with the
+`P ↦ (a) × (a') × (b) × (c) × (a'') × (a''') × (c') × (a_∞)` on the input groupoid, with the
 (Ind2)-group `LogShell.Ind2At P` of each input (independent copies of `Ism(P_{j,t,v})`,
 `v ∈ V^non`, and `ℤ/2`, `v ∈ V^arc`, one for each factor `P_{j,t}`, built from the input;
 `LogShell/Packet.lean`). The components
@@ -126,7 +130,9 @@ variable (D : InitialThetaData.{0})
 * (a''') `Raw.nvolF` (WP-RAW2): procession-normalised log-volume functions (IUT III
   Prop. 3.9 (i), (ii));
 * (c') `Raw.modPosF` (WP-RAW2): label-indexed regions of the packets; datum the positions of
-  `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications.
+  `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications;
+* (a_∞) `Raw.arcIntegralF` (WP-ARC): regions of the archimedean tensor packets in the model
+  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`).
 
 The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and **trivially on the
 other components**. The latter is not the paper's action: the action of `Ism` on the packets is
@@ -134,7 +140,7 @@ not constructed ((b) is not in the packets at all). -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
     (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
-      (Raw.pairF (Raw.nvolF D) (Raw.modPosF D))))))
+      (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D) (Raw.arcIntegralF D)))))))
   act _ :=
     { smul := fun β x => (β • x.1, x.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) rfl
@@ -158,11 +164,12 @@ independence of the identifications by construction, the datum being the union o
 the datum being the union over all of them). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
-      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P), fun {_ _} f =>
+      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P),
+    fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
       (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
         (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
-          (Raw.modPosF_map_run D f))))))⟩
+          (Prod.ext (Raw.modPosF_map_run D f) (Raw.arcIntegralF_map_run D f)))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
@@ -212,21 +219,41 @@ for all `n, n'`:
 * every member of the bi-coricity poly-isomorphism is induced by a member `f` of the étale-picture
   poly-isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP`.
 
-**Scope.** Only the `V^non`-parts of the `D⊢`-prime-strips: WP-T's `F^{⊢×μ}`-strips do not record
-the `TM^⊢`-objects at `V^arc` (IUT II, Def. 4.9 (v)), so the horizontal arrows induce nothing on the
-`V^arc`-parts. Proved from `restrict0_etalePicture` (which rests on `biCoric_eq_univ`: the
-horizontal arrows induce the full poly-isomorphism of `D⊢_△`, `horizVdash_surjective`) and
+* (WP-ARC) **the whole strip, with its `V^arc`-part**: the pairs (`V^non`-part, `V^arc`-part)
+  induced by the étale-picture poly-isomorphism are exactly
+  `biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`, and every such pair is induced by a member `f`
+  of the étale-picture poly-isomorphism carrying `n,∘R^LGP` to `n',∘R^LGP`
+  (`restrict0Full_etalePicture`, `Lattice/BiCoricArc.lean`).
+
+**Scope.** At `V^non`, bi-coricity uses the vertical and the horizontal arrows (WP-Λ2). At `V^arc`
+(WP-ARC) only the **horizontal** arrows enter (`biCoricArc`: horizontal paths of the row `0`): the
+mono-analyticisation `D_v ↦ D⊢_v` at `V^arc` is defined on objects only, so the vertical arrows
+induce nothing there. The archimedean portion of a horizontal arrow is read with the `D⊢_w`-data
+of IUT II, Def. 4.9 (v) (`horizArc`, the full poly-isomorphism of the constituents
+`blackArcOf D⊢_w`; a modelling choice, not derived from WP-T's `horiz D a`, whose archimedean
+constituents do not record `D⊢_w`); its fullness on `D⊢_w` holds **by construction**. Proved from
+`restrict0_etalePicture` (which rests on `biCoric_eq_univ`: the horizontal arrows induce the full
+poly-isomorphism of `D⊢_△`, `horizVdash_surjective`), `restrict0Full_etalePicture` and
 `thm311_i_functorial`. Under the Phase I hypotheses `h` (used for the mono-analyticisation in the
 vertical arrows and for the existence of vertical arrows). -/
 theorem thm311_i (h : Phase1StripHyp D) :
     Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
-      ∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h (n, 0) (n', 0) ∧
+      (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h (n, 0) (n', 0) ∧
         ∀ c ∈ biCoric h (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
+          MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
+      ∀ n n' : ℤ, (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
+          biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧
+        ∀ c ∈ biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n', ∃ f ∈ etalePicture D n n',
+          (restrict0 f, restrict0Arc f) = c ∧
           MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n') := by
-  refine ⟨thm311_i_functorial, fun n n' => ⟨restrict0_etalePicture h n n', fun c hc => ?_⟩⟩
-  rw [← restrict0_etalePicture h n n'] at hc
-  obtain ⟨f, hf, rfl⟩ := hc
-  exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
+  refine ⟨thm311_i_functorial, fun n n' => ⟨restrict0_etalePicture h n n', fun c hc => ?_⟩,
+    fun n n' => ⟨restrict0Full_etalePicture h n n', fun c hc => ?_⟩⟩
+  · rw [← restrict0_etalePicture h n n'] at hc
+    obtain ⟨f, hf, rfl⟩ := hc
+    exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
+  · rw [← restrict0Full_etalePicture h n n'] at hc
+    obtain ⟨f, hf, rfl⟩ := hc
+    exact ⟨f, hf, rfl, thm311_i_functorial.2 n n' f hf⟩
 
 /-! ### Proved pieces of Theorem 3.11 (ii) -/
 
