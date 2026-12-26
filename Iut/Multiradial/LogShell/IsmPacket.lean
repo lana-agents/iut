@@ -274,30 +274,54 @@ theorem mem_factorLogShell_iff' (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
   rw [factorLogShell, hinj.mem_set_image]
   exact Iff.of_eq (congrArg (fun q : ℕ => (factorEquiv v).symm y ∈ Iut.logShell (Kv D v.1) q) hp)
 
+theorem factorMk_factorEquiv_symm (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
+    factorMk p (placeOf v.1) ((factorEquiv v).symm y) = y :=
+  (factorEquiv_apply v _).symm.trans ((factorEquiv v).apply_symm_apply y)
+
+theorem factorEquiv_symm_factorIsm (v : Vp D p) (β : IsmG (Gv D v.1))
+    (y : Factor D.Kt p (placeOf v.1)) :
+    (factorEquiv v).symm (factorIsm v β y) = kvIsm v.1 β ((factorEquiv v).symm y) :=
+  (congrArg (factorEquiv v).symm (factorIsm_apply v β y)).trans (factorEquiv_symm_factorMk v _)
+
+theorem factorEquiv_symm_factorAct (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1)
+    (y : Factor D.Kt p (placeOf v.1)) :
+    (factorEquiv v).symm (factorAct v σ y) = kvAct v.1 σ ((factorEquiv v).symm y) :=
+  (congrArg (factorEquiv v).symm (factorAct_apply' v σ y)).trans (factorEquiv_symm_factorMk v _)
+
 /-- **The action on the factor preserves the factor log-shell `𝓘_v`** (IUT III,
 Proposition 1.2 (vi), through `ismKummer_mem_logShell_iff`). -/
 theorem factorIsm_mem_iff (v : Vp D p) (β : IsmG (Gv D v.1)) (y : Factor D.Kt p (placeOf v.1)) :
-    factorIsm v β y ∈ factorLogShell p (placeOf v.1) ↔ y ∈ factorLogShell p (placeOf v.1) := by
-  rw [mem_factorLogShell_iff', mem_factorLogShell_iff', factorIsm_apply,
-    factorEquiv_symm_factorMk, kvIsm_mem_logShell_iff]
+    factorIsm v β y ∈ factorLogShell p (placeOf v.1) ↔ y ∈ factorLogShell p (placeOf v.1) :=
+  (mem_factorLogShell_iff' v _).trans
+    ((Iff.of_eq (congrArg (· ∈ Iut.logShell (Kv D v.1) (pv D v.1))
+      (factorEquiv_symm_factorIsm v β y))).trans
+      ((kvIsm_mem_logShell_iff v.1 β _).trans (mem_factorLogShell_iff' v y).symm))
 
 /-- **Equivariance on the factor**: `σ ∘ β ∘ σ⁻¹ = ismConj σ β`. -/
 theorem factorIsm_conj (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1) (β : IsmG (Gv D v.1))
     (y : Factor D.Kt p (placeOf v.1)) :
-    factorAct v σ (factorIsm v β (factorAct v σ.symm y)) = factorIsm v (ismConj σ β) y := by
-  rw [factorAct_apply', factorIsm_apply, factorAct_apply', factorIsm_apply,
-    factorEquiv_symm_factorMk, factorEquiv_symm_factorMk, kvIsm_conj]
+    factorAct v σ (factorIsm v β (factorAct v σ.symm y)) = factorIsm v (ismConj σ β) y :=
+  (factorAct_apply' v σ _).trans
+    ((congrArg (factorMk p (placeOf v.1))
+      ((congrArg (kvAct v.1 σ) ((factorEquiv_symm_factorIsm v β _).trans
+        (congrArg (kvIsm v.1 β) (factorEquiv_symm_factorAct v σ.symm y)))).trans
+        (kvIsm_conj v.1 σ β _))).trans (factorIsm_apply v _ y).symm)
 
 theorem factorIsm_mul (v : Vp D p) (β β' : IsmG (Gv D v.1)) (y : Factor D.Kt p (placeOf v.1)) :
-    factorIsm v (β * β') y = factorIsm v β (factorIsm v β' y) := by
-  rw [factorIsm_apply, factorIsm_apply, factorIsm_apply, factorEquiv_symm_factorMk, kvIsm_mul]
+    factorIsm v (β * β') y = factorIsm v β (factorIsm v β' y) :=
+  (factorIsm_apply v _ y).trans
+    ((congrArg (factorMk p (placeOf v.1)) ((kvIsm_mul v.1 β β' _).trans
+      (congrArg (kvIsm v.1 β) (factorEquiv_symm_factorIsm v β' y).symm))).trans
+      (factorIsm_apply v β _).symm)
 
-theorem factorIsm_one (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) : factorIsm v 1 y = y := by
-  rw [factorIsm_apply, kvIsm_one, ← factorEquiv_apply, LinearEquiv.apply_symm_apply]
+theorem factorIsm_one (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) : factorIsm v 1 y = y :=
+  (factorIsm_apply v 1 y).trans
+    ((congrArg (factorMk p (placeOf v.1)) (kvIsm_one v.1 _)).trans (factorMk_factorEquiv_symm v y))
 
 theorem factorIsm_congr (v : Vp D p) {β β' : IsmG (Gv D v.1)} (h : IsmAgree β β')
-    (y : Factor D.Kt p (placeOf v.1)) : factorIsm v β y = factorIsm v β' y := by
-  rw [factorIsm_apply, factorIsm_apply, kvIsm_congr v.1 h]
+    (y : Factor D.Kt p (placeOf v.1)) : factorIsm v β y = factorIsm v β' y :=
+  (factorIsm_apply v β y).trans
+    ((congrArg (factorMk p (placeOf v.1)) (kvIsm_congr v.1 h _)).trans (factorIsm_apply v β' y).symm)
 
 end Factor
 
@@ -344,8 +368,10 @@ theorem factorIsm_readIsm_frame {p : Nat.Primes} (w : Vp D p) {Z : DVdashComp D 
     {e e' : Z.C ≌ OrbitObj (Gv D w.1)} {σ : Gv D w.1 ≃ₜ* Gv D w.1}
     (hi : Nonempty (e'.functor ≅ e.functor ⋙ OrbitObj.isoFunctor σ)) (φ : IsmOn Z)
     (y : Factor D.Kt p (placeOf w.1)) :
-    factorIsm w (readIsm e' φ) (factorAct w σ y) = factorAct w σ (factorIsm w (readIsm e φ) y) := by
-  rw [factorIsm_congr w (readIsm_frame hi φ), ← factorIsm_conj, factorAct_symm_factorAct]
+    factorIsm w (readIsm e' φ) (factorAct w σ y) = factorAct w σ (factorIsm w (readIsm e φ) y) :=
+  (factorIsm_congr w (readIsm_frame hi φ) _).trans ((factorIsm_conj w σ (readIsm e φ) _).symm.trans
+    (congrArg (fun z => factorAct w σ (factorIsm w (readIsm e φ) z))
+      (factorAct_symm_factorAct w σ y)))
 
 end Read
 
@@ -379,11 +405,23 @@ def ismAuts (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j
     (β : Ind2At P) : FactorAuts D j p :=
   fun t v => factorIsm v (readIsm (e t v) (ind2Copy β j t v.1))
 
+theorem ismAuts_apply (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
+    (β : Ind2At P) (t : Fin (j + 1)) (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
+    ismAuts e β t v y = factorIsm v (readIsm (e t v) (ind2Copy β j t v.1)) y := rfl
+
+theorem factorFamily_act (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1)
+    (y : Factor D.Kt p (placeOf v.1)) : (factorFamily D p).act v σ y = factorAct v σ y := rfl
+
 /-- **Changing the identifications by `σ` conjugates the factor automorphisms by `σ`**
 (`factorIsm_readIsm_frame`). -/
 theorem ismAuts_frameCompat (β : Ind2At P) :
     Packet.FrameCompat (factorFamily D p) (capsuleCat P j p) fun e => ismAuts e β :=
-  fun _ _ _ hi t v y => factorIsm_readIsm_frame v (hi t v) _ y
+  fun e e' σ hi t v y =>
+    ((congrArg (ismAuts e' β t v) (factorFamily_act v (σ t v) y)).trans
+      (ismAuts_apply e' β t v _)).trans
+      ((factorIsm_readIsm_frame v (hi t v) (ind2Copy β j t v.1) y).trans
+        ((congrArg (factorAct v (σ t v)) (ismAuts_apply e β t v y)).symm.trans
+          (factorFamily_act v (σ t v) _).symm))
 
 /-- **The action of the (Ind2)-group on the tensor packet**: `[(e, x)] ↦ [(e, (⊗_t ⊕_v β_{t,v}) x)]`
 with `β_{t,v}` the copy at `P_{j,t,v}` read through `e_{t,v}` and acting on `K_v`. -/
@@ -397,17 +435,18 @@ theorem ismPacket_mk (β : Ind2At P)
   rfl
 
 theorem ismPacket_one (s : TensorPacket P j p) : ismPacket 1 s = s :=
-  Packet.autMap_of_forall _ _ (fun e t v y => by
-    change factorIsm v (readIsm (e t v) (ind2Copy 1 j t v.1)) y = y
-    rw [ind2Copy_one, factorIsm_congr v (readIsm_one (e t v)), factorIsm_one]) s
+  Packet.autMap_of_forall _ _ (fun e t v y =>
+    (ismAuts_apply e 1 t v y).trans
+      ((factorIsm_congr v (readIsm_one (e t v)) y).trans (factorIsm_one v y))) s
 
 theorem ismPacket_mul (β γ : Ind2At P) (s : TensorPacket P j p) :
     ismPacket (β * γ) s = ismPacket β (ismPacket γ s) :=
-  (Packet.autMap_autMap _ _ _ _ _ _ (fun e t v y => by
-    change factorIsm v (readIsm (e t v) (ind2Copy (β * γ) j t v.1)) y =
-      factorIsm v (readIsm (e t v) (ind2Copy β j t v.1))
-        (factorIsm v (readIsm (e t v) (ind2Copy γ j t v.1)) y)
-    rw [ind2Copy_mul, factorIsm_congr v (readIsm_mul (e t v) _ _), factorIsm_mul]) s).symm
+  (Packet.autMap_autMap _ _ _ _ _ _ (fun e t v y =>
+    (ismAuts_apply e (β * γ) t v y).trans
+      ((factorIsm_congr v (readIsm_mul (e t v) (ind2Copy β j t v.1) (ind2Copy γ j t v.1)) y).trans
+        ((factorIsm_mul v _ _ y).trans
+          ((congrArg (factorIsm v (readIsm (e t v) (ind2Copy β j t v.1)))
+            (ismAuts_apply e γ t v y).symm).trans (ismAuts_apply e β t v _).symm)))) s).symm
 
 /-- **The (Ind2)-group acts on the tensor packets.** -/
 instance (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes) :
@@ -432,13 +471,14 @@ theorem TensorPacket.map_ismPacket {Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (s : TensorPacket P j p) :
     TensorPacket.map f j p (β • s) = Ind2At.map f β • TensorPacket.map f j p s :=
   Packet.mapEquiv_autMap (Procession.Hom.perm f j) (fun s v => (isoAtClass f j p s v).out)
-    _ (ismAuts_frameCompat β) _ (ismAuts_frameCompat (Ind2At.map f β)) (fun e s v y => by
-      change factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
-          (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) y =
-        factorIsm v (readIsm (e ((Procession.Hom.perm f j).symm s) v)
-          (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y
-      rw [ind2Copy_map]
-      exact factorIsm_congr v (readIsm_ismOnMap _ _ _) y) s
+    _ (ismAuts_frameCompat β) _ (ismAuts_frameCompat (Ind2At.map f β)) (fun e s v y =>
+      (ismAuts_apply _ (Ind2At.map f β) s v y).trans
+        ((congrArg (fun φ => factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
+            (e ((Procession.Hom.perm f j).symm s) v)) φ) y) (ind2Copy_map f β j s v)).trans
+          ((factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
+            (e ((Procession.Hom.perm f j).symm s) v)
+            (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y).trans
+            (ismAuts_apply e β _ v y).symm))) s
 
 /-! ### Invariance of the integral structures and of the log-volumes -/
 
@@ -460,9 +500,11 @@ theorem smul_packetIntegral_subset (β : Ind2At P) :
     β • packetIntegral P j p ⊆ packetIntegral P j p := by
   rintro _ ⟨s, hs, rfl⟩
   obtain ⟨e, x, rfl⟩ := Packet.mk_surjective s
-  rw [ind2_smul_mk]
-  rw [mk_mem_packetIntegral_iff] at hs ⊢
-  exact modelAut_mem_modelLattice _ (fun t v y hy => (factorIsm_mem_iff v _ y).2 hy) hs
+  rw [ind2_smul_mk, mk_mem_packetIntegral_iff]
+  rw [mk_mem_packetIntegral_iff] at hs
+  exact modelAut_mem_modelLattice _ (fun t v y hy => by
+    change factorIsm v (readIsm (e t v) (ind2Copy β j t v.1)) y ∈ factorLogShell p (placeOf v.1)
+    exact (factorIsm_mem_iff v _ y).2 hy) hs
 
 theorem smul_packetIntegral (β : Ind2At P) : β • packetIntegral P j p = packetIntegral P j p := by
   refine (smul_packetIntegral_subset β).antisymm fun s hs => ?_
