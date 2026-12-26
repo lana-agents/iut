@@ -53,7 +53,7 @@ space `|C_L| = 𝔸¹_x` that is not a root of `g` (the cusp `∞` is not an `L`
 ## Not done here
 
 * `L = (F_mod)_v` (needs Hensel's lemma, as the paper says) is `Kappa/ValuesLocal.lean`.
-* `L^□` (a solvably closed field between `L` and `\bar{L}`; the paper uses that `S₄` is solvable).
+* `L^□` (a solvably closed field between `L` and `\bar{L}`) is `Kappa/ValuesSol.lean`.
 -/
 
 open Polynomial

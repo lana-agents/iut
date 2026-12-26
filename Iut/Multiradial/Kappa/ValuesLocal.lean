@@ -37,10 +37,7 @@ and the valuation of `(F_mod)_v` only. As in `Kappa/Values.lean`, the point `b` 
 * **`Genuine.exists_value_eq_FmodV`**: the claim of the paper for `L = (F_mod)_v`, with
   `M^κ_v = MKappaV D v` (`Kappa/Genuine.lean`); `exists_one_lt_valuation`.
 
-## Not done
-
-* `L^□` (a solvably closed field between `L` and `\bar{L}`; the paper uses `f_sol` and the
-  solvability of `S₄`).
+The case `L^□` (a solvably closed field between `L` and `\bar{L}`) is `Kappa/ValuesSol.lean`.
 -/
 
 open Polynomial ValuativeRel
