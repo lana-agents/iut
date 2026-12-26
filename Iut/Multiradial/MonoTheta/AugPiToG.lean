@@ -34,7 +34,7 @@ i.e. that `natEnv` is induced by the identity of `Π_v`. This file proves it.
   `piData_fst_of_bad`).
 * **`galK_augV`** (**proved**): `galK (X̲_v) p_v ∘ augV hv = piToG D v` on `Π_v`.
 
-No hypothesis is used (in particular not the flagged `ThetaYddCompatV`).
+No hypothesis is used (in particular not WP-B0c's flagged compatibility `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ`).
 -/
 
 noncomputable section
@@ -49,8 +49,8 @@ open Iut.Anabelian Iut.Anabelian.Genuine
 
 /-- **A cast of a bundled presentation, evaluated**: if two presentations `S = S'` (a group with a
 homomorphism) are equal, `S.2.1 g` is `S'.2.1` of the transported element. -/
-lemma sigma_apply_equivOfEq {T : Type*} [Group T] [TopologicalSpace T] {S S' : Σ G : TopGrp, {f : G.carrier →* T //
-    Continuous f}} (e : S = S') (g : S.1.carrier) :
+lemma sigma_apply_equivOfEq {T : Type*} [Group T] [TopologicalSpace T]
+    {S S' : Σ G : TopGrp, {f : G.carrier →* T // Continuous f}} (e : S = S') (g : S.1.carrier) :
     S.2.1 g = S'.2.1 (TopGrp.equivOfEq (congrArg Sigma.fst e) g) := by
   subst e
   rfl
