@@ -19,9 +19,11 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
   lemmas `thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`, `thm311_ii_c_nonInterference`,
   `thm311_ii_c_logKummer`. (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
-  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. Several conjuncts hold
+  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. (iii)(b) now exists
+  at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a) conjugated by `natEnv`), but is
+  not included in `Thm311iii`/`thm311`; see `Kummer.thm311_iii_partial`. Several conjuncts hold
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
-  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), `V^arc` in (ii) and (iii))
+  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b) in `thm311`, (c), most of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
 - **`thm311` may be vacuous.** `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
@@ -148,7 +150,8 @@ only through its unit portion.
   n,∘D⊢_{v_ℚ})`; (b) itself (`Ψ^⊥_{F_LGP} ⥲ Ψ^⊥_LGP`, not constructed); the Frobenioids `F^⊛_MOD`,
   `F^⊛_mod`, `F^{⊛ℝ}` and the `F⊩`-strips of (c); the non-compatibility of `M_mod` with the log-links
   (Rem 3.10.1 (i)).
-- (iii): (b) (`F⊩_env`, Prop 2.1 (vi)); (c) (`n,∘R` of Cor 2.3 (ii), the evaluation maps, the mono-theta
+- (iii): (b) beyond `Kummer.envConj_image` (`F⊩_env`, Prop 2.1 (vi); `envConj_image` is not in
+  `thm311`, see `thm311_iii_partial`); (c) (`n,∘R` of Cor 2.3 (ii), the evaluation maps, the mono-theta
   environments of the tempered Frobenioids); (d) except the insulation (`∞κ`-coric structures,
   `π₁^{κ-sol}`, the cyclotome of IUT I Ex 5.1 (v)); the `×μ`-Kummer structures; "strictly smaller" in
   Thm 1.5 (iii); `V^arc`. All of these need Theorem 2.2 for the genuine theta monoids (Frobenius-like theta
@@ -225,7 +228,7 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
    `F^⊚|_v ≅ C_v`, WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
-4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(b), (c), (d).
+4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(c), (d) (and (iii)(b) beyond `Kummer.envConj_image`, see `thm311_iii_partial`).
 5. The Frobenioids of (c) and the non-compatibility of `M_mod`.
 
 ---

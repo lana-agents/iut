@@ -262,8 +262,12 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
 * (d), insulation of `F_mod` from the unit portions (IUT III Rem. 2.3.2; `fmod_unit_insulated`;
   proved from Prop. 3.10 (ii)), for every `†D^⊚` and every homomorphism `F_mod^× → O^×`.
 
-Not formalised: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta monoids, the
-`∞κ`-coric structures), and `V^arc`. -/
+(iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
+conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
+`thm311`; see `Kummer.thm311_iii_partial`.
+
+Not formalised in `Thm311iii`: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta
+monoids, the `∞κ`-coric structures), and `V^arc`. -/
 def Thm311iii : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
