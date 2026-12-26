@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.Env.LimN
 import Iut.Multiradial.Kummer.ThetaLink2
+import Iut.Multiradial.MonoTheta.AugPiToG
 
 /-!
 # `lim_N` theta monoids of the genuine `Π_v` and IUT III, Thm. 2.2 (ii) (MR30 Phase I, WP-iii3)
@@ -63,6 +64,12 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   This is the formal content of the clause "the identity automorphism on (av) is compatible with
   arbitrary automorphisms", as in the paper's one-line proof. It is **not** a proof of the
   diagram of Thm. 2.2 (ii) (see below).
+
+* `gkvEquiv_augV` (**proved**, no hypothesis; `MonoTheta/AugPiToG.lean`): `gkvEquiv ∘ augV = piToG`
+  on `Π_v`, `v ∈ V^bad`. Hence `natEnv_G_piToG`: the group part of WP-iii2's natural isomorphism
+  `natEnv : F⊢×μ_△(D⊢_△)_v ⥲ F⊢×μ_env,v` (IUT III, Prop. 2.1 (vi)) maps the image of `g ∈ Π_v` in
+  `G_v` to its image under the augmentation of the Galois presentation, i.e. `natEnv` is induced
+  by the identity of `Π_v` (this was listed as open in WP-iii2).
 
 ## Not done (precisely)
 
@@ -172,6 +179,21 @@ abbrev infPsiPerp (h : ThetaYddCompatV hv) : Submonoid (∀ N, ClsV hv N) :=
 /-- **`∞Ψ⊥_env ⊆ ∞Ψ_env`** (from `infTheta_mem`). -/
 theorem infPsiPerp_le (h : ThetaYddCompatV hv) : infPsiPerp hv h ≤ infPsiEnv hv h :=
   perpOf_le _ (infTheta_mem hv h)
+
+/-! ### `natEnv` is induced by the identity of `Π_v` -/
+
+/-- **`gkvEquiv ∘ augV = piToG`** at `v ∈ V^bad` (`PrimeStrip.galK_augV`; **proved**, no
+hypothesis). -/
+theorem gkvEquiv_augV (g : (Piv D v).carrier) : gkvEquiv D v (augV hv g) = piToG D v g :=
+  galK_augV hv g
+
+/-- **The natural isomorphism `natEnv` of IUT III, Prop. 2.1 (vi) is induced by the identity of
+`Π_v`** (`v ∈ V^bad`): its group part `G_v ⥲ G_{K_v}` sends the image `piToG g` of `g ∈ Π_v` to
+the image `augV g` of `g` under the augmentation of the Galois presentation over which `envD` is
+built. From `gkvEquiv_augV`. -/
+theorem natEnv_G_piToG (g : (Piv D v).carrier) : (natEnv v).G (piToG D v g) = augV hv g := by
+  change (gkvEquiv D v).symm (piToG D v g) = augV hv g
+  rw [← gkvEquiv_augV hv g, ContinuousMulEquiv.symm_apply_apply]
 
 /-! ### IUT III, Thm. 2.2 (ii) at `v ∈ V^bad` -/
 
