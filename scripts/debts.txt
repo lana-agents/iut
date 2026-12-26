@@ -440,6 +440,10 @@ TempSlimPiX	40	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIM
 # hDGC 400 -> 404, hEl 95 -> 99: the signatures of NFGlobal.exists_iso_lift, toDcirc_bijective, toD_bijective in the
 # new file (recounted with shell_lint.sh --debts).
 CmodSemiAbsConj	17	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
+# WP-IIID (2026-12-26, Multiradial/Kappa/Thm311iiid.lean): new debt AbsTopIIIThm19Rat (consumer: the kappa-coric part of
+# IUT III Thm 3.11 (iii)(d), kapPoly_nonempty / Thm311iiidKappa). Only the existence of the natural surjection is assumed;
+# the group-theoretic reconstruction from an abstract pi_1(D^circ) is replaced by Phase I's Mmod.allRelated (hEl, hDGC, hS, hj).
+AbsTopIIIThm19Rat	7	WP-IIID	the natural surjection pi_1^rat(C_Fmod) = Gal(LbarC/F_mod(x)) ->> pi_1(C_Fmod) (continuous, compatible with the projections to Gal(Fbar/F_mod)), as used in IUT I Ex 5.1 (i) (iut1.txt l.7445-7458), whose group-theoretic construction from pi_1(D^circ) is attributed there to [AbsTopIII] Thm 1.9 (a), (d), (e) (abstop3.txt l.1965-2050); classical (SGA 1 Exp. V Prop. 8.2, generic point); published; expected provable in the library from GaloisPi1.pi1 (not done); the Prop does not single out the natural surjection (results hold for every such pr)
 # WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
 # level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
 # EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the
