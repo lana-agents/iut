@@ -307,12 +307,18 @@ theorem factorIsm_conj (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1) (β : IsmG 
         (congrArg (kvIsm v.1 β) (factorEquiv_symm_factorAct v σ.symm y)))).trans
         (kvIsm_conj v.1 σ β _))).trans (factorIsm_apply v _ y).symm)
 
-theorem factorIsm_mul (v : Vp D p) (β β' : IsmG (Gv D v.1)) (y : Factor D.Kt p (placeOf v.1)) :
-    factorIsm v (β * β') y = factorIsm v β (factorIsm v β' y) :=
-  (factorIsm_apply v _ y).trans
-    ((congrArg (factorMk p (placeOf v.1)) ((kvIsm_mul v.1 β β' _).trans
+/-- Composition on the factor, for an element acting on `K_v` as the composite. -/
+theorem factorIsm_trans (v : Vp D p) (β β' β'' : IsmG (Gv D v.1))
+    (h : ∀ x, kvIsm v.1 β'' x = kvIsm v.1 β (kvIsm v.1 β' x)) (y : Factor D.Kt p (placeOf v.1)) :
+    factorIsm v β'' y = factorIsm v β (factorIsm v β' y) :=
+  (factorIsm_apply v β'' y).trans
+    ((congrArg (factorMk p (placeOf v.1)) ((h _).trans
       (congrArg (kvIsm v.1 β) (factorEquiv_symm_factorIsm v β' y).symm))).trans
       (factorIsm_apply v β _).symm)
+
+theorem factorIsm_mul (v : Vp D p) (β β' : IsmG (Gv D v.1)) (y : Factor D.Kt p (placeOf v.1)) :
+    factorIsm v (β * β') y = factorIsm v β (factorIsm v β' y) :=
+  factorIsm_trans v β β' (β * β') (kvIsm_mul v.1 β β') y
 
 theorem factorIsm_one (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) : factorIsm v 1 y = y :=
   (factorIsm_apply v 1 y).trans
@@ -399,19 +405,6 @@ theorem ind2Copy_map {Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (j : Fin (lstar
       ismOnMap (isoAtClass f j p s v) (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1) :=
   rfl
 
-theorem readIsm_ind2Copy_one {t : Fin (j + 1)} {v : Vnon D}
-    (e : ((P.obj j t).non.comp v).C ≌ OrbitObj (Gv D v)) :
-    IsmAgree (readIsm e (ind2Copy (1 : Ind2At P) j t v)) 1 := by
-  rw [ind2Copy_one]
-  exact readIsm_one e
-
-theorem readIsm_ind2Copy_mul (β γ : Ind2At P) {t : Fin (j + 1)} {v : Vnon D}
-    (e : ((P.obj j t).non.comp v).C ≌ OrbitObj (Gv D v)) :
-    IsmAgree (readIsm e (ind2Copy (β * γ) j t v))
-      (readIsm e (ind2Copy β j t v) * readIsm e (ind2Copy γ j t v)) := by
-  rw [ind2Copy_mul]
-  exact readIsm_mul e _ _
-
 /-- **The family of factor automorphisms of `β ∈ Ind2At P`, read through identifications `e`**:
 at the label `t` and the place `v ∣ p`, the copy `β_{j,t,v} ∈ IsmOn(P_{j,t,v})` read through
 `e_{t,v}` and acting on `K_v` (`factorIsm`). -/
@@ -449,18 +442,25 @@ theorem ismPacket_mk (β : Ind2At P)
   rfl
 
 theorem ismPacket_one (s : TensorPacket P j p) : ismPacket 1 s = s :=
-  Packet.autMap_of_forall _ _ (fun e t v y =>
+  Packet.autMap_of_forall (fun e => ismAuts e 1) (ismAuts_frameCompat 1) (fun e t v y =>
     (ismAuts_apply e 1 t v y).trans
-      ((factorIsm_congr v (readIsm_ind2Copy_one (e t v)) y).trans (factorIsm_one v y))) s
+      ((congrArg (fun φ => factorIsm v (readIsm (e t v) φ) y) (ind2Copy_one (P := P) j t v.1)).trans
+        ((factorIsm_congr v (readIsm_one (e t v)) y).trans (factorIsm_one v y)))) s
 
 theorem ismPacket_mul (β γ : Ind2At P) (s : TensorPacket P j p) :
     ismPacket (β * γ) s = ismPacket β (ismPacket γ s) :=
-  (Packet.autMap_autMap _ _ _ _ _ _ (fun e t v y =>
-    (ismAuts_apply e (β * γ) t v y).trans
-      ((factorIsm_congr v (readIsm_ind2Copy_mul β γ (e t v)) y).trans
-        ((factorIsm_mul v _ _ y).trans
-          ((congrArg (factorIsm v (readIsm (e t v) (ind2Copy β j t v.1)))
-            (ismAuts_apply e γ t v y).symm).trans (ismAuts_apply e β t v _).symm)))) s).symm
+  (Packet.autMap_autMap (fun e => ismAuts e β) (fun e => ismAuts e γ) (fun e => ismAuts e (β * γ))
+    (ismAuts_frameCompat β) (ismAuts_frameCompat γ) (ismAuts_frameCompat (β * γ))
+    (fun e t v y =>
+      (ismAuts_apply e (β * γ) t v y).trans
+        ((congrArg (fun φ => factorIsm v (readIsm (e t v) φ) y)
+          (ind2Copy_mul (P := P) β γ j t v.1)).trans
+          ((factorIsm_trans v _ _ _ (fun x =>
+            (kvIsm_congr v.1
+              (readIsm_mul (e t v) (ind2Copy β j t v.1) (ind2Copy γ j t v.1)) x).trans
+              (kvIsm_mul v.1 _ _ x)) y).trans
+            ((congrArg (factorIsm v (readIsm (e t v) (ind2Copy β j t v.1)))
+              (ismAuts_apply e γ t v y).symm).trans (ismAuts_apply e β t v _).symm)))) s).symm
 
 /-- **The (Ind2)-group acts on the tensor packets.** -/
 instance (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes) :
