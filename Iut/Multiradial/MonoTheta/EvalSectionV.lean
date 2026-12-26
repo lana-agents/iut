@@ -245,6 +245,7 @@ def moveSection (s : Gk k Ω →* TempPi DG O V' hV') : Gk k Ω →* TempPi DG O
   (FibreIso.conjEquiv η).symm.toMulEquiv.toMonoidHom.comp
     (s.comp (MulAut.conj (fibreIsoGal DG O V hV V' hV' η)).toMonoidHom)
 
+omit [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] in
 theorem continuous_moveSection (s : Gk k Ω →* TempPi DG O V' hV') (hs : Continuous s) :
     Continuous (moveSection DG O V hV V' hV' η s) :=
   (FibreIso.conjEquiv η).symm.continuous.comp
@@ -252,6 +253,7 @@ theorem continuous_moveSection (s : Gk k Ω →* TempPi DG O V' hV') (hs : Conti
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- `DivisionMonoid (Pi DG)` (a quotient of a subgroup of a Galois group) is slow to find
+omit [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] in
 /-- **A moved section of `augT` is a section of `augT`** (the conjugation by `η` on `Π^tp` is the
 conjugation by `fibreIsoGal η` on `G_k`, `temperedToEtale_conjEquiv`). -/
 theorem augT_moveSection (s : Gk k Ω →* TempPi DG O V' hV')
