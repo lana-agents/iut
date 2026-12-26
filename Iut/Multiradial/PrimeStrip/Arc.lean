@@ -31,18 +31,22 @@ Definition 5.2 (i)(b), (ii)(b) (l.9153–9183) of
 * `EllSp`: an Aut-holomorphic space `(X, A)` isomorphic to a once-punctured complex torus `E_Λ`
   (MR10's `Ell.IsEllModel`, the output of [AbsTopIII], Corollary 2.7 (a)), with `EllSp.Iso`
   (homeomorphisms that are isomorphisms of Aut-holomorphic spaces).
-* **Deviation (H5 of the MR20 plan, accepted temporarily by the lead).** `D_v = X→_v` should be
-  the Aut-holomorphic orbispace of `X→_K` at `v`, i.e. determined by the period lattice of `E_v`;
-  iut has no complex uniformisation of `E_v`. The model `ellModel` is the once-punctured torus
-  `E_{Λ₀}` of the fixed lattice `Λ₀ = ℤ + ℤi` (`lam0`), the same at every `v ∈ V^arc`
-  (an abstract once-punctured torus, not tied to `E_v`; and a once-punctured elliptic curve rather
-  than the orbispace quotient by `±1`). Follow-up: the period lattice of `E_v` (MR10 side).
+* **The model depends on a lattice `Λ` (WP-ARC; formerly deviation H5).** `D_v = X→_v` is the
+  Aut-holomorphic orbispace of `X→_K` at `v`, determined by the period lattice of `E_v`. The model
+  `ellModel L` is the once-punctured torus `E_Λ` of a lattice `Λ` (`L : PeriodPair`); the strips of
+  `Full.lean` use `Λ = Λ_v = lamV D v` (`ArcLattice.lean`), which has the invariants
+  `g₂ = c₄(E_v)/12`, `g₃ = c₆(E_v)/216` under the named classical hypothesis
+  `LatticeUniformization` (Silverman AEC VI Thm 5.1). Until WP-ARC the model was the fixed
+  `E_{Λ₀}`, `Λ₀ = ℤ + ℤi`, at every `v` (`j = 1728`). Remaining deviation: a once-punctured
+  elliptic curve rather than the orbispace quotient by `±1`; and the comparison of `E_Λ` with the
+  algebraic `E_v(ℂ) ∖ {O}` is only the map `z ↦ (℘(z), ℘'(z))` landing on `E_v`
+  (`lamV_equation`), its bijectivity is not formalised.
 * `FArcComp`: a Frobenioid `‡C_v` (`FrobCat`), an `EllSp` `‡D_v` and a Kummer structure
   `κ : O^▷(A) → A_{‡D_v}` at the isotropic objects `A` (for `A_{‡D_v}` the field
   `Ell.EllField` at a point `p`, [AbsTopIII] Corollary 2.7 (e)); `FArcIso`: isomorphisms of
   Frobenioids and of Aut-holomorphic spaces preserving isotropy and `O^▷` and **compatible with the
   Kummer structures**, read through every isomorphism `ψ : ‡D_v ≅ E_Λ` (`Ell.ellEquiv`); the model
-  `fArcModel = (C_v, E_{Λ₀}, κ_v)` with `C_v` the Frobenioid of angular regions (`Angular.Obj`,
+  `fArcModel L = (C_v, E_Λ, κ_v)` with `C_v` the Frobenioid of angular regions (`Angular.Obj`,
   `Angular.isFrobenioid`) and `κ_v = Angular.kummerEll` (MR10).
 * `FVdashArcComp`: a split Frobenioid and an object of `TM^⊢`; the model
   `fVdashArcModel = ((C_v, τ^⊢_v), tmModel)`, `τ^⊢_v(A) = {e ∈ O^▷(A) : rot(e) = 1}` (the
@@ -223,18 +227,13 @@ def trans {S T U : EllSp} (f : S.Iso T) (g : T.Iso U) : S.Iso U :=
 
 end EllSp.Iso
 
-/-- **The fixed lattice `Λ₀ = ℤ + ℤi`** (deviation H5: the period lattice of `E_v` is not
-available in iut). -/
-def lam0 : PeriodPair where
-  ω₁ := 1
-  ω₂ := Complex.I
-  indep := by rw [← Complex.coe_basisOneI]; exact Complex.basisOneI.linearIndependent
+instance (L : PeriodPair) : Fact (Ell.IsEllModel (Ell.ellStr L)) :=
+  ⟨⟨L, Homeomorph.refl _, AutHol.IsIso.refl _⟩⟩
 
-instance : Fact (Ell.IsEllModel (Ell.ellStr lam0)) :=
-  ⟨⟨lam0, Homeomorph.refl _, AutHol.IsIso.refl _⟩⟩
-
-/-- **The model `D_v = E_{Λ₀}`** at `v ∈ V^arc` (deviation H5). -/
-def ellModel : EllSp := ⟨Ell.punct lam0, Ell.ellStr lam0⟩
+/-- **The model `D_v = E_Λ`** at `v ∈ V^arc` for a lattice `Λ` (`L`). The strips of
+`Full.lean` use `Λ = Λ_v` (`lamV D v`, `ArcLattice.lean`), the period lattice of `E_v` under
+`LatticeUniformization` (WP-ARC; formerly the fixed `E_{Λ₀}`, caveat H5). -/
+def ellModel (L : PeriodPair) : EllSp := ⟨Ell.punct L, Ell.ellStr L⟩
 
 /-! ### `F_v` at `v ∈ V^arc` -/
 
@@ -317,11 +316,12 @@ def trans {X Y Z : FArcData} (f : X.Iso Y) (g : Y.Iso Z) : X.Iso Z where
 end FArcData.Iso
 
 /-- **The model `F_v = (C_v, D_v, κ_v)`** at `v ∈ V^arc` (IUT I, Example 3.4 (i)): the
-Frobenioid of angular regions, `E_{Λ₀}` (deviation H5) and `κ_v = Angular.kummerEll`. -/
-def fArcModel : FArcData where
+Frobenioid of angular regions, `E_Λ` and `κ_v = Angular.kummerEll` (for the strips of the
+Θ-data, `Λ = Λ_v`, `lamV`). -/
+def fArcModel (L : PeriodPair) : FArcData where
   F := FrobCat.ofModel Angular.Obj Angular.P
-  S := ellModel
-  kappa p _ hA e := Angular.kummerEll (AutHol.IsIso.refl (Ell.ellStr lam0)) p hA e
+  S := ellModel L
+  kappa p _ hA e := Angular.kummerEll (AutHol.IsIso.refl (Ell.ellStr L)) p hA e
 
 /-- **The archimedean `F^⊢_v = (C^⊢_v, D^⊢_v, τ^⊢_v)`** splitting: `τ^⊢_v(A)`, the linear
 endomorphisms with `μ ∈ ℝ_{>0}` (`rot = 1`), i.e. `O^▷(C_v) ∩ (0, 1]` (IUT I, Example 3.4 (ii)). -/
@@ -335,12 +335,12 @@ def cArcSplit : SplitFrobCat where
 /-! ### The constituents at `v ∈ V^arc` -/
 
 /-- **A constituent `†D_v` of a `D`-prime-strip** at `v ∈ V^arc` (IUT I, Definition 4.1 (i)(b)):
-an Aut-holomorphic space isomorphic to `D_v` (deviation H5: `D_v = E_{Λ₀}`). -/
-structure DArcComp : Type 1 where
+an Aut-holomorphic space isomorphic to `D_v = E_Λ` (`Λ = Λ_v` for the strips of the Θ-data). -/
+structure DArcComp (L : PeriodPair) : Type 1 where
   /-- The Aut-holomorphic space. -/
   S : EllSp
   /-- It is isomorphic to the model. -/
-  equiv_model : Nonempty (S.Iso ellModel)
+  equiv_model : Nonempty (S.Iso (ellModel L))
 
 /-- **A constituent `†D^⊢_v` of a `D^⊢`-prime-strip** at `v ∈ V^arc` (IUT I, Definition 4.1
 (iii)(b)): an object of `TM^⊢` isomorphic to `D^⊢_v`. -/
@@ -352,11 +352,11 @@ structure DVdashArcComp : Type 1 where
 
 /-- **A constituent `‡F_v` of an `F`-prime-strip** at `v ∈ V^arc` (IUT I, Definition 5.2
 (i)(b)). -/
-structure FArcComp : Type 1 where
+structure FArcComp (L : PeriodPair) : Type 1 where
   /-- The data `(‡C_v, ‡D_v, ‡κ_v)`. -/
   X : FArcData
   /-- They are isomorphic to `F_v`. -/
-  equiv_model : Nonempty (X.Iso fArcModel)
+  equiv_model : Nonempty (X.Iso (fArcModel L))
 
 /-- **The data `(‡C^⊢_v, ‡D^⊢_v, ‡τ^⊢_v)`** of an `F^⊢`-prime-strip at `v ∈ V^arc`. -/
 structure FVdashArcData : Type 1 where
@@ -398,7 +398,8 @@ structure FVdashArcComp : Type 1 where
   equiv_model : Nonempty (X.Iso fVdashArcModel)
 
 /-- **`F ↦ D`** at `v ∈ V^arc` (IUT I, Remark 5.2.1 (i)): the Aut-holomorphic space. -/
-def FArcComp.toD (X : FArcComp) : DArcComp := ⟨X.X.S, X.equiv_model.map fun f => f.S⟩
+def FArcComp.toD {L : PeriodPair} (X : FArcComp L) : DArcComp L :=
+  ⟨X.X.S, X.equiv_model.map fun f => f.S⟩
 
 /-- **`F^⊢ ↦ D^⊢`** at `v ∈ V^arc` (IUT I, Remark 5.2.1 (i)): the object of `TM^⊢`. -/
 def FVdashArcComp.toD (X : FVdashArcComp) : DVdashArcComp := ⟨X.X.T, X.equiv_model.map fun f => f.T⟩

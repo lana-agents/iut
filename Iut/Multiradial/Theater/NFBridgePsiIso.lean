@@ -70,7 +70,7 @@ show that this set is ever nonempty.
   `∈ Aut_ϵ(†F^⊚)`"; the induced poly-morphism of the full poly-isomorphism is then the
   `Aut(D_v)`-orbit of `φ_v` saturated by `Aut_ϵ(D^⊚)`. That this saturation equals `φ^NF_j` is not
   formalised here.
-* `V^arc` is still not covered (see `Theater/FCircLoc.lean`, caveat H5).
+* `V^arc` is still not covered (see `Theater/FCircLoc.lean` and `PrimeStrip/ArcLoc.lean`).
 -/
 
 noncomputable section

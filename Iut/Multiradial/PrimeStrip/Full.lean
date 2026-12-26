@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.Arc
+import Iut.Multiradial.PrimeStrip.ArcLattice
 import Iut.Multiradial.PrimeStrip.Mu
 
 /-!
@@ -21,6 +22,9 @@ Remark 5.2.1 (i) (l.9821–9850); IUT II, Definition 4.9 (v)–(vii) (l.11829–
   (constituentwise isomorphisms; Definitions 4.1 (iv), 5.2 (iii); IUT II, Definition 4.9 (vii)),
   identities, inverses, composites, `nonempty_iso` (any two are isomorphic, through the models);
 * the tautological strips `ofThetaData` (IUT I, Example 4.3 (iv));
+* at `v ∈ V^arc` the `D`- and `F`-constituents are modelled on `E_{Λ_v}`, `Λ_v = lamV D v` the
+  lattice of `E_v` (`ArcLattice.lean`; its invariants are those of `E_v` under
+  `LatticeUniformization`), no longer on one fixed `E_{Λ₀}` (WP-ARC, caveat H5);
 * `F ↦ D`, `F^⊢ ↦ D^⊢` (Remark 5.2.1 (i)) on strips and isomorphisms.
 
 **`F^{⊢×μ}` at `v ∈ V^arc`** (IUT II, Definition 4.9 (v)): the units `O^×(C_v) ≅ S¹` modulo
@@ -52,7 +56,7 @@ structure DStrip : Type 1 where
   /-- The constituents at `V^non`. -/
   non : DStripNon D
   /-- The constituents at `V^arc`. -/
-  arc : Varc D → DArcComp
+  arc : (v : Varc D) → DArcComp (lamV D v)
 
 /-- **A `D^⊢`-prime-strip** (IUT I, Definition 4.1 (iii)). -/
 structure DVdashStrip : Type 1 where
@@ -66,7 +70,7 @@ structure FStrip : Type 1 where
   /-- The constituents at `V^non`. -/
   non : FStripNon D
   /-- The constituents at `V^arc`. -/
-  arc : Varc D → FArcComp
+  arc : (v : Varc D) → FArcComp (lamV D v)
 
 /-- **An `F^⊢`-prime-strip** (IUT I, Definition 5.2 (ii)). -/
 structure FVdashStrip : Type 1 where
@@ -192,7 +196,7 @@ variable (D)
 
 /-- **The tautological `D`-prime-strip** (IUT I, Example 4.3 (iv)). -/
 def DStrip.ofThetaData : DStrip D :=
-  ⟨DStripNon.ofThetaData D, fun _ => ⟨ellModel, ⟨EllSp.Iso.refl _⟩⟩⟩
+  ⟨DStripNon.ofThetaData D, fun v => ⟨ellModel (lamV D v), ⟨EllSp.Iso.refl _⟩⟩⟩
 
 /-- **The tautological `D^⊢`-prime-strip**. -/
 def DVdashStrip.ofThetaData : DVdashStrip D :=
@@ -200,7 +204,7 @@ def DVdashStrip.ofThetaData : DVdashStrip D :=
 
 /-- **The tautological `F`-prime-strip** `{F_v}` (IUT I, Examples 3.2–3.4). -/
 def FStrip.ofThetaData : FStrip D :=
-  ⟨FStripNon.ofThetaData D, fun _ => ⟨fArcModel, ⟨FArcData.Iso.refl _⟩⟩⟩
+  ⟨FStripNon.ofThetaData D, fun v => ⟨fArcModel (lamV D v), ⟨FArcData.Iso.refl _⟩⟩⟩
 
 /-- **The tautological `F^⊢`-prime-strip** `{F^⊢_v}`. -/
 def FVdashStrip.ofThetaData : FVdashStrip D :=

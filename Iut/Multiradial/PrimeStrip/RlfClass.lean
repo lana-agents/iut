@@ -38,7 +38,7 @@ algorithm is its action on isomorphisms, here on isomorphism classes (IUT I, §0
   (`FStrip.rlfClass_trans`, `FStrip.rlfClass_refl`).
 
 Inputs: at `V^non` those of `vdashRes` (`ResInputs D v`: `DeltaCharacteristic`, H3,
-`PivCountable` at `V^bad`, `TauLift`); none at `V^arc` (deviation H5 of `Arc.lean` stays).
+`PivCountable` at `V^bad`, `TauLift`); none at `V^arc`.
 -/
 
 noncomputable section
@@ -50,6 +50,8 @@ namespace Multiradial
 namespace PrimeStrip
 
 open CategoryTheory NumberField Iut.Frobenioid
+
+variable {Λ : PeriodPair}
 
 section Strips
 
@@ -235,7 +237,7 @@ theorem phiTrivNon_vdashRes {v : Vnon D} (h : ResInputs D v)
 
 /-- **The automorphisms of `F^⊢_v` (`v ∈ V^arc`) coming from `F_v` act trivially on `Φ`**
 (`FArcData.Iso.phi_apply`). -/
-theorem phiTrivArc_vdashArcClass (b : FArcData.IsoClass fArcModel fArcModel) :
+theorem phiTrivArc_vdashArcClass (b : FArcData.IsoClass (fArcModel Λ) (fArcModel Λ)) :
     PhiTrivArc (vdashArcClass b) := by
   obtain ⟨f, rfl⟩ := FArcData.IsoClass.mk_surjective b
   exact ⟨f.vdashArc, rfl, f.phi_apply, (FArcData.Iso.symm f).phi_apply⟩
