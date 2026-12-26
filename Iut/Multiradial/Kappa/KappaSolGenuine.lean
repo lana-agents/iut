@@ -49,8 +49,8 @@ Thm 1.9) are **not** used: these are the field-theoretic ("Frobenius-like") obje
   (iii), "one verifies immediately").
 * The profinite topologies on `Aut^{κ-sol}`, `Out^{κ-sol}` and the continuity of the arrows.
 * The labelled copies `{π₁^{κ-sol} ↷ M^⊛_{∞κ}}_j`, `j ∈ LabCusp(†D^⊚)`
-  (`Theater/LabCuspModel.lean`), with the symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii): these are induced by the
-  `F^⋇_l`-poly-action on `†D^⊚` (IUT I, Ex. 4.3 (iv)), i.e. by elements of `π₁(†D^⊛)` permuting
+  (`Theater/LabCuspModel.lean`), with the symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii):
+  these are induced by the `F^⋇_l`-poly-action on `†D^⊚` (IUT I, Ex. 4.3 (iv)), i.e. by elements of `π₁(†D^⊛)` permuting
   the cusps of `C_K`; the comparison of `π₁(C_K)` and its cusps with the Galois groups of this
   file is not formalised. Only the fact that each such element induces an isomorphism of pairs is
   proved (`pairIso`).
