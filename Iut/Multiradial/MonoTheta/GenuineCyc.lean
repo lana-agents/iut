@@ -28,14 +28,14 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
     curve over a finite extension `K` of `ℚ_p` ([SemiAnbd] §6, references/semianbd.txt l.3412–3425,
     "fits into a natural exact sequence", citing [André] §4; also [EtTh] p. 10–11, l.471–476).
     What is not checked here: that tfg's `temperedPi1` (with its augmentation `augT`) is that group.
-  - `TempChiGeomV hv`: some `δ ∈ Δ^tp_X̲_v = Ker(Π_v ↠ G_{K_v})` has `χ_v(δ) = 1 ∈ ℤ`, i.e. the graph
-    character `χ_v : Π_v ↠ ℤ` is already surjective on the geometric tempered group (the `ℤ`-covering
-    `Y̲ → X̲` is geometrically connected). Source: [EtTh] p. 11, l.480–494 ("Since the special
-    fiber of `X` is split, it follows that the universal graph-covering of the dual graph of this
-    special fiber determines ... a natural surjection `Π^tp_X ↠ ℤ` ... the special fiber of `Y`
+  - `TempChiGeomV hv`: some `δ ∈ Δ^tp_X̲_v = Ker(Π_v ↠ G_{K_v})` has `χ_v(δ) = 1 ∈ ℤ`, i.e. the
+    graph character `χ_v : Π_v ↠ ℤ` is already surjective on the geometric tempered group (the
+    `ℤ`-covering `Y̲ → X̲` is geometrically connected). Source: [EtTh] p. 11, l.480–494 ("Since the
+    special fiber of `X` is split, it follows that the universal graph-covering of the dual graph of
+    this special fiber determines ... a natural surjection `Π^tp_X ↠ ℤ` ... the special fiber of `Y`
     is an infinite chain of copies of the projective line"); the surjectivity on `Δ^tp` is not
-    stated there in these words: it holds because the dual graph and its universal covering do
-    not change under base change to `K̄` (split special fibre). Stated for `X̲_v` and tfg's
+    stated there in these words: it holds because the dual graph and its universal covering do not
+    change under base change to `K̄` (split special fibre). Stated for `X̲_v` and tfg's
     `TateObject.character`; expected true, **not a verbatim published statement**.
 
 * **`hLgen` is reduced** (`hLgen_of`, proved in `Env/ThetaCoverGen.lean`,
