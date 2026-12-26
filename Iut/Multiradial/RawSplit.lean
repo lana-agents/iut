@@ -53,7 +53,8 @@ of the capsules `j ≥ 1` and their identifications with `B(G_w)⁰`; the monoid
   IUT II, Cor. 4.6 (iii)); its field-side incarnation is `Ψ⊥_FLGP`. Here the field-side monoid of
   `D` is used directly. The comparison with the theta class of the genuine `Π_v` needs the
   evaluation sections and Gaussian values of WP-B2c (PR #88, not merged) and the class of WP-B0c
-  (under the flagged `ThetaYddCompatV`); the existing derivation of `q_v^{ℓ j²}` from an evaluated
+  (which exists only under a flagged, unproved compatibility hypothesis, see
+  `MonoTheta/ThetaClassV.lean`); the existing derivation of `q_v^{ℓ j²}` from an evaluated
   theta class (`ThetaLink.thetaClassAtEvalPoints_badPlace`) is for MR14's class of the Tate curve
   over `K_v`, not for `Π_v`.
 * **Labels.** The paper places the `j`-component in the factor labelled `j` of the capsule
