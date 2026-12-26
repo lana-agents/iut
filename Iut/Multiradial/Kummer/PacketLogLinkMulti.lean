@@ -128,7 +128,7 @@ regions `S`, `S'` with summand projections `Φ(∏ log A_i)`, `Φ(∏ A_i)`: the
 every `x ∈ A_i` to `ι(log x)`, and the packet log-volumes at `Prc(n,∘D⊢_T)` of the Kummer images of
 `S` and `S'` agree. -/
 theorem packetVol_logLink_multi (P : FStrip D) (n : ℤ) {j : Fin (lstar D + 1)} {p : Nat.Primes}
-    (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) {σ : Type} [Fintype σ]
+    (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) {σ : Type} [Finite σ]
     [MeasurableSpace (Kv D (c α).1)] [BorelSpace (Kv D (c α).1)]
     (Φ : letI : Algebra ℚ_[p] (Kv D (c α).1) := padicAlgebra (p := p) (c α).2
       (σ → Kv D (c α).1) ≃ₗ[ℚ_[p]] Tensor D.Kt (.finite p) (fun t => placeOf (c t).1))
@@ -187,7 +187,7 @@ capsule `j` at `V^non`**, at the vertex `(n, m)` of WP-Λ's log-theta-lattice:
 `packetVol_logLink_multi` for the `F`-prime-strip with label `t` of `ht D (n, m)`. It holds for
 every strip alike (module docstring). -/
 theorem thm311_ii_a_packetLogLinkMulti (n m : ℤ) (t : ZMod D.ℓ) {j : Fin (lstar D + 1)}
-    {p : Nat.Primes} (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) {σ : Type} [Fintype σ]
+    {p : Nat.Primes} (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) {σ : Type} [Finite σ]
     [MeasurableSpace (Kv D (c α).1)] [BorelSpace (Kv D (c α).1)]
     (Φ : letI : Algebra ℚ_[p] (Kv D (c α).1) := padicAlgebra (p := p) (c α).2
       (σ → Kv D (c α).1) ≃ₗ[ℚ_[p]] Tensor D.Kt (.finite p) (fun t => placeOf (c t).1))

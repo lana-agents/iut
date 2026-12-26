@@ -71,7 +71,7 @@ section Product
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes} {ι : Type} [Fintype ι]
   {c : ι → Iut.Place K} {k : Type*} [NormedField k] [ProperSpace k]
   [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] [ContinuousSMul ℚ_[p] k]
-  [MeasurableSpace k] [BorelSpace k] {σ : Type} [Fintype σ]
+  [MeasurableSpace k] [BorelSpace k] {σ : Type} [Finite σ]
   (Φ : (σ → k) ≃ₗ[ℚ_[p]] Tensor K (.finite p) c)
 
 /-- `Φ` as a continuous linear equivalence (finite dimension). -/
@@ -95,23 +95,23 @@ instance : (piMeasure Φ).IsAddHaarMeasure := by
 
 /-- **The scalar `κ_Φ`** comparing the Haar measure of the packet, read through `Φ`, with the
 product of the Haar measures of the factors `k`. -/
-def prodScalar : ℝ≥0 :=
+def prodScalar [Fintype σ] : ℝ≥0 :=
   Measure.addHaarScalarFactor (piMeasure Φ) (Measure.pi fun _ : σ => (Measure.addHaar : Measure k))
 
-lemma piMeasure_eq : piMeasure Φ =
+lemma piMeasure_eq [Fintype σ] : piMeasure Φ =
     prodScalar Φ • Measure.pi fun _ : σ => (Measure.addHaar : Measure k) :=
   Measure.isAddLeftInvariant_eq_smul _ _
 
 /-- **The Haar measure of the packet on product regions**:
 `μ_T(Φ(∏_i A_i)) = κ_Φ · ∏_i μ_k(A_i)` (Rem 3.9.4 (i), (v): `T` read through `Φ` is a product
 measure space). -/
-theorem haar_image_pi (A : σ → Set k) :
+theorem haar_image_pi [Fintype σ] (A : σ → Set k) :
     haar (.finite p) c (Φ '' Set.univ.pi A) =
       (prodScalar Φ : ℝ≥0∞) * ∏ i, (Measure.addHaar : Measure k) (A i) := by
   rw [← piMeasure_apply, piMeasure_eq, Measure.smul_apply, Measure.pi_pi, ENNReal.smul_def,
     smul_eq_mul]
 
-lemma prodScalar_ne_zero : prodScalar Φ ≠ 0 := by
+lemma prodScalar_ne_zero [Fintype σ] : prodScalar Φ ≠ 0 := by
   intro h0
   have h := piMeasure_eq Φ
   rw [h0, zero_smul] at h
@@ -124,6 +124,7 @@ theorem componentVol_image_pi_congr (A B : σ → Set k)
     (h : ∀ i, (Measure.addHaar : Measure k) (B i) = (Measure.addHaar : Measure k) (A i)) :
     componentVol (.finite p) c (Φ '' Set.univ.pi B) =
       componentVol (.finite p) c (Φ '' Set.univ.pi A) := by
+  haveI := Fintype.ofFinite σ
   unfold componentVol
   rw [haar_image_pi, haar_image_pi]
   simp only [h]
@@ -132,7 +133,7 @@ theorem componentVol_image_pi_congr (A B : σ → Set k)
 measure, `componentVol (Φ(∏ A_i)) = componentVol (Φ(O_k^σ)) + (Σ_i logVol_k(A_i)) / [T : ℚ_p]`.
 So `Φ` induces, on product regions, the sum of the log-volumes of the factors, up to the
 normalising term `componentVol (Φ(O_k^σ))`. -/
-theorem componentVol_image_pi (A : σ → Set k)
+theorem componentVol_image_pi [Fintype σ] (A : σ → Set k)
     (h0 : ∀ i, (Measure.addHaar : Measure k) (A i) ≠ 0)
     (htop : ∀ i, (Measure.addHaar : Measure k) (A i) ≠ ⊤) :
     componentVol (.finite p) c (Φ '' Set.univ.pi A) =
