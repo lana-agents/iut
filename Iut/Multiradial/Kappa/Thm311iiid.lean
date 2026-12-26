@@ -370,4 +370,73 @@ theorem loc_mem_MInfKappaV (ι : LocEmb D v) (Φ : LocPhi ι) {f : LbarC D}
 
 end Loc
 
+/-! ### The κ-coric part of IUT III, Theorem 3.11 (iii)(d) -/
+
+/-- **`π₁^{rat}/κ-sol` acts trivially on `M^{∞κ}`**, so the action of `π₁^{rat}` on `M^{∞κ}`
+factors through `π₁^{κ-sol}`. Proved (`M^{∞κ} ⊆ L_C(κ-sol)`). -/
+theorem piKSol_apply_of_mem_MInfKappa {π : GalMod D} (hπ : π ∈ piKSolMod D) {f : LbarC D}
+    (hf : f ∈ MInfKappa D) : π f = f :=
+  (IntermediateField.mem_fixingSubgroup_iff _ _).1 hπ f (mem_LCksolMod_of_mem_MInfKappa D hf)
+
+variable (D) in
+/-- **IUT III, Theorem 3.11 (iii)(d), the κ-coric part at `V^non`, as formalised** (for a
+homomorphism `pr : π₁^{rat} → π₁(C_{F_mod})`; in `thm311` it is the one of `AbsTopIIIThm19Rat`):
+
+1. every isomorphism `a` of `D^⊚`s (e.g. the global portion of a permutation symmetry of the
+   étale-picture) induces, through any identifications `eA`, `eB`, a nonempty poly-isomorphism
+   `kapPoly pr a eA eB` of the κ-coric pairs `π₁^{rat} ↷ M^{∞κ}`;
+2. functoriality: `kapPoly b * kapPoly a ⊆ kapPoly (a ≫ b)`;
+3. the indeterminacy: `kapPoly` is stable under the kernel of `pr` ("well-defined up to inner
+   automorphisms determined by elements of the kernel", IUT I Ex. 5.1 (i));
+4. every `γ ∈ π₁^{rat}` (in particular every element of `kapPoly`) is an automorphism of the
+   pairs: bijective on `M^{∞κ}` and on `M^{∞κ×}`, with `γ(π f) = (γπγ⁻¹)(γ f)` (formal);
+5. `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}` (the action factors through `π₁^{κ-sol}`);
+6. the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` at every `v ∈ V^non` (all `F_mod`-embeddings
+   `ι : F̄ ↪ \bar{(F_mod)_v}` and all `Φ` over `ι`) is stabilized by every `γ ∈ π₁^{rat}`;
+7. every localization maps `M^{∞κ}` into `M^{∞κ}_v`.
+
+The compatibility with the full poly-isomorphism of `F^{⊢×μ}`-prime-strips induced by the
+horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain")
+holds **by construction**: nothing here depends on an `F^{⊢×μ}`-prime-strip. Not included: the
+labels `j`, `V^arc`, the Kummer classes in `lim→_H H¹(H, μ_Ẑ)`, the group-theoretic construction
+from an abstract `π₁(†D^⊚)` (module docstring). -/
+def Thm311iiidKappa (pr : GalMod D →* HodgeTheater.piCmod D) : Prop :=
+  (∀ {A B : DCircCat D} (a : A ⟶ B) (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D),
+      (kapPoly pr a eA eB).Nonempty) ∧
+    (∀ {A B C : DCircCat D} (a : A ⟶ B) (b : B ⟶ C) (eA : A.C ≌ dCircModel D)
+      (eB : B.C ≌ dCircModel D) (eC : C.C ≌ dCircModel D) (γ γ' : GalMod D),
+      γ ∈ kapPoly pr a eA eB → γ' ∈ kapPoly pr b eB eC → γ' * γ ∈ kapPoly pr (a ≫ b) eA eC) ∧
+    (∀ {A B : DCircCat D} (a : A ⟶ B) (eA : A.C ≌ dCircModel D) (eB : B.C ≌ dCircModel D)
+      (γ : GalMod D), γ ∈ kapPoly pr a eA eB → ∀ k ∈ pr.ker, γ * k ∈ kapPoly pr a eA eB) ∧
+    (∀ γ : GalMod D, Set.BijOn γ (MInfKappa D) (MInfKappa D) ∧
+      Set.BijOn γ (MInfKappaTimes D) (MInfKappaTimes D) ∧
+      ∀ (π : GalMod D) (f : LbarC D), γ (π f) = (γ * π * γ⁻¹) (γ f)) ∧
+    (∀ π ∈ piKSolMod D, ∀ f ∈ MInfKappa D, π f = f) ∧
+    (∀ (v : NumberField.FinitePlace (Fmod D)) (γ : GalMod D) (f : LbarC D),
+      {y : OmV D v | ∃ (ι : LocEmb D v) (Φ : LocPhi ι), Φ.toRingHom (γ f) = y} =
+        {y | ∃ (ι : LocEmb D v) (Φ : LocPhi ι), Φ.toRingHom f = y}) ∧
+    ∀ (v : NumberField.FinitePlace (Fmod D)) (ι : LocEmb D v) (Φ : LocPhi ι),
+      ∀ f ∈ MInfKappa D, Φ.toRingHom f ∈ MInfKappaV D v
+
+lemma bijOn_of_iff (γ : GalMod D) {S : Set (LbarC D)} (h : ∀ f, γ f ∈ S ↔ f ∈ S) :
+    Set.BijOn γ S S :=
+  ⟨fun f hf => (h f).2 hf, fun _ _ _ _ e => γ.injective e,
+    fun f hf => ⟨γ.symm f, (h _).1 (by rwa [AlgEquiv.apply_symm_apply]), γ.apply_symm_apply f⟩⟩
+
+/-- **`Thm311iiidKappa`, proved** for every surjective `pr`, given that any two identifications of
+a `D^⊚` with `B(π₁(C̲_K))⁰` are related by conjugation by `N(π₁(C̲_K))` (Phase I:
+`Mmod.allRelated`, from `hEl`, `hDGC`, `hS`, `hj`). -/
+theorem thm311iiidKappa (pr : GalMod D →* HodgeTheater.piCmod D)
+    (hsurj : Function.Surjective pr)
+    (hAll : ∀ B : DCircCat D, HShell.AllRelated (conjCK D) (continuous_conjCK D) B.C) :
+    Thm311iiidKappa D pr :=
+  ⟨fun a eA eB => kapPoly_nonempty pr hsurj (hAll _) a eA eB,
+    fun _ _ _ _ _ _ _ hγ hγ' => kapPoly_comp pr hγ hγ',
+    fun _ _ _ _ hγ _ hk => (kapPoly_mul_ker pr hγ hk).1,
+    fun γ => ⟨bijOn_of_iff γ (apply_mem_MInfKappa_iff γ),
+      bijOn_of_iff γ (apply_mem_MInfKappaTimes_iff γ), (pairIso D γ).2.2⟩,
+    fun _ hπ _ hf => piKSol_apply_of_mem_MInfKappa hπ hf,
+    fun _ γ f => loc_image_eq γ f,
+    fun _ ι Φ _ hf => loc_mem_MInfKappaV ι Φ hf⟩
+
 end Iut.Multiradial.Kappa.Genuine
