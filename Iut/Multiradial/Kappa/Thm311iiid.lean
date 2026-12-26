@@ -17,8 +17,10 @@ IUT III, Theorem 3.11 (iii)(d) (`references/iut3.txt` l.9286–9321) reads:
 > compatibilities discussed in [IUTchII], Corollary 4.8, (iii); the relationship to the notation
 > of [IUTchI], Definition 5.2, (vi), (viii), referred to in [IUTchII], Propositions 4.2, (i), and
 > 4.4, (i)], as well as of the poly-isomorphisms between the data
-> `( {π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j ↠ M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j}) )_{v∈V}`
-> `≅ ( {π₁^{κ-sol}(n+1,◦D^⊛) ↷ M^⊛_{∞κ}(n+1,◦D^⊚)}_j ↠ M_{∞κv}(n+1,◦D_{v_j}) ⊆ M_{∞κ×v}(n+1,◦D_{v_j}) )_{v∈V}`
+> `( {π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j ↠ M_{∞κv}(n,◦D_{v_j})`
+> `⊆ M_{∞κ×v}(n,◦D_{v_j}) )_{v∈V}`
+> `≅ ( {π₁^{κ-sol}(n+1,◦D^⊛) ↷ M^⊛_{∞κ}(n+1,◦D^⊚)}_j ↠ M_{∞κv}(n+1,◦D_{v_j})`
+> `⊆ M_{∞κ×v}(n+1,◦D_{v_j}) )_{v∈V}`
 > [i.e., of the second line of the first display of [IUTchII], Corollary 4.7, (iii)] induced by
 > any permutation symmetry of the étale-picture [cf. the final portion of (i) above; Corollary
 > 2.3, (ii); Remark 3.8.2] `n,◦HT^{D-Θ±ellNF} ≅ n+1,◦HT^{D-Θ±ellNF}` are compatible [cf. the
