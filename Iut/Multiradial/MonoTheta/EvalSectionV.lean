@@ -26,12 +26,16 @@ Cor. 2.5 (ii)).
   `thetaYddCompatV_iff_le`, by definition).
 * **`thetaClassAtV_evalPoint`** (proved; no flagged hypothesis): for every label `a`, level
   `N = 2(j+1)` and `u ∈ K_v^×` with `u^N = s_v^a·i` (`i² = −1` in `K_v`, an input), there is a
-  `K_v`-rational point `x` of the level `L j` of the chosen theta system over `u` such that at every
+  `K_v`-rational point `x` of the level `L j` of the chosen theta system over `u` (the conjunct
+  `CoordChange.LiesOverEval … hu x`: the coordinates of the cover `Ÿ'_{2N}` are integral at `x.A`,
+  with residues their values at `u`) such that at every
   base point `V'` of `Ω_v` with `φ(V') ≤ x.A`, every representative of `thetaClassAtV hv V' hV' n`
   (`n ∣ N`) is, on the Galois elements of `D_{V'}` whose conjugate fixes `L 0` and `L j`, the
   Kummer cocycle of an `n`-th root of **`s_v^{−a²}·Θ̈(i)`**, up to a coboundary.
 * **`thetaClassV_evalPoint`**: the same for `thetaClassV hv n h` at the fixed base point `Vv D v`,
-  with `ThetaYddCompatV hv` as an **explicit hypothesis**, and **assuming** `φ(Vv D v) ≤ x.A`.
+  with `ThetaYddCompatV hv` as an **explicit hypothesis**. Its form is
+  `∃ x, LiesOverEval … hu x ∧ (φ(Vv D v) ≤ x.A → …)`, and `φ(Vv D v) ≤ x.A` is **not** proved for
+  any such `x`; so beyond the existence of a rational point over `u` the statement may be vacuous.
 * **`evalSecAt`**: the tempered section `G_{K_v} → Π^tp_{X̲_v}` (at a base point `V' ≤ x.A`) of a
   place `x.A` of `Ω_v` over a `K_v`-rational point `x` of `X̲_v` (`Kummer.tempPointSection` at the
   data of `D`); continuous, a section of `augT` (`continuous_evalSecAt`, `augT_evalSecAt`).
@@ -128,7 +132,8 @@ include hi in
 /-- **The theta class of `X̲_v` at the evaluation points is the Gaussian** (IUT II Cor. 2.4 (ii)
 (c), Cor. 2.5 (ii); `CoordChange.thetaClassFull_evalPoint` at the data of `D`; no flagged
 hypothesis): for every label `a`, level `N = 2(j+1)` and `u ∈ K_v^×` with `u^N = s_v^a·i`, there
-is MR14's `K_v`-rational point `x` over `u` such that at every base point `V'` with `φ(V') ≤ x.A`
+is MR14's `K_v`-rational point `x` of the level `L j` over `u` (`CoordChange.LiesOverEval … hu x`,
+the first conjunct) such that at every base point `V'` with `φ(V') ≤ x.A`
 (such `V'` exist: `CoordChange.exists_valX_eq`), every representative of
 `thetaClassAtV hv V' hV' n` (`n ∣ N`) is, on the Galois elements of `D_{V'}` whose conjugate fixes
 `L 0` and `L j`, the Kummer cocycle of an `n`-th root of `s_v^{−a²}·Θ̈(i)`, up to a coboundary. -/
@@ -143,6 +148,7 @@ theorem thetaClassAtV_evalPoint (a : ℤ) (j : ℕ) (u : (Kv D v)ˣ)
           (canonicalValuationSubring (Kv D v)) mem_canonical_iff j)
         (thetaSysL_open (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
           (canonicalValuationSubring (Kv D v)) mem_canonical_iff j))),
+      LiesOverEval (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hi a j u hu x ∧
       (∃ W : ValuationSubring (FFClosure (curveE (tateS hv).t.tateCurve)), W ≤ x.A ∧
         W.comap (algebraMap (Kv D v) (FFClosure (curveE (tateS hv).t.tateCurve))) =
           canonicalValuationSubring (Kv D v)) ∧
@@ -181,10 +187,12 @@ set_option maxHeartbeats 2000000 in
 include hi in
 /-- **`thetaClassV` at the evaluation points, at the fixed base point `Vv`**
 (`CoordChange.thetaClassPull_evalPoint` at `V = Vv D v`, `P = piYddTemp hv`). Takes the flagged
-`ThetaYddCompatV hv` as an explicit hypothesis (needed for `thetaClassV` to exist), and the value
-is computed only **if** `φ(Vv D v) ≤ x.A`, i.e. if the fixed base point of `Π_v` lies over MR14's
-point `x` over the evaluation point labelled `a`; this is **not** proved (base-point
-independence of the class is open). -/
+`ThetaYddCompatV hv` as an explicit hypothesis (needed for `thetaClassV` to exist). The form is
+`∃ x, LiesOverEval … hu x ∧ (φ(Vv D v) ≤ x.A → …)`: `x` is a rational point of the level `L j`
+over `u` (hence over the evaluation point labelled `a`), and the value is computed only **if** the
+fixed base point `Vv D v` of `Π_v` lies over `x`. This is **not** proved for any such `x`
+(base-point independence of the class is open), so the implication may be vacuous: **weak**, the
+only unconditional content is the existence of `x` over `u`. -/
 theorem thetaClassV_evalPoint (h : ThetaYddCompatV hv) (a : ℤ) (j : ℕ) (u : (Kv D v)ˣ)
     (hu : u ^ (2 * (j + 1)) = evalPoint (sv hv) i a) :
     haveI := thetaSysL_fact (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
@@ -196,7 +204,8 @@ theorem thetaClassV_evalPoint (h : ThetaYddCompatV hv) (a : ℤ) (j : ℕ) (u : 
           (canonicalValuationSubring (Kv D v)) mem_canonical_iff j)
         (thetaSysL_open (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
           (canonicalValuationSubring (Kv D v)) mem_canonical_iff j))),
-      valX (tateS hv).hC (V := Vv D v) ≤ x.A → ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+      LiesOverEval (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hi a j u hu x ∧
+      (valX (tateS hv).hC (V := Vv D v) ≤ x.A → ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
       ∀ (c : ContH1.cocycles (piYddTemp hv) (Mu n (OmV D v)))
         (_ : ContH1.mk c = thetaClassV hv n h),
       ∃ β ζ : OmV D v, β ^ n = algebraMap (Kv D v) (OmV D v)
@@ -219,10 +228,11 @@ theorem thetaClassV_evalPoint (h : ThetaYddCompatV hv) (a : ℤ) (j : ℕ) (u : 
             piYddTemp hv),
           ((Mu.val (c ⟨_, hP⟩) : (OmV D v)ˣ) : OmV D v) =
             (τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) β / β *
-              ((τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) ζ / ζ) :=
+              ((τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) ζ / ζ)) :=
   (thetaClassPull_evalPoint (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hi
     hgp_Xv_le (tateS hv).hC a j u hu).elim fun x hx =>
-      ⟨x, fun hVx n _ hn c hc => hx.2 (Vv D v) (Vv_comap D v) hVx (piYddTemp hv) h n hn c hc⟩
+      ⟨x, hx.1, fun hVx n _ hn c hc =>
+        hx.2.2 (Vv D v) (Vv_comap D v) hVx (piYddTemp hv) h n hn c hc⟩
 
 end Eval
 

@@ -31,8 +31,11 @@ a base point `V` of `Ω(E)`, `P ⊆ Π^tp_X̲` with `ι(P) ⊆ Π^tp_Ÿ`.
   `N = 2(j+1)` and `u ∈ K^×` with `u^N = s^a·i`, there is a `K`-rational point `x` of the level
   over `u`, base points `V' ≤ x.A` exist, and at each of them `ClassAtPoint` holds with value
   `s^{−a²}·Θ̈(i)` (from `thetaSys_points`, `evalTate_psiN_ne_zero`, `etaleTheta_evalPoint`).
-* **`thetaClassPull_evalPoint`**: combining both: for a base point `V` of `Ω(E)` with
-  `φ(V) ≤ x.A` (`V` lies over MR14's point `x` over the evaluation point labelled `a`), every
+  `LiesOverEval … hu x` packages its first two conjuncts ("`x` lies over `u`": the coordinates of
+  the cover `Ÿ'_{2N}` are integral at `x.A`, with residues their values at `u`).
+* **`thetaClassPull_evalPoint`**: combining both: there is a rational point `x` of the level with
+  `LiesOverEval … hu x` (a conjunct of the statement) such that for a base point `V` of `Ω(E)` with
+  `φ(V) ≤ x.A` (`V` lies over `x`, hence over the evaluation point labelled `a`), every
   representative of `thetaClassPull … P h1 n` is, on the Galois elements of `D_V` in `P` fixing
   the levels, the Kummer cocycle of an `n`-th root of **`s^{−a²}·Θ̈(i)`**, up to a coboundary.
 * `thetaClassFull`: the pulled-back class on the **full preimage** `P = ι⁻¹(Π^tp_Ÿ)`, which needs
@@ -230,6 +233,25 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 
 local notation "Ωq" => FFClosure (curveE t.tateCurve)
 
+include hi in
+/-- **`x` lies over `u`** (the first two conjuncts of `thetaSys_evalPoints`): the coordinates of
+the cover `Ÿ'_{2N}` (`N = 2(j+1)`) are integral at the place `x.A` of the `K`-rational point `x`
+of the level `L j`, and their residues are their values at `u`. For `u^N = s^a·i` this says that
+`x` lies over the evaluation point labelled `a`. A definition; no property is asserted here. -/
+def LiesOverEval (a : ℤ) (j : ℕ) (u : Kˣ) (hu : u ^ (2 * (j + 1)) = evalPoint s i a)
+    (x : haveI := thetaSysL_fact h2 h12 hs O hO
+      haveI := thetaSysL_etale h2 h12 hs O hO
+      RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j))) : Prop :=
+  ∃ hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
+      mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A,
+    ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
+      algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1)))
+        (offOrbit_of_pow_eq_evalPoint two_ne_zero hs hi hu)
+        (evalTate_psiN_ne_zero h2 h12 (even_two_mul _)
+          (offOrbit_of_pow_eq_evalPoint two_ne_zero hs hi hu)
+          (offOrbit_pow_two_mul_of_pow_eq_evalPoint two_ne_zero hs hi hu)) b)
+
 set_option maxHeartbeats 2000000 in
 -- destructuring `thetaSys_points` (concrete Tate-curve levels) is slow to unify
 /-- **WP-B2a's theorem for the chosen theta system** (IUT II Cor. 2.5 (ii), Rem. 2.5.1 (i);
@@ -302,7 +324,8 @@ include hi in
 /-- **The pulled-back theta class at the evaluation points is the Gaussian** (the transport of
 WP-B2a's theorem to `thetaClassPull`, the class used for the genuine `thetaClassV`): for every
 label `a`, level `N = 2(j+1)` and `u ∈ K^×` with `u^N = s^a·i`, there is MR14's `K`-rational point
-`x` of the level `L j` of the chosen system over `u` such that for every base point `V` of `Ω(E)`
+`x` of the level `L j` of the chosen system over `u` (`LiesOverEval … hu x`, the first conjunct;
+places `W ≤ x.A` over `O` exist, the second) such that for every base point `V` of `Ω(E)`
 **with `φ(V) ≤ x.A`** (such `V` exist: `exists_valX_eq`), every `P ⊆ Π^tp_X̲` with
 `ι(P) ⊆ Π^tp_Ÿ` and every `n ∣ N`, every representative `c` of `thetaClassPull … P h1 n` is, on
 the Galois elements `galoisToTempered τ ∈ P` (`τ ∈ D_V` with `φ τ φ⁻¹` fixing `L 0`, `L j`), the
@@ -313,6 +336,7 @@ theorem thetaClassPull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
     haveI := thetaSysL_etale h2 h12 hs O hO
     ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
         (thetaSysL_open h2 h12 hs O hO j))),
+      LiesOverEval h2 h12 hs hO hi a j u hu x ∧
       (∃ W : ValuationSubring (FFClosure (curveE t.tateCurve)), W ≤ x.A ∧
         W.comap (algebraMap K (FFClosure (curveE t.tateCurve))) = O) ∧
       ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O),
@@ -336,8 +360,8 @@ theorem thetaClassPull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
               ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) ζ / ζ) := by
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO
-  obtain ⟨x, -, -, hW, hcls⟩ := thetaSys_evalPoints h2 h12 hs hO hi a j u hu
-  refine ⟨x, hW, fun V hV hVx P h1 n _ hn c hc => ?_⟩
+  obtain ⟨x, hmem, hres, hW, hcls⟩ := thetaSys_evalPoints h2 h12 hs hO hi a j u hu
+  refine ⟨x, ⟨hmem, hres⟩, hW, fun V hV hVx P h1 n _ hn c hc => ?_⟩
   exact classOfIotaP_galois hgp hC O hV (tateDataX O hO hs h12) (thetaSysEta h2 h12 hs O hO)
     (thetaSysC1 h2 h12 hs O hO _ _) P h1 n j _ (hcls _ _ hVx n hn)
     (thetaClassTemp_eq (thetaSysC1 h2 h12 hs O hO _ _) (thetaSys_transitions h2 h12 hs O hO) n j
@@ -415,7 +439,8 @@ include hi in
 /-- **`thetaClassFull` at the evaluation points is the Gaussian** (`thetaClassPull_evalPoint` for
 `P = ι⁻¹(Π^tp_Ÿ)`, where membership of the Galois elements is proved,
 `galoisToTempered_mem_piYddPre`): for every label `a`, level `N = 2(j+1)` and `u ∈ K^×` with
-`u^N = s^a·i`, there is MR14's rational point `x` over `u` such that, at every base point `V` with
+`u^N = s^a·i`, there is MR14's rational point `x` of the level `L j` over `u`
+(`LiesOverEval … hu x`, the first conjunct) such that, at every base point `V` with
 `φ(V) ≤ x.A`, every representative of `thetaClassFull … V n` (`n ∣ N`) is, on the Galois elements
 of `D_V` whose conjugate fixes `L 0` and `L j`, the Kummer cocycle of an `n`-th root of
 `s^{−a²}·Θ̈(i)`, up to a coboundary. No compatibility hypothesis. -/
@@ -425,6 +450,7 @@ theorem thetaClassFull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
     haveI := thetaSysL_etale h2 h12 hs O hO
     ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
         (thetaSysL_open h2 h12 hs O hO j))),
+      LiesOverEval h2 h12 hs hO hi a j u hu x ∧
       (∃ W : ValuationSubring (FFClosure (curveE t.tateCurve)), W ≤ x.A ∧
         W.comap (algebraMap K (FFClosure (curveE t.tateCurve))) = O) ∧
       ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O),
@@ -444,8 +470,8 @@ theorem thetaClassFull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
             (Ω E)ˣ) : Ω E) =
             (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) β / β *
               ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) ζ / ζ) := by
-  obtain ⟨x, hW, H⟩ := thetaClassPull_evalPoint h2 h12 hs hO hi hgp hC a j u hu
-  refine ⟨x, hW, fun V hV hVx n _ hn c hc => ?_⟩
+  obtain ⟨x, hx, hW, H⟩ := thetaClassPull_evalPoint h2 h12 hs hO hi hgp hC a j u hu
+  refine ⟨x, hx, hW, fun V hV hVx n _ hn c hc => ?_⟩
   obtain ⟨β, ζ, hβ, hβ0, hζ, hζ0, H'⟩ := H V hV hVx _
     (thetaYddCompat_piYddPre h2 h12 hs hO hgp hC hV) n hn c hc
   exact ⟨β, ζ, hβ, hβ0, hζ, hζ0, fun τ hτ0 hτj => H' τ hτ0 hτj _⟩
