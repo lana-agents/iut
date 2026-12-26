@@ -519,6 +519,7 @@ import Iut.Multiradial.Kummer.ThetaLink3
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
+import Iut.Multiradial.Lattice.BiCoricArcVert
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
 import Iut.Multiradial.Lattice.LogLinkHT
