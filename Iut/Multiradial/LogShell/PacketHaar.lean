@@ -68,8 +68,9 @@ for the one-label packets are in `Kummer/PacketLogLink.lean`; the degree with pa
 ## Not done
 
 * Packets with several labels: there the packet `⊗_t K_{c t}` is not a field, so the comparison
-  with the Haar log-volume of one `K_v` does not apply. The volumes of product regions
-  `⊗_t (x_t O_{c t})` are not computed.
+  with the Haar log-volume of one `K_v` does not apply. Product regions `Φ(∏ A_i)` for a
+  `ℚ_p`-linear `Φ : k^σ ≅ ⊗_t K_{c t}` are treated in `LogShell/PacketProduct.lean` (WP-P39b); the
+  regions `⊗_t (x_t O_{c t})` are not computed.
 -/
 
 noncomputable section

@@ -10,7 +10,7 @@ import Iut.Multiradial.ModFrob.LogVol
 /-!
 # IUT III, Prop 3.9 (iv) for the one-label tensor packets at `V^non` (WP-P39)
 
-IUT III, Proposition 3.9 (`references/iut3.txt` l.6830–6850):
+IUT III, Proposition 3.9 (`references/iut3.txt` l.6738–6757):
 
 "(iv) (log-link Compatibility) Let `{n,mHT^{Θ±ellNF}}_{n,m∈ℤ}` be a collection of distinct
 `Θ^{±ell}NF`-Hodge theaters [relative to the given initial `Θ`-data] — which we think of as
@@ -61,11 +61,12 @@ factor **by construction** (WP-ii).
 
 ## Not done
 
-* Packets with two or more labels (`j ≥ 1`): the log-link is not additive, so it does not act on a
-  tensor product `⊗_t K_{c t}`. The text's (iv)(b) is "at the level of the `ℚ`-spans of log-shells
-  [...] that arise from the various `F`-prime-strips", i.e. factorwise. A formulation for product
-  regions of several factors is not formalised.
-* (iv)(a) for the global Frobenioids `F^⊩_LGP`, `F^⊩_lgp` (Prop 3.7 (iii), (iv)): not constructed.
+* Packets with two or more labels (`j ≥ 1`) here: the log-link is not additive, so it does not act
+  on a tensor product `⊗_t K_{c t}`. The text's mechanism (Rem 3.9.4 (v), product measure spaces)
+  is formalised for product regions in `Kummer/PacketLogLinkMulti.lean` (WP-P39b,
+  `packetVol_logLink_multi`).
+* (iv)(a) for the global Frobenioids `F^⊩_LGP`, `F^⊩_lgp` (Prop 3.7 (iii), (iv)): not constructed;
+  the log-volume on the ambient realified product of Prop 3.7 (v) is `ModFrob/LgpVol.lean`.
 * `V^arc`.
 -/
 

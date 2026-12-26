@@ -9,7 +9,7 @@ import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 /-!
 # Global degrees of `F^⊛_mod` by Haar log-volumes at `V^non` (IUT III, Prop 3.9 (iii); WP-MOD)
 
-IUT III, Proposition 3.9 (iii) (`references/iut3.txt` l.6800–6830): "by adding the log-volumes of
+IUT III, Proposition 3.9 (iii) (`references/iut3.txt` l.6704–6736): "by adding the log-volumes of
 (i) [all but finitely many of which are zero!] at the various `v_ℚ ∈ V_ℚ`, one obtains a global
 log-volume `μ^log_{A,V_ℚ} : M(I^ℚ(^AF_{V_ℚ})) → ℝ` which is invariant with respect to
 multiplication by elements of `(†M^⊛_mod)_α = (†M^⊛_MOD)_α ⊆ I^ℚ(^AF_{V_ℚ})` [...], and,
@@ -57,7 +57,9 @@ Haar modulus of `K_v` is Mathlib's normalised `‖·‖_v`. So the degree is
 * The log-volumes here are those of the local fields `K_v`, not WP-A3's packet log-volumes
   `componentVol` of `Raw.volRun`. For the one-label packets (`j = 0`) the two are identified in
   `LogShell/PacketHaar.lean` (WP-P39): `componentVol (E(S)) = logVol_v(S) / [K_v : ℚ_p]`. For
-  packets with several labels there is no such comparison.
+  packets with several labels there is no such comparison with one `K_v`; product regions
+  `Φ(∏ A_i)` are compared with the Haar measures of a factor in `LogShell/PacketProduct.lean`
+  (WP-P39b).
 -/
 
 noncomputable section
@@ -278,7 +280,8 @@ theorem logVol_J (P : Input D) (J : IdFrob (MD D P)) (w : FinitePlace (Fmod D)) 
 /-- **IUT III, Proposition 3.9 (iii), the global degree by log-volumes, at `V^non`**: for an object
 `J` of `F^⊛_mod` of the datum (c), `deg J` is the sum over `v ∈ V^non` of the Haar log-volumes of
 the local fractional ideals `J_v ⊆ K_v`, with the positive scalars `weight_v / c_v` (chosen place
-by place; `c_v` is not computed), plus the archimedean terms `weight_v · log r_v(J)`. -/
+by place; `c_v` is not computed here), plus the archimedean terms `weight_v · log r_v(J)`. In fact
+`c_v = 1` (`cV_eq_one`, `ModFrob/HaarModulus.lean`, WP-P39), see `deg_eq_logVol_weight`. -/
 theorem deg_eq_logVol (P : Input D) (J : IdFrob (MD D P)) :
     IdObj.deg (weight D) J =
       (J.logRad.support.preimage Sum.inl Sum.inl_injective.injOn).sum

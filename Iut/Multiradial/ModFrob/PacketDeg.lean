@@ -8,7 +8,7 @@ import Iut.Multiradial.Kummer.PacketLogLink
 /-!
 # Global degrees of `F^⊛_mod` by packet log-volumes (IUT III, Prop 3.9 (iii) at `V^non`; WP-P39)
 
-IUT III, Proposition 3.9 (iii) (`references/iut3.txt` l.6800–6830): "by adding the log-volumes of
+IUT III, Proposition 3.9 (iii) (`references/iut3.txt` l.6704–6736): "by adding the log-volumes of
 (i) [all but finitely many of which are zero!] at the various `v_ℚ ∈ V_ℚ`, one obtains a global
 log-volume [...] the global log-volume `μ^log_{A,V_ℚ}(J)` is equal to the degree of the arithmetic
 line bundle determined by `J` [...], relative to a suitable normalization."

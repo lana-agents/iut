@@ -9,7 +9,7 @@ import Iut.Multiradial.LogLink.Prop12Borel
 /-!
 # Log-link compatibility of the local log-volumes (IUT III, Prop 3.9 (iv), one factor; WP-MOD)
 
-IUT III, Proposition 3.9 (iv) (`references/iut3.txt` l.6835–6850): "(b) At the level of the
+IUT III, Proposition 3.9 (iv) (`references/iut3.txt` l.6750–6757): "(b) At the level of the
 `ℚ`-spans of log-shells `I^ℚ((−))` that arise from the various `F`-prime-strips involved, the
 log-volumes of (a) indexed by `(n, m)` are compatible — in the sense discussed in Propositions
 1.2, (iii); 1.3, (iii) — with the corresponding log-volumes indexed by `(n, m − 1)`, relative to
@@ -23,8 +23,9 @@ deep units `{‖x − 1‖ ≤ ‖2p‖}`, the log-link of `P` maps `A` to `ι(l
 `LogLink.logLink_prop12_iii_borel` (IUT III, Prop 1.2 (iii)); it holds for every `F`-prime-strip
 alike, so it does not distinguish the vertices of a column. The version for the packet log-volumes
 of the one-label packets (`j = 0`) is `Kummer.packetVol_logLink` (`Kummer/PacketLogLink.lean`,
-WP-P39). **Not done:** packets with several labels (the log-link does not act on a tensor product
-of factors).
+WP-P39); for product regions of packets with several labels it is `Kummer.packetVol_logLink_multi`
+(`Kummer/PacketLogLinkMulti.lean`, WP-P39b; the log-link does not act on a tensor product of
+factors, so it is applied factor by factor, IUT III Rem 3.9.4 (v)).
 -/
 
 noncomputable section
