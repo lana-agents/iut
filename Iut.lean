@@ -495,7 +495,9 @@ import Iut.Multiradial.Kappa.Coordinate
 import Iut.Multiradial.Kappa.Genuine
 import Iut.Multiradial.Kappa.GenuineKummer
 import Iut.Multiradial.Kappa.InfKappa
+import Iut.Multiradial.Kappa.KSolAut
 import Iut.Multiradial.Kappa.KappaSol
+import Iut.Multiradial.Kappa.KappaSolGenuine
 import Iut.Multiradial.Kappa.Kummer
 import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kappa.Values
