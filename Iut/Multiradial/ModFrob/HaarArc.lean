@@ -39,7 +39,8 @@ dArc w · log ‖x‖`). **`deg_eq_logVol_all`**: for every object `J` of `F^⊛
   `deg J = Σ_{v ∈ V^non} (weight_v / c_v) · logVol_v(J_v) + Σ_{v ∈ V^arc} (weight_v / d_v) ·
   logVol_v(J_v)`,
 
-with `d_v = [K_v : ℝ]` computed (unlike the non-archimedean `c_v` of `Haar.lean`, which is not).
+with `d_v = [K_v : ℝ]` computed (the non-archimedean `c_v` of `Haar.lean` is 1, by `cV_eq_one`
+in `HaarModulus.lean`).
 `weight_v = mult(w) = [(F_mod)_w : ℝ]` (`ModFrob.weight`), so the archimedean scalar is
 `[(F_mod)_w : ℝ] / [K_v : ℝ] = [K_v : (F_mod)_w]⁻¹`, the weight of IUT III, Remark 3.1.1 (ii)
 (`references/iut3.txt` l.5260–5266).
@@ -182,8 +183,9 @@ theorem logVol_J_arc (P : Input D) (J : IdFrob (MD D P)) (w : InfinitePlace (Fmo
 /-- **IUT III, Proposition 3.9 (iii), the global degree by Haar log-volumes at all places**: for
 an object `J` of `F^⊛_mod` of the datum (c), `deg J` is the sum over `v ∈ V^non` of the Haar
 log-volumes of the local fractional ideals `J_v ⊆ K_v` with the positive scalars `weight_v / c_v`
-(`Haar.lean`; `c_v` not computed) plus the sum over `v ∈ V^arc` of the Haar log-volumes of
-`J_v ⊆ K_v` with the scalars `weight_v / [K_v : ℝ] = [K_v : (F_mod)_v]⁻¹` (computed). -/
+(`Haar.lean`; `c_v = 1` by `cV_eq_one`, see `deg_eq_logVol_weight`) plus the sum over
+`v ∈ V^arc` of the Haar log-volumes of `J_v ⊆ K_v` with the scalars
+`weight_v / [K_v : ℝ] = [K_v : (F_mod)_v]⁻¹` (computed). -/
 theorem deg_eq_logVol_all (P : Input D) (J : IdFrob (MD D P)) :
     IdObj.deg (weight D) J =
       (J.logRad.support.preimage Sum.inl Sum.inl_injective.injOn).sum
