@@ -55,14 +55,30 @@ lemma sigma_apply_equivOfEq {T : Type*} [Group T] [TopologicalSpace T]
   subst e
   rfl
 
-/-- The same for presentations by affine orbifolds (`Orbicurve.temperedPresentation`): the
-étale comparison map commutes with the transport of `canonicalTemperedPi1` along `S.1 = S'.1`. -/
+/-- The same for presentations by affine orbifolds (`Orbicurve.temperedPresentation`), with the
+target presentation given by its components `⟨Y, f, hf⟩`: the étale comparison map commutes with
+the transport of `canonicalTemperedPi1` along `S.1 = Y`. (Stating it with the components, not
+with a second bundled presentation, keeps the instantiated goal free of `Sigma` projections,
+whose reduction at the concrete presentation exhausted memory.) -/
 lemma sigma_temperedToEtale {k : Type*} [Field k] {T : Type*} [Group T] [TopologicalSpace T]
-    {S S' : Σ Y : AffineOrbifold k, {f : Y.etalePi1 →* T // Continuous f}} (e : S = S')
+    {S : Σ Y : AffineOrbifold k, {f : Y.etalePi1 →* T // Continuous f}}
+    {Y : AffineOrbifold k} {f : Y.etalePi1 →* T} {hf : Continuous f} (e : S = ⟨Y, f, hf⟩)
     (y : S.1.canonicalTemperedPi1) :
     S.2.1 (S.1.temperedToEtale _ y) =
-      S'.2.1 (S'.1.temperedToEtale _ (canonicalTemperedPi1EquivOfEq (congrArg Sigma.fst e) y)) := by
+      f (Y.temperedToEtale _ (canonicalTemperedPi1EquivOfEq (congrArg Sigma.fst e) y)) := by
   subst e
+  rfl
+
+/-- `(e₁.trans e₂).toMulEquiv.toMonoidHom a = e₂ (e₁ a)` for continuous multiplicative
+equivalences of abstract topological groups (by definition). -/
+lemma trans_toMonoidHom_apply {A B C : Type*} [Group A] [Group B] [Group C] [TopologicalSpace A]
+    [TopologicalSpace B] [TopologicalSpace C] (e₁ : A ≃ₜ* B) (e₂ : B ≃ₜ* C) (a : A) :
+    (e₁.trans e₂).toMulEquiv.toMonoidHom a = e₂ (e₁ a) :=
+  rfl
+
+/-- `e.toMulEquiv.toMonoidHom a = e a` (by definition). -/
+lemma toMonoidHom_apply {A B : Type*} [Group A] [Group B] [TopologicalSpace A]
+    [TopologicalSpace B] (e : A ≃ₜ* B) (a : A) : e.toMulEquiv.toMonoidHom a = e a :=
   rfl
 
 /-! ### `piConstX ∘ tempToEtale` is the augmentation of the Galois presentation -/
@@ -93,6 +109,28 @@ theorem piConstX_pi1Equiv_symm (X : Orbicurve k)
   rw [CurvesJacobian.Cusp.galResConst_apply, algebraMap_hToGk_apply,
     ContinuousMulEquiv.apply_symm_apply]
 
+/-- The étale comparison of the Galois presentation is `pi1Equiv⁻¹ ∘ tempToPi` (both are
+`equivPi1 ∘ temperedToEtale`; by definition). -/
+lemma etaleEquiv_temperedToEtale (X : Orbicurve k)
+    (y : (Genuine.orbifold X.E X.level X.M X.pm).canonicalTemperedPi1) :
+    Genuine.etaleEquiv X.E X.level X.M X.pm
+        ((Genuine.orbifold X.E X.level X.M X.pm).temperedToEtale _ y) =
+      (pi1Equiv X.E X.level X.M X.pm).symm
+        (Kummer.tempToPi (galoisData X.E X.level X.M X.pm) (canonicalValuationSubring k)
+          (tempV X.E X.level X.M X.pm) (tempV_comap X.E X.level X.M X.pm) y) :=
+  rfl
+
+/-- `tempToEtale` in characteristic `0`: transport to the Galois presentation, its étale
+comparison map, then `etaleEquiv` and `pi1EquivC` (unfolding of `temperedPresentation`). -/
+lemma tempToEtale_eq (X : Orbicurve k) (y : X.temperedPi1) :
+    X.tempToEtale y = pi1EquivC X.E X.level X.M X.pm (Genuine.etaleEquiv X.E X.level X.M X.pm
+        ((Genuine.orbifold X.E X.level X.M X.pm).temperedToEtale _
+          (canonicalTemperedPi1EquivOfEq
+            (congrArg Sigma.fst X.temperedPresentation_of_charZero) y))) := by
+  unfold Orbicurve.tempToEtale
+  rw [MonoidHom.comp_apply, sigma_temperedToEtale X.temperedPresentation_of_charZero y]
+  exact trans_toMonoidHom_apply _ _ _
+
 /-- **`piConstX ∘ tempToEtale = piToGk ∘ tempToPi ∘ temperedPi1EquivGalois`** for an orbicurve `X`
 over a field of characteristic `0`, `X.pm = pm` (tempered group over the canonical valuation of
 `k` and the valuation subring `tempV` of `Ω`, as in `PrimeStrip.TempPiv`). -/
@@ -104,9 +142,29 @@ theorem Orbicurve.piConstX_tempToEtale (X : Orbicurve k) {pm : Bool} (hpm : X.pm
           (tempV X.E X.level X.M pm) (tempV_comap X.E X.level X.M pm)
           (X.temperedPi1EquivGalois hpm y)) := by
   subst hpm
-  unfold Orbicurve.tempToEtale Orbicurve.temperedPi1EquivGalois
-  rw [MonoidHom.comp_apply, sigma_temperedToEtale X.temperedPresentation_of_charZero y]
+  have h1 : X.temperedPi1EquivGalois rfl y = canonicalTemperedPi1EquivOfEq
+      (congrArg Sigma.fst X.temperedPresentation_of_charZero) y := rfl
+  rw [h1, tempToEtale_eq, etaleEquiv_temperedToEtale]
   exact piConstX_pi1Equiv_symm X _
+
+/-- `piTempToGX` on an element (unfolding of the definitions `piTempToGX`, `piToGX`). -/
+lemma piTempToGX_apply (X : Orbicurve k) (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k]
+    [Algebra.IsAlgebraic ℚ_[p] k] (y : X.temperedPi1) :
+    piTempToGX X p y = galK X p (piConstX X (X.tempToEtale y)) :=
+  rfl
+
+/-- `f ∘ (e₁ ≫ e₂)` on an element, for abstract topological groups (by definition). -/
+lemma comp_trans_apply {A B C T : Type*} [Group A] [Group B] [Group C] [Group T]
+    [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C] (f : C →* T) (e₁ : A ≃ₜ* B)
+    (e₂ : B ≃ₜ* C) (a : A) : (f.comp (e₁.trans e₂).toMulEquiv.toMonoidHom) a = f (e₂ (e₁ a)) :=
+  rfl
+
+/-- `augT = piToGk ∘ tempToPi` on an element (by definition). -/
+lemma augT_apply {Ω : Type} [Field Ω] [Algebra k Ω] {t : Ω} (DG : GaloisData k t)
+    [IsGalois (AffOrbicurve.K₀ k t) Ω] [IsAlgClosed Ω] (O : ValuationSubring k) (V : ValuationSubring Ω)
+    (hV : V.comap (algebraMap k Ω) = O) (y : Kummer.TempPi DG O V hV) :
+    Iut.EtaleTheta.Env.augT DG O V hV y = piToGk DG (Kummer.tempToPi DG O V hV y) :=
+  rfl
 
 end Generic
 
@@ -146,9 +204,12 @@ theorem galK_augV (g : (Piv D v).carrier) :
      galK (Xv D v) (pv D v)) (MonoTheta.augV hv g) = piToG D v g := by
   letI := padicAlg D v
   haveI := isAlgebraic_padicAlg D v
-  rw [piToG_eq_of_bad hv g, piTempToGX, piToGX, MonoidHom.comp_apply, MonoidHom.comp_apply]
-  congr 1
-  exact (Orbicurve.piConstX_tempToEtale (Xv D v) (Xv_pm D v) _).symm
+  refine Eq.trans ?_ (piToG_eq_of_bad hv g).symm
+  refine Eq.trans ?_ (piTempToGX_apply (Xv D v) (pv D v) _).symm
+  refine congrArg (galK (Xv D v) (pv D v)) ?_
+  refine Eq.trans ?_ (Orbicurve.piConstX_tempToEtale (Xv D v) (Xv_pm D v) _).symm
+  refine Eq.trans ?_ (augT_apply _ _ _ _ _)
+  exact comp_trans_apply _ _ _ g
 
 end Bad
 
