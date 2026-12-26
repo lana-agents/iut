@@ -1141,7 +1141,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `D`): `evalSecAt` (the section of a `K_v`-rational point `x` of `X̲_v` at a base point `V' ≤ x.A`,
       assuming the coordinate `t` integral at `x`), `evalSecV` (moved to `Vv` along an input fibre
       isomorphism `η`; proved continuous and a section of `augTemp`, `augTemp_evalSecV`),
-      `nonempty_fibreIso_V` (from `PivCountable`, `PivGalSurj`), `exists_evalSecV`; `thetaClassAtV`
+      `nonempty_fibreIso_V` (from `PivCountable`, `PivGalSurj`), `exists_evalSecV` (via the generic
+      `moveSection`, `augT_moveSection`, `exists_section_of_ratPoint`); `thetaClassAtV`
       (theta class at any base point, hypothesis-free), `thetaYddCompatV_iff_le` (by definition),
       `thetaClassV_eq_res` and `thetaClassV_evalPoint` (both take the flagged `ThetaYddCompatV`
       explicitly; the latter assumes `φ(Vv) ≤ x.A`), `thetaClassAtV_evalPoint` (Gaussian values at

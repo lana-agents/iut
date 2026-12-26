@@ -40,6 +40,9 @@ Cor. 2.5 (ii)).
   of `augTemp : Π_v → G_{K_v}` (`continuous_evalSecV`, `augTemp_evalSecV`). `η` exists by
   `nonempty_fibreIso_V` (from the debts `PivCountable`, `PivGalSurj`; pass-through), packaged in
   `exists_evalSecV`.
+* Generic (any Galois data): `moveSection` (a homomorphism `G_k → Π^tp_{V'}` moved to `V` along
+  `η`), `continuous_moveSection`, `augT_moveSection` (sections of `augT` move to sections), and
+  `exists_section_of_ratPoint`.
 
 ## Honest scope
 
