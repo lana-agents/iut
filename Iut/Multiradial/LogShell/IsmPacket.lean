@@ -487,21 +487,40 @@ theorem ismAuts_mem_iff (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (ca
     ismAuts e β t v y ∈ factorLogShell p (placeOf v.1) ↔ y ∈ factorLogShell p (placeOf v.1) :=
   factorIsm_mem_iff v (readIsm (e t v) (ind2Copy β j t v.1)) y
 
+section Map
+
+variable {Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
+  (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p)) (s : Fin (j + 1))
+  (v : Vp D p) (y : Factor D.Kt p (placeOf v.1))
+
+theorem ismAuts_map_left :
+    ismAuts (fun s v => (isoAtClass f j p s v).out.symm.trans
+      (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
+    factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
+      (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) y :=
+  ismAuts_apply _ (Ind2At.map f β) s v y
+
+theorem ismAuts_map_mid :
+    factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
+      (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) y =
+    factorIsm v (readIsm (e ((Procession.Hom.perm f j).symm s) v)
+      (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y :=
+  factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
+    (e ((Procession.Hom.perm f j).symm s) v)
+    (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1) :
+    IsmAgree (readIsm ((isoAtClass f j p s v).out.symm.trans
+      (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) _) y
+
 /-- **The factor automorphisms of the transported element, read through the transported
-identifications, are the relabelled ones** (`ind2Copy_map`, `readIsm_ismOnMap`). -/
-theorem ismAuts_map {Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
-    (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p)) (s : Fin (j + 1))
-    (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
+identifications, are the relabelled ones** (`Ind2At.map` is conjugation, `readIsm_ismOnMap`). -/
+theorem ismAuts_map :
     ismAuts (fun s v => (isoAtClass f j p s v).out.symm.trans
         (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
       ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
-  (ismAuts_apply _ (Ind2At.map f β) s v y).trans
-    ((factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
-      (e ((Procession.Hom.perm f j).symm s) v)
-      (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1) :
-      IsmAgree (readIsm ((isoAtClass f j p s v).out.symm.trans
-        (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) _) y).trans
-      (ismAuts_apply e β _ v y).symm)
+  ((ismAuts_map_left f β e s v y).trans (ismAuts_map_mid f β e s v y)).trans
+    (ismAuts_apply e β _ v y).symm
+
+end Map
 
 /-- **The transport of the packets is (Ind2)-equivariant**: for an isomorphism `f : P ⟶ Q` of
 processions, `f_*(β · s) = (Ind2At.map f β) · f_*(s)`. The copy at `P_{j,π⁻¹ s,v}` is
