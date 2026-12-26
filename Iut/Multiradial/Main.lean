@@ -23,7 +23,8 @@ The target file of the multiradial roadmap (`ROADMAP.md` §1.2, `Plans/Multiradi
 `Plans/MR30Phase1.md`). It states as much of IUT III, Theorem 3.11 as the genuine definitions in
 the library support today, with only `D : InitialThetaData.{0}` as free variable. Since WP-RAW,
 Theorem 3.11 (i) is stated for a raw output computed from `D` (no `Pending` structure, no input
-data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
+data). Theorem 3.11 (ii) and (iii) are not stated yet as single theorems (their partial results
+are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 
 * **The input, computed from `D`** (`Multiradial/Input.lean`): the groupoid of `D⊢`-prime-strips
   (IUT I, Definition 4.1 (iii), (iv), isomorphisms of IUT I, §0), the processions `Input D`,
@@ -48,8 +49,8 @@ data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
-    are not constructed (WP-B0b, WP-B2a; the theta class WP-B0c, PR #73, is not merged), and
-    are not used;
+    are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
+    merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
     Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
