@@ -250,6 +250,8 @@ theorem continuous_moveSection (s : Gk k Ω →* TempPi DG O V' hV') (hs : Conti
   (FibreIso.conjEquiv η).symm.continuous.comp
     (hs.comp ((continuous_const.mul continuous_id).mul continuous_const))
 
+set_option synthInstance.maxHeartbeats 200000 in
+-- `DivisionMonoid (Pi DG)` (a quotient of a subgroup of a Galois group) is slow to find
 /-- **A moved section of `augT` is a section of `augT`** (the conjugation by `η` on `Π^tp` is the
 conjugation by `fibreIsoGal η` on `G_k`, `temperedToEtale_conjEquiv`). -/
 theorem augT_moveSection (s : Gk k Ω →* TempPi DG O V' hV')
@@ -269,12 +271,22 @@ theorem augT_moveSection (s : Gk k Ω →* TempPi DG O V' hV')
     (moveSection DG O V hV V' hV' η s σ))) = σ
   exact mul_left_cancel (mul_right_cancel h1)
 
-omit [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω] [IsDiscreteValuationRing O]
-  [IsAdicComplete (maximalIdeal O) O] in
-/-- A base point below the place of a rational point exists. -/
-theorem exists_base_le_ratPoint (x : RatPoint DG) :
-    ∃ V' : ValuationSubring Ω, V' ≤ x.A ∧ V'.comap (algebraMap k Ω) = O :=
-  ValuationSubring.exists_le_comap_eq (A := x.A) (O := O) (hk := x.hk) (hkres := fun _ => rfl)
+/-- **A continuous section of `augT` at `V` from a rational point**, given that the tempered
+fibre functors at `V` and at every other base point are isomorphic (`hiso`): the section
+`tempPointSection` of `x` at a base point `V' ≤ x.A`, moved to `V` (`moveSection`). -/
+theorem exists_section_of_ratPoint (hHL : DG.HL = DG.H) (x : RatPoint DG) (ht : t ∈ x.A)
+    (hiso : ∀ (V' : ValuationSubring Ω) (hV' : V'.comap (algebraMap k Ω) = O),
+      Nonempty (tempFibre O DG.R DG.A V hV ≅ tempFibre O DG.R DG.A V' hV')) :
+    ∃ s : Gk k Ω →* TempPi DG O V hV, Continuous s ∧ ∀ σ, augT DG O V hV (s σ) = σ := by
+  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A) (O := O)
+    (hk := x.hk) (hkres := fun _ => rfl)
+  obtain ⟨η⟩ := hiso V' hV'
+  exact ⟨moveSection DG O V hV V' hV' η
+      (tempPointSection DG O V' hV' x.A x.hk x.hkres x.hrat hHL hV'A ht),
+    continuous_moveSection DG O V hV V' hV' η _
+      (continuous_tempPointSection DG O V' hV' x.A x.hk x.hkres x.hrat hHL hV'A ht),
+    augT_moveSection DG O V hV V' hV' η _
+      (augT_tempPointSection DG O V' hV' x.A x.hk x.hkres x.hrat hHL hV'A ht)⟩
 
 end Move
 
@@ -343,10 +355,8 @@ some fibre isomorphism is a continuous section. Not shown: that `x` lies over an
 point, or that the section takes values in `Π^tp_Ÿ̲`. -/
 theorem exists_evalSecV (hc : PivCountable D v) (hs : PivGalSurj D v) (x : RatPoint (DGv D v))
     (ht : Genuine.xG (Xv D v).E ∈ x.A) :
-    ∃ s : GKV D v →* TempPiv D v, Continuous s ∧ ∀ σ, augTemp D v (s σ) = σ := by
-  obtain ⟨V', hV'A, hV'⟩ := exists_base_le_ratPoint (DGv D v) (canonicalValuationSubring (Kv D v)) x
-  obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
-  exact ⟨evalSecV x ht V' hV' hV'A η, continuous_evalSecV x ht V' hV' hV'A η,
-    augTemp_evalSecV x ht V' hV' hV'A η⟩
+    ∃ s : GKV D v →* TempPiv D v, Continuous s ∧ ∀ σ, augTemp D v (s σ) = σ :=
+  exists_section_of_ratPoint (DGv D v) _ (Vv D v) (Vv_comap D v) (DGv_HL D v) x ht
+    (fun V' hV' => nonempty_fibreIso_V V' hV' hc hs)
 
 end Iut.Multiradial.MonoTheta
