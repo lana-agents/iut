@@ -8,6 +8,10 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-MOD (2026-12-26, PR #95, Multiradial/ModFrob/*.lean): no named debt added and no named hypothesis
+# mentioned (counts unchanged). The product formula for the datum (c) is proved from Mathlib's
+# NumberField.prod_abs_eq_one; the "mod" non-compatibility of IUT III Thm 3.11 (ii)(c) / Rem 3.10.1 (i)
+# is not formalised and, having no consumer, is not a debt (reason in ModFrob/Lattice.lean).
 # WP-C4 (2026-12-24, PR #68, Global/CycloRigid.lean): cyclotomic rigidity for the global data (c)
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
@@ -31,8 +35,8 @@
 # pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
 # the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
-hDGC	455	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	149	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	464	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	155	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -54,11 +58,11 @@ KummerLift	19	MR21	[AbsTopIII] Prop 3.2 (iv)
 # WP-Λ (PR #81): DeltaCharacteristic 50 -> 53, PivCountable 67 -> 70, pass-through of Cor 5.3 (ii)
 # (FStrip.isoClassToD_bijective) in HTLogLink.toD_bijective, fullLogLink_toD_image, fullLogLink_nonempty
 # (Multiradial/Lattice/LogLinkHT.lean). No new debt.
-DeltaCharacteristic	53	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
+DeltaCharacteristic	55	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-H2f (PR #76): PivCountable 64 -> 67, pass-through of Cor 5.3 (ii) (FStripNon.isoClassToD_bijective) in
 # HT.exists_psiNF_of_toD, HT.psiNF_toD_bijOn (Theater/NFBridgePsi.lean) and its docstring.
-PivCountable	70	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	72	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -117,8 +121,8 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # Wave 3 T6c (2026-12-16): H3 at V^bad reduced to PivCountable + the two inputs below
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
-GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	27	MR13	GalFibreSurj for the presentation of X_v
+GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
+PivGalSurj	30	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -197,7 +201,7 @@ LocalNFStageConjAt	13	MR9	instance of the debt LocalNFStageConj at K_v, E_K (sam
 # CanLift27ArithNonCM: an UNPROVED, statement-only pi1 hypothesis ([CanLift] Prop 2.7 input for the two non-CM
 # exceptional j), pre-existing since MR8. Needed for the j-condition `hj` of wave 8 track A
 # (`DStarCore.j_notMem_excJ`), hence `hj` for initial Theta-data rests on it. Removed by: pi1 (dependency).
-CanLift27ArithNonCM	4	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj
+CanLift27ArithNonCM	9	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj
 # Wave 8 track B (2026-12-21): LocalNFStageConj reduced to LocalNFConstKummer (PrimeStrip/LocalNFConstKummer.lean,
 # localNFStageConj_of_localNFConstKummer, from the generic Thm19/NFConjAssembly.lean: the Galois equivariance on
 # Qbar and the restriction to the constants, i.e. the global nfConst_galois / kbarRestrict steps, over any torally
@@ -267,7 +271,20 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-Λ2 (PR #85): definition moved Main.lean -> Input.lean (count unchanged); 8 -> 10: the section
 # variable of Lattice/BiCoric.lean (vertVdash, biCoric, restrict0_etalePicture, biCoricLogShell) and
 # the hypothesis of thm311_i (Main.lean), which now includes the last clause of Thm 3.11 (i).
-Phase1StripHyp	10	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+# WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC and
+# CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
+# hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
+# the definition of the bundle, its projections Phase1Hyp.hEl/.hDGC/.hj/.belyiCuspSpec, the pass-through to
+# thm311_i / thm311_ii_c_MOD, and docstrings. No new consumer of a new theorem. hS is derived from hDGC
+# (Phase1Hyp.belyiCuspSpec) and hj from CanLift27ArithNonCM (Phase1Hyp.hj); neither is assumed.
+# WP-30 merge of main after #86/#87 (2026-12-25): docstring lines only, no new consumer: hDGC +1, hEl +1,
+# GalFibreSurj +1, PivGalSurj +1, CanLift27ArithNonCM +1, Phase1Hyp +3 (debts.txt names of each conjunct in
+# Thm311.lean); ThetaYddCompatV +2 (Main.lean, Raw.lean: thetaClassV of WP-B0c, #73, exists only under it).
+# WP-30 merge of main after #91 (WP-ARC, 2026-12-26): Phase1StripHyp 13 + 1 (main's restrict0Full_etalePicture)
+# = 14; LatticeUniformization 18 -> 19 (Thm311.lean, docstring of Thm311i: it is NOT used by thm311). The third
+# conjunct of Thm311i (V^arc, restrict0Full_etalePicture) uses Phase1StripHyp only; Phase1Hyp is unchanged.
+Phase1Hyp	23	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -320,7 +337,7 @@ AbsTopIIICor110h	30	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # main with P-PiYFIOpen #64, recounted with shell_lint.sh --debts): EtThCor219 19 -> 21, EtThCor219Cyc 10 -> 11,
 # TempSlimPiX 36 -> 39 (etThCor219Cyc_thetaClassV takes the published TempSlimPiX; its statement and docstrings).
 ThetaYddCompat	18	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
-ThetaYddCompatV	20	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
+ThetaYddCompatV	22	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
 EtThCor219Cyc	13	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)); since WP-B0d the ONLY remaining content of the deleted EtThCor219 (per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class (proved for thetaClassV, hx13_thetaClassV); reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N)
 # WP-B0d (2026-12-25, PR #92): the ThetaAutLift conjunct of EtThCor219 ([EtTh] Cor. 2.19(iii), class-level) is no longer a
 # debt. EtThCor219 is DELETED (its line removed); EtThCor219Cyc (Cor. 2.19(i)) is the remaining debt. The generic
@@ -464,3 +481,10 @@ ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a 
 # Cor53iv 17 -> 18, TempAutLift 15 -> 17: cor53iv_tempSlotV_of_kummer, HT docstrings, FaithfulTempFrob docstring (pass-through).
 # WP-H2f (2026-12-25, PR #76): DecompEmbExists (equivariant embeddings Fbar -> Qbar_p for the
 # decomposition maps) is PROVED with no named hypothesis (decompEmbExists, Theater/DecompEmb.lean); no line.
+# WP-ARC (2026-12-25): Phase1StripHyp 10 -> 11, pass-through only: restrict0Full_etalePicture (Lattice/BiCoricArc.lean,
+# the V^arc part of the last clause of Thm 3.11 (i) together with the V^non part of WP-Λ2). No new consumer of its content.
+# WP-ARC (2026-12-25, PrimeStrip/ArcLattice.lean): caveat H5. The archimedean lattice Lambda_v of E_v (lamV D w)
+# is computed from D; that it has the invariants g2 = c4/12, g3 = c6/216 of E_v is proved from the named classical
+# hypothesis below (and from nothing else).
+# WP-30 (PR #89, merge of #91): 18 -> 19, a docstring line of Thm311.lean saying thm311 does not use it.
+LatticeUniformization	19	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)

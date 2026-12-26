@@ -58,8 +58,8 @@ units.
   archimedean log map itself, `u ↦ log κ(u)` on the units of `†F_v`, is only available through a
   reading `ψ` (`Complex.log ∘ kummerRead`, well defined modulo `2πiℤ` and `Gal(ℂ/ℝ)`); the
   universal covering of the units of `A_{†D_v}` is not constructed.
-* Deviation H5 of `PrimeStrip/Arc.lean` (`†D_v` modelled on `E_{Λ₀}`, not the orbispace of
-  `E_v`) is unchanged.
+* `†D_v` is modelled on `E_{Λ_v}` (`PrimeStrip.lamV`, WP-ARC; formerly one fixed `E_{Λ₀}`,
+  caveat H5); its comparison with the orbispace of `E_v` is not formalised.
 * Shell #18 (`Iut.LogLink.ArchLogLink`, `ArchColumn`) still stands for the same reason.
 -/
 
@@ -219,7 +219,8 @@ torus, the Kummer structure of the constituent `log(†F)_v` is the identificati
 theorem logLink_arc_kummerRead (P : FStrip D) (v : Varc D) {L : PeriodPair}
     {ψ : ((logLink P).arc v).X.S.X ≃ₜ Ell.punct L}
     (hψ : AutHol.IsIso ((logLink P).arc v).X.S.A (Ell.ellStr L) ψ)
-    (p : ((logLink P).arc v).X.S.X) (A : fArcModel.F.C) (hA : IsIsotropic fArcModel.F.P A) :
+    (p : ((logLink P).arc v).X.S.X) (A : (fArcModel (lamV D v)).F.C)
+    (hA : IsIsotropic (fArcModel (lamV D v)).F.P A) :
     (∀ e, kummerRead ((logLink P).arc v).X hψ p A hA e = Angular.val e.1) ∨
       ∀ e, kummerRead ((logLink P).arc v).X hψ p A hA e = conj (Angular.val e.1) :=
   logArcKappa_indet _ _ hψ p A hA

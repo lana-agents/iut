@@ -44,7 +44,7 @@ constructed from `\bar{ℚ}_p`. The *log-link* `†F →log ‡F` is the full po
   `v ∈ V^non`, `log(†F)_v = logFrobOf (†F_v)` is `log(C_v)` rebuilt over the base `†D_v` of `†F_v`
   (`FrobCat.rebase`) along the base part of the Kummer identification `kummerIdNon : †F_v ≅ C_v`;
   at `v ∈ V^arc`, `log(†F)_v = (C_v, †D_v, κ_log)` (`ArcFrob.lean`, `logArcCompOf`, through
-  `kummerIdArc : †D_v ≅ E_{Λ₀}`). `LogLinkHom P Q := (logLink P).Iso Q` (Definition 1.1 (iii)),
+  `kummerIdArc : †D_v ≅ E_Λ`). `LogLinkHom P Q := (logLink P).Iso Q` (Definition 1.1 (iii)),
   `nonempty_logLinkHom`;
 * **`logLink_toD`** (Proposition 1.2 (i)): `log(†F)` and `†F` have the same `D`-prime-strip, on
   the nose (true by construction, `rfl`: the construction copies the `D`-strip of `P`);
@@ -101,6 +101,8 @@ namespace Multiradial
 namespace LogLink
 
 open NumberField Iut.Frobenioid Iut.Reconstruction Iut.Multiradial.PrimeStrip
+
+variable {Λ : PeriodPair}
 open scoped TensorProduct
 
 /-! ### `O^{×μ}_{\bar{ℚ}_p}` of `Mu.lean` and of `LogShellGalois.lean` -/
@@ -376,9 +378,9 @@ theorem logFrobOf_D {v : Vnon D} (X : FComp D v) : (logFrobOf X).D = X.F.D := rf
 def logFCompOf {v : Vnon D} (X : FComp D v) : FComp D v :=
   ⟨logFrobOf X, ⟨(logFrobOfIso X).trans (logFrobIso D v)⟩⟩
 
-/-- **The identification `†D_v ≅ E_{Λ₀}`** recorded by a constituent at `v ∈ V^arc` (the
+/-- **The identification `†D_v ≅ E_Λ`** recorded by a constituent at `v ∈ V^arc` (the
 Aut-holomorphic part of an isomorphism `†F_v ≅ F_v`; chosen, see `kummerIdNon`). -/
-def kummerIdArc (X : FArcComp) : X.X.S.Iso ellModel :=
+def kummerIdArc (X : FArcComp Λ) : X.X.S.Iso (ellModel Λ) :=
   (Classical.choice X.equiv_model).S
 
 /-- **`†F ↦ log(†F)`** (IUT III, Definition 1.1 (iii)), built over the `D`-prime-strip of `†F`; it
