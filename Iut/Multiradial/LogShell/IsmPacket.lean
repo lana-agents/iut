@@ -221,6 +221,9 @@ elements of `Ism(G_v)` at `v ∣ p`: kernel checks of `IsmG (Gv D v.1)` with `v.
 projection (whose predicate is a large term) take very long, those with `vplace v` do not. -/
 def vplace {D : InitialThetaData.{0}} {p : Nat.Primes} (v : Vp D p) : Vnon D := v.1
 
+theorem vplace_spec {D : InitialThetaData.{0}} {p : Nat.Primes} (v : Vp D p) :
+    residueChar (D.V.sectFin (vplace v)) = (p : ℕ) := v.2
+
 section Factor
 
 variable {D : InitialThetaData.{0}}
@@ -254,18 +257,19 @@ variable {p : Nat.Primes}
 
 /-- **The action of `β ∈ Ism(G_v)` on `K_v` is `ℚ_p`-linear.** -/
 noncomputable def kvIsmLin (v : Vp D p) (β : IsmG (Gv D (vplace v))) :
-    letI := padicAlgebra (p := p) v.2
-    Kv D v.1 ≃ₗ[ℚ_[p]] Kv D v.1 :=
-  letI := padicAlgebra (p := p) v.2
-  ismKummerLin (p := pv D (vplace v)) (q := p) (continuous_padicEmb v.2)
-    (norm_natCast_lt_one_completion v.2) (norm_pv_lt_one (vplace v)) (LogLink.gvEquivKv (vplace v)) β
+    letI := padicAlgebra (p := p) (vplace_spec v)
+    Kv D (vplace v) ≃ₗ[ℚ_[p]] Kv D (vplace v) :=
+  letI := padicAlgebra (p := p) (vplace_spec v)
+  ismKummerLin (p := pv D (vplace v)) (q := p) (continuous_padicEmb (vplace_spec v))
+    (norm_natCast_lt_one_completion (vplace_spec v)) (norm_pv_lt_one (vplace v))
+    (LogLink.gvEquivKv (vplace v)) β
 
-theorem kvIsmLin_apply (v : Vp D p) (β : IsmG (Gv D (vplace v))) (x : Kv D v.1) :
+theorem kvIsmLin_apply (v : Vp D p) (β : IsmG (Gv D (vplace v))) (x : Kv D (vplace v)) :
     kvIsmLin v β x = kvIsm (vplace v) β x :=
-  letI := padicAlgebra (p := p) v.2
-  ismKummerLin_apply (p := pv D (vplace v)) (q := p) (continuous_padicEmb v.2)
-    (norm_natCast_lt_one_completion v.2) (norm_pv_lt_one (vplace v)) (LogLink.gvEquivKv (vplace v))
-    β x
+  letI := padicAlgebra (p := p) (vplace_spec v)
+  ismKummerLin_apply (p := pv D (vplace v)) (q := p) (continuous_padicEmb (vplace_spec v))
+    (norm_natCast_lt_one_completion (vplace_spec v)) (norm_pv_lt_one (vplace v))
+    (LogLink.gvEquivKv (vplace v)) β x
 
 /-- **The action of `β ∈ Ism(G_v)` on the factor `K_v` of the concrete packets.** -/
 noncomputable def factorIsm (v : Vp D p) (β : IsmG (Gv D (vplace v))) :
@@ -283,6 +287,7 @@ theorem factorIsm_eq (v : Vp D p) (β : IsmG (Gv D (vplace v))) (y : Factor D.Kt
     factorIsm v β y = factorEquiv v (kvIsmLin v β ((factorEquiv v).symm y)) := by
   unfold factorIsm
   rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply]
+  rfl
 
 theorem factorIsm_apply (v : Vp D p) (β : IsmG (Gv D (vplace v))) (y : Factor D.Kt p (placeOf v.1)) :
     factorIsm v β y = factorMk p (placeOf v.1) (kvIsm (vplace v) β ((factorEquiv v).symm y)) :=
@@ -331,6 +336,7 @@ theorem factorIsm_mem_iff (v : Vp D p) (β : IsmG (Gv D (vplace v))) (y : Factor
       (factorEquiv_symm_factorIsm v β y))).trans
       ((kvIsm_mem_logShell_iff (vplace v) β _).trans (mem_factorLogShell_iff' v y).symm))
 
+set_option maxRecDepth 20000 in
 /-- **Equivariance on the factor**: `σ ∘ β ∘ σ⁻¹ = ismConj σ β`. -/
 theorem factorIsm_conj (v : Vp D p) (σ : Gv D (vplace v) ≃ₜ* Gv D (vplace v)) (β : IsmG (Gv D (vplace v)))
     (y : Factor D.Kt p (placeOf v.1)) :
@@ -444,11 +450,11 @@ at the label `t` and the place `v ∣ p`, the copy `β_{j,t,v} ∈ IsmOn(P_{j,t,
 `e_{t,v}` and acting on `K_v` (`factorIsm`). -/
 noncomputable def ismAuts (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (β : Ind2At P) : FactorAuts D j p :=
-  fun t v => factorIsm v (readIsm (e t v) (ind2Copy β j t (vplace v)))
+  fun t v => factorIsm v (readIsm (v := vplace v) (e t v) (ind2Copy β j t (vplace v)))
 
 theorem ismAuts_apply (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (β : Ind2At P) (t : Fin (j + 1)) (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
-    ismAuts e β t v y = factorIsm v (readIsm (e t v) (ind2Copy β j t (vplace v))) y := rfl
+    ismAuts e β t v y = factorIsm v (readIsm (v := vplace v) (e t v) (ind2Copy β j t (vplace v))) y := rfl
 
 theorem factorFamily_act (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1)
     (y : Factor D.Kt p (placeOf v.1)) : (factorFamily D p).act v σ y = factorAct v σ y := rfl
@@ -478,8 +484,8 @@ theorem ismPacket_mk (β : Ind2At P)
 theorem ismPacket_one (s : TensorPacket P j p) : ismPacket 1 s = s :=
   Packet.autMap_of_forall (fun e => ismAuts e 1) (ismAuts_frameCompat 1) (fun e t v y =>
     (ismAuts_apply e 1 t v y).trans
-      ((congrArg (fun φ => factorIsm v (readIsm (e t v) φ) y) (ind2Copy_one (P := P) j t (vplace v))).trans
-        ((factorIsm_congr v (readIsm_one (e t v)) y).trans (factorIsm_one v y)))) s
+      ((congrArg (fun φ => factorIsm v (readIsm (v := vplace v) (e t v) φ) y) (ind2Copy_one (P := P) j t (vplace v))).trans
+        ((factorIsm_congr v (readIsm_one (v := vplace v) (e t v)) y).trans (factorIsm_one v y)))) s
 
 theorem ismPacket_mul (β γ : Ind2At P) (s : TensorPacket P j p) :
     ismPacket (β * γ) s = ismPacket β (ismPacket γ s) :=
@@ -487,13 +493,13 @@ theorem ismPacket_mul (β γ : Ind2At P) (s : TensorPacket P j p) :
     (ismAuts_frameCompat β) (ismAuts_frameCompat γ) (ismAuts_frameCompat (β * γ))
     (fun e t v y =>
       (ismAuts_apply e (β * γ) t v y).trans
-        ((congrArg (fun φ => factorIsm v (readIsm (e t v) φ) y)
+        ((congrArg (fun φ => factorIsm v (readIsm (v := vplace v) (e t v) φ) y)
           (ind2Copy_mul (P := P) β γ j t (vplace v))).trans
           ((factorIsm_trans v _ _ _ (fun x =>
             (kvIsm_congr (vplace v)
-              (readIsm_mul (e t v) (ind2Copy β j t (vplace v)) (ind2Copy γ j t (vplace v))) x).trans
+              (readIsm_mul (v := vplace v) (e t v) (ind2Copy β j t (vplace v)) (ind2Copy γ j t (vplace v))) x).trans
               (kvIsm_mul (vplace v) _ _ x)) y).trans
-            ((congrArg (factorIsm v (readIsm (e t v) (ind2Copy β j t (vplace v))))
+            ((congrArg (factorIsm v (readIsm (v := vplace v) (e t v) (ind2Copy β j t (vplace v))))
               (ismAuts_apply e γ t v y).symm).trans (ismAuts_apply e β t v _).symm)))) s).symm
 
 /-- **The (Ind2)-group acts on the tensor packets.** -/
@@ -508,7 +514,7 @@ theorem ind2_smul_def (β : Ind2At P) (s : TensorPacket P j p) : β • s = ismP
 theorem ismAuts_mem_iff (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (β : Ind2At P) (t : Fin (j + 1)) (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
     ismAuts e β t v y ∈ factorLogShell p (placeOf v.1) ↔ y ∈ factorLogShell p (placeOf v.1) :=
-  factorIsm_mem_iff v (readIsm (e t v) (ind2Copy β j t (vplace v))) y
+  factorIsm_mem_iff v (readIsm (v := vplace v) (e t v) (ind2Copy β j t (vplace v))) y
 
 section Map
 
@@ -519,23 +525,23 @@ variable {Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
 theorem ismAuts_map_left :
     ismAuts (fun s v => (isoAtClass f j p s v).out.symm.trans
       (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
-    factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
+    factorIsm v (readIsm (v := vplace v) ((isoAtClass f j p s v).out.symm.trans
       (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s (vplace v))) y :=
   ismAuts_apply _ (Ind2At.map f β) s v y
 
 theorem ismAuts_map_mid :
-    factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
+    factorIsm v (readIsm (v := vplace v) ((isoAtClass f j p s v).out.symm.trans
       (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s (vplace v))) y =
-    factorIsm v (readIsm (e ((Procession.Hom.perm f j).symm s) v)
+    factorIsm v (readIsm (v := vplace v) (e ((Procession.Hom.perm f j).symm s) v)
       (ind2Copy β j ((Procession.Hom.perm f j).symm s) (vplace v))) y :=
-  factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
+  factorIsm_congr v (readIsm_ismOnMap (v := vplace v) (isoAtClass f j p s v)
     (e ((Procession.Hom.perm f j).symm s) v)
     (ind2Copy β j ((Procession.Hom.perm f j).symm s) (vplace v)) :
-    IsmAgree (readIsm ((isoAtClass f j p s v).out.symm.trans
+    IsmAgree (readIsm (v := vplace v) ((isoAtClass f j p s v).out.symm.trans
       (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s (vplace v))) _) y
 
 theorem ismAuts_map_right :
-    factorIsm v (readIsm (e ((Procession.Hom.perm f j).symm s) v)
+    factorIsm v (readIsm (v := vplace v) (e ((Procession.Hom.perm f j).symm s) v)
       (ind2Copy β j ((Procession.Hom.perm f j).symm s) (vplace v))) y =
     ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
   (ismAuts_apply e β ((Procession.Hom.perm f j).symm s) v y).symm
