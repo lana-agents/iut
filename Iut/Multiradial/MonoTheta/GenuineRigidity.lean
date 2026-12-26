@@ -65,7 +65,7 @@ The inputs are therefore:
   only for the theta class `η̈^Θ` mod `N` (see the model caveat).
 
 Until WP-B0d the debt was `EtThCor219 := EtThCor219Cyc ∧ ThetaAutLift …` ([EtTh] Cor. 2.19(i),
-(iii)). The second conjunct (the class-level form `ThetaAutLift` of constant multiple rigidity,
+(iii)). The second conjunct (the class-level form `ThetaAutLift` of scalar multiple rigidity,
 Cor. 2.19(iii), which also contains Cor. 2.18(i) and `DeltaCharacteristic`) is no longer a debt:
 
 * here it is an explicit **hypothesis** `hA : ThetaAutLift … (repCocycle x)` of the generic
