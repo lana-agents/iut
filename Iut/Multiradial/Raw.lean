@@ -110,7 +110,9 @@ Proved about the genuine packets:
 
 * `smul_integralRun`: `Ism` fixes the integral structures `I(P_j)_p`;
 * `smul_volRun`, `smul_nvolRun`: `Ism` fixes the packet log-volumes and the procession-normalised
-  log-volumes (**IUT III, Proposition 3.9 (i)** for the copies of `Ism`).
+  log-volumes (the (Ind2)-invariance under which IUT III, Theorem 3.11 (i), regards the data (a)
+  with "the procession-normalized mono-analytic log-volumes of Proposition 3.9, (ii)"; not stated
+  as a separate assertion in the paper).
 
 The positions of `M^⊛_MOD` (c') are moved by `Ism` (they are a datum up to (Ind2), as in the
 paper). The (Ind2)-action on (b) (`Ψ^ss_gau`), on (c) (`M^⊛_MOD ⊆ ∏ K_v`) and on the archimedean
@@ -654,7 +656,8 @@ theorem volF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (μ : (volF 
       μ j p (c ∘ Procession.Hom.perm f j) (TensorPacket.map f j p ⁻¹' ((Ind2At.map f β)⁻¹ • S))
     rw [← map_inv, TensorPacket.preimage_map_smul]
 
-/-- **IUT III, Proposition 3.9 (i), for the copies of `Ism`**: the packet log-volumes are fixed
+/-- **The (Ind2)-invariance of the packet log-volumes** (cf. IUT III, Theorem 3.11 (i)(a),
+Proposition 3.9 (ii)): the packet log-volumes are fixed
 by the (Ind2)-group (`LogShell.packetVol_smul`, proved for the genuine packets). -/
 theorem smul_volRun {P : Input D} (β : Ind2At P) : β • volRun D P = volRun D P :=
   funext fun j => funext fun p => funext fun c => funext fun S => packetVol_smul β⁻¹ c S
@@ -683,7 +686,7 @@ theorem procNormVol_smul {P : Input D} (β : Ind2At P) (μ : (volF D).obj P) :
     procNormVol (β • μ) = β • procNormVol μ := rfl
 
 /-- **The procession-normalised log-volumes are fixed by the (Ind2)-group** (IUT III,
-Proposition 3.9 (i), (ii), for the copies of `Ism`; from `smul_volRun`). -/
+Theorem 3.11 (i)(a) with Proposition 3.9 (ii), for the copies of `Ism`; from `smul_volRun`). -/
 theorem smul_nvolRun {P : Input D} (β : Ind2At P) : β • nvolRun D P = nvolRun D P := by
   rw [nvolRun, ← procNormVol_smul, smul_volRun]
 

@@ -44,7 +44,8 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     Prop. 3.2 (ii); proved to span the packet over `ℚ` and to be natural) and the packet- and
     procession-normalised log-volumes (Prop. 3.9 (i), (ii), with the weights of Rem. 3.1.1 (ii));
     since WP-RAW3 the copies of `Ism` act on the packets (`LogShell/IsmPacket.lean`) and fix
-    `I(P_j)_p` and all log-volumes (Prop. 3.9 (i) for `Ism`, `raw_ind2_fixed`); **missing:**
+    `I(P_j)_p` and all log-volumes (`raw_ind2_fixed`; the (Ind2)-invariance implicit in
+    Thm 3.11 (i)(a) and Prop. 3.9 (ii)); **missing:**
     archimedean log-volumes and the action of the `ℤ/2`-copies on the archimedean packets;
   * (b) WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` at `V^non` with their generator
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
@@ -182,8 +183,9 @@ def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
             (Prod.ext rfl (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2))))))))
 
 /-- **The (Ind2)-indeterminacy fixes the integral structures and the log-volumes** of the raw
-output (IUT III, Proposition 3.9 (i), (ii), for the copies of `Ism(P_{j,t,v})`; Theorem 3.11 (i)(a):
-the log-volumes are "compatible with (Ind2)"): for every `β ∈ Ind2At P`, `β` fixes the integral
+output. IUT III, Theorem 3.11 (i), regards the data (a), "equipped with the procession-normalized
+mono-analytic log-volumes of Proposition 3.9, (ii)", up to (Ind2); this invariance is not a separate
+assertion of the paper. Here: for every `β ∈ Ind2At P`, `β` fixes the integral
 structures `I(P_j)_p` (`Raw.smul_integralRun`), the packet log-volumes (`Raw.smul_volRun`) and the
 procession-normalised log-volumes (`Raw.smul_nvolRun`). Proved for the action of `Ism` on the
 genuine packets (`LogShell/IsmPacket.lean`), not by construction; places `V^non`. -/
