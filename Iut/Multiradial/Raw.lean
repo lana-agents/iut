@@ -652,19 +652,28 @@ variable (D)
 `Ism(P_{j,t,v})` act on the packets, `LogShell.ismPacket`). -/
 noncomputable instance integralAct (P : Input D) : MulAction (Ind2At P) ((integralF D).obj P) where
   smul β S j p := β • S j p
-  one_smul S := funext fun j => funext fun p => one_smul _ (S j p)
-  mul_smul β γ S := funext fun j => funext fun p => mul_smul β γ (S j p)
+  one_smul S := funext fun j => funext fun p => by
+    change (1 : Ind2At P) • S j p = S j p
+    exact one_smul _ (S j p)
+  mul_smul β γ S := funext fun j => funext fun p => by
+    change (β * γ) • S j p = β • γ • S j p
+    exact mul_smul β γ (S j p)
 
 theorem integralF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (S : (integralF D).obj P) :
     (integralF D).map f (β • S) = Ind2At.map f β • (integralF D).map f S :=
-  funext fun j => funext fun p => TensorPacket.image_map_smul f j p β (S j p)
+  funext fun j => funext fun p => by
+    change TensorPacket.map f j p '' (β • S j p) =
+      Ind2At.map f β • (TensorPacket.map f j p '' S j p)
+    exact TensorPacket.image_map_smul f j p β (S j p)
 
 /-- **`Ism` fixes the integral structures `I(P_j)_p`** (`LogShell.smul_packetIntegral`: the
 copies of `Ism` preserve the log-shells `𝓘_v`, hence `⊗_t ⊕_v 𝓘_v`). A proved theorem about the
 action on the genuine packets. -/
 theorem smul_integralRun {P : Input D} (β : Ind2At P) : β • integralRun D P = integralRun D P :=
-  funext fun j => funext fun p => smul_packetIntegral β
+  funext fun j => funext fun p => by
+    change β • packetIntegral P j p = packetIntegral P j p
+    exact smul_packetIntegral β
 
 /-- **The (Ind2)-group acts on log-volume functions** by `(β · μ)(c, S) = μ(c, β⁻¹ S)`. -/
 noncomputable instance volAct (P : Input D) : MulAction (Ind2At P) ((volF D).obj P) where
@@ -710,7 +719,7 @@ theorem nvolF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (ν : (nvol
 /-- Normalising commutes with the (Ind2)-action. **Holds by definition** (both sides are the
 same weighted average of `μ(c, β⁻¹ S_j)`). -/
 theorem procNormVol_smul {P : Input D} (β : Ind2At P) (μ : (volF D).obj P) :
-    procNormVol (β • μ) = β • procNormVol μ := rfl
+    procNormVol (β • μ) = β • (procNormVol μ : (nvolF D).obj P) := rfl
 
 /-- **The procession-normalised log-volumes are fixed by the (Ind2)-group** (IUT III,
 Theorem 3.11 (i)(a) with Proposition 3.9 (ii), for the copies of `Ism`; from `smul_volRun`). -/
@@ -720,13 +729,19 @@ theorem smul_nvolRun {P : Input D} (β : Ind2At P) : β • nvolRun D P = nvolRu
 /-- **The (Ind2)-group acts on the label-indexed regions** (positions of `M^⊛_MOD`) by images. -/
 noncomputable instance modPosAct (P : Input D) : MulAction (Ind2At P) ((modPosF D).obj P) where
   smul β S j p t := β • S j p t
-  one_smul S := funext fun j => funext fun p => funext fun t => one_smul _ (S j p t)
-  mul_smul β γ S := funext fun j => funext fun p => funext fun t => mul_smul β γ (S j p t)
+  one_smul S := funext fun j => funext fun p => funext fun t => by
+    change (1 : Ind2At P) • S j p t = S j p t
+    exact one_smul _ (S j p t)
+  mul_smul β γ S := funext fun j => funext fun p => funext fun t => by
+    change (β * γ) • S j p t = β • γ • S j p t
+    exact mul_smul β γ (S j p t)
 
 theorem modPosF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (S : (modPosF D).obj P) :
     (modPosF D).map f (β • S) = Ind2At.map f β • (modPosF D).map f S :=
-  funext fun j => funext fun p => funext fun t =>
-    TensorPacket.image_map_smul f j p β (S j p ((Procession.Hom.perm f j).symm t))
+  funext fun j => funext fun p => funext fun t => by
+    change TensorPacket.map f j p '' (β • S j p ((Procession.Hom.perm f j).symm t)) =
+      Ind2At.map f β • (TensorPacket.map f j p '' S j p ((Procession.Hom.perm f j).symm t))
+    exact TensorPacket.image_map_smul f j p β (S j p ((Procession.Hom.perm f j).symm t))
 
 end Ind2
 
