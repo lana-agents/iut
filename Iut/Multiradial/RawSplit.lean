@@ -83,7 +83,7 @@ variable (D : InitialThetaData.{0})
 /-- **The field-side splitting monoid `Ψ⊥ = μ_{2l} · (q_v^{j²})_j^ℕ ⊆ ∏_{j=1}^{l*} K_v`** at a place
 `v ∈ V^non` (IUT III, Proposition 3.5 (ii)(c); IUT II, Definition 2.4 (i)); the generator is
 `ThetaLink.gaussGen D v` (`q_v^{j²}`, `j = 1, …, l*`, label `j` at the index `j - 1`). -/
-def perpAt (v : Vnon D) : Submonoid (Fin (Iut.Wall.nC D) → Kv D v) :=
+noncomputable def perpAt (v : Vnon D) : Submonoid (Fin (Iut.Wall.nC D) → Kv D v) :=
   Iut.LogLink.perpMonoid (2 * D.ℓ) (Iut.ThetaLink.gaussGen D (D.V.sectFin v))
 
 /-- The capsules `j ≥ 1` (the labels `j ∈ F*_l` of Theorem 3.11 (i)(b)). -/
@@ -92,7 +92,7 @@ abbrev PosCapsule : Type := {j : Fin (lstar D + 1) // 0 < j.1}
 variable {D}
 
 /-- The index of the component of `∏_{j=1}^{l*}` belonging to the capsule `j ≥ 1`. -/
-def splitIdx (j : PosCapsule D) : Fin (Iut.Wall.nC D) :=
+noncomputable def splitIdx (j : PosCapsule D) : Fin (Iut.Wall.nC D) :=
   ⟨j.1.1 - 1, by
     have h := j.1.2
     have h0 := j.2
@@ -104,7 +104,7 @@ open scoped Classical in
 /-- **The model embedding of the summand `w` of the factor `t`**:
 `y ↦ 1 ⊗ ⋯ ⊗ (y at w, 0 elsewhere) ⊗ ⋯ ⊗ 1` (IUT III, Proposition 3.1 (ii): tensor product with
 `1`'s in the other factors). -/
-def modelSplitEmb (j : ℕ) (p : Nat.Primes) (t : Fin (j + 1)) (w : Vp D p) (y : Kv D w.1) :
+noncomputable def modelSplitEmb (j : ℕ) (p : Nat.Primes) (t : Fin (j + 1)) (w : Vp D p) (y : Kv D w.1) :
     ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
   PiTensorProduct.tprod ℚ_[p] fun u => if u = t then Pi.single w (factorMk p (placeOf w.1) y)
     else 1
@@ -122,7 +122,7 @@ variable (D)
 
 /-- **(b), families of positions in the packets**: `P ↦ ∏_p Set (∏_{j ≥ 1, t ≤ j} I^ℚ(P_j)_p)`,
 transported by `(f_* s)_{j,t} = f_*(s_{j, π_f⁻¹ t})`. -/
-def splitPosF : Input D ⥤ Type where
+noncomputable def splitPosF : Input D ⥤ Type where
   obj P := ∀ p : Nat.Primes, Set (∀ j : PosCapsule D, Fin (j.1 + 1) → TensorPacket P j.1 p)
   map f := TypeCat.ofHom fun S p =>
     (fun s j t => TensorPacket.map f j.1 p (s j ((Procession.Hom.perm f j.1).symm t))) '' S p
@@ -157,7 +157,7 @@ def splitPosF : Input D ⥤ Type where
 `w ∣ p`, an element `x = (x_j)_j` of the splitting monoid `Ψ⊥(w)` (`perpAt`) and identifications
 `e_j` of the capsules, **read through all identifications** (the union over all `e`). Depends on
 `P` only through the constituents `P_{j,t,w}` (`w ∣ p`) of the capsules `j ≥ 1`. -/
-def splitPosRun (P : Input D) : (splitPosF D).obj P := fun p =>
+noncomputable def splitPosRun (P : Input D) : (splitPosF D).obj P := fun p =>
   {s | ∃ (e : ∀ j : PosCapsule D,
         Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j.1 p))
       (w : Vp D p), Iut.IsBadK D (D.V.sectFin w.1) ∧ ∃ x ∈ perpAt D w.1,
@@ -197,7 +197,7 @@ theorem splitPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
 
 /-- **The (Ind2)-group acts on the families of positions** through its action on the packets
 (the copies of `Ism(P_{j,t,v})`, `LogShell.ismPacket`), by images. -/
-instance splitAct (P : Input D) : MulAction (Ind2At P) ((splitPosF D).obj P) where
+noncomputable instance splitAct (P : Input D) : MulAction (Ind2At P) ((splitPosF D).obj P) where
   smul β S p := (fun s j t => β • s j t) '' S p
   one_smul S := funext fun p => by
     change (fun s j t => (1 : Ind2At P) • s j t) '' S p = S p

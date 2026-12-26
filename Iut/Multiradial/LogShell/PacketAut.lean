@@ -44,7 +44,7 @@ variable {R : Type*} [CommRing R] {V : Type*} {G : V → Type} [∀ v, Group (G 
 namespace LinAutFamily
 
 /-- **`⊗_t ⊕_v b_{t,v}`** on the model packet `⊗_t ⊕_v F_v`. -/
-def tensorAut (b : ι → ∀ v, F v ≃ₗ[R] F v) :
+noncomputable def tensorAut (b : ι → ∀ v, F v ≃ₗ[R] F v) :
     (⨂[R] _ : ι, ∀ v, F v) →ₗ[R] ⨂[R] _ : ι, ∀ v, F v :=
   PiTensorProduct.map fun t => LinearMap.pi fun v => (b t v).toLinearMap ∘ₗ LinearMap.proj v
 
@@ -110,7 +110,7 @@ variable {A : LinAutFamily R G F} {X : ι → V → Type} [∀ t v, Category.{0}
 
 /-- **The compatibility of a frame-dependent family of factor automorphisms**: changing the
 identifications by `σ` conjugates the family by `A(σ)`. -/
-def FrameCompat (A : LinAutFamily R G F) (X : ι → V → Type) [∀ t v, Category.{0} (X t v)]
+noncomputable def FrameCompat (A : LinAutFamily R G F) (X : ι → V → Type) [∀ t v, Category.{0} (X t v)]
     (b : Frames (G := G) X → ι → ∀ v, F v ≃ₗ[R] F v) : Prop :=
   ∀ (e e' : Frames (G := G) X) (σ : ι → ∀ v, G v ≃ₜ* G v),
     (∀ t v, Nonempty ((e' t v).functor ≅ (e t v).functor ⋙ OrbitObj.isoFunctor (σ t v))) →
@@ -118,7 +118,7 @@ def FrameCompat (A : LinAutFamily R G F) (X : ι → V → Type) [∀ t v, Categ
 
 /-- **The automorphism of the contracted product defined by a compatible frame-dependent family
 `b`**: `[(e, x)] ↦ [(e, (⊗_t ⊕_v (b e)_{t,v}) x)]`. -/
-def autMap (b : Frames (G := G) X → ι → ∀ v, F v ≃ₗ[R] F v) (hb : FrameCompat A X b) :
+noncomputable def autMap (b : Frames (G := G) X → ι → ∀ v, F v ≃ₗ[R] F v) (hb : FrameCompat A X b) :
     Packet A X → Packet A X :=
   Quotient.map (sa := setoid A X) (sb := setoid A X) (fun a => (a.1, tensorAut (b a.1) a.2))
     fun a c ⟨σ, hi, hx⟩ => ⟨σ, hi, by

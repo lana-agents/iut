@@ -109,16 +109,16 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
   {X : Type} [Category.{0} X]
 
 /-- The conjugate `σ ∘ β ∘ σ⁻¹ ∈ Ism(G)` of `β ∈ Ism(G)` by `σ ∈ Aut(G)` (`ismMap`). -/
-def ismConj (σ : G ≃ₜ* G) (β : IsmG G) : IsmG G := ⟨ismMap σ β, ismMap_mem σ β.2⟩
+noncomputable def ismConj (σ : G ≃ₜ* G) (β : IsmG G) : IsmG G := ⟨ismMap σ β, ismMap_mem σ β.2⟩
 
 /-- **Two elements of `Ism(G)` agree on the log-shell `𝓘(G) = monoShell' G`.** -/
-def IsmAgree (β β' : IsmG G) : Prop :=
+noncomputable def IsmAgree (β β' : IsmG G) : Prop :=
   ∀ y ∈ monoShell' G, ismTildeG (β : OxMuG G ≃* OxMuG G) y = ismTildeG (β' : OxMuG G ≃* OxMuG G) y
 
 /-- **An element of `Ism(G)` representing a permutation `φ` of `𝓘(X)` through `e : X ≌ B(G)⁰`**
 (chosen; only its action on `𝓘(G)` is used, and that is determined by `φ` and `e`,
 `readIsmG_agree`). -/
-def readIsmG (e : X ≌ OrbitObj G) (φ : Equiv.Perm (Shell (logShellAct' G) X))
+noncomputable def readIsmG (e : X ≌ OrbitObj G) (φ : Equiv.Perm (Shell (logShellAct' G) X))
     (h : ∃ β : IsmG G, ∀ x, φ (Shell.mk e x) = Shell.mk e (ismSmul β x)) : IsmG G :=
   Classical.choose h
 
@@ -222,7 +222,7 @@ variable {D : InitialThetaData.{0}}
 
 /-- **The action of `β ∈ Ism(G_v)` on `K_v`** through the Kummer identification
 `𝒪^×(G_v) ⊗ ℚ ≅ K_v` (the identification of `kvAct`). -/
-def kvIsm (v : Vnon D) (β : IsmG (Gv D v)) : Kv D v ≃+ Kv D v :=
+noncomputable def kvIsm (v : Vnon D) (β : IsmG (Gv D v)) : Kv D v ≃+ Kv D v :=
   ismKummer (pv D v) (LogLink.gvEquivKv v) β
 
 theorem kvIsm_mem_logShell_iff (v : Vnon D) (β : IsmG (Gv D v)) (x : Kv D v) :
@@ -248,7 +248,7 @@ theorem kvIsm_congr (v : Vnon D) {β β' : IsmG (Gv D v)} (h : IsmAgree β β') 
 variable {p : Nat.Primes}
 
 /-- **The action of `β ∈ Ism(G_v)` on `K_v` is `ℚ_p`-linear.** -/
-def kvIsmLin (v : Vp D p) (β : IsmG (Gv D v.1)) :
+noncomputable def kvIsmLin (v : Vp D p) (β : IsmG (Gv D v.1)) :
     letI := padicAlgebra (p := p) v.2
     Kv D v.1 ≃ₗ[ℚ_[p]] Kv D v.1 :=
   letI := padicAlgebra (p := p) v.2
@@ -256,7 +256,7 @@ def kvIsmLin (v : Vp D p) (β : IsmG (Gv D v.1)) :
     (norm_natCast_lt_one_completion v.2) (norm_pv_lt_one v.1) (LogLink.gvEquivKv v.1) β
 
 /-- **The action of `β ∈ Ism(G_v)` on the factor `K_v` of the concrete packets.** -/
-def factorIsm (v : Vp D p) (β : IsmG (Gv D v.1)) :
+noncomputable def factorIsm (v : Vp D p) (β : IsmG (Gv D v.1)) :
     Factor D.Kt p (placeOf v.1) ≃ₗ[ℚ_[p]] Factor D.Kt p (placeOf v.1) :=
   letI := padicAlgebra (p := p) v.2
   ((factorEquiv v).symm.trans (kvIsmLin v β)).trans (factorEquiv v)
@@ -358,7 +358,7 @@ theorem logShellV'_mk_injective (e : X.C ≌ OrbitObj (Gv D v)) :
 /-- **An element of `Ism(G_v)` representing `φ ∈ IsmOn X` through `e`** (exists by
 `mem_IsmOn_iff`; chosen). Only its action on `𝓘(G_v)` is used, and that is determined by `φ`
 and `e` (`readIsmG_agree`). -/
-def readIsm (e : X.C ≌ OrbitObj (Gv D v)) (φ : IsmOn X) : IsmG (Gv D v) :=
+noncomputable def readIsm (e : X.C ≌ OrbitObj (Gv D v)) (φ : IsmOn X) : IsmG (Gv D v) :=
   readIsmG e (φ : Equiv.Perm (LogShellV' X)) ((mem_IsmOn_iff e).1 φ.2)
 
 /-- **Changing the identification by `σ` conjugates the reading by `σ`.** -/
@@ -400,7 +400,7 @@ section Packets
 variable {D : InitialThetaData.{0}} {P : Input D} {j : Fin (lstar D + 1)} {p : Nat.Primes}
 
 /-- The copy at `P_{j,t,v}` of an element of the (Ind2)-group. -/
-def ind2Copy (β : Ind2At P) (j : Fin (lstar D + 1)) (t : Fin (j + 1)) (v : Vnon D) :
+noncomputable def ind2Copy (β : Ind2At P) (j : Fin (lstar D + 1)) (t : Fin (j + 1)) (v : Vnon D) :
     IsmOn ((P.obj j t).non.comp v) :=
   (β j t).1 v
 
@@ -419,7 +419,7 @@ theorem ind2Copy_map {Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (j : Fin (lstar
 /-- **The family of factor automorphisms of `β ∈ Ind2At P`, read through identifications `e`**:
 at the label `t` and the place `v ∣ p`, the copy `β_{j,t,v} ∈ IsmOn(P_{j,t,v})` read through
 `e_{t,v}` and acting on `K_v` (`factorIsm`). -/
-def ismAuts (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
+noncomputable def ismAuts (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (β : Ind2At P) : FactorAuts D j p :=
   fun t v => factorIsm v (readIsm (e t v) (ind2Copy β j t v.1))
 
@@ -443,7 +443,7 @@ theorem ismAuts_frameCompat (β : Ind2At P) :
 
 /-- **The action of the (Ind2)-group on the tensor packet**: `[(e, x)] ↦ [(e, (⊗_t ⊕_v β_{t,v}) x)]`
 with `β_{t,v}` the copy at `P_{j,t,v}` read through `e_{t,v}` and acting on `K_v`. -/
-def ismPacket (β : Ind2At P) : TensorPacket P j p → TensorPacket P j p :=
+noncomputable def ismPacket (β : Ind2At P) : TensorPacket P j p → TensorPacket P j p :=
   Packet.autMap (fun e => ismAuts e β) (ismAuts_frameCompat β)
 
 theorem ismPacket_mk (β : Ind2At P)
@@ -474,7 +474,7 @@ theorem ismPacket_mul (β γ : Ind2At P) (s : TensorPacket P j p) :
               (ismAuts_apply e γ t v y).symm).trans (ismAuts_apply e β t v _).symm)))) s).symm
 
 /-- **The (Ind2)-group acts on the tensor packets.** -/
-instance (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes) :
+noncomputable instance (P : Input D) (j : Fin (lstar D + 1)) (p : Nat.Primes) :
     MulAction (Ind2At P) (TensorPacket P j p) where
   smul := ismPacket
   one_smul := ismPacket_one

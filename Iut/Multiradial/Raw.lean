@@ -623,7 +623,7 @@ variable (D)
 
 /-- **The (Ind2)-group acts on the integral-structure component by images** (the copies of
 `Ism(P_{j,t,v})` act on the packets, `LogShell.ismPacket`). -/
-instance integralAct (P : Input D) : MulAction (Ind2At P) ((integralF D).obj P) where
+noncomputable instance integralAct (P : Input D) : MulAction (Ind2At P) ((integralF D).obj P) where
   smul β S j p := β • S j p
   one_smul S := funext fun j => funext fun p => one_smul _ (S j p)
   mul_smul β γ S := funext fun j => funext fun p => mul_smul β γ (S j p)
@@ -640,7 +640,7 @@ theorem smul_integralRun {P : Input D} (β : Ind2At P) : β • integralRun D P 
   funext fun j => funext fun p => smul_packetIntegral β
 
 /-- **The (Ind2)-group acts on log-volume functions** by `(β · μ)(c, S) = μ(c, β⁻¹ S)`. -/
-instance volAct (P : Input D) : MulAction (Ind2At P) ((volF D).obj P) where
+noncomputable instance volAct (P : Input D) : MulAction (Ind2At P) ((volF D).obj P) where
   smul β μ j p c S := μ j p c (β⁻¹ • S)
   one_smul μ := funext fun j => funext fun p => funext fun c => funext fun S => by
     change μ j p c ((1 : Ind2At P)⁻¹ • S) = μ j p c S
@@ -664,7 +664,7 @@ theorem smul_volRun {P : Input D} (β : Ind2At P) : β • volRun D P = volRun D
 
 /-- **The (Ind2)-group acts on procession-normalised log-volume functions** by
 `(β · ν)(S) = ν(β⁻¹ S)`. -/
-instance nvolAct (P : Input D) : MulAction (Ind2At P) ((nvolF D).obj P) where
+noncomputable instance nvolAct (P : Input D) : MulAction (Ind2At P) ((nvolF D).obj P) where
   smul β ν p S := ν p fun j => β⁻¹ • S j
   one_smul ν := funext fun p => funext fun S => by
     change ν p (fun j => (1 : Ind2At P)⁻¹ • S j) = ν p S
@@ -691,7 +691,7 @@ theorem smul_nvolRun {P : Input D} (β : Ind2At P) : β • nvolRun D P = nvolRu
   rw [nvolRun, ← procNormVol_smul, smul_volRun]
 
 /-- **The (Ind2)-group acts on the label-indexed regions** (positions of `M^⊛_MOD`) by images. -/
-instance modPosAct (P : Input D) : MulAction (Ind2At P) ((modPosF D).obj P) where
+noncomputable instance modPosAct (P : Input D) : MulAction (Ind2At P) ((modPosF D).obj P) where
   smul β S j p t := β • S j p t
   one_smul S := funext fun j => funext fun p => funext fun t => one_smul _ (S j p t)
   mul_smul β γ S := funext fun j => funext fun p => funext fun t => mul_smul β γ (S j p t)
