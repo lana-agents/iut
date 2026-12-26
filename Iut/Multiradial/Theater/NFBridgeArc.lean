@@ -30,21 +30,24 @@ archimedean valuation `w ∈ V(D^⊚)^arc` of Def 4.1 (v)). Under `LatticeUnifor
 `F^⊚|_v`: the affine points of `(E_F ⊗ F̄) ⊗_ι ℂ` with the analytic structure of `ℂ²`.
 
 * **`ArcNFMor X ι`**: a morphism `X → D^⊚` (Def 4.1 (v)) for an Aut-holomorphic space `X`, with
-  target the localisation at `ι`: an isomorphism of Aut-holomorphic spaces `X ≅ arcLocSpace hU hW ι`.
+  target the localisation at `ι`: an isomorphism of Aut-holomorphic spaces
+  `X ≅ arcLocSpace hU hW ι`.
   **Deviation:** the paper's target `C(D^⊚, w)` is the orbispace of `C_v = X_v / {±1}`, and the
   tautological morphism `X_v → C_v` has degree `2`; here the target is the `X_v`-level space (the
   orbispaces of `C_v` are not formalised; caveat H5), so the morphisms are isomorphisms.
 * **`phiNFArcDot hU hW ι : D_v → D^⊚`**: the tautological morphism `φ^NF_{•,v}`, the inverse of
   WP-ARC2's `arcLocSpaceIso` (the Weierstrass map `E_{Λ_v} → E_v(ℂ) ∖ {O}`). **Uses** `hU`, `hW`
   (through `arcLocSpaceIso`), the curve `E_F ⊗ F̄` and `ι`; nothing else.
-* **`phiNFArc hU hW ι`**: the poly-morphism `φ^NF_v = {φ^NF_{•,v} ∘ α | α ∈ Aut(D_v)}`. **Not done:**
+* **`phiNFArc hU hW ι`**: the poly-morphism `φ^NF_v = {φ^NF_{•,v} ∘ α | α ∈ Aut(D_v)}`. **Not
+  done:**
   the post-composition with `β ∈ Aut_ε(D^⊚)`, which changes the valuation `w` (the localisations at
   the other `δ`-valuations of the `Aut_ε(C_K)`-orbit are not built). So `phiNFArc` is the part of
   `φ^NF_v` with target the localisation at `ι`.
 * **`HT.phiNFArcJ A hU hW ι j`**: the `D-NF` arrow at `(j, v)` of an `HT` `A`: the composites
   `‡D_{j,v} ⥲ D_v → D^⊚` with all isomorphisms `‡D_{j,v} ≅ D_v` (the tautological strip `D_j` of
   IUT I, Ex 4.3 (iv), is a copy of `{D_v}`; any isomorphism `D_1 ≅ D_j` is allowed there). `HT`
-  records `φ^NF_j` only at `V^non`; this is the archimedean part, built from the model, as `HT.ofThetaData`
+  records `φ^NF_j` only at `V^non`; this is the archimedean part, built from the model, as
+  `HT.ofThetaData`
   builds `φ^NF_j` at `V^non` from the model bridges.
 
 ## Results, and how they hold
@@ -52,13 +55,15 @@ archimedean valuation `w ∈ V(D^⊚)^arc` of Def 4.1 (v)). Under `LatticeUnifor
 * `phiNFArc_eq_univ`, `HT.phiNFArcJ_eq_univ`: both poly-morphisms are **full** (all isomorphisms
   onto `arcLocSpace hU hW ι`). Proved, but formal: `φ^NF_{•,v}` is an isomorphism, and `α`
   (resp. `γ`) ranges over all automorphisms (resp. isomorphisms).
-* **`HT.psiNFArc_liesOver`** (Def 5.5 (i) (d) at `V^arc`, "lifts"): `F ↦ D` maps WP-ARC2's `ψ^NF_{j,v}`
+* **`HT.psiNFArc_liesOver`** (Def 5.5 (i) (d) at `V^arc`, "lifts"): `F ↦ D` maps WP-ARC2's
+  `ψ^NF_{j,v}`
   **onto** `φ^NF_{j,v}`. Proved from `HT.psiNFArc_toD_bijective` (IUT I, Cor. 5.3 (ii) at `V^arc`,
   proved in `ArcRigid.lean`, `ArcCor53.lean`) and `HT.phiNFArcJ_eq_univ`.
 * **`HT.psiNFArc_liesOver_unique`** ("lifts uniquely"): over every member of `φ^NF_{j,v}` lies
   **exactly one** member of `ψ^NF_{j,v}` (proved, Cor. 5.3 (ii) at `V^arc`).
 * **`HT.psiNFArc_eq_liesOver`**: the members of `ψ^NF_{j,v}` are exactly the classes whose `D`-part
-  lies in `φ^NF_{j,v}`. Since `φ^NF_{j,v}` is full, this condition is **vacuous**: it says that the full
+  lies in `φ^NF_{j,v}`. Since `φ^NF_{j,v}` is full, this condition is **vacuous**: it says that the
+  full
   `ψ^NF_{j,v}` of WP-ARC2 (full **by definition**) is the lift of `φ^NF_{j,v}`.
 
 ## Not done
@@ -67,7 +72,8 @@ archimedean valuation `w ∈ V(D^⊚)^arc` of Def 4.1 (v)). Under `LatticeUnifor
   paper's route, from `π₁(D^⊚)`).
 * `φ^NF_{j,v}` for `j ≠ 1` through the `F_ℓ^⋇`-poly-action on `D^⊚` (Ex 4.3 (iv)); here every label
   gets the same set (which is full, so the poly-action could only permute it).
-* Recording `φ^NF_j` at `V^arc` in the structure `HT` (it would change `HT` and every file built on it).
+* Recording `φ^NF_j` at `V^arc` in the structure `HT` (it would change `HT` and every file built on
+  it).
 -/
 
 noncomputable section
@@ -84,7 +90,8 @@ Aut-holomorphic spaces `X ≅ arcLocSpace hU hW ι`. -/
 abbrev ArcNFMor (X : EllSp) {v : Varc D} (ι : ArcLocEmb D v) : Type :=
   X.Iso (arcLocSpace hU hW ι)
 
-/-- **The tautological morphism `φ^NF_{•,v} : D_v → D^⊚`** at `v ∈ V^arc` (IUT I, Example 4.3 (iii)):
+/-- **The tautological morphism `φ^NF_{•,v} : D_v → D^⊚`** at `v ∈ V^arc` (IUT I, Example 4.3
+(iii)):
 `D_v = E_{Λ_v} → E_v(ℂ) ∖ {O}`, the inverse of `arcLocSpaceIso` (the Weierstrass map). Uses `hU`,
 `hW`. -/
 def phiNFArcDot {v : Varc D} (ι : ArcLocEmb D v) : ArcNFMor hU hW (ellModel (lamV D v)) ι :=

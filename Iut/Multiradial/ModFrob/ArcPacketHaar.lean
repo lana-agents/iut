@@ -15,7 +15,8 @@ by the **mono-analytic** integral structure `I` (`μ^log(I) = 0`, in the coordin
 `K_v`, normalised by the **holomorphic** unit ball `O_{K_v}` (`logVol_v(O_{K_v}) = 0`). This file
 compares the two for **one-label** packets (`j = 0`).
 
-IUT III, Remark 3.9.1 (ii) (`references/iut3.txt` l.6829–6870): for `v_ℚ ∈ V^arc_ℚ`, `k_i = K_{v_i}`,
+IUT III, Remark 3.9.1 (ii) (`references/iut3.txt` l.6829–6870): for `v_ℚ ∈ V^arc_ℚ`,
+`k_i = K_{v_i}`,
 "write `O_{k_i} = {λ ∈ k_i | |λ| ≤ 1} ⊆ k_i` for the 'set of integers' of `k_i`,
 `I_i = π · O_{k_i} ⊆ k_i` — cf. Remark 1.2.2, (ii). Then, roughly speaking, […] the discrepancy
 between the mono-analytic integral structures of Proposition 3.2, (ii), determined by the
@@ -27,7 +28,8 @@ treated here).
 ## What is constructed
 
 * **`unitCoord : ℂ ≃ₗᵢ[ℝ] ArcSummand 0`**: the coordinates `(re, im)` (Mathlib's orthonormal basis
-  `Complex.orthonormalBasisOneI`), indexed by `Fin 1 → Fin 2` (the basis of the summand `⊗_{t ≤ 0} ℂ`
+  `Complex.orthonormalBasisOneI`), indexed by `Fin 1 → Fin 2` (the basis of the summand
+  `⊗_{t ≤ 0} ℂ`
   of `ArcPacketVol.lean`).
 * **`packetCoord e : L ≃+ ArcSummand 0`** for an additive isometric bijection `e : L ≃+ ℂ` (for
   `L = K_v`: Mathlib's `extensionEmbedding`): `x ↦ π⁻¹ · unitCoord (e x)`, the coordinate `z / π` of
@@ -40,7 +42,8 @@ treated here).
 * `toReal_div_image_eq` (generic): for an additive homeomorphism `φ : L ≃+ E` onto a
   finite-dimensional real normed space, ratios of Lebesgue measures of images are ratios of Haar
   measures in `L` (uniqueness of Haar measure, Mathlib's `isAddLeftInvariant_eq_smul`).
-* **`arcComponentVol_packetCoord`**: if the projection of a region `T` of the one-label packet to the
+* **`arcComponentVol_packetCoord`**: if the projection of a region `T` of the one-label packet to
+  the
   summand `c` is `packetCoord e '' S` with `0 < μ_L(S) < ∞`, then
   `arcComponentVol c T = logVol_L(S) / 2 − log π`.
 * **`arcComponentVol_Karc`**: the same at `v ∈ V^arc` for `L = K_v` (`Karc D w`), which is complex
@@ -50,14 +53,17 @@ treated here).
   `μ^log_pkt(T) = (1/[F_mod : ℚ]) · Σ_{v ∈ V^arc} (weight_v / [K_v : ℝ]) · logVol_v(S_v) − log π`,
   with exactly the scalars of `deg_eq_logVol_all` (`HaarArc.lean`), divided by `[F_mod : ℚ]`.
 * **`arcPacketVol_unitBalls`**: the packet-normalised log-volume of the holomorphic integral
-  structure `⊕_v O_{K_v}` (read in the packet) is `−log π`; such a region exists (`exists_arcRegion`).
+  structure `⊕_v O_{K_v}` (read in the packet) is `−log π`; such a region exists
+  (`exists_arcRegion`).
   This is the discrepancy of Remark 3.9.1 (ii) for one label.
 
 ## What this depends on, and what is not done
 
 * `packetCoord` reads `K_v` in the packet through `e` and the coordinate `z / π`. That this is the
-  paper's identification `I(†F_v) ⥲ I_v` rests on WP-A2's model of the log-shell as the closed disc of
-  radius `π` (`ArcLogShell.equivClosedBall`); `e` is unique up to complex conjugation, which preserves
+  paper's identification `I(†F_v) ⥲ I_v` rests on WP-A2's model of the log-shell as the closed disc
+  of
+  radius `π` (`ArcLogShell.equivClosedBall`); `e` is unique up to complex conjugation, which
+  preserves
   all volumes (`arcPacketVol_act`).
 * Only one-label packets. For two or more labels, the holomorphic integral structure of
   `⊗_t K_{c t} ≅ ⊕ ℂ` and the factor `2` of Remark 3.9.1 (ii)(a) are not computed (IUT IV, §1).
@@ -84,7 +90,8 @@ variable {L : Type*} [NormedField L] [ProperSpace L] [MeasurableSpace L] [BorelS
   [MeasurableSpace E] [BorelSpace E]
 
 /-- **Ratios of measures of images under an additive homeomorphism `φ : L ≃+ E`**: for any Haar
-measure `ν` of `E`, `ν(φ A) / ν(φ B) = μ_L(A) / μ_L(B)` (`μ_L = addHaar`). Uniqueness of Haar measure
+measure `ν` of `E`, `ν(φ A) / ν(φ B) = μ_L(A) / μ_L(B)` (`μ_L = addHaar`). Uniqueness of Haar
+measure
 up to a positive scalar. -/
 theorem toReal_div_image_eq (ν : Measure E) [ν.IsAddHaarMeasure] (φ : L ≃+ E)
     (hφ : Continuous φ) (hφ' : Continuous φ.symm) (A B : Set L) :
