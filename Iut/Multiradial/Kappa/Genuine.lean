@@ -20,8 +20,11 @@ closure `D.Fbar` chosen in `D`), and `L = (F_mod)_v` for a finite place `v` of `
 * `Emod D = WeierstrassCurve.ofJ j` over `F_mod`, `j = j(E_F)` (Mathlib's `ofJ`, the same model as
   `Reconstruction/Cusp/HemiGenuineField.lean`'s `curveMod`). It depends on `D` only through
   `j(E_F) ∈ F_mod`. Paper: "`C_F` admits a unique [up to unique isomorphism] model `C_{F_mod}`
-  over `F_mod`" (IUT I, Rem. 3.1.7 (i)). `C = (E ∖ O)/±1` does not depend on the quadratic twist,
-  so any `E'/F_mod` with `j(E') = j` gives `C_{F_mod}`; `ofJ j` is one such model. Its
+  over `F_mod`" (IUT I, Rem. 3.1.7 (i)). `C = (E ∖ O)/±1` does not depend on the quadratic twist.
+  Since `j(E_F) ∉ {0, 1728}` (`E_F` has multiplicative reduction at `V^bad_mod ≠ ∅`, see
+  `IsInitialThetaGlobalData.bad_nonempty`, so `j` is non-integral), every `E'/F_mod` with
+  `j(E') = j` is a quadratic twist of `E_mod`, hence any such `E'` gives `C_{F_mod}`; `ofJ j` is
+  one such model. Its
   `x`-coordinate identifies `|C_L|` with `𝔸¹_x`, and that identification is a **choice of
   coordinate** (any Weierstrass model changes `x` by `x ↦ u²x + r`). The κ-coric sets do not
   depend on this choice up to the induced change of coordinate: `Kappa/Coordinate.lean`,

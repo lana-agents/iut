@@ -374,7 +374,7 @@ theorem isOfFinOrder_of_C {c : k} (h : IsKappaCoric g (RatFunc.C c)) {e : k} (he
     IsOfFinOrder c := by
   simpa [value_C] using h.root_of_unity e he
 
-/-- **IUT I, Rem. 3.1.7 (i): "if `c ∈ ar{L}` and `f` are such that both `f` and `c · f` are
+/-- **IUT I, Rem. 3.1.7 (i): "if `c ∈ \bar{L}` and `f` are such that both `f` and `c · f` are
 κ-coric, then `c` is a root of unity"** (given a strictly critical point `e`, i.e. a root of `g`;
 for the genuine `g` of degree 3 over an algebraically closed field it exists). Proved. -/
 theorem isOfFinOrder_of_mul {f : RatFunc k} {c : k} (hf : IsKappaCoric g f)
@@ -404,7 +404,7 @@ lemma ord_neg_iff_pow {f : RatFunc k} (hf : f ≠ 0) {n : ℕ} (hn : 0 < n) (P :
     omega
   · intro h; exact mul_neg_of_pos_of_neg (by exact_mod_cast hn) h
 
-/-- A κ-coric function outside `ar{L}` has a pole. -/
+/-- A κ-coric function outside `\bar{L}` has a pole. -/
 lemma exists_pole {f : RatFunc k} (hf : IsKappaCoric g f) (hc : f ∉ Set.range RatFunc.C) :
     ∃ P, ord P f < 0 :=
   ((hf.poles hc).1).exists
@@ -415,7 +415,7 @@ lemma ord_eq_zero_of_mem_range {f : RatFunc k} (hf : f ≠ 0) (hc : f ∈ Set.ra
   obtain ⟨c, rfl⟩ := hc
   exact ord_C P (by rintro rfl; simp at hf)
 
-/-- **IUT I, Rem. 3.1.7 (i): "whenever `f ∉ ar{L}`, it is never the case that both `f` and
+/-- **IUT I, Rem. 3.1.7 (i): "whenever `f ∉ \bar{L}`, it is never the case that both `f` and
 `f⁻¹` are κ-coric"**: two distinct zeroes of `f` would be two poles of `f⁻¹`. Proved. -/
 theorem not_inv {f : RatFunc k} (hf : IsKappaCoric g f) (hc : f ∉ Set.range RatFunc.C) :
     ¬ IsKappaCoric g f⁻¹ := by
@@ -497,7 +497,7 @@ theorem mem_range_C_of_ordAt_eq_zero [IsAlgClosed k] {f : RatFunc k} (hf : f ≠
   rw [hd1, map_one, div_one, hn, RatFunc.algebraMap_C] at e
   exact e.symm
 
-/-- **IUT I, Rem. 3.1.7 (ii), the step behind "an element `f ∈ ar{L} · L_C` is κ-coric if and
+/-- **IUT I, Rem. 3.1.7 (ii), the step behind "an element `f ∈ \bar{L} · L_C` is κ-coric if and
 only if it is ∞κ-coric"**: if a positive power of `f ∈ k(x)` is κ-coric, so is `f`. Proved
 (`k` algebraically closed). -/
 theorem isKappaCoric_of_pow [IsAlgClosed k] {f : RatFunc k} {n : ℕ} (hn : 0 < n) (hf0 : f ≠ 0)
