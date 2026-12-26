@@ -3,8 +3,11 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.Kummer.PacketLogLink
+import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.ThetaLink
+import Iut.Multiradial.ModFrob.LgpVol
 
 /-!
 # IUT III, Theorem 3.11 as currently formalised, under the Phase I hypotheses (MR30 WP-30)
@@ -32,9 +35,11 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
   horizontal arrows, whose archimedean portion is full **by construction**.
 * (ii): only pieces are stated. The splitting monoids of (b) and the Frobenioids of (c) are not
-  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv) for packets and the non-compatibility
-  of `M_mod` are not stated. The Frobenius-like sides are the model's (the same for every vertex,
-  **by construction**).
+  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv)(b) is stated for one-label packets
+  (WP-P39, `thm311_ii_a_packetLogLink`) and for product regions of packets with any number of labels
+  (WP-P39b, `thm311_ii_a_packetLogLinkMulti`); both hold for every strip alike; the
+  non-compatibility of `M_mod` is not stated. The Frobenius-like sides are the model's (the same
+  for every vertex, **by construction**).
 * (iii): only (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips, the non-fullness of
   Thm. 1.5 (iii), and the `F_mod`-insulation used in (d). (b), (c) and the rest of (d) need
   Theorem 2.2 for the genuine theta monoids, which is not done. Nothing at `V^arc`.
@@ -199,6 +204,31 @@ Conjuncts (with how each holds):
   `kumPacket` is the identity on each factor `K_v` **by construction**.
 * (a) log-volumes, Prop. 3.9 (ii) for the Kummer isomorphism of packets (`thm311_ii_a_vol`;
   proved, from WP-A3's `packetVol_eq`).
+* (a) log-volumes as `m` varies, Prop. 3.9 (iv)(b), **one-label packets only** (capsule `j` with
+  `(j : ℕ) = 0`; WP-P39, `Kummer.thm311_ii_a_packetLogLink`; proved): the log-link of the strip
+  with label `t` of `ht D (n, m)` maps a Borel set `A` of deep units of `K_v` to `ι(log A)`, and the
+  packet log-volumes of the Kummer images of regions with summand projections `E(log A)` and `E(A)`
+  agree. From WP-L's Prop. 1.2 (iii) (`logLink_prop12_iii_borel`) and the comparison
+  `componentVol = logVol_v / [K_v : ℚ_p]` (`LogShell/PacketHaar.lean`). It holds for every
+  `F`-prime-strip alike, so it does not distinguish the vertices of the column.
+* (a) log-volumes as `m` varies, Prop. 3.9 (iv)(b), **packets of every capsule `j`** (any number of
+  labels), in the form of IUT III Rem. 3.9.4 (v) (WP-P39b, `Kummer.thm311_ii_a_packetLogLinkMulti`;
+  proved): for every `ℚ_p`-linear isomorphism `Φ : K_v^σ ≅ ⊗_t K_{c t}` (`v = c α` for a label
+  `α`; e.g. coordinates over `K_v` acting through the factor `α`, `Kummer.exists_kvCoords`) and
+  Borel sets `A_i` of deep units of `K_v`, the log-link of the strip with label `t` of
+  `ht D (n, m)` maps `A_i` to `ι(log A_i)`, and the packet log-volumes of the Kummer images of
+  regions with summand projections `Φ(∏ log A_i)` and `Φ(∏ A_i)` agree. From WP-L's Prop. 1.2 (iii)
+  in each coordinate and the product form `μ_T(Φ(∏ A_i)) = κ_Φ ∏ μ_v(A_i)` of the packet's Haar
+  measure (`LogShell/PacketProduct.lean`). Only product regions are covered (not `R^ss`); it holds
+  for every `F`-prime-strip alike, so it does not distinguish the vertices of the column.
+* (a) log-volumes, Prop. 3.9 (iv)(a), only on the **ambient realified product**
+  `∏_j F^{⊛ℝ}_mod,j` of Prop. 3.7 (v) (WP-P39b, `ModFrob/LgpVol.lean`; `C^⊩_LGP`, `C^⊩_lgp`
+  themselves are not constructed): the procession-normalised log-volume `lgpVol` (a
+  **definition**: average over `j` of the global degrees) is invariant under isomorphisms (proved,
+  from the product formula), and on objects built from local fractional ideals it is the average
+  of `Σ_{V^non} weight_v · logVol_v + Σ_{V^arc} weight_v · log r_v` (proved; content:
+  Prop. 3.9 (iii), `deg_eq_logVol_weight`). The datum (c) does not depend on the input or the
+  vertex (**by construction**), so the log-link plays no role and nothing distinguishes vertices.
 * (b) only the unit portions: `G_v`-equivariance of `kumSplit` (`thm311_ii_b_equivariant`;
   proved; `kumSplit` does not depend on the vertex, **by construction**), and the log-links kill
   exactly the torsion units (`thm311_ii_b_log`; proved). The splitting monoids `Ψ^⊥` are not
@@ -226,6 +256,48 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
         packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
           componentVol (.finite p) (fun t => placeOf (c t).1)
             (LinAutFamily.packetProj ℚ_[p] c '' S)) ∧
+      (∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (hj : (j : ℕ) = 0) (p : Nat.Primes)
+        (c : Fin (j + 1) → Vp D p) [MeasurableSpace (Kv D (c 0).1)] [BorelSpace (Kv D (c 0).1)]
+        (A : Set (Kv D (c 0).1)), MeasurableSet A →
+        A ⊆ Metric.closedBall 1 ‖2 * ((pv D (c 0).1 : ℕ) : Kv D (c 0).1)‖ →
+        ∀ S S' : Set (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)),
+        LinAutFamily.packetProj ℚ_[p] c '' S = Kummer.capsuleEquiv hj c '' (padicLog '' A) →
+        LinAutFamily.packetProj ℚ_[p] c '' S' = Kummer.capsuleEquiv hj c '' A →
+        (∀ x ∈ A, ∃ hx : ‖x - 1‖ < 1,
+            LogLink.logRingEquiv (pv D (c 0).1)
+                (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) (c 0).1
+                  (LogLink.unitOfKv (c 0).1 (principalToUnitGroup hball_auto hx))) =
+              LogLink.iotaV (c 0).1 (padicLog x)) ∧
+          packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
+            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
+      (∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+        (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) (σ : Type) [Finite σ]
+        [MeasurableSpace (Kv D (c α).1)] [BorelSpace (Kv D (c α).1)]
+        (Φ : letI : Algebra ℚ_[p] (Kv D (c α).1) := padicAlgebra (p := p) (c α).2
+          (σ → Kv D (c α).1) ≃ₗ[ℚ_[p]] Tensor D.Kt (.finite p) (fun t => placeOf (c t).1))
+        (A : σ → Set (Kv D (c α).1)), (∀ i, MeasurableSet (A i)) →
+        (∀ i, A i ⊆ Metric.closedBall 1 ‖2 * ((pv D (c α).1 : ℕ) : Kv D (c α).1)‖) →
+        ∀ S S' : Set (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)),
+        LinAutFamily.packetProj ℚ_[p] c '' S = Φ '' Set.univ.pi (fun i => padicLog '' A i) →
+        LinAutFamily.packetProj ℚ_[p] c '' S' = Φ '' Set.univ.pi A →
+        (∀ i, ∀ x ∈ A i, ∃ hx : ‖x - 1‖ < 1,
+            LogLink.logRingEquiv (pv D (c α).1)
+                (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) (c α).1
+                  (LogLink.unitOfKv (c α).1 (principalToUnitGroup hball_auto hx))) =
+              LogLink.iotaV (c α).1 (padicLog x)) ∧
+          packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
+            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
+      (∀ (P : Input D) (X Y : ModFrob.LgpAmb D P), (X ≅ Y) →
+        ModFrob.lgpVol X = ModFrob.lgpVol Y) ∧
+      (∀ (P : Input D) [∀ w : FinitePlace (Fmod D), MeasurableSpace (Kfin D w)]
+        [∀ w : FinitePlace (Fmod D), BorelSpace (Kfin D w)]
+        (J : Fin (lstar D) → ModFrob.IdFrob (ModFrob.MD D P)),
+        ModFrob.lgpVol (ModFrob.ofIdeals J) =
+          (∑ j, ((((J j).logRad.support.preimage Sum.inl Sum.inl_injective.injOn).sum
+              fun w => ModFrob.weight D (.inl w) * ModFrob.logVol (Kfin D w) ((J j).J (.inl w))) +
+            ∑ w : InfinitePlace (Fmod D), ModFrob.weight D (.inr w) *
+              Real.log ((J j).rad (.inr w)))) /
+            lstar D) ∧
       (∀ (m : ℤ) (v : Vnon D) (σ : Gv D v) (x : Kummer.FrobSSMu v),
         kumSplit D (n, m) v (σ • x.1, x.2) =
           (oxMuMap (conjCont σ) (kumSplit D (n, m) v x).1, (kumSplit D (n, m) v x).2)) ∧
@@ -263,8 +335,12 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
 * (d), insulation of `F_mod` from the unit portions (IUT III Rem. 2.3.2; `fmod_unit_insulated`;
   proved from Prop. 3.10 (ii)), for every `†D^⊚` and every homomorphism `F_mod^× → O^×`.
 
-Not formalised: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta monoids, the
-`∞κ`-coric structures), and `V^arc`. -/
+(iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
+conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
+`thm311`; see `Kummer.thm311_iii_partial`.
+
+Not formalised in `Thm311iii`: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta
+monoids, the `∞κ`-coric structures), and `V^arc`. -/
 def Thm311iii : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
@@ -296,6 +372,12 @@ single `thm311_ii`). -/
 theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
   ⟨thm311_ii_a_upperSemi n, fun m t v => thm311_ii_a_kummer n m t v,
     fun m j p => thm311_ii_a_packet D n m j p, fun j p c S => thm311_ii_a_vol D n j p c S,
+    fun m t _ hj _ c _ _ _ hA hAS S S' hS hS' =>
+      Kummer.thm311_ii_a_packetLogLink D n m t hj c hA hAS S S' hS hS',
+    fun m t _ _ c α _ _ _ _ Φ _ hA hAS S S' hS hS' =>
+      Kummer.thm311_ii_a_packetLogLinkMulti D n m t c α Φ hA hAS S S' hS hS',
+    fun _ _ _ e => ModFrob.lgpVol_eq_of_iso e,
+    fun P _ _ J => ModFrob.lgpVol_ofIdeals P J,
     fun m v σ x => thm311_ii_b_equivariant (n, m) v σ x,
     fun m t v u => thm311_ii_b_log D (n, m) t v u,
     fun m => thm311_ii_c_MOD h.hEl h.belyiCuspSpec h.hDGC h.hj (n, m) (coricProc D n),
