@@ -1590,7 +1590,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       - (iii)(d): beyond `fmod_unit_insulated`, the `∞κ`-coric structures and IUT II Cor 4.7 (iii).
       - `V^arc`.
   - *Status WP-iii3 (PR #97, branch `wp-iii3`, 2026-12-26): follow-up of WP-iii2, done in part.*
-    Stacked on #90: the branch merges `origin/wp-iii2` (not yet in main). New files
+    Started stacked on #90 (merged `origin/wp-iii2`); #90 has since been merged into main, and the
+    branch merges `origin/main` (#90, #94, #95, #96, #98). New files
     `EtaleTheta/Env/LimN.lean` (generic), `Multiradial/MonoTheta/KummerLim.lean` (generic),
     `Multiradial/MonoTheta/AugPiToG.lean`, `Multiradial/Kummer/ThetaLink3.lean`. No new named
     hypothesis. Every `lim_N` object at `V^bad` takes the flagged `ThetaYddCompatV` as an explicit
@@ -1613,7 +1614,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         classes, as isomorphisms from the model-level induced environment. Content:
         `modelEnv_eq_of_cohomologous` and `transV_thetaClassV`.
       - `gkvEquiv_augV` / `galK_augV`: `gkvEquiv ∘ augV = piToG` on `Π_v`, with no hypothesis. Hence
-        `natEnv_G_piToG`: WP-iii2's `natEnv` is induced by the identity of `Π_v`.
+        `natEnv_G_piToG`: WP-iii2's `natEnv` is induced by the identity of `Π_v`. (Lean: the first
+        version of `MonoTheta/AugPiToG.lean` needed more than 11 GB of memory and killed the CI
+        runner; the proof now goes through definitional lemmas for abstract groups, < 1 GB.)
     - **By definition / formal.**
       - `∞Ψ⊥ ⊇ ∞Ψ^μ` holds by the definition of `⊥`.
       - The composite `∞Ψ^μ → ∞Ψ^× ↠ ∞Ψ^{×μ}` is trivial by the definition of `×μ`.
