@@ -31,15 +31,18 @@
 # pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
 # the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
-# WP-B2c (2026-12-25, PR #88; EtaleTheta/{TempPointSection,IotaGalois,ThetaClassPullEval}.lean,
-# MonoTheta/EvalSectionV.lean): no new named debt. Pass-through only: PivCountable 70 -> 71, PivGalSurj
-# 27 -> 28 (nonempty_fibreIso_V: the change of base point to Vv for the evaluation sections, tfg's
-# exists_tempFibre_iso); ThetaYddCompat 11 -> 15 (thetaClassPull_evalPoint takes it for an arbitrary P;
-# thetaYddCompat_piYddPre PROVES it for P = iota^{-1}(Pi^tp_Ydd); thetaYddCompat_iff_le shows it IS the
-# inclusion P <= iota^{-1}(Pi^tp_Ydd); thetaClassPull_eq_res); ThetaYddCompatV 14 -> 16
-# (thetaClassV_eq_res, thetaClassV_evalPoint). The Gaussian values at the evaluation points
-# (thetaClassAtV_evalPoint, on iota^{-1}(Pi^tp_Ydd) at base points over the evaluation point) use no
-# named hypothesis.
+# WP-B2c (2026-12-25/26, PR #88; EtaleTheta/{TempPointSection,IotaGalois,ThetaClassPullEval}.lean,
+# MonoTheta/EvalSectionV.lean): no new named debt. Pass-through only, recounted on the committed tree with
+# shell_lint.sh --debts (all new lines are in MonoTheta/EvalSectionV.lean):
+# PivCountable 70 -> 75, PivGalSurj 27 -> 32 (nonempty_fibreIso_V and exists_evalSecV take both: the change
+# of base point to Vv for the evaluation section evalSecV, tfg's exists_tempFibre_iso; 2 statement lines,
+# 3 docstring lines each); ThetaYddCompat 11 -> 15 (ThetaClassPullEval.lean: thetaClassPull_evalPoint takes
+# it for an arbitrary P; thetaYddCompat_piYddPre PROVES it for P = iota^{-1}(Pi^tp_Ydd);
+# thetaYddCompat_iff_le shows it IS the inclusion P <= iota^{-1}(Pi^tp_Ydd); thetaClassPull_eq_res);
+# ThetaYddCompatV 14 -> 23 (thetaYddCompatV_iff_le, by definition; thetaClassV_eq_res and
+# thetaClassV_evalPoint take it explicitly, because thetaClassV needs it to exist; 3 statement lines,
+# 6 docstring lines). The Gaussian values at the evaluation points (thetaClassAtV_evalPoint, on
+# iota^{-1}(Pi^tp_Ydd) at base points over the evaluation point) and evalSecAt use no named hypothesis.
 hDGC	455	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	149	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
@@ -67,7 +70,7 @@ DeltaCharacteristic	53	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-H2f (PR #76): PivCountable 64 -> 67, pass-through of Cor 5.3 (ii) (FStripNon.isoClassToD_bijective) in
 # HT.exists_psiNF_of_toD, HT.psiNF_toD_bijOn (Theater/NFBridgePsi.lean) and its docstring.
-PivCountable	71	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	75	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -127,7 +130,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	13	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	28	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	32	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -329,7 +332,7 @@ AbsTopIIICor110h	30	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # main with P-PiYFIOpen #64, recounted with shell_lint.sh --debts): EtThCor219 19 -> 21, EtThCor219Cyc 10 -> 11,
 # TempSlimPiX 36 -> 39 (etThCor219Cyc_thetaClassV takes the published TempSlimPiX; its statement and docstrings).
 ThetaYddCompat	15	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
-ThetaYddCompatV	16	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
+ThetaYddCompatV	23	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
 EtThCor219	21	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)), and Cor. 2.19(iii) constant multiple rigidity in the class-level form ThetaAutLift, which also contains [EtTh] Cor. 2.18(i) (Pi_Y, Pi_Ydd characteristic) and DeltaCharacteristic (per class x, intended only for the theta class mod N; Cor. 2.18(i) is a projection of the ThetaAutLift conjunct (etThCor218i_of_etThCor219, true by construction), Cor. 2.18(iv) is proved from it + TempSlim Pi^tp_Y-underline (from TempSlimPiX, etThCor218_of_etThCor219_of_tempSlimPiX); Cor. 2.19(ii) not included; the class-level conjunct is to be derived from #14 EtThThm16 (not done yet), not counted twice)
 EtThCor219Cyc	11	WP-B0b/Phase II	the cyclotomic conjunct of EtThCor219 (helper definition; per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class; reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta) is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N)
 # WP-H2a (MR30 Phase I, 2026-12-22): HodgeTheater/TempSlotModel.lean (tempered data only at v in V^bad, so the
