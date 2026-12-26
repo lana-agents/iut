@@ -24,7 +24,8 @@ and its theta monoid `thetaMonoidV hv N x` (`MonoTheta/ThetaMonoid.lean`, WP-B1)
   `s j : G_{K_v} → Π_Ÿ̲` of `augV` (hypothesis `hs`). They stand for the decomposition groups
   `D_{t,μ−}` of IUT II Cor. 2.8 (i), (ii). WP-B2c (`MonoTheta/EvalSectionV.lean`) constructs
   continuous sections `evalSecV` of `augTemp` (`augV` read through `pivEquivTemp`) from
-  `K_v`-rational points of `X̲_v`, but they are **not** shown to take values in `Π_Ÿ̲`, nor to come from the evaluation points, so they cannot be inserted here;
+  `K_v`-rational points of `X̲_v`, but they are **not** shown to take values in
+  `Π_Ÿ̲`, nor to come from the evaluation points, so they cannot be inserted here;
   the sections remain inputs (see the docstring of `EvalSectionV.lean`).
 * The unit Kummer cocycles `unitKummerV D v N` of `O^×_{K_v}` and the Kummer cocycles
   `constKummerV D v N` of `O^▷_{K_v}` (WP-B1; they depend on `D`, `v` only through
