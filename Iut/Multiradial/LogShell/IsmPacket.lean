@@ -511,14 +511,20 @@ theorem ismAuts_map_mid :
     IsmAgree (readIsm ((isoAtClass f j p s v).out.symm.trans
       (e ((Procession.Hom.perm f j).symm s) v)) (ind2Copy (Ind2At.map f β) j s v.1)) _) y
 
+theorem ismAuts_map_right :
+    factorIsm v (readIsm (e ((Procession.Hom.perm f j).symm s) v)
+      (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y =
+    ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
+  (ismAuts_apply e β ((Procession.Hom.perm f j).symm s) v y).symm
+
 /-- **The factor automorphisms of the transported element, read through the transported
 identifications, are the relabelled ones** (`Ind2At.map` is conjugation, `readIsm_ismOnMap`). -/
 theorem ismAuts_map :
     ismAuts (fun s v => (isoAtClass f j p s v).out.symm.trans
         (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
       ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
-  ((ismAuts_map_left f β e s v y).trans (ismAuts_map_mid f β e s v y)).trans
-    (ismAuts_apply e β _ v y).symm
+  Eq.trans (Eq.trans (ismAuts_map_left f β e s v y) (ismAuts_map_mid f β e s v y))
+    (ismAuts_map_right β e s v y)
 
 end Map
 
