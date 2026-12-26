@@ -296,7 +296,9 @@ Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # WP-30 merge of main after #91 (WP-ARC, 2026-12-26): Phase1StripHyp 13 + 1 (main's restrict0Full_etalePicture)
 # = 14; LatticeUniformization 18 -> 19 (Thm311.lean, docstring of Thm311i: it is NOT used by thm311). The third
 # conjunct of Thm311i (V^arc, restrict0Full_etalePicture) uses Phase1StripHyp only; Phase1Hyp is unchanged.
-Phase1Hyp	23	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+# WP-B2c merge of main after #95/#96 (2026-12-26): Phase1Hyp 23 -> 22, recounted on main's tree (WP-NV, #96,
+# rewrote a line of Thm311.lean; main still records 23); no change from WP-B2c.
+Phase1Hyp	22	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
