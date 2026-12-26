@@ -644,6 +644,7 @@ import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.NFBridgePsi
+import Iut.Multiradial.Theater.NFBridgePsiArc
 import Iut.Multiradial.Theater.NFBridgePsiIso
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.PlusAut
