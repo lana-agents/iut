@@ -508,6 +508,7 @@ import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.Kummer.ThetaLink3
+import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
