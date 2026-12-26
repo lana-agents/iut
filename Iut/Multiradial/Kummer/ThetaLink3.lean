@@ -132,6 +132,7 @@ namespace Iut.Multiradial.Kummer
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN Iut.Multiradial.PrimeStrip
   Iut.Multiradial.MonoTheta NumberField KummerTheory
+open TemperedFundamentalGroups (canonicalValuationSubring)
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)} (hv : v ∈ D.VBad)
 
@@ -189,7 +190,7 @@ monoid. From WP-iii2's `transV_thetaClassV` (compatibility in `N`) via
 `cohomologous_pullEtaT_of_transV_eq`, and `thetaCocV_mem`. Under `ThetaYddCompatV hv`. -/
 theorem infTheta_mem (h : ThetaYddCompatV hv) : infTheta hv h ∈ infPsiEnv hv h :=
   mem_infPsi_of_cohomologous (trV D v) trV_psiV _ _ (fun N => thetaCocV_mem hv h (N : ℕ))
-    (fun m n hmn => cohomologous_pullEtaT_of_transV_eq hv hmn _ _
+    (fun _ _ hmn => cohomologous_pullEtaT_of_transV_eq hv hmn _ _
       (transV_thetaClassV hv h hmn))
 
 /-- **`∞Ψ^μ_env`**: the torsion subgroup of `∞Ψ_env`. -/
@@ -241,7 +242,7 @@ def kumV : (Kv D v)ˣ →* ∀ N, ClsV hv N :=
 `thetaMonoidTheta`). -/
 lemma resAug_mem_thetaMonoidTheta (h : ThetaYddCompatV hv) (N : ℕ+)
     (κ : GKV D v → Mu (N : ℕ) (OmV D v))
-    (hκ : κ ∈ unitKummerGens (Kv D v) (OmV D v) (N : ℕ) (TemperedFundamentalGroups.canonicalValuationSubring (Kv D v))) :
+    (hκ : κ ∈ unitKummerGens (Kv D v) (OmV D v) (N : ℕ) (canonicalValuationSubring (Kv D v))) :
     resAug (augV hv) (piYddV hv) κ ∈ thetaMonoidTheta hv (N : ℕ) h :=
   Submonoid.subset_closure (Or.inl (Or.inl ⟨κ, Subgroup.subset_closure hκ, rfl⟩))
 
@@ -250,17 +251,17 @@ set_option maxHeartbeats 1000000 in
 /-- **The Kummer classes of the units of `K_v` are units of `∞Ψ_env`** (`v ∈ V^bad`; **proved**,
 `kumHom_mem_unitsOf`; under the flagged `ThetaYddCompatV hv`, needed for `∞Ψ_env` to exist). -/
 theorem kumV_mem_infPsiUnits (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ}
-    (ha : (a : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v) ∧
-      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v)) :
+    (ha : (a : Kv D v) ∈ canonicalValuationSubring (Kv D v) ∧
+      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ canonicalValuationSubring (Kv D v)) :
     kumV hv a ∈ infPsiUnits hv h :=
   kumHom_mem_unitsOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
-    (TemperedFundamentalGroups.canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
+    (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
     (resAug_mem_thetaMonoidTheta hv h) ha
 
 /-- A root of unity of `K_v` has norm `1`, hence lies in `O^×_{K_v}`. -/
 lemma mem_units_of_pow_eq_one {a : (Kv D v)ˣ} {M : ℕ} (hM : 0 < M) (haM : a ^ M = 1) :
-    (a : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v) ∧
-      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ TemperedFundamentalGroups.canonicalValuationSubring (Kv D v) := by
+    (a : Kv D v) ∈ canonicalValuationSubring (Kv D v) ∧
+      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ canonicalValuationSubring (Kv D v) := by
   have h1 : ‖(a : Kv D v)‖ = 1 := by
     have e : ‖(a : Kv D v)‖ ^ M = 1 := by
       rw [← norm_pow, ← Units.val_pow_eq_pow_val, haM, Units.val_one, norm_one]
@@ -278,7 +279,7 @@ proved. -/
 theorem kumV_mem_infPsiTors (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ} {M : ℕ} (hM : 0 < M)
     (haM : a ^ M = 1) : kumV hv a ∈ infPsiTors hv h :=
   kumHom_mem_torsionOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
-    (TemperedFundamentalGroups.canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
+    (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
     (resAug_mem_thetaMonoidTheta hv h) (mem_units_of_pow_eq_one hM haM) hM haM
 
 /-! ### (cv): the projective system of mono-theta environments -/
@@ -296,6 +297,25 @@ def envDTempRed {m n : ℕ+} (hmn : (m : ℕ) ∣ n) (x : ContH1 (piYddTemp hv) 
     (isCocycle_comp (Mu.transition hmn) (fun g z => transition_psiMu hmn g z)
       (isCocycle_repV hv (n : ℕ) x))
 
+/-- Rewriting the class in the target of a `Cohomologous` statement (abstract). -/
+lemma cohomologous_repCocycle_of_eq {P M : Type*} [Group P] [TopologicalSpace P] [CommGroup M]
+    [TopologicalSpace M] [IsTopologicalGroup M] [MulDistribMulAction P M] {a : P →* MulAut M}
+    {f : P → M}
+    {x y : ContH1 P M} (e : x = y) (hc : Cohomologous a f (repCocycle x)) :
+    Cohomologous a f (repCocycle y) :=
+  e ▸ hc
+
+set_option maxHeartbeats 1000000 in
+-- as for `thetaClassV`
+/-- The reduction of the theta cocycle at level `n` is cohomologous to the theta cocycle at level
+`m` (`cohomologous_transV` and `transV_thetaClassV`). Under `ThetaYddCompatV hv`. -/
+lemma cohomologous_transV_thetaClassV (h : ThetaYddCompatV hv) {m n : ℕ+} (hmn : (m : ℕ) ∣ n) :
+    Cohomologous (actDD (augTemp D v) (psiMu (m : ℕ)) (piYddTemp hv))
+      (fun g => Mu.transition hmn (repCocycle (thetaClassV hv (n : ℕ) h) g))
+      (repCocycle (thetaClassV hv (m : ℕ) h)) :=
+  cohomologous_repCocycle_of_eq (transV_thetaClassV hv h hmn)
+    (cohomologous_transV hv hmn (thetaClassV hv (n : ℕ) h))
+
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
 /-- **(cv): the transition morphisms of the projective system of mono-theta environments**
@@ -311,8 +331,11 @@ def envTrans (h : ThetaYddCompatV hv) {m n : ℕ+} (hmn : (m : ℕ) ∣ n) :
     MonoThetaEnv.Iso (envDTempRed hv hmn (thetaClassV hv (n : ℕ) h))
       (envDTemp hv (m : ℕ) (thetaClassV hv (m : ℕ) h)) :=
   modelEnvIso (augTemp D v) (psiMu (m : ℕ)) (piYddTemp_le hv) (contCocycles (psiMu (m : ℕ)))
-    (isOpen_ker_actTemp (m : ℕ)) (isCocycle_of_mem_contCocycles _) _ (isCocycle_repV hv (m : ℕ) _)
-    (transV_thetaClassV hv h hmn ▸ cohomologous_transV hv hmn (thetaClassV hv (n : ℕ) h))
+    (isOpen_ker_actTemp (m : ℕ)) (isCocycle_of_mem_contCocycles _)
+    (isCocycle_comp (Mu.transition hmn) (fun g z => transition_psiMu hmn g z)
+      (isCocycle_repV hv (n : ℕ) (thetaClassV hv (n : ℕ) h)))
+    (isCocycle_repV hv (m : ℕ) (thetaClassV hv (m : ℕ) h))
+    (cohomologous_transV_thetaClassV hv h hmn)
 
 /-! ### `natEnv` is induced by the identity of `Π_v` -/
 
