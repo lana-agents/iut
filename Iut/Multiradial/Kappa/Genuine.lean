@@ -67,7 +67,8 @@ closure `D.Fbar` chosen in `D`), and `L = (F_mod)_v` for a finite place `v` of `
   done on the field side in WP-KAPPA2 (`Kappa/KappaSol.lean`, `Kappa/KSolAut.lean`,
   `Kappa/KappaSolGenuine.lean`); center-freeness and linear disjointness not done.
 * "every element of `L` appears as a value of some κ-coric rational function" (Rem. 3.1.7 (ii)):
-  done for `L = F_mod` in WP-KAPPA2 (`Kappa/Values.lean`); `L = (F_mod)_v` (Hensel) not done.
+  done for `L = F_mod` and `L = (F_mod)_v` in WP-KAPPA2 (`Kappa/Values.lean`,
+  `Kappa/ValuesLocal.lean`).
 * The `F^⋇_l`-symmetry / labelled copies (IUT II Cor. 4.7, 4.8) and the localization
   poly-morphisms of IUT III Thm 3.11 (iii)(d) (WP-KAPPA2: field-side Kummer compatibility of the
   localization, `Kappa/KummerLoc*.lean`; `pairIso`; the labelled copies themselves not done).

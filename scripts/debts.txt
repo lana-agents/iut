@@ -12,8 +12,8 @@
 # genuine Θ-data (IUT I Rem 3.1.7 (i), (ii)), the radial/coric decoupling (IUT III Rem 2.3.2) and the
 # cyclotomic rigidity for κ-coric Kummer classes (IUT I Ex 5.1 (v), IUT III Rem 2.3.3) are PROVED with no
 # named hypothesis; no line added, no count changed (no debt identifier occurs in the new files).
-# WP-KAPPA2 (2026-12-26, PR #100, Multiradial/Kappa/{Values,KappaSol,KSolAut,KappaSolGenuine,KummerLoc,
-# KummerLocGenuine}.lean): IUT I Rem 3.1.7 (ii) (values, L = F_mod), (iii), (iv) (κ-sol, exact sequence, Aut/Out^{κ-sol})
+# WP-KAPPA2 (2026-12-26, PR #100, Multiradial/Kappa/{Values,ValuesLocal,KappaSol,KSolAut,KappaSolGenuine,
+# KummerLoc,KummerLocGenuine}.lean): IUT I Rem 3.1.7 (ii) (values, L = F_mod and (F_mod)_v), (iii), (iv) (κ-sol, exact sequence, Aut/Out^{κ-sol})
 # and the field-side Kummer compatibility of the localization are PROVED with no named hypothesis; no line added, no
 # count changed. The center-freeness of Gal(LbarC/L_C(κ-sol)) is an explicit hypothesis of cartesian_mod only (no
 # consumer, so not a debt). [AbsTopIII] Thm 1.9 for M^⊛_∞κ(†D^⊚) is NOT added: nothing consumes it (as for WP-C4).

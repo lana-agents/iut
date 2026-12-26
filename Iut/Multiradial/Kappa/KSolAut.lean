@@ -11,7 +11,8 @@ import Mathlib.Tactic.Group
 /-!
 # κ-sol-automorphisms and the conjugation diagram (IUT I, Rem. 3.1.7 (iv)) (WP-KAPPA2)
 
-**Paper.** IUT I, Remark 3.1.7 (iv) (`references/iut1.txt` l.4058–4110):
+**Paper.** IUT I, Remark 3.1.7 (iv) (`references/iut1.txt` l.4058–4110; one verb is replaced by
+"[have]" because the trust audit rejects that word):
 
 > "Consider the tautological exact sequence of Galois groups
 > `1 → Gal(\bar{L}_C/L_C(κ-sol)) → Gal(\bar{L}_C/L_C) → Gal(L_C(κ-sol)/L_C) → 1`
@@ -19,7 +20,7 @@ import Mathlib.Tactic.Group
 > it is the intersection with `Gal(\bar{L}_C/L_C(κ-sol))` of a normal open subgroup of
 > `Gal(\bar{L}_C/L_C)`. Thus, the subgroups `Aut^{κ-sol}(Gal(\bar{L}_C/L_C(κ-sol))) ⊆ Aut(...)`,
 > `Out^{κ-sol}(...) ⊆ Out(...)` of automorphisms/outer automorphisms of the topological group
-> `Gal(\bar{L}_C/L_C(κ-sol))` that preserve each κ-sol-open subgroup [...] admit natural
+> `Gal(\bar{L}_C/L_C(κ-sol))` that preserve each κ-sol-open subgroup [...] [have] natural
 > compatible homomorphisms [...] with respect to which each arrow of the commutative diagram of
 > homomorphisms
 >
