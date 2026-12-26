@@ -24,7 +24,12 @@ This file proves the archimedean analogues of the field-theoretic steps:
   `ι` is `ℂ`, the field `K_v` whose `O^▷` is the monoid of the archimedean Frobenioid `C_v`
   (`Angular.orhdC`). This is the archimedean analogue of `L_v(ι(F̄)) = \bar{ℚ}_{p_v}`.
 
-## Why `F^⊚|_v ≅ C_v` at `V^arc` is still not stated (precisely)
+## Why `F^⊚|_v ≅ C_v` at `V^arc` is not stated here (precisely)
+
+**Update (WP-ARC2):** route 2 below is carried out in `Theater/FCircLocArc.lean`: the space is the
+set of affine points of `E_v` with the analytic structure of `ℂ²` (`ambStr`), and its isomorphism
+with `E_{Λ_v}` is the named debt `WeierstrassAnalyticIso` (Silverman VI Prop 3.6 (b)), which gives
+`fCircLocArc` and `fCircLocArcIso : F^⊚|_v ≅ F_v`. The text below records the situation of WP-ARC.
 
 An `F`-constituent at `v ∈ V^arc` (`FArcComp (lamV D v)`) is a triple (Frobenioid, Aut-holomorphic
 space, Kummer structure). A localisation of `F^⊚` must produce the *Aut-holomorphic space* from

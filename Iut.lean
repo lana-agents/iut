@@ -515,6 +515,7 @@ import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
 import Iut.Multiradial.LogShell.ArcPacket
+import Iut.Multiradial.LogShell.ArcPacketVol
 import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
@@ -530,6 +531,7 @@ import Iut.Multiradial.Main
 import Iut.Multiradial.ModFrob.Basic
 import Iut.Multiradial.ModFrob.Data
 import Iut.Multiradial.ModFrob.Haar
+import Iut.Multiradial.ModFrob.HaarArc
 import Iut.Multiradial.ModFrob.Lattice
 import Iut.Multiradial.ModFrob.LogVol
 import Iut.Multiradial.ModFrob.Rlf
@@ -629,6 +631,7 @@ import Iut.Multiradial.Theater.CuspSep
 import Iut.Multiradial.Theater.DHT
 import Iut.Multiradial.Theater.DecompEmb
 import Iut.Multiradial.Theater.FCircLoc
+import Iut.Multiradial.Theater.FCircLocArc
 import Iut.Multiradial.Theater.GalMor
 import Iut.Multiradial.Theater.GenuineBaseChange
 import Iut.Multiradial.Theater.Global
@@ -642,6 +645,7 @@ import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.NFBridgePsi
+import Iut.Multiradial.Theater.NFBridgePsiArc
 import Iut.Multiradial.Theater.NFBridgePsiIso
 import Iut.Multiradial.Theater.OuterHom
 import Iut.Multiradial.Theater.PlusAut
