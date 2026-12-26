@@ -327,3 +327,12 @@ of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th 
 
 Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
 (need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
+
+---
+
+## WP-ARC3 (branch `wp-arc3`, 2026-12-26): vertical arrows, `D-NF` arrow and factor `π` at `V^arc`
+
+*In progress.* Planned: (1) the vertical arrows (log-links) at `V^arc` in the bi-coricity of the last
+clause of `thm311_i`; (2) the archimedean `D-NF` arrow `D_v → D^⊚` (IUT I Ex 4.3 (iii), Def 4.1 (v)) and
+the lying-over of `ψ^NF` at `V^arc`; (3) the factor-`π` comparison of the one-label archimedean packet
+log-volumes with the Haar log-volumes of `K_v`.
