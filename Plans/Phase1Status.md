@@ -22,8 +22,10 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
   ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
-- **`thm311` may be vacuous.** The library constructs no `InitialThetaData` (IUT I Def 3.1), so it is not
-  shown that any `D` exists. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
+- **`thm311` may be vacuous.** `InitialThetaData` is nonempty
+  (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
+  as formalised: Def 3.1 (a)–(c) literal, (d)–(f) record model), but no `D` is shown to satisfy
+  `Phase1Hyp D`. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
   formalised (§3.1).
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
@@ -183,9 +185,10 @@ in the library. The bundle itself has the line
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
 
-**Vacuity.** Apart from the possibly false conjunct above: the library constructs no
-`InitialThetaData` (IUT I Def 3.1; this needs an elliptic curve with the required level structure and
-places), so `thm311` is not shown to apply to any `D`. It is a statement `∀ D, Phase1Hyp D → …`.
+**Vacuity.** Apart from the possibly false conjunct above: `InitialThetaData` is nonempty
+(`Iut.NonVacuity.exists_initialThetaData`; as formalised: IUT I Def 3.1 (a)–(c) literal, (d)–(f)
+record model), but `thm311` is not shown to apply to any `D`, since no `D` is shown to satisfy
+`Phase1Hyp D`. It is a statement `∀ D, Phase1Hyp D → …`.
 
 ### 3.2 Derived, not assumed
 
