@@ -104,7 +104,8 @@ open scoped Classical in
 /-- **The model embedding of the summand `w` of the factor `t`**:
 `y ↦ 1 ⊗ ⋯ ⊗ (y at w, 0 elsewhere) ⊗ ⋯ ⊗ 1` (IUT III, Proposition 3.1 (ii): tensor product with
 `1`'s in the other factors). -/
-noncomputable def modelSplitEmb (j : ℕ) (p : Nat.Primes) (t : Fin (j + 1)) (w : Vp D p) (y : Kv D w.1) :
+noncomputable def modelSplitEmb (j : ℕ) (p : Nat.Primes) (t : Fin (j + 1)) (w : Vp D p)
+    (y : Kv D w.1) :
     ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
   PiTensorProduct.tprod ℚ_[p] fun u => if u = t then Pi.single w (factorMk p (placeOf w.1) y)
     else 1

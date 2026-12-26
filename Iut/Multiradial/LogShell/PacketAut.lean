@@ -110,7 +110,7 @@ variable {A : LinAutFamily R G F} {X : ι → V → Type} [∀ t v, Category.{0}
 
 /-- **The compatibility of a frame-dependent family of factor automorphisms**: changing the
 identifications by `σ` conjugates the family by `A(σ)`. -/
-noncomputable def FrameCompat (A : LinAutFamily R G F) (X : ι → V → Type) [∀ t v, Category.{0} (X t v)]
+def FrameCompat (A : LinAutFamily R G F) (X : ι → V → Type) [∀ t v, Category.{0} (X t v)]
     (b : Frames (G := G) X → ι → ∀ v, F v ≃ₗ[R] F v) : Prop :=
   ∀ (e e' : Frames (G := G) X) (σ : ι → ∀ v, G v ≃ₜ* G v),
     (∀ t v, Nonempty ((e' t v).functor ≅ (e t v).functor ⋙ OrbitObj.isoFunctor (σ t v))) →

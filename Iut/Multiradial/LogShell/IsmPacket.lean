@@ -112,7 +112,7 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Compa
 noncomputable def ismConj (σ : G ≃ₜ* G) (β : IsmG G) : IsmG G := ⟨ismMap σ β, ismMap_mem σ β.2⟩
 
 /-- **Two elements of `Ism(G)` agree on the log-shell `𝓘(G) = monoShell' G`.** -/
-noncomputable def IsmAgree (β β' : IsmG G) : Prop :=
+def IsmAgree (β β' : IsmG G) : Prop :=
   ∀ y ∈ monoShell' G, ismTildeG (β : OxMuG G ≃* OxMuG G) y = ismTildeG (β' : OxMuG G ≃* OxMuG G) y
 
 /-- **An element of `Ism(G)` representing a permutation `φ` of `𝓘(X)` through `e : X ≌ B(G)⁰`**
