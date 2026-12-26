@@ -1326,6 +1326,11 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - **(5) `Ψ^⊥_LGP`: not done.** The theta class of the genuine `Π_v` (WP-B0c, PR #73) is not merged; (b) stays
       the `Ψ^ss_gau` generator.
 
+- **WP-RAW3** (after RAW2, B2c) *`Ism` on the packets; (b) as `Ψ^⊥_LGP` in the packets.*
+  - *Status (branch `wp-raw3`, 2026-12-26): in progress. (1) the action of the copies of `Ism(P_{j,t,v})` on the
+    tensor packets and the (Ind2)-invariance of the log-volumes (IUT III Prop 3.9 (i) for `Ism`); (2) `Ψ^⊥_LGP`
+    at `V^bad` if WP-B2c's evaluation sections are available.*
+
 ### Stage 4
 - **WP-Λ** (after H2, L, T) *The LGP-Gaussian log-theta-lattice* `ht`, `vert`, `horiz`; Thm 1.5 (i)–(v)
   (vertical, horizontal and bi-coricity). 1–1.5 k. Removes shells #2, #16, #17, #24.
