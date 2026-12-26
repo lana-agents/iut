@@ -21,6 +21,11 @@ and `thm311_i` is stated for them. The input-dependent (Ind2)-group is `LogShell
 **WP-RAW2 (2026-12-25, PR #84):** the raw output also contains the integral structures `I(P_j)_p ⊆ I^ℚ(P_j)_p`
 of the tensor packets, the procession-normalised log-volumes and the positions of `M^⊛_MOD` in the packets
 (`V^non`); `Ism` on the packets, `Ψ^⊥_LGP` and the archimedean packets are still missing (§4 WP-RAW2).
+**WP-ARC (2026-12-25, PR #91):** caveat H5 lifted at the level of the model (the archimedean `D_v` is
+`E_{Λ_v}`, `Λ_v` the lattice of `E_v`, under the new §3.1 debt `LatticeUniformization`); the archimedean
+`F^{⊢▶×μ}`-constituents from `TM^⊢`, the horizontal bi-coricity at `V^arc` (third conjunct of `thm311_i`) and
+the integral structures of the archimedean packets (`Raw.arcIntegralF`). `F^⊚|_v ≅ C_v` at `V^arc` is still not
+stated (§4 WP-ARC says precisely why).
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."
@@ -115,6 +120,8 @@ def kumMOD (a) : M_MOD (ht D a) ≃* (raw D).MODPart …                        
 theorem thm311_i_functorial : Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)  -- ✅ (formal given run)
 theorem thm311_i (h : Phase1StripHyp D) : Thm311iShape … ∧ ∀ n n', restrict0 '' etalePicture D n n' =
     biCoric h (n, 0) (n', 0) ∧ …   -- ✅ last clause (WP-Λ2; V^non-parts of D⊢-strips)
+    ∧ ∀ n n', (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
+      biCoric h (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧ …   -- ✅ with V^arc (WP-ARC; horizontal arrows only)
 theorem thm311_ii (h : Phase1Hyp D) (n : ℤ) :
     -- (a) (Ind3): the Frobenius-like regions of the column n are upper semi-compatible with the
     --     possible images of the output, and the log-volumes agree (Prop 3.9 (iv))
@@ -174,7 +181,7 @@ objects. The model's conjuncts are a good checklist, because they were reviewed 
 
 | Object | Paper | Genuine def now? | Cheapest honest construction |
 |---|---|---|---|
-| `D⊢`-prime-strip, isos | IUT I Def 4.1, §0 | ✅ `PrimeStrip.DVdashStrip` (`Full.lean:58`), `IsoClass` (`RlfClass.lean:92`); groupoid ✅ `Main.lean` (new) | done. **Caveat H5:** the archimedean `D_v` is `E_{Λ₀}`, not the orbispace of `E_v` (lead decision, temporary) |
+| `D⊢`-prime-strip, isos | IUT I Def 4.1, §0 | ✅ `PrimeStrip.DVdashStrip` (`Full.lean:58`), `IsoClass` (`RlfClass.lean:92`); groupoid ✅ `Main.lean` (new) | done. **Caveat H5 (partly lifted, WP-ARC):** the archimedean `D_v` of `D`-/`F`-strips is `E_{Λ_v}` (`lamV D v`, the lattice of `E_v` under `LatticeUniformization`), no longer one fixed `E_{Λ₀}`; its comparison with the orbispace of `E_v` is not formalised. `D⊢`-strips only see `TM^⊢`-objects |
 | tautological `∘D⊢` | IUT I Ex 3.2–3.4 | ✅ `DVdashStrip.ofThetaData` | done |
 | processions, groupoid | IUT I Def 4.10 | ✅ `Spec.lean` `Procession`, `Procession.groupoid` | done |
 | `Prc(n,∘D⊢_T)` | IUT I Prop 6.9 (ii) | ✅ `Main.lean` `coricProc` (constant procession of `∘D⊢`) | done. WP-H2c part 2: `HT.vdashProc` (`Theater/HTProc.lean`) is isomorphic to it (`HT.nonempty_vdashProc_hom`, holds by construction: all `D⊢`-strips are isomorphic); the `|T|`-capsule (needs the `Θ^±`-bridge) and functoriality are open |
@@ -237,6 +244,7 @@ by the work package that first consumes it.
 | 18 | GEA / formal GAGA (**new** only if MR13 work is resumed) | EGA III 5.1.4 | in formal-schemes | classical; not needed for Phase I if 7, 8 are assumed |
 | 19 | `CmodSemiAbsConj` (**new**, WP-H2c) | [AbsTopIII] §5 (`references/abstop3.txt` l.6320–6326: `Aut(X) ≅ Out(Π_X)` compatibly with `Out(G_F)`, by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for `X = C_{F_mod}`, **plus an elementary step not stated verbatim in the papers**: the field of moduli of `C_F` is `F_mod = ℚ(j)` | `∀ α : π₁(C_{F_mod}) ≃ₜ* π₁(C_{F_mod})`, `Δ`-preserving, `∃ g ∈ Gal(F̄/F_mod)`, `p ∘ α = g p(−) g⁻¹` (`HodgeTheater/DStarCmodAut.lean`). Consumers since WP-H2c part 2: only `fStarFrob_autLift`, `cor53iLift_of_cmod`, `cor53i_of_cmod` (IUT I Cor 5.3 (i) for the model `F^⊛`); the bijectivity theorems for `NFGlobal` and `HT` no longer use it | absolute anabelian geometry over number fields, pre-IUT. The repository's proof of the `C_K` analogue (`ckSemiAbsConj`) needs `E_K[ℓ] ⊆ E(K)` and does not apply over `F_mod` (quadratic twists of `X_{F_mod}`) |
 | 20 | `TempToEtInjV` (**introduced**, WP-H2d, `PrimeStrip/FaithfulTempFrob.lean`) | [SemiAnbd] = S. Mochizuki, *Semi-graphs of anabelioids*, Publ. RIMS 42 (2006), §6, `references/semianbd.txt` l.3436–3442: "It follows from the well-known residual finiteness of discrete free groups [cf., e.g., Corollary 1.7] that we have natural injections `Π^temp_{X_K} ↪ Π_{X_K}`, `Δ^temp_X ↪ Δ_X` [cf. the discussion of [André], §4.5]" | `Function.Injective (temperedToEtale …)` for `X̲_v`, `v ∈ V^bad` (tfg's comparison map `Π^tp → π₁^et`) | pre-IUT tempered Galois theory. **(verify)**: in [SemiAnbd] the target is the profinite completion of `Π^temp`; that it is `π₁^et` is André §4.5, not formalised. Consumer: `faithful_tempFrobVF` (faithfulness of the action of `Π_v` on the new tempered Frobenioid data) only |
+| 21 | `LatticeUniformization` (**introduced**, WP-ARC, `PrimeStrip/ArcLattice.lean`) | J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Ch. VI, Thm 5.1 (Uniformization Theorem) (not in `references/`; statement number from the book, **(verify)** the edition) | `∀ a b : ℂ, a ^ 3 - 27 * b ^ 2 ≠ 0 → ∃ L : PeriodPair, L.g₂ = a ∧ L.g₃ = b` (Mathlib's `g₂ = 60 G₄`, `g₃ = 140 G₆`) | classical complex analysis (surjectivity of `j`), pre-IUT; consumers: `lamV_g₂`, `lamV_g₃`, `lamV_equation` only (caveat H5) |
 
 Each of these appears in Lean as a `def … : Prop` about genuine objects, and `Phase1Hyp D` is their
 conjunction. `Phase1Hyp` is a debt alias, so it gets its own debts.txt line, as `Phase1StripHyp` does now.
@@ -268,6 +276,7 @@ transiently.
 | `Aut_+(D_v)`, `D-Θ^±`-, `D-Θ`-bridges (WP-H2e) | IUT I Def 6.1 (iii), 6.4, 4.6 (ii), Prop 6.7 | **partly done, PR #75** (§4 WP-H2e): `Aut_+` from local `±`-labels at the genuine `Π_v` (separation proved at `V^good` only; labels from the Galois model, not group-theoretic); bridges by transport of the model (`nonempty_iso` by construction); Prop 6.7: construction `toTheta`, constituents computed at `V^good` (full poly-isos); `†D_≻ = †D_0`, well-definedness, functoriality not done; at `V^bad` the evaluation sections are an input (`SectionFamily`), not constructed. No new named debt |
 | Kummer isomorphisms `kumRegion`, `kumSplit`, `kumMOD` (WP-K) | IUT II Cor 4.6 (i)–(iii), 4.8 (ii); IUT III Prop 3.5 (i), (ii), 3.10 (i) | **No new named hypothesis** (PR #83). Proved: `kummer_image_kumRegionV` (Prop 3.5 (ii)(a) single factor, `j = 0`, `V^non`), `kumUnits_smul`, `MMODk_vertex`. By construction (not proofs of the paper): `frobRegion_eq`, `kumRegion_upperSemiCompatible`, `kumSplit_gen`, `gaussRun_coric`, `kumMOD_loc`. `kumMOD` uses the §3.1 inputs `hEl`, `hDGC` (pass-through via `kumFmodEquiv`). Frobenius-like sides are the model's (no extraction of `O^▷(†C_v)` or of the field of `†F^⊚`); see §4 WP-K |
 | bi-coric `F^{⊢×μ}`-strips, `Θ×μ_LGP`-link compatibility (WP-iii) | IUT III Thm 1.5 (iii), Thm 3.11 (iii)(a), (d); Rem 2.3.2; IUT II Rem 1.8.1 | **No new named hypothesis** (PR #86, `Kummer/ThetaLink.lean`, `V^non`). **Proved:** `fmuInduced_not_full` (the induced poly-isos of `F⊢×μ_△(D⊢_△)` are not full), `fmuInduced_subset_kumConj` (Kummer isos compatible with the horizontal arrows over each `D⊢`-iso), `kumConj_image` ((iii)(a); **both sides full**, content = WP-T's `unitIso_surjective` + equivariance of the Kummer iso), `unitIsoQ_surjective` (Thm 2.2 (i), second arrow, for the `q`-pilot strip), `fmod_unit_insulated` ((d) insulation, from `nonInterference`). **By construction / by definition** (not proofs of the paper): `fmuTri`, `kumTri` are the same at every vertex; `oxMu_aut_fixes_torsion` (zero map `μ → O^{×μ}`). `F⊢×μ_△(−)` is applied to the group `G_v`, with `D⊢`-isos entering through [Mzk2] Prop 3.2. **Not done:** Thm 2.2 for the theta monoids of `envDTheta` (needs Frobenius-like theta monoids, `lim_N`, `EtThCor219`), (iii)(b), (c), most of (d), `V^arc` |
+| archimedean places, caveat H5 (WP-ARC) | IUT I Ex 3.4, Ex 5.4 (iv); IUT II Def 4.9 (v), Cor 4.10 (iv); IUT III Prop 3.2 (ii), Thm 1.5 (iii), Thm 3.11 (i) | **One new §3.1 debt** (`LatticeUniformization`, row 21), no IUT-internal hypothesis (PR #91, §4 WP-ARC). **Proved:** `uniformization_equation`, `g2V_cube_sub_ne_zero`, the localisation ingredients (`nonempty_arcLocEmb`, `arcLocEmb_curve`, `dense_range_arcLocEmb`), `ker_kummerArcN`, `blackArcOfModel`, `norm_sq_arcTprod`, `image_act_arcIntegral`, `biCoricArc_eq_univ`, `restrict0Full_etalePicture`, `fmuArcInduced_eq_or`, `fmuArcInduced_not_full` (`F^{⊢×μ}`-level of Thm 1.5 (iii) at `V^arc`); under row 21: `lamV_g₂`, `lamV_g₃`, `lamV_equation`. **By construction (not proofs of the paper):** `horizArcVdash_surjective` (the archimedean portion `horizArc` of a horizontal arrow is the full poly-iso of constituents carrying `D⊢_w`; a modelling choice, not derived from WP-T's `horiz`), `Raw.arcIntegralF_map_run` (constant functor). **Not done:** `F^⊚|_v ≅ C_v` at `V^arc` (needs [AbsTopIII] Cor 2.8, 2.9 or the bijectivity of `z ↦ (℘, ℘')`; reason in `PrimeStrip/ArcLoc.lean`), hence `ψ^NF` at `V^arc`; vertical arrows at `V^arc`; archimedean Gaussian monoids (IUT II Prop 4.3, 4.4) and log-volumes; WP-ii at `V^arc` |
 | `hj` (j not exceptional) | a condition on `D`, not a theorem | not an assumption of Phase I at all: a hypothesis on the initial Θ-data (no debts.txt line, correctly) |
 | every cited IUT result: IUT I Cor 5.3, 5.6, Prop 4.x/6.x, Cor 6.10, 6.12; IUT II Cor 1.10–1.12, 3.5, 4.5–4.11; IUT III Prop 1.2, 1.3, Thm 1.5, Prop 2.1, Thm 2.2, Cor 2.3, Prop 3.2–3.10 | | proved in WP-H…WP-K below, using only §3.1. **WP-T (PR #74):** IUT II Cor 4.10 (iii) (nonempty full poly-iso), (iv) at `V^non` (unit portions are the full poly-iso), Rem 4.10.3 (iii), IUT III Def 3.8 (i) / Rem 3.8.1 (Θ-pilot ↦ q-pilot) are proved for the strips of `D`, with no hypotheses, relative to the modelling choice `FRlfBlackData.SIso` (`ℝ_{>0}`-scaled global part, Cor 4.10 (v)). Cor 4.10 (vi) and Cor 4.11 hold by construction or are combinatorial. Not yet for the strips of an `HT` (§4 WP-T). **WP-Λ (PR #81):** IUT III Prop 1.3 (i), (ii) (a log-link of Hodge theaters is determined by, and exists over, every isomorphism `Ξ` of the associated `D`-data: `HTLogLink.toD_bijective`) and Thm 1.5 (i) (vertical coricity, full: `vert_toD_bijective`, `vertCoric`) are **proved** for the object-level `HT`, from IUT I Cor 5.3 (ii) (`FStrip.isoClassToD_bijective`) with the Phase I inputs of `Phase1StripHyp`; no new hypothesis. Thm 1.5 (ii) (`horizCoric`) is a restatement of WP-T; `ht_toDHT` holds by construction (copies); Thm 1.5 (iv) only as functoriality of WP-A1's log-shells for all `D⊢`-isomorphisms (not the paper's specific poly-isomorphisms); non-commutativity (Rem 1.4.1 (i)) only at the field level (`log_theta_not_commute` on `logColumnKv`). Not done: Prop 1.3 (iii), Thm 1.5 (iii) vertical part and Kummer isos, (v). **WP-Λ2 (PR #85, `Lattice/BiCoric.lean`), all at the `V^non`-parts of the `D⊢`-prime-strips.** Proved with no new hypothesis: IUT II Cor 4.10 (iv), last sentence (`horiz_dLink_surjective`, `horizVdash_surjective`: the horizontal arrows induce the full poly-iso of `D⊢_△`). The proof lifts `Aut(G_v)` to `G_v ↷ O^{×μ}` through the group-theoretic `O^{×μ}(G_v)` and local class field theory (`liftFmu`). Also proved: Cor 4.11 (i) / Thm 1.5 (iii) at the `D⊢`-level (`biCoric_eq_univ`: the composites along paths of the lattice are the full poly-iso; it uses `vert_nonempty`, under `Phase1StripHyp`). Proved: IUT III Thm 3.11 (i) last clause (`restrict0_etalePicture`, `thm311_i`). Since both sides are full, its content is `biCoric_eq_univ`. `vertVdash_image` (vertical part, from `vertCoric`). Thm 1.5 (iv) `D⊢` row (`biCoricLogShell_eq`, functoriality of WP-A1). **By construction:** `n,mD⊢_△` is the tautological `D⊢`-strip for every vertex, because WP-T's strips are built from `D`. Not done: the `F^{⊢×μ}`-level of (iii) (the functorial `F⊢×μ_△(D⊢)`, the Kummer isos `n,mF⊢×μ_△ ⥲ F⊢×μ_△(n,mD⊢_△)`, "strictly smaller"), `V^arc` (WP-T's `F^{⊢×μ}`-strips carry no `TM^⊢`-object), (iv) `F^{⊢×μ}` row and compatibility with Prop 1.2 (viii), (v), Prop 1.3 (iii) |
 
@@ -781,7 +790,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
 - **WP-H2g** (after WP-H2f) *`ψ^NF` nonempty, `HT.Iso` compatibility, `V^arc`* (IUT I Ex 5.4 (iv),
   (v), Def 5.5 (i) (d), Cor 5.6).
   - *Status (2026-12-25, PR #80, branch `wp-h2g`): (1) and (2) done (proved, no new debt); (3) `V^arc`
-    not done (blocked by H5, see below); (4) not done.*
+    not done (blocked by H5, see below; WP-ARC lifts H5 at the level of the model but the localisation at
+    `V^arc` is still missing, see §4 WP-ARC); (4) not done.*
   - **(1) `ψ^NF_j` nonempty** (`Theater/NFBridgePsiIso.lean`). `HT.liesOverNF_twist`: for `(f, E')`
     from `HT.isNF` and `γ ∈ N(π₁(C̲_K))` with `χ(γ) = j`, put `E = twistE E' γ = E' ⋙ (conj γ)⁻¹_*`.
     Then **every** class `‡D_j|_{V^non} ≅ D(F^⊚|δ)|_{V^non}` lies over `‡φ^NF_j`. Proof: the
@@ -1214,7 +1224,9 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - **Not done.**
       - The strips of an `HT` (the passage `F^⊩ ↦ F^{⊩▶×μ}`, Def. 4.9 (vi)).
       - The Θ×μ-link of `Ψ_env` (theta monoids).
-      - `V^arc`: Prop. 4.4; the arc constituent is the model one.
+      - `V^arc`: Prop. 4.4; the arc constituent is the model one. (WP-ARC builds the archimedean
+        `F^{⊢▶×μ}`-constituent from `D⊢_w`, `PrimeStrip/ArcBlack.lean`, with `blackArcOfModel` to the model;
+        the pilot strips are unchanged, and Prop. 4.4 (Gaussian monoids at `V^arc`) is still not done.)
       - The diagonal `μ_{2l}` (here the quotient is by `μ_{2l}` in every label).
       - Whether every automorphism of `G_v` lifts to `O^{×μ}` (`dLink` is all of `Aut(G_v)`).
       - Cor. 4.10 (i), (ii) (the `F^⊩`-strips `F^⊩_△`, `F^⊩_env`, `F^⊩_gau` and the evaluation
@@ -1297,7 +1309,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `∑_{w∣p} [(F_mod)_w:ℚ_p] = [F_mod:ℚ]`). Procession-normalised = average over `j = 0..ℓ*` (Prop 3.9 (i)).
       Naturality proved (`procNormVol_map`). Volume of `I(P_j)_p` computed (`packetNormVol_packetIntegral`).
       Deviations: functions on all subsets (paper: nonempty compact opens); normalisation `μ^log(R_I) = 0` of WP-A3
-      instead of Remark 3.9.1's adjustment. **Archimedean packets not done.**
+      instead of Remark 3.9.1's adjustment. **Archimedean packets not done** (WP-ARC adds their integral
+      structures, `Raw.arcIntegralF`; archimedean log-volumes are still not done).
     - **(3) (c) in the packets** (`Raw.modelModEmb`, `Raw.modPosF` / `modPosRun`): positions of `M^⊛_MOD(∘D^⊚)` in the
       factor `t` of `I^ℚ(P_j)_p` (`x ↦ 1⊗⋯⊗(x_v)_{v∣p}⊗⋯⊗1`, Prop 3.10 (ii)), **read through all
       identifications** (union: `Aut(G_v)` acts on `K_v` by `kvAct`, not by field automorphisms). Naturality with
@@ -1381,7 +1394,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       enter only through the existence of paths.
     - **Not done.** The `F^{⊢×μ}`-level of Thm 1.5 (iii): `F⊢×μ_△(n,mD⊢_△)` as a functorial algorithm
       in `D⊢`, the Kummer isos `n,mF⊢×μ_△ ⥲ F⊢×μ_△(n,mD⊢_△)`, and "strictly smaller", which needs
-      non-geometric automorphisms of `G_v` ([AbsTopIII] §I3). Also not done: `V^arc`, the
+      non-geometric automorphisms of `G_v` ([AbsTopIII] §I3). Also not done: `V^arc` (WP-ARC: horizontal
+      part done, `Lattice/BiCoricArc.lean`), the
       `F^{⊢×μ}` row of (iv) (WP-T's `F^{⊢×μ}`-strips carry no `×μ`-Kummer structure), (v), and
       Prop 1.3 (iii).
 - **WP-K** (after Λ, RAW) *Kummer isomorphisms* `kumRegion`, `kumSplit`, `kumMOD` (II Cor 4.6 (iii), 4.8;
@@ -1507,6 +1521,78 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
         reconstruction of IUT I Ex 5.1 (v).
       - Also not done: `×μ`-Kummer structures, `V^arc`, "strictly smaller" in Thm 1.5 (iii)
         (non-geometric automorphisms, [AbsTopIII] §I3), and the `F^{⊢×μ}` row of Thm 1.5 (iv).
+- **WP-ARC** (after Λ2, RAW2, iii) *The archimedean places `V^arc`* (caveat H5; IUT I Ex 3.4, Ex 5.4 (iv);
+  IUT II Def 4.9 (v), Cor 4.10 (iv), Prop 4.3, 4.4; IUT III Prop 3.2, Thm 1.5 (iii), Thm 3.11 (i)).
+  - *Status (PR #91, branch `wp-arc`, 2026-12-25): (1) H5 partly resolved, with one new §3.1 debt
+    `LatticeUniformization` (row 21); `F^⊚|_v ≅ C_v` at `V^arc` not stated, with the precise reason;
+    (2) `V^arc` added to the `F^{⊢▶×μ}`-constituents (from `TM^⊢`), to bi-coricity (horizontal arrows
+    only) and to the packets (integral structures, no volumes); (3) `thm311_i` has a third conjunct
+    for the whole strip, with `V^arc`.*
+  - **(1) Caveat H5** (`PrimeStrip/ArcLattice.lean`, `PrimeStrip/ArcLoc.lean`).
+    - The archimedean models are now parametrised by a lattice: `ellModel L`, `fArcModel L`,
+      `DArcComp L`, `FArcComp L` (`PrimeStrip/Arc.lean`; the files `ArcVdash`, `ArcCor53`, `ArcRigid`,
+      `ArcMonoAn`, `LogLink/ArcFrob` are generic in `Λ`). The `D`- and `F`-strips use `Λ = lamV D v`
+      at `v ∈ V^arc` (`DStrip.arc : (v : Varc D) → DArcComp (lamV D v)`). `D⊢`-strips (the input of
+      Thm 3.11) only see `TM^⊢`-objects and are unchanged.
+    - `lamV D w`: a lattice with `(g₂, g₃) = (c₄(E_v)/12, c₆(E_v)/216)`, `E_v = E_F ⊗_{σ_v} ℂ`, `σ_v` the
+      embedding of the place `sectInf w` of `K` restricted to `F` (`sigmaArc`). It is chosen with
+      `Classical.choose` if such a lattice exists, and is a junk default otherwise. **Inputs:** `D` only
+      through `E_F`, the section `V` and Mathlib's `InfinitePlace.embedding` (a choice up to complex
+      conjugation; conjugate lattices give Aut-holomorphically isomorphic tori, not formalised).
+    - **Proved:** `g₂³ − 27g₃² = Δ(E_v) ≠ 0` (`g2V_cube_sub`, `g2V_cube_sub_ne_zero`);
+      `uniformization_equation` (no hypothesis: for `g₂(Λ) = c₄/12`, `g₃(Λ) = c₆/216` and `z ∉ Λ`, the
+      point `(℘(z) − b₂/12, (℘'(z) − a₁x − a₃)/2)` is on the curve, from Mathlib's
+      `derivWeierstrassP_sq`). **Under `LatticeUniformization`:** `lamV_g₂`, `lamV_g₃`, `lamV_equation`.
+      The bijectivity of `z ↦ (℘, ℘')` onto `E_v(ℂ) ∖ {O}` (Silverman VI Prop 3.6 (b)) is not formalised
+      and not assumed.
+    - **Localisation ingredients (proved, no hypothesis):** `ArcLocEmb D w` (`ι : F̄ ↪ ℂ` over `σ_v`) is
+      nonempty; the curve along `ι` is `E_v` (`arcLocEmb_curve`); `ι(F̄)` is dense in `ℂ`
+      (`dense_range_arcLocEmb`), the analogue of `L_v(ι(F̄)) = \bar{ℚ}_p` of WP-H2f.
+    - **`F^⊚|_v ≅ C_v` at `V^arc`: not stated.** The localisation must produce the Aut-holomorphic space
+      from `F^⊚` along `ι`: either by [AbsTopIII] Cor 2.8, 2.9 (not formalised, not a §3.1 input), or as
+      the analytic space of `E_v(ℂ) ∖ {O}` (iut has no analytic structure on points of a Weierstrass
+      curve; transporting it from `E_{Λ_v}` needs Silverman VI Prop 3.6 (b)). Putting `fArcModel (lamV D v)`
+      in its place would be a stand-in. Before WP-ARC even the second route could not end at the model
+      (`E_{Λ₀}` has `j = 1728`). So `ψ^NF` at `V^arc` (WP-H2g (3)) is still open.
+  - **(2a) `F^{⊢▶×μ}` at `V^arc` from `TM^⊢`** (`PrimeStrip/ArcBlack.lean`, IUT II Def 4.9 (v)). For a
+    `TM^⊢`-object `T = (C, C→)`: the Kummer surjections `C^× ↠ C^×/μ_N` with kernel exactly `μ_N`
+    (`ker_kummerArcN`) and the compatible maps to `C^×/(torsion)`; `blackArcOf T = {1} ↷ C→ × C^×/(tors)`;
+    `blackArcOfMap` (functorial, compatible with the Kummer surjections); `blackArcOfModel :
+    blackArcOf tmModel ≅ fBlackArcModel` (from `(O^▷_ℂ)^× ≅ S¹`). All proved. **Inputs:** only `T`. Not
+    done: the direct-limit structure, the `{±1}`-indeterminacy, and the Gaussian monoids of IUT II
+    Prop 4.3 (iv) / 4.4 (iv) at `V^arc` (the distinguished element `log(p_v)` of `R_{≥0}(D⊢_v)` needs a
+    normalisation of the ray that WP-A2 did not construct). WP-T's pilot strips keep `fBlackArcModel`.
+  - **(2b) Bi-coricity at `V^arc`** (`Lattice/BiCoricArc.lean`). `TriIsoArc D` (isomorphisms of the
+    `V^arc`-part of `D⊢_△`, the tautological strip at every vertex by construction). `HorizArcElt D`:
+    an archimedean element of a horizontal arrow with its `D⊢_w`-data (isomorphisms `d_w` of `TM^⊢` and
+    the induced isomorphisms of `blackArcOf D⊢_w`). **Modelling choice:** `horizArc D a := Set.univ`
+    (as WP-T's `thetaLink`); it is not derived from WP-T's `horiz D a`, whose archimedean constituents do
+    not record `D⊢_w`. `horizArcVdash_surjective` holds **by construction**. `biCoricArc m n n'`
+    (composites along horizontal paths of the row `m`) `= univ` (proved). **Vertical arrows are not
+    included:** `D_v ↦ D⊢_v` at `V^arc` is defined on objects only.
+  - **(2c) Archimedean packets** (`LogShell/ArcPacket.lean`, IUT III Prop 3.2 (ii) at `v_ℚ = ∞`). In the
+    coordinates of the model (`log(D⊢_v) ≅ ℂ`, `I_{D⊢_v}` = disc of radius `π` = unit ball for `|z|/π`):
+    `ArcPkt D j = EuclideanSpace ℝ (Fin (j+1) → V^arc × Fin 2)` (`⊗_{t≤j} ⊕_v ℂ`), elementary tensors
+    `arcTprod`, `norm_sq_arcTprod` (the norm is the tensor product of the direct sum metrics, proved),
+    `arcIntegral D j` (closed unit ball = `I(S_j; D⊢_∞)`). `ArcReading` (label permutation + id/conj per
+    factor, the changes of identifications allowed by WP-A2's `logShellMap_eq_or`): `act_arcTprod`,
+    `norm_act`, `image_act_arcIntegral` (proved: the integral structure is the same through every
+    reading). In the raw output as `Raw.arcIntegralF` (datum `arcIntegral`; naturality **by
+    construction**, the functor is constant). **Inputs:** only `|V^arc|` and the capsule length.
+    Not done: that two readings of a procession differ by an `ArcReading` is not stated as a theorem
+    about WP-A2's `ArcLogShell` (only argued); archimedean log-volumes (Prop 3.9 (i)); the universal
+    property of `ArcPkt` as a tensor product.
+  - **(3) `thm311_i`**, third conjunct: for all `n, n'`, the pairs (`V^non`-part, `V^arc`-part) induced
+    on `n,∘D⊢_0` by the étale picture are exactly `biCoric h (n,0) (n',0) ×ˢ biCoricArc 0 n n'`, and each
+    is induced by an `f` carrying `n,∘R^LGP` to `n',∘R^LGP` (`restrict0Full_etalePicture`).
+  - **(3') WP-iii at `V^arc`** (`Lattice/BiCoricArc.lean`, `F^{⊢×μ}`-level of Thm 1.5 (iii) / (iii)(a)):
+    the archimedean Kummer isomorphism `kumArc : (O^▷_ℂ)^×/(torsion) ≅ S¹/μ_∞`; `fmuArcInduced_eq_or`
+    (an element of a horizontal arrow induces `x ↦ x^{±1}` on `O^{×μ}_ℂ`, from WP-A2's `map_eq_or`) and
+    `fmuArcInduced_not_full` (squaring is an automorphism of `S¹/μ_∞` that is not induced; uses that
+    `exp(2π√2)` has infinite order). Both proved; the analogue of WP-iii's `fmuInduced_not_full`.
+    WP-ii's lemmas (`Kummer/Thm311ii.lean`) are not extended: (a) needs archimedean packets with
+    volumes, (b) is about the `p`-adic logarithm, (c) already contains the archimedean components
+    (`nonInterference` in `K_v`, `v ∈ V^arc`).
 - **WP-30** (after ii, iii) *Final assembly.* `Phase1Hyp D`; `thm311 (h : Phase1Hyp D)`; `#print axioms`;
   `shell_lint.sh --report Iut.Multiradial.Main` with no `shell`/`statement`/`baseline` entries in the closure;
   a comparator challenge file; the comparison with `thetaPilotOn` (shell #40). 0.5–1 k.
@@ -1563,5 +1649,9 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    (d) (`fmod_unit_insulated`). What still blocks (b), (c) and the rest of (d) is Thm 2.2 for the
    genuine theta monoids (Frobenius-like theta monoids, `lim_N`, cyclotomic rigidity `EtThCor219`)
    and the `∞κ`-coric structures (§4 WP-iii).
-4. **Archimedean caveat H5:** `D_v` at `V^arc` is the fixed torus `E_{Λ₀}`. It does not block the statement,
-   but it must be lifted before Phase II (MR10).
+4. **Archimedean caveat H5:** ~~`D_v` at `V^arc` is the fixed torus `E_{Λ₀}`.~~ **WP-ARC (PR #91):** the
+   archimedean model is `E_{Λ_v}` with `Λ_v = lamV D v` the lattice of `E_v` (under the §3.1 debt
+   `LatticeUniformization`). Still open: the localisation `F^⊚|_v ≅ C_v` at `V^arc` (the Aut-holomorphic
+   space of `E_v(ℂ) ∖ {O}` from `F^⊚`, [AbsTopIII] Cor 2.8, 2.9) and with it `ψ^NF` at `V^arc`; the vertical
+   arrows at `V^arc` (`D_v ↦ D⊢_v` on isomorphisms). `thm311_i` now covers `V^arc` for the horizontal
+   bi-coricity, and the raw output has the archimedean integral structures (§4 WP-ARC).

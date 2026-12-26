@@ -43,8 +43,9 @@ archimedean part and the full operation on `D`-prime-strips.
 * The action on isomorphisms at `V^arc` (an isomorphism `†D_v ≅ ‡D_v` of Aut-holomorphic spaces
   induces `†D^⊢_v ≅ ‡D^⊢_v`): not constructed at object level here (for the model it is
   `FArcData.Iso.vdashTM`, `PrimeStrip/ArcVdash.lean`).
-* `D_v` at `V^arc` is the fixed `E_{Λ₀}` up to isomorphism, not the orbispace of `E_v` (caveat H5
-  of `Plans/MR30Phase1.md` §2).
+* `D_v` at `V^arc` is `E_Λ` up to isomorphism (`Λ = Λ_v = lamV D v` for the strips of the
+  Θ-data, WP-ARC), not the orbispace of `E_v` (caveat H5 of `Plans/MR30Phase1.md` §2, partly
+  lifted).
 -/
 
 noncomputable section
@@ -56,6 +57,8 @@ namespace Multiradial
 namespace PrimeStrip
 
 open CategoryTheory Iut.Frobenioid Iut.AutHol Angular
+
+variable {Λ : PeriodPair}
 
 section OfEllSp
 
@@ -187,13 +190,13 @@ end OfEllSp
 
 /-! ### Constituents and prime-strips -/
 
-/-- **A point of `†D_v`**, the image of a point of the model `E_{Λ₀}` under a chosen isomorphism. -/
-def DArcComp.pt (X : DArcComp) : X.S.X := (Classical.choice X.equiv_model).symm.e ptE
+/-- **A point of `†D_v`**, the image of a point of the model `E_Λ` under a chosen isomorphism. -/
+def DArcComp.pt (X : DArcComp Λ) : X.S.X := (Classical.choice X.equiv_model).symm.e ptE
 
 /-- **The mono-analyticisation `†D_v ↦ †D^⊢_v` at `v ∈ V^arc`** (IUT I, Definition 4.1 (iv),
 Example 3.4 (ii)): the object of `TM^⊢` determined by the CAF `A_{†D_v}` at the point
 `DArcComp.pt`; a `D^⊢`-constituent by `TMVdash.ofEllSpIso`. -/
-def DArcComp.toVdash (X : DArcComp) : DVdashArcComp :=
+def DArcComp.toVdash (X : DArcComp Λ) : DVdashArcComp :=
   ⟨TMVdash.ofEllSp X.S X.pt, ⟨TMVdash.ofEllSpIso X.S X.pt⟩⟩
 
 variable (D : InitialThetaData.{0})

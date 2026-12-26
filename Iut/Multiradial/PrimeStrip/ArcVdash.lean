@@ -19,7 +19,7 @@ algorithmically reconstructed from `F_v`" (l.5300–5302); Remark 5.2.1 (ii) (l.
 content is the action of `Aut(F_v)` on `F^⊢_v`.
 
 * **Kummer compatibility in coordinates** (`FArcData.Iso.val_map`): for an automorphism `f` of
-  the model `F_v = (C_v, E_{Λ₀}, κ_v)` (`fArcModel`), an isotropic object `A` and
+  the model `F_v = (C_v, E_Λ, κ_v)` (`fArcModel`), an isotropic object `A` and
   `e ∈ O^▷(A)`, the element `μ` of `f(e)` is `c_p(μ(e))`, where `c_p = ellConj f.S p` is the
   automorphism of `ℂ` induced by `f.S` on the field `A_{D_v}` at any point `p`; `c_p` is the
   identity or complex conjugation (MR10's `Ell.ellEquiv_trans_eq`, from
@@ -56,27 +56,30 @@ namespace PrimeStrip
 
 open CategoryTheory Iut.Frobenioid Iut.AutHol
 
+variable {Λ : PeriodPair}
+
 /-! ### Points and the automorphisms of `A_{D_v}` -/
 
-/-- `E_{Λ₀}` is nonempty (the complement of a point of a torus is connected). -/
-lemma nonempty_ellModel : Nonempty ellModel.X :=
-  (Ell.isConnected_compl_countable (L := lam0) (Set.countable_singleton 0)).nonempty.to_subtype
+/-- `E_Λ` is nonempty (the complement of a point of a torus is connected). -/
+lemma nonempty_ellModel : Nonempty (ellModel Λ).X :=
+  (Ell.isConnected_compl_countable (L := Λ) (Set.countable_singleton 0)).nonempty.to_subtype
 
-/-- A point of `E_{Λ₀}`. -/
-def ptE : ellModel.X := Classical.choice nonempty_ellModel
+/-- A point of `E_Λ`. -/
+def ptE : (ellModel Λ).X := Classical.choice nonempty_ellModel
 
-/-- The identity of `E_{Λ₀}`, as an isomorphism with the once-punctured torus `E_{Λ₀}`. -/
-lemma isIso_refl_model : AutHol.IsIso ellModel.A (Ell.ellStr lam0) (Homeomorph.refl ellModel.X) :=
+/-- The identity of `E_Λ`, as an isomorphism with the once-punctured torus `E_Λ`. -/
+lemma isIso_refl_model :
+    AutHol.IsIso (ellModel Λ).A (Ell.ellStr Λ) (Homeomorph.refl (ellModel Λ).X) :=
   AutHol.IsIso.refl _
 
-/-- **The automorphism of `ℂ` induced by an automorphism `S` of `E_{Λ₀}` on `A_{D_v}` at `p`**:
+/-- **The automorphism of `ℂ` induced by an automorphism `S` of `E_Λ` on `A_{D_v}` at `p`**:
 `ℂ ≅ A_{D_v, p} ≅ ℂ`, the first through the identity, the second through `S`. -/
-def ellConj (S : ellModel.Iso ellModel) (p : ellModel.X) : ℂ →+* ℂ :=
+def ellConj (S : (ellModel Λ).Iso (ellModel Λ)) (p : (ellModel Λ).X) : ℂ →+* ℂ :=
   (((Ell.ellEquiv isIso_refl_model p).symm.trans
     (Ell.ellEquiv (S.hol.trans isIso_refl_model) p)) : ℂ →+* ℂ)
 
 /-- `c_p` is the identity or complex conjugation. -/
-lemma ellConj_eq (S : ellModel.Iso ellModel) (p : ellModel.X) :
+lemma ellConj_eq (S : (ellModel Λ).Iso (ellModel Λ)) (p : (ellModel Λ).X) :
     ellConj S p = RingHom.id ℂ ∨ ellConj S p = starRingEnd ℂ :=
   Ell.ellEquiv_trans_eq _ p _
 
@@ -125,14 +128,14 @@ namespace FArcData.Iso
 
 open Angular
 
-variable (f : FArcData.Iso fArcModel fArcModel)
+variable (f : FArcData.Iso (fArcModel Λ) (fArcModel Λ))
 
 /-- **Kummer compatibility in coordinates**: `μ(f(e)) = c_p(μ(e))` for `e ∈ O^▷(A)`, `A`
 isotropic, at every point `p` (IUT I, Example 3.4 (i): `κ_v : O^▷(C_v) ↪ A_{D_v}`). -/
-theorem val_map (p : ellModel.X) (A : Obj) (hA : IsIsotropic P A) (e : Orhd P A) :
+theorem val_map (p : (ellModel Λ).X) (A : Obj) (hA : IsIsotropic P A) (e : Orhd P A) :
     val (f.F.C.functor.map e.1) = ellConj f.S p (val e.1) := by
-  have h := f.kappa p A hA e lam0 (Homeomorph.refl _) isIso_refl_model
-  exact ((h.trans (ellEquiv_kummerEll (AutHol.IsIso.refl (Ell.ellStr lam0)) (f.S.e p)
+  have h := f.kappa p A hA e Λ (Homeomorph.refl _) isIso_refl_model
+  exact ((h.trans (ellEquiv_kummerEll (AutHol.IsIso.refl (Ell.ellStr Λ)) (f.S.e p)
     (f.map_iso A hA) ⟨_, f.map_orhd A e.1 e.2⟩)).symm)
 
 /-- The isotropic object `iso 0` (the angular region `S¹ × (0, 1]`). -/
@@ -156,7 +159,7 @@ def conjC : ℂ →+* ℂ := ellConj f.S ptE
 lemma conjC_eq : f.conjC = RingHom.id ℂ ∨ f.conjC = starRingEnd ℂ := ellConj_eq _ _
 
 /-- **`c_p` does not depend on `p`.** -/
-theorem ellConj_eq_conjC (p : ellModel.X) : ellConj f.S p = f.conjC := by
+theorem ellConj_eq_conjC (p : (ellModel Λ).X) : ellConj f.S p = f.conjC := by
   apply eq_of_id_or_conj (ellConj_eq _ _) f.conjC_eq
   have h1 := f.val_map p _ isIsotropic_iso0 (endOf halfI)
   have h2 := f.val_map ptE _ isIsotropic_iso0 (endOf halfI)
@@ -216,7 +219,7 @@ theorem rad_map (A : Obj) (hA : IsIsotropic P A) (e : Orhd P A) :
 
 /-- **Rigidity of the divisor monoid** (IUT I, Remark 5.2.1 (ii), l.9839–9843): `f` acts as the
 identity on `Φ_{C_v} = ℝ_{≥0}`. -/
-theorem phi_apply (A : fArcModel.F.D) (x : fArcModel.F.Φ.obj A) : f.F.phi A x = x := by
+theorem phi_apply (A : (fArcModel Λ).F.D) (x : (fArcModel Λ).F.Φ.obj A) : f.F.phi A x = x := by
   obtain ⟨⟨⟩⟩ := A
   have key : ∀ r : ℝ, 0 ≤ r → (f.F.phi pt ⟨r⟩).down = r := by
     intro r hr
@@ -319,7 +322,7 @@ namespace FArcData.Iso
 
 open Angular
 
-variable (f g : FArcData.Iso fArcModel fArcModel)
+variable (f g : FArcData.Iso (fArcModel Λ) (fArcModel Λ))
 
 /-- **`F^⊢_v`: the automorphism of `D^⊢_v` induced by `f`** (the automorphism `c ∈ {id, conj}`
 of `(O^▷_ℂ, (0, 1])`). -/
@@ -327,7 +330,7 @@ def vdashTM : tmModel.Iso tmModel := tmIsoOfConj f.conjC f.conjC_eq
 
 /-- **`vdashTM f` is the automorphism induced by `f.S` on `A_{D_v}`** at every point `p`
 (`D^⊢_v` is the object of `TM^⊢` determined by `A_{D_v}`). -/
-theorem vdashTM_apply (p : ellModel.X) (z : Angular.orhdC) :
+theorem vdashTM_apply (p : (ellModel Λ).X) (z : Angular.orhdC) :
     tmCoord (f.vdashTM.e z) = ellConj f.S p z := by
   rw [f.ellConj_eq_conjC p]
   rfl
@@ -363,15 +366,16 @@ theorem conjC_trans (z : Angular.orhdC) :
   exact hg
 
 /-- `c` of the identity. -/
-theorem conjC_refl (z : Angular.orhdC) : (FArcData.Iso.refl fArcModel).conjC z = z := by
-  have h := ((FArcData.Iso.refl fArcModel).val_map_conjC _ isIsotropic_iso0 (endOf z)).symm.trans
-    (val_endOf z)
+theorem conjC_refl (z : Angular.orhdC) : (FArcData.Iso.refl (fArcModel Λ)).conjC z = z := by
+  have h :=
+    ((FArcData.Iso.refl (fArcModel Λ)).val_map_conjC _ isIsotropic_iso0 (endOf z)).symm.trans
+      (val_endOf z)
   rwa [val_endOf] at h
 
 theorem vdashTM_trans : (FArcData.Iso.trans f g).vdashTM = f.vdashTM.trans g.vdashTM :=
   TMVdash.Iso.ext' fun z => Subtype.ext (f.conjC_trans g z)
 
-theorem vdashTM_refl : (FArcData.Iso.refl fArcModel).vdashTM = TMVdash.Iso.refl _ :=
+theorem vdashTM_refl : (FArcData.Iso.refl (fArcModel Λ)).vdashTM = TMVdash.Iso.refl _ :=
   TMVdash.Iso.ext' fun z => Subtype.ext (conjC_refl z)
 
 /-- **Functoriality of `F ↦ F^⊢` at `V^arc`**: composites. -/
@@ -381,11 +385,11 @@ theorem vdashArc_trans :
 
 /-- **Functoriality of `F ↦ F^⊢` at `V^arc`**: identities. -/
 theorem vdashArc_refl :
-    (FArcData.Iso.refl fArcModel).vdashArc = FVdashArcData.Iso.refl fVdashArcModel :=
+    (FArcData.Iso.refl (fArcModel Λ)).vdashArc = FVdashArcData.Iso.refl fVdashArcModel :=
   FVdashArcData.Iso.ext' rfl vdashTM_refl
 
 /-- `vdashTM f` depends only on the map of Aut-holomorphic spaces. -/
-theorem vdashTM_eq_of_S {f g : FArcData.Iso fArcModel fArcModel} (h : f.S.e = g.S.e) :
+theorem vdashTM_eq_of_S {f g : FArcData.Iso (fArcModel Λ) (fArcModel Λ)} (h : f.S.e = g.S.e) :
     f.vdashTM = g.vdashTM := by
   have hS : f.S = g.S := EllSp.Iso.ext' h
   apply TMVdash.Iso.ext'
@@ -545,16 +549,16 @@ end FVdashArcData.IsoClass
 
 /-- **`F ↦ F^⊢` on automorphism classes of `F_v`, `v ∈ V^arc`** (IUT I, Example 3.4 (ii);
 Remark 5.2.1 (ii)). -/
-def vdashArcClass (a : FArcData.IsoClass fArcModel fArcModel) :
+def vdashArcClass (a : FArcData.IsoClass (fArcModel Λ) (fArcModel Λ)) :
     FVdashArcData.IsoClass fVdashArcModel fVdashArcModel :=
   Quotient.map (sa := FArcData.Iso.setoid _ _) (sb := FVdashArcData.Iso.setoid _ _)
     FArcData.Iso.vdashArc (fun _ _ h => ⟨h.1, FArcData.Iso.vdashTM_eq_of_S h.2⟩) a
 
-@[simp] lemma vdashArcClass_mk (f : FArcData.Iso fArcModel fArcModel) :
+@[simp] lemma vdashArcClass_mk (f : FArcData.Iso (fArcModel Λ) (fArcModel Λ)) :
     vdashArcClass (FArcData.IsoClass.mk f) = FVdashArcData.IsoClass.mk f.vdashArc := rfl
 
 /-- **Functoriality**: composites. -/
-theorem vdashArcClass_trans (a b : FArcData.IsoClass fArcModel fArcModel) :
+theorem vdashArcClass_trans (a b : FArcData.IsoClass (fArcModel Λ) (fArcModel Λ)) :
     vdashArcClass (a.trans b) = (vdashArcClass a).trans (vdashArcClass b) := by
   obtain ⟨f, rfl⟩ := FArcData.IsoClass.mk_surjective a
   obtain ⟨g, rfl⟩ := FArcData.IsoClass.mk_surjective b
@@ -563,20 +567,20 @@ theorem vdashArcClass_trans (a b : FArcData.IsoClass fArcModel fArcModel) :
 
 /-- **Functoriality**: identities. -/
 theorem vdashArcClass_refl :
-    vdashArcClass (FArcData.IsoClass.refl fArcModel) = FVdashArcData.IsoClass.refl _ := by
+    vdashArcClass (FArcData.IsoClass.refl (fArcModel Λ)) = FVdashArcData.IsoClass.refl _ := by
   rw [FArcData.IsoClass.refl, vdashArcClass_mk, FArcData.Iso.vdashArc_refl]
   rfl
 
 /-- **Compatibility with `D ↦ D^⊢`**: on `D^⊢_v` the class `vdashArcClass a` is the automorphism
 of `TM^⊢` induced on `A_{D_v}` (at every point `p`) by the automorphism `a.toD` of `D_v`; it is
 the identity or complex conjugation. -/
-theorem vdashArcClass_toD (a : FArcData.IsoClass fArcModel fArcModel) (p : ellModel.X)
+theorem vdashArcClass_toD (a : FArcData.IsoClass (fArcModel Λ) (fArcModel Λ)) (p : (ellModel Λ).X)
     (z : Angular.orhdC) :
     tmCoord ((vdashArcClass a).toD.e z) = ellConj a.toD p z := by
   obtain ⟨f, rfl⟩ := FArcData.IsoClass.mk_surjective a
   exact f.vdashTM_apply p z
 
-theorem vdashArcClass_toD_id_or_conj (a : FArcData.IsoClass fArcModel fArcModel) :
+theorem vdashArcClass_toD_id_or_conj (a : FArcData.IsoClass (fArcModel Λ) (fArcModel Λ)) :
     (∀ z : Angular.orhdC, tmCoord ((vdashArcClass a).toD.e z) = z) ∨
       ∀ z : Angular.orhdC, tmCoord ((vdashArcClass a).toD.e z) = starRingEnd ℂ z := by
   obtain ⟨f, rfl⟩ := FArcData.IsoClass.mk_surjective a
@@ -585,18 +589,18 @@ theorem vdashArcClass_toD_id_or_conj (a : FArcData.IsoClass fArcModel fArcModel)
 /-! ### Constituents -/
 
 /-- A chosen isomorphism of a constituent `‡F_v` (`v ∈ V^arc`) with the model `F_v`. -/
-def FArcComp.model (X : FArcComp) : X.X.Iso fArcModel := Classical.choice X.equiv_model
+def FArcComp.model (X : FArcComp Λ) : X.X.Iso (fArcModel Λ) := Classical.choice X.equiv_model
 
 /-- **`F ↦ F^⊢` on isomorphism classes of constituents at `v ∈ V^arc`** (IUT I, Example 3.4 (ii);
 Remark 5.2.1 (ii)): the class of an isomorphism `‡F_v ≅ ‡F'_v`, transported to an automorphism
 class of the model `F_v` and mapped to `F^⊢_v` (`vdashArcClass`). -/
-def FArcComp.vdashClass {X Y : FArcComp} (a : FArcData.IsoClass X.X Y.X) :
+def FArcComp.vdashClass {X Y : FArcComp Λ} (a : FArcData.IsoClass X.X Y.X) :
     FVdashArcData.IsoClass fVdashArcModel fVdashArcModel :=
   vdashArcClass (((FArcData.IsoClass.mk X.model).symm.trans a).trans
     (FArcData.IsoClass.mk Y.model))
 
 /-- **Functoriality of `F ↦ F^⊢`**: composites. -/
-theorem FArcComp.vdashClass_trans {X Y Z : FArcComp} (a : FArcData.IsoClass X.X Y.X)
+theorem FArcComp.vdashClass_trans {X Y Z : FArcComp Λ} (a : FArcData.IsoClass X.X Y.X)
     (b : FArcData.IsoClass Y.X Z.X) :
     FArcComp.vdashClass (a.trans b) = (FArcComp.vdashClass a).trans (FArcComp.vdashClass b) := by
   simp only [FArcComp.vdashClass]
@@ -605,7 +609,7 @@ theorem FArcComp.vdashClass_trans {X Y Z : FArcComp} (a : FArcData.IsoClass X.X 
   simp only [FArcData.IsoClass.trans_assoc, FArcData.IsoClass.trans_symm_trans]
 
 /-- **Functoriality of `F ↦ F^⊢`**: identities. -/
-theorem FArcComp.vdashClass_refl (X : FArcComp) :
+theorem FArcComp.vdashClass_refl (X : FArcComp Λ) :
     FArcComp.vdashClass (FArcData.IsoClass.refl X.X) = FVdashArcData.IsoClass.refl _ := by
   simp only [FArcComp.vdashClass]
   rw [FArcData.IsoClass.trans_refl, FArcData.IsoClass.symm_trans, vdashArcClass_refl]

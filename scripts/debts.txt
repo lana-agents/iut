@@ -267,7 +267,7 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-Λ2 (PR #85): definition moved Main.lean -> Input.lean (count unchanged); 8 -> 10: the section
 # variable of Lattice/BiCoric.lean (vertVdash, biCoric, restrict0_etalePicture, biCoricLogShell) and
 # the hypothesis of thm311_i (Main.lean), which now includes the last clause of Thm 3.11 (i).
-Phase1StripHyp	10	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+Phase1StripHyp	11	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -448,3 +448,9 @@ ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a 
 # Cor53iv 17 -> 18, TempAutLift 15 -> 17: cor53iv_tempSlotV_of_kummer, HT docstrings, FaithfulTempFrob docstring (pass-through).
 # WP-H2f (2026-12-25, PR #76): DecompEmbExists (equivariant embeddings Fbar -> Qbar_p for the
 # decomposition maps) is PROVED with no named hypothesis (decompEmbExists, Theater/DecompEmb.lean); no line.
+# WP-ARC (2026-12-25): Phase1StripHyp 10 -> 11, pass-through only: restrict0Full_etalePicture (Lattice/BiCoricArc.lean,
+# the V^arc part of the last clause of Thm 3.11 (i) together with the V^non part of WP-Λ2). No new consumer of its content.
+# WP-ARC (2026-12-25, PrimeStrip/ArcLattice.lean): caveat H5. The archimedean lattice Lambda_v of E_v (lamV D w)
+# is computed from D; that it has the invariants g2 = c4/12, g3 = c6/216 of E_v is proved from the named classical
+# hypothesis below (and from nothing else).
+LatticeUniformization	18	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)
