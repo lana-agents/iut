@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.Multiradial.PrimeStrip.PivBadH3
 
 /-!
 # Evaluation sections and Gaussian values at the genuine `Π_v` (MR30 Phase I, WP-B2c)
@@ -70,7 +71,7 @@ namespace Iut.Multiradial.MonoTheta
 attribute [local instance low] Classical.propDecidable
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.CoordChange Iut.Multiradial.PrimeStrip
-open NumberField Anabelian Anabelian.Genuine
+open NumberField Anabelian Anabelian.Genuine Iut.Multiradial.PrimeStrip.GaloisLimit
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
@@ -215,10 +216,10 @@ theorem thetaClassV_evalPoint (h : ThetaYddCompatV hv) (a : ℤ) (j : ℕ) (u : 
             piYddTemp hv),
           ((Mu.val (c ⟨_, hP⟩) : (OmV D v)ˣ) : OmV D v) =
             (τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) β / β *
-              ((τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) ζ / ζ) := by
-  obtain ⟨x, -, H⟩ := thetaClassPull_evalPoint (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
-    mem_canonical_iff hi hgp_Xv_le (tateS hv).hC a j u hu
-  exact ⟨x, fun hVx n _ hn c hc => H (Vv D v) (Vv_comap D v) hVx (piYddTemp hv) h n hn c hc⟩
+              ((τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) ζ / ζ) :=
+  (thetaClassPull_evalPoint (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hi
+    hgp_Xv_le (tateS hv).hC a j u hu).elim fun x hx =>
+      ⟨x, fun hVx n _ hn c hc => hx.2 (Vv D v) (Vv_comap D v) hVx (piYddTemp hv) h n hn c hc⟩
 
 end Eval
 
