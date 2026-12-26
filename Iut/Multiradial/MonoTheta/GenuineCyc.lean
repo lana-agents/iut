@@ -87,6 +87,8 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 /-! ### `hG`: `G_{K_v}` is center-free (proved) -/
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the torsion-freeness instance `K_v → K̄_v` is found only with a larger budget
 /-- **`G_{K_v}` has trivial center** (the hypothesis `hG` of `cyclotomicRigidity_env` /
 `etThCor219Cyc_of`; proved, no debt). `G_{K_v} = Gal(K̄_v/K_v)` with `K̄_v` the algebraic closure of
 `K_v` in `Ω`; `K_v` is a finite extension of `ℚ_p` (`LocalConstruct.finite_padicAlgebra`), and
