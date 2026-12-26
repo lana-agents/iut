@@ -126,7 +126,9 @@ No named hypothesis is used.
 * (c): the Frobenioids `F^⊛_MOD`, `F^⊛_mod`, `F^{⊛ℝ}`, the `F⊩`-prime-strips and the
   per-label copies `j ∈ F^⋇_l`; the statement that `M^⊛_mod` is **not** log-link compatible
   (Rem. 3.10.1 (i), a non-existence statement about Frobenioid isomorphisms) is **not
-  formalised**.
+  formalised**. (WP-MOD, `Multiradial/ModFrob/`: `F^⊛_MOD`, `F^⊛_mod` and their realifications
+  for the datum (c), one copy per label, their equivalence, degrees, and the "MOD" clause of
+  (ii)(c).)
 -/
 
 noncomputable section

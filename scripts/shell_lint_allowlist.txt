@@ -1937,3 +1937,14 @@ Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Pm	def
 Iut.Multiradial.Theater.DPmEllHT.Iso.compat_Ell	def
 Iut.Multiradial.Theater.DThetaBridge.isTheta	def
 Iut.Multiradial.HorizArcElt.compat	def
+Iut.Multiradial.ModFrob.TorObj.nonempty	def
+Iut.Multiradial.ModFrob.TorObj.free	def
+Iut.Multiradial.ModFrob.TorObj.trans	def
+Iut.Multiradial.ModFrob.TorObj.τ_val	def
+Iut.Multiradial.ModFrob.TorObj.τ_smul	def
+Iut.Multiradial.ModFrob.TorHom.ψ_smul	def
+Iut.Multiradial.ModFrob.TorHom.integral	def
+Iut.Multiradial.ModFrob.IdObj.principal	def
+Iut.Multiradial.ModFrob.IdObj.almost	def
+Iut.Multiradial.ModFrob.IdHom.integral	def
+Iut.Multiradial.ModFrob.RlfHom.integral	def
