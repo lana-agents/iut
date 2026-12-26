@@ -12,12 +12,12 @@ import Iut.Tripod.Main
 `Iut.InitialThetaData` of IUT I, Definition 3.1, as formalised, has an instance
 (`Iut.NonVacuity.exists_initialThetaData`: one with `ℓ ≥ 7` and `j(E) = 21952/9`). Statements
 quantifying over `D : InitialThetaData.{0}` (such as `thm311` of `Iut/Multiradial/Thm311.lean`)
-are therefore not vacuous *because of `InitialThetaData`*; their own hypotheses (`Phase1Hyp D`)
-are a separate question (`Plans/NonVacuity.md`, §3).
+are therefore not vacuous *because of `InitialThetaData`*; their own hypotheses (the Phase I
+hypothesis bundle) are a separate question (`Plans/NonVacuity.md`, §3).
 
 Scope: this is non-vacuity of `InitialThetaData` as formalised. Definition 3.1 (a)–(c) are literal;
 (d)–(f) are in the record model, with a genuine `K`-core and record-model type and theta-root
-conditions (debt `IsThetaRootModel`, MR13/MR14). It is not a statement about a stack/tempered
+conditions (the theta-root debt, MR13/MR14). It is not a statement about a stack/tempered
 formalisation of Definition 3.1.
 
 ## The instance
