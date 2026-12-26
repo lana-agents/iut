@@ -9,8 +9,9 @@
 pre-IUT inputs (§3). It is the conjunction of everything the library currently states about IUT III,
 Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much weaker:
 
-- (i) is stated for a raw output that lacks the splitting monoids `Ψ^⊥_LGP`, the action of `Ism` on the
-  packets and archimedean log-volumes. Its functoriality part is formal given `run`, as in the paper.
+- (i) is stated for a raw output that lacks the splitting monoids `Ψ^⊥_LGP` and the action of `Ism` on
+  the packets. (Since WP-ARC2, #98, it has archimedean log-volumes, normalised by the mono-analytic
+  integral structures; §2.) Its functoriality part is formal given `run`, as in the paper.
   Its last clause covers the `V^non`-parts and (WP-ARC) the whole `D⊢`-prime-strips, but at `V^arc`
   only the horizontal arrows enter, and their fullness there holds by construction.
 - (ii) and (iii) are conjunctions of partial results. There is no single theorem `thm311_ii` or
@@ -22,8 +23,10 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
   ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
-- **`thm311` may be vacuous.** The library constructs no `InitialThetaData` (IUT I Def 3.1), so it is not
-  shown that any `D` exists. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
+- **`thm311` may be vacuous.** `InitialThetaData` is nonempty
+  (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
+  as formalised: Def 3.1 (a)–(c) literal, (d)–(f) record model), but no `D` is shown to satisfy
+  `Phase1Hyp D`. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
   formalised (§3.1).
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
@@ -123,7 +126,7 @@ only through its unit portion.
 |---|---|---|
 | input procession `Prc(n,∘D⊢_T)` | `coricProc D n` | constant procession of the tautological `∘D⊢`; does not depend on `n`. **Caveat H5:** the input sees only `TM^⊢`-objects at `V^arc`; since WP-ARC (#91) the archimedean `D_v` is `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under the named debt `LatticeUniformization`, which `thm311` does not use), not the fixed `E_{Λ₀}`; its comparison with the Aut-holomorphic orbispace of `E_v` is not formalised |
 | étale-picture symmetries | `etalePicture D n n' := Set.univ` | the full poly-isomorphism (**by definition**) |
-| raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; constant functor, naturality **by construction**). **Missing:** archimedean log-volumes; the action of `Ism` on the packets (only model-level invariances, `componentVol_proj_modelAut`). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
+| raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; constant functor, naturality **by construction**). Since WP-ARC2 (#98) the procession-normalised log-volumes of the archimedean packets (`Raw.arcNvolF`, `LogShell.arcProcVol`; packet-normalisation and invariance under the readings proved; `μ^log(I) = 0` and naturality **by construction**; normalised by the mono-analytic `I`, not the holomorphic `O`). **Missing:** the action of `Ism` on the packets (only model-level invariances, `componentVol_proj_modelAut`). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
 | (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. The theta class `thetaClassV` (WP-B0c) exists, conditional on the flagged `ThetaYddCompatV`, but is **not used** |
 | (c) | `Raw.modF`, `modPosF` | `M^⊛_MOD(∘D^⊚) ⊆ ∏_v K_v`, one copy, **the same for every input** (**by construction**); positions in the packets read through all identifications (union over them, **by construction**). **Missing:** the Frobenioids `F^⊛_MOD ≅ F^⊛_mod`, the per-label copies |
 | (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images and **trivially on all other components** (a gap, not a claim of the paper) |
@@ -161,7 +164,8 @@ None of these is a proof of the corresponding paper statement:
 vertex; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
 `oxMu_aut_fixes_torsion`; `etalePicture := Set.univ`; `thetaLink := Set.univ`; (WP-ARC) the fullness
 of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_univ` and the `V^arc`-part
-of the third conjunct of `Thm311i`; `Raw.arcIntegralF_map_run` (constant functor).
+of the third conjunct of `Thm311i`; `Raw.arcIntegralF_map_run` and (WP-ARC2) `Raw.arcNvolF_map_run`
+(constant functors).
 
 ---
 
@@ -183,9 +187,10 @@ in the library. The bundle itself has the line
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
 
-**Vacuity.** Apart from the possibly false conjunct above: the library constructs no
-`InitialThetaData` (IUT I Def 3.1; this needs an elliptic curve with the required level structure and
-places), so `thm311` is not shown to apply to any `D`. It is a statement `∀ D, Phase1Hyp D → …`.
+**Vacuity.** Apart from the possibly false conjunct above: `InitialThetaData` is nonempty
+(`Iut.NonVacuity.exists_initialThetaData`; as formalised: IUT I Def 3.1 (a)–(c) literal, (d)–(f)
+record model), but `thm311` is not shown to apply to any `D`, since no `D` is shown to satisfy
+`Phase1Hyp D`. It is a statement `∀ D, Phase1Hyp D → …`.
 
 ### 3.2 Derived, not assumed
 
@@ -236,3 +241,22 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 ```
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
+
+---
+
+## WP-ARC2 (PR #98, 2026-12-26): archimedean places, continued
+
+Not used by `thm311` except through the new raw component `Raw.arcNvolF` (which changes the type of
+`raw D` and the tuple `run D`, not any conjunct). New results, with their inputs:
+
+- `Theater/FCircLocArc.lean`: `F^⊚|_v ≅ F_v` at `v ∈ V^arc` (`fCircLocArcIso`), under
+  `LatticeUniformization` and the new published debt `WeierstrassAnalyticIso` (Silverman AEC VI
+  Prop 3.6 (b); plan §3.1 row 22). The Aut-holomorphic space is computed from `E_F ⊗ F̄` and `ι`; the
+  Frobenioid part is `C_v` by definition; the Kummer compatibility holds by construction.
+- `Theater/NFBridgePsiArc.lean`: `ψ^NF` at `V^arc` is the full poly-isomorphism onto `F^⊚|_v` (by
+  definition), nonempty, and bijective onto the `D`-parts (Cor 5.3 (ii) at `V^arc`, proved). `HT` has no
+  archimedean `D-NF`-arrow, so no lying-over condition is imposed.
+- `LogShell/ArcPacketVol.lean`: archimedean packet log-volumes (IUT III Prop 3.9 (i), (ii) at `∞`);
+  scaling law and invariance under the readings proved; normalisation relative to `I` by definition.
+- `ModFrob/HaarArc.lean`: `deg_eq_logVol_all`, the degree of an object of `F^⊛_mod` by Haar log-volumes at
+  all places (archimedean scalars `[K_v : (F_mod)_v]⁻¹` computed); no hypothesis.

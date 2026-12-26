@@ -200,6 +200,14 @@ Iut.Frobenioid.IsFrobenioid.preStep_mono	def
 Iut.Frobenioid.IsFrobenioid.preStep_span	def
 Iut.Frobenioid.IsFrobenioid.pullback_lb	def
 Iut.Frobenioid.FracIdealHom.integral	def
+# WP-KAPPA (2026-12-26, PR #94): IsKappaCoric is the definition of a κ-coric function (IUT I Rem 3.1.7 (i),
+# the three displayed conditions); its fields are the defining conditions, tagged `def`.
+Iut.Multiradial.Kappa.IsKappaCoric.algebraic	def
+Iut.Multiradial.Kappa.IsKappaCoric.avoid_inf	def
+Iut.Multiradial.Kappa.IsKappaCoric.avoid_root	def
+Iut.Multiradial.Kappa.IsKappaCoric.ne_zero	def
+Iut.Multiradial.Kappa.IsKappaCoric.poles	def
+Iut.Multiradial.Kappa.IsKappaCoric.root_of_unity	def
 Iut.Multiradial.Theater.DHT.IsoClass.compat_Ell	def
 Iut.Multiradial.Theater.DHT.IsoClass.compat_NF	def
 Iut.Multiradial.Theater.HT.Iso.compat_Ell	def

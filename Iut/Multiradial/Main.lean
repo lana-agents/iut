@@ -146,6 +146,8 @@ variable (D : InitialThetaData.{0})
   `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications;
 * (a_∞) `Raw.arcIntegralF` (WP-ARC): regions of the archimedean tensor packets in the model
   coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`);
+* (a'''_∞) `Raw.arcNvolF` (WP-ARC2): procession-normalised log-volume functions on the archimedean
+  packets (IUT III Prop. 3.9 (i), (ii) at `∞`), normalised by the mono-analytic integral structures;
 * (b') `Raw.splitPosF` (WP-RAW3, `Multiradial/RawSplit.lean`): families of packet elements; datum
   the positions of the field-side splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at `w ∈ V^bad`
   (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b)), read through all identifications. Not the
@@ -155,32 +157,34 @@ The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and, s
 (a'), (a''), (a'''), (c'), (b') through the action of the copies of `Ism(P_{j,t,v})` on the tensor
 packets
 (`LogShell.ismPacket`; naturality `Raw.*_map_smul`, from `TensorPacket.map_ismPacket`). It acts
-**trivially on (b), (c) and (a_∞)**: for (c) this matches the paper (the field is not acted on;
-its copies in the packets are (c')); for (b) and (a_∞) it is a gap ((b) is not in the packets;
-the `ℤ/2`-copies at `V^arc` do not act on the archimedean packets). -/
+**trivially on (b), (c), (a_∞) and (a'''_∞)**: for (c) this matches the paper (the field is not
+acted on; its copies in the packets are (c')); for (b), (a_∞), (a'''_∞) it is a gap ((b) is not in
+the packets; the `ℤ/2`-copies at `V^arc` do not act on the archimedean packets). -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
     (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
       (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D)
-        (Raw.pairF (Raw.arcIntegralF D) (Raw.splitPosF D))))))))
+        (Raw.pairF (Raw.arcIntegralF D) (Raw.pairF (Raw.arcNvolF D) (Raw.splitPosF D)))))))))
   act _ :=
     { smul := fun β x => (β • x.1, β • x.2.1, x.2.2.1, x.2.2.2.1, β • x.2.2.2.2.1,
-        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.2)
+        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.2.1,
+        β • x.2.2.2.2.2.2.2.2.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) (Prod.ext (one_smul _ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (one_smul _ x.2.2.2.2.1)
           (Prod.ext (one_smul _ x.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.1)
-            (Prod.ext rfl (one_smul _ x.2.2.2.2.2.2.2.2))))))))
+            (Prod.ext rfl (Prod.ext rfl (one_smul _ x.2.2.2.2.2.2.2.2.2)))))))))
       mul_smul := fun β γ x => Prod.ext (mul_smul β γ x.1) (Prod.ext (mul_smul β γ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (mul_smul β γ x.2.2.2.2.1)
           (Prod.ext (mul_smul β γ x.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.1)
-            (Prod.ext rfl (mul_smul β γ x.2.2.2.2.2.2.2.2)))))))) }
+            (Prod.ext rfl (Prod.ext rfl (mul_smul β γ x.2.2.2.2.2.2.2.2.2))))))))) }
   amap _ _ f := LogShell.Ind2At.map f
   natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1)
     (Prod.ext (Raw.volF_map_smul D f β x.2.1) (Prod.ext rfl (Prod.ext rfl
       (Prod.ext (Raw.integralF_map_smul D f β x.2.2.2.2.1)
         (Prod.ext (Raw.nvolF_map_smul D f β x.2.2.2.2.2.1)
           (Prod.ext (Raw.modPosF_map_smul D f β x.2.2.2.2.2.2.1)
-            (Prod.ext rfl (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2))))))))
+            (Prod.ext rfl (Prod.ext rfl
+              (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2.2)))))))))
 
 /-- **The (Ind2)-indeterminacy fixes the integral structures and the log-volumes** of the raw
 output. IUT III, Theorem 3.11 (i), regards the data (a), "equipped with the procession-normalized
@@ -207,17 +211,19 @@ independence of the identifications by construction, the datum being the union o
 `Aut(G_v)`-stability gives that each reading is exactly the lattice,
 `reading_packetIntegral`); (a''') `Raw.procNormVol_map` and `packetVol_map` (proved); (c')
 `Raw.modPosF_map_run` (relabelling proved; independence of the identifications by construction,
-the datum being the union over all of them). -/
+the datum being the union over all of them); (a_∞), (a'''_∞) **by construction** (fixed values in
+the model coordinates; the independence of the identifications is proved,
+`ArcReading.image_act_arcIntegral`, `ArcReading.arcPacketVol_act`). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
       Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P,
-      Raw.splitPosRun D P),
+      Raw.arcNvolRun D P, Raw.splitPosRun D P),
     fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
       (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
         (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
           (Prod.ext (Raw.modPosF_map_run D f) (Prod.ext (Raw.arcIntegralF_map_run D f)
-            (Raw.splitPosF_map_run D f))))))))⟩
+            (Prod.ext (Raw.arcNvolF_map_run D f) (Raw.splitPosF_map_run D f)))))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
