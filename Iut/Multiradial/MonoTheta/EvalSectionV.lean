@@ -31,9 +31,14 @@ Cor. 2.5 (ii)).
   Kummer cocycle of an `n`-th root of **`s_v^{−a²}·Θ̈(i)`**, up to a coboundary.
 * **`thetaClassV_evalPoint`**: the same for `thetaClassV hv n h` at the fixed base point `Vv D v`,
   with `ThetaYddCompatV hv` as an **explicit hypothesis**, and **assuming** `φ(Vv D v) ≤ x.A`.
-* **`evalSecAt`**: the tempered section `G_{K_v} → Π^tp_{X̲_v}` (at a base point `V' ≤ A`) of a
-  place `A` of `Ω_v` over a `K_v`-rational point of `X̲_v` (`Kummer.tempPointSection` at the data
-  of `D`), continuous, a section of `augT` (`augT_evalSecAt`, `continuous_evalSecAt`).
+* **`evalSecAt`**: the tempered section `G_{K_v} → Π^tp_{X̲_v}` (at a base point `V' ≤ x.A`) of a
+  place `x.A` of `Ω_v` over a `K_v`-rational point `x` of `X̲_v` (`Kummer.tempPointSection` at the
+  data of `D`); continuous, a section of `augT` (`continuous_evalSecAt`, `augT_evalSecAt`).
+* **`evalSecV`**: `evalSecAt` moved to the base point `Vv D v` of `Π_v` along an isomorphism `η` of
+  tempered fibre functors (an input), `σ ↦ η⁻¹ ∘ s_x(gσg⁻¹) ∘ η`; proved to be a continuous section
+  of `augTemp : Π_v → G_{K_v}` (`continuous_evalSecV`, `augTemp_evalSecV`). `η` exists by
+  `nonempty_fibreIso_V` (from the debts `PivCountable`, `PivGalSurj`; pass-through), packaged in
+  `exists_evalSecV`.
 
 ## Honest scope
 
@@ -41,12 +46,13 @@ Cor. 2.5 (ii)).
   base point `Vv D v` of `Π_v` is fixed once and for all, and nothing relates it to the evaluation
   points; so `thetaClassV_evalPoint` **assumes** `φ(Vv D v) ≤ x.A`. Moving the computation to
   another base point needs the base-point independence of the class, which is **not** proved.
-* `evalSecAt` is a section at the base point `V'` (with `V' ≤ A`), **not** at `Vv D v`. Moving it
-  to `Vv D v` needs an isomorphism of fibre functors (existence: `PrimeStrip.exists_tempFibre_iso`
-  from `PivCountable`, `PivGalSurj`) and the compatibility of the induced conjugation with `augT`;
-  this is **not** done here. That the rational point lies over an evaluation point (the Tate
-  coordinate of `X̲_v`) is not proved either. So `evalSecAt` is not yet *the* evaluation section of
-  IUT I Ex. 4.4 (i), and WP-B2b's sections `s` and WP-H2e's `sec` remain inputs.
+* `evalSecV` is a section for **any** rational point `x` (with `t` integral at `x`). That `x` lies
+  over an evaluation point (the Tate coordinate of `X̲_v`) is **not** proved, nor that `evalSecV`
+  takes values in `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` (this needs `χ_v`, `ε_v` on the moved Galois elements).
+  So `evalSecV` is not yet *the* evaluation section of IUT I Ex. 4.4 (i), and the value of
+  `thetaClassV` along it is not computed. WP-B2b's sections `s` and WP-H2e's `sec` remain inputs
+  (`sec` is also indexed by `G_v = Gal(Q̄_p/K_v)`, while `evalSecV` has source `Gal(k̄/K_v)`,
+  `k̄ ⊆ Ω_v`).
 * As in WP-B2a: only the open subgroup of the decomposition group fixing the levels is covered,
   rational points of the level exist over `K_v` only if `u ∈ K_v`, and `i` is an input.
 -/
