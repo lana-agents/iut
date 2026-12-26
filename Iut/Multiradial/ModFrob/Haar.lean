@@ -247,7 +247,7 @@ section Measure
 variable [∀ w : FinitePlace (Fmod D), MeasurableSpace (Kfin D w)]
   [∀ w : FinitePlace (Fmod D), BorelSpace (Kfin D w)]
 
-/-- **The Haar scaling constant `c_v > 0` of `K_v`, `v ∈ V^non`.** -/
+/-- **The Haar scaling factor `c_v > 0` of `K_v`, `v ∈ V^non`.** -/
 def cV (w : FinitePlace (Fmod D)) : ℝ := haarExp (unif w)
 
 lemma cV_pos (w : FinitePlace (Fmod D)) : 0 < cV w := haarExp_pos (norm_unif_lt_one w)
