@@ -523,8 +523,8 @@ import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
-import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.LogShell.PacketHaar
+import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket

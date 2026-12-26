@@ -12,7 +12,8 @@ import Iut.Multiradial.ModFrob.HaarModulus
 
 IUT III, Proposition 3.9 (i) (`references/iut3.txt` l.6608–6640): "the `p_{v_ℚ}`-adic log-volume
 on each of the direct summand `p_{v_ℚ}`-adic fields of `I^ℚ(^αF_{v_ℚ})`, `I^ℚ(^AF_{v_ℚ})`, and
-`I^ℚ(^{A,α}F_v)` [...] determines [cf. [AbsTopIII], Proposition 5.7, (i)] log-volumes [...] such that
+`I^ℚ(^{A,α}F_v)` [...] determines [cf. [AbsTopIII], Proposition 5.7, (i)] log-volumes [...]
+such that
 the log-volume of each of the "local holomorphic" integral structures of Proposition 3.1, (ii) [...]
 is equal to zero. Here, we assume that these log-volumes are normalized so that multiplication of
 an element of `M(−)` by `p_v` corresponds to adding the quantity `−log(p_v) ∈ ℝ`; we shall refer to
@@ -36,7 +37,8 @@ This file identifies them on the packets with **one** label (`ι` a subsingleton
 
 * `oneFactorAlgEquiv`: `⊗_{t ∈ ι} K_{c t} ≅ K_{c i₀}` as `ℚ_p`-algebras (Mathlib's
   `PiTensorProduct.subsingletonEquiv` is multiplicative). `oneFactorEquiv`: the composite
-  `E : K_v ≅ ⊗_{t ∈ ι} K_{c t}` with WP-A3's `completionAlgEquivFactor`, for the place `v = c i₀ ∣ p`.
+  `E : K_v ≅ ⊗_{t ∈ ι} K_{c t}` with WP-A3's `completionAlgEquivFactor`, for the place
+  `v = c i₀ ∣ p`.
 * **`image_closedBall_oneFactorEquiv`**: `E(O_{K_v}) = (R_I)^∼`. The maximal order of the
   one-factor packet is the unit ball of `K_v`. `⊆`: `E(O_{K_v})` is a bounded `ℤ_p`-subalgebra,
   hence finitely generated (WP-A3's `fg_of_subset_closedBall`), so its elements are integral. `⊇`:
@@ -145,7 +147,8 @@ lemma coe_unitBallSubalgebra :
     ((unitBallSubalgebra p i₀ h : Set (Tensor K (.finite p) c))) =
       oneFactorEquiv p i₀ h '' closedBall 0 1 := rfl
 
-/-- **The maximal order of a one-label packet is the unit ball of `K_v`**: `E(O_{K_v}) = (R_I)^∼`. -/
+/-- **The maximal order of a one-label packet is the unit ball of `K_v`**:
+`E(O_{K_v}) = (R_I)^∼`. -/
 theorem image_closedBall_oneFactorEquiv :
     letI := padicAlgebra h.residueChar_finPart
     oneFactorEquiv p i₀ h '' closedBall 0 1 = integral p c := by
