@@ -49,7 +49,17 @@ supplies `F_mod^×` resp. the units of `(F_mod)_v`).
   "`f` restricts to a root of unity at `e`" is read as: some power `fⁿ = h ∈ k(x)` has no zero or
   pole at `e` and `h(e)` is a root of unity. This is independent of the choice of the point over `e`,
   because roots of unity are closed under `n`-th roots.
-* **Proved:** `fsol_isKappaCoric` (existence of a κ-coric `f_sol` of degree 4).
+* **Proved: the radial/coric decoupling of IUT III, Rem. 2.3.2** at the level of the
+  pseudo-monoids. The paper: "the reconstruction of ∞κ-coric structures from ∞κ×-structures via
+  restriction of Kummer classes [...] may be regarded as a decoupling into radial [...] and coric
+  [i.e., the quotient of `‡M^×_{∞κ×v_j} ≅ ‡M^×_{v_j}` by its torsion subgroup] components".
+  `constSet g f` is the set of constants `c` with `c · f` ∞κ-coric. Two such constants differ by
+  a root of unity (`isOfFinOrder_div_of_mem_constSet`), and `μ · constSet ⊆ constSet`
+  (`mul_mem_constSet`). So `f ↦ (constSet f)⁻¹ μ ∈ k^×/μ` is well defined on `M^{∞κ×}`, with
+  values in `U_L μ/μ`, and its kernel is `M^{∞κ}`
+  (`isInfKappaCoric_iff_isOfFinOrder_of_mem_constSet`). The map itself is not packaged as a
+  function into a quotient group.
+* **Proved:** `exists_fsol_isKappaCoric` (existence of a κ-coric `f_sol` of degree 4).
   `f_sol = ((x - a)⁴ + α g(x)) / (x - a)⁴`, with `a` not a root of `g` and `α ∈ {1, 2}`. Its only
   pole is `a` (order `4`), its value at each strictly critical point is `1`, it is regular and
   non-zero at the cusp `∞`, and for one of `α = 1, 2` its four zeroes are not all equal. It is
@@ -202,6 +212,58 @@ theorem IsInfKappaCoricTimes.isInfKappaCoric_iff {U : Subgroup kˣ} {f : M}
       rw [← map_pow, ← map_pow, hcN, map_one, map_one]
     rw [map_pow, he₀, ← pow_mul, mul_pow, mul_comm m (m * n * r),
       pow_mul (algebraMap (RatFunc k) M (RatFunc.C (c : k))) (m * n * r) m, hA, one_pow, one_mul]
+
+/-! ### The radial/coric decoupling of ∞κ×-coric elements (IUT III, Rem. 2.3.2) -/
+
+/-- **The constants `c ∈ k^×` with `c · f` ∞κ-coric** ("the reconstruction of ∞κ-coric structures
+from ∞κ×-structures", IUT III, Rem. 2.3.2). A definition. -/
+def constSet (g : k[X]) (f : M) : Set kˣ :=
+  {c | IsInfKappaCoric g (algebraMap (RatFunc k) M (RatFunc.C (c : k)) * f)}
+
+/-- **Two constants making `f` ∞κ-coric differ by a root of unity** (given a strictly critical
+point `e`). From IUT I, Rem. 3.1.7 (i) (`IsKappaCoric.isOfFinOrder_of_mul`). Proved. -/
+theorem isOfFinOrder_div_of_mem_constSet {f : M} {c c' : kˣ} (hc : c ∈ constSet g f)
+    (hc' : c' ∈ constSet g f) {e : k} (he : g.IsRoot e) : IsOfFinOrder (c / c') := by
+  obtain ⟨n, hn, h, hh, hhe⟩ := hc
+  obtain ⟨m, hm, h', hh', hhe'⟩ := hc'
+  -- `hᵐ = (c/c')^{nm} h'ⁿ` in `k(x)`
+  have key : h ^ m = RatFunc.C (((c / c' : kˣ) : k) ^ (n * m)) * h' ^ n := by
+    apply (algebraMap (RatFunc k) M).injective
+    have ha' : algebraMap (RatFunc k) M (RatFunc.C (c' : k)) ≠ 0 :=
+      (_root_.map_ne_zero _).2 ((_root_.map_ne_zero _).2 c'.ne_zero)
+    simp only [map_pow, map_mul, hhe, hhe', Units.val_div_eq_div_val, map_div₀]
+    rw [div_pow, ← pow_mul, ← pow_mul, mul_pow, mul_pow, mul_comm m n, div_mul_eq_mul_div,
+      eq_div_iff (pow_ne_zero _ ha')]
+    ring
+  have h1 := isOfFinOrder_of_pow (Nat.mul_pos hn hm)
+    (IsKappaCoric.isOfFinOrder_of_mul (hh'.pow hn) (key ▸ hh.pow hm) he)
+  exact Units.isOfFinOrder_val.1 h1
+
+/-- **Root-of-unity multiples stay in `constSet`.** Proved. -/
+theorem mul_mem_constSet {f : M} {c ζ : kˣ} (hc : c ∈ constSet g f) (hζ : IsOfFinOrder ζ) :
+    ζ * c ∈ constSet g f := by
+  have hζ' : IsOfFinOrder (algebraMap (RatFunc k) M (RatFunc.C (ζ : k))) :=
+    (algebraMap (RatFunc k) M).toMonoidHom.isOfFinOrder
+      ((RatFunc.C (K := k)).toMonoidHom.isOfFinOrder (Units.isOfFinOrder_val.2 hζ))
+  have := IsInfKappaCoric.mul_of_isOfFinOrder hc hζ'
+  unfold constSet
+  rwa [Set.mem_setOf_eq, Units.val_mul, map_mul, map_mul, mul_assoc]
+
+/-- **The decoupling (IUT III, Rem. 2.3.2), kernel part**: an ∞κ×-coric `f` is ∞κ-coric iff the
+constants making it ∞κ-coric are roots of unity, i.e. iff its class in `k^×/μ` is trivial (given
+a strictly critical point). So `f ↦ (constSet f)⁻¹ ∈ k^×/μ` is well defined on `M^{∞κ×}` (by
+`isOfFinOrder_div_of_mem_constSet`, `mul_mem_constSet`), lands in `U_L · μ / μ`, and has kernel
+`M^{∞κ}`. Proved. -/
+theorem isInfKappaCoric_iff_isOfFinOrder_of_mem_constSet {f : M} {c : kˣ}
+    (hc : c ∈ constSet g f) {e : k} (he : g.IsRoot e) :
+    IsInfKappaCoric g f ↔ IsOfFinOrder c := by
+  constructor
+  · intro hf
+    have h1 : (1 : kˣ) ∈ constSet g f := by simpa [constSet] using hf
+    simpa using isOfFinOrder_div_of_mem_constSet hc h1 he
+  · intro hcf
+    have := mul_mem_constSet hc hcf.inv
+    simpa [constSet] using this
 
 end InfKappa
 

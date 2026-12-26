@@ -47,6 +47,8 @@ closure `D.Fbar` chosen in `D`), and `L = (F_mod)_v` for a finite place `v` of `
   **`exists_fsol`** / **`exists_fsolV`**: a κ-coric `f_sol` of degree 4. It is defined over
   `F_mod` (`fsol_defined_over_Fmod`: it is the image of the same formula over `F_mod` under
   `F_mod(x) → F̄(x)`).
+* `decoupling`: the radial/coric decoupling of IUT III, Rem. 2.3.2 (`M^{∞κ×} → U_L μ/μ`,
+  kernel `M^{∞κ}`).
 * Divisibility and the cyclotomic property hold by the generic lemmas
   (`IsInfKappaCoric.pow`, `isInfKappaCoric_of_pow`, `exists_pow_eq`,
   `isInfKappaCoric_of_isOfFinOrder`, `IsInfKappaCoric.mul_of_isOfFinOrder`); they are not
@@ -212,6 +214,19 @@ theorem mem_MInfKappa_iff_of_mem_MInfKappaTimes {f : LbarC D} (hf : f ∈ MInfKa
       algebraMap (RatFunc D.Fbar) (LbarC D) h = f ^ n ∧ ordAt e h = 0 ∧
         IsOfFinOrder (value e h) :=
   IsInfKappaCoricTimes.isInfKappaCoric_iff hf he
+
+/-- **The radial/coric decoupling at `D` (IUT III, Rem. 2.3.2)**: for `f ∈ M^{∞κ×}` there is
+`c ∈ U_L = F_mod^×` with `c · f ∈ M^{∞κ}`; any two constants `c, c' ∈ F̄^×` with this property
+differ by a root of unity; and `f ∈ M^{∞κ}` iff such a `c` is a root of unity. Proved (from the
+generic `isOfFinOrder_div_of_mem_constSet`,
+`isInfKappaCoric_iff_isOfFinOrder_of_mem_constSet`). -/
+theorem decoupling {f : LbarC D} (hf : f ∈ MInfKappaTimes D) :
+    (∃ c ∈ ULmod D, c ∈ constSet (gMod D) f) ∧
+    (∀ c c', c ∈ constSet (gMod D) f → c' ∈ constSet (gMod D) f → IsOfFinOrder (c / c')) ∧
+    (∀ c ∈ constSet (gMod D) f, f ∈ MInfKappa D ↔ IsOfFinOrder c) := by
+  obtain ⟨e, he⟩ := exists_root_gMod D
+  exact ⟨hf, fun c c' hc hc' => isOfFinOrder_div_of_mem_constSet hc hc' he,
+    fun c hc => isInfKappaCoric_iff_isOfFinOrder_of_mem_constSet hc he⟩
 
 instance isAlgebraic_Fbar : Algebra.IsAlgebraic ℚ D.Fbar := by
   haveI : Algebra.IsAlgebraic D.F D.Fbar := IsAlgClosure.isAlgebraic

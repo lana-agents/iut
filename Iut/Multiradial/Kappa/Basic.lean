@@ -56,6 +56,17 @@ This file is **generic** (any field `k`, any polynomial `g`): the instantiation 
   `value_pow` when `f` has no pole at `a` (**proved**).
 * **`IsKappaCoric g f`**: the three displayed conditions, literally as above (a definition; it
   carries no theorem).
+* **Proved** (IUT I, Rem. 3.1.7 (i), (ii)):
+  - `IsKappaCoric.isOfFinOrder_of_mul`: "if `c ∈ \bar{L}` and `f` are such that both `f` and
+    `c · f` are κ-coric, then `c` is a root of unity" (given a root of `g`);
+  - `IsKappaCoric.not_inv`: "whenever `f ∉ \bar{L}`, it is never the case that both `f` and
+    `f⁻¹` are κ-coric";
+  - `isKappaCoric_C_iff`: the constant κ-coric functions are the roots of unity;
+  - `IsKappaCoric.pow`, `isKappaCoric_of_pow` (`k` algebraically closed): `fⁿ` (`n > 0`) is
+    κ-coric iff `f` is. This is the content of "an element `f ∈ \bar{L} · L_C` is κ-coric if and
+    only if it is ∞κ-coric" (`Kappa/InfKappa.lean`);
+  - `mem_range_C_of_ordAt_eq_zero`: a rational function over an algebraically closed field without
+    zeroes or poles in `k` is constant.
 -/
 
 open Polynomial
