@@ -104,4 +104,112 @@ theorem thetaClassV_eq_res (h : ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
 
 end Class
 
+section Eval
+
+variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
+
+set_option maxHeartbeats 2000000 in
+-- as for `CoordChange.thetaClassFull_evalPoint`
+include hi in
+/-- **The theta class of `X̲_v` at the evaluation points is the Gaussian** (IUT II Cor. 2.4 (ii)
+(c), Cor. 2.5 (ii); `CoordChange.thetaClassFull_evalPoint` at the data of `D`; no flagged
+hypothesis): for every label `a`, level `N = 2(j+1)` and `u ∈ K_v^×` with `u^N = s_v^a·i`, there
+is MR14's `K_v`-rational point `x` over `u` such that at every base point `V'` with `φ(V') ≤ x.A`
+(such `V'` exist: `CoordChange.exists_valX_eq`), every representative of
+`thetaClassAtV hv V' hV' n` (`n ∣ N`) is, on the Galois elements of `D_{V'}` whose conjugate fixes
+`L 0` and `L j`, the Kummer cocycle of an `n`-th root of `s_v^{−a²}·Θ̈(i)`, up to a coboundary. -/
+theorem thetaClassAtV_evalPoint (a : ℤ) (j : ℕ) (u : (Kv D v)ˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint (sv hv) i a) :
+    haveI := thetaSysL_fact (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+      (canonicalValuationSubring (Kv D v)) mem_canonical_iff
+    haveI := thetaSysL_etale (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+      (canonicalValuationSubring (Kv D v)) mem_canonical_iff
+    ∃ (x : RatPoint (fieldData (transcendental_tau (tateS hv).t.tateCurve)
+        (thetaSysL (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+          (canonicalValuationSubring (Kv D v)) mem_canonical_iff j)
+        (thetaSysL_open (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+          (canonicalValuationSubring (Kv D v)) mem_canonical_iff j))),
+      (∃ W : ValuationSubring (FFClosure (curveE (tateS hv).t.tateCurve)), W ≤ x.A ∧
+        W.comap (algebraMap (Kv D v) (FFClosure (curveE (tateS hv).t.tateCurve))) =
+          canonicalValuationSubring (Kv D v)) ∧
+      ∀ (V' : ValuationSubring (OmV D v))
+        (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v)),
+      valX (tateS hv).hC (V := V') ≤ x.A → ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+      ∀ (c : ContH1.cocycles (piYddPre (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+          mem_canonical_iff hgp_Xv_le (tateS hv).hC hV') (Mu n (OmV D v)))
+        (_ : ContH1.mk c = thetaClassAtV hv V' hV' n),
+      ∃ β ζ : OmV D v, β ^ n = algebraMap (Kv D v) (OmV D v)
+          (((sv hv : (Kv D v)ˣ) : Kv D v) ^ (-a ^ 2) * etaleTheta (tateS hv).t i) ∧ β ≠ 0 ∧
+        ζ ^ n = 1 ∧ ζ ≠ 0 ∧
+        ∀ (τ : decompositionGroup (DGv D v).R V')
+          (hτ0 : ∀ x ∈ thetaSysL (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+              (canonicalValuationSubring (Kv D v)) mem_canonical_iff 0,
+            ((conjIota hgp_Xv_le (tateS hv).hC τ :
+              decompositionGroup (dataX (tateS hv).t.tateCurve).R _) :
+                FFClosure (curveE (tateS hv).t.tateCurve) ≃ₐ[(dataX (tateS hv).t.tateCurve).R]
+                  FFClosure (curveE (tateS hv).t.tateCurve)) x = x)
+          (_ : ∀ x ∈ thetaSysL (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+              (canonicalValuationSubring (Kv D v)) mem_canonical_iff j,
+            ((conjIota hgp_Xv_le (tateS hv).hC τ :
+              decompositionGroup (dataX (tateS hv).t.tateCurve).R _) :
+                FFClosure (curveE (tateS hv).t.tateCurve) ≃ₐ[(dataX (tateS hv).t.tateCurve).R]
+                  FFClosure (curveE (tateS hv).t.tateCurve)) x = x),
+          ((Mu.val (c ⟨_, galoisToTempered_mem_piYddPre (norm_two_Kv hv) twelve_ne_zero_Kv
+            (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC hV' τ hτ0⟩) :
+              (OmV D v)ˣ) : OmV D v) =
+            (τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) β / β *
+              ((τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) ζ / ζ) :=
+  thetaClassFull_evalPoint (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hi
+    hgp_Xv_le (tateS hv).hC a j u hu
+
+set_option maxHeartbeats 2000000 in
+-- as for `CoordChange.thetaClassPull_evalPoint`
+include hi in
+/-- **`thetaClassV` at the evaluation points, at the fixed base point `Vv`**
+(`CoordChange.thetaClassPull_evalPoint` at `V = Vv D v`, `P = piYddTemp hv`). Takes the flagged
+`ThetaYddCompatV hv` as an explicit hypothesis (needed for `thetaClassV` to exist), and the value
+is computed only **if** `φ(Vv D v) ≤ x.A`, i.e. if the fixed base point of `Π_v` lies over MR14's
+point `x` over the evaluation point labelled `a`; this is **not** proved (base-point
+independence of the class is open). -/
+theorem thetaClassV_evalPoint (h : ThetaYddCompatV hv) (a : ℤ) (j : ℕ) (u : (Kv D v)ˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint (sv hv) i a) :
+    haveI := thetaSysL_fact (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+      (canonicalValuationSubring (Kv D v)) mem_canonical_iff
+    haveI := thetaSysL_etale (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+      (canonicalValuationSubring (Kv D v)) mem_canonical_iff
+    ∃ (x : RatPoint (fieldData (transcendental_tau (tateS hv).t.tateCurve)
+        (thetaSysL (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+          (canonicalValuationSubring (Kv D v)) mem_canonical_iff j)
+        (thetaSysL_open (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+          (canonicalValuationSubring (Kv D v)) mem_canonical_iff j))),
+      valX (tateS hv).hC (V := Vv D v) ≤ x.A → ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+      ∀ (c : ContH1.cocycles (piYddTemp hv) (Mu n (OmV D v)))
+        (_ : ContH1.mk c = thetaClassV hv n h),
+      ∃ β ζ : OmV D v, β ^ n = algebraMap (Kv D v) (OmV D v)
+          (((sv hv : (Kv D v)ˣ) : Kv D v) ^ (-a ^ 2) * etaleTheta (tateS hv).t i) ∧ β ≠ 0 ∧
+        ζ ^ n = 1 ∧ ζ ≠ 0 ∧
+        ∀ (τ : decompositionGroup (DGv D v).R (Vv D v))
+          (_ : ∀ x ∈ thetaSysL (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+              (canonicalValuationSubring (Kv D v)) mem_canonical_iff 0,
+            ((conjIota hgp_Xv_le (tateS hv).hC τ :
+              decompositionGroup (dataX (tateS hv).t.tateCurve).R _) :
+                FFClosure (curveE (tateS hv).t.tateCurve) ≃ₐ[(dataX (tateS hv).t.tateCurve).R]
+                  FFClosure (curveE (tateS hv).t.tateCurve)) x = x)
+          (_ : ∀ x ∈ thetaSysL (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+              (canonicalValuationSubring (Kv D v)) mem_canonical_iff j,
+            ((conjIota hgp_Xv_le (tateS hv).hC τ :
+              decompositionGroup (dataX (tateS hv).t.tateCurve).R _) :
+                FFClosure (curveE (tateS hv).t.tateCurve) ≃ₐ[(dataX (tateS hv).t.tateCurve).R]
+                  FFClosure (curveE (tateS hv).t.tateCurve)) x = x)
+          (hP : galoisToTempered (canonicalValuationSubring (Kv D v)) _ _ (Vv_comap D v) τ ∈
+            piYddTemp hv),
+          ((Mu.val (c ⟨_, hP⟩) : (OmV D v)ˣ) : OmV D v) =
+            (τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) β / β *
+              ((τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) ζ / ζ) := by
+  obtain ⟨x, -, H⟩ := thetaClassPull_evalPoint (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff hi hgp_Xv_le (tateS hv).hC a j u hu
+  exact ⟨x, fun hVx n _ hn c hc => H (Vv D v) (Vv_comap D v) hVx (piYddTemp hv) h n hn c hc⟩
+
+end Eval
+
 end Iut.Multiradial.MonoTheta
