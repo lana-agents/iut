@@ -1,7 +1,8 @@
 # MR30 Phase I: status of the formalised IUT III, Theorem 3.11
 
-*2026-12-25, WP-30 (PR #89, branch `wp-30`). Lean: `Iut/Multiradial/Thm311.lean`. This is the state of
-`main` after WP-K (#83), WP-RAW2 (#84), WP-Λ2 (#85), WP-iii (#86, partial) and WP-ii (#87), all merged.*
+*2026-12-26, WP-30 (PR #89, branch `wp-30`). Lean: `Iut/Multiradial/Thm311.lean`. This is the state of
+`main` after WP-K (#83), WP-RAW2 (#84), WP-Λ2 (#85), WP-iii (#86, partial), WP-ii (#87) and WP-ARC
+(#91, archimedean places), all merged.*
 
 **Summary.** `thm311 (h : Phase1Hyp D)` is a theorem about objects computed from
 `D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of four named, published
@@ -9,7 +10,9 @@ pre-IUT inputs (§3). It is the conjunction of everything the library currently 
 Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much weaker:
 
 - (i) is stated for a raw output that lacks the splitting monoids `Ψ^⊥_LGP`, the action of `Ism` on the
-  packets and the archimedean packets. Its functoriality part is formal given `run`, as in the paper.
+  packets and archimedean log-volumes. Its functoriality part is formal given `run`, as in the paper.
+  Its last clause covers the `V^non`-parts and (WP-ARC) the whole `D⊢`-prime-strips, but at `V^arc`
+  only the horizontal arrows enter, and their fullness there holds by construction.
 - (ii) and (iii) are conjunctions of partial results. There is no single theorem `thm311_ii` or
   `thm311_iii` in the library. (ii) is the conjunction of the separate WP-K lemmas
   `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
@@ -17,8 +20,8 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   `thm311_ii_c_logKummer`. (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
   `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. Several conjuncts hold
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
-  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), everything at `V^arc`) are not
-  stated at all.
+  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b), (c), most of (iii)(d), `V^arc` in (ii) and (iii))
+  are not stated at all.
 - **`thm311` may be vacuous.** The library constructs no `InitialThetaData` (IUT I Def 3.1), so it is not
   shown that any `D` exists. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
   formalised (§3.1).
@@ -62,6 +65,17 @@ these assertions."
    `O^{×μ}`, IUT II Cor 4.10 (iv)). The vertical arrows enter only through the existence of paths in the
    lattice. Uses `Phase1StripHyp` (mono-analyticisation of the vertical arrows, existence of vertical
    arrows).
+3. (WP-ARC, #91) The last clause for the **whole** strips: for all `n, n'`, the pairs (`V^non`-part,
+   `V^arc`-part) induced by the étale picture (`restrict0`, `restrict0Arc`) are **exactly**
+   `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`, and every such pair is induced by an étale-picture
+   isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP` (`restrict0Full_etalePicture`,
+   `Lattice/BiCoricArc.lean`). **Both sides are full** (`biCoric_eq_univ`, `biCoricArc_eq_univ`). At
+   `V^arc` **only the horizontal arrows** enter (`biCoricArc`: horizontal paths of the row `0`): the
+   mono-analyticisation at `V^arc` is defined on objects only, so the vertical arrows induce nothing
+   there. The archimedean portion `horizArc` of a horizontal arrow is the full poly-isomorphism of the
+   constituents carrying `D⊢_w` (IUT II Def 4.9 (v)); this is a modelling choice, not derived from
+   WP-T's `horiz`, and its fullness holds **by construction** (`horizArcVdash_surjective`). Uses only
+   `Phase1StripHyp`; `LatticeUniformization` (WP-ARC's new debt) is **not** used.
 
 ### 1.2 `Thm311ii D h`: pieces of Theorem 3.11 (ii) (`Kummer/Lattice.lean`, `Kummer/Thm311ii.lean`)
 
@@ -107,23 +121,25 @@ only through its unit portion.
 
 | Object in the statement | Lean | What it depends on / how it deviates |
 |---|---|---|
-| input procession `Prc(n,∘D⊢_T)` | `coricProc D n` | constant procession of the tautological `∘D⊢`; does not depend on `n`. **Caveat H5:** at `V^arc`, `D_v` is the fixed torus `E_{Λ₀}`, not the Aut-holomorphic orbispace of `E_v` |
+| input procession `Prc(n,∘D⊢_T)` | `coricProc D n` | constant procession of the tautological `∘D⊢`; does not depend on `n`. **Caveat H5:** the input sees only `TM^⊢`-objects at `V^arc`; since WP-ARC (#91) the archimedean `D_v` is `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under the named debt `LatticeUniformization`, which `thm311` does not use), not the fixed `E_{Λ₀}`; its comparison with the Aut-holomorphic orbispace of `E_v` is not formalised |
 | étale-picture symmetries | `etalePicture D n n' := Set.univ` | the full poly-isomorphism (**by definition**) |
-| raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`. **Missing:** archimedean packets; the action of `Ism` on the packets (only model-level invariances, `componentVol_proj_modelAut`). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
+| raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; constant functor, naturality **by construction**). **Missing:** archimedean log-volumes; the action of `Ism` on the packets (only model-level invariances, `componentVol_proj_modelAut`). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
 | (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. The theta class `thetaClassV` (WP-B0c) exists, conditional on the flagged `ThetaYddCompatV`, but is **not used** |
 | (c) | `Raw.modF`, `modPosF` | `M^⊛_MOD(∘D^⊚) ⊆ ∏_v K_v`, one copy, **the same for every input** (**by construction**); positions in the packets read through all identifications (union over them, **by construction**). **Missing:** the Frobenioids `F^⊛_MOD ≅ F^⊛_mod`, the per-label copies |
 | (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images and **trivially on all other components** (a gap, not a claim of the paper) |
 | lattice vertices `n,mHT` | `ht D a := HT.ofThetaData D` | the same Hodge theater (copies) at every vertex |
 | vertical arrows | `vert D a`: all `HTLogLink`s (`fullLogLink`) | built over WP-L's `logLink`, which uses the `D`-strip of the HT plus chosen Kummer identifications. The field `k∼` of each level is the model's, so log-link statements do not depend on the strip |
-| horizontal arrows | `horiz D a := thetaLink D 1` | WP-T's `Θ×μ_LGP`-link between the `F^{⊩▶×μ}`-strips `thetaPilotData D 1`, `qPilotData D`. **Built from `D` by formula, not from the vertices**; `thetaLink := Set.univ` (full poly-iso) |
+| horizontal arrows | `horiz D a := thetaLink D 1` | WP-T's `Θ×μ_LGP`-link between the `F^{⊩▶×μ}`-strips `thetaPilotData D 1`, `qPilotData D`. **Built from `D` by formula, not from the vertices**; `thetaLink := Set.univ` (full poly-iso). At `V^arc` (WP-ARC): `horizArc`, the full poly-iso of the constituents carrying `D⊢_w` (**by construction**, not derived from `horiz`) |
+| vertical arrows at `V^arc` | none | induce nothing at `V^arc` (mono-analyticisation on objects only), so `biCoricArc` uses horizontal paths only |
 | Kummer isomorphisms | `kumRegion`, `kumSplit`, `kumMOD`, `kumPacket`, `kumTri` | Frobenius-like sides are the **model's** (no extraction of `O^▷(†C_v)` or of the field of `†F^⊚` from the vertex). `kumSplit`, `kumPacket`, `kumTri` do not depend on the vertex. `kumMOD` depends on the vertex only through `A.Dcirc` |
 | `D⊢_△`, `F⊢×μ_△(D⊢_△)` | `TriIso D`, `fmuTri D v` | tautological at every vertex (**by construction**) |
 
 ### 2.2 Clauses of the paper that are not stated
 
-- (i): `Ψ^⊥_LGP` in (b) and its action on the packets; (b) inside the packets; archimedean packets; the
-  Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); the action of `Ism` on the packets;
-  the last clause at `V^arc`.
+- (i): `Ψ^⊥_LGP` in (b) and its action on the packets; (b) inside the packets; archimedean
+  log-volumes; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); the action of `Ism` on
+  the packets; at `V^arc`, the vertical arrows in the last clause (only horizontal ones enter) and
+  `F^⊚|_v ≅ C_v` (hence `ψ^NF` at `V^arc`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets;
   the Frobenius-like packets of a vertex as an isomorphism `I(S^±_{j+1}; n,mF_{v_ℚ}) ⥲ I(S^±_{j+1};
   n,∘D⊢_{v_ℚ})`; (b) itself (`Ψ^⊥_{F_LGP} ⥲ Ψ^⊥_LGP`, not constructed); the Frobenioids `F^⊛_MOD`,
@@ -143,7 +159,9 @@ None of these is a proof of the corresponding paper statement:
 `frobRegion_eq`; `kumPacket` = identity on each factor; `kumSplit_gen`, `gaussRun_coric`;
 `kumModEt_kumMOD`, `kumMOD_loc`, `kumMOD_MOD` and hence `thm311_ii_c_MOD`; `kumSplit` independent of the
 vertex; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
-`oxMu_aut_fixes_torsion`; `etalePicture := Set.univ`; `thetaLink := Set.univ`.
+`oxMu_aut_fixes_torsion`; `etalePicture := Set.univ`; `thetaLink := Set.univ`; (WP-ARC) the fullness
+of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_univ` and the `V^arc`-part
+of the third conjunct of `Thm311i`; `Raw.arcIntegralF_map_run` (constant functor).
 
 ---
 
@@ -153,11 +171,11 @@ vertex; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
 
 Each conjunct is a named `Prop` about genuine objects with a line in `scripts/debts.txt`. None is proved
 in the library. The bundle itself has the line
-`Phase1Hyp 20 MR30 Phase II bundle Phase1StripHyp and hEl … the hypothesis of thm311`.
+`Phase1Hyp 23 MR30 Phase II bundle Phase1StripHyp and hEl … the hypothesis of thm311`.
 
 | Conjunct | debts.txt line (name, owner, source as recorded) | Used by | Source | Status; possibly false / vacuous? |
 |---|---|---|---|---|
-| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
+| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivCountable D v`, `v ∈ V^bad` | `PivCountable MR18 countability in [SemiAnbd] Prop 3.2` | via `Phase1StripHyp` | André, Duke 2003, §4; [SemiAnbd] Prop 3.2 | published; exact form **(verify)** (plan §3.1 row 7); not flagged as possibly false |
 | … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. Expected true; not shown possibly false |
@@ -184,7 +202,9 @@ following are **not** used, because the constructions that need them are not con
 `Cor53iv` (IUT I Cor 5.3 (iv) at `V^bad`; false as formalised for the old slot), `TempAutLift`,
 `CuspDivFixed` (possibly false), `KummerGeomV`, `ConstNoDivV`, `TauLift` at `V^bad`, `ThetaYddCompatV`
 (possibly false as formalised), `EtThCor219`, `EtThThm16`, `CuspDecompFix` (false unrestricted),
-`hEvalKummer`, `CmodSemiAbsConj`, `TempToEtInjV`, `AbsTopIIICor110h`, and the §3.1 rows not listed above.
+`hEvalKummer`, `CmodSemiAbsConj`, `TempToEtInjV`, `AbsTopIIICor110h`, `LatticeUniformization` (WP-ARC,
+Silverman AEC VI Thm 5.1; used only by `lamV_g₂`, `lamV_g₃`, `lamV_equation`, not by the third conjunct
+of `Thm311i`, so `Phase1Hyp` is unchanged by #91), and the §3.1 rows not listed above.
 
 The other side of this: the parts of the paper that would need these inputs (Hodge-theater isomorphisms at
 `V^bad`, the theta class, the theta monoids) are exactly the parts that are missing from `thm311` (§2.2).
@@ -196,7 +216,8 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 1. `Ψ^⊥_LGP` and (ii)(b): Gaussian monoids on the Hodge theaters (WP-H2), evaluation sections at the
    genuine `Π_v` (WP-B2a), theta values from `thetaClassV` (WP-B0c; remove `ThetaYddCompatV`).
-2. `Ism` on the packets; archimedean packets and `V^arc` throughout (also caveat H5).
+2. `Ism` on the packets; at `V^arc`: archimedean log-volumes and Gaussian monoids, vertical arrows,
+   `F^⊚|_v ≅ C_v`, WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
 4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(b), (c), (d).
@@ -206,7 +227,9 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 ## 5. Axioms
 
-`#print axioms Iut.Multiradial.thm311` (run locally on this branch before the merge of main with #86/#87, with `lake env lean` on a copy of `Thm311.lean`; the Lean statements of #86/#87 did not change in review, only docstrings; CI builds the file with `--wfail`):
+`#print axioms Iut.Multiradial.thm311`, re-run on 2026-12-26 on this branch after the merge of main
+with #91 (WP-ARC), with `lake env lean -DmaxSynthPendingDepth=3 -DrelaxedAutoImplicit=false` on a file
+importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 ```
 'Iut.Multiradial.thm311' depends on axioms: [propext, Classical.choice, Quot.sound]

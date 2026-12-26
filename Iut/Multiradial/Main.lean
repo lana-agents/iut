@@ -23,7 +23,8 @@ The target file of the multiradial roadmap (`ROADMAP.md` §1.2, `Plans/Multiradi
 `Plans/MR30Phase1.md`). It states as much of IUT III, Theorem 3.11 as the genuine definitions in
 the library support today, with only `D : InitialThetaData.{0}` as free variable. Since WP-RAW,
 Theorem 3.11 (i) is stated for a raw output computed from `D` (no `Pending` structure, no input
-data). Theorem 3.11 (ii) and (iii) are not stated yet. Part by part:
+data). Theorem 3.11 (ii) and (iii) are not stated yet as single theorems (their partial results
+are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 
 * **The input, computed from `D`** (`Multiradial/Input.lean`): the groupoid of `D⊢`-prime-strips
   (IUT I, Definition 4.1 (iii), (iv), isomorphisms of IUT I, §0), the processions `Input D`,

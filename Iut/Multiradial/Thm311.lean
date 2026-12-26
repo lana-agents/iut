@@ -27,8 +27,10 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
 * (i): the raw output lacks the splitting monoids `Ψ^⊥_LGP` (the datum (b) is WP-B2b's
   semi-simplified Gaussian monoid with formal values `j² log p_v`), the action of `Ism` on the
   packets (the (Ind2)-group acts trivially on all components except the log-shells), and the
-  archimedean packets. The functoriality part is formal given `run`, as in the paper. The last
-  clause covers only the `V^non`-parts of the `D⊢`-prime-strips.
+  log-volumes of the archimedean packets (WP-ARC's regions are there). The
+  functoriality part is formal given `run`, as in the paper. The last clause is stated for the
+  `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
+  horizontal arrows, whose archimedean portion is full **by construction**.
 * (ii): only pieces are stated. The splitting monoids of (b) and the Frobenioids of (c) are not
   constructed; there is nothing at `V^arc`; Prop. 3.9 (iv) for packets and the non-compatibility
   of `M_mod` are not stated. The Frobenius-like sides are the model's (the same for every vertex,
@@ -159,14 +161,25 @@ variable (D)
 /-- **IUT III, Theorem 3.11 (i), as currently formalised** (the statement of `thm311_i`,
 `Main.lean`): the functoriality and étale-picture part for the raw output `raw D` (**formal given
 `run`**, as in the paper: "follow immediately from the definitions"), and the last clause, the
-compatibility with the bi-coricity poly-isomorphisms of Thm. 1.5 (iii), for the `V^non`-parts of
-the `D⊢`-prime-strips (both sides are full poly-isomorphisms; the content is
-`biCoric_eq_univ`). The raw output is not the paper's (no `Ψ^⊥_LGP`, trivial (Ind2)-action off the
-log-shells, no archimedean packets; `Main.lean`, `raw`). -/
+compatibility with the bi-coricity poly-isomorphisms of Thm. 1.5 (iii): (second conjunct) for the
+`V^non`-parts of the `D⊢`-prime-strips (both sides are full poly-isomorphisms; the content is
+`biCoric_eq_univ`), and (third conjunct, WP-ARC) for the whole strips, pairs (`V^non`-part,
+`V^arc`-part), against `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`
+(`restrict0Full_etalePicture`; both sides full, `biCoricArc_eq_univ`). At `V^arc` only the
+**horizontal** arrows enter (`biCoricArc`: horizontal paths of the row `0`; vertical arrows
+induce nothing there), and the fullness of their archimedean portion `horizArc` on `D⊢_w` holds
+**by construction** (a modelling choice). `LatticeUniformization` is not used. The raw output is
+not the paper's (no `Ψ^⊥_LGP`, trivial (Ind2)-action off the log-shells, archimedean packets
+without log-volumes; `Main.lean`, `raw`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
-    ∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
+    (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoric h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
+        MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
+    ∀ n n' : ℤ, (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
+        biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧
+      ∀ c ∈ biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n', ∃ f ∈ etalePicture D n n',
+        (restrict0 f, restrict0Arc f) = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')
 
 /-- **IUT III, Theorem 3.11 (ii), the pieces that are currently formalised**, for the `n`-th
@@ -299,8 +312,8 @@ published inputs, two of them with a **(verify)** mark on the exact form; see `P
 
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
 deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP`, without the
-action of `Ism` on the packets and without archimedean packets, and its last clause covers only
-the `V^non`-parts of the `D⊢`-prime-strips; (ii) and (iii) are conjunctions of partial results,
+action of `Ism` on the packets, and at `V^arc` its last clause uses only the horizontal arrows
+(full by construction); (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a) and the `F_mod`-insulation
 of (d), at `V^non`. It is also not shown that any `D` exists (the library constructs no
