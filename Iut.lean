@@ -512,6 +512,7 @@ import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
 import Iut.Multiradial.LogShell.IsmField
+import Iut.Multiradial.LogShell.IsmPacket
 import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch

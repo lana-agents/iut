@@ -63,12 +63,9 @@ dummy argument).
 ## Not done here
 
 * The archimedean packets (`v_ℚ ∈ V^arc_ℚ`, Hermitian metrics with closed unit balls).
-* The action of `Ism(P_{j,t,v})` on the packets. `IsmOn` (WP-A1) acts on the group-theoretic
-  log-shell `𝓘(G_v) ⊆ ℚ ⊗ O^{×μ}(G_v)` (`monoShell'`), while the factors of the packets are read
-  through the Kummer identification `unitsQ(G_v) ≅ K_v` of `Reconstruction` (`kvAct`). Neither the
-  comparison of the two identifications nor the (unique) `ℚ`-linear extension of an element of
-  `Ism` from `𝓘(G_v)` to `K_v` is formalised, so `componentVol_proj_modelAut` is not applied to
-  `Ism`.
+* The action of `Ism(P_{j,t,v})` on the packets: WP-RAW3, `LogShell/IsmPacket.lean` (the comparison
+  of `unitsQ(G_v)` with `ℚ ⊗ O^{×μ}(G_v)` is `LogShell/IsmField.lean`); there
+  `componentVol_proj_modelAut` and `modelAut_mem_modelLattice` are applied to `Ism`.
 -/
 
 noncomputable section
@@ -607,8 +604,8 @@ theorem modelAut_mem_modelLattice (b : FactorAuts D j p)
 /-- **`⊗_t ⊕_v b_{t,v}` preserves the log-volume of every summand** if every `b_{t,v}` maps `𝓘_v`
 onto itself (its modulus is `1`, `componentVol_image_congr`, WP-A3). This is the invariance of the
 log-volumes under (Ind2) of IUT III, Proposition 3.9 (i), (ii), **for such families `b`**; that
-the copies of `Ism(P_{j,t,v})` act on the packets through such families is not formalised (see
-the module docstring of `Multiradial/Raw.lean`). -/
+the copies of `Ism(P_{j,t,v})` act on the packets through such families is WP-RAW3
+(`LogShell/IsmPacket.lean`, `packetVol_smul`). -/
 theorem componentVol_proj_modelAut (b : FactorAuts D j p)
     (hb : ∀ t v y, b t v y ∈ factorShells D p v ↔ y ∈ factorShells D p v)
     (c : Fin (j + 1) → Vp D p)
