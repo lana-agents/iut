@@ -195,6 +195,7 @@ import Iut.EtaleTheta.Env.GaussMonoid
 import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
+import Iut.EtaleTheta.Env.LimN
 import Iut.EtaleTheta.Env.Model
 import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
@@ -244,6 +245,7 @@ import Iut.EtaleTheta.TemperedLevelTwo
 import Iut.EtaleTheta.TemperedNGonInput
 import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
+import Iut.EtaleTheta.ThetaClassFrob
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassPullAutLift
 import Iut.EtaleTheta.ThetaClassPullKer
@@ -497,8 +499,16 @@ import Iut.Multiradial.Kappa.Coordinate
 import Iut.Multiradial.Kappa.Genuine
 import Iut.Multiradial.Kappa.GenuineKummer
 import Iut.Multiradial.Kappa.InfKappa
+import Iut.Multiradial.Kappa.KSolAut
+import Iut.Multiradial.Kappa.KappaSol
+import Iut.Multiradial.Kappa.KappaSolGenuine
 import Iut.Multiradial.Kappa.Kummer
+import Iut.Multiradial.Kappa.KummerLoc
+import Iut.Multiradial.Kappa.KummerLocGenuine
 import Iut.Multiradial.Kappa.Localize
+import Iut.Multiradial.Kappa.Values
+import Iut.Multiradial.Kappa.ValuesLocal
+import Iut.Multiradial.Kappa.ValuesSol
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.PacketLogLink
@@ -507,6 +517,7 @@ import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.Kummer.ThetaLink2
+import Iut.Multiradial.Kummer.ThetaLink3
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
@@ -545,12 +556,14 @@ import Iut.Multiradial.ModFrob.LgpVol
 import Iut.Multiradial.ModFrob.LogVol
 import Iut.Multiradial.ModFrob.PacketDeg
 import Iut.Multiradial.ModFrob.Rlf
+import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineRigidity
+import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
