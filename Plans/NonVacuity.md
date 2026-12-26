@@ -1,6 +1,7 @@
 # Non-vacuity of `thm311` (WP-NV)
 
-Status: **first version** (study). Later commits of the branch `wp-nv` update §5 and §6.
+Status: **done** for this WP (2026-12-26, PR #96). `Nonempty InitialThetaData.{0}` is proved
+(`Iut/NonVacuity/ThetaData.lean`). `Phase1Hyp` is audited (§3) but not proved.
 
 `thm311 (h : Phase1Hyp D)` (PR #89, `Iut/Multiradial/Thm311.lean`) quantifies over
 `D : InitialThetaData.{0}`. It says something only if (1) some `D` exists and (2) `Phase1Hyp D`
@@ -24,14 +25,17 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
   and (P4) "no `ℓ`-cyclic subgroup" (`Tripod.sl2Image`), and (P4) holds for large `ℓ` by the
   proved cyclic-subgroup bound `Tripod.cyclicBoundOdd` ([GenEll] Lemma 3.5). What was never written
   down is the choice of one `λ` and one `ℓ` that meets these conditions. WP-NV does this
-  (`Iut/NonVacuity/`, §5).
-* **No field of `InitialThetaData` is contradictory.** This is a consequence of the construction
-  above, not just a plausibility argument: once §5 compiles, `Nonempty InitialThetaData.{0}` is a
-  theorem (with the standard three axioms only).
-* **`Phase1Hyp D` is not known to be satisfiable.** Its four conjuncts are unproved inputs (§3).
-  Three of them do not mention `D` at all (`hEl` mentions only `F_mod` and `F̄`), so non-vacuity of
-  `thm311` is equivalent to: some constructed `D` satisfies `Phase1StripHyp D`, and the three global
-  statements hold. §3 records, for each, what is known about its truth *as formalised*.
+  (`Iut/NonVacuity/ThetaData.lean`, §5): `λ = 3` and a large prime `ℓ`.
+* **No field of `InitialThetaData` is contradictory.** This is proved, not just argued:
+  `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`, with only the
+  standard three axioms (`propext`, `Classical.choice`, `Quot.sound`).
+* **`Phase1Hyp D` is not known to be satisfiable, but no conjunct is unsatisfiable as formalised
+  as far as we can tell.** Its four conjuncts are unproved inputs (§3). Two of them do not mention
+  `D` at all (`hDGC`, `CanLift27ArithNonCM`), and `hEl` mentions only `F_mod` and `F̄`. So
+  `thm311` is non-vacuous iff some `D` satisfies `Phase1StripHyp D` and `hEl`, and the two global
+  statements hold. For each conjunct the definitions were traced down to the packages. No
+  formal pathology was found (no conjunct is false for every `D`, none is trivially true), and
+  each is a published theorem, or a form of one, when read as intended (§3).
 
 ## 2. `InitialThetaData`, field by field
 
@@ -117,25 +121,154 @@ Built by `AdmissiblePrimeData.localThetaData` (`Iut/Anabelian/Existence.lean:606
 `Phase1Hyp D := Phase1StripHyp D ∧ IsVeryElastic (GalG (Fmod D) D.Fbar) ∧ (∀ k, RelIsomDGC.Exists k)
 ∧ CanLift27ArithNonCM.{0}` (PR #89).
 
-*(This section is being filled in; see the final commit for the audit results.)*
+Verdicts: "likely true" means the definitions were traced and match the published statement. No
+proof of the conjunct and no proof of its negation is known.
+
+### 3.1 `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (`hEl`): likely true
+
+* Definitions (`Iut/HodgeTheater/VeryElastic.lean:50–64`): `IsTopFG N` is
+  `∃ s, s.Finite ∧ (closure s).topologicalClosure = N`. `IsElastic G` says that every closed,
+  topologically finitely generated `N` that is normal in an open `H` is `⊥` or of finite index.
+  `IsVeryElastic` is elastic and not topologically finitely generated. This is [AbsTopI]
+  Def. 1.1 (ii) (`references/abstop1.txt` l.476–479): "We shall say that G is elastic if it holds
+  that every topologically finitely generated closed normal subgroup N ⊆ H of an open subgroup
+  H ⊆ G of G is either trivial or of finite index in G. If G is elastic, but not topologically
+  finitely generated, then we shall say that G is very elastic."
+* `GalG F E := E ≃ₐ[F] E` (`Iut/Frobenioid/GlobalGalois.lean:386`) carries Mathlib's Krull
+  topology. No other instance is declared on it, so the topology is not discrete or indiscrete by
+  accident.
+* Published: [AbsTopI] Thm. 1.7 (iii) (l.714): "If k is an NF, then Gk is very elastic and slim."
+  For the `D` of §5, `F_mod = ℚ(21952/9) = ℚ`, so the conjunct says that `G_ℚ` is very elastic.
+* Lean status: big project (needs the Neukirch–Uchida-type input of [AbsTopI] §1). Not attempted.
+
+### 3.2 `∀ k [NumberField k], RelIsomDGC.Exists k` (`hDGC`): likely true
+
+* Definitions (`.lake/packages/belyi/Belyi/Anabelian/LocAn.lean:190–320`):
+  * curves: hyperbolic curves `U ⊆ X̄`, with `X̄` smooth, proper and geometrically integral,
+    `U` the complement of a finite set, and `2 < 2g + r` where `r` counts cusps with degree;
+  * `π₁ᵉᵗ`: `Aut` of a fibre functor, with the Galois-category topology (profinite);
+  * isomorphisms: continuous isomorphisms over `G_k` (`IsOverGk`), up to `Δ`-conjugation through
+    paths. These are the outer `G_k`-isomorphisms of [LocAn] Thm. A;
+  * the conclusion asks for a `k`-isomorphism of curves, which is the correct direction.
+* Published: the existence half of [LocAn] Thm. A (number fields are sub-`p`-adic). No pathology
+  found: discontinuous isomorphisms are excluded, the compatibility with `G_k` is imposed, and the
+  `π₁` model is not degenerate.
+* Lean status: very big project (Mochizuki's `p`-adic Hodge-theoretic proof).
+
+### 3.3 `AffOrbicurve.CanLift27ArithNonCM.{0}`: likely true
+
+* Statement (`.lake/packages/pi1/Pi1/Orbicurve/EllipticArith.lean:57`): for every field `k` of
+  characteristic `0` and every elliptic `E/k` with `j(E) ∈ {2¹⁴·31³/5³, 2²·73³/3⁴}`, `E ∖ {O}`
+  has no `k`-core in the model `AffOrbicurve` (coarse Dedekind ring plus stabiliser orders; `Hom`
+  = injective integral maps with `e(w|v)·m_Y(w) = m_C(v)`; `IsCoreOf` = terminal in
+  `\overline{Loc}_k(X)`; `Pi1/Orbicurve/Core.lean`).
+* No formal pathology found. In characteristic `0`, `Hom` matches finite étale morphisms of root
+  stacks. The forward direction (non-exceptional `j` ⇒ core) is *proved* in the same model
+  (`Iut.Anabelian.canLift27`, via `orbicurve-cores` and a Lefschetz transfer). So the model does
+  produce cores, and there is no trivial core that would refute the converse.
+* Published: [CanLift] Prop. 2.7 (`references/canlift.txt` l.572–577): "Let k be an algebraically
+  closed field of characteristic 0; let X be a punctured hemi-elliptic orbicurve over k. Then if X
+  is non-k-arithmetic, then X is a k-core. In particular, if X admits nontrivial automorphisms
+  (over k), then X is k-arithmetic. Finally, there exist precisely 4 isomorphism classes of
+  k-arithmetic X, which are described explicitly in [Take2], Theorem 4.1, (i)." Non-closed `k`:
+  [CanLift] Prop. 2.3 (i) (l.312–318): "X is a k-core (respectively, k-arithmetic) if and only if
+  X_{k^sep} = X ×_k k^sep is a k^sep-core (respectively, k^sep-arithmetic)."
+* The `j`-values: recomputed from the Weierstrass models quoted in the `pi1` docstrings
+  (`y² = x³ − 44x² − 16x`: `c₄ = 2¹⁰·31`, `Δ = 2¹⁶·5³`; `y² = x³ − 4x² − 384x − 2304`:
+  `c₄ = 2⁸·73`, `Δ = 2²²·3⁴`). The matching of Takeuchi's four arithmetic groups of signature
+  `(1; ∞)` with these models (Sijsling) was **not** checked against the table itself:
+  **(verify)**. This is the only residual risk. Since `Phase1Hyp` uses this conjunct only to
+  derive `j ∉ excJ`, it is not needed for the `D` of §5 (`j_C₃_notMem_excJ` is proved directly).
+  A `Phase1Hyp'` with this conjunct replaced by `D.E.j ∉ excJ` would be strictly weaker.
+
+### 3.4 `Phase1StripHyp D`: each clause likely true
+
+`Phase1StripHyp D` (`Iut/Multiradial/Input.lean:101`) is
+`(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, PivCountable D v ∧ PivGalSurj D v`.
+`Π_v` (`Iut/Multiradial/PrimeStrip/Local.lean:248`) is the tempered `π₁` of `X̲_v` at `V^bad`
+and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the constants.
+
+* `DeltaCharacteristic` (`PrimeStrip/MonoAn.lean:317`): every topological automorphism of `Π_v`
+  preserves `Δ_v = ker(Π_v → G_v)`.
+  * The genuine `π₁` is `Hgp ⧸ ⟨⟨inertia⟩⟩` (`Iut/Anabelian/Genuine/Pi1.lean:177, 261`;
+    `pi1/Pi1/Orbicurve/GaloisPi1.lean:96–147`). The inertia groups are those of the valuation
+    rings centred on the affine curve, so the cusps are correctly left out. `Δ_v` is the geometric
+    `π₁`, a proper nontrivial subgroup. There is no product decomposition and no discreteness that
+    would give an automorphism moving it.
+  * Published: [AbsAnab] Lemma 1.3.8 (`p`-adic, hyperbolic orbicurves). At `V^bad` it also needs
+    the extension of automorphisms of the tempered group to the profinite completion.
+  * Partly reduced in the library: `deltaCharacteristic_of_deltaCharacteristicEt`
+    (`PrimeStrip/Phase1Switch.lean:150`), `deltaCharacteristicEt_of_homRank`
+    (`PrimeStrip/DeltaCharEt.lean:325`; the remaining inputs are the local class field theory
+    ranks `GkHomRankAt`, `DeltaHomRankEt`).
+* `PivCountable` (`PrimeStrip/PivTemp.lean:176`): a sequence of pointed Galois objects that
+  dominates every pointed Galois object. This is only cofinality, not countability of all
+  subgroups. It is true because there are countably many finite étale Galois covers of `X̲_v`
+  (topological finite generation) and countably many relevant semistable models over a finite
+  residue field. Lean status: open (TODO at `PivTemp.lean:162–167`).
+* `PivGalSurj` (`PrimeStrip/BasePoint.lean:186`): morphisms between Galois objects are surjective
+  on fibres, at every valuation ring `V` over `O`.
+  * Empty fibres cannot refute it: `nonempty_fibre_galClassO` (`BasePoint.lean`) proves the fibres
+    nonempty at every `V`.
+  * The delicate case is a covering map of special-fibre graphs whose image has infinite index
+    (a tree mapping to a graph with a loop, with the universal cover upstairs). For genuine
+    `galO` objects (universal topological coverings of `B^an`) it is excluded by the geometry:
+    the image is open and closed.
+  * This is the most fragile clause. It is likely true but needs tempered Galois theory (André).
+    The form "at every `V`" is not verbatim in the literature (already flagged in
+    `Plans/MR30Phase1.md` §3.1 row 7).
+
+### 3.5 Unsatisfiability: conclusion
+
+No field of `InitialThetaData` and no conjunct of `Phase1Hyp` was found to be unsatisfiable as
+formalised. For `InitialThetaData` this is a theorem (§5). For `Phase1Hyp` it is the outcome of
+tracing the definitions, with the residual risks named above (the Takeuchi/Sijsling matching in
+3.3; the form of `PivGalSurj` in 3.4). No `¬ Nonempty …` statement was proved, because there is
+no candidate obstruction.
 
 ## 4. What remains for non-vacuity of `thm311`
 
-`thm311` is non-vacuous iff `∃ D, Phase1Hyp D`. After §5, the remaining gap is exactly the four
-conjuncts of `Phase1Hyp` for the constructed `D` (or any `D`).
+`thm311` is non-vacuous iff `∃ D, Phase1Hyp D`. With §5 the remaining gap is exactly:
 
-## 5. Lean (`Iut/NonVacuity/`)
+1. `hDGC` and `CanLift27ArithNonCM` (global, independent of `D`): published theorems, very big
+   Lean projects;
+2. `hEl` for `F_mod` (for the `D` of §5: `G_ℚ` very elastic): published, big project;
+3. `Phase1StripHyp D` for one `D` (e.g. the `D` of §5): `DeltaCharacteristic` (reduced to two
+   local class field theory statements), `PivCountable`, `PivGalSurj` at the places of `V^bad`
+   (for the `D` of §5, the places of `F_mod = ℚ` where `E₃` is multiplicative, of residue
+   characteristic `≠ 2, ℓ`).
 
-Plan: `Iut/NonVacuity/ThetaData.lean` with `Iut.NonVacuity.nonempty_initialThetaData :
-Nonempty InitialThetaData.{0}`, from `λ = 3` (`j = 2⁸·7³/3² = 21952/9`, multiplicative at `3`):
+Easiest next steps: `PivCountable` and `PivGalSurj` are statements about one explicit tempered
+`π₁` over a `p`-adic field; `GkHomRankAt` is local class field theory, partly in
+`local-class-field-theory`.
 
-1. `x : Pt` with `x.1 = 3`;
-2. (P5): a place of `F_λ` over `3` with multiplicative reduction;
-3. (P2): `ℓ` larger than all `ord_w(q_w)`;
-4. (P4) for large `ℓ` from `cyclicBoundOdd` (needs `h(λ) − h₂(λ) > 0`, from the place over `3`);
-5. (P6) from `sl2Image`; `hj` by computation in `ℚ`;
-6. `D := (tripodProviders.curve x).thetaData …`.
+## 5. Lean (`Iut/NonVacuity/ThetaData.lean`) — done
+
+* `not_isUnit_natCast`, `exists_finitePlace_residueChar_eq`: every number field has a place of
+  residue characteristic `p`.
+* `pt3`, `C₃`: `λ = 3`, `E₃ : y² = x(x − 1)(x − 3)` over `F₃` (from `tripodProviders`).
+* `mem_badAll_of_residueChar_eq_three`: `E₃` is multiplicative at every place over `3` (from
+  `Tripod.Cyclic.apply_genC_eq_one`: at odd good places `λ` is a unit).
+* `j_C₃`, `j_C₃_notMem_excJ`: `j(E₃) = 21952/9 ∉ excJ`.
+* `heightOdd_pos`: `log q_∀(E₃) − log q₂(E₃) > 0`.
+* `exists_compactlyBounded`: every tripod point lies in a compactly bounded set (support `{2}`).
+* `eventually_lt`: `2 log n + T < (n − 2)δ/24` for large `n`.
+* `exists_initialThetaData : ∃ D : InitialThetaData.{0}, 7 ≤ D.ℓ ∧ D.E.j = 21952/9`, and
+  `nonempty_initialThetaData`. `ℓ` is any prime `≥ 7` with `ℓ > ∑_w ord_w(q_w)` and
+  `(ℓ − 2)/24 · (log q_∀ − log q₂) > 2 log ℓ + T_K`. (P4) follows from `cyclicBoundOdd`, (P6) from
+  `sl2Image`.
+
+The construction does not give an explicit `ℓ`: the bound `T_K` of `cyclicBoundOdd`
+(`cyclicConst K`) involves the constant `torsionConst`. It is not needed for non-vacuity.
 
 ## 6. Status
 
-First push: this document only.
+* Done: `Nonempty InitialThetaData.{0}` (`Iut/NonVacuity/ThetaData.lean`; axioms `propext`,
+  `Classical.choice`, `Quot.sound`; no new debt, no `debts.txt` line).
+* Done: the audit of every field of `InitialThetaData` (§2) and every conjunct of `Phase1Hyp`
+  (§3). Nothing was found to be unsatisfiable as formalised.
+* Not done: any conjunct of `Phase1Hyp`. `thm311` stays possibly vacuous through `Phase1Hyp`
+  only, no longer through `InitialThetaData`. The docstrings of `Thm311.lean` and
+  `Plans/Phase1Status.md` (PR #89) still say "the library does not construct any
+  `InitialThetaData`". They are not edited here (other packages' files). After both PRs merge,
+  they should point to `Iut.NonVacuity.nonempty_initialThetaData`.

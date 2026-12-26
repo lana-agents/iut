@@ -9,7 +9,8 @@ import Iut.Tripod.Main
 # Initial Θ-data exist (WP-NV)
 
 `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`: the structure
-`Iut.InitialThetaData` of IUT I, Definition 3.1, as formalised, has an instance. Statements
+`Iut.InitialThetaData` of IUT I, Definition 3.1, as formalised, has an instance
+(`Iut.NonVacuity.exists_initialThetaData`: one with `ℓ ≥ 7` and `j(E) = 21952/9`). Statements
 quantifying over `D : InitialThetaData.{0}` (such as `thm311` of `Iut/Multiradial/Thm311.lean`)
 are therefore not vacuous *because of `InitialThetaData`*; their own hypotheses (`Phase1Hyp D`)
 are a separate question (`Plans/NonVacuity.md`, §3).
@@ -207,8 +208,9 @@ Legendre curve `E₃ : y² = x(x − 1)(x − 3)` over `F₃` and a prime `ℓ �
 `ord_w(q_w)` (P2) and large enough that the cyclic-subgroup bound `Iut.Tripod.cyclicBoundOdd`
 rules out an `ℓ`-cyclic subgroup (P4). (P5) is the multiplicative place over `3`; (P6), the
 `SL₂(𝔽_ℓ)`-image, follows from (P2), (P4), (P5) by `Iut.Tripod.sl2Image`; `j(E₃) ∉ excJ` is
-`j_C₃_notMem_excJ`. -/
-theorem nonempty_initialThetaData : Nonempty InitialThetaData.{0} := by
+`j_C₃_notMem_excJ`. The instance has `ℓ ≥ 7` and `j(E) = 21952/9`. -/
+theorem exists_initialThetaData :
+    ∃ D : InitialThetaData.{0}, 7 ≤ D.ℓ ∧ D.E.j = ((21952 / 9 : ℚ) : D.F) := by
   classical
   set P := tripodProviders
   set L := P.localData pt3
@@ -245,6 +247,11 @@ theorem nonempty_initialThetaData : Nonempty InitialThetaData.{0} := by
   have hP5' : ∃ w ∈ (P.curve pt3).badAll, residueChar w ≠ 2 ∧ residueChar w ≠ ℓ :=
     ⟨w₃, hw₃b, by rw [hw₃]; omega⟩
   exact ⟨(P.curve pt3).thetaData (P.arith pt3) (P.tate pt3) hℓ h7 (P.modRep pt3 ℓ hℓ) hsl hP2'
-    hP5' j_C₃_notMem_excJ⟩
+    hP5' j_C₃_notMem_excJ, h7, j_C₃⟩
+
+/-- **`InitialThetaData.{0}` is nonempty** (IUT I, Definition 3.1, as formalised). -/
+theorem nonempty_initialThetaData : Nonempty InitialThetaData.{0} :=
+  let ⟨D, _⟩ := exists_initialThetaData
+  ⟨D⟩
 
 end Iut.NonVacuity
