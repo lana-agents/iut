@@ -64,8 +64,8 @@ over `O_{K_v}`. MR14's theorems are stated for all `V`, and `ThetaYddCompatV` is
 `valX hC (Vv D v)`. Neither says that this base point is dominated by a cusp place, and many
 valuations over `O` are not. For example, if `V` has rank `1`, its only coarsenings are `V` and
 `Ω`; `V` does not contain `K` and `Ω` contains `τ`. If moreover the completion at `V` of the
-compositum of `k̄` and the function field is algebraically closed, then the geometric part of the decomposition group `D_V`
-is trivial. The tempered group at `V`
+compositum of `k̄` and the function field is algebraically closed, then the geometric part of the
+decomposition group `D_V` is trivial. The tempered group at `V`
 is the automorphism group of tfg's fibre functor at `V` (`TempObj.Fibre`, built from the
 specialisation `sp V`). tfg provides no isomorphism between the tempered groups at two base
 points (no "paths"), and in particular none compatible with `classAt`. The étale route (density
@@ -185,13 +185,46 @@ theorem exists_thetaSys_trivial :
         thetaClassTemp η (hC1 V hV) n = 1 := by
   obtain ⟨L, hL, hX, het, η, hC1, htr, -, -, hL02⟩ := exists_thetaSys h2 h12 hs O hO
   refine ⟨L, hL, hX, het, 1, hC1, ⟨thetaTransitions_one htr,
-    fun V hV => thetaClassCompatible V hV _ (thetaTransitions_one htr),
+    fun V hV => thetaClassCompatible (V := V) (hV := hV) (thetaTransitions_one htr),
     fun V hV j n _ _ γ hγ => by rw [classAt_one, map_one], hL02⟩,
     fun V hV n _ => thetaClassTemp_one _ n⟩
 
 end System
 
 /-! ### (O1) for the pulled-back class -/
+
+section ClassOne
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} {t : TateCurvesTheta.TateParameter K} [t.tateCurve.IsElliptic]
+  (hC : C • E = t.tateCurve)
+  (O : ValuationSubring K) {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+  (T : TemperedFundamentalGroups.TateObject.Data O (dataX t.tateCurve).R)
+  {L : ℕ → IntermediateField (K₀ K (coordT (xN t.tateCurve))) (FFClosure (curveE t.tateCurve))}
+  {hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (FFClosure (curveE t.tateCurve) ≃ₐ[K₀ K
+    (coordT (xN t.tateCurve))] FFClosure (curveE t.tateCurve)))}
+  [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+  [∀ j, Algebra.Etale (dataX t.tateCurve).R
+    (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)).R]
+  (hC1 : LevelsDominated (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) T hL)
+  (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+  (h1 : ∀ γ ∈ P, iota hgp hC O hV γ ∈
+    piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) T hL)
+  (N : ℕ) [NeZero N]
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- **The pull-back of the class of trivial units is trivial** (generic; `thetaClassTemp_one`,
+`classOfIota` is a homomorphism of `ContH1`). -/
+theorem classOfIotaP_eq_one
+    (η : ∀ j, units (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)))
+    (hη : η = 1) : classOfIotaP hgp hC O hV T η hC1 P h1 N = 1 := by
+  subst hη
+  unfold classOfIotaP classOfIota
+  exact (congrArg _ (thetaClassTemp_one hC1 N)).trans (map_one _)
+
+end ClassOne
 
 section Pull
 
@@ -203,15 +236,19 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
   {C : VariableChange K} (hC : C • E = t.tateCurve)
   {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
 
-/-- **If the chosen units are trivial, the pulled-back class is trivial** (**proved**:
-`thetaClassTemp_one`; `classOfIota` is a homomorphism of `ContH1`). -/
+set_option maxHeartbeats 1000000 in
+-- unfolding `thetaClassPull` at the chosen system is slow to unify
+/-- **If the chosen units are trivial, the pulled-back class is trivial** (**proved**,
+`classOfIotaP_eq_one`). -/
 theorem thetaClassPull_eq_one_of_thetaSysEta_eq_one
     (heta : thetaSysEta h2 h12 hs O hO = 1)
     (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
     (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (N : ℕ) [NeZero N] :
-    thetaClassPull h2 h12 hs hO hgp hC hV P h1 N = 1 := by
-  unfold thetaClassPull classOfIotaP classOfIota
-  rw [heta, thetaClassTemp_one, map_one]
+    thetaClassPull h2 h12 hs hO hgp hC hV P h1 N = 1 :=
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  classOfIotaP_eq_one hgp hC O hV (tateDataX O hO hs h12) (thetaSysC1 h2 h12 hs O hO _ _) P h1 N
+    _ heta
 
 end Pull
 
@@ -226,9 +263,10 @@ open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip Iut.Multiradia
 
 /-- A representative of the trivial class, read along an isomorphism `e`, has value `1` at every
 element acting trivially (generic; `repCocycle_eq_evalTriv`). -/
-lemma pullEtaT_repCocycle_one {PX P μ : Type*} [Group PX] [TopologicalSpace PX] [Group P]
-    [CommGroup μ] [TopologicalSpace μ] [IsTopologicalGroup μ] [MulDistribMulAction PX μ]
-    {PYdd : Subgroup PX} (e : P ≃* PX) (g : pullSub e PYdd)
+lemma pullEtaT_repCocycle_one {PX μ P : Type u} [Group PX] [TopologicalSpace PX]
+    [IsTopologicalGroup PX] [CommGroup μ] [TopologicalSpace μ] [DiscreteTopology μ]
+    [IsTopologicalGroup μ] [MulDistribMulAction PX μ] {PYdd : Subgroup PX} [Group P]
+    [TopologicalSpace P] [IsTopologicalGroup P] (e : P ≃ₜ* PX) (g : pullSub e PYdd)
     (hg : ∀ m : μ, (⟨e g, g.2⟩ : PYdd) • m = m) :
     pullEtaT e (repCocycle (1 : ContH1 PYdd μ)) g = 1 := by
   change repCocycle (1 : ContH1 PYdd μ) ⟨e g, g.2⟩ = 1
@@ -244,28 +282,48 @@ theorem thetaClassV_eq_one_of_thetaSysEta_eq_one (h : ThetaYddCompatV hv)
     (heta : CoordChange.thetaSysEta (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
       (canonicalValuationSubring (Kv D v)) mem_canonical_iff = 1) (N : ℕ) [NeZero N] :
     thetaClassV hv N h = 1 :=
-  CoordChange.thetaClassPull_eq_one_of_thetaSysEta_eq_one (norm_two_Kv hv) twelve_ne_zero_Kv
-    (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) heta (piYddTemp hv) h N
+  CoordChange.thetaClassPull_eq_one_of_thetaSysEta_eq_one _ _ _ _ _ _ _ heta _ h N
 
-set_option maxHeartbeats 1000000 in
--- as for `thetaClassV`
+/-- Geometric elements of `Π_Ÿ̲` act trivially on `μ_N` (the action is through `augTemp`). -/
+lemma smul_mu_of_augV_eq_one (N : ℕ) [NeZero N] (g : piYddV hv)
+    (hg : augV hv (g : (Piv D v).carrier) = 1) (m : Mu N (OmV D v)) :
+    (⟨(pivEquivTemp D v hv) g, g.2⟩ : piYddTemp hv) • m = m := by
+  have e := act_augT_psiMu (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
+    N ((pivEquivTemp D v hv) (g : (Piv D v).carrier)) m
+  refine e.symm.trans ?_
+  change psiMu N (augV hv (g : (Piv D v).carrier)) m = m
+  rw [hg, map_one, MulAut.one_apply]
+
+/-- The theta cocycle of the trivial class has value `1` at geometric elements. -/
+lemma thetaCocV_one_of_augV_eq_one (N : ℕ) [NeZero N] (g : piYddV hv)
+    (hg : augV hv (g : (Piv D v).carrier) = 1) :
+    thetaCocV hv N (1 : ContH1 (piYddTemp hv) (Mu N (OmV D v))) g = 1 :=
+  pullEtaT_repCocycle_one (pivEquivTemp D v hv) g (smul_mu_of_augV_eq_one hv N g hg)
+
+/-- **If all genuine theta classes are trivial, `ThetaGeomNontriv` is false** (**proved**,
+`thetaCocV_one_of_augV_eq_one`). -/
+theorem not_thetaGeomNontriv_of_thetaClassV_eq_one (h : ThetaYddCompatV hv)
+    (h1 : ∀ (N : ℕ) [NeZero N], thetaClassV hv N h = 1) : ¬ ThetaGeomNontriv hv h := by
+  intro hθ
+  obtain ⟨N, g, hg, hne⟩ := hθ 1 one_pos
+  refine hne ?_
+  rw [pow_one]
+  have key : ∀ x : ContH1 (piYddTemp hv) (Mu (N : ℕ) (OmV D v)), x = 1 →
+      thetaCocV hv (N : ℕ) x g = 1 := by
+    rintro x rfl
+    exact thetaCocV_one_of_augV_eq_one hv (N : ℕ) g hg
+  exact key _ (h1 (N : ℕ))
+
 /-- **(O1) at the genuine `Π_v`: if the chosen units are trivial, `ThetaGeomNontriv` is false**
 (**proved**). The theta cocycle of the trivial class has value `1` at geometric elements, because
-geometric elements act trivially on `μ_N` (`pullEtaT_repCocycle_one`). Together with
+geometric elements act trivially on `μ_N` (`thetaCocV_one_of_augV_eq_one`). Together with
 `exists_thetaSys_trivial` this shows that the definitions of `thetaClassV` do not determine
 `ThetaGeomNontriv hv h` (see the module docstring). -/
 theorem not_thetaGeomNontriv_of_thetaSysEta_eq_one (h : ThetaYddCompatV hv)
     (heta : CoordChange.thetaSysEta (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
       (canonicalValuationSubring (Kv D v)) mem_canonical_iff = 1) :
-    ¬ ThetaGeomNontriv hv h := by
-  intro hθ
-  obtain ⟨N, g, hg, hne⟩ := hθ 1 one_pos
-  apply hne
-  rw [pow_one, thetaCocV, thetaClassV_eq_one_of_thetaSysEta_eq_one hv h heta]
-  refine pullEtaT_repCocycle_one (pivEquivTemp D v hv).toMulEquiv g fun m => ?_
-  rw [← act_augT_psiMu (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
-    (N : ℕ) _ m]
-  change psiMu (N : ℕ) (augV hv (g : (Piv D v).carrier)) m = m
-  rw [hg, map_one, MulAut.one_apply]
+    ¬ ThetaGeomNontriv hv h :=
+  not_thetaGeomNontriv_of_thetaClassV_eq_one hv h fun N _ =>
+    thetaClassV_eq_one_of_thetaSysEta_eq_one hv h heta N
 
 end Iut.Multiradial.Kummer
