@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.EtaleTheta.Env.LimN
 import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.MonoTheta.AugPiToG
+import Iut.Multiradial.MonoTheta.KummerLim
 
 /-!
 # `lim_N` theta monoids of the genuine `Π_v` and IUT III, Thm. 2.2 (ii) (MR30 Phase I, WP-iii3)
@@ -65,6 +66,12 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   arbitrary automorphisms", as in the paper's one-line proof. It is **not** a proof of the
   diagram of Thm. 2.2 (ii) (see below).
 
+* `kumV` (the Kummer map `K_v^× → lim_N`, chosen roots; classes independent of the choice),
+  `kumV_mem_infPsiUnits` (**proved**): the Kummer classes of `O^×_{K_v}` are units of `∞Ψ_env`;
+  `kumV_mem_infPsiTors` (**proved**): the Kummer classes of the roots of unity of `K_v` lie in
+  `∞Ψ^μ_env` (generic part `MonoTheta/KummerLim.lean`). Not proved: that these exhaust
+  `∞Ψ^×_env`, `∞Ψ^μ_env` (needs the splitting up to torsion: the theta class is not torsion
+  modulo the unit classes), injectivity of `kumV`.
 * `gkvEquiv_augV` (**proved**, no hypothesis; `MonoTheta/AugPiToG.lean`): `gkvEquiv ∘ augV = piToG`
   on `Π_v`, `v ∈ V^bad`. Hence `natEnv_G_piToG`: the group part of WP-iii2's natural isomorphism
   `natEnv : F⊢×μ_△(D⊢_△)_v ⥲ F⊢×μ_env,v` (IUT III, Prop. 2.1 (vi)) maps the image of `g ∈ Π_v` in
@@ -179,6 +186,80 @@ abbrev infPsiPerp (h : ThetaYddCompatV hv) : Submonoid (∀ N, ClsV hv N) :=
 /-- **`∞Ψ⊥_env ⊆ ∞Ψ_env`** (from `infTheta_mem`). -/
 theorem infPsiPerp_le (h : ThetaYddCompatV hv) : infPsiPerp hv h ≤ infPsiEnv hv h :=
   perpOf_le _ (infTheta_mem hv h)
+
+/-! ### Kummer classes of the units and roots of unity of `K_v` in `∞Ψ_env` -/
+
+lemma exists_rootV (N : ℕ+) (a : (Kv D v)ˣ) :
+    ∃ α : (kbar (Kv D v) (OmV D v))ˣ,
+      α ^ (N : ℕ) = Units.map (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) :
+        Kv D v →* kbar (Kv D v) (OmV D v)) a := by
+  haveI : IsAlgClosed (kbar (Kv D v) (OmV D v)) := IsAlgClosure.isAlgClosed (Kv D v)
+  obtain ⟨x, hx⟩ := IsAlgClosed.exists_pow_nat_eq
+    (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) (a : Kv D v)) N.pos
+  have hx0 : x ≠ 0 := by
+    rintro rfl
+    rw [zero_pow N.ne_zero] at hx
+    exact (map_ne_zero _).2 a.ne_zero hx.symm
+  exact ⟨Units.mk0 x hx0, Units.ext (by simpa using hx)⟩
+
+variable (D v) in
+/-- Chosen `N`-th roots in `k̄ ⊆ Ω` of the elements of `K_v^×` (the Kummer classes do not depend
+on the choice, `kumFam_eq`). -/
+def rootV (N : ℕ+) (a : (Kv D v)ˣ) : (kbar (Kv D v) (OmV D v))ˣ := (exists_rootV N a).choose
+
+lemma rootV_pow (N : ℕ+) (a : (Kv D v)ˣ) :
+    rootV D v N a ^ (N : ℕ) = Units.map (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) :
+      Kv D v →* kbar (Kv D v) (OmV D v)) a :=
+  (exists_rootV N a).choose_spec
+
+/-- **The Kummer map `K_v^× → ∏_N ClsV N`** at `v ∈ V^bad` (`MonoTheta.kumHom` at the genuine
+setting): `a ↦ (N ↦ [κ_N(a) ∘ augV])`. -/
+def kumV : (Kv D v)ˣ →* ∀ N, ClsV hv N :=
+  kumHom (augV hv) (piYddV hv) (rootV D v) rootV_pow
+
+/-- The restricted unit Kummer cocycles lie in the theta monoids (generators of
+`thetaMonoidTheta`). -/
+lemma resAug_mem_thetaMonoidTheta (h : ThetaYddCompatV hv) (N : ℕ+)
+    (κ : GKV D v → Mu (N : ℕ) (OmV D v))
+    (hκ : κ ∈ unitKummerGens (Kv D v) (OmV D v) (N : ℕ) (canonicalValuationSubring (Kv D v))) :
+    resAug (augV hv) (piYddV hv) κ ∈ thetaMonoidTheta hv (N : ℕ) h :=
+  Submonoid.subset_closure (Or.inl (Or.inl ⟨κ, Subgroup.subset_closure hκ, rfl⟩))
+
+set_option maxHeartbeats 1000000 in
+-- unifying the generic `infPsi` with `infPsiEnv` at the concrete objects is slow
+/-- **The Kummer classes of the units of `K_v` are units of `∞Ψ_env`** (`v ∈ V^bad`; **proved**,
+`kumHom_mem_unitsOf`; under the flagged `ThetaYddCompatV hv`, needed for `∞Ψ_env` to exist). -/
+theorem kumV_mem_infPsiUnits (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ}
+    (ha : (a : Kv D v) ∈ canonicalValuationSubring (Kv D v) ∧
+      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ canonicalValuationSubring (Kv D v)) :
+    kumV hv a ∈ infPsiUnits hv h :=
+  kumHom_mem_unitsOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
+    (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
+    (resAug_mem_thetaMonoidTheta hv h) ha
+
+/-- A root of unity of `K_v` has norm `1`, hence lies in `O^×_{K_v}`. -/
+lemma mem_units_of_pow_eq_one {a : (Kv D v)ˣ} {M : ℕ} (hM : 0 < M) (haM : a ^ M = 1) :
+    (a : Kv D v) ∈ canonicalValuationSubring (Kv D v) ∧
+      ((a⁻¹ : (Kv D v)ˣ) : Kv D v) ∈ canonicalValuationSubring (Kv D v) := by
+  have h1 : ‖(a : Kv D v)‖ = 1 := by
+    have e : ‖(a : Kv D v)‖ ^ M = 1 := by
+      rw [← norm_pow, ← Units.val_pow_eq_pow_val, haM, Units.val_one, norm_one]
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hM.ne').1 e
+  refine ⟨(mem_canonical_iff _).2 h1.le, (mem_canonical_iff _).2 ?_⟩
+  rw [Units.val_inv_eq_inv_val, norm_inv, h1, inv_one]
+
+set_option maxHeartbeats 1000000 in
+-- as for `kumV_mem_infPsiUnits`
+/-- **The Kummer classes of the roots of unity of `K_v` lie in `∞Ψ^μ_env`** (`v ∈ V^bad`;
+**proved**, `kumHom_mem_torsionOf`; under `ThetaYddCompatV hv`). This is the part of (bv) of
+IUT III, Thm. 2.2 (ii) visible at the level `J = Π_v`: Kummer classes of `μ(K_v)`, not
+`Πμ ⊗ Q/Z` (the direct limit over `J` is not formed); that these exhaust `∞Ψ^μ_env` is not
+proved. -/
+theorem kumV_mem_infPsiTors (h : ThetaYddCompatV hv) {a : (Kv D v)ˣ} {M : ℕ} (hM : 0 < M)
+    (haM : a ^ M = 1) : kumV hv a ∈ infPsiTors hv h :=
+  kumHom_mem_torsionOf (augV hv) (piYddV hv) (rootV D v) rootV_pow
+    (canonicalValuationSubring (Kv D v)) (fun N => thetaMonoidTheta hv (N : ℕ) h)
+    (resAug_mem_thetaMonoidTheta hv h) (mem_units_of_pow_eq_one hM haM) hM haM
 
 /-! ### `natEnv` is induced by the identity of `Π_v` -/
 
