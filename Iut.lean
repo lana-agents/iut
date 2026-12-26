@@ -497,6 +497,7 @@ import Iut.Multiradial.Kappa.GenuineKummer
 import Iut.Multiradial.Kappa.InfKappa
 import Iut.Multiradial.Kappa.Kummer
 import Iut.Multiradial.Kappa.Localize
+import Iut.Multiradial.Kappa.Values
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
