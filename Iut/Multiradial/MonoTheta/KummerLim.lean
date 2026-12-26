@@ -21,13 +21,18 @@ IUT II, Prop. 3.1 (i), (ii) (`references/iut2.txt`, l.5127–5215): the theta mo
   `a ∈ k^×` at the levels `N : ℕ+`, computed with **chosen** `N`-th roots `root N a ∈ k̄^×`
   (`hroot`: their `N`-th powers are `a`). The classes do not depend on the choice
   (`kummerCocycleK_cohomologous`).
-* `kumHom root hroot : k^× →* ∏_N Cls_N` (the Kummer map to the limit).
+* `kumHom root hroot : k^× →* ∏_N Cls_N` (the Kummer map to the limit);
+* `unitsSub O`: the units `O^×` of a valuation subring, as a subgroup of `k^×` (its image under
+  `kumHom` is `M^×_TM`, the unit part of `∞Ψ_env = M^×_TM · ∞θ^ℕ`, `Kummer/ThetaLink3.lean`).
 
 ## Results (all **proved**)
 
 * `kummerCocycleK_cohomologous`: two `N`-th roots of `a` give cohomologous Kummer cocycles
   (their quotient is a root of unity `ζ`, and the cocycles differ by the coboundary of `ζ`);
-* `kummerCocycleK_mul`, `kummerCocycleK_one`: multiplicativity, `κ(1, 1) = 1`;
+* `kummerCocycleK_mul`, `kummerCocycleK_one`, `kummerCocycleK_apply_one`: multiplicativity,
+  `κ(1, 1) = 1`, `κ(a, α)(1) = 1`;
+* `geomEval_kumHom`: the Kummer classes vanish at geometric elements `g ∈ Π_Ÿ` (`aug g = 1`);
+  this separates them from the theta class (`Kummer/ThetaLink3.lean`, `infTheta_pow_notMem`);
 * `kumHom_mem_limSub`: the family is compatible in `N` (`transition_kummerCocycleK` of WP-B1 and
   root-independence), i.e. `kumHom` lands in `lim_N Cls_N`;
 * `kumHom_mem_infPsi`: for `a ∈ O^×` and a system of monoids `S N` containing the restricted unit
@@ -35,11 +40,11 @@ IUT II, Prop. 3.1 (i), (ii) (`references/iut2.txt`, l.5127–5215): the theta mo
   `lim_N S_N` (its inverse is `kumHom a⁻¹`); `kumHom_mem_torsionOf`: for a root of unity
   `a ∈ μ(k) ⊆ O^×`, `kumHom a` lies in the torsion subgroup of `lim_N S_N`.
 
-These give the inclusion of the Kummer classes of `O^×` (resp. `μ(k)`) into `∞Ψ^×` (resp.
-`∞Ψ^μ`) at the level `J = Π_X`. They do **not** show that these are all units or all torsion
-(that needs the splitting of `∞Ψ` up to torsion, i.e. that the theta class is not torsion modulo
-the unit classes, which is not proved), nor injectivity of `kumHom` (`∩_N (k^×)^N = 1` for `k`
-a `p`-adic field; not proved here).
+For a system `S N` of finite-level theta monoids, `lim_N S_N` is a group (every class has order
+dividing `N`), so `kumHom_mem_unitsOf` there says no more than `kumHom_mem_infPsi`. The genuine
+`∞Ψ_env = M^×_TM · ∞θ^ℕ` and the statement that the unit Kummer classes exhaust its units are in
+`Kummer/ThetaLink3.lean` (`infPsiUnits_eq`). Injectivity of `kumHom` (`∩_N (k^×)^N = 1` for `k` a
+`p`-adic field) is not proved here.
 -/
 
 noncomputable section
