@@ -493,6 +493,7 @@ import Iut.Multiradial.Input
 import Iut.Multiradial.Kappa.Basic
 import Iut.Multiradial.Kappa.Genuine
 import Iut.Multiradial.Kappa.InfKappa
+import Iut.Multiradial.Kappa.Kummer
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.Region
