@@ -92,8 +92,8 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
   (classes, monoids, environments). Their cyclotomic rigidity is the named debt `EtThCor219Cyc`,
   reduced by `etThCor219Cyc_thetaClassV`; it is not used here. Its functoriality under automorphisms
   of `Π_v` is `exists_iso_envD` together with `MonoThetaEnv.Iso.isCyc_iff`, under `EtThCor219Cyc`
-  and `TempSlimPiX`. The evaluation maps of (ii)(b), the Gaussian monoids at the genuine class, and the
-  compatibility with the étale-picture permutations (Cor. 2.3 (iv)) are not done.
+  and `TempSlimPiX`. The evaluation maps of (ii)(b), the Gaussian monoids at the genuine class, and
+  the compatibility with the étale-picture permutations (Cor. 2.3 (iv)) are not done.
 * **(iii)(d)** beyond WP-iii's `fmod_unit_insulated`: the `∞κ`-coric structures,
   `π₁^{κ-sol}(D^⊛)`, and the poly-isomorphisms of IUT II Cor. 4.7 (iii) are not constructed.
 * `V^arc` (WP-ARC).
