@@ -17,18 +17,19 @@ the field-theoretic steps at `V^arc` (embeddings `ι : F̄ ↪ ℂ` over `σ_v`,
 along `ι` is `E_v`) and explained why the Aut-holomorphic space was missing.
 
 This file builds the Aut-holomorphic space along route 2 of `ArcLoc.lean`: the complex points of
-the curve `E ⊗_ι ℂ`, with their **own** analytic structure as a subset of `ℂ²`, and identifies it with
-`E_{Λ_v}` (the `D_v` of the strips) through the Weierstrass map, under a named published theorem.
+the curve `E ⊗_ι ℂ`, with their **own** analytic structure as a subset of `ℂ²`, and identifies it
+with `E_{Λ_v}` (the `D_v` of the strips) through the Weierstrass map, under a named published
+theorem.
 
 ## Contents
 
 * **Generic (proved, no hypothesis).** For `X ⊆ ℂ²`, `ambStr X : AutHolStr X`: `A_X(U)` consists of
-  the homeomorphisms `g` of `U` such that `g` and `g⁻¹` are, near every point of `U`, restrictions of
-  holomorphic maps `ℂ² ⊇ W → ℂ²` (`AmbHol`; subgroup: `ambHol_comp`, `ambHol_id`). For a smooth
-  analytic curve `X ⊆ ℂ²` these are its holomorphic automorphisms (Riemann surface structure from the
-  implicit function theorem); that identification is a textbook fact and is not formalised.
-* `affSet W ⊆ ℂ²`: the affine points of a Weierstrass curve `W` over `ℂ`; `AffPts W` with the subspace
-  topology and `ambStr`.
+  the homeomorphisms `g` of `U` such that `g` and `g⁻¹` are, near every point of `U`, restrictions
+  of holomorphic maps `ℂ² ⊇ W → ℂ²` (`AmbHol`; subgroup: `ambHol_comp`, `ambHol_id`). For a smooth
+  analytic curve `X ⊆ ℂ²` these are its holomorphic automorphisms (Riemann surface structure from
+  the implicit function theorem); that identification is a textbook fact and is not formalised.
+* `affSet W ⊆ ℂ²`: the affine points of a Weierstrass curve `W` over `ℂ`; `AffPts W` with the
+  subspace topology and `ambStr`.
 * `weierT W Λ : T_Λ → ℂ²`, `z ↦ (℘(z) − b₂/12, (℘'(z) − a₁x − a₃)/2)` (well defined on `ℂ/Λ`,
   `weierT_mk`), and **`weierT_mem`** (proved, from WP-ARC's `uniformization_equation`): for
   `g₂(Λ) = c₄/12`, `g₃(Λ) = c₆/216` it maps `E_Λ = T_Λ ∖ {0}` into `affSet W`.
@@ -54,14 +55,14 @@ the curve `E ⊗_ι ℂ`, with their **own** analytic structure as a subset of `
   debt (plus `LatticeUniformization` for the lattice); it is not proved.
 * The Frobenioid of `F^⊚|_v` is `C_v`, the Frobenioid of angular regions of `ℂ` (`Angular.Obj`). The
   completion of `F̄` along `ι` is `ℂ` (`closure_range_arcLocEmb`, from WP-ARC's
-  `dense_range_arcLocEmb`), but `C_v` is not built from that completion: iut's archimedean Frobenioid
-  is defined for `ℂ` only. So the Frobenioid part of the isomorphism is the identity **by
+  `dense_range_arcLocEmb`), but `C_v` is not built from that completion: iut's archimedean
+  Frobenioid is defined for `ℂ` only. So the Frobenioid part of the isomorphism is the identity **by
   definition**.
 * The Kummer structure of `F^⊚|_v` maps `O^▷(C_v) = O^▷_ℂ` into `A_p` through the Weierstrass
-  isomorphism (`LogLink.logArcData`, `Angular.kummerEll`); its compatibility in `fCircLocArcIso` holds
-  **by construction**. That it is the scalar action of `ℂ` on the tangent lines `T_p E_v(ℂ) ⊆ ℂ²`
-  (the natural Kummer structure) is not formalised; it holds because `weierT` is holomorphic, not
-  antiholomorphic.
+  isomorphism (`LogLink.logArcData`, `Angular.kummerEll`); its compatibility in `fCircLocArcIso`
+  holds **by construction**. That it is the scalar action of `ℂ` on the tangent lines
+  `T_p E_v(ℂ) ⊆ ℂ²` (the natural Kummer structure) is not formalised; it holds because `weierT` is
+  holomorphic, not antiholomorphic.
 * Only the localisation at the model's archimedean `δ`-valuations (the places `sectInf w`, through
   `σ_v = sigmaArc D w`) is built. [AbsTopIII] Cor 2.8, 2.9 (the route of the paper, from
   `π₁(D^⊚)`) is not formalised; route 2 does not use `π₁`.
