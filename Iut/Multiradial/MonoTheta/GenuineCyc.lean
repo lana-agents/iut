@@ -175,6 +175,6 @@ theorem etThCor219Cyc_thetaClassV_of (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hA : TempAugSurjV D v) (hB : TempChiGeomV hv) (hC : ThetaCommGenV hv) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
-  etThCor219Cyc_thetaClassV h hPX gkv_center_free (hsurj_of hA hB) (hLgen_of hC)
+  etThCor219Cyc_thetaClassV hv N h hPX gkv_center_free (hsurj_of hA hB) (hLgen_of hC)
 
 end Iut.Multiradial.MonoTheta
