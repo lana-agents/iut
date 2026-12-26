@@ -35,6 +35,10 @@ This file identifies them on the packets with **one** label (`ι` a subsingleton
 
 ## Main results (proved, no named hypothesis)
 
+* **`image_closedBall_algEquiv`**, **`componentVol_image_algEquiv`** (generic): for any
+  `ℚ_p`-algebra isomorphism `E : L ≅ ⊗_t K_{c t}` from a proper ultrametric normed field `L`
+  (finite-dimensional over `ℚ_p`, continuous scalar action), `E(O_L) = (R_I)^∼` and
+  `componentVol (E(S)) = logVol_L(S) / [L : ℚ_p]`. The results below are instances.
 * `oneFactorAlgEquiv`: `⊗_{t ∈ ι} K_{c t} ≅ K_{c i₀}` as `ℚ_p`-algebras (Mathlib's
   `PiTensorProduct.subsingletonEquiv` is multiplicative). `oneFactorEquiv`: the composite
   `E : K_v ≅ ⊗_{t ∈ ι} K_{c t}` with WP-A3's `completionAlgEquivFactor`, for the place
@@ -51,17 +55,21 @@ This file identifies them on the packets with **one** label (`ι` a subsingleton
 * `componentVol_oneFactorEquiv_smul`: `componentVol (E(x · O_{K_v})) = log ‖x‖_v / [K_v : ℚ_p]`
   (with `c_v = 1`).
 * **`norm_prime_eq`** (corollary: the local degree formula for Mathlib's normalised norm):
-  `‖p‖_v = p^{-[K_v : ℚ_p]}`, i.e. `e_v f_v = [K_v : ℚ_p]`. Obtained by comparing the scaling laws
-  of the two normalisations (`componentVol_prime_preimage'` and `logVol_adicCompletion`).
+  `‖p‖_v = p^{-[K_v : ℚ_p]}`. Since `‖p‖_v = N(v)^{-e_v} = p^{-e_v f_v}` for Mathlib's norm, this
+  amounts to `e_v f_v = [K_v : ℚ_p]` (that equation itself is not stated in Lean). Obtained by
+  comparing the scaling laws of the two normalisations (`componentVol_prime_preimage'` and
+  `logVol_adicCompletion`).
 
 **Inputs used.** Only the number field, the place `v ∣ p` and the concrete packets of
 `Concrete/LocalConstruct`. Nothing from the D-data or from IUT. The D-instances and Prop 3.9 (iv)
-for the one-label packets are in `LogShell/PacketLogLink.lean`.
+for the one-label packets are in `Kummer/PacketLogLink.lean`; the degree with packet log-volumes is
+`ModFrob/PacketDeg.lean`.
 
 ## Not done
 
-* Packets with several labels: there the packet is `⊗_t K_{c t}`, not a field, and no comparison
-  with a single `K_v` exists. The volumes of product regions `⊗_t (x_t O_{c t})` are not computed.
+* Packets with several labels: there the packet `⊗_t K_{c t}` is not a field, so the comparison
+  with the Haar log-volume of one `K_v` does not apply. The volumes of product regions
+  `⊗_t (x_t O_{c t})` are not computed.
 -/
 
 noncomputable section
