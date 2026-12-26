@@ -32,14 +32,20 @@ Kummer identification `unitsQ(G_v) ≅ K_v` (`kvAct`).
   (`ismKummer` of `LogShell/IsmField.lean` at `ψ = gvEquivKv`: the same Kummer identification as
   `kvAct`). It preserves the log-shell `𝓘_v` (`factorIsm_mem_iff`) and is equivariant for the
   action of `Aut(G_v)` (`factorIsm_conj`).
-* `readIsm e φ`: an element of `Ism(G_v)` that represents `φ ∈ IsmOn X` read through the
-  identification `e : X ≌ B(G_v)⁰` (`mem_IsmOn_iff`; chosen, but its action on `𝓘(G_v)` is
-  determined by `φ` and `e`, `readIsm_eq_on`, so `factorIsm` of it does not depend on the choice).
+* `readIsm e φ` (generic: `readIsmG`): an element of `Ism(G_v)` that represents `φ ∈ IsmOn X`
+  read through the identification `e : X ≌ B(G_v)⁰` (`mem_IsmOn_iff`; chosen, but its action on
+  `𝓘(G_v)` is determined by `φ` and `e`, `readIsmG_agree`, so `factorIsm` of it does not depend on
+  the choice, `factorIsm_congr`: `ismKummer` only depends on the action on `𝓘(G)`).
 * **`ismPacket β`**: on the class `[(e, x)]`, `[(e, (⊗_t ⊕_{v ∣ p} factorIsm v (readIsm e_{t,v}
-  β_{j,t,v})) x)]` (`ismAuts`, `modelAut` of WP-RAW2). Well defined because a change of `e` by
-  `σ ∈ ∏ Aut(G_v)` changes `readIsm` by conjugation with `σ` (`readIsm_frame`) and `factorIsm` is
-  equivariant (`ismAuts_packetAct`). **It depends on `β` only through the copies at the places
-  `v ∣ p` of the components `P_{j,t}`, `t ≤ j`, of the capsule `j`, and on the packet element.**
+  β_{j,t,v})) x)]` (`ismAuts`; `Packet.autMap` of `LogShell/PacketAut.lean`). Well defined
+  because a change of `e` by `σ ∈ ∏ Aut(G_v)` changes `readIsm` by conjugation with `σ`
+  (`readIsmG_frame`) and `factorIsm` is equivariant (`factorIsm_conj`), `ismAuts_frameCompat`.
+  **It depends on `β` only through the copies at the places `v ∣ p` of the components `P_{j,t}`,
+  `t ≤ j`, of the capsule `j`, and on the packet element.**
+
+Lean note: lemmas about `factorIsm` are proved by explicit `Eq.trans`/`congrArg` chains; `rw`
+with them times out at the concrete `G_v` (unification against the structurally identical
+`factorAct`, and of instances of `Ind2At P`).
 
 ## Results (proved for the genuine packets)
 
@@ -478,9 +484,9 @@ theorem ind2_smul_def (β : Ind2At P) (s : TensorPacket P j p) : β • s = ismP
 
 theorem ismAuts_mem_iff (e : Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j p))
     (β : Ind2At P) (t : Fin (j + 1)) (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
-    ismAuts e β t v y ∈ factorShells D p v ↔ y ∈ factorShells D p v := by
-  rw [ismAuts_apply e β t v y]
-  exact factorIsm_mem_iff v _ y
+    ismAuts e β t v y ∈ factorShells D p v ↔ y ∈ factorShells D p v :=
+  (Iff.of_eq (congrArg (· ∈ factorShells D p v) (ismAuts_apply e β t v y))).trans
+    (factorIsm_mem_iff v _ y)
 
 /-- **The factor automorphisms of the transported element, read through the transported
 identifications, are the relabelled ones** (`ind2Copy_map`, `readIsm_ismOnMap`). -/
@@ -489,14 +495,16 @@ theorem ismAuts_map {Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
     ismAuts (fun s v => (isoAtClass f j p s v).out.symm.trans
         (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y =
-      ismAuts e β ((Procession.Hom.perm f j).symm s) v y :=
-  (ismAuts_apply _ (Ind2At.map f β) s v y).trans
-    ((congrArg (fun φ => factorIsm v (readIsm ((isoAtClass f j p s v).out.symm.trans
-        (e ((Procession.Hom.perm f j).symm s) v)) φ) y) (ind2Copy_map f β j s v)).trans
-      ((factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
-        (e ((Procession.Hom.perm f j).symm s) v)
-        (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y).trans
-        (ismAuts_apply e β _ v y).symm))
+      ismAuts e β ((Procession.Hom.perm f j).symm s) v y := by
+  have h1 := ismAuts_apply (fun s v => (isoAtClass f j p s v).out.symm.trans
+    (e ((Procession.Hom.perm f j).symm s) v)) (Ind2At.map f β) s v y
+  have h2 := ind2Copy_map f β j s v
+  have h3 := factorIsm_congr v (readIsm_ismOnMap (isoAtClass f j p s v)
+    (e ((Procession.Hom.perm f j).symm s) v)
+    (ind2Copy β j ((Procession.Hom.perm f j).symm s) v.1)) y
+  have h4 := ismAuts_apply e β ((Procession.Hom.perm f j).symm s) v y
+  rw [h1, h4, h2]
+  exact h3
 
 /-- **The transport of the packets is (Ind2)-equivariant**: for an isomorphism `f : P ⟶ Q` of
 processions, `f_*(β · s) = (Ind2At.map f β) · f_*(s)`. The copy at `P_{j,π⁻¹ s,v}` is
@@ -533,7 +541,8 @@ theorem smul_packetIntegral_subset (β : Ind2At P) :
     β • packetIntegral P j p ⊆ packetIntegral P j p := by
   rintro _ ⟨s, hs, rfl⟩
   obtain ⟨e, x, rfl⟩ := Packet.mk_surjective s
-  rw [ind2_smul_def, ismPacket_mk, mk_mem_packetIntegral_iff]
+  change ismPacket β (Packet.mk e x) ∈ packetIntegral P j p
+  rw [ismPacket_mk, mk_mem_packetIntegral_iff]
   rw [mk_mem_packetIntegral_iff] at hs
   exact modelAut_mem_modelLattice _ (fun t v y hy => (ismAuts_mem_iff e β t v y).2 hy) hs
 
@@ -549,11 +558,11 @@ log-volume of a region of `I^ℚ(P_j)_p` in every summand `⊗_t K_{c t}` is inv
 `β ∈ Ind2At P` (the factor automorphisms preserve the log-shells `𝓘_v`, so the summand
 automorphism has modulus `1`, `componentVol_proj_modelAut`). -/
 theorem packetVol_smul (β : Ind2At P) (c : Fin (j + 1) → Vp D p)
-    (S : Set (TensorPacket P j p)) : packetVol P j p c (β • S) = packetVol P j p c S :=
-  (congrArg (fun T => componentVol (.finite p) (fun t => placeOf (c t).1)
-      (LinAutFamily.packetProj ℚ_[p] c '' T)) (reading_smul_set β (someFrames P j p) S)).trans
-    (componentVol_proj_modelAut (ismAuts (someFrames P j p) β)
-      (ismAuts_mem_iff (someFrames P j p) β) c _)
+    (S : Set (TensorPacket P j p)) : packetVol P j p c (β • S) = packetVol P j p c S := by
+  have h := componentVol_proj_modelAut (ismAuts (someFrames P j p) β)
+    (ismAuts_mem_iff (someFrames P j p) β) c (Packet.reading (someFrames P j p) S)
+  rw [← reading_smul_set] at h
+  exact h
 
 end Packets
 
