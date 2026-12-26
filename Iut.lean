@@ -491,6 +491,7 @@ import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Global.NumberField
 import Iut.Multiradial.Input
 import Iut.Multiradial.Kappa.Basic
+import Iut.Multiradial.Kappa.Coordinate
 import Iut.Multiradial.Kappa.Genuine
 import Iut.Multiradial.Kappa.GenuineKummer
 import Iut.Multiradial.Kappa.InfKappa

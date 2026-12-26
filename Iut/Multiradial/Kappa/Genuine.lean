@@ -23,13 +23,14 @@ closure `D.Fbar` chosen in `D`), and `L = (F_mod)_v` for a finite place `v` of `
   over `F_mod`" (IUT I, Rem. 3.1.7 (i)). `C = (E ∖ O)/±1` does not depend on the quadratic twist,
   so any `E'/F_mod` with `j(E') = j` gives `C_{F_mod}`; `ofJ j` is one such model. Its
   `x`-coordinate identifies `|C_L|` with `𝔸¹_x`, and that identification is a **choice of
-  coordinate** (any Weierstrass model changes `x` by `x ↦ u²x + r`). The invariance of the
-  κ-coric sets under this change is **not proved**.
+  coordinate** (any Weierstrass model changes `x` by `x ↦ u²x + r`). The κ-coric sets do not
+  depend on this choice up to the induced change of coordinate: `Kappa/Coordinate.lean`,
+  `mem_MKappa_iff_model` (every `W/F̄` with `j(W) = j(E_F)`), `mem_MKappa_iff_EF` (`W = E_F`).
 * `gMod D`: the 2-torsion polynomial `4x³ + b₂x² + 2b₄x + b₆` of `Emod D` (Mathlib's
   `twoTorsionPolynomial`, whose roots are the `x`-coordinates of the non-zero 2-torsion points),
   mapped to `F̄`. Its roots are the strictly critical points. They are also the images of the
-  non-zero 2-torsion points of `E_F`, because `E_F` is a twist of `Emod` and the twist does not
-  change `x`. That last statement is not formalised.
+  non-zero 2-torsion points of `E_F`, up to the change of coordinate from `E_mod` to `E_F`
+  (`mem_MKappa_iff_EF`, `Kappa/Coordinate.lean`).
 * `MKappa D ⊆ F̄(x)`, `MInfKappa D`, `MInfKappaTimes D ⊆ \bar{L}_C := AlgebraicClosure (F̄(x))`,
   with `U_L = F_mod^×` (`ULmod D`). These are the paper's sets, by the generic definitions of
   `Kappa/Basic.lean`, `Kappa/InfKappa.lean` applied to `gMod D`. They depend on `D` only through
