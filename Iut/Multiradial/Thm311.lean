@@ -38,8 +38,9 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
 * (iii): only (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips, the non-fullness of
   Thm. 1.5 (iii), and the `F_mod`-insulation used in (d). (b), (c) and the rest of (d) need
   Theorem 2.2 for the genuine theta monoids, which is not done. Nothing at `V^arc`.
-* **Possibly vacuous as a whole**: the library does not construct any `InitialThetaData` (IUT I,
-  Def. 3.1), so `∀ D, Phase1Hyp D → …` is not shown to apply to a single `D`.
+* **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
+  (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
+  literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.
 
 ## The hypothesis `Phase1Hyp D`
 
@@ -316,8 +317,10 @@ action of `Ism` on the packets, and at `V^arc` its last clause uses only the hor
 (full by construction); (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a) and the `F_mod`-insulation
-of (d), at `V^non`. It is also not shown that any `D` exists (the library constructs no
-`InitialThetaData`), and `CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
+of (d), at `V^non`. `InitialThetaData` is nonempty
+(`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
+(d)–(f) record model), but no `D` is shown to satisfy it, and
+`CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
 may be vacuous. -/
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D :=
   ⟨thm311_i_of_phase1Hyp h, thm311_ii_pieces h, thm311_iii_pieces D⟩
