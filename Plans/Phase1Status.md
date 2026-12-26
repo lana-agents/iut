@@ -282,6 +282,9 @@ conjunct (§1.2, `thm311_ii_a_packetLogLink`). New results, with their inputs:
   Such an `E` exists for the one-label packets (`oneFactorEquiv`; D-level `Kummer.capsuleEquiv`).
   Corollary: `‖p‖_v = p^{-[K_v : ℚ_p]}` (`norm_prime_eq`). So WP-A3's packet normalisation and the Haar
   log-volume of WP-MOD differ by the factor `[K_v : ℚ_p]⁻¹` on one-label packets, both normalised by `O_{K_v}`.
+- `ModFrob/PacketDeg.lean`: `deg_eq_componentVol`, the degree of an object of `F^⊛_mod` with the packet
+  log-volumes: `Σ_{V^non} weight_v · [K_v : ℚ_{p_v}] · componentVol_v(E_v(J_v)) + Σ_{V^arc} weight_v · log r_v(J)`.
+  Each `v` carries its own weight; the normalized weights of Rem 3.1.1 over `v ∣ v_ℚ` are not formalised.
 - `Kummer/PacketLogLink.lean`: Prop 3.9 (iv)(b) for the one-label coric packets (`packetVol_logLink`),
   and its instance at the vertices of WP-Λ's lattice (`thm311_ii_a_packetLogLink`). It holds for every
   `F`-strip alike (the vertices carry the same model `K_v`). `kumPacket` is the identity on the factors

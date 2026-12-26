@@ -34,7 +34,8 @@ normalised by `μ(O_{K_v}) = 1`, with the weights of the degree. Each `weight_v`
 of the place `v` in `deg`, fixed before any log-volume is chosen (`ModFrob/Data.lean`). Relation
 with the text's "packet-normalization" (multiplication by `p_v` adds `-log p_v`): see
 `LogShell/PacketHaar.lean`, where the packet log-volume `componentVol` at the one-factor packet
-`K_v` is identified with `logVol_v / [K_v : ℚ_p]`.
+`K_v` is identified with `logVol_v / [K_v : ℚ_p]`, and `ModFrob/PacketDeg.lean` (the degree with the
+packet log-volumes, `deg_eq_componentVol`).
 
 **Inputs used.** Only the number field `K`, the maximal ideal `v` and Mathlib's completion `K_v`
 with its normalised norm. Nothing from IUT. The archimedean analogue (factor
