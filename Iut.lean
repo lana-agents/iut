@@ -500,6 +500,7 @@ import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.PacketLogLink
+import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
 import Iut.Multiradial.Kummer.ThetaLink
@@ -527,6 +528,7 @@ import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
 import Iut.Multiradial.LogShell.PacketHaar
 import Iut.Multiradial.LogShell.PacketIntegral
+import Iut.Multiradial.LogShell.PacketProduct
 import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket

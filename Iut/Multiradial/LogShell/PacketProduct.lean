@@ -162,7 +162,7 @@ theorem componentVol_image_pi (A : σ → Set k)
 
 end Product
 
-/-! ### Coordinates of a packet over one factor (Rem 3.9.4 (v): "`k_{i_A}` as a `k_{i_α}`-algebra") -/
+/-! ### Coordinates of a packet over one factor (Rem 3.9.4 (v): `k_{i_A}` as a `k_{i_α}`-algebra) -/
 
 section Coords
 
