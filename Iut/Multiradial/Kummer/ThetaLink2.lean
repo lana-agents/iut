@@ -89,9 +89,9 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
   realified Frobenioid `D⊩_env`) are not constructed. `natEnv` is by construction and is not shown
   to be induced by the identity of `Π_v` (`gkvEquiv ∘ augV = piToG` is not proved).
 * **(iii)(c)**: the data `n,◦R` of Cor. 2.3 (ii) are represented only by the theta data at `V^bad`
-  (classes, monoids, environments). Their cyclotomic rigidity is the named debt `EtThCor219`,
+  (classes, monoids, environments). Their cyclotomic rigidity is the named debt `EtThCor219Cyc`,
   reduced by `etThCor219Cyc_thetaClassV`; it is not used here. Its functoriality under automorphisms
-  of `Π_v` is `exists_iso_envD` together with `MonoThetaEnv.Iso.isCyc_iff`, under `EtThCor219` and
+  of `Π_v` is `exists_iso_envD` together with `MonoThetaEnv.Iso.isCyc_iff`, under `EtThCor219Cyc` and
   `TempSlimPiX`. The evaluation maps of (ii)(b), the Gaussian monoids at the genuine class, and the
   compatibility with the étale-picture permutations (Cor. 2.3 (iv)) are not done.
 * **(iii)(d)** beyond WP-iii's `fmod_unit_insulated`: the `∞κ`-coric structures,
