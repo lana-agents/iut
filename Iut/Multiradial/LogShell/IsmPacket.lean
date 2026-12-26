@@ -255,18 +255,39 @@ noncomputable def kvIsmLin (v : Vp D p) (β : IsmG (Gv D v.1)) :
   ismKummerLin (p := pv D v.1) (q := p) (continuous_padicEmb v.2)
     (norm_natCast_lt_one_completion v.2) (norm_pv_lt_one v.1) (LogLink.gvEquivKv v.1) β
 
+theorem kvIsmLin_apply (v : Vp D p) (β : IsmG (Gv D v.1)) (x : Kv D v.1) :
+    kvIsmLin v β x = kvIsm v.1 β x :=
+  letI := padicAlgebra (p := p) v.2
+  ismKummerLin_apply (p := pv D v.1) (q := p) (continuous_padicEmb v.2)
+    (norm_natCast_lt_one_completion v.2) (norm_pv_lt_one v.1) (LogLink.gvEquivKv v.1) β x
+
 /-- **The action of `β ∈ Ism(G_v)` on the factor `K_v` of the concrete packets.** -/
 noncomputable def factorIsm (v : Vp D p) (β : IsmG (Gv D v.1)) :
     Factor D.Kt p (placeOf v.1) ≃ₗ[ℚ_[p]] Factor D.Kt p (placeOf v.1) :=
   letI := padicAlgebra (p := p) v.2
   ((factorEquiv v).symm.trans (kvIsmLin v β)).trans (factorEquiv v)
 
+theorem factorMk_factorEquiv_symm (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
+    factorMk p (placeOf v.1) ((factorEquiv v).symm y) = y :=
+  (factorEquiv_apply v _).symm.trans ((factorEquiv v).apply_symm_apply y)
+
+/-- `factorIsm v β = factorEquiv ∘ kvIsmLin v β ∘ factorEquiv⁻¹` (unfolding; stated so that the
+kernel does not have to unfold `kvIsmLin` against `kvIsm`, which hangs). -/
+theorem factorIsm_eq (v : Vp D p) (β : IsmG (Gv D v.1)) (y : Factor D.Kt p (placeOf v.1)) :
+    factorIsm v β y = factorEquiv v (kvIsmLin v β ((factorEquiv v).symm y)) := by
+  unfold factorIsm
+  rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply]
+
 theorem factorIsm_apply (v : Vp D p) (β : IsmG (Gv D v.1)) (y : Factor D.Kt p (placeOf v.1)) :
-    factorIsm v β y = factorMk p (placeOf v.1) (kvIsm v.1 β ((factorEquiv v).symm y)) := rfl
+    factorIsm v β y = factorMk p (placeOf v.1) (kvIsm v.1 β ((factorEquiv v).symm y)) :=
+  (factorIsm_eq v β y).trans ((factorEquiv_apply v _).trans
+    (congrArg (factorMk p (placeOf v.1)) (kvIsmLin_apply v β _)))
 
 theorem factorAct_apply' (v : Vp D p) (σ : Gv D v.1 ≃ₜ* Gv D v.1)
     (y : Factor D.Kt p (placeOf v.1)) :
-    factorAct v σ y = factorMk p (placeOf v.1) (kvAct v.1 σ ((factorEquiv v).symm y)) := rfl
+    factorAct v σ y = factorMk p (placeOf v.1) (kvAct v.1 σ ((factorEquiv v).symm y)) := by
+  conv_lhs => rw [← factorMk_factorEquiv_symm v y]
+  exact factorAct_factorMk v σ _
 
 theorem factorEquiv_symm_factorMk (v : Vp D p) (x : Kv D v.1) :
     (factorEquiv v).symm (factorMk p (placeOf v.1) x) = x := by
@@ -284,10 +305,6 @@ theorem mem_factorLogShell_iff' (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
   conv_lhs => rw [← (factorEquiv v).apply_symm_apply y, factorEquiv_apply]
   rw [factorLogShell, hinj.mem_set_image]
   exact Iff.of_eq (congrArg (fun q : ℕ => (factorEquiv v).symm y ∈ Iut.logShell (Kv D v.1) q) hp)
-
-theorem factorMk_factorEquiv_symm (v : Vp D p) (y : Factor D.Kt p (placeOf v.1)) :
-    factorMk p (placeOf v.1) ((factorEquiv v).symm y) = y :=
-  (factorEquiv_apply v _).symm.trans ((factorEquiv v).apply_symm_apply y)
 
 theorem factorEquiv_symm_factorIsm (v : Vp D p) (β : IsmG (Gv D v.1))
     (y : Factor D.Kt p (placeOf v.1)) :
