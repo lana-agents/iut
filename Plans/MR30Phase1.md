@@ -1137,11 +1137,15 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       (the pulled-back class at a base point over the evaluation point labelled `a` is the Kummer class
       of `s^{−a²}·Θ̈(i)`); `thetaClassFull` on `ι⁻¹(Π^tp_Ÿ)` (no compatibility hypothesis),
       `thetaClassPull_eq_res`, `thetaYddCompat_iff_le`.
-    - **At `D`** `MonoTheta/EvalSectionV.lean`: `evalSecV` (section of `augV` from a `K_v`-rational point
-      of `X̲_v`, moved to `Vv` along an input fibre isomorphism `η`; `nonempty_fibreIso_V` from
-      `PivCountable`, `PivGalSurj`), `thetaClassAtV` (theta class at any base point, hypothesis-free),
-      `thetaClassV_eq_res`, `thetaClassAtV_evalPoint` (Gaussian values, proved),
-      `thetaClassV_evalPoint` (for `thetaClassV`, assuming `φ(Vv) ≤ x.A`).
+    - **At `D`** `MonoTheta/EvalSectionV.lean` (instances of the generic results above at the data of
+      `D`): `evalSecAt` (the section of a `K_v`-rational point `x` of `X̲_v` at a base point `V' ≤ x.A`,
+      assuming the coordinate `t` integral at `x`), `evalSecV` (moved to `Vv` along an input fibre
+      isomorphism `η`; proved continuous and a section of `augTemp`, `augTemp_evalSecV`),
+      `nonempty_fibreIso_V` (from `PivCountable`, `PivGalSurj`), `exists_evalSecV`; `thetaClassAtV`
+      (theta class at any base point, hypothesis-free), `thetaYddCompatV_iff_le` (by definition),
+      `thetaClassV_eq_res` and `thetaClassV_evalPoint` (both take the flagged `ThetaYddCompatV`
+      explicitly; the latter assumes `φ(Vv) ≤ x.A`), `thetaClassAtV_evalPoint` (Gaussian values at
+      base points over the evaluation point, no flagged hypothesis).
     - **Not done.** (a) That a `K_v`-rational point of `X̲_v` lies over an evaluation point (needs the
       Tate coordinates of the generic ℓ-division point `Q_ℓ` of `X̲_v`); so `evalSecV` is a section for
       *any* rational point, not yet *the* evaluation section. (b) The base-point independence of the
