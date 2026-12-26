@@ -8,6 +8,10 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-MOD (2026-12-26, PR #95, Multiradial/ModFrob/*.lean): no named debt added and no named hypothesis
+# mentioned (counts unchanged). The product formula for the datum (c) is proved from Mathlib's
+# NumberField.prod_abs_eq_one; the "mod" non-compatibility of IUT III Thm 3.11 (ii)(c) / Rem 3.10.1 (i)
+# is not formalised and, having no consumer, is not a debt (reason in ModFrob/Lattice.lean).
 # WP-C4 (2026-12-24, PR #68, Global/CycloRigid.lean): cyclotomic rigidity for the global data (c)
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed
