@@ -21,8 +21,8 @@ direct summand `p_{v_ℚ}`-adic fields" ([AbsTopIII], Prop 5.7 (i)).
 
 ## Generic part (proved)
 
-For a proper ultrametric normed field `L` (e.g. a finite extension of `ℚ_p`) with its Haar measure
-`addHaar`:
+For a proper normed field `L` (e.g. a finite extension of `ℚ_p`; ultrametric only where stated)
+with its Haar measure `addHaar`:
 
 * `logVol L S = log (μ(S) / μ(O_L))` (normalised so that `logVol O_L = 0`, `O_L = closedBall 0 1`);
 * **`logVol_smul_unitBall`**: `logVol (x · O_L) = log Δ(x)`, where `Δ = distribHaarChar L` is the
@@ -68,8 +68,7 @@ open scoped Pointwise NNReal ENNReal
 
 section Generic
 
-variable (L : Type*) [NormedField L] [IsUltrametricDist L] [ProperSpace L]
-  [MeasurableSpace L] [BorelSpace L]
+variable (L : Type*) [NormedField L] [ProperSpace L] [MeasurableSpace L] [BorelSpace L]
 
 lemma units_smul_unitBall (u : Lˣ) :
     u • closedBall (0 : L) 1 = closedBall (0 : L) ‖(u : L)‖ := by
@@ -162,6 +161,8 @@ theorem logVol_smul_unitBall_eq {q : ℝ} (hq : 1 < q)
     (hval : ∀ g : Lˣ, ∃ n : ℤ, ‖(g : L)‖ = q ^ n) {h₀ : Lˣ} (hh₀ : ‖(h₀ : L)‖ ≠ 1) (g : Lˣ) :
     logVol L ((g : L) • closedBall (0 : L) 1) = haarExp h₀ * Real.log ‖(g : L)‖ := by
   rw [logVol_smul_unitBall, log_distribHaarChar_eq hq hval hh₀]
+
+variable [IsUltrametricDist L]
 
 /-- `Δ(h₀) < 1` for `‖h₀‖ < 1`: `h₀ · O_L ⊊ O_L` misses the open ball around `1`. -/
 lemma distribHaarChar_lt_one {h₀ : Lˣ} (hh₀ : ‖(h₀ : L)‖ < 1) : distribHaarChar L h₀ < 1 := by
