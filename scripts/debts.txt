@@ -8,6 +8,10 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-KAPPA (2026-12-26, PR #94, Multiradial/Kappa/*.lean): the κ-, ∞κ-, ∞κ×-coric structures of the
+# genuine Θ-data (IUT I Rem 3.1.7 (i), (ii)), the radial/coric decoupling (IUT III Rem 2.3.2) and the
+# cyclotomic rigidity for κ-coric Kummer classes (IUT I Ex 5.1 (v), IUT III Rem 2.3.3) are PROVED with no
+# named hypothesis; no line added, no count changed (no debt identifier occurs in the new files).
 # WP-C4 (2026-12-24, PR #68, Global/CycloRigid.lean): cyclotomic rigidity for the global data (c)
 # (uniqueness of the isomorphism of cyclotomes, IUT I Ex 5.1 (v)) is PROVED generically with no
 # named hypothesis; no line added. The existence half ([AbsTopIII] Thm 1.9 (b), (d)) is not assumed

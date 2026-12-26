@@ -61,12 +61,12 @@ This file is **generic** (any field `k`, any polynomial `g`): the instantiation 
     `c · f` are κ-coric, then `c` is a root of unity" (given a root of `g`);
   - `IsKappaCoric.not_inv`: "whenever `f ∉ \bar{L}`, it is never the case that both `f` and
     `f⁻¹` are κ-coric";
-  - `isKappaCoric_C_iff`: the constant κ-coric functions are the roots of unity;
+  - `isKappaCoric_C_iff`: the scalar κ-coric functions are the roots of unity;
   - `IsKappaCoric.pow`, `isKappaCoric_of_pow` (`k` algebraically closed): `fⁿ` (`n > 0`) is
     κ-coric iff `f` is. This is the content of "an element `f ∈ \bar{L} · L_C` is κ-coric if and
     only if it is ∞κ-coric" (`Kappa/InfKappa.lean`);
   - `mem_range_C_of_ordAt_eq_zero`: a rational function over an algebraically closed field without
-    zeroes or poles in `k` is constant.
+    zeroes or poles in `k` is a scalar.
 -/
 
 open Polynomial
@@ -359,7 +359,7 @@ lemma denom_eval_ne_zero_root {f : RatFunc k} (hf : IsKappaCoric g f) {e : k} (h
     f.denom.eval e ≠ 0 :=
   Kappa.denom_eval_ne_zero hf.ne_zero (hf.avoid_root e he).ge
 
-/-- **Roots of unity are κ-coric** (constant functions: the first condition is vacuous, the
+/-- **Roots of unity are κ-coric** (scalar functions: the first condition is vacuous, the
 divisor is empty). -/
 theorem C_of_isOfFinOrder {c : k} (hc : IsOfFinOrder c) : IsKappaCoric g (RatFunc.C c) where
   ne_zero := by simpa using ne_zero_of_isOfFinOrder hc
@@ -369,7 +369,7 @@ theorem C_of_isOfFinOrder {c : k} (hc : IsOfFinOrder c) : IsKappaCoric g (RatFun
   avoid_root e _ := ordAt_C e (ne_zero_of_isOfFinOrder hc)
   root_of_unity e _ := by rwa [value_C]
 
-/-- **A constant κ-coric function is a root of unity** (given a strictly critical point). -/
+/-- **A scalar κ-coric function is a root of unity** (given a strictly critical point). -/
 theorem isOfFinOrder_of_C {c : k} (h : IsKappaCoric g (RatFunc.C c)) {e : k} (he : g.IsRoot e) :
     IsOfFinOrder c := by
   simpa [value_C] using h.root_of_unity e he
@@ -451,7 +451,7 @@ theorem pow {f : RatFunc k} (hf : IsKappaCoric g f) {n : ℕ} (hn : 0 < n) :
 end IsKappaCoric
 
 /-- **Over an algebraically closed field, a rational function without zeroes or poles in `k` is
-constant.** -/
+a scalar.** -/
 theorem mem_range_C_of_ordAt_eq_zero [IsAlgClosed k] {f : RatFunc k} (hf : f ≠ 0)
     (h : ∀ a, ordAt a f = 0) : f ∈ Set.range RatFunc.C := by
   have hn0 := RatFunc.num_ne_zero hf
