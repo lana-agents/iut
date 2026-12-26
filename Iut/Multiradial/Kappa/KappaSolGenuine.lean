@@ -36,6 +36,9 @@ Thm 1.9) are **not** used: these are the field-theoretic ("Frobenius-like") obje
   `Gal(\bar{L}_C/L_C(κ-sol))` is center-free. The center-freeness (paper: IUT I Lemma 2.7 (vi),
   (vii) and [NodNon] Thm C) is **not proved**; it is a hypothesis of `cartesian_mod` only, with no
   consumer, so it is not a debt.
+* `pairIso`: every `γ ∈ Gal(\bar{L}_C / L_C)` induces an isomorphism of the pair
+  `Gal(\bar{L}_C/L_C(κ-sol)) ↷ M^{∞κ}` (the shape of the `F^⋇_l`-symmetrizing isomorphisms of
+  IUT II, Cor. 4.7 (ii) and of the conjugacy indeterminacies, on the field side).
 
 ## Not done
 
@@ -45,6 +48,12 @@ Thm 1.9) are **not** used: these are the field-theoretic ("Frobenius-like") obje
 * The characterisation "κ-solvable iff some power is ∞κ×-coric in `F_sol · L_C`" (Rem. 3.1.7
   (iii), "one verifies immediately").
 * The profinite topologies on `Aut^{κ-sol}`, `Out^{κ-sol}` and the continuity of the arrows.
+* The labelled copies `{π₁^{κ-sol} ↷ M^⊛_{∞κ}}_j`, `j ∈ LabCusp(†D^⊚)`
+  (`Theater/LabCuspModel.lean`), with the symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii): these are induced by the
+  `F^⋇_l`-poly-action on `†D^⊚` (IUT I, Ex. 4.3 (iv)), i.e. by elements of `π₁(†D^⊛)` permuting
+  the cusps of `C_K`; the comparison of `π₁(C_K)` and its cusps with the Galois groups of this
+  file is not formalised. Only the fact that each such element induces an isomorphism of pairs is
+  proved (`pairIso`).
 -/
 
 open Polynomial
@@ -139,5 +148,31 @@ theorem cartesian_mod (hZ : Subgroup.center (piKSolMod D) = ⊥)
     (h : (φ : OutKSol (piKSolMod D)) = outMap (piKSolMod D) q) :
     ∃! g : GalMod D, conjKSol (piKSolMod D) g = φ ∧ (g : GalMod D ⧸ piKSolMod D) = q :=
   cartesian_of_center_eq_bot _ hZ φ q h
+
+end Iut.Multiradial.Kappa.Genuine
+
+namespace Iut.Multiradial.Kappa.Genuine
+
+open KSol
+
+attribute [local instance] KSol.ratAlg
+
+variable (D : InitialThetaData.{0})
+
+/-- **Every `γ ∈ Gal(\bar{L}_C / L_C)` induces an isomorphism of the pair
+`Gal(\bar{L}_C/L_C(κ-sol)) ↷ M^{∞κ}`** (conjugation on the group, `γ` on `M^{∞κ}`): conjugation
+preserves `Gal(\bar{L}_C/L_C(κ-sol))`, `γ` maps `M^{∞κ}` bijectively onto itself, and the actions
+correspond. This is the form of the `F^⋇_l`-symmetrizing isomorphisms of IUT II, Cor. 4.7 (ii)
+for `{π₁^{κ-sol} ↷ M^⊛_{∞κ}}_j` on the field side, and of their conjugacy indeterminacies; which
+`γ` realises a given change of label `j ↦ j'` is **not** determined here. Proved. -/
+theorem pairIso (γ : GalMod D) :
+    (∀ π ∈ piKSolMod D, γ * π * γ⁻¹ ∈ piKSolMod D) ∧
+    Set.BijOn γ (MInfKappa D) (MInfKappa D) ∧
+    ∀ (π : GalMod D) (f : LbarC D), γ (π f) = (γ * π * γ⁻¹) (γ f) := by
+  refine ⟨fun π hπ => (piKSolMod_normal D).conj_mem π hπ γ, ⟨fun f hf => apply_mem_MInfKappa D γ hf,
+    fun f _ f' _ h => γ.injective h, fun f hf => ⟨γ.symm f, apply_mem_MInfKappa D γ⁻¹ hf, ?_⟩⟩,
+    fun π f => ?_⟩
+  · exact γ.apply_symm_apply f
+  · simp [AlgEquiv.mul_apply]
 
 end Iut.Multiradial.Kappa.Genuine
