@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.LogShell.PacketAut
 import Iut.Multiradial.LogShell.TensorPacket
 
 /-!
@@ -570,13 +571,17 @@ abbrev FactorAuts (D : InitialThetaData.{0}) (j : ℕ) (p : Nat.Primes) : Type :
 def modelAut (b : FactorAuts D j p) :
     (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) →ₗ[ℚ_[p]]
       ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
-  PiTensorProduct.map fun t => LinearMap.pi fun v => (b t v).toLinearMap ∘ₗ LinearMap.proj v
+  LinAutFamily.tensorAut b
+
+theorem modelAut_apply (b : FactorAuts D j p)
+    (x : ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
+    modelAut b x = LinAutFamily.tensorAut b x := rfl
 
 theorem modelAut_tprod (b : FactorAuts D j p)
     (a : Fin (j + 1) → ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
     modelAut b (PiTensorProduct.tprod ℚ_[p] a) =
       PiTensorProduct.tprod ℚ_[p] fun t v => b t v (a t v) :=
-  PiTensorProduct.map_tprod _ a
+  LinAutFamily.tensorAut_tprod b a
 
 /-- **The projection to the summand `c` intertwines `⊗_t ⊕_v b_{t,v}` with `⊗_t b_{t, c t}`.** -/
 theorem packetProj_modelAut (b : FactorAuts D j p) (c : Fin (j + 1) → Vp D p)
