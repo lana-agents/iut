@@ -79,8 +79,9 @@ infinite Galois theory), not a definitional equality: `F^⊚|_v` is not defined 
   `v`). WP-ARC (`PrimeStrip/ArcLattice.lean`, `PrimeStrip/ArcLoc.lean`) makes the archimedean
   model `E_{Λ_v}` depend on `v` (formerly the fixed `E_{Λ₀}`, caveat H5) and proves the
   field-theoretic steps (equivariant `ι : F̄ ↪ ℂ`, `ι(F̄)` dense, the curve along `ι` is `E_v`);
-  the Aut-holomorphic space of the localisation is still missing (see `ArcLoc.lean` for the
-  precise reason). Using the tautological archimedean constituent would be a stand-in.
+  WP-ARC2 (`Theater/FCircLocArc.lean`) builds the Aut-holomorphic space of the localisation (the
+  points of `E_v` with the analytic structure of `ℂ²`) and `F^⊚|_v ≅ F_v`, under the named debt
+  `WeierstrassAnalyticIso`; `ψ^NF` at `V^arc` is `Theater/NFBridgePsiArc.lean`.
 -/
 
 noncomputable section

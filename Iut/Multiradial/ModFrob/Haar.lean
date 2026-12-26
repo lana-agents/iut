@@ -49,7 +49,8 @@ The real content of `deg_eq_logVol` is the Haar scaling law `logVol_v(x·O) = c_
 ## Not done
 
 * At `V^arc` the term is `weight_v · log r_v(J)` (the "radial log-volume" of `r_v · O_{K_v}` in the
-  text's packet normalisation, i.e. by definition); the archimedean Haar computation is not made.
+  text's packet normalisation, i.e. by definition). The archimedean Haar computation is
+  `ModFrob/HaarArc.lean` (WP-ARC2, `deg_eq_logVol_all`).
 * The log-volumes here are those of the local fields `K_v`, not WP-A3's packet log-volumes
   `componentVol` of `Raw.volRun`; for `j = 0` the packet factor at `v` is `K_v`, but the
   identification of the two Haar normalisations is not formalised.

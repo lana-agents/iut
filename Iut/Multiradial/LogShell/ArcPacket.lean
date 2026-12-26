@@ -47,7 +47,8 @@ Hermitian metric with unit ball `I_{D⊢_v}` is `|z|/π`. In the coordinate `z/�
   `ArcLogShell`).
 * That `ArcPkt` with `arcTprod` is *the* tensor product (universal property) is not formalised;
   only the values of the norm on elementary tensors are proved.
-* Log-volumes at `V^arc` (IUT III, Prop. 3.9 (i), the archimedean part) are not defined.
+* Log-volumes at `V^arc` (IUT III, Prop. 3.9 (i), the archimedean part) are in
+  `LogShell/ArcPacketVol.lean` (WP-ARC2).
 -/
 
 noncomputable section
