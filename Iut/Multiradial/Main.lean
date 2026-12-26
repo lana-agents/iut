@@ -14,6 +14,7 @@ import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.Raw
+import Iut.Multiradial.RawSplit
 import Iut.Multiradial.Spec
 
 /-!
@@ -146,23 +147,26 @@ the `ℤ/2`-copies at `V^arc` do not act on the archimedean packets). -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
     (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
-      (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D) (Raw.arcIntegralF D)))))))
+      (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D)
+        (Raw.pairF (Raw.arcIntegralF D) (Raw.splitPosF D))))))))
   act _ :=
     { smul := fun β x => (β • x.1, β • x.2.1, x.2.2.1, x.2.2.2.1, β • x.2.2.2.2.1,
-        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2)
+        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) (Prod.ext (one_smul _ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (one_smul _ x.2.2.2.2.1)
-          (Prod.ext (one_smul _ x.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.1) rfl))))))
+          (Prod.ext (one_smul _ x.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.1)
+            (Prod.ext rfl (one_smul _ x.2.2.2.2.2.2.2.2))))))))
       mul_smul := fun β γ x => Prod.ext (mul_smul β γ x.1) (Prod.ext (mul_smul β γ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (mul_smul β γ x.2.2.2.2.1)
           (Prod.ext (mul_smul β γ x.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.1)
-            rfl)))))) }
+            (Prod.ext rfl (mul_smul β γ x.2.2.2.2.2.2.2.2)))))))) }
   amap _ _ f := LogShell.Ind2At.map f
   natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1)
     (Prod.ext (Raw.volF_map_smul D f β x.2.1) (Prod.ext rfl (Prod.ext rfl
       (Prod.ext (Raw.integralF_map_smul D f β x.2.2.2.2.1)
         (Prod.ext (Raw.nvolF_map_smul D f β x.2.2.2.2.2.1)
-          (Prod.ext (Raw.modPosF_map_smul D f β x.2.2.2.2.2.2.1) rfl))))))
+          (Prod.ext (Raw.modPosF_map_smul D f β x.2.2.2.2.2.2.1)
+            (Prod.ext rfl (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2))))))))
 
 /-- **The (Ind2)-indeterminacy fixes the integral structures and the log-volumes** of the raw
 output (IUT III, Proposition 3.9 (i), (ii), for the copies of `Ism(P_{j,t,v})`; Theorem 3.11 (i)(a):
@@ -191,12 +195,14 @@ independence of the identifications by construction, the datum being the union o
 the datum being the union over all of them). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
-      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P),
+      Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P,
+      Raw.splitPosRun D P),
     fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
       (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
         (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
-          (Prod.ext (Raw.modPosF_map_run D f) (Raw.arcIntegralF_map_run D f)))))))⟩
+          (Prod.ext (Raw.modPosF_map_run D f) (Prod.ext (Raw.arcIntegralF_map_run D f)
+            (Raw.splitPosF_map_run D f))))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
