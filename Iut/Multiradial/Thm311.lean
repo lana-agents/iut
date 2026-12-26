@@ -318,8 +318,9 @@ action of `Ism` on the packets, and at `V^arc` its last clause uses only the hor
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a) and the `F_mod`-insulation
 of (d), at `V^non`. `InitialThetaData` is nonempty
-(`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal, (d)–(f)
-record model), but no `D` is shown to satisfy `Phase1Hyp D`, and `CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
+(`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
+(d)–(f) record model), but no `D` is shown to satisfy `Phase1Hyp D`, and
+`CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
 may be vacuous. -/
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D :=
   ⟨thm311_i_of_phase1Hyp h, thm311_ii_pieces h, thm311_iii_pieces D⟩

@@ -26,8 +26,8 @@ IUT IV, proof of Corollary 2.2, (P7) constructs initial Θ-data from an elliptic
 `ℓ` satisfying (P1)–(P6); the library formalises this as `EllipticCurveData.thetaData`
 (`Iut/Concrete/Existence.lean`), for the Legendre curves of the tripod with the closed term
 `Iut.Tripod.tripodProviders` (stable reduction, rational `6`-torsion, `√−1`, `F/F_mod` Galois of
-degree prime to `ℓ`, torsion bases; `Iut/Tripod/`; the Tate parameters come from `P.tate`). This file
-chooses:
+degree prime to `ℓ`, torsion bases; `Iut/Tripod/`; the Tate parameters come from
+`P.tate`). This file chooses:
 
 * the point `λ = 3`, i.e. `E₃ : y² = x(x − 1)(x − 3)` with `j(E₃) = 21952/9`, which has
   multiplicative reduction at the places over `3` (`mem_badAll_of_residueChar_eq_three`);
