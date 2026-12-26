@@ -143,7 +143,8 @@ object of `F^⊛_mod` (`ζ·J_v ⊆ J_v` and `ζ⁻¹·J_v ⊆ J_v`, i.e. `(1, �
 theorem thm311_ii_c_MOD_trivial {P : Input D} (u : MD D P)
     (hu : ∀ v, ‖(coord (MD D P) u v : KV D v)‖ ≤ 1) :
     IsOfFinOrder u ∧ divM (MD D P) u = 0 ∧
-      (∀ (T : TorFrob (MD D P)) (t : T.T), T.τ (u • t) = T.τ t) ∧ ∀ J : IdFrob (MD D P), J.Integral (MD D P) J 1 u ∧ J.Integral (MD D P) J 1 u⁻¹ := by
+      (∀ (T : TorFrob (MD D P)) (t : T.T), T.τ (u • t) = T.τ t) ∧
+      ∀ J : IdFrob (MD D P), J.Integral (MD D P) J 1 u ∧ J.Integral (MD D P) J 1 u⁻¹ := by
   have h := (integral_iff_isOfFinOrder u).1 hu
   have h0 := divM_eq_zero_of_isOfFinOrder h
   have hnorm : ∀ (w : MD D P), IsOfFinOrder w → ∀ v, ‖(coord (MD D P) w v : KV D v)‖ = 1 :=

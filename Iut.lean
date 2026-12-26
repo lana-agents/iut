@@ -522,6 +522,7 @@ import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
 import Iut.Multiradial.ModFrob.Basic
 import Iut.Multiradial.ModFrob.Data
+import Iut.Multiradial.ModFrob.Haar
 import Iut.Multiradial.ModFrob.Lattice
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env

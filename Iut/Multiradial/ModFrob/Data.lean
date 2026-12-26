@@ -34,8 +34,9 @@ tautological `∘D^⊚`, i.e. `M^⊛_MOD(∘D^⊚)`).
 * **`FrobMOD D P j := TorFrob (MD D P)`** and **`FrobMod D P j := IdFrob (MD D P)`** for every
   label `j` (the copies labelled by `j ∈ F^⋇_l` are, by definition, the same category; labels
   only), and **`thm311_i_c D P j : FrobMod D P j ≌ FrobMOD D P j`**, IUT III, Example 3.6 (iii) /
-  Proposition 3.7 (i), (ii) for the datum (c): the generic `idTorEquiv`, a **proved** equivalence; it preserves
-  Frobenius degrees and induces the identity on `M^⊛_MOD` (both **by definition**).
+  Proposition 3.7 (i), (ii) for the datum (c): the generic `idTorEquiv`, a **proved**
+  equivalence; it preserves Frobenius degrees and induces the identity on `M^⊛_MOD` (both **by
+  definition**).
 * **The product formula for the datum (c)** (`productFormula_MD`), **proved** from Mathlib's
   product formula for `F_mod` (`NumberField.prod_abs_eq_one`) and the exact valuation transfer
   along `v ∣ w` (`log_norm_embedding_algebraMap`, from Mathlib's `valuation_liesOver`), with the
