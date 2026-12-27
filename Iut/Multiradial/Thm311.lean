@@ -362,8 +362,11 @@ conjugated by the by-construction `natEnv`), but it is **not** included in `Thm3
 
 Not formalised in `Thm311iii`: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta
 monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer classes and the
-group-theoretic reconstruction), and `V^arc`. -/
-def Thm311iii (h : Phase1Hyp D) : Prop :=
+group-theoretic reconstruction), and `V^arc`.
+
+Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
+from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. -/
+def Thm311iii (_h : Phase1Hyp D) : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
       (∀ c : TriIso D, Kummer.fmuInduced c ⊆

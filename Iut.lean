@@ -505,6 +505,7 @@ import Iut.Multiradial.Kappa.KummerLoc
 import Iut.Multiradial.Kappa.KummerLocGenuine
 import Iut.Multiradial.Kappa.Localize
 import Iut.Multiradial.Kappa.RatSurj
+import Iut.Multiradial.Kappa.RatSurjMod
 import Iut.Multiradial.Kappa.Thm311iiid
 import Iut.Multiradial.Kappa.Values
 import Iut.Multiradial.Kappa.ValuesLocal

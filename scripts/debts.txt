@@ -294,7 +294,7 @@ Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # = 14; LatticeUniformization 18 -> 19 (Thm311.lean, docstring of Thm311i: it is NOT used by thm311). The third
 # conjunct of Thm311i (V^arc, restrict0Full_etalePicture) uses Phase1StripHyp only; Phase1Hyp is unchanged.
 # PR #90 merge with main (2026-12-26): recount, Phase1Hyp 23 -> 22 lines (no docstring of this PR mentions it).
-Phase1Hyp	25	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+Phase1Hyp	26	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -448,8 +448,8 @@ CmodSemiAbsConj	17	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on 
 # WP-SGA (2026-12-27, PR #107, Multiradial/Kappa/{RatSurj,RatSurjMod}.lean): AbsTopIIIThm19Rat is PROVED
 # (Kappa.Genuine.absTopIIIThm19Rat, witness prRat D = genuinePi1HemiEquiv^-1 o quotient o conjugation by a chosen
 # isomorphism LbarC = K(Ebar_mod)^alg over Fbar(x)) and removed from Phase1Hyp; its line is deleted (the identifier
-# survives as the name of the proved Prop, 11 lines). Recount: Phase1Hyp 27 -> 25 (conjunct, Phase1Hyp.prRat,
-# prRat_surjective removed), hDGC 468 -> 467, hEl 159 -> 158 (the removed docstring bullet in Thm311.lean).
+# survives as the name of the proved Prop, 11 lines). Recount: Phase1Hyp 27 -> 26 (conjunct, Phase1Hyp.prRat,
+# prRat_surjective removed; +1 docstring of Thm311iii), hDGC 468 -> 467, hEl 159 -> 158 (the removed docstring bullet in Thm311.lean).
 # WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
 # level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
 # EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the
