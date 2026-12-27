@@ -57,7 +57,8 @@ in `HaarModulus.lean`).
   log-volumes of the local fields `K_v`, not of the archimedean tensor packets
   (`LogShell/ArcPacketVol.lean`); for one label the packet factor at `v` is `ℂ` in the coordinate
   `z / π` of the mono-analytic log-shell, and the comparison of the two normalisations (the factor
-  `π` and the "discrepancy" of IUT III, Remark 3.9.1 (ii)) is not formalised.
+  `π` and the "discrepancy" of IUT III, Remark 3.9.1 (ii)) is not formalised here; for one-label
+  packets it is in `ModFrob/ArcPacketHaar.lean` (WP-ARC3).
 -/
 
 noncomputable section
