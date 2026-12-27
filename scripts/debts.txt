@@ -83,7 +83,14 @@ DeltaCharacteristic	55	MR13/MR2	[AbsAnab] Lemma 1.3.8 for Pi_v
 TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-H2f (PR #76): PivCountable 64 -> 67, pass-through of Cor 5.3 (ii) (FStripNon.isoClassToD_bijective) in
 # HT.exists_psiNF_of_toD, HT.psiNF_toD_bijOn (Theater/NFBridgePsi.lean) and its docstring.
-PivCountable	77	MR18	countability in [SemiAnbd] Prop 3.2
+# WP-F2 (2026-12-27, PR #106; merges wp-b2c #88 and wp-tgn #103): no new debt. Pass-through of PivCountable and
+# PivGalSurj (the change of base point nonempty_fibreIso_V) in Kummer/ThetaGeomNontriv.lean (thetaGeomNontriv,
+# infTheta_notMem_infPsiUnits', infPsiUnits_eq', infPsiTors_eq') and docstrings (ThetaLink3, ThetaLink3Nontriv,
+# MonoTheta/ThetaClassBasePoint); ThetaYddCompat/ThetaYddCompatV: WP-TGN's and WP-B2c's mentions merged, plus the new
+# file. Recounted with shell_lint.sh --debts on the merged tree: PivCountable 77 -> 95, PivGalSurj 35 -> 53,
+# ThetaYddCompat 18 -> 21, ThetaYddCompatV 66 -> 84. ThetaGeomNontriv is no longer an open hypothesis: it is proved
+# from ThetaYddCompatV, PivCountable and PivGalSurj (thetaGeomNontriv).
+PivCountable	95	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -143,7 +150,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	35	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	53	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -380,8 +387,8 @@ AbsTopIIICor110h	30	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # tree: ThetaYddCompat 12 -> 16, ThetaYddCompatV 23 -> 32 (WP-B2c's mentions added to main's; no new debt).
 # WP-B2c merge of main after #97/#100/#101 (2026-12-26), recounted with shell_lint.sh --debts on the merged
 # tree: ThetaYddCompat 14 -> 18, ThetaYddCompatV 57 -> 66 (WP-B2c's mentions added to main's; no new debt).
-ThetaYddCompat	18	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
-ThetaYddCompatV	66	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
+ThetaYddCompat	21	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
+ThetaYddCompatV	84	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
 # WP-TGN (2026-12-26, PR #103, Kummer/ThetaLink3Nontriv.lean): pass-through only, no new debt.
 # ThetaYddCompat 14 -> 15 (thetaClassPull_eq_one_of_thetaSysEta_eq_one), ThetaYddCompatV 57 -> 61 (62 after merging main 77ddb77, #100)
 # (thetaClassV_eq_one_of_thetaSysEta_eq_one, not_thetaGeomNontriv_of_thetaSysEta_eq_one, docstrings).
