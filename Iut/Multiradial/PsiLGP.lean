@@ -73,7 +73,8 @@ coric" **by construction**, not by a proof).
   `s = q_v^ℓ`). The remaining gaps are precisely:
   (1) **base points**: the evaluation is computed at base points `V'` depending on `a`, not at
   the fixed base point `Vv D v` of `Π_v`; base-point independence of `thetaClassV` is not
-  proved (WP-B2c), and `thetaClassV` itself needs the flagged `ThetaYddCompatV`;
+  proved (WP-B2c), and `thetaClassV` itself exists only under WP-B0c's flagged compatibility
+  hypothesis;
   (2) **sections**: rational points over the evaluation points exist over `K_v` only given an
   `N`-th root `u ∈ K_v` of `s_v^a·√−1`, so genuine evaluation sections `G_v → Π_v` at all labels
   are not constructed (WP-B2c's `evalSecV` is for arbitrary rational points);
@@ -83,8 +84,8 @@ coric" **by construction**, not by a proof).
   (4) the identification of WP-B2c's `s_v` (a chosen `2l`-th root of the Tate parameter, to the
   power `ℓ`) with `q_v^ℓ` from `D.qroot` (they agree up to sign) is not formalised;
   (5) **coefficients**: `Ẑ(1)` is `lim_n μ_n(\bar{ℚ}_p)`, not the group-theoretic cyclotome of
-  `Π_v` (the cyclotomic rigidity of the mono-theta environment, debt `EtThCor219Cyc`, is not
-  used); and the classes live on `G_v` (the decomposition groups of the evaluation points), not
+  `Π_v` (the cyclotomic rigidity of the mono-theta environment, [EtTh] Cor. 2.19 (i), a debt of
+  WP-B0b, is not used); and the classes live on `G_v` (the decomposition groups of the evaluation points), not
   on `Π_v`: inflation along `Π_v ↠ G_v` would need the surjectivity of `Π_v → G_v` at `V^bad`
   (debt H3, `PrimeStrip.PiToGQuotient`, not proved at `V^bad`).
 * The splitting is the one of `Ψ⊥` (`μ_{2l} · γ^ℕ`), not of `∞Ψ⊥` (`ℚ_{≥0}`-exponents and all

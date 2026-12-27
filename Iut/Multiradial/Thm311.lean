@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.Kappa.Thm311iiid
 import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
+import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
@@ -29,18 +30,25 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
 
 **`thm311` is not IUT III, Theorem 3.11.** It is much weaker. The main gaps:
 
-* (i): the raw output lacks the vertically coric splitting monoids `Ψ^⊥_LGP` (the datum (b) is
-  WP-B2b's semi-simplified Gaussian monoid with formal values `j² log p_v`; WP-RAW3's (b') only
-  records the positions of the field-side `Ψ⊥` of `D` at `V^bad` in the packets) and the action of
-  the `ℤ/2`-copies on the archimedean packets. Since WP-RAW3 the copies of `Ism` act on the
-  non-archimedean packets and fix `I(P_j)_p` and the log-volumes (`raw_ind2_fixed`); the
+* (i): the datum (b) is WP-B2b's semi-simplified Gaussian monoid with formal values `j² log p_v`;
+  the splitting monoids enter as (b'), the positions at `V^bad` in the packets of the étale-like
+  `Ψ⊥_LGP = PsiLGP.psiLGP` (WP-PSI; Kummer classes in `∏_j H¹(G_v, Ẑ(1))`, read through the
+  inverse Kummer isomorphism). Its Gaussian element is **defined** as the Kummer class of the
+  field-side values `q_v^{j²}`, not computed from the theta class of `Π_v` (gaps in
+  `Multiradial/PsiLGP.lean`), so as a set (b') is the same as the positions of the field-side
+  `Ψ⊥` (`Raw.splitPosRun_eq_perpAt`). The action of the `ℤ/2`-copies on the archimedean
+  packets is missing. Since WP-RAW3 the copies of `Ism` act on the non-archimedean packets and fix
+  `I(P_j)_p` and the log-volumes (`raw_ind2_fixed`); the
   (Ind2)-action on (b), (c) and the archimedean components is the identity. The
   functoriality part is formal given `run`, as in the paper. The last clause is stated for the
   `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
   horizontal arrows, whose archimedean portion is full **by construction**.
-* (ii): only pieces are stated. The splitting monoids of (b) and the Frobenioids of (c) are not
-  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv)(b) is stated for one-label packets
-  (WP-P39, `thm311_ii_a_packetLogLink`) and for product regions of packets with any number of labels
+* (ii): only pieces are stated. (b) is stated for WP-PSI's `Ψ⊥_LGP`, which is the Kummer image
+  of the field-side `Ψ⊥_FLGP`, so the isomorphism compares a monoid with its own Kummer image
+  (the content is the injectivity of the Kummer map and the units/roots-of-unity clauses); the
+  Frobenioids of (c) are not part of the statement; there is nothing at `V^arc`;
+  Prop. 3.9 (iv)(b) is stated for one-label packets (WP-P39, `thm311_ii_a_packetLogLink`) and for
+  product regions of packets with any number of labels
   (WP-P39b, `thm311_ii_a_packetLogLinkMulti`); both hold for every strip alike; the
   non-compatibility of `M_mod` is not stated. The Frobenius-like sides are the model's (the same
   for every vertex, **by construction**).
@@ -187,9 +195,10 @@ lattice, with the **vertical and horizontal** arrows at `V^non` and at `V^arc` (
 one log-link for both parts; at `V^arc` it induces the mono-analyticisation `vertArcVdash`, `id` or
 `conj` on `D⊢_w`). Both sides are full (`biCoricAll_eq_univ`); the fullness of the archimedean
 portion `horizArc` of a horizontal arrow on `D⊢_w` holds **by construction** (a modelling choice).
-`LatticeUniformization` is not used. The raw output is not the paper's (no vertically coric
-`Ψ^⊥_LGP`, only the positions of the field-side `Ψ⊥` at `V^bad` in the packets; the (Ind2)-action is
-trivial on (b), (c) and the archimedean components; `Main.lean`, `raw`). -/
+`LatticeUniformization` is not used. The raw output is not the paper's (the vertically coric
+`Ψ^⊥_LGP` of (b') is the Kummer image of the field-side `Ψ⊥`, its Gaussian element not computed
+from the theta class of `Π_v`, WP-PSI; the (Ind2)-action is trivial on (b), (c) and the
+archimedean components; `Main.lean`, `raw`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
@@ -239,10 +248,19 @@ Conjuncts (with how each holds):
   of `Σ_{V^non} weight_v · logVol_v + Σ_{V^arc} weight_v · log r_v` (proved; content:
   Prop. 3.9 (iii), `deg_eq_logVol_weight`). The datum (c) does not depend on the input or the
   vertex (**by construction**), so the log-link plays no role and nothing distinguishes vertices.
-* (b) only the unit portions: `G_v`-equivariance of `kumSplit` (`thm311_ii_b_equivariant`;
+* (b) the unit portions: `G_v`-equivariance of `kumSplit` (`thm311_ii_b_equivariant`;
   proved; `kumSplit` does not depend on the vertex, **by construction**), and the log-links kill
-  exactly the torsion units (`thm311_ii_b_log`; proved). The splitting monoids `Ψ^⊥` are not
-  constructed, so (b) itself is not stated.
+  exactly the torsion units (`thm311_ii_b_log`; proved). The splitting monoids (WP-PSI, last three
+  conjuncts, `Kummer/PsiLGPKummer.lean`): the Kummer map is a bijection
+  `Ψ⊥_FLGP = PsiLGP.perpUnits v ⥲ Ψ⊥_LGP = PsiLGP.psiLGP v` (`thm311_ii_b_psiLGP`; onto **by
+  construction**, `psiLGP` being the Kummer image; injective: proved, `K_v` is Kummer-faithful);
+  at `V^bad` the units of `Ψ⊥_LGP` are the Kummer classes of `μ_{2l}(K_v)`
+  (`thm311_ii_b_psiLGP_units`; proved, from `‖q_v‖ < 1`); and the roots-of-unity clause: an element
+  of `Ψ⊥_FLGP` with a component in `O^×_{K_v}` is the diagonal of a `2l`-th root of unity, killed
+  by the log-links of every vertex (`thm311_ii_b_psiLGP_log`; proved). The Frobenius-like
+  `Ψ⊥_FLGP` is the model's at every vertex (**by construction**), so nothing here distinguishes
+  the vertices, and the paper's comparison of two independent constructions (the Gaussian values
+  of the theta class of `Π_v`) is **not** proved.
 * (c) the localisations of `kumMOD` form the datum (c) of the raw output (`thm311_ii_c_MOD`;
   **holds by construction**, from `frobMOD_eq_modRun` and `kumMOD_loc`), the non-interference
   Prop. 3.10 (ii) for the datum (c) (`thm311_ii_c_nonInterference`; proved) and the log-Kummer
@@ -323,13 +341,26 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
       Kummer.integralAll D ∩ Raw.modRun D (coricProc D n) =
         {y | ∃ x : (Fmod D)ˣ, (∃ k : ℕ, 0 < k ∧ (x : Fmod D) ^ k = 1) ∧
           y = Global.locMod D (x : Fmod D)} ∧
-      ∀ (m : ℤ) (t : ZMod D.ℓ) {x : (Fmod D)ˣ},
+      (∀ (m : ℤ) (t : ZMod D.ℓ) {x : (Fmod D)ˣ},
         Global.locMod D (x : Fmod D) ∈ Kummer.integralAll D →
         ∀ (v : Vnon D) (u : unitGroup (pv D v) (Kv D v)),
           ((u : (Kv D v)ˣ) : Kv D v) = LogLink.embFin D v x →
           LogLink.logRingEquiv (pv D v)
               (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) v
-                (LogLink.unitOfKv v u)) = 0
+                (LogLink.unitOfKv v u)) = 0) ∧
+      (∀ v : Vnon D, Set.BijOn (PsiLGP.kumVec v)
+        (PsiLGP.perpUnits v : Set (Fin (Iut.Wall.nC D) → (Kv D v)ˣ))
+        (PsiLGP.psiLGP v : Set (Fin (Iut.Wall.nC D) → PsiLGP.HG v))) ∧
+      (∀ (v : Vnon D), IsBadK D (D.V.sectFin v) → ∀ y : PsiLGP.psiLGP v,
+        IsUnit y ↔ ∃ ζ : (Kv D v)ˣ, ζ ^ (2 * D.ℓ) = 1 ∧
+          (y : Fin (Iut.Wall.nC D) → PsiLGP.HG v) = fun _ => PsiLGP.kum v ζ) ∧
+      ∀ (m : ℤ) (t : ZMod D.ℓ) (v : Vnon D), IsBadK D (D.V.sectFin v) →
+        ∀ x ∈ PsiLGP.perpUnits v, ∀ (j : Fin (Iut.Wall.nC D)) (u : unitGroup (pv D v) (Kv D v)),
+          (u : (Kv D v)ˣ) = x j →
+          (∃ ζ : (Kv D v)ˣ, ζ ^ (2 * D.ℓ) = 1 ∧ x = fun _ => ζ) ∧
+            LogLink.logRingEquiv (pv D v)
+                (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) v
+                  (LogLink.unitOfKv v u)) = 0
 
 /-- **IUT III, Theorem 3.11 (iii), the pieces that are currently formalised** (`V^non` only):
 
@@ -407,7 +438,9 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
     fun m t v u => thm311_ii_b_log D (n, m) t v u,
     fun m => thm311_ii_c_MOD h.hEl h.belyiCuspSpec h.hDGC h.hj (n, m) (coricProc D n),
     thm311_ii_c_nonInterference D n,
-    fun m t _ hx v u hu => thm311_ii_c_logKummer D (n, m) t hx v u hu⟩
+    fun m t _ hx v u hu => thm311_ii_c_logKummer D (n, m) t hx v u hu,
+    thm311_ii_b_psiLGP, fun _ hv y => thm311_ii_b_psiLGP_units hv y,
+    fun m t _ hv _ hx j u hu => thm311_ii_b_psiLGP_log (n, m) t hv hx j u hu⟩
 
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, and WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
@@ -422,9 +455,10 @@ objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp
 published inputs, two of them with a **(verify)** mark on the exact form; see `Phase1Hyp`).
 
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
-deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP` (only the
-field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at
-`V^arc` its last clause uses the vertical and horizontal arrows, the archimedean portion of the
+deviation). In short: (i) is formal given `run` for a raw output whose `Ψ^⊥_LGP` is the Kummer
+image of the field-side `Ψ⊥` (not computed from the theta class of `Π_v`), without the
+`ℤ/2`-action on the archimedean packets, and at `V^arc` its last clause uses the vertical and
+horizontal arrows, the archimedean portion of the
 horizontal ones being full by construction; (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
