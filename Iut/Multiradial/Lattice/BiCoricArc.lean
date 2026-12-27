@@ -29,9 +29,10 @@ file adds the `V^arc`-parts, **for the horizontal arrows only**.
   (data-free, `Set.univ`, as WP-T's `thetaLink`). It is **not** derived from `horiz D a`.
 * **`horizArcVdash L = L.d`**: the induced isomorphism of the `V^arc`-part of `D⊢_△`.
 * **`biCoricArc a b`** (`a, b` on one row `m`): composites along horizontal paths of the row
-  (`PathArc`). Vertical arrows are **not** included: the mono-analyticisation `D_v ↦ D⊢_v` at
-  `V^arc` is defined on objects only (`DArcComp.toVdash`, a chosen point), so the vertical arrows
-  induce nothing on `D⊢_w` here.
+  (`PathArc`). Vertical arrows are **not** included here; WP-ARC3 (`Lattice/BiCoricArcVert.lean`)
+  adds them (`vertArcVdash`, the mono-analyticisation of the `D`-isomorphism a log-link lies over)
+  and the bi-coricity `biCoricAll` of the whole strips, which replaces `restrict0Full_etalePicture`
+  in `thm311_i`.
 * **`restrict0Arc f`**: the `V^arc`-part of the isomorphism `n,∘D⊢_0 ⥲ n′,∘D⊢_0` induced by an
   isomorphism of processions (the `V^arc`-component of `Procession.Hom.iso f` at the label `0`).
 

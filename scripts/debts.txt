@@ -12,6 +12,11 @@
 # genuine Θ-data (IUT I Rem 3.1.7 (i), (ii)), the radial/coric decoupling (IUT III Rem 2.3.2) and the
 # cyclotomic rigidity for κ-coric Kummer classes (IUT I Ex 5.1 (v), IUT III Rem 2.3.3) are PROVED with no
 # named hypothesis; no line added, no count changed (no debt identifier occurs in the new files).
+# WP-KAPPA2 (2026-12-26, PR #100, Multiradial/Kappa/{Values,ValuesLocal,ValuesSol,KappaSol,KSolAut,
+# KappaSolGenuine,KummerLoc,KummerLocGenuine}.lean): IUT I Rem 3.1.7 (ii) (values, L = F_mod, (F_mod)_v, L^□), (iii), (iv) (κ-sol, exact sequence, Aut/Out^{κ-sol})
+# and the field-side Kummer compatibility of the localization are PROVED with no named hypothesis; no line added, no
+# count changed. The center-freeness of Gal(LbarC/L_C(κ-sol)) is an explicit hypothesis of cartesian_mod only (no
+# consumer, so not a debt). [AbsTopIII] Thm 1.9 for M^⊛_∞κ(†D^⊚) is NOT added: nothing consumes it (as for WP-C4).
 # WP-MOD (2026-12-26, PR #95, Multiradial/ModFrob/*.lean): no named debt added and no named hypothesis
 # mentioned (counts unchanged). The product formula for the datum (c) is proved from Mathlib's
 # NumberField.prod_abs_eq_one; the "mod" non-compatibility of IUT III Thm 3.11 (ii)(c) / Rem 3.10.1 (i)
@@ -39,8 +44,8 @@
 # pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
 # the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
-hDGC	464	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	155	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	467	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	158	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -275,7 +280,10 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-Λ2 (PR #85): definition moved Main.lean -> Input.lean (count unchanged); 8 -> 10: the section
 # variable of Lattice/BiCoric.lean (vertVdash, biCoric, restrict0_etalePicture, biCoricLogShell) and
 # the hypothesis of thm311_i (Main.lean), which now includes the last clause of Thm 3.11 (i).
-Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+# WP-ARC3 (PR #105): 14 -> 15: the section variable of Lattice/BiCoricArcVert.lean (vertArcVdash_image,
+# StepAll/PathAll/biCoricAll, restrictAll_etalePicture), used, as in BiCoric.lean, for the mono-analyticisation in
+# the vertical arrows at V^non (vertVdash) and for vert_nonempty; it is the third conjunct of thm311_i.
+Phase1StripHyp	15	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC and
 # CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
 # hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
@@ -289,7 +297,7 @@ Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # = 14; LatticeUniformization 18 -> 19 (Thm311.lean, docstring of Thm311i: it is NOT used by thm311). The third
 # conjunct of Thm311i (V^arc, restrict0Full_etalePicture) uses Phase1StripHyp only; Phase1Hyp is unchanged.
 # PR #90 merge with main (2026-12-26): recount, Phase1Hyp 23 -> 22 lines (no docstring of this PR mentions it).
-Phase1Hyp	22	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+Phase1Hyp	26	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -348,12 +356,18 @@ AbsTopIIICor110h	30	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # shell_lint.sh --debts: ThetaYddCompat 11 -> 12, ThetaYddCompatV 14 -> 21, EtThCor219 21 -> 23, TempSlimPiX 39 -> 40.
 # Merge of main (#91 WP-ARC, #89 WP-30) into PR #90: ThetaYddCompatV 21 -> 23 (recounted with shell_lint.sh --debts on the merged tree; main has
 # 16, WP-iii2 21, the merged tree 23: mentions only). LatticeUniformization: main's row unchanged.
-ThetaYddCompat	19	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
-# WP-CYC merge of wp-b0d (#92) into main (2026-12-26): recounted with shell_lint.sh --debts on the merged tree
-# (mentions/pass-through of both sides): ThetaYddCompat 18 -> 19, ThetaYddCompatV 22 -> 29, TempSlimPiX 42 -> 43.
-ThetaYddCompatV	33	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
-# Merge of upstream/wp-b0d 2bca58c (main #90 merged there; EtThCor219 mentions in Kummer/ThetaLink2.lean -> EtThCor219Cyc)
-# into wp-cyc: EtThCor219Cyc 22 -> 24 (recounted with shell_lint.sh --debts on the merged tree).
+# WP-iii3 (2026-12-26, PR #97, EtaleTheta/Env/LimN.lean, Multiradial/Kummer/ThetaLink3.lean): no new named debt.
+# Pass-through of the flagged ThetaYddCompatV (explicit hypothesis of every lim_N object at V^bad, since thetaClassV
+# needs it): infPsiEnv, infTheta, infTheta_mem, infPsiTors/Units/Xmu/Perp, thm22_ii_V and docstrings.
+# Recounted with shell_lint.sh --debts on the tree merged with main 5485dee (#90 WP-iii2 merged): ThetaYddCompatV 23 -> 46 (also
+# kumV_mem_infPsiUnits, kumV_mem_infPsiTors, envTrans, cohomologous_transV_thetaClassV); ThetaYddCompat 12 -> 14 (kumFrob, kumFrob_thetaFrob in EtaleTheta/ThetaClassFrob.lean).
+ThetaYddCompat	21	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
+# Review fix of PR #97 (∞Ψ_env := M^×_TM·∞θ^ℕ, Kummer/ThetaLink3.lean): ThetaYddCompatV 46 -> 57, pass-through only
+# (infPsiLim, infTheta_mem_infPsiLim, infUnitKum_le_infPsiLim, infPsiEnv_le_infPsiLim, infTheta_mem_infPsiUnits_iff,
+# ThetaGeomNontriv, infTheta_pow_notMem, infTheta_notMem_infPsiUnits, infPsiUnits_eq, infPsiTors_eq). ThetaGeomNontriv is an
+# explicit hypothesis of four theorems (no consumer reaches Main), not a named debt; same precedent as hdense of WP-H2e.
+ThetaYddCompatV	67	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
+# Second merge of main (#97 WP-iii3, #100 WP-KAPPA2) into PR #92: EtThCor219 stays deleted; recounted with shell_lint.sh --debts: ThetaYddCompat 14 -> 21, ThetaYddCompatV 57 -> 63 (pass-through from the merged files; the PR's own additions are included).
 EtThCor219Cyc	24	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)); since WP-B0d the ONLY remaining content of the deleted EtThCor219 (per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class (proved for thetaClassV, hx13_thetaClassV); reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N); WP-CYC: at the theta class reduced to ThetaYddCompatV, TempSlimPiX, TempAugSurjV, TempChiGeomV, ThetaCommGenV (etThCor219Cyc_thetaClassV_of, MonoTheta/GenuineCyc.lean), hG proved (gkv_center_free); not found false
 # WP-B0d (2026-12-25, PR #92): the ThetaAutLift conjunct of EtThCor219 ([EtTh] Cor. 2.19(iii), class-level) is no longer a
 # debt. EtThCor219 is DELETED (its line removed); EtThCor219Cyc (Cor. 2.19(i)) is the remaining debt. The generic
@@ -381,6 +395,8 @@ EtThThm16V	6	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite
 # ThetaCommGenV (hLgen_of; closure_comm_sup_eq_of_coverCommGen, group theory only). Recounted with shell_lint.sh --debts.
 # Pass-through (WP-CYC): ThetaYddCompatV 29 -> 33, EtThCor219Cyc 13 -> 22, TempSlimPiX 43 -> 48 (hypotheses and docstrings of
 # MonoTheta/GenuineCyc.lean, etThCor219Cyc_of_debts / etThCor219Cyc_thetaClassV_of; mentions only).
+# Merge of main (#92, #93, #97, #98, #100, #101, #104, #105, #107) into WP-CYC (PR #102): recounted with shell_lint.sh --debts on the merged tree:
+# ThetaYddCompatV 63 -> 67, EtThCor219Cyc 15 -> 24, TempSlimPiX 43 -> 48 (pass-through and docstrings of MonoTheta/GenuineCyc.lean; the WP-CYC lines below are new). EtThCor219 stays deleted.
 TempAugSurjV	10	WP-CYC/Phase II	[SemiAnbd] Sec. 6 (Publ. RIMS 42 (2006), references/semianbd.txt l.3412-3425, PUBLISHED; citing [Andre] Sec. 4; also [EtTh] l.471-476): pi_1^temp(X_K) fits into the exact sequence 1 -> pi_1^temp(X_Kbar) -> pi_1^temp(X_K) -> G_K -> 1; here only the surjectivity Pi_v = Pi^tp_X_v ->> G_{K_v} (Function.Surjective (augTemp D v)). That tfg's temperedPi1 with augT is Andre's group is the tfg modelling, not checked
 TempChiGeomV	10	WP-CYC/Phase II	some delta in Delta^tp = Ker(Pi_v ->> G_{K_v}) has chi_v(delta) = 1 in Z (chi_v = tfg's TateObject.character of the Tate data of v; the Z-covering Y_ -> X_v is geometrically connected). Source: [EtTh] l.480-494 (the surjection Pi^tp_X ->> Z from the universal graph-covering of the dual graph of the split special fibre); the surjectivity on Delta^tp is NOT stated verbatim there (the dual graph does not change over Kbar). Expected true, not a verbatim published statement
 CoverCommGen	9	WP-CYC/Phase II	(generic, EtaleTheta/Env/ThetaCoverGen.lean) for a cover X_ -> X and PY: l.Delta_Theta = [Delta_X_^Theta, Delta_X_^Theta] in Delta_X^Theta lies in the subgroup generated by the commutators of the images of a in Delta^tp_X_ and b in Delta^tp_X_ cap PY. NO published source in this form (adapts [EtTh] Prop. 2.12(i), l.2344-2366, stated for the double-underlined curves, to the ambient group Pi^tp_X_ and to MR15's algorithm with b in Delta^tp_Y); implies hL (closure_comm_sup_eq_of_coverCommGen, proved). Expected true for PY = Pi^tp_Y_ (argument in MonoTheta/GenuineCyc.lean), false for general PY; POSSIBLY FALSE as formalised
@@ -459,6 +475,16 @@ TempSlimPiX	48	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIM
 # hDGC 400 -> 404, hEl 95 -> 99: the signatures of NFGlobal.exists_iso_lift, toDcirc_bijective, toD_bijective in the
 # new file (recounted with shell_lint.sh --debts).
 CmodSemiAbsConj	17	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
+# WP-IIID (2026-12-26, Multiradial/Kappa/Thm311iiid.lean): new debt AbsTopIIIThm19Rat (consumer: the kappa-coric part of
+# IUT III Thm 3.11 (iii)(d), kapPoly_nonempty / Thm311iiidKappa). Only the existence of the natural surjection is assumed;
+# the group-theoretic reconstruction from an abstract pi_1(D^circ) is replaced by Phase I's Mmod.allRelated (hEl, hDGC, hS, hj).
+# Recount: hDGC 464 -> 468, hEl 155 -> 159 (docstring mentions in Kappa/Thm311iiid.lean, Thm311.lean, Main.lean, and the
+# pass-through h.hEl/h.hDGC in thm311_iii_pieces); Phase1Hyp 22 -> 27 (new conjunct, Phase1Hyp.prRat, prRat_surjective, docstrings).
+# WP-SGA (2026-12-27, PR #107, Multiradial/Kappa/{RatSurj,RatSurjMod}.lean): AbsTopIIIThm19Rat is PROVED
+# (Kappa.Genuine.absTopIIIThm19Rat, witness prRat D = genuinePi1HemiEquiv^-1 o quotient o conjugation by a chosen
+# isomorphism LbarC = K(Ebar_mod)^alg over Fbar(x)) and removed from Phase1Hyp; its line is deleted (the identifier
+# survives as the name of the proved Prop, 11 lines). Recount: Phase1Hyp 27 -> 26 (conjunct, Phase1Hyp.prRat,
+# prRat_surjective removed; +1 docstring of Thm311iii), hDGC 468 -> 467, hEl 159 -> 158 (the removed docstring bullet in Thm311.lean).
 # WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
 # level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
 # EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the
@@ -520,7 +546,11 @@ ConstNoDivV	9	WP-H2d+	no nontrivial divisible elements among the constants of a 
 # arcLocSpaceIso, fCircLocArc, fCircLocArcIso take hU) uses lamV_g2/lamV_g3 for the lattice of the Weierstrass
 # isomorphism (locCurve_g2, locCurve_g3, the section variable, two docstring lines). 24 -> 26: Theater/NFBridgePsiArc.lean
 # (psi^NF at V^arc: section variable and module docstring), pass-through only. thm311 still does not use it.
-LatticeUniformization	26	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)
+# WP-ARC3 (2026-12-26, PR #105, Theater/NFBridgeArc.lean): 26 -> 28: the archimedean D-NF arrow phi^NF_v (phiNFArcDot,
+# phiNFArc, HT.phiNFArcJ and the lying-over lemmas take hU through arcLocSpaceIso: section variable and module
+# docstring), pass-through only. The new vertical arrows at V^arc (Lattice/BiCoricArcVert.lean) and the factor-pi
+# comparison (ModFrob/ArcPacketHaar.lean) do not use it; thm311 still does not use it.
+LatticeUniformization	28	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Theorem 5.1 (Uniformization Theorem): every (a, b) in C^2 with a^3 - 27 b^2 != 0 is (g2, g3) of a lattice (Mathlib PeriodPair.g2 = 60 G4, g3 = 140 G6); published, pre-IUT; not in references/ (statement number from the book, (verify) the edition)
 # WP-ARC2 (2026-12-26, PR #98, Theater/FCircLocArc.lean): the localisation F^⊚|_v ≅ F_v at v in V^arc. The
 # Aut-holomorphic space of F^⊚|_v is computed from E_F ⊗ F̄ and ι : F̄ -> C (affine points of the curve with the
 # analytic structure of C^2, ambStr); its isomorphism with E_{Λ_v} is the named classical hypothesis below. Consumers:
@@ -528,4 +558,8 @@ LatticeUniformization	26	Phase II	J. H. Silverman, The Arithmetic of Elliptic Cu
 # (section variable hW); 5 -> 7: Theater/NFBridgePsiArc.lean (HT.psiNFArc and its two lemmas: section variable,
 # module docstring), pass-through only; 7 -> 9: docstring mentions in PrimeStrip/ArcLoc.lean, Theater/FCircLoc.lean.
 # thm311 does not use it.
-WeierstrassAnalyticIso	9	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Proposition 3.6 (b): for a lattice L, z -> [wp(z), wp'(z), 1] is a complex analytic isomorphism C/L -> E(C) of the curve y^2 = 4x^3 - g2 x - g3; Lean: for W with Δ != 0, g2(L) = c4(W)/12, g3(L) = c6(W)/216, the map weierT (wp in the coordinates of W, Silverman III §1) is a homeomorphism E_L = T_L minus {0} -> affine points of W and an isomorphism of Aut-holomorphic spaces (Ell.ellStr L, ambStr = local restrictions of holomorphic maps of C^2); the comparison of ambStr with the Riemann surface structure of a smooth plane curve (textbook fact) is folded in; published, pre-IUT; not in references/ ((verify) the statement number and edition)
+# WP-ARC3 (2026-12-26, PR #105, Theater/NFBridgeArc.lean): 9 -> 11: the archimedean D-NF arrow phi^NF_v
+# (phiNFArcDot = the inverse of arcLocSpaceIso, i.e. the Weierstrass map; phiNFArc, HT.phiNFArcJ and the lying-over
+# lemmas HT.psiNFArc_liesOver, _liesOver_unique, _eq_liesOver: section variable and module docstring), pass-through
+# only. thm311 does not use it.
+WeierstrassAnalyticIso	11	Phase II	J. H. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., GTM 106, Ch. VI, Proposition 3.6 (b): for a lattice L, z -> [wp(z), wp'(z), 1] is a complex analytic isomorphism C/L -> E(C) of the curve y^2 = 4x^3 - g2 x - g3; Lean: for W with Δ != 0, g2(L) = c4(W)/12, g3(L) = c6(W)/216, the map weierT (wp in the coordinates of W, Silverman III §1) is a homeomorphism E_L = T_L minus {0} -> affine points of W and an isomorphism of Aut-holomorphic spaces (Ell.ellStr L, ambStr = local restrictions of holomorphic maps of C^2); the comparison of ambStr with the Riemann surface structure of a smooth plane curve (textbook fact) is folded in; published, pre-IUT; not in references/ ((verify) the statement number and edition)

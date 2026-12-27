@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.LogShell.PacketAut
 import Iut.Multiradial.LogShell.TensorPacket
 
 /-!
@@ -63,12 +64,9 @@ dummy argument).
 ## Not done here
 
 * The archimedean packets (`v_ℚ ∈ V^arc_ℚ`, Hermitian metrics with closed unit balls).
-* The action of `Ism(P_{j,t,v})` on the packets. `IsmOn` (WP-A1) acts on the group-theoretic
-  log-shell `𝓘(G_v) ⊆ ℚ ⊗ O^{×μ}(G_v)` (`monoShell'`), while the factors of the packets are read
-  through the Kummer identification `unitsQ(G_v) ≅ K_v` of `Reconstruction` (`kvAct`). Neither the
-  comparison of the two identifications nor the (unique) `ℚ`-linear extension of an element of
-  `Ism` from `𝓘(G_v)` to `K_v` is formalised, so `componentVol_proj_modelAut` is not applied to
-  `Ism`.
+* The action of `Ism(P_{j,t,v})` on the packets: WP-RAW3, `LogShell/IsmPacket.lean` (the comparison
+  of `unitsQ(G_v)` with `ℚ ⊗ O^{×μ}(G_v)` is `LogShell/IsmField.lean`); there
+  `componentVol_proj_modelAut` and `modelAut_mem_modelLattice` are applied to `Ism`.
 -/
 
 noncomputable section
@@ -573,13 +571,17 @@ abbrev FactorAuts (D : InitialThetaData.{0}) (j : ℕ) (p : Nat.Primes) : Type :
 def modelAut (b : FactorAuts D j p) :
     (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) →ₗ[ℚ_[p]]
       ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1) :=
-  PiTensorProduct.map fun t => LinearMap.pi fun v => (b t v).toLinearMap ∘ₗ LinearMap.proj v
+  LinAutFamily.tensorAut b
+
+theorem modelAut_apply (b : FactorAuts D j p)
+    (x : ⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
+    modelAut b x = LinAutFamily.tensorAut b x := rfl
 
 theorem modelAut_tprod (b : FactorAuts D j p)
     (a : Fin (j + 1) → ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)) :
     modelAut b (PiTensorProduct.tprod ℚ_[p] a) =
       PiTensorProduct.tprod ℚ_[p] fun t v => b t v (a t v) :=
-  PiTensorProduct.map_tprod _ a
+  LinAutFamily.tensorAut_tprod b a
 
 /-- **The projection to the summand `c` intertwines `⊗_t ⊕_v b_{t,v}` with `⊗_t b_{t, c t}`.** -/
 theorem packetProj_modelAut (b : FactorAuts D j p) (c : Fin (j + 1) → Vp D p)
@@ -607,8 +609,8 @@ theorem modelAut_mem_modelLattice (b : FactorAuts D j p)
 /-- **`⊗_t ⊕_v b_{t,v}` preserves the log-volume of every summand** if every `b_{t,v}` maps `𝓘_v`
 onto itself (its modulus is `1`, `componentVol_image_congr`, WP-A3). This is the invariance of the
 log-volumes under (Ind2) of IUT III, Proposition 3.9 (i), (ii), **for such families `b`**; that
-the copies of `Ism(P_{j,t,v})` act on the packets through such families is not formalised (see
-the module docstring of `Multiradial/Raw.lean`). -/
+the copies of `Ism(P_{j,t,v})` act on the packets through such families is WP-RAW3
+(`LogShell/IsmPacket.lean`, `packetVol_smul`). -/
 theorem componentVol_proj_modelAut (b : FactorAuts D j p)
     (hb : ∀ t v y, b t v y ∈ factorShells D p v ↔ y ∈ factorShells D p v)
     (c : Fin (j + 1) → Vp D p)

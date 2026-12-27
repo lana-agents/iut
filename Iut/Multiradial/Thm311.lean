@@ -3,8 +3,12 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.Kappa.Thm311iiid
+import Iut.Multiradial.Kummer.PacketLogLink
+import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.ThetaLink
+import Iut.Multiradial.ModFrob.LgpVol
 
 /-!
 # IUT III, Theorem 3.11 as currently formalised, under the Phase I hypotheses (MR30 WP-30)
@@ -19,24 +23,31 @@ WP-Λ2), `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and
 WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`,
 `thm311_ii_c_nonInterference`, `thm311_ii_c_logKummer`, next to WP-K's `thm311_ii_a_upperSemi`,
 `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD`), and WP-iii is partial
-(`Kummer.thm311_iii_a` and `Kummer.fmod_unit_insulated`, at `V^non` only). `Thm311ii`,
+(`Kummer.thm311_iii_a` and `Kummer.fmod_unit_insulated`, at `V^non` only; WP-IIID adds the
+κ-coric part of (d), `Kappa.Genuine.thm311iiidKappa`). `Thm311ii`,
 `Thm311iii` below are the conjunctions of exactly these statements.
 
 **`thm311` is not IUT III, Theorem 3.11.** It is much weaker. The main gaps:
 
-* (i): the raw output lacks the splitting monoids `Ψ^⊥_LGP` (the datum (b) is WP-B2b's
-  semi-simplified Gaussian monoid with formal values `j² log p_v`), the action of `Ism` on the
-  packets (the (Ind2)-group acts trivially on all components except the log-shells), and the
-  log-volumes of the archimedean packets (WP-ARC's regions are there). The
+* (i): the raw output lacks the vertically coric splitting monoids `Ψ^⊥_LGP` (the datum (b) is
+  WP-B2b's semi-simplified Gaussian monoid with formal values `j² log p_v`; WP-RAW3's (b') only
+  records the positions of the field-side `Ψ⊥` of `D` at `V^bad` in the packets) and the action of
+  the `ℤ/2`-copies on the archimedean packets. Since WP-RAW3 the copies of `Ism` act on the
+  non-archimedean packets and fix `I(P_j)_p` and the log-volumes (`raw_ind2_fixed`); the
+  (Ind2)-action on (b), (c) and the archimedean components is the identity. The
   functoriality part is formal given `run`, as in the paper. The last clause is stated for the
   `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
   horizontal arrows, whose archimedean portion is full **by construction**.
 * (ii): only pieces are stated. The splitting monoids of (b) and the Frobenioids of (c) are not
-  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv) for packets and the non-compatibility
-  of `M_mod` are not stated. The Frobenius-like sides are the model's (the same for every vertex,
-  **by construction**).
+  constructed; there is nothing at `V^arc`; Prop. 3.9 (iv)(b) is stated for one-label packets
+  (WP-P39, `thm311_ii_a_packetLogLink`) and for product regions of packets with any number of labels
+  (WP-P39b, `thm311_ii_a_packetLogLinkMulti`); both hold for every strip alike; the
+  non-compatibility of `M_mod` is not stated. The Frobenius-like sides are the model's (the same
+  for every vertex, **by construction**).
 * (iii): only (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips, the non-fullness of
-  Thm. 1.5 (iii), and the `F_mod`-insulation used in (d). (b), (c) and the rest of (d) need
+  Thm. 1.5 (iii), the `F_mod`-insulation used in (d), and the κ-coric part of (d) at `V^non` for
+  the genuine pair `π₁^{rat} ↷ M^{∞κ}` read through identifications (WP-IIID; not reconstructed
+  from an abstract `π₁(†D^⊚)`, unlabelled). (b), (c) and the rest of (d) need
   Theorem 2.2 for the genuine theta monoids, which is not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
@@ -72,6 +83,11 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   verbatim in [CanLift]: **(verify)**. As
   formalised (over every field `k` of characteristic 0) it is **possibly false** if pi1's
   `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift].
+The surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})` used by the
+κ-coric part of (iii)(d) was a fifth conjunct (`Kappa.Genuine.AbsTopIIIThm19Rat D`, WP-IIID). It
+is now **proved** (WP-SGA, `Kappa.Genuine.absTopIIIThm19Rat`). The surjection is
+`Kappa.Genuine.prRat D`: the quotient map of curves-jacobian's Galois-theoretic `π₁(C_{F_mod})`,
+composed with conjugation by a chosen field isomorphism `\bar{L}_C ≃ K(Ē_mod)^alg` over `F̄(x)`.
 
 The bundle itself has the debts.txt line `Phase1Hyp`.
 
@@ -164,23 +180,23 @@ variable (D)
 `run`**, as in the paper: "follow immediately from the definitions"), and the last clause, the
 compatibility with the bi-coricity poly-isomorphisms of Thm. 1.5 (iii): (second conjunct) for the
 `V^non`-parts of the `D⊢`-prime-strips (both sides are full poly-isomorphisms; the content is
-`biCoric_eq_univ`), and (third conjunct, WP-ARC) for the whole strips, pairs (`V^non`-part,
-`V^arc`-part), against `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`
-(`restrict0Full_etalePicture`; both sides full, `biCoricArc_eq_univ`). At `V^arc` only the
-**horizontal** arrows enter (`biCoricArc`: horizontal paths of the row `0`; vertical arrows
-induce nothing there), and the fullness of their archimedean portion `horizArc` on `D⊢_w` holds
-**by construction** (a modelling choice). `LatticeUniformization` is not used. The raw output is
-not the paper's (no `Ψ^⊥_LGP`, trivial (Ind2)-action off the log-shells, archimedean packets
-without log-volumes; `Main.lean`, `raw`). -/
+`biCoric_eq_univ`), and (third conjunct, WP-ARC, WP-ARC3) for the whole strips, pairs (`V^non`-part,
+`V^arc`-part, `restrictAll`), against `biCoricAll h.1 (n, 0) (n', 0)` (WP-ARC3,
+`restrictAll_etalePicture`): the bi-coricity of the whole `D⊢`-prime-strips along paths of the
+lattice, with the **vertical and horizontal** arrows at `V^non` and at `V^arc` (a vertical step uses
+one log-link for both parts; at `V^arc` it induces the mono-analyticisation `vertArcVdash`, `id` or
+`conj` on `D⊢_w`). Both sides are full (`biCoricAll_eq_univ`); the fullness of the archimedean
+portion `horizArc` of a horizontal arrow on `D⊢_w` holds **by construction** (a modelling choice).
+`LatticeUniformization` is not used. The raw output is not the paper's (no vertically coric
+`Ψ^⊥_LGP`, only the positions of the field-side `Ψ⊥` at `V^bad` in the packets; the (Ind2)-action is
+trivial on (b), (c) and the archimedean components; `Main.lean`, `raw`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoric h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
-    ∀ n n' : ℤ, (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
-        biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧
-      ∀ c ∈ biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n', ∃ f ∈ etalePicture D n n',
-        (restrict0 f, restrict0Arc f) = c ∧
+    ∀ n n' : ℤ, restrictAll '' etalePicture D n n' = biCoricAll h.1 (n, 0) (n', 0) ∧
+      ∀ c ∈ biCoricAll h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrictAll f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')
 
 /-- **IUT III, Theorem 3.11 (ii), the pieces that are currently formalised**, for the `n`-th
@@ -198,6 +214,31 @@ Conjuncts (with how each holds):
   `kumPacket` is the identity on each factor `K_v` **by construction**.
 * (a) log-volumes, Prop. 3.9 (ii) for the Kummer isomorphism of packets (`thm311_ii_a_vol`;
   proved, from WP-A3's `packetVol_eq`).
+* (a) log-volumes as `m` varies, Prop. 3.9 (iv)(b), **one-label packets only** (capsule `j` with
+  `(j : ℕ) = 0`; WP-P39, `Kummer.thm311_ii_a_packetLogLink`; proved): the log-link of the strip
+  with label `t` of `ht D (n, m)` maps a Borel set `A` of deep units of `K_v` to `ι(log A)`, and the
+  packet log-volumes of the Kummer images of regions with summand projections `E(log A)` and `E(A)`
+  agree. From WP-L's Prop. 1.2 (iii) (`logLink_prop12_iii_borel`) and the comparison
+  `componentVol = logVol_v / [K_v : ℚ_p]` (`LogShell/PacketHaar.lean`). It holds for every
+  `F`-prime-strip alike, so it does not distinguish the vertices of the column.
+* (a) log-volumes as `m` varies, Prop. 3.9 (iv)(b), **packets of every capsule `j`** (any number of
+  labels), in the form of IUT III Rem. 3.9.4 (v) (WP-P39b, `Kummer.thm311_ii_a_packetLogLinkMulti`;
+  proved): for every `ℚ_p`-linear isomorphism `Φ : K_v^σ ≅ ⊗_t K_{c t}` (`v = c α` for a label
+  `α`; e.g. coordinates over `K_v` acting through the factor `α`, `Kummer.exists_kvCoords`) and
+  Borel sets `A_i` of deep units of `K_v`, the log-link of the strip with label `t` of
+  `ht D (n, m)` maps `A_i` to `ι(log A_i)`, and the packet log-volumes of the Kummer images of
+  regions with summand projections `Φ(∏ log A_i)` and `Φ(∏ A_i)` agree. From WP-L's Prop. 1.2 (iii)
+  in each coordinate and the product form `μ_T(Φ(∏ A_i)) = κ_Φ ∏ μ_v(A_i)` of the packet's Haar
+  measure (`LogShell/PacketProduct.lean`). Only product regions are covered (not `R^ss`); it holds
+  for every `F`-prime-strip alike, so it does not distinguish the vertices of the column.
+* (a) log-volumes, Prop. 3.9 (iv)(a), only on the **ambient realified product**
+  `∏_j F^{⊛ℝ}_mod,j` of Prop. 3.7 (v) (WP-P39b, `ModFrob/LgpVol.lean`; `C^⊩_LGP`, `C^⊩_lgp`
+  themselves are not constructed): the procession-normalised log-volume `lgpVol` (a
+  **definition**: average over `j` of the global degrees) is invariant under isomorphisms (proved,
+  from the product formula), and on objects built from local fractional ideals it is the average
+  of `Σ_{V^non} weight_v · logVol_v + Σ_{V^arc} weight_v · log r_v` (proved; content:
+  Prop. 3.9 (iii), `deg_eq_logVol_weight`). The datum (c) does not depend on the input or the
+  vertex (**by construction**), so the log-link plays no role and nothing distinguishes vertices.
 * (b) only the unit portions: `G_v`-equivariance of `kumSplit` (`thm311_ii_b_equivariant`;
   proved; `kumSplit` does not depend on the vertex, **by construction**), and the log-links kill
   exactly the torsion units (`thm311_ii_b_log`; proved). The splitting monoids `Ψ^⊥` are not
@@ -225,6 +266,48 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
         packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
           componentVol (.finite p) (fun t => placeOf (c t).1)
             (LinAutFamily.packetProj ℚ_[p] c '' S)) ∧
+      (∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (hj : (j : ℕ) = 0) (p : Nat.Primes)
+        (c : Fin (j + 1) → Vp D p) [MeasurableSpace (Kv D (c 0).1)] [BorelSpace (Kv D (c 0).1)]
+        (A : Set (Kv D (c 0).1)), MeasurableSet A →
+        A ⊆ Metric.closedBall 1 ‖2 * ((pv D (c 0).1 : ℕ) : Kv D (c 0).1)‖ →
+        ∀ S S' : Set (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)),
+        LinAutFamily.packetProj ℚ_[p] c '' S = Kummer.capsuleEquiv hj c '' (padicLog '' A) →
+        LinAutFamily.packetProj ℚ_[p] c '' S' = Kummer.capsuleEquiv hj c '' A →
+        (∀ x ∈ A, ∃ hx : ‖x - 1‖ < 1,
+            LogLink.logRingEquiv (pv D (c 0).1)
+                (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) (c 0).1
+                  (LogLink.unitOfKv (c 0).1 (principalToUnitGroup hball_auto hx))) =
+              LogLink.iotaV (c 0).1 (padicLog x)) ∧
+          packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
+            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
+      (∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+        (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) (σ : Type) [Finite σ]
+        [MeasurableSpace (Kv D (c α).1)] [BorelSpace (Kv D (c α).1)]
+        (Φ : letI : Algebra ℚ_[p] (Kv D (c α).1) := padicAlgebra (p := p) (c α).2
+          (σ → Kv D (c α).1) ≃ₗ[ℚ_[p]] Tensor D.Kt (.finite p) (fun t => placeOf (c t).1))
+        (A : σ → Set (Kv D (c α).1)), (∀ i, MeasurableSet (A i)) →
+        (∀ i, A i ⊆ Metric.closedBall 1 ‖2 * ((pv D (c α).1 : ℕ) : Kv D (c α).1)‖) →
+        ∀ S S' : Set (⨂[ℚ_[p]] _ : Fin (j + 1), ∀ v : Vp D p, Factor D.Kt p (placeOf v.1)),
+        LinAutFamily.packetProj ℚ_[p] c '' S = Φ '' Set.univ.pi (fun i => padicLog '' A i) →
+        LinAutFamily.packetProj ℚ_[p] c '' S' = Φ '' Set.univ.pi A →
+        (∀ i, ∀ x ∈ A i, ∃ hx : ‖x - 1‖ < 1,
+            LogLink.logRingEquiv (pv D (c α).1)
+                (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) (c α).1
+                  (LogLink.unitOfKv (c α).1 (principalToUnitGroup hball_auto hx))) =
+              LogLink.iotaV (c α).1 (padicLog x)) ∧
+          packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
+            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
+      (∀ (P : Input D) (X Y : ModFrob.LgpAmb D P), (X ≅ Y) →
+        ModFrob.lgpVol X = ModFrob.lgpVol Y) ∧
+      (∀ (P : Input D) [∀ w : FinitePlace (Fmod D), MeasurableSpace (Kfin D w)]
+        [∀ w : FinitePlace (Fmod D), BorelSpace (Kfin D w)]
+        (J : Fin (lstar D) → ModFrob.IdFrob (ModFrob.MD D P)),
+        ModFrob.lgpVol (ModFrob.ofIdeals J) =
+          (∑ j, ((((J j).logRad.support.preimage Sum.inl Sum.inl_injective.injOn).sum
+              fun w => ModFrob.weight D (.inl w) * ModFrob.logVol (Kfin D w) ((J j).J (.inl w))) +
+            ∑ w : InfinitePlace (Fmod D), ModFrob.weight D (.inr w) *
+              Real.log ((J j).rad (.inr w)))) /
+            lstar D) ∧
       (∀ (m : ℤ) (v : Vnon D) (σ : Gv D v) (x : Kummer.FrobSSMu v),
         kumSplit D (n, m) v (σ • x.1, x.2) =
           (oxMuMap (conjCont σ) (kumSplit D (n, m) v x).1, (kumSplit D (n, m) v x).2)) ∧
@@ -261,21 +344,35 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   **by construction**).
 * (d), insulation of `F_mod` from the unit portions (IUT III Rem. 2.3.2; `fmod_unit_insulated`;
   proved from Prop. 3.10 (ii)), for every `†D^⊚` and every homomorphism `F_mod^× → O^×`.
+* (d), the κ-coric part at `V^non` (WP-IIID, `Kappa.Genuine.Thm311iiidKappa` for the surjection
+  `Kappa.Genuine.prRat D`, WP-SGA; proved by `Kappa.Genuine.thm311iiidKappa` from
+  `Mmod.allRelated`): every isomorphism of `D^⊚`s induces a nonempty, functorial poly-isomorphism
+  `kapPoly` of the κ-coric pairs `π₁^{rat} ↷ M^{∞κ}` (read through identifications with
+  `B(π₁(C̲_K))⁰`; the pair is the genuine one, **not** reconstructed from an abstract `π₁(†D^⊚)`),
+  stable under `ker(pr)`; its elements are automorphisms of `M^{∞κ}`, `M^{∞κ×}`; the action
+  factors through `π₁^{κ-sol}`; the localization poly-morphisms `M^{∞κ} → M^{∞κ}_v` (`v ∈ V^non`)
+  are stabilized. The compatibility with the horizontal arrows holds **by construction** (nothing
+  depends on an `F^{⊢×μ}`-prime-strip). No labels `j`, no `V^arc`, no Kummer classes in
+  `lim→_H H¹(H, μ_Ẑ)`.
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
 conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
 `thm311`; see `Kummer.thm311_iii_partial`.
 
 Not formalised in `Thm311iii`: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta
-monoids, the `∞κ`-coric structures), and `V^arc`. -/
-def Thm311iii : Prop :=
+monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer classes and the
+group-theoretic reconstruction), and `V^arc`.
+
+Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
+from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. -/
+def Thm311iii (_h : Phase1Hyp D) : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
       (∀ c : TriIso D, Kummer.fmuInduced c ⊆
         {φ | ∃ L ∈ horiz D a, horizVdash L = c ∧ Kummer.kumConj L = φ}) ∧
       ∃ φ : ∀ v, (Kummer.fmuTri D v).Iso (Kummer.fmuTri D v),
         ∀ c : TriIso D, φ ∉ Kummer.fmuInduced c) ∧
-    ∀ (A : DCircCat D) (s : Global.MmodKum D A),
+    (∀ (A : DCircCat D) (s : Global.MmodKum D A),
       ((∀ w : FinitePlace (HodgeTheater.Fmod D),
           ‖(Global.locMod D (Global.kumFmod A s : HodgeTheater.Fmod D)).1 w‖ ≤ 1) ∧
         ∀ w : InfinitePlace (HodgeTheater.Fmod D),
@@ -284,7 +381,8 @@ def Thm311iii : Prop :=
         (φ : OxMuBar p ≃* OxMuBar p),
         (QuotientGroup.mk (ι (Global.kumFmod A s)) : OxMuBar p) = 1 ∧
           φ (QuotientGroup.mk (ι (Global.kumFmod A s))) =
-            QuotientGroup.mk (ι (Global.kumFmod A s))
+            QuotientGroup.mk (ι (Global.kumFmod A s))) ∧
+    Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)
 
 /-! ### The theorem -/
 
@@ -299,35 +397,45 @@ single `thm311_ii`). -/
 theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
   ⟨thm311_ii_a_upperSemi n, fun m t v => thm311_ii_a_kummer n m t v,
     fun m j p => thm311_ii_a_packet D n m j p, fun j p c S => thm311_ii_a_vol D n j p c S,
+    fun m t _ hj _ c _ _ _ hA hAS S S' hS hS' =>
+      Kummer.thm311_ii_a_packetLogLink D n m t hj c hA hAS S S' hS hS',
+    fun m t _ _ c α _ _ _ _ Φ _ hA hAS S S' hS hS' =>
+      Kummer.thm311_ii_a_packetLogLinkMulti D n m t c α Φ hA hAS S S' hS hS',
+    fun _ _ _ e => ModFrob.lgpVol_eq_of_iso e,
+    fun P _ _ J => ModFrob.lgpVol_ofIdeals P J,
     fun m v σ x => thm311_ii_b_equivariant (n, m) v σ x,
     fun m t v u => thm311_ii_b_log D (n, m) t v u,
     fun m => thm311_ii_c_MOD h.hEl h.belyiCuspSpec h.hDGC h.hj (n, m) (coricProc D n),
     thm311_ii_c_nonInterference D n,
     fun m t _ hx v u hu => thm311_ii_c_logKummer D (n, m) t hx v u hu⟩
 
-variable (D) in
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
-`Kummer.fmod_unit_insulated`, conjoined. Unconditional. -/
-theorem thm311_iii_pieces : Thm311iii D :=
-  ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ⟩
+`Kummer.fmod_unit_insulated`, and WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
+of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), conjoined. -/
+theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
+  ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
+    Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
+      (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj)⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
 published inputs, two of them with a **(verify)** mark on the exact form; see `Phase1Hyp`).
 
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
-deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP`, without the
-action of `Ism` on the packets, and at `V^arc` its last clause uses only the horizontal arrows
-(full by construction); (ii) and (iii) are conjunctions of partial results,
+deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP` (only the
+field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at
+`V^arc` its last clause uses the vertical and horizontal arrows, the archimedean portion of the
+horizontal ones being full by construction; (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
-with the Frobenius-like sides taken from the model; (iii) is only (a) and the `F_mod`-insulation
-of (d), at `V^non`. `InitialThetaData` is nonempty
+with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
+of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
+`π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`. `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
 (d)–(f) record model), but no `D` is shown to satisfy it, and
 `CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
 may be vacuous. -/
-theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D :=
-  ⟨thm311_i_of_phase1Hyp h, thm311_ii_pieces h, thm311_iii_pieces D⟩
+theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h :=
+  ⟨thm311_i_of_phase1Hyp h, thm311_ii_pieces h, thm311_iii_pieces h⟩
 
 end Iut.Multiradial
 
