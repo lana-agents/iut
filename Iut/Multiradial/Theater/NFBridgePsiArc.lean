@@ -36,8 +36,9 @@ For an `HT` `A`, a label `j`, `v ∈ V^arc` and an embedding `ι ∈ ArcLocEmb D
 
 * `HT` records the `D-NF`-bridge `φ^NF_j` only at `V^non` (`HT.phiNF j v`, `v ∈ V^non`); at
   `V^arc` there is no `D`-arrow to lie over, so no condition is imposed (unlike `HT.LiesOverNF`).
-  The arrow `D_v → D^⊚` at `V^arc` (IUT I, Ex 5.4 (iv), via [AbsTopIII] Cor 2.8, 2.9) is not
-  formalised.
+  The arrow `D_v → D^⊚` at `V^arc` (IUT I, Ex 4.3 (iii)) is constructed in
+  `Theater/NFBridgeArc.lean` (WP-ARC3, at the level of `X_v`, without `β ∈ Aut_ε(D^⊚)`), where
+  `psiNFArc` is shown to lie over it uniquely.
 * `F^⊚|_v` is the localisation of the model `F^⊚` at the model's archimedean place (`sectInf v`),
   as at `V^non`; it is not transported along `‡D^⊚ ≌ D^⊚` (there is nothing to transport at
   `V^arc`, the space being built from `E_F ⊗ F̄` and `ι`).
