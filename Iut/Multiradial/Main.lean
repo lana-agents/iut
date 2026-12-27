@@ -93,7 +93,10 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
   (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips (`kumConj_image`; both sides are full
   poly-isomorphisms), the `F^{⊢×μ}`-level of Theorem 1.5 (iii) (`fmuInduced_not_full`,
   `fmuInduced_subset_kumConj`), and the `F_mod`-insulation used in (d) (`fmod_unit_insulated`).
-  (b), (c) and (d) except the `F_mod`-insulation are not stated:
+  The κ-coric part of (d) at `V^non` (WP-IIID, `Kappa/Thm311iiid.lean`: poly-isomorphisms of
+  the genuine pair `π₁^{rat} ↷ M^{∞κ}` induced by isomorphisms of `D^⊚`s, read through
+  identifications, under the new debt `AbsTopIIIThm19Rat`; unlabelled, no Kummer classes).
+  (b), (c) and the rest of (d) are not stated in `thm311`:
   they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer
   isomorphisms, MR27) and Theorem 3.11 (iii) (b), (c). Their intended Lean form is in

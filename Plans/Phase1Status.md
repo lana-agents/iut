@@ -5,7 +5,7 @@
 (#91, archimedean places), all merged.*
 
 **Summary.** `thm311 (h : Phase1Hyp D)` is a theorem about objects computed from
-`D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of four named, published
+`D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of five named, published
 pre-IUT inputs (§3). It is the conjunction of everything the library currently states about IUT III,
 Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much weaker:
 
@@ -21,11 +21,12 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   lemmas `thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`, WP-P39's `thm311_ii_a_packetLogLink`, WP-P39b's
   `thm311_ii_a_packetLogLinkMulti`, `lgpVol_eq_of_iso`, `lgpVol_ofIdeals`, `thm311_ii_c_nonInterference`,
   `thm311_ii_c_logKummer`. (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
-  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only. (iii)(b) now exists
+  `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only, and (WP-IIID) the
+  κ-coric part of (iii)(d) at `V^non` (`Kappa.Genuine.thm311iiidKappa`, §1.3). (iii)(b) now exists
   at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a) conjugated by `natEnv`), but is
   not included in `Thm311iii`/`thm311`; see `Kummer.thm311_iii_partial`. Several conjuncts hold
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
-  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b) in `thm311`, (c), most of (iii)(d), `V^arc` in (ii) and (iii))
+  ((ii)(b), the Frobenioids of (ii)(c), (iii)(b) in `thm311`, (c), much of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
 - **`thm311` may be vacuous.** `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
@@ -44,9 +45,9 @@ over" beyond what is stated and proved in Lean for the objects named below.
 def Phase1Hyp (D) : Prop :=
   Phase1StripHyp D ∧ Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar) ∧
     (∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k) ∧
-    AffOrbicurve.CanLift27ArithNonCM.{0}
+    AffOrbicurve.CanLift27ArithNonCM.{0} ∧ Kappa.Genuine.AbsTopIIIThm19Rat D
 
-theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D
+theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h
 ```
 
 `Thm311i`, `Thm311ii`, `Thm311iii` are `def … : Prop` in `Thm311.lean`. Each is the conjunction of the
@@ -108,7 +109,7 @@ Left out of `Thm311ii` on purpose: `thm311_ii_b_gen` (by construction, and about
 `Ψ^⊥`), `thm311_ii_a_logVol` (a restatement of WP-L's Prop 1.2 (iii), valid for every strip alike), and
 the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 
-### 1.3 `Thm311iii D`: pieces of Theorem 3.11 (iii) (`Kummer/ThetaLink.lean`)
+### 1.3 `Thm311iii D h`: pieces of Theorem 3.11 (iii) (`Kummer/ThetaLink.lean`, `Kappa/Thm311iiid.lean`)
 
 | Conjunct (Lean source) | Paper | How it holds |
 |---|---|---|
@@ -116,6 +117,7 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 | `fmuInduced c ⊆ {kumConj L : L ∈ horiz D a, horizVdash L = c}` (`fmuInduced_subset_kumConj`) | Thm 1.5 (iii): Kummer isos compatible with the poly-isos of (ii) | **Proved** (surjectivity of the horizontal arrows on unit portions; again from the fullness of `horiz`, which holds by definition) |
 | some `φ` is induced by no isomorphism of `D⊢_△` (`fmuInduced_not_full`) | Thm 1.5 (iii): "not full" (IUT II Rem 1.8.1) | **Proved** (`1 + p` is a non-torsion unit) |
 | integral Kummer classes of `M^⊛_mod(†D^⊚)` have trivial image in `O^{×μ}` (`fmod_unit_insulated`) | (iii)(d), insulation of Rem 2.3.2 | **Proved** from Prop 3.10 (ii) (WP-C2's `nonInterference`). For an arbitrary homomorphism `F_mod^× → O^×`, not the embedding at `v` |
+| `Kappa.Genuine.Thm311iiidKappa D h.prRat` (WP-IIID, `thm311iiidKappa`) | (iii)(d), the poly-isomorphisms of the κ-coric data `{π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j → M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j})` induced by isomorphisms of `D^⊚`s, at `v ∈ V^non` | Seven conjuncts. **Proved:** (1) for every isomorphism `a : A ⟶ B` of `D^⊚`s and identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`, the induced poly-isomorphism `kapPoly h.prRat a eA eB ⊆ π₁^{rat}` is nonempty (from `Mmod.allRelated`, i.e. `hEl`, `hDGC`, `hS`, `hj`, and the surjectivity of `h.prRat`: the conjugating element of `N(π₁(C̲_K))` is lifted); (2) functoriality `kapPoly b · kapPoly a ⊆ kapPoly (a ≫ b)`; (3) stability under `ker(prRat)` (the indeterminacy of IUT I Ex 5.1 (i)); (4) every `γ ∈ π₁^{rat}` is bijective on `M^{∞κ}` and `M^{∞κ×}` (content: WP-KAPPA2's `apply_mem_MInfKappa`; `F_mod^×` fixed), and `γ(πf) = (γπγ⁻¹)(γf)` (formal); (5) `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}`; (6) the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` (all `ι : F̄ ↪ \bar{(F_mod)_v}`, all `Φ` over `ι`) is stabilized by every `γ` (`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`); (7) every localization maps `M^{∞κ}` into `M^{∞κ}_v`. **Definition / by construction:** `kapPoly` (uses `A`, `B` only through `eA`, `eB`, the class `a` and `prRat`); the pair is the genuine `GalMod D ↷ MInfKappa D`, the same for every `D^⊚` (**not** reconstructed from an abstract `π₁(†D^⊚)`); the compatibility with the horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain") holds **by construction**, since nothing depends on an `F^{⊢×μ}`-prime-strip (no Lean statement). **Not formalised:** the labels `j` and their symmetrizing isomorphisms (IUT II Cor 4.7 (ii)); `V^arc`; the Kummer classes in `lim→_H H¹(H, μ_Ẑ)` and the compatibility of `γ` with them; the evaluation maps of (ii)(c) up to (Ind1)–(Ind3); the Kummer isomorphisms of the first display of (ii) beyond (a). Uses the new debt `AbsTopIIIThm19Rat` (§3.1) |
 
 Inputs actually used: `F⊢×μ_△(−)` is applied to the **group** `G_v` (`fmuAlg`), not to the category
 `B(G_v)⁰`. The category enters through [Mzk2] Prop 3.2. `fmuTri D v` and the Frobenius-like side
@@ -159,8 +161,9 @@ only through its unit portion.
   (Rem 3.10.1 (i)).
 - (iii): (b) beyond `Kummer.envConj_image` (`F⊩_env`, Prop 2.1 (vi); `envConj_image` is not in
   `thm311`, see `thm311_iii_partial`); (c) (`n,∘R` of Cor 2.3 (ii), the evaluation maps, the mono-theta
-  environments of the tempered Frobenioids); (d) except the insulation (`∞κ`-coric structures,
-  `π₁^{κ-sol}`, the cyclotome of IUT I Ex 5.1 (v)); the `×μ`-Kummer structures; "strictly smaller" in
+  environments of the tempered Frobenioids); (d) except the insulation and WP-IIID's κ-coric part
+  (the labels `j`, the group-theoretic `M^⊛_{∞κ}(†D^⊚)` from an abstract `π₁(†D^⊚)`, the Kummer
+  classes, the cyclotome of IUT I Ex 5.1 (v), `V^arc`); the `×μ`-Kummer structures; "strictly smaller" in
   Thm 1.5 (iii); `V^arc`. All of these need Theorem 2.2 for the genuine theta monoids (Frobenius-like theta
   monoids, `lim_N`, cyclotomic rigidity `EtThCor219`), which is not done.
 
@@ -196,6 +199,7 @@ in the library. The bundle itself has the line
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
+| `Kappa.Genuine.AbsTopIIIThm19Rat D` (WP-IIID) | `AbsTopIIIThm19Rat WP-IIID the natural surjection pi_1^rat(C_Fmod) ->> pi_1(C_Fmod) …` | `Thm311iii` (κ-coric part of (d): `kapPoly_nonempty`, via `Phase1Hyp.prRat`) | IUT I Ex 5.1 (i), `references/iut1.txt` l.7445–7458 ("an isomorph `π₁^{rat}(†D^⊛) (↠ π₁(†D^⊛))` of the absolute Galois group of the function field of `C_{F_mod}` [i.e., equipped with its natural surjection to `π₁(†D^⊛)` …]"), whose group-theoretic construction is attributed to [AbsTopIII] Thm 1.9 (a), (d), (e) (`references/abstop3.txt` l.1965–2050); the surjection itself is classical (SGA 1 Exp. V Prop. 8.2, generic point) | published; as formalised: a continuous surjective homomorphism `GalMod D → piCmod D` compatible with the projections to `Gal(F̄/F_mod)`. The Prop does not single out the natural surjection (every result holds for every such `pr`). Expected provable inside the library (`piCmod D` is a quotient of a Galois group of a closure of a rational function field, `GaloisPi1.pi1`); not done. Not flagged as possibly false |
 
 **Vacuity.** Apart from the possibly false conjunct above: `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: IUT I Def 3.1 (a)–(c) literal, (d)–(f)
@@ -328,3 +332,27 @@ of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th 
 
 Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
 (need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
+
+## WP-IIID (PR #104, 2026-12-26): the κ-coric part of Theorem 3.11 (iii)(d) at `V^non`
+
+One new named published debt, `AbsTopIIIThm19Rat` (§3.1), now the fifth conjunct of `Phase1Hyp`. It
+says that a continuous surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})`
+exists and is compatible with the projections to `Gal(F̄/F_mod)` (IUT I Ex 5.1 (i); [AbsTopIII] Thm 1.9
+(a), (d), (e); SGA 1 V 8.2). `Thm311iii` now takes `h` and has a third conjunct,
+`Kappa.Genuine.Thm311iiidKappa D h.prRat` (§1.3). What this conjunct states:
+
+- isomorphisms of `D^⊚`s induce nonempty, functorial poly-isomorphisms `kapPoly` of the genuine pair
+  `GalMod D ↷ MInfKappa D`. They are read through identifications with `B(π₁(C̲_K))⁰` and are stable
+  under the kernel of `prRat`. Nonemptiness uses `Mmod.allRelated` (from `hEl`, `hDGC`, `hS`, `hj`) and
+  the surjectivity of `prRat`.
+- the elements of `kapPoly` are automorphisms of `M^{∞κ}` and `M^{∞κ×}`.
+- the action factors through `π₁^{κ-sol}`.
+- the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` is stabilized at every `v ∈ V^non`.
+
+What it does not state:
+
+- It is **not** a faithful (iii)(d). The pair is not reconstructed from an abstract `π₁(†D^⊚)`.
+- There are no labels `j`, no `V^arc`, no Kummer classes in `lim→_H H¹(H, μ_Ẑ)`, and no evaluation maps of (ii)(c).
+- The compatibility with the horizontal arrows holds **by construction**: nothing depends on an
+  `F^{⊢×μ}`-prime-strip.
+
