@@ -7,6 +7,7 @@ import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.PrimeStrip.PivBadH3
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Evaluation sections and Gaussian values at the genuine `Π_v` (MR30 Phase I, WP-B2c)
@@ -376,3 +377,7 @@ theorem exists_evalSecV (hc : PivCountable D v) (hs : PivGalSurj D v) (x : RatPo
     (fun V' hV' => nonempty_fibreIso_V V' hV' hc hs)
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

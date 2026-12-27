@@ -7,6 +7,7 @@ import Iut.EtaleTheta.Env.LimN
 import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.KummerLim
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # `lim_N` theta monoids of the genuine `Π_v` and IUT III, Thm. 2.2 (ii) (MR30 Phase I, WP-iii3)
@@ -472,3 +473,7 @@ theorem thm22_ii_V (h : ThetaYddCompatV hv) :
     fun φ α => (comp_tors_aut _ φ α.M).trans (MonoidHom.comp_id _)⟩
 
 end Iut.Multiradial.Kummer
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

@@ -7,6 +7,7 @@ import Iut.Cor312.ThetaData.BadPlaceNorm
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GenuineRigidity
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # The theta class of the genuine `Π_v` at `v ∈ V^bad` (MR30 Phase I, WP-B0c)
@@ -171,3 +172,7 @@ def gaussMonoidTheta (h : ThetaYddCompatV hv) (s : J → GKV D v →* piYddV hv)
 end Class
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

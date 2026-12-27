@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Genuine theta monoids and IUT III, Thm. 3.11 (iii)(b)–(d) (MR30 Phase I, WP-iii2)
@@ -487,3 +488,7 @@ theorem thm311_iii_partial (a : ℤ × ℤ) :
     ⟨MonoTheta.transV_thetaClassV hv h hmn, MonoTheta.map_transition_thetaMonoidTheta hv h hmn⟩⟩
 
 end Iut.Multiradial.Kummer
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index
