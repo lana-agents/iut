@@ -20,7 +20,8 @@ variable is `D : InitialThetaData.{0}`, and the only hypothesis is `h : Phase1Hy
 here is new mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW,
 WP-Λ2), `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and
 `Kummer/ThetaLink.lean` (WP-iii), with WP-IIID's κ-coric part of (iii)(d) and WP-IIIC's part of
-(iii)(c) at `V^bad` (`Kummer/Thm311iiic.lean`). A full account, with every deviation from the paper, is
+(iii)(c) at `V^bad` (`Kummer/Thm311iiic.lean`). A full account, with every deviation from the paper,
+is
 `Plans/Phase1Status.md`. There is no single theorem `thm311_ii` or `thm311_iii` in the library:
 WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`,
 `thm311_ii_c_nonInterference`, `thm311_ii_c_logKummer`, next to WP-K's `thm311_ii_a_upperSemi`,
@@ -385,9 +386,9 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
 conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
 `thm311`; see `Kummer.thm311_iii_partial`.
 
-Not formalised in `Thm311iii`: (b), the rest of (c) (see above), the rest of (d) (Theorem 2.2 for the genuine theta
-monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer classes and the
-group-theoretic reconstruction), and `V^arc`.
+Not formalised in `Thm311iii`: (b), the rest of (c) (see above), the rest of (d) (Theorem 2.2
+for the genuine theta monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer
+classes and the group-theoretic reconstruction), and `V^arc`.
 
 Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
 from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. The
@@ -461,7 +462,8 @@ several of which hold by construction or by definition (labelled in `Thm311ii`, 
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
 of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
 `π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
-conditional on the flagged `ThetaYddCompatV` (inside the conjunct; vacuous if it fails). `InitialThetaData` is nonempty
+conditional on the flagged `ThetaYddCompatV` (inside the conjunct; vacuous if it fails).
+`InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
 (d)–(f) record model), but no `D` is shown to satisfy it, and
 `CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
