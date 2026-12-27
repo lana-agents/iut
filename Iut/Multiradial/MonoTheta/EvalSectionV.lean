@@ -106,7 +106,8 @@ set_option maxHeartbeats 1000000 in
 lemma thetaYddCompatV_iff_le :
     ThetaYddCompatV hv ↔ piYddTemp hv ≤ piYddPre (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
       mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) :=
-  Iff.rfl
+  thetaYddCompat_iff_le (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
+    (tateS hv).hC (Vv_comap D v) (piYddTemp hv)
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
