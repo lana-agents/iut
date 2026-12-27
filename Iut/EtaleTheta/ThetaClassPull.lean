@@ -20,8 +20,11 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
   base point, [EtTh] Prop 1.3 in the form "`classAt η j n` vanishes on `Π^tp_Ÿ ∩ Kθ`"
   (`thetaSys_kerTheta`) and `thetaSys_L0`. The chosen system is known to satisfy only these
   conclusions (not every property of MR14's construction).
-  This is a *choice*: MR14 does not single out a system; the class mod `N` does not depend on
-  it by [EtTh] Thm 1.6-type rigidity, which is not proved here.
+  This is a *choice*: MR14 does not single out a system. The specification also admits `η = 1`
+  (`exists_thetaSys_trivial`, `Kummer/ThetaLink3Nontriv.lean`), so the class mod `N` is not
+  determined by it and may be trivial. [EtTh] Thm 1.6-type independence of the choice can only
+  hold after the specification is strengthened (F1: a cusp clause, or the points conjunct of
+  PR #88); it is not proved here.
 * `ThetaYddCompat h2 h12 hs hO hgp hC hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
   (`ι = iota`: `Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` of `ThetaClassTransport.lean`, `Π^tp_Ÿ = piYddotX`
   of the chosen system and MR14's Tate data `tateDataX`). A statement about constructed objects

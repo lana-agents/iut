@@ -41,7 +41,8 @@ homomorphisms. So the specification is also met by a system whose theta classes 
   (`repCocycle_eq_evalTriv`).
 
 Nothing in the specification of `exists_thetaSys` excludes the trivial choice. So the
-definitions do not determine whether `ThetaGeomNontriv hv h` holds. Reading it off from them,
+definitions do not exclude that `ThetaGeomNontriv hv h` is false (it is false for one admissible
+choice). Reading it off from them,
 which is what a transport along `ι` would do, is therefore impossible. (This last point is a
 remark about the definitions, not a Lean theorem: Lean cannot state which witness
 `Classical.choose` picks.)
@@ -317,8 +318,8 @@ theorem not_thetaGeomNontriv_of_thetaClassV_eq_one (h : ThetaYddCompatV hv)
 /-- **(O1) at the genuine `Π_v`: if the chosen units are trivial, `ThetaGeomNontriv` is false**
 (**proved**). The theta cocycle of the trivial class has value `1` at geometric elements, because
 geometric elements act trivially on `μ_N` (`thetaCocV_one_of_augV_eq_one`). Together with
-`exists_thetaSys_trivial` this shows that the definitions of `thetaClassV` do not determine
-`ThetaGeomNontriv hv h` (see the module docstring). -/
+`exists_thetaSys_trivial` this shows that the definitions of `thetaClassV` do not exclude that
+`ThetaGeomNontriv hv h` is false (see the module docstring). -/
 theorem not_thetaGeomNontriv_of_thetaSysEta_eq_one (h : ThetaYddCompatV hv)
     (heta : CoordChange.thetaSysEta (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
       (canonicalValuationSubring (Kv D v)) mem_canonical_iff = 1) :

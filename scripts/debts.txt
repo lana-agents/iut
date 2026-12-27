@@ -364,7 +364,8 @@ ThetaYddCompat	15	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chose
 # ThetaGeomNontriv, infTheta_pow_notMem, infTheta_notMem_infPsiUnits, infPsiUnits_eq, infPsiTors_eq). ThetaGeomNontriv is an
 # explicit hypothesis of four theorems (no consumer reaches Main), not a named debt; same precedent as hdense of WP-H2e.
 # WP-TGN (2026-12-26, PR #103, Kummer/ThetaLink3Nontriv.lean): pass-through only, no new debt.
-# ThetaYddCompat 14 -> 15 (thetaClassPull_eq_one_of_thetaSysEta_eq_one), ThetaYddCompatV 57 -> 61 (62 after merging main 77ddb77, #100)
+# ThetaYddCompat 14 -> 15 (thetaClassPull_eq_one_of_thetaSysEta_eq_one), ThetaYddCompatV 57 -> 62 (recounted with
+# shell_lint.sh --debts after merging main d1a0449, which contains #97 and #100)
 # (thetaClassV_eq_one_of_thetaSysEta_eq_one, not_thetaGeomNontriv_of_thetaSysEta_eq_one, docstrings).
 # ThetaGeomNontriv (explicit hypothesis, not a debt) is NOT proved. It has no published source in this
 # form and is POSSIBLY FALSE with the current definitions: the specification of the chosen theta system

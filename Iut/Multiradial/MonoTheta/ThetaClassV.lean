@@ -39,9 +39,11 @@ level and `M`), the Tate structure `D.localData.tateX v hv` (`t`, `C`, `hC`), `s
 (`sv`, from `qRootExists`), the base point `Vv` of `Π_v`; and on **one theta system of MR14 chosen
 by `Classical.choose`** (`thetaSys`, from `exists_thetaSys`); and on the non-canonical
 isomorphism `omegaEquiv hC : Ω(E_v) ≃ₐ[K_v] K_v(Ē_q)^alg`, chosen by `IsAlgClosure.equiv` and
-pinned down only on `K(E)`. MR14 proves the existence of the system, not its uniqueness; that the
-class mod `N` is independent of the choice of system and of `omegaEquiv` (up to the expected
-ambiguity) is [EtTh] Thm 1.6-type rigidity and is **not** proved here.
+pinned down only on `K(E)`. MR14 proves the existence of the system, not its uniqueness. The
+specification of the system also admits `η = 1` (`exists_thetaSys_trivial`), so the class mod `N`
+is not determined and may be trivial. [EtTh] Thm 1.6-type independence of the choice of system
+(and of `omegaEquiv`, up to the expected ambiguity) can only hold after the specification is
+strengthened (F1, or the points conjunct of PR #88); it is **not** proved here.
 
 ## Status (honest)
 
