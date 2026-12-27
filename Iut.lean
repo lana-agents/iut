@@ -572,6 +572,7 @@ import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc

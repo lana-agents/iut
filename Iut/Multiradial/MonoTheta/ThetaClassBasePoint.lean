@@ -261,6 +261,78 @@ theorem exists_moved_inertia [IsAlgClosed Ω] [Subsingleton DG.A] (W : Valuation
 
 end Move
 
+section ClassValue
+
+open WeierstrassCurve Belyi Belyi.P1 Belyi.Anabelian AffOrbicurve IsLocalRing
+  CurvesJacobian.Kummer CurvesJacobian.Cusp TateCurvesTheta Anabelian Anabelian.Genuine
+  CurvesJacobian EtaleTheta EtaleTheta.CoordChange Reconstruction.HemiGenuine
+
+attribute [local instance low] Classical.propDecidable
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} {t : TateCurvesTheta.TateParameter K} [t.tateCurve.IsElliptic]
+  (hC : C • E = t.tateCurve)
+  (O : ValuationSubring K) {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+  (T : TemperedFundamentalGroups.TateObject.Data O (dataX t.tateCurve).R)
+  {L : ℕ → IntermediateField (K₀ K (coordT (xN t.tateCurve))) (FFClosure (curveE t.tateCurve))}
+  {hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (FFClosure (curveE t.tateCurve) ≃ₐ[K₀ K
+    (coordT (xN t.tateCurve))] FFClosure (curveE t.tateCurve)))}
+  [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+  [∀ j, Algebra.Etale (dataX t.tateCurve).R
+    (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)).R]
+  (η : ∀ j, units (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)))
+  (hC1 : LevelsDominated (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) T hL)
+  (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+  (h1 : ∀ γ ∈ P, iota hgp hC O hV γ ∈
+    piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) T hL)
+  (N : ℕ) [NeZero N]
+
+set_option maxHeartbeats 1000000 in
+-- `ι` at the Tate-curve objects is slow to unify
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- **The pulled-back theta class at `γ` through the image of `γ` in `Π_X̲`** (generic;
+**proved**): if `σ ∈ H_X̲` lifts the image of `γ ∈ P` in `Π_X̲` and its conjugate `φ σ φ⁻¹` is
+an element `ρ` of the level `L (N - 1)` acting trivially on `μ_N`, then `classOfIotaP` at `γ`
+is `φ⁻¹` of the étale Kummer class of `η_{N-1}` at `ρ` (`tempToPi_iota`,
+`EtaleTheta.evalTriv_classAt_eq`). -/
+theorem evalTriv_classOfIotaP_eq (γ : P) (hγ : ∀ z : Mu N (Ω E), γ • z = z)
+    (σ : (galoisData E ℓ M false).H)
+    (hσ : (σ : Pi (galoisData E ℓ M false)) =
+      tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
+    (ρ : (fieldData (hemiData t.tateCurve).transcendental (L (N - 1)) (hL (N - 1))).H)
+    (hρσ : (ρ : FFClosure (curveE t.tateCurve) ≃ₐ[K₀ K (coordT (xN t.tateCurve))]
+        FFClosure (curveE t.tateCurve)) =
+      galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC)
+        (σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E))
+    (hρμ : ∀ z : Mu N (FFClosure (curveE t.tateCurve)),
+      (ρ : Pi (fieldData (hemiData t.tateCurve).transcendental (L (N - 1)) (hL (N - 1)))) • z =
+        z) :
+    ContH1.evalTriv γ hγ (classOfIotaP hgp hC O hV T η hC1 P h1 N) =
+      muMap hC N (ContH1.evalTriv
+        (ρ : Pi (fieldData (hemiData t.tateCurve).transcendental (L (N - 1)) (hL (N - 1)))) hρμ
+        (kummerMap (fieldData (hemiData t.tateCurve).transcendental (L (N - 1)) (hL (N - 1))) N
+          (η (N - 1)))) := by
+  have hι := tempToPi_iota hgp hC O hV (γ : TempPi (galoisData E ℓ M false) O V hV) σ hσ
+  have hρ : ((Subgroup.inclusion (fieldData_H_antitone (hemiData t.tateCurve).transcendental
+      (isOpen_hemiL t.tateCurve) (hL (N - 1)) (Fact.out)) ρ : (dataX t.tateCurve).H) :
+        Pi (dataX t.tateCurve)) =
+      tempToPi (dataX t.tateCurve) O _ _ (iotaP hgp hC O hV T P h1 γ).1 := by
+    refine Eq.trans ?_ hι.symm
+    congr 1
+    exact Subtype.ext hρσ
+  have hγ' : ∀ z : Mu N (FFClosure (curveE t.tateCurve)),
+      iotaP hgp hC O hV T P h1 γ • z = z := fun z => by
+    change tempToPi (dataX t.tateCurve) O _ _ (iotaP hgp hC O hV T P h1 γ).1 • z = z
+    rw [← hρ]
+    exact hρμ z
+  unfold classOfIotaP classOfIota
+  rw [ContH1.evalTriv_map _ _ _ _ _ γ hγ hγ']
+  exact congrArg (muMap hC N) (evalTriv_classAt_eq η hC1 (N - 1) N _ hγ' ρ hρ hρμ)
+
+end ClassValue
+
 /-! ### The theta class of the chosen system at a moved cusp inertia element -/
 
 section Main
@@ -384,7 +456,26 @@ theorem exists_geom_thetaClassPull (V' : ValuationSubring (Ω E))
   obtain ⟨x, hxaug, hxchar, hxpi⟩ :=
     exists_moved_inertia DG O V hV V' hV' ηF WE hkE hVWE ê hê ρ hρL hρI
   refine ⟨x, hxaug, hxchar, fun P h1 hx hg => ?_⟩
-  sorry
+  have hσH : ρ ^ 2 ∈ DG.H := DG.le (pow_mem hρL 2)
+  have hpi2 : ((⟨ρ ^ 2, hσH⟩ : DG.H) : Pi DG) = tempToPi DG O V hV (x ^ 2) := by
+    rw [map_pow, hxpi, ← QuotientGroup.mk_pow]
+    rfl
+  have hρσ : ((τ ^ (2 * m) : (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1))).H) :
+        Ωq ≃ₐ[K₀ K τq] Ωq) = cj (ρ ^ 2) := by
+    rw [map_pow, map_pow, MulEquiv.apply_symm_apply, ← pow_mul, mul_comm, Subgroup.coe_pow]
+  have hρμ : ∀ z : Mu n Ωq, ((τ ^ (2 * m) : (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1))).H) :
+        Pi (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO (n - 1))
+          (thetaSysL_open h2 h12 hs O hO (n - 1)))) • z = z := fun z => by
+    rw [QuotientGroup.mk_pow]
+    exact pow_smul_eq_self hτμ _ z
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  refine (evalTriv_classOfIotaP_eq hgp hC O hV (tateDataX O hO hs h12) (thetaSysEta h2 h12 hs O hO)
+    (thetaSysC1 h2 h12 hs O hO _ _) P h1 n ⟨x ^ 2, hx⟩ hg ⟨ρ ^ 2, hσH⟩ hpi2 _ hρσ hρμ).trans ?_
+  rw [evalTriv_congr _ (QuotientGroup.mk_pow _ _ _) hρμ (pow_smul_eq_self hτμ _),
+    evalTriv_pow _ hτμ, hval, map_pow]
 
 end Main
 
