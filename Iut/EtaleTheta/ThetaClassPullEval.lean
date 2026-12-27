@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.EtaleTheta.IotaGalois
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaEvalPoints
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # The pulled-back theta class at the evaluation points: the Gaussian (MR30 Phase I, WP-B2c)
@@ -479,3 +480,7 @@ theorem thetaClassFull_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
 end PullEval
 
 end Iut.EtaleTheta.CoordChange
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

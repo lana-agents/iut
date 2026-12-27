@@ -81,7 +81,11 @@ variable (hv : v ∈ D.VBad)
 
 include hv in
 /-- **`‖2‖ = 1` in `K_v`** for `v ∈ V^bad` (the places of `V^bad_mod` have odd residue
-characteristic, IUT I Def 3.1 (b), `bad_odd`; `sectFin v` lies over `v`). -/
+characteristic, IUT I Def 3.1 (b), `bad_odd`; `sectFin v` lies over `v`).
+`elab_without_expected_type`: as an argument of the generic `CoordChange` constructions the
+expected type is `‖2‖ = 1` in a still unknown normed field, and unifying it first with
+`‖(2 : Kv ?D ?v)‖ = 1` fails only after about 12 s each time. -/
+@[elab_without_expected_type]
 lemma norm_two_Kv : ‖(2 : Kv D v)‖ = 1 :=
   Iut.norm_two_eq_one_of_notMem (Iut.two_notMem_of_isBadPlace D.E D.prime.torsionField
     (fun w hw h => by
