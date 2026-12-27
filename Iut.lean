@@ -252,6 +252,7 @@ import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
 import Iut.EtaleTheta.ThetaClassTransport
+import Iut.EtaleTheta.ThetaClassValue
 import Iut.EtaleTheta.ThetaCohomology
 import Iut.EtaleTheta.ThetaCuspInertia
 import Iut.EtaleTheta.ThetaCuspIsogeny
