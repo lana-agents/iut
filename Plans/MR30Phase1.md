@@ -59,6 +59,11 @@ abstract `π₁(†D^⊚)`); §3.2 row "poly-isomorphisms of the κ-coric pairs"
 **WP-SGA (2026-12-27, PR #107):** `AbsTopIIIThm19Rat` is **proved** (`Kappa.Genuine.absTopIIIThm19Rat`;
 `Kappa/RatSurj.lean`, `Kappa/RatSurjMod.lean`) and removed from `Phase1Hyp` (now four conjuncts again); §3.1 row
 23, §3.2 row "the natural surjection `π₁^{rat}(C_{F_mod}) ↠ π₁(C_{F_mod})`".
+**WP-PSI (2026-12-27, PR #109):** the vertically coric splitting monoid `Ψ^⊥_LGP` at `V^bad` as Kummer classes
+in `∏_j H¹(G_v, Ẑ(1))` (`Multiradial/PsiLGP.lean`), used as datum (b') of the raw output (through the inverse
+Kummer map), and Thm 3.11 (ii)(b) (`Kummer/PsiLGPKummer.lean`, three conjuncts of `Thm311ii`); no debts. It is
+the Kummer image of the field-side `Ψ⊥`: the Gaussian element is not computed from the theta class of `Π_v`
+(§3.2 row WP-PSI lists the gaps).
 
 **Goal (Christian, 2026-12-21).** "We should be pushing as fast as possible to having a formulation of the real
 3.11. It is fine if it still depends on some assumptions of big theorems."

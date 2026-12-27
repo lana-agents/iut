@@ -85,9 +85,9 @@ coric" **by construction**, not by a proof).
   power `ℓ`) with `q_v^ℓ` from `D.qroot` (they agree up to sign) is not formalised;
   (5) **coefficients**: `Ẑ(1)` is `lim_n μ_n(\bar{ℚ}_p)`, not the group-theoretic cyclotome of
   `Π_v` (the cyclotomic rigidity of the mono-theta environment, [EtTh] Cor. 2.19 (i), a debt of
-  WP-B0b, is not used); and the classes live on `G_v` (the decomposition groups of the evaluation points), not
-  on `Π_v`: inflation along `Π_v ↠ G_v` would need the surjectivity of `Π_v → G_v` at `V^bad`
-  (debt H3, `PrimeStrip.PiToGQuotient`, not proved at `V^bad`).
+  WP-B0b, is not used); and the classes live on `G_v` (the decomposition groups of the evaluation
+  points), not on `Π_v`: inflation along `Π_v ↠ G_v` would need the surjectivity of
+  `Π_v → G_v` at `V^bad` (debt H3, `PrimeStrip.PiToGQuotient`, not proved at `V^bad`).
 * The splitting is the one of `Ψ⊥` (`μ_{2l} · γ^ℕ`), not of `∞Ψ⊥` (`ℚ_{≥0}`-exponents and all
   roots of unity), and only the units of `psiLGP` are computed (no `Ψ_LGP ⊇ Ψ⊥_LGP`, no
   `Ψ^×_LGP`).
