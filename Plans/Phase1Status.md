@@ -9,8 +9,9 @@
 pre-IUT inputs (§3). It is the conjunction of everything the library currently states about IUT III,
 Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much weaker:
 
-- (i) is stated for a raw output that lacks the splitting monoids `Ψ^⊥_LGP` and the action of `Ism` on
-  the packets. (Since WP-ARC2, #98, it has archimedean log-volumes, normalised by the mono-analytic
+- (i) is stated for a raw output that lacks the vertically coric splitting monoids `Ψ^⊥_LGP` (WP-RAW3,
+  #93, adds only the positions of the field-side `Ψ⊥` of `D` at `V^bad` in the packets) and the action of
+  the `ℤ/2`-copies on the archimedean packets; since WP-RAW3 `Ism` acts on the non-archimedean packets. (Since WP-ARC2, #98, it has archimedean log-volumes, normalised by the mono-analytic
   integral structures; §2.) Its functoriality part is formal given `run`, as in the paper.
   Its last clause covers the `V^non`-parts and (WP-ARC) the whole `D⊢`-prime-strips, but at `V^arc`
   only the horizontal arrows enter, and their fullness there holds by construction.
@@ -132,10 +133,10 @@ only through its unit portion.
 |---|---|---|
 | input procession `Prc(n,∘D⊢_T)` | `coricProc D n` | constant procession of the tautological `∘D⊢`; does not depend on `n`. **Caveat H5:** the input sees only `TM^⊢`-objects at `V^arc`; since WP-ARC (#91) the archimedean `D_v` is `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under the named debt `LatticeUniformization`, which `thm311` does not use), not the fixed `E_{Λ₀}`; its comparison with the Aut-holomorphic orbispace of `E_v` is not formalised |
 | étale-picture symmetries | `etalePicture D n n' := Set.univ` | the full poly-isomorphism (**by definition**) |
-| raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; constant functor, naturality **by construction**). Since WP-ARC2 (#98) the procession-normalised log-volumes of the archimedean packets (`Raw.arcNvolF`, `LogShell.arcProcVol`; packet-normalisation and invariance under the readings proved; `μ^log(I) = 0` and naturality **by construction**; normalised by the mono-analytic `I`, not the holomorphic `O`). **Missing:** the action of `Ism` on the packets (only model-level invariances, `componentVol_proj_modelAut`). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
-| (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. The theta class `thetaClassV` (WP-B0c) exists, conditional on the flagged `ThetaYddCompatV`, but is **not used** |
+| raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; constant functor, naturality **by construction**). Since WP-ARC2 (#98) the procession-normalised log-volumes of the archimedean packets (`Raw.arcNvolF`, `LogShell.arcProcVol`; packet-normalisation and invariance under the readings proved; `μ^log(I) = 0` and naturality **by construction**; normalised by the mono-analytic `I`, not the holomorphic `O`). Since WP-RAW3 (#93) the copies of `Ism` act on the packets at `V^non` (`LogShell.ismPacket`, through the comparison `unitsQToTilde`, `LogShell/IsmField.lean`; depends on the (Ind2)-element only through its copies at `P_{j,t,v}`, `v ∣ p`, read through chosen identifications) and fix `I(P_j)_p`, the packet log-volumes and the procession-normalised log-volumes (`raw_ind2_fixed`, **proved**; the paper does not state this separately, it is implicit in Thm 3.11 (i)(a) and Prop 3.9 (ii)). **Missing:** the `ℤ/2`-action on the archimedean packets. The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
+| (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. Since WP-RAW3 (#93) also (b') `Raw.splitPosF` (`RawSplit.lean`): positions in the packets of the **field-side** `Ψ⊥ = μ_{2l}·(q_w^{j²})^ℕ` (generator from `D.qroot`) at `V^bad`, at every label `t ≤ j`; naturality proved, independence of the identifications **by construction**; `Ism` acts by images; **not** the vertically coric `Ψ^⊥_LGP` and no multiplicative action. The theta class `thetaClassV` (WP-B0c) exists, conditional on the flagged `ThetaYddCompatV`, but is **not used** |
 | (c) | `Raw.modF`, `modPosF` | `M^⊛_MOD(∘D^⊚) ⊆ ∏_v K_v`, one copy, **the same for every input** (**by construction**); positions in the packets read through all identifications (union over them, **by construction**). **Missing:** the Frobenioids `F^⊛_MOD ≅ F^⊛_mod`, the per-label copies |
-| (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images and **trivially on all other components** (a gap, not a claim of the paper) |
+| (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images; since WP-RAW3 (#93) on the packet components (a'), (a''), (a'''), (b'), (c') through `LogShell.ismPacket`; **trivially on (b), (c) and the archimedean components** (for (b) and the archimedean packets a gap, not a claim of the paper) |
 | lattice vertices `n,mHT` | `ht D a := HT.ofThetaData D` | the same Hodge theater (copies) at every vertex |
 | vertical arrows | `vert D a`: all `HTLogLink`s (`fullLogLink`) | built over WP-L's `logLink`, which uses the `D`-strip of the HT plus chosen Kummer identifications. The field `k∼` of each level is the model's, so log-link statements do not depend on the strip |
 | horizontal arrows | `horiz D a := thetaLink D 1` | WP-T's `Θ×μ_LGP`-link between the `F^{⊩▶×μ}`-strips `thetaPilotData D 1`, `qPilotData D`. **Built from `D` by formula, not from the vertices**; `thetaLink := Set.univ` (full poly-iso). At `V^arc` (WP-ARC): `horizArc`, the full poly-iso of the constituents carrying `D⊢_w` (**by construction**, not derived from `horiz`) |
@@ -146,8 +147,8 @@ only through its unit portion.
 ### 2.2 Clauses of the paper that are not stated
 
 - (i): `Ψ^⊥_LGP` in (b) and its action on the packets; (b) inside the packets; archimedean
-  log-volumes; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); the action of `Ism` on
-  the packets; at `V^arc`, the vertical arrows in the last clause (only horizontal ones enter) and
+  log-volumes; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); the `ℤ/2`-action on
+  the archimedean packets; at `V^arc`, the vertical arrows in the last clause (only horizontal ones enter) and
   `F^⊚|_v ≅ C_v` (hence `ψ^NF` at `V^arc`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets
   with two or more labels beyond product regions (one-label packets: WP-P39; product regions: WP-P39b);
@@ -230,7 +231,7 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 1. `Ψ^⊥_LGP` and (ii)(b): Gaussian monoids on the Hodge theaters (WP-H2), evaluation sections at the
    genuine `Π_v` (WP-B2a), theta values from `thetaClassV` (WP-B0c; remove `ThetaYddCompatV`).
-2. `Ism` on the packets; at `V^arc`: archimedean log-volumes and Gaussian monoids, vertical arrows,
+2. ~~`Ism` on the packets~~ (WP-RAW3, #93); at `V^arc`: the `ℤ/2`-action on the packets, archimedean log-volumes and Gaussian monoids, vertical arrows,
    `F^⊚|_v ≅ C_v`, WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
