@@ -40,6 +40,22 @@ The exponent `m` only makes `τ^m` fix the function field of the cover `X̲ → 
 
 Everything is generic in the data `E`, `ℓ`, `M`, `C`, `t`, `s`, `O` of `ThetaClassPull.lean`
 and in the two base points; the only external input is `η`.
+
+## Results (all **proved**, no hypothesis beyond the displayed inputs)
+
+* `deckCharacter_conjEquiv`: deck characters (commutative deck group) are invariant under
+  conjugation by an isomorphism of fibre functors;
+* `placeConj`, `conj_mem_inertia_placeConj`: `τ I_W τ⁻¹ ⊆ I_{τW}` (as in
+  `Reconstruction/Thm19/InertiaConj.lean`, restated here to avoid that import);
+* `exists_pow_fixes`: a uniform power of every automorphism fixes a finite subextension;
+* `tempToPi_conjEquiv_symm`, `character_conjEquiv_symm`: `tempToPi` and the graph characters
+  after moving an element from `V'` to `V` (any Galois data);
+* `exists_moved_inertia` (any Galois data): the moved inertia element and its three properties;
+* `evalTriv_classOfIotaP_eq` (generic system): the pulled-back class at `γ` through the image
+  of `γ` in `Π_X̲`;
+* `thetaSys_exists_inertia`: the chosen system has every value of `μ_n` on the inertia of every
+  cusp place (uses only the cusp clause `thetaSys_cuspTame`);
+* **`exists_geom_thetaClassPull`**: the theta class at the moved element.
 -/
 
 universe u v w
