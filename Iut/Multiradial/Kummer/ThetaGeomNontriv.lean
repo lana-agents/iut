@@ -71,8 +71,8 @@ open CurvesJacobian.Cusp TateCurvesTheta TemperedFundamentalGroups TemperedFunda
 
 namespace Iut.Multiradial.Kummer
 
-open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.CoordChange Iut.Multiradial.PrimeStrip
-  Iut.Multiradial.MonoTheta NumberField
+open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN Iut.EtaleTheta.CoordChange
+  Iut.Multiradial.PrimeStrip Iut.Multiradial.MonoTheta NumberField
 
 attribute [local instance low] Classical.propDecidable
 
@@ -126,6 +126,8 @@ theorem thetaGeomNontriv (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) V' hV' ηF W hk hτ hVW
   intro k hk0
   haveI : NeZero (2 * m * (k + 1)) := ⟨by positivity⟩
+  haveI : CharZero (FFClosure (curveE (tateS hv).t.tateCurve)) :=
+    charZero_of_injective_algebraMap (algebraMap (Kv D v) _).injective
   obtain ⟨ζ, hζ⟩ := exists_mu_pow_ne_one (Ω := FFClosure (curveE (tateS hv).t.tateCurve)) m k
     hm0 hk0
   obtain ⟨x, hxaug, hxchar, hval⟩ := H (2 * m * (k + 1)) ζ
@@ -144,18 +146,19 @@ theorem thetaGeomNontriv (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     change augTemp D v (pivEquivTemp D v hv ((pivEquivTemp D v hv).symm (x ^ 2))) = 1
     rw [ContinuousMulEquiv.apply_symm_apply, map_pow, hxaug, one_pow]
   refine ⟨⟨2 * m * (k + 1), by positivity⟩, g, hgaug, ?_⟩
-  have hg' := smul_mu_of_augV_eq_one hv (2 * m * (k + 1)) g hgaug
   have hx2' : ∀ z : Mu (2 * m * (k + 1)) (OmV D v), (⟨x ^ 2, hx2⟩ : piYddTemp hv) • z = z := by
     intro z
-    have e : (⟨x ^ 2, hx2⟩ : piYddTemp hv) = ⟨(pivEquivTemp D v hv) g, g.2⟩ :=
-      Subtype.ext (ContinuousMulEquiv.apply_symm_apply _ _).symm
-    rw [e]
-    exact hg' z
+    have e := act_augT_psiMu (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
+      (Vv_comap D v) (2 * m * (k + 1)) (x ^ 2) z
+    refine e.symm.trans ?_
+    change psiMu (2 * m * (k + 1)) (augTemp D v (x ^ 2)) z = z
+    rw [map_pow, hxaug, one_pow, map_one, MulAut.one_apply]
   have hθ : thetaCocV hv (2 * m * (k + 1)) (thetaClassV hv (2 * m * (k + 1)) h) g =
       muMap (tateS hv).hC (2 * m * (k + 1)) ζ ^ (2 * m) := by
     change repCocycle (thetaClassV hv (2 * m * (k + 1)) h) ⟨(pivEquivTemp D v hv) g, g.2⟩ = _
-    rw [repCocycle_eq_evalTriv _ _ hg',
-      evalTriv_congr _ (Subtype.ext (ContinuousMulEquiv.apply_symm_apply _ _)) hg' hx2']
+    have e : (⟨(pivEquivTemp D v hv) g, g.2⟩ : piYddTemp hv) = ⟨x ^ 2, hx2⟩ :=
+      Subtype.ext (ContinuousMulEquiv.apply_symm_apply _ _)
+    rw [e, repCocycle_eq_evalTriv _ _ hx2']
     exact hval (piYddTemp hv) h hx2 hx2'
   change thetaCocV hv (2 * m * (k + 1)) (thetaClassV hv (2 * m * (k + 1)) h) g ^ k ≠ 1
   rw [hθ, ← map_pow, ← map_pow]
