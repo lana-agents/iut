@@ -113,10 +113,11 @@ theorem exists_thetaSys :
           ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
             ClassAtPoint V hV (tateDataX O hO hs h12) hL η (hC1 V hV) j n
               (etaleTheta t (u ^ (2 * (j + 1))))) ∧
-      ∀ (j : ℕ) (W : ValuationSubring Ωq) (hk : ∀ c : K, algebraMap K Ωq c ∈ W), τq ∉ W →
+      (∀ (j : ℕ) (W : ValuationSubring Ωq) (hk : ∀ c : K, algebraMap K Ωq c ∈ W), τq ∉ W →
         ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
-          CuspTameAt (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)) (η j) W hk n := by
-  obtain ⟨L, hL, h₁, η, het, -, hval, -, htr, hcusp, hF, hL02, hsup, -⟩ :=
+          CuspTameAt (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)) (η j) W hk n) ∧
+      ThetaSysExplicit h12 hs L hL η := by
+  obtain ⟨L, hL, h₁, η, het, -, hval, -, htr, hcusp, hF, hL02, hsup, hexp, -⟩ :=
     exists_etaleThetaSystem h2 h12 hs
   haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
   haveI het' : ∀ j, Algebra.Etale (DX t).R
@@ -127,7 +128,7 @@ theorem exists_thetaSys :
     levelsDominated_tate h2 h12 hs O hO V hV hsup
   refine ⟨L, hL, hX, het', η, hC1, htr,
     fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr, fun V hV j n _ hn γ hγ => ?_, hL02,
-    fun j u hu hψ => ?_, hcusp⟩
+    fun j u hu hψ => ?_, hcusp, hexp⟩
   swap
   · -- the point conjunct: the proof of MR14's `exists_thetaClassTemp_points`
     obtain ⟨hU, x, hmem, hηA, hresb, hres⟩ := hval j u hu hψ
@@ -256,7 +257,18 @@ theorem thetaSys_cuspTame :
         CuspTameAt (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
           (thetaSysL_open h2 h12 hs O hO j)) (thetaSysEta h2 h12 hs O hO j) W hk n :=
   (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
-    |>.choose_spec.choose_spec.choose_spec.2.2.2.2.2
+    |>.choose_spec.choose_spec.choose_spec.2.2.2.2.2.1
+
+/-- **The explicit form of the chosen system** (the last conjunct of `exists_thetaSys`, added in
+WP-RIG; `ThetaSysExplicit`, from `exists_etaleThetaSystem`): `L_j = K₀(ι g_X, ι g_Y)` and
+`η_j = ι F` for elements `g_X, g_Y, F ∈ K(E_q)` with the values `x_Q(u^N)`, `y_Q(u^N)`,
+`f_N(u^N)` at Tate points. With `thetaSysExplicit_unique` (`ThetaSysUnique.lean`) this makes the
+chosen system the only one satisfying the specification. -/
+theorem thetaSys_explicit :
+    ThetaSysExplicit h12 hs (thetaSysL h2 h12 hs O hO) (thetaSysL_open h2 h12 hs O hO)
+      (thetaSysEta h2 h12 hs O hO) :=
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose_spec.2.2.2.2.2.2
 
 end System
 
