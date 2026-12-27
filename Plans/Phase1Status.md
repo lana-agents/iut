@@ -13,8 +13,9 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   #93, adds only the positions of the field-side `Ψ⊥` of `D` at `V^bad` in the packets) and the action of
   the `ℤ/2`-copies on the archimedean packets; since WP-RAW3 `Ism` acts on the non-archimedean packets. (Since WP-ARC2, #98, it has archimedean log-volumes, normalised by the mono-analytic
   integral structures; §2.) Its functoriality part is formal given `run`, as in the paper.
-  Its last clause covers the `V^non`-parts and (WP-ARC) the whole `D⊢`-prime-strips, but at `V^arc`
-  only the horizontal arrows enter, and their fullness there holds by construction.
+  Its last clause covers the `V^non`-parts and (WP-ARC, WP-ARC3) the whole `D⊢`-prime-strips, with the
+  vertical and horizontal arrows at `V^arc`; the fullness of the archimedean portion of the horizontal
+  arrows holds by construction.
 - (ii) and (iii) are conjunctions of partial results. There is no single theorem `thm311_ii` or
   `thm311_iii` in the library. (ii) is the conjunction of the separate WP-K lemmas
   `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
@@ -73,17 +74,21 @@ these assertions."
    `O^{×μ}`, IUT II Cor 4.10 (iv)). The vertical arrows enter only through the existence of paths in the
    lattice. Uses `Phase1StripHyp` (mono-analyticisation of the vertical arrows, existence of vertical
    arrows).
-3. (WP-ARC, #91) The last clause for the **whole** strips: for all `n, n'`, the pairs (`V^non`-part,
-   `V^arc`-part) induced by the étale picture (`restrict0`, `restrict0Arc`) are **exactly**
-   `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`, and every such pair is induced by an étale-picture
-   isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP` (`restrict0Full_etalePicture`,
-   `Lattice/BiCoricArc.lean`). **Both sides are full** (`biCoric_eq_univ`, `biCoricArc_eq_univ`). At
-   `V^arc` **only the horizontal arrows** enter (`biCoricArc`: horizontal paths of the row `0`): the
-   mono-analyticisation at `V^arc` is defined on objects only, so the vertical arrows induce nothing
-   there. The archimedean portion `horizArc` of a horizontal arrow is the full poly-isomorphism of the
-   constituents carrying `D⊢_w` (IUT II Def 4.9 (v)); this is a modelling choice, not derived from
-   WP-T's `horiz`, and its fullness holds **by construction** (`horizArcVdash_surjective`). Uses only
-   `Phase1StripHyp`; `LatticeUniformization` (WP-ARC's new debt) is **not** used.
+3. (WP-ARC, #91; WP-ARC3, #105) The last clause for the **whole** strips: for all `n, n'`, the pairs
+   (`V^non`-part, `V^arc`-part) induced by the étale picture (`restrictAll f = (restrict0 f,
+   restrict0Arc f)`) are **exactly** `biCoricAll h.1 (n, 0) (n', 0)`, and every such pair is induced by
+   an étale-picture isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP` (`restrictAll_etalePicture`,
+   `Lattice/BiCoricArcVert.lean`). `biCoricAll` is the set of composites along paths of the lattice of
+   the pairs induced by the **vertical and horizontal** arrows: a vertical step uses one log-link `L`
+   for both parts (`vertVdash h L` at `V^non`; at `V^arc`, `vertArcVdash L`, the mono-analyticisation
+   `id`/`conj` of the `V^arc`-component of the `D`-isomorphism `L` lies over); a horizontal step pairs
+   an element of WP-T's `horiz` with an element of WP-ARC's `horizArc` (independent). **Both sides are
+   full** (`biCoricAll_eq_univ`; `biCoricAll_eq_prod` identifies it with WP-ARC's
+   `biCoric ×ˢ biCoricArc`). The archimedean portion `horizArc` of a horizontal arrow is the full
+   poly-isomorphism of the constituents carrying `D⊢_w` (IUT II Def 4.9 (v)); this is a modelling
+   choice, not derived from WP-T's `horiz`, and its fullness holds **by construction**
+   (`horizArcVdash_surjective`); the vertical arrows enter only through the existence of paths. Uses
+   only `Phase1StripHyp`; `LatticeUniformization` and `WeierstrassAnalyticIso` are **not** used.
 
 ### 1.2 `Thm311ii D h`: pieces of Theorem 3.11 (ii) (`Kummer/Lattice.lean`, `Kummer/Thm311ii.lean`)
 
@@ -142,7 +147,7 @@ only through its unit portion.
 | lattice vertices `n,mHT` | `ht D a := HT.ofThetaData D` | the same Hodge theater (copies) at every vertex |
 | vertical arrows | `vert D a`: all `HTLogLink`s (`fullLogLink`) | built over WP-L's `logLink`, which uses the `D`-strip of the HT plus chosen Kummer identifications. The field `k∼` of each level is the model's, so log-link statements do not depend on the strip |
 | horizontal arrows | `horiz D a := thetaLink D 1` | WP-T's `Θ×μ_LGP`-link between the `F^{⊩▶×μ}`-strips `thetaPilotData D 1`, `qPilotData D`. **Built from `D` by formula, not from the vertices**; `thetaLink := Set.univ` (full poly-iso). At `V^arc` (WP-ARC): `horizArc`, the full poly-iso of the constituents carrying `D⊢_w` (**by construction**, not derived from `horiz`) |
-| vertical arrows at `V^arc` | none | induce nothing at `V^arc` (mono-analyticisation on objects only), so `biCoricArc` uses horizontal paths only |
+| vertical arrows at `V^arc` | `vertArcVdash L` (WP-ARC3) | the mono-analyticisation (`id` or `conj` of `D⊢_w = (O^▷_ℂ, (0,1])`, `ellConj`) of the `V^arc`-component `vertArcD L` of the `D`-isomorphism the log-link `L` lies over (a projection, by definition); no choice of point. Strictly fewer than the horizontal ones induce (`vertArc_strictly_smaller`) |
 | Kummer isomorphisms | `kumRegion`, `kumSplit`, `kumMOD`, `kumPacket`, `kumTri` | Frobenius-like sides are the **model's** (no extraction of `O^▷(†C_v)` or of the field of `†F^⊚` from the vertex). `kumSplit`, `kumPacket`, `kumTri` do not depend on the vertex. `kumMOD` depends on the vertex only through `A.Dcirc` |
 | `D⊢_△`, `F⊢×μ_△(D⊢_△)` | `TriIso D`, `fmuTri D v` | tautological at every vertex (**by construction**) |
 
@@ -150,8 +155,8 @@ only through its unit portion.
 
 - (i): `Ψ^⊥_LGP` in (b) and its action on the packets; (b) inside the packets; archimedean
   log-volumes; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); the `ℤ/2`-action on
-  the archimedean packets; at `V^arc`, the vertical arrows in the last clause (only horizontal ones enter) and
-  `F^⊚|_v ≅ C_v` (hence `ψ^NF` at `V^arc`).
+  the archimedean packets; at `V^arc`, `F^⊚|_v ≅ C_v` at the level of the orbispace `C_v` (WP-ARC2 has
+  the `X_v`-level `F^⊚|_v ≅ F_v`, WP-ARC3 the `D-NF` arrow at that level, without `β ∈ Aut_ε(D^⊚)`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets
   with two or more labels beyond product regions (one-label packets: WP-P39; product regions: WP-P39b);
   (iv)(a) for `C^⊩_LGP`, `C^⊩_lgp` themselves (only the ambient realified product, WP-P39b);
@@ -176,8 +181,9 @@ None of these is a proof of the corresponding paper statement:
 `kumModEt_kumMOD`, `kumMOD_loc`, `kumMOD_MOD` and hence `thm311_ii_c_MOD`; `kumSplit` independent of the
 vertex; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
 `oxMu_aut_fixes_torsion`; `etalePicture := Set.univ`; `thetaLink := Set.univ`; (WP-ARC) the fullness
-of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_univ` and the `V^arc`-part
-of the third conjunct of `Thm311i`; `Raw.arcIntegralF_map_run` and (WP-ARC2) `Raw.arcNvolF_map_run`
+of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_univ`, (WP-ARC3)
+`biCoricAll_eq_univ` and the `V^arc`-part of the third conjunct of `Thm311i`; (WP-ARC3)
+`phiNFArc_eq_univ`, `HT.phiNFArcJ_eq_univ` (formal), so the lying-over of `ψ^NF` at `V^arc` is vacuous; `Raw.arcIntegralF_map_run` and (WP-ARC2) `Raw.arcNvolF_map_run`
 (constant functors).
 
 ---
@@ -235,8 +241,9 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 1. `Ψ^⊥_LGP` and (ii)(b): Gaussian monoids on the Hodge theaters (WP-H2), evaluation sections at the
    genuine `Π_v` (WP-B2a), theta values from `thetaClassV` (WP-B0c; remove `ThetaYddCompatV`).
-2. ~~`Ism` on the packets~~ (WP-RAW3, #93); at `V^arc`: the `ℤ/2`-action on the packets, archimedean log-volumes and Gaussian monoids, vertical arrows,
-   `F^⊚|_v ≅ C_v`, WP-ii and WP-iii (also caveat H5).
+2. ~~`Ism` on the packets~~ (WP-RAW3, #93); at `V^arc`: the `ℤ/2`-action on the packets, Gaussian
+   monoids, the orbispace `C_v` and `β ∈ Aut_ε(D^⊚)` in `φ^NF_v`, multi-label packet volumes against
+   `O` (factor `2`), WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
 4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(c), (d) (and (iii)(b) beyond `Kummer.envConj_image`, see `thm311_iii_partial`).
@@ -333,6 +340,8 @@ of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th 
 Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
 (need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
 
+---
+
 ## WP-IIID (PR #104, 2026-12-26): the κ-coric part of Theorem 3.11 (iii)(d) at `V^non`
 
 One new named published debt, `AbsTopIIIThm19Rat` (§3.1), then the fifth conjunct of `Phase1Hyp`
@@ -355,6 +364,47 @@ What it does not state:
 - There are no labels `j`, no `V^arc`, no Kummer classes in `lim→_H H¹(H, μ_Ẑ)`, and no evaluation maps of (ii)(c).
 - The compatibility with the horizontal arrows holds **by construction**: nothing depends on an
   `F^{⊢×μ}`-prime-strip.
+
+---
+
+## WP-ARC3 (PR #105, 2026-12-26): vertical arrows, `D-NF` arrow and factor `π` at `V^arc`
+
+No new debt. `thm311` keeps its hypothesis `Phase1Hyp D`; the third conjunct of `Thm311i` changes from
+WP-ARC's `biCoric ×ˢ biCoricArc` (horizontal arrows only at `V^arc`) to `biCoricAll` (vertical and horizontal
+arrows at `V^non` and `V^arc`), §1.1 item 3. New results, with their inputs:
+
+- `Lattice/BiCoricArcVert.lean` (IUT III Thm 1.5 (iii), Thm 3.11 (i) last clause, at `V^arc`).
+  `vertArcD L w := (HTLogLink.toD L).1.2 w` (a projection, **by definition**): the automorphism of
+  `D_w = E_{Λ_w}` the log-link `L` lies over. `vertArcVdash L w := tmIsoOfConj (ellConj (vertArcD L w) ptE)`:
+  IUT I Ex 3.4 (ii) on isomorphisms (`A_{D_w}` read through the identity of `E_{Λ_w}`, as WP-H2c's
+  `FArcData.Iso.vdashTM`). **Depends on `L` only through `vertArcD L`**; independent of the point
+  (`vertArcVdash_apply`). Proved, no hypothesis: `vertArcVdash_id_or_conj`, `vertArcVdash_ne_tmSq`,
+  `vertArc_strictly_smaller` (`tmSq : z ↦ z·|z|`, an automorphism of `(O^▷_ℂ, (0,1])` in `TM⊢`, is induced by
+  a horizontal arrow — **by construction** of `horizArc` — and by no vertical arrow; the `D⊢`-level
+  archimedean analogue of "strictly smaller" in Thm 1.5 (iii), which the paper states for `F⊢×μ`-strips).
+  Under `Phase1StripHyp`: `vertArcVdash_image` (with `vertVdash`: the pairs are the mono-analyticisations of
+  all `D`-isomorphisms, from `vertCoric`), `exists_pathAll`, `biCoricAll_eq_univ`, `restrictAll_etalePicture`,
+  `biCoricAll_eq_prod`. Not done: the identification of this reading with WP-H2c's object-level
+  `DArcComp.toVdash` (chosen point and chart); the `F⊢×μ`-level for the vertical arrows.
+- `Theater/NFBridgeArc.lean` (IUT I Ex 4.3 (iii), Def 4.1 (v), Def 5.5 (i)(d) at `V^arc`). `ArcNFMor`
+  (morphisms into the localisation `arcLocSpace hU hW ι` of WP-ARC2), `phiNFArcDot := (arcLocSpaceIso hU hW
+  ι).symm` (the Weierstrass map; **uses** `LatticeUniformization`, `WeierstrassAnalyticIso`, `E_F ⊗ F̄`, `ι`),
+  `phiNFArc := {φ_• ∘ α | α ∈ Aut(D_v)}`, `HT.phiNFArcJ` (composites with all `‡D_{j,v} ≅ D_v`). Proved:
+  `HT.psiNFArc_liesOver` (`F ↦ D` maps `ψ^NF_{j,v}` onto `φ^NF_{j,v}`), `HT.psiNFArc_liesOver_unique` (from the
+  proved Cor 5.3 (ii) at `V^arc`), `HT.psiNFArc_eq_liesOver`. **Formal:** `phiNFArc_eq_univ`,
+  `HT.phiNFArcJ_eq_univ`, so the lying-over condition is vacuous at `V^arc`. **Deviations / not done:** the
+  target is the `X_v`-level space, not the orbispace `C(D^⊚, w)` of `C_v` (degree-2 map not formalised); `β ∈
+  Aut_ε(D^⊚)` (the other archimedean valuations) is omitted; `HT` still records `φ^NF_j` at `V^non` only.
+- `ModFrob/ArcPacketHaar.lean` (IUT III Rem 3.9.1 (ii), Prop 3.9 (i) vs (iii) at `∞`, one label). Generic:
+  `toReal_div_image_eq` (ratios of Haar measures are preserved by additive homeomorphisms; uniqueness of Haar
+  measure). `packetCoord e : L ≃+ ArcSummand 0`, `x ↦ π⁻¹ · (re, im)(e x)` (the coordinate `z/π` of WP-A2/WP-ARC,
+  so `I_v = π · O_{K_v}` is the unit ball); depends only on `e : K_v ≃+ ℂ` (Mathlib's `extensionEmbedding`).
+  Proved, no hypothesis: `arcComponentVol_packetCoord` (`= logVol_L(S)/2 − log π`), `isComplex_sectInf`
+  (`√−1 ∈ F`), `dArc_eq_two`, `arcComponentVol_Karc`, `arcPacketVol_Karc` (`μ^log_pkt(T) = (1/[F_mod:ℚ]) Σ_v
+  (weight_v/[K_v:ℝ]) logVol_v(S_v) − log π`, the scalars of `deg_eq_logVol_all`), `exists_arcRegion`,
+  `arcPacketVol_unitBalls` (`⊕_v O_{K_v}` has packet log-volume `−log π`, while `μ^log(I) = 0`). Not done:
+  two or more labels (factor `2` of Rem 3.9.1 (ii)(a)); the radial log-volume **(verify)**. Not used by
+  `thm311`.
 
 ## WP-SGA (PR #107, 2026-12-27): `AbsTopIIIThm19Rat` proved, removed from `Phase1Hyp`
 

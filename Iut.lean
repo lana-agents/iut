@@ -522,6 +522,7 @@ import Iut.Multiradial.Kummer.ThetaLink3
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
+import Iut.Multiradial.Lattice.BiCoricArcVert
 import Iut.Multiradial.Lattice.Lattice
 import Iut.Multiradial.Lattice.LogLine
 import Iut.Multiradial.Lattice.LogLinkHT
@@ -550,6 +551,7 @@ import Iut.Multiradial.LogShell.PadicLinear
 import Iut.Multiradial.LogShell.TensorFrame
 import Iut.Multiradial.LogShell.TensorPacket
 import Iut.Multiradial.Main
+import Iut.Multiradial.ModFrob.ArcPacketHaar
 import Iut.Multiradial.ModFrob.Basic
 import Iut.Multiradial.ModFrob.Data
 import Iut.Multiradial.ModFrob.Haar
@@ -671,6 +673,7 @@ import Iut.Multiradial.Theater.LocalPmLabel
 import Iut.Multiradial.Theater.LocalToGlobal
 import Iut.Multiradial.Theater.MapRigid
 import Iut.Multiradial.Theater.NFBridge
+import Iut.Multiradial.Theater.NFBridgeArc
 import Iut.Multiradial.Theater.NFBridgeLift
 import Iut.Multiradial.Theater.NFBridgePsi
 import Iut.Multiradial.Theater.NFBridgePsiArc
