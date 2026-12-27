@@ -24,8 +24,9 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
   since WP-F2, [EtTh] Prop 1.4 (i) at the cusps in étale form (`thetaSys_cuspTame`, MR14's
   `CuspTameAt`). The chosen system is known to satisfy only these conclusions (not every property
   of MR14's construction).
-  This is a *choice*: MR14 does not single out a system; the class mod `N` does not depend on
-  it by [EtTh] Thm 1.6-type rigidity, which is not proved here.
+  This is a *choice*: MR14 does not single out a system; whether the class mod `N` is
+  independent of the choice ([EtTh] Thm 1.6-type rigidity) is not proved here; the point and
+  cusp clauses exclude the trivial choice (`Kummer/ThetaGeomNontriv.lean`).
 * `ThetaYddCompat h2 h12 hs hO hgp hC hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
   (`ι = iota`: `Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` of `ThetaClassTransport.lean`, `Π^tp_Ÿ = piYddotX`
   of the chosen system and MR14's Tate data `tateDataX`). A statement about constructed objects
