@@ -43,9 +43,11 @@ needs the comparison of `X_v`, `X̲_v` (in the coordinates of `Genuine.galoisDat
 curve `E_{q_v} ∖ {O}` of MR14 (`ThetaTemperedClass.lean`). That comparison is **WP-B0b** (see
 `Plans/MR30Phase1.md`). Here the class is the **explicit argument** `x : H¹(Π^tp_Ÿ̲, μ_N)` of
 `envDTemp`, `envD`; everything else is determined by `D`. The rigidity properties of the
-environment ([EtTh] Cor. 2.18, 2.19) and the named debt `EtThCor219` are in
+environment ([EtTh] Cor. 2.18, 2.19) and the named debt `EtThCor219Cyc` (Cor. 2.19(i)) are in
 `MonoTheta/GenuineRigidity.lean`; like `TempThetaAutLift` (PR #40) the debt is stated for a class
-`x` and intended (expected true) **only** for `x` the theta class mod `N`.
+`x` and intended (expected true) **only** for `x` the theta class mod `N`. The class-level form of
+Cor. 2.19(iii) is derived at the theta class from `EtThThm16` ([EtTh] Thm. 1.6) and [EtTh]
+Prop. 2.4 in `MonoTheta/ThetaClassVAutLift.lean` (WP-B0d).
 
 **Model caveat (WP-B0b).** `Π_v` is the tempered group of the record model `X̲_v` of type
 `(1, ℤ/ℓℤ)` (`IsThetaRootModel`, a weakened definition, debts.txt), not of the curve `X̿_v` of
@@ -71,9 +73,9 @@ inserts the `ℓ`-th root instead (`MonoTheta/GenuineRigidity.lean`).
   `envDIso : envD ≅ envDTemp`.
 * `isCharacteristicT_transportSub`: characteristic subgroups along an isomorphism.
 
-The named debt `EtThCor219` ([EtTh] Cor. 2.19(i), (iii)), its consequences (Cor. 2.18(i), (iv),
-functoriality of `envD`) and the inputs `thetaLV`, `thetaKV` of the cyclotomic rigidity algorithm
-are in `MonoTheta/GenuineRigidity.lean` (WP-B0b).
+The named debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)), the consequences of the class-level
+`ThetaAutLift` (Cor. 2.18(i), (iv), functoriality of `envD`) and the inputs `thetaLV`, `thetaKV`
+of the cyclotomic rigidity algorithm are in `MonoTheta/GenuineRigidity.lean` (WP-B0b, WP-B0d).
 -/
 
 open scoped commutatorElement
