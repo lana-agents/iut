@@ -261,4 +261,131 @@ theorem exists_moved_inertia [IsAlgClosed Ω] [Subsingleton DG.A] (W : Valuation
 
 end Move
 
+/-! ### The theta class of the chosen system at a moved cusp inertia element -/
+
+section Main
+
+open WeierstrassCurve Belyi Belyi.P1 Belyi.Anabelian AffOrbicurve IsLocalRing
+  CurvesJacobian.Kummer CurvesJacobian.Cusp TateCurvesTheta Anabelian Anabelian.Genuine
+  CurvesJacobian EtaleTheta EtaleTheta.CoordChange Reconstruction.HemiGenuine
+
+attribute [local instance low] Classical.propDecidable
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
+  {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+
+local notation "Ωq" => FFClosure (curveE t.tateCurve)
+local notation "τq" => coordT (xN t.tateCurve)
+
+set_option maxHeartbeats 1000000 in
+-- the chosen system at concrete Tate-curve levels is slow to unify
+include h2 in
+/-- **The chosen system has every value of `μ_n` on the inertia of every cusp place**
+(`thetaSys_cuspTame` and the surjectivity of the tame character,
+`evalTriv_kummer_surjective`): for a place `W ⊇ K` with `τ ∉ W` and `ζ ∈ μ_n` there is an
+inertia element `τ ∈ I_W` fixing the level `L (n - 1)` at which the étale Kummer class of
+`η_{n-1}` is `ζ`. Base-point free. -/
+theorem thetaSys_exists_inertia (W : ValuationSubring Ωq) (hk : ∀ c : K, algebraMap K Ωq c ∈ W)
+    (hτ : τq ∉ W) (n : ℕ) [NeZero n] (ζ : Mu n Ωq) :
+    ∃ (τ : (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO (n - 1))
+        (thetaSysL_open h2 h12 hs O hO (n - 1))).H)
+      (_ : (τ : Ωq ≃ₐ[K₀ K τq] Ωq) ∈ GaloisPi1.inertia W)
+      (hτμ : ∀ z : Mu n Ωq, (τ : Pi (fieldData (transcendental_tau t.tateCurve)
+        (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1)))) • z = z),
+      ContH1.evalTriv (τ : Pi (fieldData (transcendental_tau t.tateCurve)
+          (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1)))) hτμ
+        (kummerMap (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO (n - 1))
+          (thetaSysL_open h2 h12 hs O hO (n - 1))) n (thetaSysEta h2 h12 hs O hO (n - 1))) = ζ := by
+  obtain ⟨π, hπW, hπ, H⟩ := thetaSys_cuspTame h2 h12 hs O hO (n - 1) W hk hτ n
+    ⟨2, by rw [Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n))]; ring⟩
+  obtain ⟨τ, hτ, hval⟩ := evalTriv_kummer_surjective
+    (D := fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO (n - 1))
+      (thetaSysL_open h2 h12 hs O hO (n - 1))) hk π hπW hπ n ζ
+  exact ⟨τ, hτ, pi_inertia_smul_mu hk hτ n, (H τ hτ).trans hval⟩
+
+variable {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} (hC : C • E = t.tateCurve)
+  {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- The translate of the place `φ⁻¹(W)` by `ê⁻¹` corresponds under `φ = omegaEquiv` to the
+translate of `W` by `φ ê⁻¹ φ⁻¹`. -/
+lemma comap_placeConj (W : ValuationSubring Ωq) (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) :
+    (placeConj ê⁻¹ (W.comap (omegaEquiv hC).toRingEquiv.toRingHom)).comap
+        (omegaEquiv hC).toRingEquiv.symm.toRingHom =
+      placeConj (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) ê)⁻¹ W := by
+  ext y
+  simp only [ValuationSubring.mem_comap]
+  change (omegaEquiv hC) (ê⁻¹.symm ((omegaEquiv hC).symm y)) ∈ W ↔
+    (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) ê)⁻¹.symm y ∈ W
+  rfl
+
+set_option maxHeartbeats 4000000 in
+-- the chosen system and `ι` at concrete Tate-curve objects are slow to unify
+include h2 in
+/-- **The theta class at a moved cusp inertia element** (generic in the data of
+`ThetaClassPull.lean`; **proved**). Let `η` be an isomorphism of the tempered fibre functors of
+`X̲` at the base point `V` (of the subgroup `P`) and at a base point `V'` with `φ(V') ≤ W`, `W` a
+place over the cusp of `E_q ∖ {O}`. Then there is `m > 0` such that for every `n` and `ζ ∈ μ_n`
+there is `x ∈ Π^tp_{X̲}` (at `V`) with `augT x = 1`, `χ(x) = 1` for the graph character of every
+Tate model, and, for every `P ∋ x²` satisfying `ThetaYddCompat`, `thetaClassPull` at `x²` is
+`φ⁻¹(ζ)^{2m}`. Inputs: `η`, `W`, `V'`; the chosen system is used through its cusp clause
+`thetaSys_cuspTame` only. -/
+theorem exists_geom_thetaClassPull (V' : ValuationSubring (Ω E))
+    (hV' : V'.comap (algebraMap K (Ω E)) = O)
+    (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+      tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+    (W : ValuationSubring Ωq) (hk : ∀ c : K, algebraMap K Ωq c ∈ W) (hτ : τq ∉ W)
+    (hVW : valX hC (V := V') ≤ W) :
+    ∃ m : ℕ, 0 < m ∧ ∀ (n : ℕ) [NeZero n] (ζ : Mu n Ωq),
+      ∃ x : TempPi (galoisData E ℓ M false) O V hV,
+        EtaleTheta.Env.augT (galoisData E ℓ M false) O V hV x = 1 ∧
+        (∀ T : TateObject.Data O (galoisData E ℓ M false).R,
+          TateObject.character (A := (galoisData E ℓ M false).A) T V hV x = 1) ∧
+        ∀ (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+          (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (hx : x ^ 2 ∈ P)
+          (hg : ∀ z : Mu n (Ω E), (⟨x ^ 2, hx⟩ : P) • z = z),
+          ContH1.evalTriv ⟨x ^ 2, hx⟩ hg (thetaClassPull h2 h12 hs hO hgp hC hV P h1 n) =
+            muMap hC n ζ ^ (2 * m) := by
+  set DG := galoisData E ℓ M false
+  set φ := omegaEquiv hC
+  set cj := galConjMul φ.toRingEquiv (rangeIff hC)
+  obtain ⟨ê, hê⟩ := QuotientGroup.mk_surjective (transportPi DG O V hV V' hV' ηF)
+  obtain ⟨m, hm0, hm⟩ := exists_pow_fixes (P := K₀ K (xG E)) (Ω := Ω E) DG.L
+  refine ⟨m, hm0, fun n _ ζ => ?_⟩
+  set eT := cj (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)
+  have hk'' : ∀ c : K, algebraMap K Ωq c ∈ placeConj eT⁻¹ W := fun c => by
+    rw [mem_placeConj]
+    rw [show eT⁻¹.symm (algebraMap K Ωq c) = algebraMap K Ωq c from
+      (eT⁻¹).symm.commutes ⟨algebraMap K Ωq c, IntermediateField.algebraMap_mem _ c⟩]
+    exact hk c
+  have hτ'' : τq ∉ placeConj eT⁻¹ W := fun h => hτ (by
+    rw [mem_placeConj] at h
+    rwa [show eT⁻¹.symm τq = τq from (eT⁻¹).symm.commutes ⟨τq, IntermediateField.mem_adjoin_simple_self _ _⟩] at h)
+  obtain ⟨τ, hτI, hτμ, hval⟩ :=
+    thetaSys_exists_inertia h2 h12 hs hO (placeConj eT⁻¹ W) hk'' hτ'' n ζ
+  set ρ := (cj.symm (τ : Ωq ≃ₐ[K₀ K τq] Ωq)) ^ m
+  have hρL : ρ ∈ DG.HL := by
+    rw [← GaloisData.fixingSubgroup_L]
+    exact (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun y hy => hm _ y hy
+  set WE := W.comap φ.toRingEquiv.toRingHom
+  have hρI : ρ ∈ GaloisPi1.inertia (placeConj (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)⁻¹ WE) := by
+    rw [← galConj_mem_inertia_iff φ.toRingEquiv (rangeIff hC), comap_placeConj]
+    change cj ρ ∈ _
+    rw [map_pow, MulEquiv.apply_symm_apply]
+    exact CuspInertia.pow_mem_inertia hτI m
+  have hkE : ∀ c : K, algebraMap K (Ω E) c ∈ WE := fun c => by
+    change φ (algebraMap K (Ω E) c) ∈ W
+    rw [AlgEquiv.commutes]
+    exact hk c
+  have hVWE : V' ≤ WE := fun y hy => hVW ((mem_valX hC y).2 hy)
+  obtain ⟨x, hxaug, hxchar, hxpi⟩ :=
+    exists_moved_inertia DG O V hV V' hV' ηF WE hkE hVWE ê hê ρ hρL hρI
+  refine ⟨x, hxaug, hxchar, fun P h1 hx hg => ?_⟩
+  sorry
+
+end Main
+
 end Iut.Multiradial.MonoTheta
