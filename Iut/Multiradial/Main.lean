@@ -95,7 +95,8 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
   `fmuInduced_subset_kumConj`), and the `F_mod`-insulation used in (d) (`fmod_unit_insulated`).
   The κ-coric part of (d) at `V^non` (WP-IIID, `Kappa/Thm311iiid.lean`: poly-isomorphisms of
   the genuine pair `π₁^{rat} ↷ M^{∞κ}` induced by isomorphisms of `D^⊚`s, read through
-  identifications, under the new debt `AbsTopIIIThm19Rat`; unlabelled, no Kummer classes).
+  identifications, for the surjection `π₁^{rat} ↠ π₁(C_{F_mod})` constructed and proved in
+  `Kappa/RatSurjMod.lean` (WP-SGA); unlabelled, no Kummer classes).
   (b), (c) and the rest of (d) are not stated in `thm311`:
   they need Theorem 2.2 for the genuine theta monoids.
 * **Not stated yet:** Theorem 3.11 (ii) in full (it needs the log-theta-lattice and its Kummer

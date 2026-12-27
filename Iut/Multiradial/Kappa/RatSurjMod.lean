@@ -52,8 +52,8 @@ theorem prRat_surjective : Function.Surjective (prRat D) :=
 omit D in
 private lemma comp_symm_apply {X Y B Z : Type*} [Group X] [Group Y] [Group B] [Group Z]
     [TopologicalSpace X] [TopologicalSpace Y] (g : B →* Z) (f : Y →* B) (e : X ≃ₜ* Y) (y : Y) :
-    (g.comp (f.comp e.toMonoidHom)) (e.symm y) = g (f y) := by
-  simp
+    (g.comp (f.comp e.toMonoidHom)) (e.symm y) = g (f y) :=
+  congrArg (fun z => g (f z)) (e.apply_symm_apply y)
 
 lemma prRat_apply (σ : GalMod D) :
     prRat D σ = (genuinePi1HemiEquiv (curveMod D.E)).symm
@@ -64,7 +64,9 @@ lemma piCmodPr_symm (x : GaloisPi1.pi1 (hemiData (curveMod D.E)).H (hemiData (cu
     (hemiData (curveMod D.E)).isClosed_H) :
     HodgeTheater.piCmodPr D ((genuinePi1HemiEquiv (curveMod D.E)).symm x) =
       HodgeTheater.galConstEquiv D (piConstC (hemiData (curveMod D.E)) x) := by
-  exact comp_symm_apply _ _ _ x
+  unfold HodgeTheater.piCmodPr
+  exact comp_symm_apply (HodgeTheater.galConstEquiv D).toMonoidHom
+    (piConstC (hemiData (curveMod D.E))) (genuinePi1HemiEquiv (curveMod D.E)) x
 
 lemma galConstEquiv_apply (g : HodgeTheater.constFmod D ≃ₐ[Fmod D] HodgeTheater.constFmod D)
     (c : D.Fbar) :
