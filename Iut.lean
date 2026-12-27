@@ -216,6 +216,7 @@ import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
 import Iut.EtaleTheta.Heisenberg
+import Iut.EtaleTheta.IotaGalois
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
 import Iut.EtaleTheta.MonoTheta
@@ -228,6 +229,7 @@ import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
+import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
 import Iut.EtaleTheta.TemperedActsBy
@@ -248,6 +250,7 @@ import Iut.EtaleTheta.Theta
 import Iut.EtaleTheta.ThetaClassFrob
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassPullAutLift
+import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
 import Iut.EtaleTheta.ThetaClassTransport
@@ -567,6 +570,7 @@ import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
+import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
@@ -954,6 +958,7 @@ import Iut.Tripod.TpdTorsionRep
 import Iut.Tripod.TwoAdic
 import Iut.Tripod.Unramified
 import Iut.Tripod.WildRamIdx
+import Iut.Util.SkipPremiseIndex
 import Iut.Wall.BPS
 import Iut.Wall.Checks
 import Iut.Wall.Constraints
