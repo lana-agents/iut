@@ -51,10 +51,11 @@ exists: the proof evaluates the class at `x²`, and `x² ∈ Π_Ÿ̲ = Ker(χ_v,
 
 ## What this does not show
 
-* `ThetaGeomNontriv` is a statement about the formalised class. It is the form of [EtTh]
-  Prop. 1.4 (i) ("`Θ̈` has simple zeroes at the cusps", `references/`, The Étale Theta
-  Function, Prop. 1.4) needed by WP-iii3. This file does not prove Prop. 1.4 itself: that is
-  MR14's `CuspTameAt`.
+* `ThetaGeomNontriv` is a statement about the formalised class. It is the consequence of [EtTh]
+  Prop. 1.4 (i) needed by WP-iii3 (`references/etth.txt` l.1083–1084: "The zeroes of `Θ̈` on `Ÿ`
+  are precisely the cusps of `Ÿ`; each zero has multiplicity 1."). This file does not prove
+  Prop. 1.4 (i) itself: its étale form at the levels is MR14's `CuspTameAt`, used here through
+  the cusp clause of the chosen system.
 * The value is computed at one element per level `N`. The class is not computed on all of
   `Π_Ÿ̲`.
 -/
