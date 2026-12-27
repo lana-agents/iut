@@ -254,6 +254,7 @@ import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
 import Iut.EtaleTheta.ThetaClassTransport
+import Iut.EtaleTheta.ThetaClassValue
 import Iut.EtaleTheta.ThetaCohomology
 import Iut.EtaleTheta.ThetaCuspInertia
 import Iut.EtaleTheta.ThetaCuspIsogeny
@@ -521,9 +522,11 @@ import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
+import Iut.Multiradial.Kummer.ThetaGeomNontriv
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.Kummer.ThetaLink3
+import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
@@ -577,6 +580,7 @@ import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaMonoid
