@@ -5,7 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.ThetaClassValue
 import Iut.EtaleTheta.ThetaClassPull
-import Iut.EtaleTheta.Env.CuspBasePoint
+import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.Multiradial.PrimeStrip.BasePoint
 import TemperedFundamentalGroups.Andre.TateCuspInertia
 
@@ -205,6 +205,59 @@ theorem character_conjEquiv_symm [Subsingleton DG.A] (T : TateObject.Data O DG.R
     ((PrimeStrip.FibreIso.conjEquiv η).symm x')
   rw [ContinuousMulEquiv.apply_symm_apply] at h
   exact h.symm
+
+set_option synthInstance.maxHeartbeats 200000 in
+-- `DivisionMonoid (Pi DG)` is slow to find
+/-- **An inertia element at a base point `V' ≤ W`, moved to `V` along `η`** (generic). Let
+`ê ∈ H` be a lift of `transportPi η` and `ρ ∈ H_L` an inertia element of the translated place
+`ê⁻¹W` (`W ⊇ k`, `V' ≤ W`). Then there is `x ∈ Π^tp_V` with
+
+* `augT x = 1` (`x` is geometric),
+* `χ(x) = 1` for the graph character `χ` of every Tate model,
+* `tempToPi x = ρ` in `Π_U`.
+
+Namely `x = (conjEquiv η)⁻¹ (inertiaToTempered (ê ρ ê⁻¹))`, `ê ρ ê⁻¹ ∈ I_W`. -/
+theorem exists_moved_inertia [IsAlgClosed Ω] [Subsingleton DG.A] (W : ValuationSubring Ω)
+    (hk : ∀ c : k, algebraMap k Ω c ∈ W) (hVW : V' ≤ W) (ê : DG.H)
+    (hê : (ê : Pi DG) = transportPi DG O V hV V' hV' η) (ρ : Ω ≃ₐ[K₀ k t] Ω) (hρL : ρ ∈ DG.HL)
+    (hρI : ρ ∈ GaloisPi1.inertia (placeConj ((ê : Ω ≃ₐ[K₀ k t] Ω)⁻¹) W)) :
+    ∃ x : TempPi DG O V hV, EtaleTheta.Env.augT DG O V hV x = 1 ∧
+      (∀ T : TateObject.Data O DG.R, TateObject.character (A := DG.A) T V hV x = 1) ∧
+      tempToPi DG O V hV x = ((⟨ρ, DG.le hρL⟩ : DG.H) : Pi DG) := by
+  set e : Ω ≃ₐ[K₀ k t] Ω := (ê : Ω ≃ₐ[K₀ k t] Ω)
+  have hσL : e * ρ * e⁻¹ ∈ DG.HL := DG.conj_mem e ê.2 ρ hρL
+  have hσI : e * ρ * e⁻¹ ∈ GaloisPi1.inertia W := by
+    have h := conj_mem_inertia_placeConj hρI e
+    rwa [placeConj_inv] at h
+  set σR : Ω ≃ₐ[DG.R] Ω := ofHL (e * ρ * e⁻¹) hσL
+  have hσR : σR ∈ inertiaGroup DG.R W := mem_inertiaGroup_iff.2 hσI
+  set x' := inertiaToTempered O DG.A hV' hVW ⟨σR, hσR⟩
+  have hx'char : ∀ T : TateObject.Data O DG.R,
+      TateObject.character (A := DG.A) T V' hV' x' = 1 := fun T =>
+    inertiaTempered_le_ker_character hV' T hVW (inertiaToTempered_mem hV' hVW _)
+  have hpi : tempToPi DG O V hV ((PrimeStrip.FibreIso.conjEquiv η).symm x') =
+      ((⟨ρ, DG.le hρL⟩ : DG.H) : Pi DG) := by
+    rw [tempToPi_conjEquiv_symm, tempToPi_inertiaToTempered, ← hê, ← QuotientGroup.mk_inv,
+      ← QuotientGroup.mk_mul, ← QuotientGroup.mk_mul]
+    congr 1
+    apply Subtype.ext
+    change e⁻¹ * (e * ρ * e⁻¹) * e = ρ
+    group
+  refine ⟨(PrimeStrip.FibreIso.conjEquiv η).symm x', ?_, fun T => ?_, hpi⟩
+  · change piToGk DG (tempToPi DG O V hV _) = 1
+    rw [hpi, piToGk_mk]
+    have hk' : ∀ c : k, algebraMap k Ω c ∈ placeConj e⁻¹ W := fun c => by
+      rw [mem_placeConj]
+      have hc : (e⁻¹).symm (algebraMap k Ω c) = algebraMap k Ω c :=
+        (e⁻¹).symm.commutes ⟨algebraMap k Ω c, IntermediateField.algebraMap_mem _ c⟩
+      rw [hc]
+      exact hk c
+    ext y
+    have h1 := algebraMap_hToGk_apply (D := DG) ⟨ρ, DG.le hρL⟩ y
+    rw [inertia_fix_algebraic hk' hρI (mem_algebraicClosure_iff.mp y.2)] at h1
+    exact h1
+  · rw [character_conjEquiv_symm]
+    exact hx'char T
 
 end Move
 
