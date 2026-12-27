@@ -183,7 +183,7 @@ theorem exists_thetaSys_trivial :
       L 0 ≤ mulByNField t.tateCurve 2) ∧
       ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O) (n : ℕ) [NeZero n],
         thetaClassTemp η (hC1 V hV) n = 1 := by
-  obtain ⟨L, hL, hX, het, η, hC1, htr, -, -, hL02⟩ := exists_thetaSys h2 h12 hs O hO
+  obtain ⟨L, hL, hX, het, η, hC1, htr, -, -, hL02, -, -⟩ := exists_thetaSys h2 h12 hs O hO
   refine ⟨L, hL, hX, het, 1, hC1, ⟨thetaTransitions_one htr,
     fun V hV => thetaClassCompatible (V := V) (hV := hV) (thetaTransitions_one htr),
     fun V hV j n _ _ γ hγ => by rw [classAt_one, map_one], hL02⟩,
