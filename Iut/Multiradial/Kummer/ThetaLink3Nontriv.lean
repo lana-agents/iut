@@ -16,9 +16,14 @@ a geometric `g ∈ Π_Ÿ̲` (`augV g = 1`) with `θ_N(g)^k ≠ 1`, where `θ_N =
 transporting MR14's cusp computation `exists_thetaClassTemp_cusps` ([EtTh] Prop. 1.4 (i),
 `EtaleTheta/ThetaKerTheta.lean`) along the pull-back `ι`, under `ThetaYddCompatV` only.
 
-**This is not possible with the current definitions.** This file records why: obstruction (O1)
-is proved in Lean, obstruction (O2) is explained below. The unconditional versions of the three
-theorems are therefore **not** stated; the conditional ones in `ThetaLink3.lean` are unchanged.
+**Status after WP-F2.** WP-TGN found that this was not possible with the definitions of that
+time; this file records why. Both obstructions are now removed, and `ThetaGeomNontriv` is proved in
+`Kummer/ThetaGeomNontriv.lean` (`thetaGeomNontriv`, from `ThetaYddCompatV` and the debts
+`PivCountable`, `PivGalSurj`). (O1) was removed by adding MR14's cusp clause `CuspTameAt` to
+`exists_thetaSys` (fix F1, `CoordChange.thetaSys_cuspTame`). (O2) was removed by a change of base
+point along an isomorphism of tempered fibre functors (fix F2, route (a),
+`MonoTheta/ThetaClassBasePoint.lean`). The theorems below are about the specification **without**
+the point and cusp clauses. They are kept because they show which clauses determine the class.
 
 ## (O1) The specification of the chosen theta system does not force a nontrivial class
 
@@ -30,26 +35,23 @@ theorems are therefore **not** stated; the conditional ones in `ThetaLink3.lean`
 clause that mentions `η` still holds when `η` is replaced by `1`, because the Kummer maps are
 homomorphisms. So the specification is also met by a system whose theta classes are all trivial:
 
-* `exists_thetaSys_trivial` (**proved**): there is a system satisfying the full specification of
-  `exists_thetaSys` (same levels, same C1) with `thetaClassTemp η (hC1 V hV) n = 1` for every base
-  point `V` and every `n`. Generic inputs: `thetaTransitions_one`, `classAt_one`,
-  `thetaClassTemp_one`.
+* `exists_thetaSys_trivial` (**proved**): there is a system satisfying the clauses of
+  `exists_thetaSys` other than the point clause (WP-B2c) and the cusp clause (WP-F2), with the same
+  levels and the same C1, such that `thetaClassTemp η (hC1 V hV) n = 1` for every base point `V`
+  and every `n`. Generic inputs: `thetaTransitions_one`, `classAt_one`, `thetaClassTemp_one`.
 * `thetaClassV_eq_one_of_thetaSysEta_eq_one` (**proved**): if the chosen units are trivial, then
   `thetaClassV hv N h = 1` for every `N`.
 * `not_thetaGeomNontriv_of_thetaSysEta_eq_one` (**proved**): in that case `ThetaGeomNontriv hv h`
   is **false**. The reason is that a trivial class has value `1` at geometric elements
   (`repCocycle_eq_evalTriv`).
 
-Nothing in the specification of `exists_thetaSys` excludes the trivial choice. So the
-definitions do not determine whether `ThetaGeomNontriv hv h` holds. Reading it off from them,
-which is what a transport along `ι` would do, is therefore impossible. (This last point is a
-remark about the definitions, not a Lean theorem: Lean cannot state which witness
-`Classical.choose` picks.)
+Without the point and cusp clauses, nothing in the specification excluded the trivial choice. The
+definitions did not then determine whether `ThetaGeomNontriv hv h` holds. (This is a remark about
+the definitions, not a Lean theorem: Lean cannot state which witness `Classical.choose` picks.)
 
-**Possible fix (F1), not done here because it changes an existing statement:** add MR14's cusp
-clause (the `ClassAtCusp` conjunct of `exists_thetaClassTemp_cusps`) to the specification of
-`exists_thetaSys`. It has the same proof, from `exists_etaleThetaSystem`. Then the chosen system
-has `ClassAtCusp` at every cusp place `W` and every base point `V ≤ W`.
+**Fix (F1), done in WP-F2:** `exists_thetaSys` now contains MR14's cusp clause in étale form
+(`CuspTameAt` at every cusp place, every level `j` and `n ∣ N_j`; same proof, from
+`exists_etaleThetaSystem`). Trivial units do not satisfy it.
 
 ## (O2) The base point of the genuine `Π_v` is not known to lie under a cusp
 
@@ -72,20 +74,21 @@ points (no "paths"), and in particular none compatible with `classAt`. The étal
 of `Π^tp` in `Π̂`, then the étale Kummer class `κ_n(η_j)` at the level) is not available either:
 tfg has no density statement for `temperedToEtale`.
 
-**Possible fixes (F2), each a separate work package:** (a) base-point change for tfg's tempered
-groups (paths between fibre functors at different `V`), with naturality of `toLevel`/`classAt`;
-(b) choose the base point of the Galois presentation under a cusp place (this changes
-`Genuine.tempV`, hence `Π_v`, and needs tfg's `Orbifold.V` to be replaced); (c) density of the
-tempered group in the étale fundamental group, together with an étale computation of `κ_n(η_j)`
-on geometric elements.
+**Fix (F2), done in WP-F2 by route (a):** iut already has a change of base point for tfg's
+tempered fibre functors (`PrimeStrip/BasePoint.lean`, `exists_tempFibre_iso`; at `Π_v`:
+`MonoTheta.nonempty_fibreIso_V`, from the debts `PivCountable` and `PivGalSurj`). It conjugates the
+image in the étale group by an inner automorphism (`temperedToEtale_conjEquiv`). The value of the
+class at an element acting trivially on `μ_n` only depends on that image
+(`EtaleTheta.evalTriv_classAt_eq`, via the injectivity of `Π_{L j} → Π_X` for étale levels). So a
+cusp inertia element at a base point under a cusp place can be moved to `Vv D v`
+(`MonoTheta.exists_geom_thetaClassPull`).
 
 ## Status of `ThetaGeomNontriv`
 
-It stays an explicit hypothesis of the three theorems of `ThetaLink3.lean`. As before, it is
-**not a debt** (no consumer reaches `Main`). It has no published source in this form, and with
-the current definitions it is **possibly false**: it is false for the trivial choice allowed by
-(O1). It is expected true after (F1) together with one of (F2), by the transport sketched in the
-docstring of `ThetaGeomNontriv`.
+Proved in `Kummer/ThetaGeomNontriv.lean` (`thetaGeomNontriv`), from `ThetaYddCompatV hv` and the
+existing debts `PivCountable D v`, `PivGalSurj D v`. The unconditional (in `ThetaGeomNontriv`)
+versions of the three theorems of `ThetaLink3.lean` are `infTheta_notMem_infPsiUnits'`,
+`infPsiUnits_eq'`, `infPsiTors_eq'` there.
 -/
 
 noncomputable section
@@ -140,7 +143,7 @@ attribute [local instance low] Classical.propDecidable
 
 open Anabelian Anabelian.Genuine CurvesJacobian CurvesJacobian.Cusp
 
-/-! ### (O1) at the Tate curve: the specification of `exists_thetaSys` admits trivial classes -/
+/-! ### (O1) at the Tate curve: the early clauses of `exists_thetaSys` admit trivial classes -/
 
 section System
 
@@ -154,12 +157,13 @@ local notation "τq" => coordT (xN t.tateCurve)
 set_option maxHeartbeats 2000000 in
 -- destructuring `exists_thetaSys` (concrete Tate-curve levels) is slow to unify
 include h2 in
-/-- **(O1): the specification of `exists_thetaSys` is met by a system with trivial theta
-classes** (**proved**). The conclusion repeats the statement of `exists_thetaSys` word for word,
-and adds that `thetaClassTemp η (hC1 V hV) n = 1` for every base point `V` and every `n`. The
-system uses the levels and C1 of the one obtained from `exists_thetaSys`, with `η := 1`
-(`thetaTransitions_one`, `classAt_one`). So the specification from which `thetaSysEta` is chosen
-does not determine whether the chosen theta classes are nontrivial. -/
+/-- **(O1): the specification of `exists_thetaSys` without its point and cusp clauses is met by a
+system with trivial theta classes** (**proved**). The conclusion repeats the first four clauses
+of `exists_thetaSys` (as before WP-B2c and WP-F2) word for word, and adds that
+`thetaClassTemp η (hC1 V hV) n = 1` for every base point `V` and every `n`. The system uses the
+levels and C1 of the one obtained from `exists_thetaSys`, with `η := 1` (`thetaTransitions_one`,
+`classAt_one`). So these clauses alone do not determine whether the chosen theta classes are
+nontrivial; the cusp clause added in WP-F2 does (`Kummer/ThetaGeomNontriv.lean`). -/
 theorem exists_thetaSys_trivial :
     ∃ (L : ℕ → IntermediateField (K₀ K τq) Ωq)
       (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)))
@@ -316,9 +320,9 @@ theorem not_thetaGeomNontriv_of_thetaClassV_eq_one (h : ThetaYddCompatV hv)
 
 /-- **(O1) at the genuine `Π_v`: if the chosen units are trivial, `ThetaGeomNontriv` is false**
 (**proved**). The theta cocycle of the trivial class has value `1` at geometric elements, because
-geometric elements act trivially on `μ_N` (`thetaCocV_one_of_augV_eq_one`). Together with
-`exists_thetaSys_trivial` this shows that the definitions of `thetaClassV` do not determine
-`ThetaGeomNontriv hv h` (see the module docstring). -/
+geometric elements act trivially on `μ_N` (`thetaCocV_one_of_augV_eq_one`). Since WP-F2 the
+hypothesis `heta` is refutable under the debts `PivCountable`, `PivGalSurj` (by
+`thetaGeomNontriv`, `Kummer/ThetaGeomNontriv.lean`). -/
 theorem not_thetaGeomNontriv_of_thetaSysEta_eq_one (h : ThetaYddCompatV hv)
     (heta : CoordChange.thetaSysEta (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
       (canonicalValuationSubring (Kv D v)) mem_canonical_iff = 1) :

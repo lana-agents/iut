@@ -435,7 +435,8 @@ theorem exists_geom_thetaClassPull (V' : ValuationSubring (Ω E))
     exact hk c
   have hτ'' : τq ∉ placeConj eT⁻¹ W := fun h => hτ (by
     rw [mem_placeConj] at h
-    rwa [show eT⁻¹.symm τq = τq from (eT⁻¹).symm.commutes ⟨τq, IntermediateField.mem_adjoin_simple_self _ _⟩] at h)
+    rwa [show eT⁻¹.symm τq = τq from
+      (eT⁻¹).symm.commutes ⟨τq, IntermediateField.mem_adjoin_simple_self _ _⟩] at h)
   obtain ⟨τ, hτI, hτμ, hval⟩ :=
     thetaSys_exists_inertia h2 h12 hs hO (placeConj eT⁻¹ W) hk'' hτ'' n ζ
   set ρ := (cj.symm (τ : Ωq ≃ₐ[K₀ K τq] Ωq)) ^ m

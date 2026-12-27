@@ -65,8 +65,8 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
 * `infTheta_mem_infPsiUnits_iff` (**proved**, generic): `∞θ_env` is a unit of `∞Ψ_env` iff some
   positive power of it lies in `M^×_TM`. Under the explicit hypothesis `ThetaGeomNontriv` (for
   every `k > 0` the theta cocycle at some level `N` has a value of order not dividing `k` at a
-  geometric element; expected true from [EtTh] Prop. 1.4 (i), **not proved**, not a debt, and
-  possibly false with the current definitions, see `Kummer/ThetaLink3Nontriv.lean`):
+  geometric element; [EtTh] Prop. 1.4 (i) in the form needed here; not a debt; **proved** in
+  `Kummer/ThetaGeomNontriv.lean` from `h` and the debts `PivCountable`, `PivGalSurj`, WP-F2):
   `infTheta_notMem_infPsiUnits` (`θ` is **not** a unit), `infPsiUnits_eq` (**`∞Ψ^×_env =
   M^×_TM`**: the unit Kummer classes exhaust the units) and `infPsiTors_eq` (`∞Ψ^μ_env =
   (M^×_TM)^μ`); so `∞Ψ^{×μ}_env` is the paper's `M^×_TM/μ` (at `J = Π_v`). The proof: the unit
@@ -339,12 +339,11 @@ a geometric element `g ∈ Π_Ÿ̲` (`augV g = 1`) with `θ_N(g)^k ≠ 1`. Expec
 Prop. 1.4 (i), `Θ̈` has simple zeroes at the cusps, so the theta class restricted to a cuspidal
 inertia group (which lies in the geometric part) is the tame character, of exact order `N`; this
 is proved for MR14's class on `Π^tp_Ÿ` (`exists_thetaClassTemp_cusps`, `ThetaKerTheta.lean`), but
-**not transported** to `thetaClassV` (pull-back along `ι`) on the genuine `Π_v`. WP-TGN
-(`Kummer/ThetaLink3Nontriv.lean`) shows that with the current definitions it **cannot** be
-transported. First, the specification of the chosen theta system also admits trivial classes,
-and for that choice this `Prop` is false (`not_thetaGeomNontriv_of_thetaSysEta_eq_one`). Second,
-the base point of `Π_v` is not known to lie under a cusp. So it is **possibly false** as
-formalised. -/
+transported to `thetaClassV` (pull-back along `ι`) on the genuine `Π_v` in
+`Kummer/ThetaGeomNontriv.lean`: **`thetaGeomNontriv`** (WP-F2) proves this `Prop` from `h` and the
+named debts `PivCountable`, `PivGalSurj` (change of base point). WP-TGN
+(`Kummer/ThetaLink3Nontriv.lean`) had shown that this needs the cusp clause in the specification
+of the chosen theta system (added in WP-F2) and a change of base point. -/
 def ThetaGeomNontriv (h : ThetaYddCompatV hv) : Prop :=
   ∀ k : ℕ, 0 < k → ∃ (N : ℕ+) (g : piYddV hv), augV hv (g : (Piv D v).carrier) = 1 ∧
     thetaCocV hv (N : ℕ) (thetaClassV hv (N : ℕ) h) g ^ k ≠ 1
