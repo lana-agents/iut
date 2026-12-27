@@ -133,8 +133,9 @@ theorem xmuOfHom_eq_one_of_isOfFinOrder (φ : A →* Γ) (S : Subgroup A) (hS : 
   refine (QuotientGroup.eq_one_iff _).2 ⟨(hS ⟨a, a.2, rfl⟩).1, ?_⟩
   obtain ⟨n, hn, han⟩ := isOfFinOrder_iff_pow_eq_one.1 ha
   refine isOfFinOrder_iff_pow_eq_one.2 ⟨n, hn, ?_⟩
-  rw [← map_pow]
-  exact (congrArg (fun b : S => φ b) han).trans (map_one φ)
+  have e : φ (a : A) ^ n = 1 := by
+    rw [← map_pow, ← Subgroup.coe_pow, han, Subgroup.coe_one, map_one]
+  exact e
 
 end Xmu
 
@@ -170,8 +171,7 @@ theorem perpOf_inf_unitsOf (hθ : ∀ k : ℕ, 0 < k → θ ^ k ∉ U) :
     have := U.mul_mem (U.inv_mem htU) hxU
     rwa [inv_mul_cancel_left] at this
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · rw [pow_zero, mul_one]
-    exact ht
+  · simpa using ht
   · exact absurd hθU (hθ n hn)
 
 end Perp
