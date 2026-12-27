@@ -29,8 +29,9 @@ back to `Π^tp_Ÿ̲ ⊆ Π_v` along
 * **`envDTheta hv h N := envD hv N (thetaClassV hv h N)`** (by definition);
 * `hx13_thetaClassV` (proved), `etThCor219Cyc_thetaClassV` (reduction);
 * `thetaMonoidTheta`, `valueProfileTheta`, `gaussMonoidTheta`: WP-B1's theta monoid and
-  WP-B2b's value profile / Gaussian monoid of `envD` at this class (by definition; the evaluation
-  sections `s` of WP-B2a at the genuine `Π_v` are still inputs).
+  WP-B2b's value profile / Gaussian monoid of `envD` at this class (by definition; the sections
+  `s` are still inputs). The Gaussian values of the class at the evaluation points and the
+  sections `evalSecV` are in `MonoTheta/EvalSectionV.lean` (WP-B2c).
 
 ## What the class depends on (honesty requirement (1))
 

@@ -18,8 +18,10 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
   from `exists_thetaSys` (= the conclusions of MR14's `exists_thetaClassTemp_thetaKernel` plus
   `L 0 ≤ K(E_q[2])`, same proof): its levels `L j`, units `η j`, the proof `hC1` of C1 at every
   base point, [EtTh] Prop 1.3 in the form "`classAt η j n` vanishes on `Π^tp_Ÿ ∩ Kθ`"
-  (`thetaSys_kerTheta`) and `thetaSys_L0`. The chosen system is known to satisfy only these
-  conclusions (not every property of MR14's construction).
+  (`thetaSys_kerTheta`), `thetaSys_L0`, the transitions (`thetaSys_transitions`) and, since
+  WP-B2c, [EtTh] Prop 1.4 (iii) at Tate points (`thetaSys_points`, MR14's `ClassAtPoint`). The
+  chosen system is known to satisfy only these conclusions (not every property of MR14's
+  construction).
   This is a *choice*: MR14 does not single out a system; the class mod `N` does not depend on
   it by [EtTh] Thm 1.6-type rigidity, which is not proved here.
 * `ThetaYddCompat h2 h12 hs hO hgp hC hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
@@ -66,8 +68,11 @@ include h2 in
 /-- **The existential the theta system is chosen from**: the conclusions of MR14's
 `exists_thetaClassTemp_thetaKernel` (levels, units, C1, transitions, compatibility, [EtTh]
 Prop 1.3 on `Π^tp_Ÿ ∩ Kθ`) together with `L 0 ≤ K(E_q[2])` (the level `Ÿ'_2` lies in the field
-of the `[2]`-covering) for the **same** system. Same proof as `exists_thetaClassTemp_thetaKernel`
-(from `exists_etaleThetaSystem`), keeping its conjunct `L 0 ≤ mulByNField 2`. -/
+of the `[2]`-covering) and the point conjunct of MR14's `exists_thetaClassTemp_points` ([EtTh]
+Prop 1.4 (iii) at Tate points, `ClassAtPoint`; added in WP-B2c) for the **same** system. Same
+proofs as `exists_thetaClassTemp_thetaKernel` and `exists_thetaClassTemp_points` (from
+`exists_etaleThetaSystem`), keeping its conjuncts `L 0 ≤ mulByNField 2` and the values at
+points. -/
 theorem exists_thetaSys :
     ∃ (L : ℕ → IntermediateField (K₀ K τq) Ωq)
       (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)))
@@ -88,8 +93,21 @@ theorem exists_thetaSys :
             thetaKernelTemp (fieldData (transcendental_tau t.tateCurve) (hemiData t.tateCurve).L
               (hemiL_open t)) O V hV),
           ContH1.evalTriv γ (thetaKernelTemp_smul_mu hγ n) (classAt η (hC1 V hV) j n) = 1) ∧
-      L 0 ≤ mulByNField t.tateCurve 2 := by
-  obtain ⟨L, hL, h₁, η, het, -, -, -, htr, -, hF, hL02, hsup, -⟩ :=
+      L 0 ≤ mulByNField t.tateCurve 2 ∧
+      ∀ (j : ℕ) (u : Kˣ) (hu : OffOrbit t u)
+        (hψ : evalTate t h12 hu (psiN t.tateCurve (2 * (2 * (j + 1)))) ≠ 0),
+        etaleTheta t (u ^ (2 * (j + 1))) ≠ 0 ∧
+        ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+          (hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
+            mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A),
+          (∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
+            algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1))) hu hψ b)) ∧
+          (∃ V : ValuationSubring Ωq, V ≤ x.A ∧ V.comap (algebraMap K Ωq) = O) ∧
+          ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O), V ≤ x.A →
+          ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+            ClassAtPoint V hV (tateDataX O hO hs h12) hL η (hC1 V hV) j n
+              (etaleTheta t (u ^ (2 * (j + 1)))) := by
+  obtain ⟨L, hL, h₁, η, het, -, hval, -, htr, -, hF, hL02, hsup, -⟩ :=
     exists_etaleThetaSystem h2 h12 hs
   haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
   haveI het' : ∀ j, Algebra.Etale (DX t).R
@@ -99,7 +117,23 @@ theorem exists_thetaSys :
       LevelsDominated V hV (tateDataX O hO hs h12) hL := fun V hV =>
     levelsDominated_tate h2 h12 hs O hO V hV hsup
   refine ⟨L, hL, hX, het', η, hC1, htr,
-    fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr, fun V hV j n _ hn γ hγ => ?_, hL02⟩
+    fun V hV => thetaClassCompatible_tate h12 hs O hO V hV htr, fun V hV j n _ hn γ hγ => ?_, hL02,
+    fun j u hu hψ => ?_⟩
+  swap
+  · -- the point conjunct: the proof of MR14's `exists_thetaClassTemp_points`
+    obtain ⟨hU, x, hmem, hηA, hresb, hres⟩ := hval j u hu hψ
+    refine ⟨hU, x, hmem, hresb, exists_le_comap_eq x.A x.hk O,
+      fun V hV hVA n _ hn c hc => ?_⟩
+    obtain ⟨d, hd⟩ := hn
+    have hN : 0 < 2 * (j + 1) := by omega
+    have hg := etaleTheta_tatePow_ne_zero t (2 * (j + 1)) hN hU
+    have hf : thetaLevel t (2 * (j + 1)) hN (u ^ (2 * (j + 1))) =
+        etaleTheta t (u ^ (2 * (j + 1))) *
+          ((etaleTheta (tatePow t (2 * (j + 1)) hN) (u ^ (2 * (j + 1))) ^ d)⁻¹) ^ n := by
+      unfold thetaLevel
+      rw [inv_pow, ← pow_mul, mul_comm d n, ← hd, div_eq_mul_inv]
+    exact classAt_place_mul η (hC1 V hV) j n c hc x.A hVA x.hk x.isIntegral _ _ hU
+      (inv_ne_zero (pow_ne_zero _ hg)) hηA (by rw [hres, hf]; rfl)
   obtain ⟨hLB, hF2⟩ := hF j n hn
   refine classAt_eq_one_of_thetaKernel η (hC1 V hV) j n _ hLB (fun σ hσ ρ hρ x hx => ?_)
     (fun σ hσ => ?_) γ hγ
@@ -165,7 +199,42 @@ theorem thetaSys_kerTheta :
 /-- **`L 0 ≤ K(E_q[2])`** for the chosen system (from `exists_thetaSys`). -/
 theorem thetaSys_L0 : thetaSysL h2 h12 hs O hO 0 ≤ mulByNField t.tateCurve 2 :=
   (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
-    |>.choose_spec.choose_spec.choose_spec.2.2.2
+    |>.choose_spec.choose_spec.choose_spec.2.2.2.1
+
+/-- **The theta transitions** of the chosen system (from `exists_thetaSys`). -/
+theorem thetaSys_transitions :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ThetaTransitions (transcendental_tau t.tateCurve) (thetaSysL_open h2 h12 hs O hO)
+      (thetaSysEta h2 h12 hs O hO) :=
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose_spec.1
+
+/-- **[EtTh] Prop 1.4 (iii) at Tate points for the chosen system** (the point conjunct of
+`exists_thetaSys`, proved as MR14's `exists_thetaClassTemp_points`): every Tate point `u` off the
+cusps with `ψ_{4N}(u) ≠ 0` (`N = 2(j+1)`) has a `K`-rational point `x` of the level `L j` over it,
+and for every base point `V ≤ x.A` over `O` and `n ∣ N` the class `classAt η j n` is, on the
+decomposition group of the point, the Kummer class of `Θ̈(u^N)` (`ClassAtPoint`). -/
+theorem thetaSys_points :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∀ (j : ℕ) (u : Kˣ) (hu : OffOrbit t u)
+      (hψ : evalTate t h12 hu (psiN t.tateCurve (2 * (2 * (j + 1)))) ≠ 0),
+      etaleTheta t (u ^ (2 * (j + 1))) ≠ 0 ∧
+      ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+          (thetaSysL_open h2 h12 hs O hO j)))
+        (hmem : ∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))),
+          mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (algebraMap _ _ b) ∈ x.A),
+        (∀ b : coverRingN t.tateCurve (2 * (2 * (j + 1))), residue x.A ⟨_, hmem b⟩ =
+          algebraMap K (ResidueField x.A) (evalCover (2 * (2 * (j + 1))) hu hψ b)) ∧
+        (∃ V : ValuationSubring Ωq, V ≤ x.A ∧ V.comap (algebraMap K Ωq) = O) ∧
+        ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O), V ≤ x.A →
+        ∀ (n : ℕ) [NeZero n], n ∣ 2 * (j + 1) →
+          ClassAtPoint V hV (tateDataX O hO hs h12) (thetaSysL_open h2 h12 hs O hO)
+            (thetaSysEta h2 h12 hs O hO) (thetaSysC1 h2 h12 hs O hO V hV) j n
+            (etaleTheta t (u ^ (2 * (j + 1)))) :=
+  (exists_thetaSys h2 h12 hs O hO).choose_spec.choose_spec.choose_spec
+    |>.choose_spec.choose_spec.choose_spec.2.2.2.2
 
 end System
 
