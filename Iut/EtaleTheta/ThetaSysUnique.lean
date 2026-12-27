@@ -33,7 +33,8 @@ with prescribed values at Tate points. With it:
 * **`thetaClassTemp_heq_of_explicit`**, **`classOfIotaP_eq_thetaClassPull`**: consequently MR14's
   theta class mod `n` on `Π^tp_Ÿ` and its pull-back to `P ⊆ Π^tp_X̲` computed from any such system
   are those of the chosen system (`HEq` for the former since `Π^tp_Ÿ` depends on `L 0`; an
-  equality for the latter, whose type does not depend on the system). These follow from
+  equality for the latter, whose type does not depend on the system, together with the
+  compatibility `ThetaYddCompat` of the chosen system). These follow from
   `eq_thetaSys_of_explicit` by substitution (`subst`/`rfl`); they are not separate results.
 
 ## What this is and is not
@@ -132,6 +133,8 @@ end Unique
 
 namespace CoordChange
 
+attribute [local instance low] Classical.propDecidable
+
 open Anabelian Anabelian.Genuine CurvesJacobian CurvesJacobian.Cusp
 
 section System
@@ -191,9 +194,10 @@ local notation "τq" => coordT (xN t.tateCurve)
 
 /-- **The pulled-back theta class does not depend on the system** (among systems in explicit
 form): for every system `(L, η)` satisfying `ThetaSysExplicit`, with C1 and `ι(P) ⊆ Π^tp_Ÿ` for
-it, MR14's class mod `N` of that system pulled back to `P ⊆ Π^tp_X̲` (`classOfIotaP`) is
-`thetaClassPull` (the chosen system). By substitution from `eq_thetaSys_of_explicit`; the types
-agree, so this is an equality. -/
+it, the chosen system satisfies `ThetaYddCompat` for `P` and MR14's class mod `N` of that system
+pulled back to `P ⊆ Π^tp_X̲` (`classOfIotaP`) is `thetaClassPull` (the chosen system). By
+substitution from `eq_thetaSys_of_explicit`; the classes have the same type, so this is an
+equality. -/
 theorem classOfIotaP_eq_thetaClassPull {L : ℕ → IntermediateField (K₀ K τq) Ωq}
     {hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq))}
     [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
@@ -207,11 +211,12 @@ theorem classOfIotaP_eq_thetaClassPull {L : ℕ → IntermediateField (K₀ K τ
       piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
         (tateDataX O hO hs h12) hL)
     (N : ℕ) [NeZero N] :
-    classOfIotaP hgp hC O hV (tateDataX O hO hs h12) η hC1 P h1 N =
-      thetaClassPull h2 h12 hs hO hgp hC hV P h1 N := by
+    ∃ h1' : ThetaYddCompat h2 h12 hs hO hgp hC hV P,
+      classOfIotaP hgp hC O hV (tateDataX O hO hs h12) η hC1 P h1 N =
+        thetaClassPull h2 h12 hs hO hgp hC hV P h1' N := by
   obtain ⟨rfl, h⟩ := eq_thetaSys_of_explicit h2 h12 hs O hO hE
   obtain rfl := eq_of_heq h
-  rfl
+  exact ⟨h1, rfl⟩
 
 end Pull
 
