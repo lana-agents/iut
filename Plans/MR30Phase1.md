@@ -1964,7 +1964,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    monoids, the Frobenius-like side, `F⊩_env`, the evaluation sections, and (c), (d) as above.
    **WP-CYC (PR #102):** for (c), the hypotheses of the reduction of `EtThCor219Cyc` at the theta
    class: `hG` proved (`gkv_center_free`), `hsurj` reduced to `TempAugSurjV` (published) and
-   `TempChiGeomV` (§3.1 rows 23, 24), `hLgen` reduced to the flagged `ThetaCommGenV` (§3.2);
+   `TempChiGeomV` (§3.1 rows 24, 25), `hLgen` reduced to the flagged `ThetaCommGenV` (§3.2);
    `etThCor219Cyc_thetaClassV_of`. `EtThCor219Cyc` itself is still a debt.
    **WP-KAPPA (PR #94, `Kappa/*.lean`):** the κ-, `∞κ`-, `∞κ×`-coric pseudo-monoids of `D` (at
    `F_mod` and `(F_mod)_v`), the elementary claims of IUT I Rem 3.1.7 (i), (ii) (with `f_sol`), the

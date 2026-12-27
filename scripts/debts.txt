@@ -393,7 +393,7 @@ EtThThm16V	6	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite
 # remaining hypotheses of etThCor219Cyc_thetaClassV: hG (G_{K_v} center-free) PROVED, no debt (gkv_center_free, from
 # curves-jacobian's isSlim_galoisGroup_padic); hsurj from TempAugSurjV + TempChiGeomV (hsurj_of, elementary); hLgen from
 # ThetaCommGenV (hLgen_of; closure_comm_sup_eq_of_coverCommGen, group theory only). Recounted with shell_lint.sh --debts.
-# Pass-through (WP-CYC): ThetaYddCompatV 29 -> 33, EtThCor219Cyc 13 -> 22, TempSlimPiX 43 -> 48 (hypotheses and docstrings of
+# (Pre-merge counts; superseded by the post-merge recount in the next comment.) Pass-through (WP-CYC): ThetaYddCompatV 29 -> 33, EtThCor219Cyc 13 -> 22, TempSlimPiX 43 -> 48 (hypotheses and docstrings of
 # MonoTheta/GenuineCyc.lean, etThCor219Cyc_of_debts / etThCor219Cyc_thetaClassV_of; mentions only).
 # Merge of main (#92, #93, #97, #98, #100, #101, #104, #105, #107) into WP-CYC (PR #102): recounted with shell_lint.sh --debts on the merged tree:
 # ThetaYddCompatV 63 -> 67, EtThCor219Cyc 15 -> 24, TempSlimPiX 43 -> 48 (pass-through and docstrings of MonoTheta/GenuineCyc.lean; the WP-CYC lines below are new). EtThCor219 stays deleted.
