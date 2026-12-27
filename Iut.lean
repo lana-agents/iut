@@ -534,10 +534,13 @@ import Iut.Multiradial.LogShell.ArcPacketVol
 import Iut.Multiradial.LogShell.Frame
 import Iut.Multiradial.LogShell.Ism
 import Iut.Multiradial.LogShell.IsmCompare
+import Iut.Multiradial.LogShell.IsmField
+import Iut.Multiradial.LogShell.IsmPacket
 import Iut.Multiradial.LogShell.Kummer
 import Iut.Multiradial.LogShell.KummerAction
 import Iut.Multiradial.LogShell.NonArch
 import Iut.Multiradial.LogShell.Packet
+import Iut.Multiradial.LogShell.PacketAut
 import Iut.Multiradial.LogShell.PacketHaar
 import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.LogShell.PacketProduct
@@ -641,6 +644,7 @@ import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.PrimeStrip.XvTorsion
 import Iut.Multiradial.Raw
+import Iut.Multiradial.RawSplit
 import Iut.Multiradial.Spec
 import Iut.Multiradial.Theater.AutCK
 import Iut.Multiradial.Theater.AutScalar
