@@ -183,3 +183,34 @@ lemma galLCEquiv_apply_ι (ht : Transcendental L t) (σ : GalLC L k) (c : k) :
     omEquiv_algebraMap_k]
 
 end Iut.Multiradial.Kappa.KSol
+
+namespace Iut.Multiradial.Kappa.KSol
+
+/-! ### Mapping to a Galois-theoretic `π₁ = H ⧸ ⟨⟨S⟩⟩` with `H` the whole Galois group -/
+
+universe v
+
+variable {G : Type v} [Group G] [TopologicalSpace G] {P Ω : Type u} [Field P] [Field Ω]
+  [Algebra P Ω] [IsGalois P Ω] (e : G ≃ₜ* (Ω ≃ₐ[P] Ω)) {H : Subgroup (Ω ≃ₐ[P] Ω)}
+  (S : Set (Ω ≃ₐ[P] Ω)) (hHc : IsClosed (H : Set (Ω ≃ₐ[P] Ω))) (hH : ∀ σ, σ ∈ H)
+
+/-- **`G ≅ Gal(Ω/P) = H ↠ H ⧸ ⟨⟨S⟩⟩`** (for `H` the whole Galois group): the quotient map
+composed with `e`. -/
+def toPi1 : G →* GaloisPi1.pi1 H S hHc :=
+  (QuotientGroup.mk' (GaloisPi1.kernel H S)).comp (e.toMonoidHom.codRestrict H fun g => hH (e g))
+
+lemma toPi1_apply (g : G) :
+    toPi1 e S hHc hH g = (QuotientGroup.mk ⟨e g, hH _⟩ : H ⧸ GaloisPi1.kernel H S) := rfl
+
+/-- `toPi1` is continuous (Krull topology, quotient topology). Proved. -/
+lemma continuous_toPi1 : Continuous (toPi1 e S hHc hH) :=
+  QuotientGroup.continuous_mk.comp (e.continuous.subtype_mk _)
+
+/-- `toPi1` is surjective. Proved. -/
+lemma toPi1_surjective : Function.Surjective (toPi1 e S hHc hH) := by
+  intro x
+  obtain ⟨⟨τ, hτ⟩, rfl⟩ := QuotientGroup.mk_surjective x
+  obtain ⟨g, rfl⟩ := e.surjective τ
+  exact ⟨g, rfl⟩
+
+end Iut.Multiradial.Kappa.KSol
