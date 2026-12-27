@@ -20,7 +20,7 @@ image in `Π_X` changes only by an inner automorphism under a change of base poi
 
 All results are generic (any Galois data `fieldData ht L hL`) and proved:
 
-* `ambientKernel_le_ambientKernel_level`: for an étale level `L' ⊇ L_X`,
+* `ambientKernel_le_ambientKernel_level_of_le`: for an étale level `L' ⊇ L_X`,
   `⟨⟨S_X⟩⟩ ⊆ ⟨⟨S_{L'}⟩⟩` (the inertia elements at places centred on `X` fix `L'`, by `pi1`'s
   criterion `etale_iff_inertia`, so they are inertia elements of `L'`);
 * **`piRes_injective_level`**: `Π_{L'} → Π_X` is injective for an étale level `L' ⊇ L_X`;
@@ -50,7 +50,7 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω} (ht : Tran
 /-- **`⟨⟨S_X⟩⟩ ⊆ ⟨⟨S_{L'}⟩⟩` for an étale level `L' ⊇ L_X`**: an inertia element at a place
 centred on `X` fixes `L'` (`etale_iff_inertia`), so it is an inertia element of `L'`; the
 `H_X`-conjugates of such elements are again of this form (`conj_mem_S`). -/
-theorem ambientKernel_le_ambientKernel_level (L' : IntermediateField (K₀ k t) Ω)
+theorem ambientKernel_le_ambientKernel_level_of_le (L' : IntermediateField (K₀ k t) Ω)
     (hL' : IsOpen (L'.fixingSubgroup : Set (Ω ≃ₐ[K₀ k t] Ω))) (hle : LX ≤ L')
     (het : letI := levelAlgebra ht hLX hL' hle
       Algebra.Etale (fieldData ht LX hLX).R (fieldData ht L' hL').R) :
@@ -73,7 +73,7 @@ theorem ambientKernel_le_ambientKernel_level (L' : IntermediateField (K₀ k t) 
     (Subgroup.subset_closure ⟨1, one_mem _, _, hS _ hc', by simp⟩)
 
 /-- **`Π_{L'} → Π_X` is injective for an étale level `L' ⊇ L_X`**
-(`ambientKernel_le_ambientKernel_level`). -/
+(`ambientKernel_le_ambientKernel_level_of_le`). -/
 theorem piRes_injective_level (L' : IntermediateField (K₀ k t) Ω)
     (hL' : IsOpen (L'.fixingSubgroup : Set (Ω ≃ₐ[K₀ k t] Ω))) (hle : LX ≤ L')
     (het : letI := levelAlgebra ht hLX hL' hle
@@ -87,7 +87,7 @@ theorem piRes_injective_level (L' : IntermediateField (K₀ k t) Ω)
     have hx' : ((Subgroup.inclusion (fieldData_H_antitone ht hLX hL' hle) h :
         (fieldData ht LX hLX).H) : Pi (fieldData ht LX hLX)) = 1 := hx
     exact (QuotientGroup.eq_one_iff (N := GaloisPi1.kernel _ _) h).2
-      (ambientKernel_le_ambientKernel_level ht hLX L' hL' hle het
+      (ambientKernel_le_ambientKernel_level_of_le ht hLX L' hL' hle het
         ((QuotientGroup.eq_one_iff (N := GaloisPi1.kernel _ _) _).1 hx'))
 
 end Levels
