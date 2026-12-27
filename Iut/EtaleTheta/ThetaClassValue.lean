@@ -96,13 +96,6 @@ section Eval
 variable {G M : Type*} [Group G] [TopologicalSpace G] [CommGroup M] [TopologicalSpace M]
   [IsTopologicalGroup M] [MulDistribMulAction G M]
 
-/-- Evaluation at equal elements (the proofs of triviality of the action are irrelevant). -/
-theorem evalTriv_congr {g g' : G} (h : g = g') (hg : ∀ m : M, g • m = m)
-    (hg' : ∀ m : M, g' • m = m) (x : ContH1 G M) :
-    ContH1.evalTriv g hg x = ContH1.evalTriv g' hg' x := by
-  subst h
-  rfl
-
 omit [TopologicalSpace G] [TopologicalSpace M] [IsTopologicalGroup M] in
 /-- Powers of an element acting trivially act trivially. -/
 theorem pow_smul_eq_self {g : G} (hg : ∀ m : M, g • m = m) (r : ℕ) (m : M) : g ^ r • m = m := by
