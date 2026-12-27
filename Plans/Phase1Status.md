@@ -5,7 +5,7 @@
 (#91, archimedean places), all merged.*
 
 **Summary.** `thm311 (h : Phase1Hyp D)` is a theorem about objects computed from
-`D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of five named, published
+`D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of four named, published
 pre-IUT inputs (§3). It is the conjunction of everything the library currently states about IUT III,
 Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much weaker:
 
@@ -13,8 +13,9 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   #93, adds only the positions of the field-side `Ψ⊥` of `D` at `V^bad` in the packets) and the action of
   the `ℤ/2`-copies on the archimedean packets; since WP-RAW3 `Ism` acts on the non-archimedean packets. (Since WP-ARC2, #98, it has archimedean log-volumes, normalised by the mono-analytic
   integral structures; §2.) Its functoriality part is formal given `run`, as in the paper.
-  Its last clause covers the `V^non`-parts and (WP-ARC) the whole `D⊢`-prime-strips, but at `V^arc`
-  only the horizontal arrows enter, and their fullness there holds by construction.
+  Its last clause covers the `V^non`-parts and (WP-ARC, WP-ARC3) the whole `D⊢`-prime-strips, with the
+  vertical and horizontal arrows at `V^arc`; the fullness of the archimedean portion of the horizontal
+  arrows holds by construction.
 - (ii) and (iii) are conjunctions of partial results. There is no single theorem `thm311_ii` or
   `thm311_iii` in the library. (ii) is the conjunction of the separate WP-K lemmas
   `thm311_ii_a_upperSemi`, `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD` and WP-ii
@@ -45,7 +46,7 @@ over" beyond what is stated and proved in Lean for the objects named below.
 def Phase1Hyp (D) : Prop :=
   Phase1StripHyp D ∧ Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar) ∧
     (∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k) ∧
-    AffOrbicurve.CanLift27ArithNonCM.{0} ∧ Kappa.Genuine.AbsTopIIIThm19Rat D
+    AffOrbicurve.CanLift27ArithNonCM.{0}
 
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h
 ```
@@ -73,17 +74,21 @@ these assertions."
    `O^{×μ}`, IUT II Cor 4.10 (iv)). The vertical arrows enter only through the existence of paths in the
    lattice. Uses `Phase1StripHyp` (mono-analyticisation of the vertical arrows, existence of vertical
    arrows).
-3. (WP-ARC, #91) The last clause for the **whole** strips: for all `n, n'`, the pairs (`V^non`-part,
-   `V^arc`-part) induced by the étale picture (`restrict0`, `restrict0Arc`) are **exactly**
-   `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`, and every such pair is induced by an étale-picture
-   isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP` (`restrict0Full_etalePicture`,
-   `Lattice/BiCoricArc.lean`). **Both sides are full** (`biCoric_eq_univ`, `biCoricArc_eq_univ`). At
-   `V^arc` **only the horizontal arrows** enter (`biCoricArc`: horizontal paths of the row `0`): the
-   mono-analyticisation at `V^arc` is defined on objects only, so the vertical arrows induce nothing
-   there. The archimedean portion `horizArc` of a horizontal arrow is the full poly-isomorphism of the
-   constituents carrying `D⊢_w` (IUT II Def 4.9 (v)); this is a modelling choice, not derived from
-   WP-T's `horiz`, and its fullness holds **by construction** (`horizArcVdash_surjective`). Uses only
-   `Phase1StripHyp`; `LatticeUniformization` (WP-ARC's new debt) is **not** used.
+3. (WP-ARC, #91; WP-ARC3, #105) The last clause for the **whole** strips: for all `n, n'`, the pairs
+   (`V^non`-part, `V^arc`-part) induced by the étale picture (`restrictAll f = (restrict0 f,
+   restrict0Arc f)`) are **exactly** `biCoricAll h.1 (n, 0) (n', 0)`, and every such pair is induced by
+   an étale-picture isomorphism that carries `n,∘R^LGP` to `n',∘R^LGP` (`restrictAll_etalePicture`,
+   `Lattice/BiCoricArcVert.lean`). `biCoricAll` is the set of composites along paths of the lattice of
+   the pairs induced by the **vertical and horizontal** arrows: a vertical step uses one log-link `L`
+   for both parts (`vertVdash h L` at `V^non`; at `V^arc`, `vertArcVdash L`, the mono-analyticisation
+   `id`/`conj` of the `V^arc`-component of the `D`-isomorphism `L` lies over); a horizontal step pairs
+   an element of WP-T's `horiz` with an element of WP-ARC's `horizArc` (independent). **Both sides are
+   full** (`biCoricAll_eq_univ`; `biCoricAll_eq_prod` identifies it with WP-ARC's
+   `biCoric ×ˢ biCoricArc`). The archimedean portion `horizArc` of a horizontal arrow is the full
+   poly-isomorphism of the constituents carrying `D⊢_w` (IUT II Def 4.9 (v)); this is a modelling
+   choice, not derived from WP-T's `horiz`, and its fullness holds **by construction**
+   (`horizArcVdash_surjective`); the vertical arrows enter only through the existence of paths. Uses
+   only `Phase1StripHyp`; `LatticeUniformization` and `WeierstrassAnalyticIso` are **not** used.
 
 ### 1.2 `Thm311ii D h`: pieces of Theorem 3.11 (ii) (`Kummer/Lattice.lean`, `Kummer/Thm311ii.lean`)
 
@@ -117,7 +122,7 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 | `fmuInduced c ⊆ {kumConj L : L ∈ horiz D a, horizVdash L = c}` (`fmuInduced_subset_kumConj`) | Thm 1.5 (iii): Kummer isos compatible with the poly-isos of (ii) | **Proved** (surjectivity of the horizontal arrows on unit portions; again from the fullness of `horiz`, which holds by definition) |
 | some `φ` is induced by no isomorphism of `D⊢_△` (`fmuInduced_not_full`) | Thm 1.5 (iii): "not full" (IUT II Rem 1.8.1) | **Proved** (`1 + p` is a non-torsion unit) |
 | integral Kummer classes of `M^⊛_mod(†D^⊚)` have trivial image in `O^{×μ}` (`fmod_unit_insulated`) | (iii)(d), insulation of Rem 2.3.2 | **Proved** from Prop 3.10 (ii) (WP-C2's `nonInterference`). For an arbitrary homomorphism `F_mod^× → O^×`, not the embedding at `v` |
-| `Kappa.Genuine.Thm311iiidKappa D h.prRat` (WP-IIID, `thm311iiidKappa`) | (iii)(d), the poly-isomorphisms of the κ-coric data `{π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j → M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j})` induced by isomorphisms of `D^⊚`s, at `v ∈ V^non` | Seven conjuncts. **Proved:** (1) for every isomorphism `a : A ⟶ B` of `D^⊚`s and identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`, the induced poly-isomorphism `kapPoly h.prRat a eA eB ⊆ π₁^{rat}` is nonempty (from `Mmod.allRelated`, i.e. `hEl`, `hDGC`, `hS`, `hj`, and the surjectivity of `h.prRat`: the conjugating element of `N(π₁(C̲_K))` is lifted); (2) functoriality `kapPoly b · kapPoly a ⊆ kapPoly (a ≫ b)`; (3) stability under `ker(prRat)` (the indeterminacy of IUT I Ex 5.1 (i)); (4) every `γ ∈ π₁^{rat}` is bijective on `M^{∞κ}` and `M^{∞κ×}` (content: WP-KAPPA2's `apply_mem_MInfKappa`; `F_mod^×` fixed), and `γ(πf) = (γπγ⁻¹)(γf)` (formal); (5) `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}`; (6) the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` (all `ι : F̄ ↪ \bar{(F_mod)_v}`, all `Φ` over `ι`) is stabilized by every `γ` (`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`); (7) every localization maps `M^{∞κ}` into `M^{∞κ}_v`. **Definition / by construction:** `kapPoly` (uses `A`, `B` only through `eA`, `eB`, the class `a` and `prRat`); the pair is the genuine `GalMod D ↷ MInfKappa D`, the same for every `D^⊚` (**not** reconstructed from an abstract `π₁(†D^⊚)`); the compatibility with the horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain") holds **by construction**, since nothing depends on an `F^{⊢×μ}`-prime-strip (no Lean statement). **Not formalised:** the labels `j` and their symmetrizing isomorphisms (IUT II Cor 4.7 (ii)); `V^arc`; the Kummer classes in `lim→_H H¹(H, μ_Ẑ)` and the compatibility of `γ` with them; the evaluation maps of (ii)(c) up to (Ind1)–(Ind3); the Kummer isomorphisms of the first display of (ii) beyond (a). Uses the new debt `AbsTopIIIThm19Rat` (§3.1) |
+| `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)` (WP-IIID, `thm311iiidKappa`; `prRat D` constructed and proved by WP-SGA) | (iii)(d), the poly-isomorphisms of the κ-coric data `{π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j → M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j})` induced by isomorphisms of `D^⊚`s, at `v ∈ V^non` | Seven conjuncts. **Proved:** (1) for every isomorphism `a : A ⟶ B` of `D^⊚`s and identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`, the induced poly-isomorphism `kapPoly (prRat D) a eA eB ⊆ π₁^{rat}` is nonempty (from `Mmod.allRelated`, i.e. `hEl`, `hDGC`, `hS`, `hj`, and the surjectivity of `prRat D`: the conjugating element of `N(π₁(C̲_K))` is lifted); (2) functoriality `kapPoly b · kapPoly a ⊆ kapPoly (a ≫ b)`; (3) stability under `ker(prRat)` (the indeterminacy of IUT I Ex 5.1 (i)); (4) every `γ ∈ π₁^{rat}` is bijective on `M^{∞κ}` and `M^{∞κ×}` (content: WP-KAPPA2's `apply_mem_MInfKappa`; `F_mod^×` fixed), and `γ(πf) = (γπγ⁻¹)(γf)` (formal); (5) `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}`; (6) the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` (all `ι : F̄ ↪ \bar{(F_mod)_v}`, all `Φ` over `ι`) is stabilized by every `γ` (`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`); (7) every localization maps `M^{∞κ}` into `M^{∞κ}_v`. **Definition / by construction:** `kapPoly` (uses `A`, `B` only through `eA`, `eB`, the class `a` and `prRat`); the pair is the genuine `GalMod D ↷ MInfKappa D`, the same for every `D^⊚` (**not** reconstructed from an abstract `π₁(†D^⊚)`); the compatibility with the horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain") holds **by construction**, since nothing depends on an `F^{⊢×μ}`-prime-strip (no Lean statement). **Not formalised:** the labels `j` and their symmetrizing isomorphisms (IUT II Cor 4.7 (ii)); `V^arc`; the Kummer classes in `lim→_H H¹(H, μ_Ẑ)` and the compatibility of `γ` with them; the evaluation maps of (ii)(c) up to (Ind1)–(Ind3); the Kummer isomorphisms of the first display of (ii) beyond (a). Uses the new debt `AbsTopIIIThm19Rat` (§3.1) |
 
 Inputs actually used: `F⊢×μ_△(−)` is applied to the **group** `G_v` (`fmuAlg`), not to the category
 `B(G_v)⁰`. The category enters through [Mzk2] Prop 3.2. `fmuTri D v` and the Frobenius-like side
@@ -142,7 +147,7 @@ only through its unit portion.
 | lattice vertices `n,mHT` | `ht D a := HT.ofThetaData D` | the same Hodge theater (copies) at every vertex |
 | vertical arrows | `vert D a`: all `HTLogLink`s (`fullLogLink`) | built over WP-L's `logLink`, which uses the `D`-strip of the HT plus chosen Kummer identifications. The field `k∼` of each level is the model's, so log-link statements do not depend on the strip |
 | horizontal arrows | `horiz D a := thetaLink D 1` | WP-T's `Θ×μ_LGP`-link between the `F^{⊩▶×μ}`-strips `thetaPilotData D 1`, `qPilotData D`. **Built from `D` by formula, not from the vertices**; `thetaLink := Set.univ` (full poly-iso). At `V^arc` (WP-ARC): `horizArc`, the full poly-iso of the constituents carrying `D⊢_w` (**by construction**, not derived from `horiz`) |
-| vertical arrows at `V^arc` | none | induce nothing at `V^arc` (mono-analyticisation on objects only), so `biCoricArc` uses horizontal paths only |
+| vertical arrows at `V^arc` | `vertArcVdash L` (WP-ARC3) | the mono-analyticisation (`id` or `conj` of `D⊢_w = (O^▷_ℂ, (0,1])`, `ellConj`) of the `V^arc`-component `vertArcD L` of the `D`-isomorphism the log-link `L` lies over (a projection, by definition); no choice of point. Strictly fewer than the horizontal ones induce (`vertArc_strictly_smaller`) |
 | Kummer isomorphisms | `kumRegion`, `kumSplit`, `kumMOD`, `kumPacket`, `kumTri` | Frobenius-like sides are the **model's** (no extraction of `O^▷(†C_v)` or of the field of `†F^⊚` from the vertex). `kumSplit`, `kumPacket`, `kumTri` do not depend on the vertex. `kumMOD` depends on the vertex only through `A.Dcirc` |
 | `D⊢_△`, `F⊢×μ_△(D⊢_△)` | `TriIso D`, `fmuTri D v` | tautological at every vertex (**by construction**) |
 
@@ -150,8 +155,8 @@ only through its unit portion.
 
 - (i): `Ψ^⊥_LGP` in (b) and its action on the packets; (b) inside the packets; archimedean
   log-volumes; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); the `ℤ/2`-action on
-  the archimedean packets; at `V^arc`, the vertical arrows in the last clause (only horizontal ones enter) and
-  `F^⊚|_v ≅ C_v` (hence `ψ^NF` at `V^arc`).
+  the archimedean packets; at `V^arc`, `F^⊚|_v ≅ C_v` at the level of the orbispace `C_v` (WP-ARC2 has
+  the `X_v`-level `F^⊚|_v ≅ F_v`, WP-ARC3 the `D-NF` arrow at that level, without `β ∈ Aut_ε(D^⊚)`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets
   with two or more labels beyond product regions (one-label packets: WP-P39; product regions: WP-P39b);
   (iv)(a) for `C^⊩_LGP`, `C^⊩_lgp` themselves (only the ambient realified product, WP-P39b);
@@ -176,8 +181,9 @@ None of these is a proof of the corresponding paper statement:
 `kumModEt_kumMOD`, `kumMOD_loc`, `kumMOD_MOD` and hence `thm311_ii_c_MOD`; `kumSplit` independent of the
 vertex; `fmuTri`, `kumTri` the same at every vertex; `torsion_mk_eq_one`,
 `oxMu_aut_fixes_torsion`; `etalePicture := Set.univ`; `thetaLink := Set.univ`; (WP-ARC) the fullness
-of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_univ` and the `V^arc`-part
-of the third conjunct of `Thm311i`; `Raw.arcIntegralF_map_run` and (WP-ARC2) `Raw.arcNvolF_map_run`
+of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_univ`, (WP-ARC3)
+`biCoricAll_eq_univ` and the `V^arc`-part of the third conjunct of `Thm311i`; (WP-ARC3)
+`phiNFArc_eq_univ`, `HT.phiNFArcJ_eq_univ` (formal), so the lying-over of `ψ^NF` at `V^arc` is vacuous; `Raw.arcIntegralF_map_run` and (WP-ARC2) `Raw.arcNvolF_map_run`
 (constant functors).
 
 ---
@@ -199,7 +205,7 @@ in the library. The bundle itself has the line
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
-| `Kappa.Genuine.AbsTopIIIThm19Rat D` (WP-IIID) | `AbsTopIIIThm19Rat WP-IIID the natural surjection pi_1^rat(C_Fmod) ->> pi_1(C_Fmod) …` | `Thm311iii` (κ-coric part of (d): `kapPoly_nonempty`, via `Phase1Hyp.prRat`) | IUT I Ex 5.1 (i), `references/iut1.txt` l.7445–7458 ("an isomorph `π₁^{rat}(†D^⊛) (↠ π₁(†D^⊛))` of the absolute Galois group of the function field of `C_{F_mod}` [i.e., equipped with its natural surjection to `π₁(†D^⊛)` …]"), whose group-theoretic construction is attributed to [AbsTopIII] Thm 1.9 (a), (d), (e) (`references/abstop3.txt` l.1965–2050); the surjection itself is classical (SGA 1 Exp. V Prop. 8.2, generic point) | published; as formalised: a continuous surjective homomorphism `GalMod D → piCmod D` compatible with the projections to `Gal(F̄/F_mod)`. The Prop does not single out the natural surjection (every result holds for every such `pr`). Expected provable inside the library (`piCmod D` is a quotient of a Galois group of a closure of a rational function field, `GaloisPi1.pi1`); not done. Not flagged as possibly false |
+| ~~`Kappa.Genuine.AbsTopIIIThm19Rat D`~~ (WP-IIID; **no longer a conjunct**) | line removed (WP-SGA, PR #107) | — | IUT I Ex 5.1 (i), `references/iut1.txt` l.7445–7458 | **proved** as `Kappa.Genuine.absTopIIIThm19Rat` (§WP-SGA below). The surjection used by `Thm311iii` is `Kappa.Genuine.prRat D` |
 
 **Vacuity.** Apart from the possibly false conjunct above: `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: IUT I Def 3.1 (a)–(c) literal, (d)–(f)
@@ -235,8 +241,9 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
 
 1. `Ψ^⊥_LGP` and (ii)(b): Gaussian monoids on the Hodge theaters (WP-H2), evaluation sections at the
    genuine `Π_v` (WP-B2a), theta values from `thetaClassV` (WP-B0c; remove `ThetaYddCompatV`).
-2. ~~`Ism` on the packets~~ (WP-RAW3, #93); at `V^arc`: the `ℤ/2`-action on the packets, archimedean log-volumes and Gaussian monoids, vertical arrows,
-   `F^⊚|_v ≅ C_v`, WP-ii and WP-iii (also caveat H5).
+2. ~~`Ism` on the packets~~ (WP-RAW3, #93); at `V^arc`: the `ℤ/2`-action on the packets, Gaussian
+   monoids, the orbispace `C_v` and `β ∈ Aut_ε(D^⊚)` in `φ^NF_v`, multi-label packet volumes against
+   `O` (factor `2`), WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
 4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(c), (d) (and (iii)(b) beyond `Kummer.envConj_image`, see `thm311_iii_partial`).
@@ -333,13 +340,15 @@ of `k_{i_α}`; the log-link compatibility for `R^ss(k_{i_A})` is "the `d_α`-th 
 Not done: `R^ss(−)` itself; non-product regions; the `α`-independent `ℚ_p`-variant; `C^⊩_LGP`, `C^⊩_lgp`
 (need `C^⊩_gau`, IUT II Cor 4.10); local fractional ideals in `I^ℚ(^{A,α}F_v)`; `V^arc`.
 
+---
+
 ## WP-IIID (PR #104, 2026-12-26): the κ-coric part of Theorem 3.11 (iii)(d) at `V^non`
 
-One new named published debt, `AbsTopIIIThm19Rat` (§3.1), now the fifth conjunct of `Phase1Hyp`. It
-says that a continuous surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})`
+One new named published debt, `AbsTopIIIThm19Rat` (§3.1), then the fifth conjunct of `Phase1Hyp`
+(proved and removed by WP-SGA, see the next section). It says that a continuous surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})`
 exists and is compatible with the projections to `Gal(F̄/F_mod)` (IUT I Ex 5.1 (i); [AbsTopIII] Thm 1.9
 (a), (d), (e); SGA 1 V 8.2). `Thm311iii` now takes `h` and has a third conjunct,
-`Kappa.Genuine.Thm311iiidKappa D h.prRat` (§1.3). What this conjunct states:
+`Kappa.Genuine.Thm311iiidKappa D h.prRat` (§1.3; since WP-SGA `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)`). What this conjunct states:
 
 - isomorphisms of `D^⊚`s induce nonempty, functorial poly-isomorphisms `kapPoly` of the genuine pair
   `GalMod D ↷ MInfKappa D`. They are read through identifications with `B(π₁(C̲_K))⁰` and are stable
@@ -356,3 +365,63 @@ What it does not state:
 - The compatibility with the horizontal arrows holds **by construction**: nothing depends on an
   `F^{⊢×μ}`-prime-strip.
 
+---
+
+## WP-ARC3 (PR #105, 2026-12-26): vertical arrows, `D-NF` arrow and factor `π` at `V^arc`
+
+No new debt. `thm311` keeps its hypothesis `Phase1Hyp D`; the third conjunct of `Thm311i` changes from
+WP-ARC's `biCoric ×ˢ biCoricArc` (horizontal arrows only at `V^arc`) to `biCoricAll` (vertical and horizontal
+arrows at `V^non` and `V^arc`), §1.1 item 3. New results, with their inputs:
+
+- `Lattice/BiCoricArcVert.lean` (IUT III Thm 1.5 (iii), Thm 3.11 (i) last clause, at `V^arc`).
+  `vertArcD L w := (HTLogLink.toD L).1.2 w` (a projection, **by definition**): the automorphism of
+  `D_w = E_{Λ_w}` the log-link `L` lies over. `vertArcVdash L w := tmIsoOfConj (ellConj (vertArcD L w) ptE)`:
+  IUT I Ex 3.4 (ii) on isomorphisms (`A_{D_w}` read through the identity of `E_{Λ_w}`, as WP-H2c's
+  `FArcData.Iso.vdashTM`). **Depends on `L` only through `vertArcD L`**; independent of the point
+  (`vertArcVdash_apply`). Proved, no hypothesis: `vertArcVdash_id_or_conj`, `vertArcVdash_ne_tmSq`,
+  `vertArc_strictly_smaller` (`tmSq : z ↦ z·|z|`, an automorphism of `(O^▷_ℂ, (0,1])` in `TM⊢`, is induced by
+  a horizontal arrow — **by construction** of `horizArc` — and by no vertical arrow; the `D⊢`-level
+  archimedean analogue of "strictly smaller" in Thm 1.5 (iii), which the paper states for `F⊢×μ`-strips).
+  Under `Phase1StripHyp`: `vertArcVdash_image` (with `vertVdash`: the pairs are the mono-analyticisations of
+  all `D`-isomorphisms, from `vertCoric`), `exists_pathAll`, `biCoricAll_eq_univ`, `restrictAll_etalePicture`,
+  `biCoricAll_eq_prod`. Not done: the identification of this reading with WP-H2c's object-level
+  `DArcComp.toVdash` (chosen point and chart); the `F⊢×μ`-level for the vertical arrows.
+- `Theater/NFBridgeArc.lean` (IUT I Ex 4.3 (iii), Def 4.1 (v), Def 5.5 (i)(d) at `V^arc`). `ArcNFMor`
+  (morphisms into the localisation `arcLocSpace hU hW ι` of WP-ARC2), `phiNFArcDot := (arcLocSpaceIso hU hW
+  ι).symm` (the Weierstrass map; **uses** `LatticeUniformization`, `WeierstrassAnalyticIso`, `E_F ⊗ F̄`, `ι`),
+  `phiNFArc := {φ_• ∘ α | α ∈ Aut(D_v)}`, `HT.phiNFArcJ` (composites with all `‡D_{j,v} ≅ D_v`). Proved:
+  `HT.psiNFArc_liesOver` (`F ↦ D` maps `ψ^NF_{j,v}` onto `φ^NF_{j,v}`), `HT.psiNFArc_liesOver_unique` (from the
+  proved Cor 5.3 (ii) at `V^arc`), `HT.psiNFArc_eq_liesOver`. **Formal:** `phiNFArc_eq_univ`,
+  `HT.phiNFArcJ_eq_univ`, so the lying-over condition is vacuous at `V^arc`. **Deviations / not done:** the
+  target is the `X_v`-level space, not the orbispace `C(D^⊚, w)` of `C_v` (degree-2 map not formalised); `β ∈
+  Aut_ε(D^⊚)` (the other archimedean valuations) is omitted; `HT` still records `φ^NF_j` at `V^non` only.
+- `ModFrob/ArcPacketHaar.lean` (IUT III Rem 3.9.1 (ii), Prop 3.9 (i) vs (iii) at `∞`, one label). Generic:
+  `toReal_div_image_eq` (ratios of Haar measures are preserved by additive homeomorphisms; uniqueness of Haar
+  measure). `packetCoord e : L ≃+ ArcSummand 0`, `x ↦ π⁻¹ · (re, im)(e x)` (the coordinate `z/π` of WP-A2/WP-ARC,
+  so `I_v = π · O_{K_v}` is the unit ball); depends only on `e : K_v ≃+ ℂ` (Mathlib's `extensionEmbedding`).
+  Proved, no hypothesis: `arcComponentVol_packetCoord` (`= logVol_L(S)/2 − log π`), `isComplex_sectInf`
+  (`√−1 ∈ F`), `dArc_eq_two`, `arcComponentVol_Karc`, `arcPacketVol_Karc` (`μ^log_pkt(T) = (1/[F_mod:ℚ]) Σ_v
+  (weight_v/[K_v:ℝ]) logVol_v(S_v) − log π`, the scalars of `deg_eq_logVol_all`), `exists_arcRegion`,
+  `arcPacketVol_unitBalls` (`⊕_v O_{K_v}` has packet log-volume `−log π`, while `μ^log(I) = 0`). Not done:
+  two or more labels (factor `2` of Rem 3.9.1 (ii)(a)); the radial log-volume **(verify)**. Not used by
+  `thm311`.
+
+## WP-SGA (PR #107, 2026-12-27): `AbsTopIIIThm19Rat` proved, removed from `Phase1Hyp`
+
+`Phase1Hyp D` is again the conjunction of four named inputs (`Phase1StripHyp`, `hEl`, `hDGC`,
+`CanLift27ArithNonCM`). The debts.txt line `AbsTopIIIThm19Rat` is removed.
+
+- **Construction** (`Kappa/RatSurj.lean`, generic; `Kappa/RatSurjMod.lean`, at `D`):
+  `prRat D : Gal(\bar{L}_C/F_mod(x)) →* piCmod D` is `genuinePi1HemiEquiv⁻¹ ∘ toPi1 ∘ galLCEquiv`.
+  Here `galLCEquiv` is conjugation by a field isomorphism `\bar{L}_C ≃ Ω = K(Ē_mod)^alg`. That
+  isomorphism extends `F̄(x) → Ω`, `c ↦ constFmodEquiv⁻¹ c`, `x ↦ x`, and is **a choice**
+  (`IsAlgClosure.equiv`). `toPi1` is the quotient map `Gal(Ω/F_mod(x)) ↠ Gal(Ω/F_mod(x)) ⧸ ⟨⟨inertia⟩⟩`
+  (curves-jacobian's `hemiData`). `prRat D` depends on `D` only through `F_mod`, `F̄`, `curveMod D.E`
+  and the choices `constFmodEquiv`, `omEquiv`.
+- **Proved:** `continuous_prRat` and `prRat_surjective` (formal: `galLCEquiv` is an isomorphism of
+  topological groups, and the quotient map is continuous and surjective), and `piCmodPr_prRat`
+  (`piCmodPr ∘ prRat = coef`, from `galLCEquiv_apply_ι`).
+- **Not claimed:** that `prRat D` does not depend on the choice of `omEquiv`. The name
+  `AbsTopIIIThm19Rat` is historical: what is proved is the classical surjection, not [AbsTopIII]
+  Thm 1.9. The group-theoretic reconstruction from an abstract `π₁(†D^⊚)` is still replaced by
+  `Mmod.allRelated`.

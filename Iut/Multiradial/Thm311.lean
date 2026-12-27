@@ -83,13 +83,11 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   verbatim in [CanLift]: **(verify)**. As
   formalised (over every field `k` of characteristic 0) it is **possibly false** if pi1's
   `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift].
-* `Kappa.Genuine.AbsTopIIIThm19Rat D` (debts.txt `AbsTopIIIThm19Rat`, WP-IIID): a continuous
-  surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})` compatible with the
-  projections to `Gal(F̄/F_mod)` (the natural surjection of IUT I, Ex. 5.1 (i), whose
-  group-theoretic construction from `π₁(†D^⊚)` is [AbsTopIII] Thm. 1.9 (a), (d), (e); classically
-  SGA 1, Exp. V, Prop. 8.2; published). Used, with `hEl`, `hDGC`, `hj` through `Mmod.allRelated`,
-  by the κ-coric part of (iii)(d). The Prop does not single out the natural surjection; the
-  results hold for every such surjection.
+The surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})` used by the
+κ-coric part of (iii)(d) was a fifth conjunct (`Kappa.Genuine.AbsTopIIIThm19Rat D`, WP-IIID). It
+is now **proved** (WP-SGA, `Kappa.Genuine.absTopIIIThm19Rat`). The surjection is
+`Kappa.Genuine.prRat D`: the quotient map of curves-jacobian's Galois-theoretic `π₁(C_{F_mod})`,
+composed with conjugation by a chosen field isomorphism `\bar{L}_C ≃ K(Ē_mod)^alg` over `F̄(x)`.
 
 The bundle itself has the debts.txt line `Phase1Hyp`.
 
@@ -125,7 +123,7 @@ variable (D : InitialThetaData.{0})
 
 /-- **The Phase I hypotheses of `thm311`** (MR30, `Plans/MR30Phase1.md` §3.1,
 `Plans/Phase1Status.md` §3): exactly the named inputs used by IUT III, Theorem 3.11 as currently
-formalised. All five are stated about genuine objects, are **not proved**, and have a line in
+formalised. All four are stated about genuine objects, are **not proved**, and have a line in
 `scripts/debts.txt` (named in brackets; the bundle has the line `Phase1Hyp`).
 
 1. `Phase1StripHyp D` [`Phase1StripHyp`]: `DeltaCharacteristic` [`DeltaCharacteristic`;
@@ -138,16 +136,11 @@ formalised. All five are stated about genuine objects, are **not proved**, and h
    Prop. 2.7 for the two non-CM exceptional `j`; the published statement counts the arithmetic
    classes via [Take2] Thm. 4.1 (i); the identification with `excJ` and the form over non-closed
    fields are **(verify)**, so it is **possibly false as formalised**). Used only to derive the
-   `j`-condition of IUT I Def. 3.1.
-5. `Kappa.Genuine.AbsTopIIIThm19Rat D` [`AbsTopIIIThm19Rat`] (WP-IIID): the natural surjection
-   `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})`, continuous and compatible with
-   the projections to `Gal(F̄/F_mod)` (IUT I, Ex. 5.1 (i), which attributes its group-theoretic
-   construction to [AbsTopIII] Thm. 1.9 (a), (d), (e); classically SGA 1, Exp. V, Prop. 8.2).
-   Published. Used only by the κ-coric part of (iii)(d) (`Kappa.Genuine.Thm311iiidKappa`). -/
+   `j`-condition of IUT I Def. 3.1. -/
 def Phase1Hyp : Prop :=
   Phase1StripHyp D ∧ Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar) ∧
     (∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k) ∧
-    AffOrbicurve.CanLift27ArithNonCM.{0} ∧ Kappa.Genuine.AbsTopIIIThm19Rat D
+    AffOrbicurve.CanLift27ArithNonCM.{0}
 
 variable {D}
 
@@ -164,16 +157,7 @@ theorem Phase1Hyp.hDGC (h : Phase1Hyp D) :
 `HodgeTheater.j_notMem_excJ` from the conjunct `CanLift27ArithNonCM` (the values `0`, `1728` are
 excluded unconditionally by the multiplicative reduction at `V^bad`). -/
 theorem Phase1Hyp.hj (h : Phase1Hyp D) : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F) :=
-  j_notMem_excJ D h.2.2.2.1
-
-/-- **The surjection `π₁^{rat}(C_{F_mod}) ↠ π₁(C_{F_mod})`** chosen from the conjunct
-`AbsTopIIIThm19Rat` of `Phase1Hyp` (any surjection with the properties of `AbsTopIIIThm19Rat`;
-the results that use it hold for every such surjection). -/
-def Phase1Hyp.prRat (h : Phase1Hyp D) : Kappa.Genuine.GalMod D →* piCmod D :=
-  h.2.2.2.2.choose
-
-theorem Phase1Hyp.prRat_surjective (h : Phase1Hyp D) : Function.Surjective h.prRat :=
-  h.2.2.2.2.choose_spec.2.1
+  j_notMem_excJ D h.2.2.2
 
 /-- **The Belyi cuspidalisation `hS`** ([AbsTopII] Cor. 3.7, 3.8) for the once-punctured curve
 `(E_F)_K ∖ {O}`, from `Phase1Hyp`: `belyiCuspSpec_oncePunctured` (curves-jacobian's
@@ -196,24 +180,23 @@ variable (D)
 `run`**, as in the paper: "follow immediately from the definitions"), and the last clause, the
 compatibility with the bi-coricity poly-isomorphisms of Thm. 1.5 (iii): (second conjunct) for the
 `V^non`-parts of the `D⊢`-prime-strips (both sides are full poly-isomorphisms; the content is
-`biCoric_eq_univ`), and (third conjunct, WP-ARC) for the whole strips, pairs (`V^non`-part,
-`V^arc`-part), against `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`
-(`restrict0Full_etalePicture`; both sides full, `biCoricArc_eq_univ`). At `V^arc` only the
-**horizontal** arrows enter (`biCoricArc`: horizontal paths of the row `0`; vertical arrows
-induce nothing there), and the fullness of their archimedean portion `horizArc` on `D⊢_w` holds
-**by construction** (a modelling choice). `LatticeUniformization` is not used. The raw output is
-not the paper's (no vertically coric `Ψ^⊥_LGP`, only the positions of the field-side `Ψ⊥` at
-`V^bad` in the packets; the (Ind2)-action is trivial on (b), (c) and the archimedean components;
-`Main.lean`, `raw`). -/
+`biCoric_eq_univ`), and (third conjunct, WP-ARC, WP-ARC3) for the whole strips, pairs (`V^non`-part,
+`V^arc`-part, `restrictAll`), against `biCoricAll h.1 (n, 0) (n', 0)` (WP-ARC3,
+`restrictAll_etalePicture`): the bi-coricity of the whole `D⊢`-prime-strips along paths of the
+lattice, with the **vertical and horizontal** arrows at `V^non` and at `V^arc` (a vertical step uses
+one log-link for both parts; at `V^arc` it induces the mono-analyticisation `vertArcVdash`, `id` or
+`conj` on `D⊢_w`). Both sides are full (`biCoricAll_eq_univ`); the fullness of the archimedean
+portion `horizArc` of a horizontal arrow on `D⊢_w` holds **by construction** (a modelling choice).
+`LatticeUniformization` is not used. The raw output is not the paper's (no vertically coric
+`Ψ^⊥_LGP`, only the positions of the field-side `Ψ⊥` at `V^bad` in the packets; the (Ind2)-action is
+trivial on (b), (c) and the archimedean components; `Main.lean`, `raw`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoric h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
-    ∀ n n' : ℤ, (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
-        biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧
-      ∀ c ∈ biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n', ∃ f ∈ etalePicture D n n',
-        (restrict0 f, restrict0Arc f) = c ∧
+    ∀ n n' : ℤ, restrictAll '' etalePicture D n n' = biCoricAll h.1 (n, 0) (n', 0) ∧
+      ∀ c ∈ biCoricAll h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrictAll f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')
 
 /-- **IUT III, Theorem 3.11 (ii), the pieces that are currently formalised**, for the `n`-th
@@ -362,7 +345,7 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
 * (d), insulation of `F_mod` from the unit portions (IUT III Rem. 2.3.2; `fmod_unit_insulated`;
   proved from Prop. 3.10 (ii)), for every `†D^⊚` and every homomorphism `F_mod^× → O^×`.
 * (d), the κ-coric part at `V^non` (WP-IIID, `Kappa.Genuine.Thm311iiidKappa` for the surjection
-  `h.prRat` of the conjunct `AbsTopIIIThm19Rat`; proved by `Kappa.Genuine.thm311iiidKappa` from
+  `Kappa.Genuine.prRat D`, WP-SGA; proved by `Kappa.Genuine.thm311iiidKappa` from
   `Mmod.allRelated`): every isomorphism of `D^⊚`s induces a nonempty, functorial poly-isomorphism
   `kapPoly` of the κ-coric pairs `π₁^{rat} ↷ M^{∞κ}` (read through identifications with
   `B(π₁(C̲_K))⁰`; the pair is the genuine one, **not** reconstructed from an abstract `π₁(†D^⊚)`),
@@ -378,8 +361,11 @@ conjugated by the by-construction `natEnv`), but it is **not** included in `Thm3
 
 Not formalised in `Thm311iii`: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta
 monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer classes and the
-group-theoretic reconstruction), and `V^arc`. -/
-def Thm311iii (h : Phase1Hyp D) : Prop :=
+group-theoretic reconstruction), and `V^arc`.
+
+Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
+from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. -/
+def Thm311iii (_h : Phase1Hyp D) : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
       (∀ c : TriIso D, Kummer.fmuInduced c ⊆
@@ -396,7 +382,7 @@ def Thm311iii (h : Phase1Hyp D) : Prop :=
         (QuotientGroup.mk (ι (Global.kumFmod A s)) : OxMuBar p) = 1 ∧
           φ (QuotientGroup.mk (ι (Global.kumFmod A s))) =
             QuotientGroup.mk (ι (Global.kumFmod A s))) ∧
-    Kappa.Genuine.Thm311iiidKappa D h.prRat
+    Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)
 
 /-! ### The theorem -/
 
@@ -425,21 +411,21 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, and WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
-of `h.prRat` and `Mmod.allRelated`), conjoined. -/
+of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
-    Kappa.Genuine.thm311iiidKappa h.prRat h.prRat_surjective
+    Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
       (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj)⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
-objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (five named
+objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
 published inputs, two of them with a **(verify)** mark on the exact form; see `Phase1Hyp`).
 
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
 deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP` (only the
 field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at
-`V^arc` its last clause uses only the horizontal arrows (full by construction); (ii) and (iii)
-are conjunctions of partial results,
+`V^arc` its last clause uses the vertical and horizontal arrows, the archimedean portion of the
+horizontal ones being full by construction; (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
 of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract

@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.Global.Mod
 import Iut.Multiradial.Kappa.KappaSolGenuine
 import Iut.Multiradial.Kappa.KummerLocGenuine
+import Iut.Multiradial.Kappa.RatSurjMod
 
 /-!
 # IUT III, Theorem 3.11 (iii)(d), the κ-coric part at `V^non` (MR30 WP-IIID)
@@ -44,7 +45,7 @@ isomorphisms of the first display of (ii) at `V^non` are (iii)(a) (`Kummer.thm31
 the `F_mod`-insulation of Remark 2.3.2 is `Kummer.fmod_unit_insulated` (both in
 `Thm311.Thm311iii`).
 
-## The published input `AbsTopIIIThm19Rat` (new named debt, `scripts/debts.txt`)
+## The input `AbsTopIIIThm19Rat` (introduced as a named debt by WP-IIID; proved by WP-SGA)
 
 IUT I, Example 5.1 (i) (`references/iut1.txt` l.7445–7458): "by applying [AbsTopIII],
 Theorem 1.9 — cf., especially, the construction of the Belyi cuspidalizations of [AbsTopIII],
@@ -56,22 +57,27 @@ inner automorphisms determined by elements of the kernel of this natural surject
 [AbsTopIII] Theorem 1.9 (`references/abstop3.txt` l.1965–2050) is quoted in the docstring of
 `AbsTopIIIThm19Rat`.
 
-What is assumed (`AbsTopIIIThm19Rat D`) is only the **existence of a surjection**
-`pr : Gal(\bar{L}_C / F_mod(x)) ↠ π₁(C_{F_mod})`, continuous and compatible with the projections
-to `Gal(F̄/F_mod)`. Here `Gal(\bar{L}_C/F_mod(x))` is the genuine absolute Galois group of the
-function field `F_mod(x)` of `C_{F_mod}` (WP-KAPPA2's `GalMod D`), and `π₁(C_{F_mod})` is iut's
-genuine `piCmod D`. The natural surjection (restriction to the maximal extension of `F_mod(x)`
-that is unramified over `C_{F_mod}` in the orbifold sense) has these properties; the Prop does not
-single it out, and **every result below holds for every `pr` with these properties**. The
-group-theoretic reconstruction of `π₁^{rat}(†D^⊛)` and of `M^⊛_{∞κ}(†D^⊚)` from an **abstract**
-`π₁(†D^⊚)` is not formalised: the pair is the genuine one, `π₁^{rat} = GalMod D` acting on
-`M^{∞κ} = MInfKappa D`, read on an abstract `D^⊚` through identifications `†D^⊚ ≌ B(π₁(C̲_K))⁰`.
+`AbsTopIIIThm19Rat D` states only the **existence of a surjection**
+`pr : Gal(\bar{L}_C / F_mod(x)) ↠ π₁(C_{F_mod})` that is continuous and compatible with the
+projections to `Gal(F̄/F_mod)`. Here `Gal(\bar{L}_C/F_mod(x))` is the genuine absolute Galois group
+of the function field `F_mod(x)` of `C_{F_mod}` (WP-KAPPA2's `GalMod D`), and `π₁(C_{F_mod})` is
+iut's genuine `piCmod D`. The name is historical (WP-IIID). The statement is **proved** here
+(`absTopIIIThm19Rat`, WP-SGA), and it is no longer a conjunct of `Phase1Hyp`.
+The surjection used is `prRat D` (`Kappa/RatSurjMod.lean`). It is the quotient map
+`Gal(Ω/F_mod(x)) ↠ Gal(Ω/F_mod(x)) ⧸ ⟨⟨inertia⟩⟩` (`Ω = K(Ē_mod)^alg`, curves-jacobian's model of
+`π₁(C_{F_mod})`, `genuinePi1HemiEquiv`), composed with conjugation by a field isomorphism
+`\bar{L}_C ≃ Ω` that extends `F̄(x) → Ω`, `c ↦ c`, `x ↦ x`. This isomorphism is **a choice**; on
+`F̄` it is fixed by the identification `F̄ ≅ constFmod` that `piCmodPr` already uses.
+So it is the classical natural surjection, up to this choice.
+**The results below hold for every `pr` with the stated properties.** The group-theoretic
+reconstruction of `π₁^{rat}(†D^⊛)` and of `M^⊛_{∞κ}(†D^⊚)` from an **abstract** `π₁(†D^⊚)`
+(the actual content of [AbsTopIII] Thm. 1.9 used in IUT I Ex. 5.1 (i)) is not formalised.
+Instead, the pair is the genuine one, `π₁^{rat} = GalMod D` acting on `M^{∞κ} = MInfKappa D`,
+read on an abstract `D^⊚` through identifications `†D^⊚ ≌ B(π₁(C̲_K))⁰`.
 Where Mochizuki uses the functoriality of Theorem 1.9, this file uses Phase I's
-`Mmod.allRelated` (every automorphism of `π₁(C̲_K)` is conjugation by an element of
-`N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})`, from the named inputs `hEl`, `hDGC`, `hS`, `hj`), and lifts that
-element along `pr`. Within this library `AbsTopIIIThm19Rat` is expected to be provable from the
-definition of `piCmod D` as a quotient of a Galois group of a closure of a rational function field
-(`GaloisPi1.pi1`); this is not done.
+`Mmod.allRelated`: every automorphism of `π₁(C̲_K)` is conjugation by an element of
+`N(π₁(C̲_K)) ⊆ π₁(C_{F_mod})`, from the named inputs `hEl`, `hDGC`, `hS`, `hj`. It then lifts
+that element along `pr`.
 
 ## Main definitions and results
 
@@ -133,10 +139,11 @@ attribute [local instance] KSol.ratAlg
 
 variable (D : InitialThetaData.{0})
 
-/-- **Named published input (debt `AbsTopIIIThm19Rat`): the natural surjection
-`π₁^{rat}(C_{F_mod}) ↠ π₁(C_{F_mod})`** (IUT I, Example 5.1 (i), `references/iut1.txt`
-l.7445–7458, where its group-theoretic construction from `π₁(†D^⊚)` is attributed to [AbsTopIII],
-Theorem 1.9 (a), (d), (e)).
+/-- **The natural surjection `π₁^{rat}(C_{F_mod}) ↠ π₁(C_{F_mod})`, as an existence statement**
+(introduced by WP-IIID as the named debt `AbsTopIIIThm19Rat`; **proved** by WP-SGA as
+`absTopIIIThm19Rat`, so it is no longer a debt). IUT I, Example 5.1 (i),
+`references/iut1.txt` l.7445–7458, uses this surjection and attributes its group-theoretic
+construction from `π₁(†D^⊚)` to [AbsTopIII], Theorem 1.9 (a), (d), (e).
 
 [AbsTopIII] Theorem 1.9 (`references/abstop3.txt` l.1965–2050), first sentence: "Let `X` be a
 hyperbolic orbicurve of strictly Belyi type over a sub-`p`-adic field `k` [...] Then there exists
@@ -151,16 +158,24 @@ profinite groups".
 **As formalised**: there is a continuous surjective homomorphism `pr` from the genuine absolute
 Galois group `Gal(\bar{L}_C / F_mod(x))` of the function field of `C_{F_mod}` (`GalMod D`) onto
 iut's genuine `π₁(C_{F_mod})` (`piCmod D`) such that `piCmodPr ∘ pr` is the restriction to the
-constants `F̄` (`KSol.coef`). This is the part of the quoted statements that is used; the
-group-theoretic reconstruction from an abstract `π₁(†D^⊚)` is **not** assumed (it is replaced by
-the Phase I input `Mmod.allRelated`, see the module docstring). Published (the surjection of the
-absolute Galois group of the function field onto the étale fundamental group is classical:
-SGA 1, Exp. V, Prop. 8.2 for the generic point; IUT I, Ex. 5.1 (i) uses it in this form); not
-proved here. Since `piCmod D` is defined as a quotient of a Galois group of a closure of a
-rational function field (`GaloisPi1.pi1`), it is expected to be provable inside the library. -/
+constants `F̄` (`KSol.coef`). This is the part of the quoted statements that is used. The name is
+historical: this statement is **not** [AbsTopIII] Thm. 1.9. It is the classical fact that the
+absolute Galois group of the function field surjects onto the étale fundamental group (SGA 1,
+Exp. V, Prop. 8.2, as cited by WP-IIID; not checked against the text here). In the library it
+holds because `piCmod D` is a quotient of a Galois group `Gal(Ω/F_mod(x))` of an algebraic
+closure `Ω` of `F_mod(x)` (`GaloisPi1.pi1`). The
+group-theoretic reconstruction from an abstract `π₁(†D^⊚)` is **not** formalised; it is replaced
+by the Phase I input `Mmod.allRelated` (see the module docstring). -/
 def AbsTopIIIThm19Rat : Prop :=
   ∃ pr : GalMod D →* HodgeTheater.piCmod D, Continuous pr ∧ Function.Surjective pr ∧
     ∀ σ : GalMod D, HodgeTheater.piCmodPr D (pr σ) = coef σ
+
+/-- **`AbsTopIIIThm19Rat D` holds** (WP-SGA): witnessed by `prRat D` (`Kappa/RatSurjMod.lean`),
+the quotient map `Gal(Ω/F_mod(x)) ↠ π₁(C_{F_mod})` composed with conjugation by a chosen
+isomorphism `\bar{L}_C ≃ Ω` over `F̄(x) → Ω`. Proved: `continuous_prRat`, `prRat_surjective`,
+`piCmodPr_prRat`. -/
+theorem absTopIIIThm19Rat : AbsTopIIIThm19Rat D :=
+  ⟨prRat D, continuous_prRat D, prRat_surjective D, piCmodPr_prRat D⟩
 
 variable {D}
 
@@ -382,7 +397,7 @@ theorem piKSol_apply_of_mem_MInfKappa {π : GalMod D} (hπ : π ∈ piKSolMod D)
 
 variable (D) in
 /-- **IUT III, Theorem 3.11 (iii)(d), the κ-coric part at `V^non`, as formalised** (for a
-homomorphism `pr : π₁^{rat} → π₁(C_{F_mod})`; in `thm311` it is the one of `AbsTopIIIThm19Rat`):
+homomorphism `pr : π₁^{rat} → π₁(C_{F_mod})`; in `thm311` it is `prRat D`, `Kappa/RatSurjMod.lean`):
 
 1. every isomorphism `a` of `D^⊚`s (e.g. the global portion of a permutation symmetry of the
    étale-picture) induces, through any identifications `eA`, `eB`, a nonempty poly-isomorphism
