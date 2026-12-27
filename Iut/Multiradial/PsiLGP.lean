@@ -35,7 +35,8 @@ Throughout, `v ∈ V^non` (the results about units need `v ∈ V^bad`, hypothesi
   `isTorallyKummerFaithful_padic` for the finite extension `K_v/ℚ_p`).
 * **`gaussUnit v j = q_v^{(j+1)²}`** (`ThetaLink.gaussGen`, label `j + 1 ∈ F*_l` at the index
   `j`), **`perpUnits v = μ_{2l}(K_v) · (q_v^{j²})_j^ℕ ⊆ ∏_{j ∈ F*_l} K_v^×`**: the field-side
-  splitting monoid `Ψ⊥_FLGP` (`D.qroot`; the same monoid as WP-RAW3's `Raw.perpAt`, `coe_mem_perpUnits`).
+  splitting monoid `Ψ⊥_FLGP` (`D.qroot`; the same monoid as WP-RAW3's `Raw.perpAt`,
+  `coe_mem_perpUnits`).
 * **`gaussEt v = (κ(q_v^{j²}))_j`**, the étale-like Gaussian element (Kummer classes), and
   **`psiLGP v ⊆ ∏_{j ∈ F*_l} H¹(G_v, Ẑ(1))`**: the image of `perpUnits v` under the Kummer map
   in every component (`kumVec`). `mem_psiLGP_iff`: its elements are exactly
