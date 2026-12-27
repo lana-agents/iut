@@ -7,6 +7,7 @@ import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Geometric nontriviality of the genuine theta class (MR30 Phase I, WP-F2)
@@ -184,3 +185,7 @@ theorem infPsiTors_eq' (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : Pi
   infPsiTors_eq hv h (thetaGeomNontriv hv h hc hs)
 
 end Iut.Multiradial.Kummer
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

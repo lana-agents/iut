@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Kummer.ThetaLink3
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Geometric nontriviality of the genuine theta class: obstruction (MR30 Phase I, WP-TGN)
@@ -155,7 +156,7 @@ local notation "Ωq" => FFClosure (curveE t.tateCurve)
 local notation "τq" => coordT (xN t.tateCurve)
 
 set_option maxHeartbeats 2000000 in
--- destructuring `exists_thetaSys` (concrete Tate-curve levels) is slow to unify
+-- the accessors of `exists_thetaSys` (concrete Tate-curve levels) are slow to unify
 include h2 in
 /-- **(O1): the specification of `exists_thetaSys` without its point and cusp clauses is met by a
 system with trivial theta classes** (**proved**). The conclusion repeats the first four clauses
@@ -187,10 +188,13 @@ theorem exists_thetaSys_trivial :
       L 0 ≤ mulByNField t.tateCurve 2) ∧
       ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O) (n : ℕ) [NeZero n],
         thetaClassTemp η (hC1 V hV) n = 1 := by
-  obtain ⟨L, hL, hX, het, η, hC1, htr, -, -, hL02, -, -⟩ := exists_thetaSys h2 h12 hs O hO
-  refine ⟨L, hL, hX, het, 1, hC1, ⟨thetaTransitions_one htr,
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  have htr := thetaSys_transitions h2 h12 hs O hO
+  refine ⟨thetaSysL h2 h12 hs O hO, thetaSysL_open h2 h12 hs O hO, thetaSysL_fact h2 h12 hs O hO,
+    thetaSysL_etale h2 h12 hs O hO, 1, thetaSysC1 h2 h12 hs O hO, ⟨thetaTransitions_one htr,
     fun V hV => thetaClassCompatible (V := V) (hV := hV) (thetaTransitions_one htr),
-    fun V hV j n _ _ γ hγ => by rw [classAt_one, map_one], hL02⟩,
+    fun V hV j n _ _ γ hγ => by rw [classAt_one, map_one], thetaSys_L0 h2 h12 hs O hO⟩,
     fun V hV n _ => thetaClassTemp_one _ n⟩
 
 end System
@@ -331,3 +335,7 @@ theorem not_thetaGeomNontriv_of_thetaSysEta_eq_one (h : ThetaYddCompatV hv)
     thetaClassV_eq_one_of_thetaSysEta_eq_one hv h heta N
 
 end Iut.Multiradial.Kummer
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

@@ -8,6 +8,7 @@ import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.Multiradial.PrimeStrip.BasePoint
 import TemperedFundamentalGroups.Andre.TateCuspInertia
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Moving the cusp computation of the theta class to an arbitrary base point (WP-F2)
@@ -497,3 +498,7 @@ theorem exists_geom_thetaClassPull (V' : ValuationSubring (Ω E))
 end Main
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

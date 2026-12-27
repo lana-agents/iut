@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.EtaleTheta.ThetaProp13
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Values of the tempered theta class through the étale image (MR30 Phase I, WP-F2)
@@ -160,3 +161,7 @@ theorem evalTriv_classAt_eq (hC1 : LevelsDominated V hV T hL) (j n : ℕ) [NeZer
 end Class
 
 end Iut.EtaleTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

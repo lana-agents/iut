@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.Env.GaussMonoid
 import Iut.Multiradial.MonoTheta.ThetaMonoid
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Gaussian monoids of the genuine environment `envD` of `Π_v` (IUT II, Cor. 3.5; MR30 WP-B2b)
@@ -178,3 +179,7 @@ def cnsDiagEquivV [Nonempty J] : constKummerV D v N ≃* cnsDiagV D v N J :=
 end Cns
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

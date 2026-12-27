@@ -7,6 +7,7 @@ import Iut.Cor312.ThetaData.BadPlaceNorm
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GenuineRigidity
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # The theta class of the genuine `Π_v` at `v ∈ V^bad` (MR30 Phase I, WP-B0c)
@@ -57,7 +58,9 @@ ambiguity) is [EtTh] Thm 1.6-type rigidity and is **not** proved here.
 * `hx13` ([EtTh] Prop 1.3: the class vanishes on `thetaKV`) **is proved** (`hx13_thetaClassV`),
   from MR14's Prop 1.3 for the chosen system and `ι(Kθ of the cover) ⊆ Kθ`
   (`EtaleTheta/ThetaClassPullKer.lean`); hence `etThCor219Cyc_thetaClassV` reduces the cyclotomic
-  part of `EtThCor219` at this class to the other hypotheses of `cyclotomicRigidity_env`.
+  debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at this class to the other hypotheses of
+  `cyclotomicRigidity_env`. The class-level form of Cor. 2.19(iii) at this class is derived from
+  `EtThThm16` in `MonoTheta/ThetaClassVAutLift.lean` (WP-B0d).
 * Nothing about the class beyond its definition is asserted in this file (in particular no
   paper statement about `η̈^Θ` "carries over").
 -/
@@ -80,7 +83,11 @@ variable (hv : v ∈ D.VBad)
 
 include hv in
 /-- **`‖2‖ = 1` in `K_v`** for `v ∈ V^bad` (the places of `V^bad_mod` have odd residue
-characteristic, IUT I Def 3.1 (b), `bad_odd`; `sectFin v` lies over `v`). -/
+characteristic, IUT I Def 3.1 (b), `bad_odd`; `sectFin v` lies over `v`).
+`elab_without_expected_type`: as an argument of the generic `CoordChange` constructions the
+expected type is `‖2‖ = 1` in a still unknown normed field, and unifying it first with
+`‖(2 : Kv ?D ?v)‖ = 1` fails only after about 12 s each time. -/
+@[elab_without_expected_type]
 lemma norm_two_Kv : ‖(2 : Kv D v)‖ = 1 :=
   Iut.norm_two_eq_one_of_notMem (Iut.two_notMem_of_isBadPlace D.E D.prime.torsionField
     (fun w hw h => by
@@ -139,7 +146,7 @@ theorem hx13_thetaClassV (h : ThetaYddCompatV hv) :
     (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h N ⟨k, hk⟩
     h'
 
-/-- **The cyclotomic part of `EtThCor219` at the theta class, reduced** to the remaining
+/-- **The debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at the theta class, reduced** to the remaining
 hypotheses of MR15's `cyclotomicRigidity_env`, with `TempSlimPiX` (temp-slimness of `Π^tp_X`,
 [SemiAnbd] Ex 3.10, debt line `TempSlimPiX`) in place of `TempSlim Π^tp_Y̲`; `G_{K_v}`
 center-free; surjectivity; `hLgen`; none discharged here): `etThCor219Cyc_of_tempSlimPiX` with
@@ -171,3 +178,7 @@ def gaussMonoidTheta (h : ThetaYddCompatV hv) (s : J → GKV D v →* piYddV hv)
 end Class
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

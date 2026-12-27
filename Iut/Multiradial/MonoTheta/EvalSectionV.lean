@@ -7,6 +7,7 @@ import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.PrimeStrip.PivBadH3
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # Evaluation sections and Gaussian values at the genuine `Π_v` (MR30 Phase I, WP-B2c)
@@ -105,7 +106,8 @@ set_option maxHeartbeats 1000000 in
 lemma thetaYddCompatV_iff_le :
     ThetaYddCompatV hv ↔ piYddTemp hv ≤ piYddPre (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
       mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) :=
-  Iff.rfl
+  thetaYddCompat_iff_le (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
+    (tateS hv).hC (Vv_comap D v) (piYddTemp hv)
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
@@ -376,3 +378,7 @@ theorem exists_evalSecV (hc : PivCountable D v) (hs : PivGalSurj D v) (x : RatPo
     (fun V' hV' => nonempty_fibreIso_V V' hV' hc hs)
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

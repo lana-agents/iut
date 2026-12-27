@@ -203,6 +203,7 @@ import Iut.EtaleTheta.Env.PiX
 import Iut.EtaleTheta.Env.Prop214
 import Iut.EtaleTheta.Env.Reduction
 import Iut.EtaleTheta.Env.Shift
+import Iut.EtaleTheta.Env.ThetaAutLiftPull
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
@@ -248,6 +249,7 @@ import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
 import Iut.EtaleTheta.ThetaClassFrob
 import Iut.EtaleTheta.ThetaClassPull
+import Iut.EtaleTheta.ThetaClassPullAutLift
 import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
@@ -580,6 +582,7 @@ import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
@@ -959,6 +962,7 @@ import Iut.Tripod.TpdTorsionRep
 import Iut.Tripod.TwoAdic
 import Iut.Tripod.Unramified
 import Iut.Tripod.WildRamIdx
+import Iut.Util.SkipPremiseIndex
 import Iut.Wall.BPS
 import Iut.Wall.Checks
 import Iut.Wall.Constraints
