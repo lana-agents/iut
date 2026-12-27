@@ -7,6 +7,7 @@ import Iut.Cor312.ThetaData.BadPlaceNorm
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GenuineRigidity
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # The theta class of the genuine `Π_v` at `v ∈ V^bad` (MR30 Phase I, WP-B0c)
@@ -29,8 +30,9 @@ back to `Π^tp_Ÿ̲ ⊆ Π_v` along
 * **`envDTheta hv h N := envD hv N (thetaClassV hv h N)`** (by definition);
 * `hx13_thetaClassV` (proved), `etThCor219Cyc_thetaClassV` (reduction);
 * `thetaMonoidTheta`, `valueProfileTheta`, `gaussMonoidTheta`: WP-B1's theta monoid and
-  WP-B2b's value profile / Gaussian monoid of `envD` at this class (by definition; the evaluation
-  sections `s` of WP-B2a at the genuine `Π_v` are still inputs).
+  WP-B2b's value profile / Gaussian monoid of `envD` at this class (by definition; the sections
+  `s` are still inputs). The Gaussian values of the class at the evaluation points and the
+  sections `evalSecV` are in `MonoTheta/EvalSectionV.lean` (WP-B2c).
 
 ## What the class depends on (honesty requirement (1))
 
@@ -81,7 +83,11 @@ variable (hv : v ∈ D.VBad)
 
 include hv in
 /-- **`‖2‖ = 1` in `K_v`** for `v ∈ V^bad` (the places of `V^bad_mod` have odd residue
-characteristic, IUT I Def 3.1 (b), `bad_odd`; `sectFin v` lies over `v`). -/
+characteristic, IUT I Def 3.1 (b), `bad_odd`; `sectFin v` lies over `v`).
+`elab_without_expected_type`: as an argument of the generic `CoordChange` constructions the
+expected type is `‖2‖ = 1` in a still unknown normed field, and unifying it first with
+`‖(2 : Kv ?D ?v)‖ = 1` fails only after about 12 s each time. -/
+@[elab_without_expected_type]
 lemma norm_two_Kv : ‖(2 : Kv D v)‖ = 1 :=
   Iut.norm_two_eq_one_of_notMem (Iut.two_notMem_of_isBadPlace D.E D.prime.torsionField
     (fun w hw h => by
@@ -174,3 +180,7 @@ def gaussMonoidTheta (h : ThetaYddCompatV hv) (s : J → GKV D v →* piYddV hv)
 end Class
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

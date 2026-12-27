@@ -7,6 +7,7 @@ import Iut.EtaleTheta.Env.LimN
 import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.KummerLim
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # `lim_N` theta monoids of the genuine `Π_v` and IUT III, Thm. 2.2 (ii) (MR30 Phase I, WP-iii3)
@@ -65,7 +66,8 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
 * `infTheta_mem_infPsiUnits_iff` (**proved**, generic): `∞θ_env` is a unit of `∞Ψ_env` iff some
   positive power of it lies in `M^×_TM`. Under the explicit hypothesis `ThetaGeomNontriv` (for
   every `k > 0` the theta cocycle at some level `N` has a value of order not dividing `k` at a
-  geometric element; expected true from [EtTh] Prop. 1.4 (i), **not proved** here, not a debt):
+  geometric element; [EtTh] Prop. 1.4 (i) in the form needed here; not a debt; **proved** in
+  `Kummer/ThetaGeomNontriv.lean` from `h` and the debts `PivCountable`, `PivGalSurj`, WP-F2):
   `infTheta_notMem_infPsiUnits` (`θ` is **not** a unit), `infPsiUnits_eq` (**`∞Ψ^×_env =
   M^×_TM`**: the unit Kummer classes exhaust the units) and `infPsiTors_eq` (`∞Ψ^μ_env =
   (M^×_TM)^μ`); so `∞Ψ^{×μ}_env` is the paper's `M^×_TM/μ` (at `J = Π_v`). The proof: the unit
@@ -338,7 +340,11 @@ a geometric element `g ∈ Π_Ÿ̲` (`augV g = 1`) with `θ_N(g)^k ≠ 1`. Expec
 Prop. 1.4 (i), `Θ̈` has simple zeroes at the cusps, so the theta class restricted to a cuspidal
 inertia group (which lies in the geometric part) is the tame character, of exact order `N`; this
 is proved for MR14's class on `Π^tp_Ÿ` (`exists_thetaClassTemp_cusps`, `ThetaKerTheta.lean`), but
-**not transported** to `thetaClassV` (pull-back along `ι`) on the genuine `Π_v`. -/
+transported to `thetaClassV` (pull-back along `ι`) on the genuine `Π_v` in
+`Kummer/ThetaGeomNontriv.lean`: **`thetaGeomNontriv`** (WP-F2) proves this `Prop` from `h` and the
+named debts `PivCountable`, `PivGalSurj` (change of base point). WP-TGN
+(`Kummer/ThetaLink3Nontriv.lean`) had shown that this needs the cusp clause in the specification
+of the chosen theta system (added in WP-F2) and a change of base point. -/
 def ThetaGeomNontriv (h : ThetaYddCompatV hv) : Prop :=
   ∀ k : ℕ, 0 < k → ∃ (N : ℕ+) (g : piYddV hv), augV hv (g : (Piv D v).carrier) = 1 ∧
     thetaCocV hv (N : ℕ) (thetaClassV hv (N : ℕ) h) g ^ k ≠ 1
@@ -472,3 +478,7 @@ theorem thm22_ii_V (h : ThetaYddCompatV hv) :
     fun φ α => (comp_tors_aut _ φ α.M).trans (MonoidHom.comp_id _)⟩
 
 end Iut.Multiradial.Kummer
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

@@ -67,9 +67,10 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   `etThCor219Cyc_of_debts` is the same for an arbitrary class `x` with the hypothesis `hx13`
   (vanishing on `thetaKV`; proved only for the theta class, `hx13_thetaClassV`).
 
-None of the new statements nor the reduction mentions the class `x`; whether `thetaClassV` is
-nontrivial is open (PRs #103/#106: the specification of `exists_thetaSys` is also met by `η = 1`),
-and for a trivial class `EtThCor219Cyc` holds but says nothing.
+None of the new statements nor the reduction mentions the class `x`. The class `thetaClassV` is
+nontrivial: WP-F2 (PR #106) proved `ThetaGeomNontriv`, using that the chosen theta system now
+satisfies MR14's cusp clause (the specification of `exists_thetaSys` alone is also met by `η = 1`,
+for which the class would be trivial). So `EtThCor219Cyc` at this class is not vacuous.
 
 All results here use `Π_v` only through its Galois presentation `TempPiv D v` (tfg's
 `temperedPi1` of the Galois data `DGv D v` of `X̲_v` at the chosen valuation `Vv D v`), its

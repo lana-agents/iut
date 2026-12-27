@@ -217,6 +217,7 @@ import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
 import Iut.EtaleTheta.Heisenberg
+import Iut.EtaleTheta.IotaGalois
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
 import Iut.EtaleTheta.MonoTheta
@@ -229,6 +230,7 @@ import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
+import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
 import Iut.EtaleTheta.TemperedActsBy
@@ -249,9 +251,11 @@ import Iut.EtaleTheta.Theta
 import Iut.EtaleTheta.ThetaClassFrob
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassPullAutLift
+import Iut.EtaleTheta.ThetaClassPullEval
 import Iut.EtaleTheta.ThetaClassPullKer
 import Iut.EtaleTheta.ThetaClassSystem
 import Iut.EtaleTheta.ThetaClassTransport
+import Iut.EtaleTheta.ThetaClassValue
 import Iut.EtaleTheta.ThetaCohomology
 import Iut.EtaleTheta.ThetaCuspInertia
 import Iut.EtaleTheta.ThetaCuspIsogeny
@@ -519,9 +523,11 @@ import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.Region
 import Iut.Multiradial.Kummer.Split
+import Iut.Multiradial.Kummer.ThetaGeomNontriv
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.Kummer.ThetaLink2
 import Iut.Multiradial.Kummer.ThetaLink3
+import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
@@ -568,6 +574,7 @@ import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
+import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
@@ -575,6 +582,7 @@ import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaMonoid
@@ -956,6 +964,7 @@ import Iut.Tripod.TpdTorsionRep
 import Iut.Tripod.TwoAdic
 import Iut.Tripod.Unramified
 import Iut.Tripod.WildRamIdx
+import Iut.Util.SkipPremiseIndex
 import Iut.Wall.BPS
 import Iut.Wall.Checks
 import Iut.Wall.Constraints
