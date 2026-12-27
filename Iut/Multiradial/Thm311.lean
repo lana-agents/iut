@@ -196,24 +196,23 @@ variable (D)
 `run`**, as in the paper: "follow immediately from the definitions"), and the last clause, the
 compatibility with the bi-coricity poly-isomorphisms of Thm. 1.5 (iii): (second conjunct) for the
 `V^non`-parts of the `D⊢`-prime-strips (both sides are full poly-isomorphisms; the content is
-`biCoric_eq_univ`), and (third conjunct, WP-ARC) for the whole strips, pairs (`V^non`-part,
-`V^arc`-part), against `biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n'`
-(`restrict0Full_etalePicture`; both sides full, `biCoricArc_eq_univ`). At `V^arc` only the
-**horizontal** arrows enter (`biCoricArc`: horizontal paths of the row `0`; vertical arrows
-induce nothing there), and the fullness of their archimedean portion `horizArc` on `D⊢_w` holds
-**by construction** (a modelling choice). `LatticeUniformization` is not used. The raw output is
-not the paper's (no vertically coric `Ψ^⊥_LGP`, only the positions of the field-side `Ψ⊥` at
-`V^bad` in the packets; the (Ind2)-action is trivial on (b), (c) and the archimedean components;
-`Main.lean`, `raw`). -/
+`biCoric_eq_univ`), and (third conjunct, WP-ARC, WP-ARC3) for the whole strips, pairs (`V^non`-part,
+`V^arc`-part, `restrictAll`), against `biCoricAll h.1 (n, 0) (n', 0)` (WP-ARC3,
+`restrictAll_etalePicture`): the bi-coricity of the whole `D⊢`-prime-strips along paths of the
+lattice, with the **vertical and horizontal** arrows at `V^non` and at `V^arc` (a vertical step uses
+one log-link for both parts; at `V^arc` it induces the mono-analyticisation `vertArcVdash`, `id` or
+`conj` on `D⊢_w`). Both sides are full (`biCoricAll_eq_univ`); the fullness of the archimedean
+portion `horizArc` of a horizontal arrow on `D⊢_w` holds **by construction** (a modelling choice).
+`LatticeUniformization` is not used. The raw output is not the paper's (no vertically coric
+`Ψ^⊥_LGP`, only the positions of the field-side `Ψ⊥` at `V^bad` in the packets; the (Ind2)-action is
+trivial on (b), (c) and the archimedean components; `Main.lean`, `raw`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoric h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
-    ∀ n n' : ℤ, (fun f => (restrict0 f, restrict0Arc f)) '' etalePicture D n n' =
-        biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n' ∧
-      ∀ c ∈ biCoric h.1 (n, 0) (n', 0) ×ˢ biCoricArc 0 n n', ∃ f ∈ etalePicture D n n',
-        (restrict0 f, restrict0Arc f) = c ∧
+    ∀ n n' : ℤ, restrictAll '' etalePicture D n n' = biCoricAll h.1 (n, 0) (n', 0) ∧
+      ∀ c ∈ biCoricAll h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrictAll f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')
 
 /-- **IUT III, Theorem 3.11 (ii), the pieces that are currently formalised**, for the `n`-th
@@ -438,8 +437,8 @@ published inputs, two of them with a **(verify)** mark on the exact form; see `P
 **This is not the full Theorem 3.11** (module docstring; `Plans/Phase1Status.md` lists every
 deviation). In short: (i) is formal given `run` for a raw output without `Ψ^⊥_LGP` (only the
 field-side `Ψ⊥` in the packets), without the `ℤ/2`-action on the archimedean packets, and at
-`V^arc` its last clause uses only the horizontal arrows (full by construction); (ii) and (iii)
-are conjunctions of partial results,
+`V^arc` its last clause uses the vertical and horizontal arrows, the archimedean portion of the
+horizontal ones being full by construction; (ii) and (iii) are conjunctions of partial results,
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
 of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract

@@ -72,7 +72,8 @@ direct sum, over the choices `c : Fin (j+1) → V^arc` of a place for every labe
   The paper normalises the *local holomorphic* integral structure `O` (product of the unit discs of
   the direct summand fields of `⊗_t ℂ ≅ ⊕ ℂ`) to `0`; the two differ by an additive quantity, the
   "discrepancy" of IUT III, Remark 3.9.1 (ii) (the factor `π` of `I_v = π · O_{k_v}` and the factor
-  `2` of Remark 3.9.1 (ii)(a)), which is not computed here (IUT IV, §1).
+  `2` of Remark 3.9.1 (ii)(a)), which is not computed here (IUT IV, §1). For one-label packets it is
+  computed in `ModFrob/ArcPacketHaar.lean` (WP-ARC3): `⊕_v O_{K_v}` has packet log-volume `−log π`.
 * The "radial log-volume" of [AbsTopIII] Prop 5.7 (ii) is not formalised; we use the Lebesgue
   log-volume divided by the real dimension, which has the normalisation stated in the paper
   ("multiplication by `e` adds `1`") **(verify)** that the two agree.
