@@ -44,8 +44,8 @@
 # pass-through only: kumMOD (the inverse of WP-C2's kumFmodEquiv) and the statements about it, its instance at
 # the lattice vertices ht D a and thm311_ii_c_MOD, plus two section variable lines and one module-docstring line. The other WP-K results (kumRegion, kumSplit, MMODk_vertex)
 # use no named hypothesis. No new debt.
-hDGC	464	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
-hEl	155	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
+hDGC	468	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
+hEl	159	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
 # P-LevelsDominated (2026-12-23): `LevelsDominated` (C1, Pi^tp_Ydd <= Pi^tp_{Y'_{N_j}}) is no
 # longer a debt: it is PROVED for the Tate curve X = E_q \ {O} over complete nonarchimedean K
@@ -294,7 +294,7 @@ Phase1StripHyp	14	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # = 14; LatticeUniformization 18 -> 19 (Thm311.lean, docstring of Thm311i: it is NOT used by thm311). The third
 # conjunct of Thm311i (V^arc, restrict0Full_etalePicture) uses Phase1StripHyp only; Phase1Hyp is unchanged.
 # PR #90 merge with main (2026-12-26): recount, Phase1Hyp 23 -> 22 lines (no docstring of this PR mentions it).
-Phase1Hyp	22	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+Phase1Hyp	27	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)) and AbsTopIIIThm19Rat (WP-IIID), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -440,6 +440,12 @@ TempSlimPiX	40	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIM
 # hDGC 400 -> 404, hEl 95 -> 99: the signatures of NFGlobal.exists_iso_lift, toDcirc_bijective, toD_bijective in the
 # new file (recounted with shell_lint.sh --debts).
 CmodSemiAbsConj	17	WP-H2c	Delta-preserving automorphisms of pi_1(C_Fmod) act on Gal(Fbar/F_mod) by conjugation by an element of Gal(Fbar/F_mod): consequence of [AbsTopIII] Sect. 5 (l.6320-6326, Aut(X) = Out(Pi_X) compatibly with Out(G_F), by the functoriality of Thm 1.9; Rem 1.9.5 (i); [Mzk15] Thm 3.4) for X = C_Fmod together with the elementary step "field of moduli of C_F is F_mod = Q(j)" (NOT stated verbatim in the papers); the repository's proof of the C_K analogue (ckSemiAbsConj) does not apply (quadratic twists of X_Fmod)
+# WP-IIID (2026-12-26, Multiradial/Kappa/Thm311iiid.lean): new debt AbsTopIIIThm19Rat (consumer: the kappa-coric part of
+# IUT III Thm 3.11 (iii)(d), kapPoly_nonempty / Thm311iiidKappa). Only the existence of the natural surjection is assumed;
+# the group-theoretic reconstruction from an abstract pi_1(D^circ) is replaced by Phase I's Mmod.allRelated (hEl, hDGC, hS, hj).
+# Recount: hDGC 464 -> 468, hEl 155 -> 159 (docstring mentions in Kappa/Thm311iiid.lean, Thm311.lean, Main.lean, and the
+# pass-through h.hEl/h.hDGC in thm311_iii_pieces); Phase1Hyp 22 -> 27 (new conjunct, Phase1Hyp.prRat, prRat_surjective, docstrings).
+AbsTopIIIThm19Rat	14	WP-IIID	the natural surjection pi_1^rat(C_Fmod) = Gal(LbarC/F_mod(x)) ->> pi_1(C_Fmod) (continuous, compatible with the projections to Gal(Fbar/F_mod)), as used in IUT I Ex 5.1 (i) (iut1.txt l.7445-7458), whose group-theoretic construction from pi_1(D^circ) is attributed there to [AbsTopIII] Thm 1.9 (a), (d), (e) (abstop3.txt l.1965-2050); classical (SGA 1 Exp. V Prop. 8.2, generic point); published; expected provable in the library from GaloisPi1.pi1 (not done); the Prop does not single out the natural surjection (results hold for every such pr)
 # WP-B1 (MR30 Phase I, 2026-12-23): EtaleTheta/Env/ThetaMonoid.lean (theta monoids of a model environment, finite
 # level), Multiradial/MonoTheta/ThetaMonoid.lean (at the genuine envD hv N x, class x still an input) and
 # EtaleTheta/Env/EtThThm16.lean (new Phase I debt EtThThm16, plan §3.1 #14). tempThetaAutLift_of_etThThm16 reduces the
