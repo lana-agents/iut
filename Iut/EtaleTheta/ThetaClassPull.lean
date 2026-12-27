@@ -5,6 +5,7 @@ Authors: LANA Project
 -/
 import Iut.EtaleTheta.ThetaClassTransport
 import Iut.EtaleTheta.ThetaKerTheta
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # MR14's theta system, chosen, and its class on a subgroup of `Π^tp_X̲` (WP-B0c)
@@ -306,3 +307,7 @@ def thetaClassPull (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
 end Pull
 
 end Iut.EtaleTheta.CoordChange
+
+-- the statements above are slow for Lean's premise-selection indexes (minutes each when the
+-- `.olean` is written); see `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

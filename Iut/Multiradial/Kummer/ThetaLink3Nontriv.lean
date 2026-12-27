@@ -144,7 +144,7 @@ attribute [local instance low] Classical.propDecidable
 
 open Anabelian Anabelian.Genuine CurvesJacobian CurvesJacobian.Cusp
 
-/-! ### (O1) at the Tate curve: the early clauses of `exists_thetaSys` are also satisfied by trivial classes -/
+/-! ### (O1) at the Tate curve: the early clauses of `exists_thetaSys` hold for trivial classes -/
 
 section System
 
