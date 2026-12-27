@@ -22,11 +22,19 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
   (`thetaSys_kerTheta`), `thetaSys_L0`, the transitions (`thetaSys_transitions`) and, since
   WP-B2c, [EtTh] Prop 1.4 (iii) at Tate points (`thetaSys_points`, MR14's `ClassAtPoint`) and,
   since WP-F2, [EtTh] Prop 1.4 (i) at the cusps in étale form (`thetaSys_cuspTame`, MR14's
-  `CuspTameAt`). The chosen system is known to satisfy only these conclusions (not every property
-  of MR14's construction).
-  This is a *choice*: MR14 does not single out a system; whether the class mod `N` is
-  independent of the choice ([EtTh] Thm 1.6-type rigidity) is not proved here; the point and
-  cusp clauses exclude the trivial choice (`Kummer/ThetaGeomNontriv.lean`).
+  `CuspTameAt`), and, since WP-RIG, the explicit form `ThetaSysExplicit` (`thetaSys_explicit`:
+  `L_j = K₀(ι g_X, ι g_Y)`, `η_j = ι F` for `g_X, g_Y, F ∈ K(E_q)` with prescribed values at Tate
+  points; the data MR14's proof builds the system from). The chosen system is known to satisfy
+  only these conclusions (not every property of MR14's construction).
+  `Classical.choose` makes **no real choice** of system: every system satisfying
+  `ThetaSysExplicit` is the chosen one (`eq_thetaSys_of_explicit`, `ThetaSysUnique.lean`, proved
+  from `eq_of_hasTateValue`), so the class mod `N` computed from any system satisfying the
+  specification is `thetaClassPull` (`classOfIotaP_eq_thetaClassPull`). Without the explicit clause
+  (the specification up to WP-F2) it was not decided whether the class is independent of the
+  system; the point and cusp clauses exclude the trivial choice
+  (`Kummer/ThetaGeomNontriv.lean`). This uniqueness is **not** [EtTh] Thm 1.6 (anabelian
+  rigidity, the debt `EtThThm16`): the system is normalised by its values at points, so it has
+  no `O^×`-multiple or `ℤ`-conjugate indeterminacy at all.
 * `ThetaYddCompat h2 h12 hs hO hgp hC hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
   (`ι = iota`: `Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` of `ThetaClassTransport.lean`, `Π^tp_Ÿ = piYddotX`
   of the chosen system and MR14's Tate data `tateDataX`). A statement about constructed objects
@@ -36,7 +44,7 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
   `ThetaYddCompat`. Depends on the data only through `E`, `ℓ`, `M`, `C`, `t`, `s`, `O`, `V`, `P`,
   the chosen system, and the non-canonical `omegaEquiv hC : Ω(E) ≃ₐ[K] K(Ē_q)^alg` (chosen by
   `IsAlgClosure.equiv`, pinned down only on `K(E)`); independence of the class from `omegaEquiv`
-  is not proved, as for the system.
+  is not proved (unlike the independence of the system, `ThetaSysUnique.lean`).
 -/
 
 universe u
