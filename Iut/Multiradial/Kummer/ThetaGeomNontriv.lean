@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
+import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 /-!
 # Geometric nontriviality of the genuine theta class (MR30 Phase I, WP-F2)
@@ -82,11 +83,11 @@ lemma exists_mu_pow_ne_one {Ω : Type*} [Field Ω] [IsSepClosed Ω] [CharZero Ω
     ∃ ζ : Mu (2 * m * (k + 1)) Ω, (ζ ^ (2 * m)) ^ k ≠ 1 := by
   haveI : NeZero ((2 * m * (k + 1) : ℕ) : Ω) := ⟨Nat.cast_ne_zero.2 (NeZero.ne _)⟩
   obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Ω (2 * m * (k + 1))
-  refine ⟨hz.toRootsOfUnity, fun h1 => ?_⟩
+  have hz0 : z ≠ 0 := hz.ne_zero (NeZero.ne _)
+  refine ⟨Mu.mk (Units.mk0 z hz0) (Units.ext (by simpa using hz.pow_eq_one)), fun h1 => ?_⟩
   have h2 : z ^ (2 * m * k) = 1 := by
-    have := congrArg (fun u : Mu (2 * m * (k + 1)) Ω => ((u : Ωˣ) : Ω)) h1
-    simp only [← pow_mul] at this
-    simpa [IsPrimitiveRoot.val_toRootsOfUnity_coe] using this
+    have := congrArg (fun u : Mu (2 * m * (k + 1)) Ω => ((Mu.val u : Ωˣ) : Ω)) h1
+    simpa [← pow_mul] using this
   have h3 := (hz.pow_eq_one_iff_dvd _).1 h2
   have h4 : 2 * m * k < 2 * m * (k + 1) := by
     have : 0 < 2 * m := by omega
