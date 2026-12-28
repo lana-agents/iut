@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 9806 declarations. Full closure (with proofs): 92926 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 9871 declarations. Full closure (with proofs): 93116 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -19,10 +19,10 @@ Statement closure (types and bodies of definitions, no proofs): 9806 declaration
 | `EllipticCurves` | 18 | 1060 |
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
-| `Init` | 224 | 1312 |
-| `Iut` | 4836 | 14687 |
+| `Init` | 226 | 1319 |
+| `Iut` | 4899 | 14849 |
 | `LocalClassFieldTheory` | 256 | 2138 |
-| `Mathlib` | 2317 | 24450 |
+| `Mathlib` | 2317 | 24471 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 1831 |
 | `PadicLogVolume` | 4 | 51 |
@@ -44,19 +44,19 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `KummerLift` (max 19) | MR21 | `Iut.Multiradial.PrimeStrip.KummerLift` | — | no |
 | `DeltaCharacteristic` (max 55) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
 | `TempRecon` (max 6) | MR18 | `Iut.Multiradial.PrimeStrip.TempRecon` | — | no |
-| `PivCountable` (max 107) | MR18 | `Iut.Multiradial.PrimeStrip.PivCountable` | — | yes |
+| `PivCountable` (max 118) | MR18 | `Iut.Multiradial.PrimeStrip.PivCountable` | — | yes |
 | `IsThetaRootModel` (max 9) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
 | `GalFibreSurj` (max 14) | MR13 | `Iut.Multiradial.PrimeStrip.GalFibreSurj` | — | yes |
-| `PivGalSurj` (max 65) | MR13 | `Iut.Multiradial.PrimeStrip.PivGalSurj` | — | yes |
+| `PivGalSurj` (max 76) | MR13 | `Iut.Multiradial.PrimeStrip.PivGalSurj` | — | yes |
 | `CanLift27ArithNonCM` (max 9) | pi1 | `AffOrbicurve.CanLift27ArithNonCM` | — | yes |
 | `Phase1StripHyp` (max 19) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
 | `Phase1Hyp` (max 28) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
-| `ThetaYddCompat` (max 28) | WP-B0c/Phase II | `Iut.EtaleTheta.CoordChange.ThetaYddCompat` | — | yes |
-| `ThetaYddCompatV` (max 113) | WP-B0c/Phase II | `Iut.Multiradial.MonoTheta.ThetaYddCompatV` | — | yes |
+| `ThetaYddCompat` (max 34) | WP-B0c/Phase II | `Iut.EtaleTheta.CoordChange.ThetaYddCompat` | — | yes |
+| `ThetaYddCompatV` (max 116) | WP-B0c/Phase II | `Iut.Multiradial.MonoTheta.ThetaYddCompatV` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `ThetaYCompat`, `ThetaYCompatV`, `EtThThm16Pull`, `EtThThm16V`, `TempAugSurjV`, `TempChiGeomV`, `CoverCommGen`, `ThetaCommGenV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `ThetaYCompat`, `ThetaYCompatV`, `EtThThm16Pull`, `EtThThm16V`, `TempChiGeomV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
@@ -480,7 +480,7 @@ The `Prop` fields of structures recorded in the shell-lint allowlist (tag `def`:
 
 | tag | entries in the allowlist | structure in the closure | field read |
 |---|---|---|---|
-| `def` | 1124 | 664 | 609 |
+| `def` | 1124 | 664 | 610 |
 | `shell` | 30 | 0 | 0 |
 | `statement` | 49 | 0 | 0 |
 | `baseline` | 689 | 333 | 326 |
@@ -824,7 +824,7 @@ Entries not tagged `def` with their structure in the closure:
 
 ## 6. Model layer by name
 
-Definitions of `Iut` outside the prefixes of §4 with `model` in the name (100).
+Definitions of `Iut` outside the prefixes of §4 with `model` in the name (101).
 
 Listed for review only: most of them are the mathematical notion of a model (the model Frobenioids of [FrdI] §5, Galois-model Frobenioids, the record model of orbicurves), not the model layer.
 
@@ -918,6 +918,7 @@ Listed for review only: most of them are the mathematical notion of a model (the
 - `Iut.Multiradial.PrimeStrip.tmModel` (`Iut.Multiradial.PrimeStrip.Arc`) **S**
 - `Iut.Multiradial.PrimeStrip.transportModelEquiv` (`Iut.Multiradial.PrimeStrip.MonoAn`) **S**
 - `Iut.Multiradial.PrimeStrip.vdashModelEquiv` (`Iut.Multiradial.PrimeStrip.MonoAn`) **S**
+- `Iut.Multiradial.Raw.arcModModel` (`Iut.Multiradial.Raw`) **S**
 - `Iut.Multiradial.Raw.modelModEmb` (`Iut.Multiradial.Raw`) **S**
 - `Iut.Multiradial.Raw.modelSplitEmb` (`Iut.Multiradial.RawSplit`) **S**
 - `Iut.Multiradial.Theater.LabCuspModel.cuspEquivQ` (`Iut.Multiradial.Theater.LabCuspModel`) **S**
