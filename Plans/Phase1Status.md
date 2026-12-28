@@ -372,7 +372,9 @@ Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll
    nothing at `v`.
 
 **How much this asserts.** Several conjuncts hold by construction or by definition: (i).1; the
-fullness in (i).2, (i).3 and (iii).1; (ii).1; (ii).11; the surjectivity half of (ii).14. The
+fullness in (i).2, (i).3 and (iii).1; (iii).3's compatibility with the horizontal arrows (by
+construction); in (iii).4, (av) partly by definition, the last `α∘φ` clause (formal by definition of
+`×μ`) and `n,◦R ⥲ n+1,◦R` (the identity, by construction); (ii).1; (ii).11; the surjectivity half of (ii).14. The
 Frobenius-like sides of (ii), (iii) are the same for every vertex. §1, §2 and the docstrings of
 `Thm311.lean` say which is which. A checker should read `thm311` as "these definitions and their
 stated properties exist and are consistent under `Phase1Hyp D`", **not** as IUT III, Theorem 3.11.
@@ -407,7 +409,7 @@ Result on `main` at 5a03944 plus this PR (the PR does not change the closure of 
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  The remaining 56 identifiers of `scripts/debts.txt` are not reached (§3.2 there). These include
+  The remaining 55 identifiers of `scripts/debts.txt` are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
@@ -429,7 +431,8 @@ Result on `main` at 5a03944 plus this PR (the PR does not change the closure of 
   in lana-agents dependencies (`TemperedFundamentalGroups`/`SemistableReduction`, `OrbicurveCores`,
   `Pi1`, `PadicField`, `TateCurvesTheta`, `Uniformization`, …), none in `Iut`. Since `thm311` has no
   hypothesis besides `h`, every structure of these whose fields are read is constructed inside the
-  closure; none is an open input. They remain unclassified (MR0 baseline).
+  closure, not an open input: the fields of `D` and of the quantified hypotheses (`Phase1Hyp D`, the
+  proof `hY` of `ThetaYddCompatV`) are given, not constructed. They remain unclassified (MR0 baseline).
 
 ### 6.3 The theta-pilot objects of `thm311` and `thetaPilotOn` (ROADMAP shell #40)
 

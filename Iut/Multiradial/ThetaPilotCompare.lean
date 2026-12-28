@@ -21,7 +21,7 @@ possible images of a Θ-pilot object under `alg`, so the comparison asked for by
 possible images of the constructed Θ-pilot lie in `thetaPilotOn`") cannot be stated yet. What
 can be said, and is proved here, is that both sides use **the same elements**:
 
-* `PsiLGP.coe_gaussUnit`: the generator of `Ψ⊥` at the index `i` is `q_v^{(i+1)²}`, with
+* `PsiLGP.coe_gaussUnit_eq_qroot`: the generator of `Ψ⊥` at the index `i` is `q_v^{(i+1)²}`, with
   `q_v = D.qroot (D.V.sectFin v)` (by definition);
 * `scaleEltAt_eq_incl_gaussUnit`: the theta value that `thetaPilotOn` places in the factor `l`
   of the capsule `i` is the inclusion `1 ⊗ ⋯ ⊗ γ_i ⊗ ⋯ ⊗ 1` of the generator `γ_i` of `Ψ⊥` at the
