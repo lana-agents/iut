@@ -72,11 +72,17 @@ its Tate structure, `s_v`, `O_v`, `Vv D v`, `gammaV hv`), as in WP-PSI3.
 
 * The debts above; `PivTempDense` has no proof in tfg's model (tfg constructs elements of `Π^tp`
   only as Galois elements of a base point or through a change of base point).
-* WP-PSI3's gaps (3)–(7) are unchanged: only an open subgroup `Fix(T)` and level `m`, only the
-  `l`-th power `(q_v^{(j+1)²})^ℓ` (`X̲_v`, not `X̿_v`), the sign `svSign` is undetermined,
-  `σ ∈ Gal(k̄/K_v)` is not compared with `Gal(\bar{ℚ}_p/K_v)` (`gaussEt`'s group), and the
-  flagged compatibility of `thetaClassV`. `T` is not explicit (it comes from a basis of the
-  residues of a finite extension).
+* WP-PSI3's gaps (3), (4), (5), (7) are unchanged: only an open subgroup `Fix(T)` and level `m`,
+  only the `l`-th power `(q_v^{(j+1)²})^ℓ` (`X̲_v`, not `X̿_v`), the sign `svSign` is
+  undetermined, and the flagged compatibility of `thetaClassV`. `T` is not explicit (it comes
+  from a basis of the residues of a finite extension).
+* Gap (6) (`Gal(k̄/K_v)` against `Gal(\bar{ℚ}_p/K_v)`, the group of `gaussEt`) is written out by
+  **`gaussKummer_eval`** (proved; generic `psi_evalTriv_kummer`, `psi_evalTriv_h1Proj`): for
+  every `K_v`-embedding `ψ : \bar{ℚ}_p → k̄` and `σ` fixing `μ_{m+1}`, the scalar `σ(β)/β` of
+  `thetaGaussRecovered_holds` is `ψ` of the value at `σ|_{\bar{ℚ}_p}` (`resOf ψ σ`) of the
+  mod-`(m+1)` reduction of `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1} ∈ H¹(Gal(\bar{ℚ}_p/K_v), Ẑ(1))`.
+  Only values at elements acting trivially on `μ_{m+1}` are compared (not the classes on all of
+  `G_{K_v}`), and inflation to `Π_v` (H3) is not used.
 -/
 
 universe u w
@@ -560,8 +566,8 @@ theorem psi_evalTriv_kummer (ψ : Q →ₐ[K] Ω) (a : Kˣ) (τ : Ω ≃ₐ[K] �
 omit [HasKummerRoots n K Q] in
 /-- **The same for the mod-`k.n` reduction of `κ(a) ∈ H¹(Gal(Q/K), Ẑ(1))`** (proved;
 `h1Proj_kummerZHat`, `psi_evalTriv_kummer`), `Q` separably closed. -/
-theorem psi_evalTriv_h1Proj [IsGalois K Q] [IsSepClosed Q] (ψ : Q →ₐ[K] Ω) (k : KummerIndex K) (a : Kˣ)
-    (τ : Ω ≃ₐ[K] Ω) (hτ : ∀ y : Ω, y ^ k.n = 1 → τ y = y) {β : Ω}
+theorem psi_evalTriv_h1Proj [IsGalois K Q] [IsSepClosed Q] (ψ : Q →ₐ[K] Ω) (k : KummerIndex K)
+    (a : Kˣ) (τ : Ω ≃ₐ[K] Ω) (hτ : ∀ y : Ω, y ^ k.n = 1 → τ y = y) {β : Ω}
     (hβ : β ^ k.n = algebraMap K Ω a) (hβ0 : β ≠ 0) :
     ψ ((Mu.val (ContH1.evalTriv (resOf ψ τ) (resOf_smul_mu ψ τ k.n hτ)
       (h1Proj K Q k (kummerZHat K Q a))) : Qˣ) : Q) = τ β / β := by

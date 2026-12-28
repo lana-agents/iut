@@ -90,7 +90,8 @@ WP-B2c); at `Π_v` it depends on `D` through `K_v`, `X̲_v`, its Tate structure,
    while `gaussEt` lives in `H¹(Gal(\bar{ℚ}_p/K_v), Ẑ(1))`; the statement is the Kummer character
    of the element `g` itself, the comparison of the two Galois groups (through a `K_v`-embedding
    `\bar{ℚ}_p → Ω_v`) is not written out. Inflation from `G_{K_v}` to `Π_v` (debt H3 at `V^bad`)
-   is not used: the values are computed at elements of `Π_v`.
+   is not used: the values are computed at elements of `Π_v`. *Written out in
+   `ThetaEvalAdapted.lean` (WP-PSI4, `gaussKummer_eval`)* for `σ` fixing `μ_{j+1}`.
 7. **Flagged compatibility.** At `Π_v` the class `thetaClassV` exists only under the flagged
    compatibility of `ThetaClassV.lean` (no published source; possibly false as formalised); the
    generic results hold for every subgroup satisfying it, and for `thetaClassFull` without it.
