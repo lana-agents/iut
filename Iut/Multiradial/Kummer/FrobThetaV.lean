@@ -141,6 +141,41 @@ lemma kumV_apply (a : (Kv D v)ˣ) (N : ℕ+) :
       (kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a))) :=
   rfl
 
+/-- Pulling back `κ ∘ aug` along `e` is restricting `κ` along the pulled-back augmentation
+(**by definition**). -/
+lemma pullEtaT_comp_aug {PX G μ : Type u} [Group PX] [Group G] [CommGroup μ]
+    [TopologicalSpace PX] {P : Type u} [Group P] [TopologicalSpace P] (e : P ≃ₜ* PX)
+    (aug : PX →* G) (PYdd : Subgroup PX) (κ : G → μ) :
+    pullEtaT e (fun γ : PYdd => κ (aug γ)) = resAug (pullAug aug e) (pullSub e PYdd) κ :=
+  rfl
+
+set_option maxHeartbeats 400000 in
+-- the augmentations are unfolded at the genuine objects
+/-- The augmentation `P → G_{K_v}` of `CoordChange` at `Π^tp_Ÿ̲` is `augTemp` (**by definition**). -/
+lemma augP_eq (γ : piYddTemp hv) :
+    CoordChange.augP (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
+      (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) γ = augTemp D v γ :=
+  CoordChange.augP_apply _ _ _ γ
+
+/-- `kummerCocycleK` unfolded (**by definition**). -/
+lemma kummerCocycleK_rootV (N : ℕ+) (a : (Kv D v)ˣ) (σ : GKV D v) :
+    kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a) σ =
+    KummerTheory.muMap (N : ℕ) (KummerTheory.Curve.kbar (Kv D v) (OmV D v)) (OmV D v)
+      (kummerFun (rootV D v N a) (smul_pow_of_pow_eq (rootV_pow N a)) σ) := by
+  unfold kummerCocycleK
+  rfl
+
+/-- The pulled-back Kummer cocycle of `CoordChange.kumAug` at `Π^tp_Ÿ̲`, pointwise. -/
+lemma kumAug_pt (N : ℕ+) (a : (Kv D v)ˣ) (γ : piYddTemp hv) :
+    KummerTheory.muMap (N : ℕ) (KummerTheory.Curve.kbar (Kv D v) (OmV D v)) (OmV D v)
+      (kummerFun (rootV D v N a) (smul_pow_of_pow_eq (rootV_pow N a))
+        (CoordChange.augP (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
+          (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) γ)) =
+      kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a) (augTemp D v γ) :=
+  (congrArg (fun σ => KummerTheory.muMap (N : ℕ) (KummerTheory.Curve.kbar (Kv D v) (OmV D v))
+    (OmV D v) (kummerFun (rootV D v N a) (smul_pow_of_pow_eq (rootV_pow N a)) σ))
+      (augP_eq hv γ)).trans (kummerCocycleK_rootV N a (augTemp D v γ)).symm
+
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
 /-- **`clsV` of the pulled-back Galois Kummer class is `kumV`** (**proved**,
@@ -148,11 +183,17 @@ set_option maxHeartbeats 1000000 in
 theorem clsV_kumAug (N : ℕ+) (a : (Kv D v)ˣ) :
     clsV hv N (CoordChange.kumAug (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
       (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) (N : ℕ) a) =
-      kumV hv a N :=
-  (clsVFun_eq_of_cohomologous hv N _ _ (CoordChange.cohomologous_repCocycle_kumAug
-    (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M) (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) (N : ℕ) _
-    (actDD_augTemp_smul hv N) a (rootV D v N a) (rootV_pow N a))).trans
-    ((congrArg QuotientGroup.mk (funext fun _ => rfl)).trans (kumV_apply hv a N).symm)
+      kumV hv a N := by
+  have h1 := CoordChange.cohomologous_repCocycle_kumAug
+    (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M) (canonicalValuationSubring (Kv D v))
+    (Vv_comap D v) (piYddTemp hv) (N : ℕ) (actDD (augTemp D v) (psiMu (N : ℕ)) (piYddTemp hv))
+    (actDD_augTemp_smul hv N) a (rootV D v N a) (rootV_pow N a)
+  have h3 := pullEtaT_comp_aug (pivEquivTemp D v hv) (augTemp D v)
+      (piYddTemp hv) (kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a))
+  have h5 := congrArg (fun f => (QuotientGroup.mk (pullEtaT (pivEquivTemp D v hv) f) :
+    ClsV hv N)) (funext (kumAug_pt hv N a))
+  refine Eq.trans (clsVFun_eq_of_cohomologous hv N _ _ h1) (Eq.trans h5 ?_)
+  exact (congrArg QuotientGroup.mk h3).trans (kumV_apply hv a N).symm
 
 /-! ### The Frobenius-like container, `Θ_F` and `Ψ_F` at `v` -/
 
@@ -187,7 +228,11 @@ def kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV hv 
 /-- **`kumFrobV Θ_F = ∞θ_env`**. **By definition** (`kumFrob_thetaFrob`, `infTheta`); not a proof
 of IUT II, Prop. 3.3. -/
 theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) = infTheta hv h :=
-  rfl
+  funext fun N => (CoordChange.kumFrobComp_apply (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
+      (thetaFV hv) N).trans ((congrArg (clsV hv N) (CoordChange.kumFrob_thetaFrob (norm_two_Kv hv)
+        twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v)
+        (piYddTemp hv) h (N : ℕ))).trans (clsV_thetaClassV hv h N))
 
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
@@ -195,9 +240,15 @@ set_option maxHeartbeats 1000000 in
 (**proved**, `CoordChange.kumFrobAll_constF` and `clsV_kumAug`). -/
 theorem kumFrobV_constFV (h : ThetaYddCompatV hv) (a : (Kv D v)ˣ) :
     kumFrobV hv h (constFV hv a) = kumV hv a :=
-  funext fun N => (congrArg (clsV hv N) (CoordChange.kumFrob_constUnit
-    (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC
-    (Vv_comap D v) (piYddTemp hv) h (N : ℕ) a)).trans (clsV_kumAug hv N a)
+  funext fun N => (CoordChange.kumFrobComp_apply (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
+      (constFV hv a) N).trans ((congrArg (clsV hv N) ((congrArg (CoordChange.kumFrob
+        (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC
+        (Vv_comap D v) (piYddTemp hv) h (N : ℕ)) (CoordChange.constF_apply (norm_two_Kv hv)
+        twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff a N)).trans
+      (CoordChange.kumFrob_constUnit (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+        mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (N : ℕ) a))).trans
+      (clsV_kumAug hv N a))
 
 /-- **The Kummer image of the constants `O^×_{K_v}` is `M^×_TM`** (**proved**). -/
 theorem map_unitsF (h : ThetaYddCompatV hv) :

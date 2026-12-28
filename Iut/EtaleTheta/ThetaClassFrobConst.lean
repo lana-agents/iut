@@ -295,6 +295,11 @@ def augP : P →* Gk K (Ω E) :=
   (Env.augT (galoisData E ℓ M false) O V hV).comp P.subtype
 
 omit [CompleteSpace K] [IsUltrametricDist K] in
+lemma augP_apply (γ : P) :
+    augP O hV P γ = Env.augT (galoisData E ℓ M false) O V hV (γ : TempPi _ O V hV) :=
+  rfl
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
 lemma continuous_augP : Continuous (augP O hV P) :=
   (Env.continuous_augT _ O V hV).comp continuous_subtype_val
 
