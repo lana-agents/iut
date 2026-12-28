@@ -57,8 +57,8 @@ with them times out at the concrete `G_v` (unification against the structurally 
 * **`packetVol_smul`**: the log-volume of every region in every summand is invariant under the
   copies of `Ism` acting on the genuine packets (the (Ind2)-invariance discussed above).
 
-**Not done here.** The `ℤ/2`-copies at `V^arc` (`IsmFull`) do not act on the archimedean packets
-(`arcIntegralF` is in model coordinates and has no volumes).
+**Not done here.** The `ℤ/2`-copies at `V^arc` (`IsmFull`) act on the archimedean packets in
+`LogShell/ArcIsmPacket.lean` (WP-RAW4).
 -/
 
 noncomputable section

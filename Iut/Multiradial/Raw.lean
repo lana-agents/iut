@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Global.KummerMMOD
-import Iut.Multiradial.LogShell.ArcPacketVol
+import Iut.Multiradial.LogShell.ArcIsmPacket
 import Iut.Multiradial.LogShell.IsmPacket
 import Iut.Multiradial.LogShell.PacketIntegral
 import Iut.Multiradial.MonoTheta.GaussSS
 
 /-!
-# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW, WP-RAW2, WP-RAW3)
+# The components of the raw output of IUT III, Theorem 3.11 (i) (MR30 WP-RAW, WP-RAW2/3/4)
 
 IUT III, Theorem 3.11 (i) lists the data (a), (b), (c) of the multiradial representation, "regarded
 up to the indeterminacies (Ind1), (Ind2)". This file builds, as functors on the input groupoid
@@ -71,19 +71,22 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   as the component (b') `splitPosF` (`RawSplit.lean`; since WP-PSI defined from the Kummer
   classes `PsiLGP.psiLGP`, `Multiradial/PsiLGP.lean`); `Ψ^ss_gau` is kept here because WP-K/WP-ii
   use `gaussRun`.
-* **(a), archimedean packets** (`arcIntegralF`, datum `arcIntegralRun`, WP-ARC): `P ↦ ∏_j
-  Set (log(S_j; D⊢_∞))` in the coordinates of the model (`LogShell.ArcPkt`, `⊗_{t ≤ j} ⊕_{v ∈ V^arc}
-  ℂ` as a real Hilbert space); the datum is the closed unit ball of the tensor product Hermitian
-  metric, the integral structure of IUT III, Prop. 3.2 (ii) at `v_ℚ = ∞` (`LogShell.arcIntegral`;
-  the norm on elementary tensors is proved to be the product of the direct sum metrics,
-  `norm_sq_arcTprod`). The value and the datum do not depend on `P`; naturality holds by
-  construction; the independence of the identifications (label permutations, id/conj on each
-  factor) is proved (`ArcReading.image_act_arcIntegral`).
-* **(a), archimedean log-volumes** (`arcNvolF`, datum `arcNvolRun`, WP-ARC2): the
-  procession-normalised log-volume at `v_ℚ = ∞` (`LogShell.arcProcVol`, IUT III, Prop. 3.9 (i),
-  (ii)), in the same coordinates; normalised by the mono-analytic integral structures (not by the
-  local holomorphic ones, see `LogShell/ArcPacketVol.lean`). Naturality holds by construction; the
-  packet-normalisation and the independence of the identifications are proved.
+* **(a), archimedean packets** (`arcIntegralF`, datum `arcIntegralRun`, WP-ARC, WP-RAW4):
+  `P ↦ ∏_j Set (log(S_j; P_∞))`, `log(S_j; P_∞) = ⊗_{t ≤ j} ⊕_{v ∈ V^arc} log(P_{j,t,v})` the
+  genuine packet `LogShell.ArcPacket P j` of WP-RAW4 (the model packet `LogShell.ArcPkt D j`, a real
+  Hilbert space, read through all identifications `C(P_{j,t,v}) ≃ O^▷_ℂ`, compatibly with the
+  changes of identification, `LogShell/ArcIsmPacket.lean`); the datum is the closed unit ball of
+  the tensor product Hermitian metric, the integral structure of IUT III, Prop. 3.2 (ii) at
+  `v_ℚ = ∞` (`LogShell.arcIntegralAt`; the norm on elementary tensors is proved to be the product
+  of the direct sum metrics, `norm_sq_arcTprod`). Naturality is proved
+  (`LogShell.map_image_arcIntegralAt`). Until WP-RAW4 this component was the input-independent
+  functor of the model coordinates, with naturality by construction.
+* **(a), archimedean log-volumes** (`arcNvolF`, datum `arcNvolRun`, WP-ARC2, WP-RAW4): the
+  procession-normalised log-volume at `v_ℚ = ∞` (WP-ARC2's `LogShell.arcProcVol`, IUT III,
+  Prop. 3.9 (i), (ii)) of regions of the genuine packets (`LogShell.arcProcVolAt`, read through
+  some identifications; independent of them, `LogShell.arcPacketVolAt_eq`); normalised by the
+  mono-analytic integral structures (not by the local holomorphic ones, see
+  `LogShell/ArcPacketVol.lean`). Naturality is proved (`LogShell.arcProcVolAt_map`).
 * **(c), the number field** (`modF`, datum `modRun`): the input-independent functor with value
   `Set (∏_{w fin} K_w × ∏_{w arc} K_w)` and datum `M^⊛_MOD(∘D^⊚)` (WP-C2's `Global.MMODk` at the
   tautological `∘D^⊚`, i.e. the Kummer classes of `F_mod^×`, localised). It **does not depend on
@@ -102,6 +105,15 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   by construction (it is the union over all of them). Theorem 3.11 (i)(c) uses the label `j`; all
   labels are kept because isomorphisms of processions permute the labels of a capsule. Finite
   places only.
+
+* **(c), inside the archimedean packets** (`arcModPosF`, datum `arcModPosRun`, WP-RAW4): for
+  every capsule `j` and label `t ≤ j`, the positions of `M^⊛_MOD(∘D^⊚)` in the factor `t` of
+  `log(S_j; P_∞)`, `1 ⊗ ⋯ ⊗ (σ_v(x_v))_{v ∈ V^arc} ⊗ ⋯ ⊗ 1` (`arcModEmb`, coordinate `z/π`), read
+  through all identifications and all continuous embeddings `σ_v : K_v → ℂ`. IUT III, Thm 3.11
+  (i)(c) puts `M^⊛_MOD` into
+  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ}) = ∏_{v_ℚ ∈ V_ℚ} I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})`; this is the factor
+  `v_ℚ = ∞`, (c') the factors `v_ℚ = p`. Independence of the identifications holds by
+  construction (`arcModModel_stable`); only the relabelling in `arcModPosF_map_run` is a proof.
 
 ## The (Ind2)-action (WP-RAW3)
 
@@ -123,11 +135,35 @@ Proved about the genuine packets:
   as a separate assertion in the paper).
 
 The positions of `M^⊛_MOD` (c') are moved by `Ism` (they are a datum up to (Ind2), as in the
-paper). The (Ind2)-action on (b) (`Ψ^ss_gau`), on (c) (`M^⊛_MOD ⊆ ∏ K_v`) and on the archimedean
-packets (a_∞) is the identity in `Main.lean`. For (c) this is consistent with the paper (the
-field itself is not acted on; its copies in the packets are (c')). For (b) and (a_∞) it is a
-**gap**: (b) is not in the packets, and the `ℤ/2`-copies at `V^arc` do not act on the
-archimedean packets (`arcIntegralF` is in model coordinates).
+paper).
+
+**The `ℤ/2`-copies at `V^arc` (WP-RAW4).** `Ind2At P` acts on the archimedean components (a_∞),
+(a'''_∞), (c'_∞) through its `ℤ/2`-copies: the copy at the summand `v` of the factor `t` acts as
+complex conjugation on `log(P_{j,t,v})` (`LogShell/ArcIsmPacket.lean`; it is the action induced by
+WP-A2's action on the log-shells, `LogShell.arcElem_smul`). The transports are equivariant
+(`arcIntegralF_map_smul`, `arcNvolF_map_smul`, `arcModPosF_map_smul`, from
+`LogShell.ArcPacket.map_smul`). Proved: `smul_arcIntegralRun` (`ℤ/2` fixes `I(S_j; P_∞)`),
+`smul_arcNvolRun` (the archimedean log-volumes are (Ind2)-invariant, IUT III Prop 3.9 (i), (ii) at
+`∞`), `smul_arcModPosRun` (`ℤ/2` fixes the archimedean positions of `M^⊛_MOD`: they are read
+through all identifications, so they are closed under conjugation of summands).
+Only the `ℤ/2` of automorphisms of `C(P_{j,t,v})` acts, i.e. the angular inversion, which is
+complex conjugation. The paper's poly-automorphism of IUT III Prop. 1.2 (vii) is the orbit under
+independent `{±1}` on the radial and the angular factor, so the radial-sign and `−1` copies of
+(Ind2) are not made to act (as in WP-A2's deviation note).
+
+**Why (Ind2) acts trivially on (b) and (c).** The paper's (Ind2) acts on the summands of the
+factors of the tensor packets `I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})` (Thm 3.11 (i), (Ind2)); its (b) and (c)
+are regarded "as a subset of" these packets (Thm 3.11 (i)(b), (c)) and are acted on only through
+them. In `raw D` the subsets of the packets are the components (b') `splitPosF` (acted on by `Ism`
+since WP-RAW3), (c') `modPosF` (`Ism`, WP-RAW3) and (c'_∞) `arcModPosF` (`ℤ/2`, WP-RAW4). The
+components `gaussF` and `modF` are not subsets of the packets: `modF` is the abstract field
+`M^⊛_MOD ⊆ ∏_v K_v` (a datum of the coric `D^⊚`, used by WP-MOD and WP-ii), on which no copy of
+`Ism` or `ℤ/2` acts in the paper; `gaussF` is IUT II's `Ψ^ss_gau(G_v)`, not the paper's (b); its
+unit part `O^×_{k̄}(G_v)` is not acted on by `Ism(G_v)` (which acts on `O^{×μ}(G_v)` only), and
+it is kept because WP-K/WP-ii use `gaussRun`. So the (Ind2)-action on `gaussF`, `modF` is the
+identity, and this is not where the formalisation of (b) falls short of the paper (the gaps of
+(b) are listed above: the theta values, and the multiplicative action of `Ψ⊥_LGP` on
+`∏_j I^ℚ(S_{j+1,j})`, which is not constructed).
 -/
 
 noncomputable section
@@ -587,46 +623,179 @@ theorem modPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
     exact h ⟨y, hy, rfl⟩
   · rw [← TensorPacket.map_comp_apply, IsIso.inv_hom_id, TensorPacket.map_id_apply]
 
-/-! ### (a) The integral structures of the archimedean tensor packets (WP-ARC) -/
+/-! ### (a) The integral structures of the archimedean tensor packets (WP-ARC, WP-RAW4) -/
 
-/-- **(a), regions of the archimedean tensor packets**: `P ↦ ∏_j Set (log(S_j; D⊢_∞))`, in the
-coordinates of the model (`LogShell.ArcPkt D j = ⊗_{t ≤ j} ⊕_{v ∈ V^arc} ℂ`, IUT III, Prop. 3.2).
-The value does not depend on `P` (the model coordinates are the same for every procession). -/
-def arcIntegralF : Input D ⥤ Type := constF (∀ j : Fin (lstar D + 1), Set (LogShell.ArcPkt D j))
+/-- **(a), regions of the archimedean tensor packets**: `P ↦ ∏_j Set (log(S_j; P_∞))`, with
+`log(S_j; P_∞) = ⊗_{t ≤ j} ⊕_{v ∈ V^arc} log(P_{j,t,v})` WP-RAW4's genuine packet
+`LogShell.ArcPacket P j` (elements of the model packet `ArcPkt D j` read through all identifications
+`C(P_{j,t,v}) ≃ O^▷_ℂ`, compatibly with the changes of identification); transported along
+isomorphisms of processions by images under `LogShell.ArcPacket.map` (pull back the identifications
+along the `V^arc`-components of `f`, relabel the factors). Since WP-RAW4 it depends on `P` (until
+WP-RAW4 it was the input-independent functor of the model coordinates). -/
+def arcIntegralF : Input D ⥤ Type where
+  obj P := ∀ j : Fin (lstar D + 1), Set (LogShell.ArcPacket P j)
+  map f := TypeCat.ofHom fun S j => LogShell.ArcPacket.map f j '' S j
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j
+    change LogShell.ArcPacket.map (𝟙 P) j '' S j = S j
+    simp only [LogShell.ArcPacket.map_id, Set.image_id']
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j
+    change LogShell.ArcPacket.map (f ≫ g) j '' S j =
+      LogShell.ArcPacket.map g j '' (LogShell.ArcPacket.map f j '' S j)
+    rw [Set.image_image]
+    simp only [LogShell.ArcPacket.map_comp]
 
-/-- **The datum**: the integral structures `I(S_j; D⊢_∞)` (closed unit balls of the tensor product
-Hermitian metrics, IUT III, Prop. 3.2 (ii) at `v_ℚ = ∞`; `LogShell.arcIntegral`). That they are
-the same through every change of identifications is proved
-(`LogShell.ArcReading.image_act_arcIntegral`). -/
-def arcIntegralRun (_P : Input D) : (arcIntegralF D).obj _P := fun j => LogShell.arcIntegral D j
+/-- **The datum**: the integral structures `I(S_j; P_∞)` (closed unit balls of the tensor product
+Hermitian metrics, IUT III, Prop. 3.2 (ii) at `v_ℚ = ∞`, read through any identification;
+`LogShell.arcIntegralAt`). -/
+def arcIntegralRun (P : Input D) : (arcIntegralF D).obj P := fun j => LogShell.arcIntegralAt P j
 
-/-- The archimedean datum is natural: **holds by construction** (fixed value). The content is
-`LogShell.ArcReading.image_act_arcIntegral` (independence of the identifications). -/
+/-- **The archimedean integral structures are natural** (proved,
+`LogShell.map_image_arcIntegralAt`: relabelling and changes of identification are isometries). -/
 theorem arcIntegralF_map_run {P Q : Input D} (f : P ⟶ Q) :
     (arcIntegralF D).map f (arcIntegralRun D P) = arcIntegralRun D Q :=
-  rfl
+  funext fun _ => LogShell.map_image_arcIntegralAt f
 
-/-! ### (a) The procession-normalised log-volumes of the archimedean packets (WP-ARC2) -/
+/-! ### (a) The procession-normalised log-volumes of the archimedean packets (WP-ARC2, WP-RAW4) -/
 
 /-- **(a), procession-normalised log-volume functions at `v_ℚ = ∞`**:
-`P ↦ (∏_j Set (log(S_j; D⊢_∞)) → ℝ)`, in the coordinates of the model (as `arcIntegralF`). -/
-def arcNvolF : Input D ⥤ Type :=
-  constF ((∀ j : Fin (lstar D + 1), Set (LogShell.ArcPkt D j)) → ℝ)
+`P ↦ (∏_j Set (log(S_j; P_∞)) → ℝ)` on the genuine packets (as `arcIntegralF`), transported by
+precomposition with the preimages under `LogShell.ArcPacket.map`. -/
+def arcNvolF : Input D ⥤ Type where
+  obj P := (∀ j : Fin (lstar D + 1), Set (LogShell.ArcPacket P j)) → ℝ
+  map f := TypeCat.ofHom fun μ S => μ fun j => LogShell.ArcPacket.map f j ⁻¹' S j
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro μ
+    funext S
+    change μ (fun j => LogShell.ArcPacket.map (𝟙 P) j ⁻¹' S j) = μ S
+    congr 1
+    funext j
+    ext s
+    rw [Set.mem_preimage, LogShell.ArcPacket.map_id]
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro μ
+    funext S
+    change μ (fun j => LogShell.ArcPacket.map (f ≫ g) j ⁻¹' S j) =
+      μ (fun j => LogShell.ArcPacket.map f j ⁻¹' (LogShell.ArcPacket.map g j ⁻¹' S j))
+    congr 1
+    funext j
+    ext s
+    rw [Set.mem_preimage, Set.mem_preimage, Set.mem_preimage, LogShell.ArcPacket.map_comp]
 
-/-- **The datum**: the procession-normalised log-volume at `v_ℚ = ∞` (IUT III, Prop. 3.9 (i), (ii);
-`LogShell.arcProcVol`: the average over the capsules of the packet-normalised log-volumes
-`∑_c w(c) · μ^log_c`). Proved about it (`LogShell/ArcPacketVol.lean`): the packet-normalisation
-(`arcProcVol_smul`: scaling by `r > 0` adds `log r`), invariance under every change of the
-identifications (`ArcReading.arcPacketVol_act`) and under `−1` (`arcPacketVol_neg`). Its value on
-the integral structures is `0` **by definition** (`arcProcVol_arcIntegral`). -/
-def arcNvolRun (_P : Input D) : (arcNvolF D).obj _P := LogShell.arcProcVol D
+/-- **The datum**: the procession-normalised log-volume at `v_ℚ = ∞` of the genuine packets
+(IUT III, Prop. 3.9 (i), (ii); `LogShell.arcProcVolAt`, WP-ARC2's `arcProcVol` of the readings
+through some identifications, independent of them, `LogShell.arcPacketVolAt_eq`). Proved about
+`arcProcVol` (`LogShell/ArcPacketVol.lean`): the packet-normalisation (`arcProcVol_smul`),
+invariance under every change of identifications (`ArcReading.arcPacketVol_act`) and under `−1`
+(`arcPacketVol_neg`). Its value on the integral structures is `0` **by definition**
+(`LogShell.arcPacketVolAt_arcIntegralAt`). -/
+def arcNvolRun (P : Input D) : (arcNvolF D).obj P := LogShell.arcProcVolAt P
 
-/-- The archimedean log-volume datum is natural: **holds by construction** (fixed value). The
-content is the invariance `LogShell.ArcReading.arcPacketVol_act` (independence of the
-identifications). -/
+/-- **The archimedean log-volumes are natural** (proved, `LogShell.arcProcVolAt_map`: invariance
+under relabelling, WP-ARC2's `ArcReading.arcPacketVol_act`). -/
 theorem arcNvolF_map_run {P Q : Input D} (f : P ⟶ Q) :
-    (arcNvolF D).map f (arcNvolRun D P) = arcNvolRun D Q :=
-  rfl
+    (arcNvolF D).map f (arcNvolRun D P) = arcNvolRun D Q := by
+  funext S
+  change LogShell.arcProcVolAt P (fun j => LogShell.ArcPacket.map f j ⁻¹' S j) =
+    LogShell.arcProcVolAt Q S
+  rw [← LogShell.arcProcVolAt_map f]
+  congr 1
+  funext j
+  exact Set.image_preimage_eq _ (LogShell.ArcPacket.map_surjective f)
+
+/-! ### (c) The positions of `M^⊛_MOD` in the archimedean packets (WP-RAW4) -/
+
+/-- **The position of `x ∈ ∏_{v ∈ V^arc} K_v` in the factor `t`** of the model archimedean packet,
+through embeddings `σ_v : K_v → ℂ`: `1 ⊗ ⋯ ⊗ (σ_v(x_v))_v ⊗ ⋯ ⊗ 1` in the coordinate `z/π` of
+`LogShell/ArcPacket.lean` (the log-shell is the closed `π`-disc, `I_v = π · O_{K_v}`, so `1 ∈ K_v`
+has coordinate `1/π`). The identification of `log(D⊢_v) = ℝ × log(C^×)` with `K_v` is WP-A2's
+`ArcLogShell.equivClosedBall` (`(x, φ_c) ↦ x + i c`) composed with `σ_v`. -/
+def arcModEmb {j : ℕ} (σ : ∀ v : Varc D, Iut.HodgeTheater.Karc D v →+* ℂ) (t : Fin (j + 1))
+    (x : ∀ v : Varc D, Iut.HodgeTheater.Karc D v) : Fin (j + 1) → Varc D → ℂ :=
+  fun u v => if u = t then σ v (x v) / Real.pi else 1 / Real.pi
+
+/-- **The model positions of `M^⊛_MOD(∘D^⊚)` in the factor `t` of the archimedean packet**: the
+elementary tensors `arcModEmb σ t x` for all `x ∈ M^⊛_MOD` (its `V^arc`-components) and all
+continuous embeddings `σ_v : K_v → ℂ`. -/
+def arcModModel (j : Fin (lstar D + 1)) (t : Fin (j + 1)) : Set (ArcPkt D j) :=
+  {y | ∃ σ : ∀ v : Varc D, Iut.HodgeTheater.Karc D v →+* ℂ, (∀ v, Continuous (σ v)) ∧
+    ∃ x ∈ Global.MMODk (DCircCat.ofThetaData D), y = arcTprod (arcModEmb D σ t x.2)}
+
+/-- **The model positions are stable** (proved): conjugating a summand replaces `σ_v` by its
+complex conjugate (again a continuous embedding; `1/π` is real), relabelling moves the label. -/
+theorem arcModModel_stable (j : Fin (lstar D + 1)) : PosStable (arcModModel D j) := by
+  refine ⟨?_, ?_⟩
+  · rintro b t _ ⟨σ, hσ, x, hx, rfl⟩
+    refine ⟨fun v => if b t v then (starRingEnd ℂ).comp (σ v) else σ v, fun v => ?_, x, hx, ?_⟩
+    · by_cases hb : b t v
+      · simp only [hb, if_true]
+        exact Complex.continuous_conj.comp (hσ v)
+      · simp only [hb]
+        exact hσ v
+    · rw [ArcReading.act_arcTprod]
+      congr 1
+      funext u v
+      simp only [ArcReading.readFactors, ArcReading.flips, arcModEmb, Equiv.refl_symm,
+        Equiv.refl_apply]
+      by_cases hu : u = t
+      · subst hu
+        by_cases hb : b u v <;> simp [hb, map_div₀, Complex.conj_ofReal]
+      · by_cases hb : b u v <;> simp [hu, hb, Complex.conj_ofReal]
+  · rintro π t _ ⟨σ, hσ, x, hx, rfl⟩
+    refine ⟨σ, hσ, x, hx, ?_⟩
+    rw [ArcReading.act_arcTprod]
+    congr 1
+    funext u v
+    simp only [ArcReading.readFactors, ArcReading.relabel, arcModEmb, Bool.false_eq_true,
+      if_false, Equiv.symm_apply_eq]
+
+/-- **(c), label-indexed regions of the archimedean packets**:
+`P ↦ ∏_j (Fin (j+1) → Set (log(S_j; P_∞)))`, transported by images with the relabelling of the
+labels (as `modPosF` at `V^non`). -/
+def arcModPosF : Input D ⥤ Type where
+  obj P := ∀ j : Fin (lstar D + 1), Fin (j + 1) → Set (LogShell.ArcPacket P j)
+  map f := TypeCat.ofHom fun S j s =>
+    LogShell.ArcPacket.map f j '' S j ((Procession.Hom.perm f j).symm s)
+  map_id P := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j s
+    change LogShell.ArcPacket.map (𝟙 P) j '' S j s = S j s
+    simp only [LogShell.ArcPacket.map_id, Set.image_id']
+  map_comp f g := by
+    apply ConcreteCategory.hom_ext
+    intro S
+    funext j s
+    change LogShell.ArcPacket.map (f ≫ g) j ''
+        S j ((Procession.Hom.perm f j).symm ((Procession.Hom.perm g j).symm s)) =
+      LogShell.ArcPacket.map g j '' (LogShell.ArcPacket.map f j ''
+        S j ((Procession.Hom.perm f j).symm ((Procession.Hom.perm g j).symm s)))
+    rw [Set.image_image]
+    simp only [LogShell.ArcPacket.map_comp]
+
+/-- **The datum of (c) inside the archimedean packets** (IUT III, Thm 3.11 (i)(c): "the number
+field `M^⊛_MOD ⊆ I^ℚ(S^±_{j+1}; D⊢_{V_ℚ}) = ∏_{v_ℚ ∈ V_ℚ} I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})`", the factor
+`v_ℚ = ∞`): for every capsule `j` and label `t ≤ j`, the positions of `M^⊛_MOD(∘D^⊚)` in the factor
+`t` of `log(S_j; P_∞)`, **read through all identifications** `C(P_{j,t',v}) ≃ O^▷_ℂ` and all
+continuous embeddings `K_v → ℂ` (`LogShell.posAt` of `arcModModel`). Depends on `P` only through
+the `TM^⊢`-objects of the capsule `j`; the field is the input-independent datum `Raw.modRun`. -/
+def arcModPosRun (P : Input D) : (arcModPosF D).obj P := fun j t =>
+  LogShell.posAt P (arcModModel D j) t
+
+/-- **The archimedean positions of `M^⊛_MOD` are natural.** As for (c'): independence of the
+identifications holds **by construction** (the datum is the union over all identifications and all
+`σ_v`, stable by `arcModModel_stable`); only the relabelling part is a proof
+(`LogShell.map_image_posAt`). -/
+theorem arcModPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
+    (arcModPosF D).map f (arcModPosRun D P) = arcModPosRun D Q :=
+  funext fun j => funext fun s => LogShell.map_image_posAt (arcModModel_stable D j) f s
 
 /-! ### The (Ind2)-action on the packet components (WP-RAW3) -/
 
@@ -745,6 +914,93 @@ theorem modPosF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (S : (mod
     change TensorPacket.map f j p '' (β • S j p ((Procession.Hom.perm f j).symm t)) =
       Ind2At.map f β • (TensorPacket.map f j p '' S j p ((Procession.Hom.perm f j).symm t))
     exact TensorPacket.image_map_smul f j p β (S j p ((Procession.Hom.perm f j).symm t))
+
+/-! ### The `ℤ/2`-copies on the archimedean packets (WP-RAW4) -/
+
+/-- **The (Ind2)-group acts on the regions of the archimedean packets** by images, through its
+`ℤ/2`-copies (complex conjugation on the summands `log(P_{j,t,v})`,
+`LogShell/ArcIsmPacket.lean`). -/
+noncomputable instance arcIntegralAct (P : Input D) :
+    MulAction (Ind2At P) ((arcIntegralF D).obj P) where
+  smul β S j := (fun s => β • s) '' S j
+  one_smul S := funext fun j => by
+    change (fun s => (1 : Ind2At P) • s) '' S j = S j
+    simp only [one_smul, Set.image_id']
+  mul_smul β γ S := funext fun j => by
+    change (fun s => (β * γ) • s) '' S j = (fun s => β • s) '' ((fun s => γ • s) '' S j)
+    rw [Set.image_image]
+    simp only [mul_smul]
+
+theorem arcIntegralF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
+    (S : (arcIntegralF D).obj P) :
+    (arcIntegralF D).map f (β • S) = Ind2At.map f β • (arcIntegralF D).map f S :=
+  funext fun j => by
+    change LogShell.ArcPacket.map f j '' ((fun s => β • s) '' S j) =
+      (fun s => Ind2At.map f β • s) '' (LogShell.ArcPacket.map f j '' S j)
+    rw [Set.image_image, Set.image_image]
+    exact Set.image_congr fun s _ => LogShell.ArcPacket.map_smul f β s
+
+/-- **The `ℤ/2`-copies fix the archimedean integral structures** (proved,
+`LogShell.smul_arcIntegralAt`). -/
+theorem smul_arcIntegralRun {P : Input D} (β : Ind2At P) :
+    β • arcIntegralRun D P = arcIntegralRun D P :=
+  funext fun _ => LogShell.smul_arcIntegralAt β
+
+/-- **The (Ind2)-group acts on the label-indexed regions of the archimedean packets** by images
+(the `ℤ/2`-copies). -/
+noncomputable instance arcModPosAct (P : Input D) :
+    MulAction (Ind2At P) ((arcModPosF D).obj P) where
+  smul β S j t := (fun s => β • s) '' S j t
+  one_smul S := funext fun j => funext fun t => by
+    change (fun s => (1 : Ind2At P) • s) '' S j t = S j t
+    simp only [one_smul, Set.image_id']
+  mul_smul β γ S := funext fun j => funext fun t => by
+    change (fun s => (β * γ) • s) '' S j t = (fun s => β • s) '' ((fun s => γ • s) '' S j t)
+    rw [Set.image_image]
+    simp only [mul_smul]
+
+theorem arcModPosF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
+    (S : (arcModPosF D).obj P) :
+    (arcModPosF D).map f (β • S) = Ind2At.map f β • (arcModPosF D).map f S :=
+  funext fun j => funext fun t => by
+    change LogShell.ArcPacket.map f j ''
+        ((fun s => β • s) '' S j ((Procession.Hom.perm f j).symm t)) =
+      (fun s => Ind2At.map f β • s) ''
+        (LogShell.ArcPacket.map f j '' S j ((Procession.Hom.perm f j).symm t))
+    rw [Set.image_image, Set.image_image]
+    exact Set.image_congr fun s _ => LogShell.ArcPacket.map_smul f β s
+
+/-- **The `ℤ/2`-copies fix the archimedean positions of `M^⊛_MOD`.** **Holds by construction**
+(as (c')): the datum is the union over all identifications and all `σ_v`
+(`arcModModel_stable`), so it is closed under the conjugation of summands
+(`LogShell.smul_posAt` only unfolds this). -/
+theorem smul_arcModPosRun {P : Input D} (β : Ind2At P) :
+    β • arcModPosRun D P = arcModPosRun D P :=
+  funext fun j => funext fun t => LogShell.smul_posAt (arcModModel_stable D j) β t
+
+/-- **The (Ind2)-group acts on the archimedean volume functions** by precomposition with `β⁻¹`. -/
+noncomputable instance arcNvolAct (P : Input D) : MulAction (Ind2At P) ((arcNvolF D).obj P) where
+  smul β μ S := μ fun j => (fun s => β⁻¹ • s) '' S j
+  one_smul μ := funext fun S => by
+    change μ (fun j => (fun s => (1 : Ind2At P)⁻¹ • s) '' S j) = μ S
+    simp only [inv_one, one_smul, Set.image_id']
+  mul_smul β γ μ := funext fun S => by
+    change μ (fun j => (fun s => (β * γ)⁻¹ • s) '' S j) =
+      μ (fun j => (fun s => γ⁻¹ • s) '' ((fun s => β⁻¹ • s) '' S j))
+    simp only [Set.image_image, mul_inv_rev, mul_smul]
+
+theorem arcNvolF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P) (μ : (arcNvolF D).obj P) :
+    (arcNvolF D).map f (β • μ) = Ind2At.map f β • (arcNvolF D).map f μ :=
+  funext fun S => by
+    change μ (fun j => (fun s => β⁻¹ • s) '' (LogShell.ArcPacket.map f j ⁻¹' S j)) =
+      μ (fun j => LogShell.ArcPacket.map f j ⁻¹' ((fun s => (Ind2At.map f β)⁻¹ • s) '' S j))
+    simp only [LogShell.ArcPacket.image_inv_smul_preimage_map]
+
+/-- **The `ℤ/2`-copies fix the procession-normalised archimedean log-volumes** (proved,
+`LogShell.arcProcVolAt_smul`; IUT III, Prop. 3.9 (i), (ii) at `∞`, the (Ind2)-invariance under
+which Thm 3.11 (i) regards the data (a), not stated separately in the paper). -/
+theorem smul_arcNvolRun {P : Input D} (β : Ind2At P) : β • arcNvolRun D P = arcNvolRun D P :=
+  funext fun S => LogShell.arcProcVolAt_smul β⁻¹ S
 
 end Ind2
 
