@@ -14,7 +14,7 @@ import Iut.Util.SkipPremiseIndex
 
 /-!
 # The debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at the theta class: `hG` proved, `hsurj` proved
-from the debts of `Π_v`, `hLgen` reduced (MR30 Phase I, WP-CYC, WP-CYC2)
+from the debts of `Π_v`, `hLgen` reduced (MR30 Phase I, WP-CYC, WP-CYC2, WP-CYC3)
 
 `etThCor219Cyc_thetaClassV` (`MonoTheta/ThetaClassV.lean`) reduces the cyclotomic rigidity of
 `envD hv N (thetaClassV hv N h)` ([EtTh] Cor. 2.19(i), the named debt `EtThCor219Cyc`) to
@@ -36,8 +36,9 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   a fixed element and does not change `χ` (`tempToPi_conjEquiv_symm`, `character_conjEquiv_symm`).
   Generic statements: `augT_surjective_of_iso`, `exists_mem_ker_character_augT_eq_of_iso`. WP-CYC's
   named statement `TempAugSurjV` (now `augTemp_surjective`) is deleted; `TempChiGeomV` (a geometric
-  `δ` with `χ_v(δ) = 1`; **not proved**) is no longer used for `hsurj` (it is now used for
-  `hLgen`, see below). The surjectivity is that of the exact sequence
+  `δ` with `χ_v(δ) = 1`) is no longer used for `hsurj`; since WP-CYC3 it is proved from
+  `PivCountable`, `PivGalSurj`, `TateLoopV` (`tempChiGeomV_of`) and has no consumer
+  (see below). The surjectivity is that of the exact sequence
   `1 → π₁^temp(X_{K̄}) → π₁^temp(X_K) → G_K → 1` ([SemiAnbd] §6, references/semianbd.txt
   l.3412–3425, citing [André] §4) **for tfg's model** `temperedPi1`/`augT`; that tfg's group is
   André's is not claimed.
@@ -309,7 +310,7 @@ def ThetaCommTempV : Prop :=
     (Vv D v) (Vv_comap D v)
 
 /-- **`ThetaCommGenV`** (since WP-CYC2 an intermediate statement, no longer a hypothesis of the
-consumers: it follows from the named debts `ThetaCommTempV` and `TempChiGeomV`,
+consumers: it follows from the named debt `ThetaCommTempV` and the proved `TempChiGeomV`,
 `thetaCommGenV_of`, and since WP-CYC3 from `ThetaCommTempV`, `PivCountable`, `PivGalSurj`,
 `thetaCommGenV_of_piv`; NO published source in this form; expected true, POSSIBLY FALSE as
 formalised): `CoverCommGen` for the cover `X̲_v → X_v` and `PY = Π^tp_Y̲`, i.e.
