@@ -228,24 +228,31 @@ abbrev kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV 
   CoordChange.kumFrobComp (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
 
-set_option maxHeartbeats 1000000 in
--- as for `thetaClassV`
+-- `with_reducible`: at default transparency the elaborator unfolds the `FunLike` coercions of
+-- both sides at the genuine objects (minutes); the two sides agree up to reducible unfolding
 /-- **`kumFrobV Θ_F = ∞θ_env`**. **By definition** (`kumFrob_thetaFrob`, `infTheta`); not a proof
 of IUT II, Prop. 3.3. -/
-theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) = infTheta hv h :=
-  (CoordChange.kumFrobComp_thetaF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
-    hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)).trans
-      (funext fun N => clsV_thetaClassV hv h N)
+theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) = infTheta hv h := by
+  have e0 := CoordChange.kumFrobComp_thetaF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
+  have e1 : kumFrobV hv h (thetaFV hv) = fun N => clsV hv N (CoordChange.thetaClassPull
+      (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC
+      (Vv_comap D v) (piYddTemp hv) h (N : ℕ)) := by
+    with_reducible exact e0
+  exact e1.trans (funext fun N => clsV_thetaClassV hv h N)
 
-set_option maxHeartbeats 1000000 in
--- as for `thetaClassV`
+-- `with_reducible` as in `kumFrobV_thetaFV`
 /-- **On the constants, `kumFrobV` is the Kummer map `kumV` of `K_v` through the augmentation**
 (**proved**, `CoordChange.kumFrobComp_constF` and `clsV_kumAug`). -/
 theorem kumFrobV_constFV (h : ThetaYddCompatV hv) (a : (Kv D v)ˣ) :
-    kumFrobV hv h (constFV hv a) = kumV hv a :=
-  (CoordChange.kumFrobComp_constF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
-    hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv) a).trans
-      (funext fun N => clsV_kumAug hv N a)
+    kumFrobV hv h (constFV hv a) = kumV hv a := by
+  have e0 := CoordChange.kumFrobComp_constF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv) a
+  have e1 : kumFrobV hv h (constFV hv a) = fun N => clsV hv N (CoordChange.kumAug
+      (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
+      (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) (N : ℕ) a) := by
+    with_reducible exact e0
+  exact e1.trans (funext fun N => clsV_kumAug hv N a)
 
 /-- **The Kummer image of the constants `O^×_{K_v}` is `M^×_TM`** (**proved**). -/
 theorem map_unitsF (h : ThetaYddCompatV hv) :
