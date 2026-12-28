@@ -63,8 +63,8 @@ and the isomorphisms of processions (Ind1) act on it.
   in every identification, `conj_equivClosedBall`). This is how the paper's "action […] on each of
   the direct summands of the `j+1` factors" is read: the summand `log(D⊢_{j,t,v})` is acted on
   through its log-shell.
-* `arcElem_mem_arcIntegralAt`: tensors of log-shell points lie in `I(S_j; P_∞)` (the log-shell
-  is the closed unit ball of the Hermitian metric, IUT III, Prop. 3.2 (ii)).
+* `FlagRel.unique`, `ArcPacket.modelEquiv`: the flag relating two identifications is unique, and
+  reading through any identification is a bijection onto the model packet.
 * **`smul_arcIntegralAt`**: `ℤ/2` fixes `I(S_j; P_∞)`; **`map_image_arcIntegralAt`**: the
   integral structures are natural.
 * **`arcPacketVolAt_smul`**, **`arcProcVolAt_smul`**: the log-volumes are `(Ind2)`-invariant
@@ -364,17 +364,15 @@ def pullFrames (f : P ⟶ Q) (j : Fin (lstar D + 1)) (ψ : ArcFrames Q j) : ArcF
 
 theorem framesRel_pull (f : P ⟶ Q) {ψ ψ' : ArcFrames Q j} {b} (h : FramesRel ψ ψ' b) :
     FramesRel (pullFrames f j ψ) (pullFrames f j ψ') fun t v => b (Procession.Hom.perm f j t) v :=
-  fun t v => (h _ v).comp_left _
+  fun _ v => (h _ v).comp_left _
 
 /-- **The transport of the archimedean packet along an isomorphism `f : P ⟶ Q` of
 processions**: read through `ψ`, the element `f_*(s)` is `s` read through the pulled-back
 identifications, with the factors relabelled by the label bijection `π` of `f`. -/
 def map (f : P ⟶ Q) (j : Fin (lstar D + 1)) (s : ArcPacket P j) : ArcPacket Q j :=
-  ⟨fun ψ => (relabel (Procession.Hom.perm f j)).act (s.1 (pullFrames f j ψ)), by
-    intro ψ ψ' b hb
-    change _ = (flips b).act ((relabel _).act _)
-    rw [s.2 _ _ _ (framesRel_pull f hb)]
-    exact relabel_act_flips _ b _ (fun _ _ => rfl) _⟩
+  ⟨fun ψ => (relabel (Procession.Hom.perm f j)).act (s.1 (pullFrames f j ψ)), fun _ _ b hb =>
+    (congrArg (relabel (Procession.Hom.perm f j)).act (s.2 _ _ _ (framesRel_pull f hb))).trans
+      (relabel_act_flips _ b _ (fun _ _ => rfl) _)⟩
 
 theorem eval_map (f : P ⟶ Q) (ψ : ArcFrames Q j) (s : ArcPacket P j) :
     (map f j s).eval ψ = (relabel (Procession.Hom.perm f j)).act (s.eval (pullFrames f j ψ)) :=
@@ -474,6 +472,18 @@ theorem map_smul (f : P ⟶ Q) (β : Ind2At P) (s : ArcPacket P j) :
     (Procession.Hom.perm f j t)) v
   rw [Equiv.symm_apply_apply]
 
+theorem _root_.Set.mem_image_inv_smul_iff {G α : Type*} [Group G] [MulAction G α] (g : G)
+    (A : Set α) (a : α) : a ∈ (fun b => g⁻¹ • b) '' A ↔ g • a ∈ A :=
+  ⟨by rintro ⟨b, hb, rfl⟩; rwa [smul_inv_smul], fun h => ⟨g • a, h, inv_smul_smul g a⟩⟩
+
+/-- The transport of regions commutes with the (Ind2)-action (form used for volume functions). -/
+theorem image_inv_smul_preimage_map (f : P ⟶ Q) (β : Ind2At P) (T : Set (ArcPacket Q j)) :
+    (fun s => β⁻¹ • s) '' (map f j ⁻¹' T) =
+      map f j ⁻¹' ((fun s => (Ind2At.map f β)⁻¹ • s) '' T) := by
+  ext s
+  rw [Set.mem_image_inv_smul_iff, Set.mem_preimage, Set.mem_preimage,
+    Set.mem_image_inv_smul_iff, map_smul]
+
 theorem smul_injective (β : Ind2At P) : Function.Injective fun s : ArcPacket P j => β • s :=
   MulAction.injective β
 
@@ -486,12 +496,10 @@ of `x ∈ ∏_{j,t,v} 𝓘(P_{j,t,v})` (WP-A2's `ArcLogShell`), an element of `l
 through `ψ` it is `arcTprod` of the coordinates `arcRead ψ_{t,v} x_{j,t,v}`. -/
 def arcElem {P : Input D} (x : (capsuleShells D).obj P) (j : Fin (lstar D + 1)) :
     ArcPacket P j :=
-  ⟨fun ψ => arcTprod fun t v => arcRead (ψ t v) ((x j t : (stripShells D).obj _).2 v), by
-    intro ψ ψ' b hb
-    rw [act_arcTprod]
-    congr 1
-    funext t v
-    exact (hb t v).arcRead _⟩
+  ⟨fun ψ => arcTprod fun t v => arcRead (ψ t v) ((x j t : (stripShells D).obj _).2 v),
+    fun ψ _ b hb => (congrArg arcTprod (funext fun t => funext fun v => (hb t v).arcRead _)).trans
+      (act_arcTprod (flips b) fun t v =>
+        arcRead (ψ t v) ((x j t : (stripShells D).obj _).2 v)).symm⟩
 
 /-- **The action of `ℤ/2` on the packet is the one induced by its action on the log-shells**
 (proved; WP-A2's `ArcLogShell.act`, read as complex conjugation through every identification,
@@ -499,13 +507,15 @@ def arcElem {P : Input D} (x : (capsuleShells D).obj P) (j : Fin (lstar D + 1)) 
 theorem arcElem_smul {P : Input D} (β : Ind2At P) (x : (capsuleShells D).obj P)
     (j : Fin (lstar D + 1)) : arcElem (β • x) j = β • arcElem x j := by
   refine Subtype.ext (funext fun ψ => ?_)
-  change arcTprod (fun t v => arcRead (ψ t v)
-      (ArcLogShell.act ((β j t : IsmFull (P.obj j t)).2 v)
-        ((x j t : (stripShells D).obj _).2 v))) =
-    (flips (ind2Flags β j)).act (arcTprod _)
-  rw [act_arcTprod]
-  congr 1
-  funext t v
+  have h2 : (β • arcElem x j).1 ψ = (flips (ind2Flags β j)).act ((arcElem x j).1 ψ) := rfl
+  have h1 : (arcElem (β • x) j).1 ψ = arcTprod fun t v =>
+      arcRead (ψ t v) (((β • x) j t : (stripShells D).obj _).2 v) := rfl
+  rw [h1, h2]
+  refine (congrArg arcTprod (funext fun t => funext fun v => ?_)).trans
+    (act_arcTprod (flips (ind2Flags β j)) fun t v =>
+      arcRead (ψ t v) ((x j t : (stripShells D).obj _).2 v)).symm
+  change arcRead (ψ t v) (ArcLogShell.act ((β j t : IsmFull (P.obj j t)).2 v)
+    ((x j t : (stripShells D).obj _).2 v)) = _
   simp only [ArcReading.readFactors, flips, ind2Flags, ArcLogShell.act]
   by_cases h : Multiplicative.toAdd ((β j t : IsmFull (P.obj j t)).2 v) = 0
   · simp [h]
@@ -552,14 +562,16 @@ theorem smul_mem_arcIntegralAt (β : Ind2At P) (s : ArcPacket P j) :
   rw [mem_arcIntegralAt_iff ψ, mem_arcIntegralAt_iff ψ, ArcPacket.eval_smul,
     mem_arcIntegral_flips]
 
+theorem _root_.Set.image_smul_eq_of_forall {G α : Type*} [Group G] [MulAction G α] {A : Set α}
+    (hA : ∀ (g : G) a, g • a ∈ A ↔ a ∈ A) (g : G) : (fun a => g • a) '' A = A := by
+  ext a
+  refine ⟨?_, fun ha => ⟨g⁻¹ • a, (hA g _).1 (by rwa [smul_inv_smul]), smul_inv_smul g a⟩⟩
+  rintro ⟨a', ha', rfl⟩
+  exact (hA g a').2 ha'
+
 theorem smul_arcIntegralAt (β : Ind2At P) :
-    (fun s => β • s) '' arcIntegralAt P j = arcIntegralAt P j := by
-  ext s
-  refine ⟨?_, fun hs => ⟨β⁻¹ • s, (smul_mem_arcIntegralAt β _).2 ?_, smul_inv_smul β s⟩⟩
-  · rintro ⟨s', hs', rfl⟩
-    exact (smul_mem_arcIntegralAt β s').2 hs'
-  · rw [← smul_mem_arcIntegralAt β, smul_inv_smul]
-    exact hs
+    (fun s => β • s) '' arcIntegralAt P j = arcIntegralAt P j :=
+  Set.image_smul_eq_of_forall (fun g s => smul_mem_arcIntegralAt g s) β
 
 theorem map_mem_arcIntegralAt {Q : Input D} (f : P ⟶ Q) (s : ArcPacket P j) :
     ArcPacket.map f j s ∈ arcIntegralAt Q j ↔ s ∈ arcIntegralAt P j := by
@@ -609,7 +621,11 @@ theorem arcPacketVolAt_arcIntegralAt : arcPacketVolAt P j (arcIntegralAt P j) = 
 theorem arcPacketVolAt_smul (β : Ind2At P) (S : Set (ArcPacket P j)) :
     arcPacketVolAt P j ((fun s => β • s) '' S) = arcPacketVolAt P j S := by
   unfold arcPacketVolAt
-  rw [Set.image_image]
+  have h : ArcPacket.eval (someArcFrames P j) '' ((fun s => β • s) '' S) =
+      (flips (ind2Flags β j)).act '' (ArcPacket.eval (someArcFrames P j) '' S) := by
+    rw [Set.image_image, Set.image_image]
+    exact Set.image_congr fun s _ => ArcPacket.eval_smul β _ s
+  rw [h]
   exact ArcReading.arcPacketVol_act (flips (ind2Flags β j)) _
 
 /-- **The archimedean log-volume is natural** (proved; invariance under relabelling, WP-ARC2's
@@ -617,7 +633,12 @@ theorem arcPacketVolAt_smul (β : Ind2At P) (S : Set (ArcPacket P j)) :
 theorem arcPacketVolAt_map {Q : Input D} (f : P ⟶ Q) (S : Set (ArcPacket P j)) :
     arcPacketVolAt Q j (ArcPacket.map f j '' S) = arcPacketVolAt P j S := by
   let ψ := someArcFrames Q j
-  rw [arcPacketVolAt_eq ψ, arcPacketVolAt_eq (ArcPacket.pullFrames f j ψ), Set.image_image]
+  have h : ArcPacket.eval ψ '' (ArcPacket.map f j '' S) =
+      (relabel (Procession.Hom.perm f j)).act ''
+        (ArcPacket.eval (ArcPacket.pullFrames f j ψ) '' S) := by
+    rw [Set.image_image, Set.image_image]
+    exact Set.image_congr fun s _ => ArcPacket.eval_map f ψ s
+  rw [arcPacketVolAt_eq ψ, arcPacketVolAt_eq (ArcPacket.pullFrames f j ψ), h]
   exact ArcReading.arcPacketVol_act (relabel (Procession.Hom.perm f j)) _
 
 variable (P) in

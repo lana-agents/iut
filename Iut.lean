@@ -543,6 +543,7 @@ import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
+import Iut.Multiradial.LogShell.ArcIsmPacket
 import Iut.Multiradial.LogShell.ArcPacket
 import Iut.Multiradial.LogShell.ArcPacketVol
 import Iut.Multiradial.LogShell.Frame

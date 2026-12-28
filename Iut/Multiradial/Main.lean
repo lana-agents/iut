@@ -177,24 +177,27 @@ def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
         (Raw.pairF (Raw.arcIntegralF D) (Raw.pairF (Raw.arcNvolF D) (Raw.splitPosF D)))))))))
   act _ :=
     { smul := fun β x => (β • x.1, β • x.2.1, x.2.2.1, x.2.2.2.1, β • x.2.2.2.2.1,
-        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.1, x.2.2.2.2.2.2.2.2.1,
+        β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.2.1,
         β • x.2.2.2.2.2.2.2.2.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) (Prod.ext (one_smul _ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (one_smul _ x.2.2.2.2.1)
           (Prod.ext (one_smul _ x.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.1)
-            (Prod.ext rfl (Prod.ext rfl (one_smul _ x.2.2.2.2.2.2.2.2.2)))))))))
+            (Prod.ext (one_smul _ x.2.2.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.2.2.1)
+              (one_smul _ x.2.2.2.2.2.2.2.2.2)))))))))
       mul_smul := fun β γ x => Prod.ext (mul_smul β γ x.1) (Prod.ext (mul_smul β γ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (mul_smul β γ x.2.2.2.2.1)
           (Prod.ext (mul_smul β γ x.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.1)
-            (Prod.ext rfl (Prod.ext rfl (mul_smul β γ x.2.2.2.2.2.2.2.2.2))))))))) }
+            (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.2.2.1)
+              (mul_smul β γ x.2.2.2.2.2.2.2.2.2))))))))) }
   amap _ _ f := LogShell.Ind2At.map f
   natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1)
     (Prod.ext (Raw.volF_map_smul D f β x.2.1) (Prod.ext rfl (Prod.ext rfl
       (Prod.ext (Raw.integralF_map_smul D f β x.2.2.2.2.1)
         (Prod.ext (Raw.nvolF_map_smul D f β x.2.2.2.2.2.1)
           (Prod.ext (Raw.modPosF_map_smul D f β x.2.2.2.2.2.2.1)
-            (Prod.ext rfl (Prod.ext rfl
-              (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2.2)))))))))
+            (Prod.ext (Raw.arcIntegralF_map_smul D f β x.2.2.2.2.2.2.2.1)
+              (Prod.ext (Raw.arcNvolF_map_smul D f β x.2.2.2.2.2.2.2.2.1)
+                (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2.2)))))))))
 
 /-- **The (Ind2)-indeterminacy fixes the integral structures and the log-volumes** of the raw
 output. IUT III, Theorem 3.11 (i), regards the data (a), "equipped with the procession-normalized
@@ -205,8 +208,11 @@ procession-normalised log-volumes (`Raw.smul_nvolRun`). Proved for the action of
 genuine packets (`LogShell/IsmPacket.lean`), not by construction; places `V^non`. -/
 theorem raw_ind2_fixed (P : Input D) (β : LogShell.Ind2At P) :
     β • Raw.integralRun D P = Raw.integralRun D P ∧ β • Raw.volRun D P = Raw.volRun D P ∧
-      β • Raw.nvolRun D P = Raw.nvolRun D P :=
-  ⟨Raw.smul_integralRun D β, Raw.smul_volRun D β, Raw.smul_nvolRun D β⟩
+      β • Raw.nvolRun D P = Raw.nvolRun D P ∧
+      β • Raw.arcIntegralRun D P = Raw.arcIntegralRun D P ∧
+      β • Raw.arcNvolRun D P = Raw.arcNvolRun D P :=
+  ⟨Raw.smul_integralRun D β, Raw.smul_volRun D β, Raw.smul_nvolRun D β,
+    Raw.smul_arcIntegralRun D β, Raw.smul_arcNvolRun D β⟩
 
 /-- **The algorithm** (IUT III, Theorem 3.11 (i)): the data (a)–(c) constructed from the input
 procession `P` (`Raw.shellsRun`, `Raw.volRun`, `Raw.gaussRun`, `Raw.modRun`, and since WP-RAW2
