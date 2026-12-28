@@ -560,7 +560,7 @@ theorem psi_evalTriv_kummer (ψ : Q →ₐ[K] Ω) (a : Kˣ) (τ : Ω ≃ₐ[K] �
 omit [HasKummerRoots n K Q] in
 /-- **The same for the mod-`k.n` reduction of `κ(a) ∈ H¹(Gal(Q/K), Ẑ(1))`** (proved;
 `h1Proj_kummerZHat`, `psi_evalTriv_kummer`), `Q` separably closed. -/
-theorem psi_evalTriv_h1Proj [IsSepClosed Q] (ψ : Q →ₐ[K] Ω) (k : KummerIndex K) (a : Kˣ)
+theorem psi_evalTriv_h1Proj [IsGalois K Q] [IsSepClosed Q] (ψ : Q →ₐ[K] Ω) (k : KummerIndex K) (a : Kˣ)
     (τ : Ω ≃ₐ[K] Ω) (hτ : ∀ y : Ω, y ^ k.n = 1 → τ y = y) {β : Ω}
     (hβ : β ^ k.n = algebraMap K Ω a) (hβ0 : β ≠ 0) :
     ψ ((Mu.val (ContH1.evalTriv (resOf ψ τ) (resOf_smul_mu ψ τ k.n hτ)
