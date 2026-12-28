@@ -196,6 +196,7 @@ import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.LimN
+import Iut.EtaleTheta.Env.LimNKummer
 import Iut.EtaleTheta.Env.Model
 import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
