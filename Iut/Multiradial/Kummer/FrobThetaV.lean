@@ -242,7 +242,7 @@ theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) =
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
 /-- **On the constants, `kumFrobV` is the Kummer map `kumV` of `K_v` through the augmentation**
-(**proved**, `CoordChange.kumFrobAll_constF` and `clsV_kumAug`). -/
+(**proved**, `CoordChange.kumFrob_constUnit` at every level and `clsV_kumAug`). -/
 theorem kumFrobV_constFV (h : ThetaYddCompatV hv) (a : (Kv D v)ˣ) :
     kumFrobV hv h (constFV hv a) = kumV hv a :=
   funext fun N => (CoordChange.kumFrobComp_apply (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
@@ -325,7 +325,8 @@ theorem kumPsiV_injective_iff (h : ThetaYddCompatV hv) (hc : PivCountable D v)
 theorem kumFrobV_mem_perp (h : ThetaYddCompatV hv) {c : FrobContV hv}
     (hc : c ∈ perpOf (psiFrobV hv) (thetaFV hv)) : kumFrobV hv h c ∈ infPsiPerp hv h := by
   have := map_mem_perpOf (kumFrobV hv h) _ _ hc
-  rwa [envOf_kum_eq] at this
+  rw [envOf_kum_eq, kumFrobV_thetaFV] at this
+  exact this
 
 /-- `kumFrobV` maps the units of `Ψ_F` into `∞Ψ^×_env` (**proved**). -/
 theorem kumFrobV_mem_units (h : ThetaYddCompatV hv) {c : FrobContV hv}
