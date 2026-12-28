@@ -12,8 +12,8 @@ import Iut.Wall.Rss
 `InitialThetaData.thetaPilotOn` (`Concrete/ThetaRegion.lean`) is the hand-built theta-pilot region
 of the Corollary 3.12 track: at a prime `p`, capsule `i` (the label `j = i + 1`) and a tuple
 `c = (v_l)_l` of places of `V` over `p`, it is the union over the (Ind2)-automorphisms `indAut` of
-the images of `⋃_{l ∈ S i} q_{v_l}^{j²} · ⊗_l 𝓘_{v_l}`, the theta value `q_{v_l}^{j²}` sitting in the
-tensor factor `l` (`scaleEltAt`). In `thm311` the theta values enter through the splitting
+the images of `⋃_{l ∈ S i} q_{v_l}^{j²} · ⊗_l 𝓘_{v_l}`, the theta value `q_{v_l}^{j²}` sitting in
+the tensor factor `l` (`scaleEltAt`). In `thm311` the theta values enter through the splitting
 monoids `Ψ⊥ = μ_{2l} · (q_v^{j²})_j^ℕ` of (ii)(b) (`PsiLGP.perpUnits`, `PsiLGP.psiLGP`) and their
 positions (b') in the packets of the raw output of (i) (`Raw.splitPosRun`, through
 `Raw.modelSplitEmb`). There is no theta-pilot *region* in `thm311` and no statement about the
@@ -56,8 +56,8 @@ open scoped Pointwise
 
 variable {D : InitialThetaData.{0}}
 
-/-- **The generator of `Ψ⊥` at the index `i` is `q_v^{(i+1)²}`** (by definition, `ThetaLink.gaussGen`,
-`EtaleTheta.lgpValue`). -/
+/-- **The generator of `Ψ⊥` at the index `i` is `q_v^{(i+1)²}`** (by definition,
+`ThetaLink.gaussGen`, `EtaleTheta.lgpValue`). -/
 theorem PsiLGP.coe_gaussUnit_eq_qroot (v : Vnon D) (i : Fin (Iut.Wall.nC D)) :
     ((PsiLGP.gaussUnit v i : (Kv D v)ˣ) : Kv D v) = D.qroot (D.V.sectFin v) ^ (i.1 + 1) ^ 2 :=
   rfl
