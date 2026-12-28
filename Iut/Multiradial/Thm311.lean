@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Kappa.Thm311iiid
+import Iut.Multiradial.Kummer.FrobThetaV
 import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.PsiLGPKummer
@@ -413,8 +414,15 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   isomorphisms of the projective system of environments (proved); and for every homomorphism
   `φ : ∞Ψ^{×μ} → O^{×μ}(G_v)` and **every** automorphism `α` of `fmuTri D v` (the domain/codomain
   of the horizontal arrows), `α ∘ φ ∘ (∞Ψ^μ → ∞Ψ^{×μ}) = φ ∘ (∞Ψ^μ → ∞Ψ^{×μ})` (**formal**, by
-  definition of `×μ`). Not stated: the Frobenius-like theta data (no theta function in the
-  tempered Frobenioid of the Hodge theater), its Kummer isomorphism, the cyclotomic rigidity
+  definition of `×μ`). The Frobenius-like row (WP-FROB, `Kummer.FrobRowV`, proved by
+  `Kummer.frobRowV` from the same inputs): the Frobenius-like theta monoid
+  `Ψ_F = O^×_{K_v} · Θ_F^ℕ`, `Θ_F` = MR14's theta level units of the chosen system (**not** a theta
+  function of the Hodge theater's tempered Frobenioid `tempFrobVF`, which has none), and its
+  Kummer map `κ` to `∞Ψ_env`: `κ(Θ_F) = ∞θ_env` (**by definition**), `κ` on constants is the
+  Kummer map of `K_v` through the augmentation (proved), `κ(Ψ_F) = ∞Ψ_env` (proved), `Θ_F` not a
+  unit, `κ` respects `⊥`, units, torsion (proved), and `Ψ_F → ∞Ψ_env` is injective iff the Kummer
+  map of `K_v` is injective on `O^×_{K_v}` (proved reduction; the latter is **not** proved, so the
+  Kummer isomorphism is not established). Not stated: the cyclotomic rigidity
   (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the
   poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
@@ -448,7 +456,7 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
             QuotientGroup.mk (ι (Global.kumFmod A s))) ∧
     Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
-      Kummer.Thm311iiicV hv hY
+      Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY
 
 /-! ### The theorem -/
 
@@ -479,13 +487,14 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
-of `Kappa.Genuine.prRat D` and `Mmod.allRelated`) and WP-IIIC's `Kummer.thm311iiicV` (from
-`PivLevelCofinal` (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`), conjoined. -/
+of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
+`Kummer.frobRowV` (both from `PivLevelCofinal` (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
       (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj),
-    fun v hv hY => Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2⟩
+    fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2,
+      Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
