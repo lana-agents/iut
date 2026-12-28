@@ -623,7 +623,8 @@ theorem thetaGaussRecovered_holds (hc : PivCountable D v) (hsurj : PivGalSurj D 
 
 section GaussKummer
 
-attribute [local instance] Iut.Multiradial.PrimeStrip.padicAlg
+attribute [local instance] Iut.Multiradial.PrimeStrip.padicAlg Iut.Multiradial.LogLink.finiteDimensional_Kv
+  Iut.Multiradial.LogLink.algKv
 
 include hi in
 /-- **Gap (6) of WP-PSI3: the scalar of `thetaGaussRecovered_holds` is the Kummer class of the
