@@ -56,6 +56,11 @@
 # thetaClassV_evalPoint take it explicitly, because thetaClassV needs it to exist; 3 statement lines,
 # 6 docstring lines). The Gaussian values at the evaluation points (thetaClassAtV_evalPoint, on
 # iota^{-1}(Pi^tp_Ydd) at base points over the evaluation point) and evalSecAt use no named hypothesis.
+# WP-IIIC (2026-12-27, PR #108, Kummer/Thm311iiic.lean + Thm311.lean): no new debt. Pass-through and docstring mentions only:
+# the (iii)(c) conjunct of Thm311iii takes the FLAGGED ThetaYddCompatV as a hypothesis inside the conjunct (not in Phase1Hyp) and its
+# proof uses PivCountable, PivGalSurj (from Phase1StripHyp, via WP-F2's thetaGeomNontriv); EtThCor219Cyc, ThetaAutLift, EtThThm16V,
+# EtThProp24V, ThetaYCompatV, TempSlimPiX are only named in docstrings as NOT used (why (iii)(c) is not faithful). Recounted with
+# shell_lint.sh --debts: PivCountable 95 -> 106, PivGalSurj 53 -> 64, ThetaAutLift 44 -> 45, Phase1StripHyp 15 -> 19, Phase1Hyp 26 -> 28, ThetaYddCompatV 90 -> 108, EtThCor219Cyc 15 -> 19, EtThProp24V 7 -> 8, ThetaYCompatV 10 -> 11, EtThThm16V 6 -> 7, TempSlimPiX 43 -> 44.
 hDGC	467	MR7	existence half of the rel-isom-DGC ([LocAn] Thm A)
 hEl	158	MR9	[AbsTopI] Thm 1.7 (iii) for F_mod
 hAbs	16	MR9	[AbsTopIII] absoluteness (CKStrictSemiAbs, CKSemiAbsConj)
@@ -92,7 +97,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # from ThetaYddCompatV, PivCountable and PivGalSurj (thetaGeomNontriv).
 # WP-F2 merge of main after #92/#88 (2026-12-27), recounted with shell_lint.sh --debts on the merged tree (main's
 # counts + WP-F2's mentions): PivCountable 77 -> 95, PivGalSurj 35 -> 53, ThetaYddCompat 25 -> 28, ThetaYddCompatV 72 -> 90.
-PivCountable	95	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	106	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -152,7 +157,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	53	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	64	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -278,7 +283,7 @@ LocalAbsGCConstAt	4	MR9	instance of the debt LocalAbsGCConst at K_v, E_K (same s
 # variable) and a docstring; not new consumers of a new kind. Nothing discharged.
 TempThetaAutLift	16	MR15	[EtTh] Cor. 2.18(iv) surjectivity (equivalently Cor. 2.18(ii) functoriality) for the genuine Pi^tp_X (X = E_q \ {O}, Delta_Theta): every automorphism of the topological group Pi^tp_X lifts to an automorphism of the model environment thetaEnv lying over it (statement about a given class x: intended, expected true, only for x = thetaClassTemp, the etale theta class; expected false for general x, which makes the conditional theorems vacuous; [EtTh] Cor. 2.18 is stated for X-underline / l*Delta_Theta, so the X / Delta_Theta form is an adaptation) (rests on Cor. 2.18(i) / Prop. 2.4 / [SemiAnbd], [AbsAnab] Lemma 1.3.8 and the rigidity of the etale theta class, Thm. 1.6 / Cor. 2.19(iii))
 AutLiftsToEnv	21	MR15	generic form of TempThetaAutLift for an abstract theta setting (Env/Genuine.lean); only a hypothesis of the generic functoriality theorems and the body of TempThetaAutLift, never assumed for a concrete setting other than through TempThetaAutLift
-ThetaAutLift	44	MR15	class-level sufficient condition for AutLiftsToEnv (automorphisms of PX preserve Pi_Y, Pi_Ydd, the Kummer cocycles and the class of eta up to a Kummer class and an admissible shift); the premise of the reduction autLiftsToEnv_of_thetaAutLift and the explicit hypothesis hA of etThCor218i_of_thetaAutLift, etThCor218_of_thetaAutLift(_of_tempSlimPiX) and exists_iso_envD; derived at thetaClassV by thetaAutLift_thetaClassV
+ThetaAutLift	45	MR15	class-level sufficient condition for AutLiftsToEnv (automorphisms of PX preserve Pi_Y, Pi_Ydd, the Kummer cocycles and the class of eta up to a Kummer class and an admissible shift); the premise of the reduction autLiftsToEnv_of_thetaAutLift and the explicit hypothesis hA of etThCor218i_of_thetaAutLift, etThCor218_of_thetaAutLift(_of_tempSlimPiX) and exists_iso_envD; derived at thetaClassV by thetaAutLift_thetaClassV
 # Wave 10 track C (2026-12-21): DeltaCharacteristicEt PROVED at every v (in particular at v in V^bad) from two
 # arithmetic inputs, the inputs of the published proof of [AbsAnab] Lemma 1.3.8 (PrimeStrip/DeltaCharEt.lean,
 # deltaCharacteristicEt_of_homRank). The group theory ([AbsAnab] Lemma 1.1.4 (ii): an open H contains Delta iff
@@ -304,7 +309,7 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-ARC3 (PR #105): 14 -> 15: the section variable of Lattice/BiCoricArcVert.lean (vertArcVdash_image,
 # StepAll/PathAll/biCoricAll, restrictAll_etalePicture), used, as in BiCoric.lean, for the mono-analyticisation in
 # the vertical arrows at V^non (vertVdash) and for vert_nonempty; it is the third conjunct of thm311_i.
-Phase1StripHyp	15	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+Phase1StripHyp	19	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC and
 # CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
 # hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
@@ -320,7 +325,7 @@ Phase1StripHyp	15	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # WP-B2c merge of main after #95/#96 (2026-12-26): Phase1Hyp 23 -> 22, recounted on main's tree (WP-NV, #96,
 # rewrote a line of Thm311.lean; main still records 23); no change from WP-B2c.
 # PR #90 merge with main (2026-12-26): recount, Phase1Hyp 23 -> 22 lines (no docstring of this PR mentions it).
-Phase1Hyp	26	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+Phase1Hyp	28	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities
@@ -403,9 +408,9 @@ ThetaYddCompat	28	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chose
 # (Superseded by WP-F2, PR #106: ThetaGeomNontriv is now PROVED, see the WP-F2 comment above the PivCountable line.)
 # WP-B2c merge of main after #92 (2026-12-27), recounted with shell_lint.sh --debts on the merged tree:
 # ThetaYddCompat 21 -> 25, ThetaYddCompatV 63 -> 72 (WP-B2c's mentions added to main's; no new debt).
-ThetaYddCompatV	90	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
+ThetaYddCompatV	108	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
 # Second merge of main (#97 WP-iii3, #100 WP-KAPPA2) into PR #92: EtThCor219 stays deleted; recounted with shell_lint.sh --debts: ThetaYddCompat 14 -> 21, ThetaYddCompatV 57 -> 63 (pass-through from the merged files; the PR's own additions are included).
-EtThCor219Cyc	15	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)); since WP-B0d the ONLY remaining content of the deleted EtThCor219 (per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class (proved for thetaClassV, hx13_thetaClassV); reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N)
+EtThCor219Cyc	19	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)); since WP-B0d the ONLY remaining content of the deleted EtThCor219 (per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class (proved for thetaClassV, hx13_thetaClassV); reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N)
 # WP-B0d (2026-12-25, PR #92): the ThetaAutLift conjunct of EtThCor219 ([EtTh] Cor. 2.19(iii), class-level) is no longer a
 # debt. EtThCor219 is DELETED (its line removed); EtThCor219Cyc (Cor. 2.19(i)) is the remaining debt. The generic
 # consequences in GenuineRigidity.lean (etThCor218i_of_thetaAutLift, etThCor218_of_thetaAutLift(_of_tempSlimPiX),
@@ -420,11 +425,11 @@ EtThCor219Cyc	15	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD
 # Merge of main (#90 WP-iii2) into PR #92: EtThCor219 stays deleted (its #90 docstring mentions reworded to EtThCor219Cyc);
 # recounted with shell_lint.sh --debts: ThetaYddCompat 18 -> 19, ThetaYddCompatV 22 -> 29, EtThCor219Cyc 13 -> 15, TempSlimPiX 42 -> 43.
 EtThProp24	12	WP-B0d/Phase II	[EtTh] Prop. 2.4 (Publ. RIMS 45 (2009), p. 35, references/etth.txt l.1971-2021, PUBLISHED) for the cover X_ -> X: every automorphism of Pi^tp_X_ extends along the cover map coverTempMap to an automorphism of Pi^tp_X (the paper: gamma induces isomorphisms compatible with the natural maps between the Pi^tp's of X, C, Ydd, up to an inner automorphism, absorbed here). Hypotheses of the paper (K finite over Q_p, l odd, split stable reduction) not checked in Lean: claimed only there; possibly false for the general K, l, M of the generic signature
-EtThProp24V	7	WP-B0d/Phase II	instance of the debt EtThProp24 at the cover X_v_ -> X_v of v in V^bad (same statement; K_v finite over Q_p, l >= 5 prime, E_v split multiplicative)
+EtThProp24V	8	WP-B0d/Phase II	instance of the debt EtThProp24 at the cover X_v_ -> X_v of v in V^bad (same statement; K_v finite over Q_p, l >= 5 prime, E_v split multiplicative)
 ThetaYCompat	8	WP-B0d/Phase II	iota^{-1}(Pi^tp_Y) = P_Y and iota^{-1}(Pi^tp_Ydd) = P_Ydd (Pi^tp_Y, Pi^tp_Ydd of MR14's Tate data and chosen theta system; EtaleTheta/ThetaClassPullAutLift.lean); implies ThetaYddCompat (thetaYddCompat_of_thetaYCompat). NOT a published statement: identification of two constructions of the same subgroups; expected true (naturality of tfg's graph character along the cover and tempPiXEquiv, Y -> X_ the universal combinatorial covering of X_, [EtTh] Def. 2.5(i); for Ydd the argument of ThetaYddCompat and index 2 on both sides), unverified and POSSIBLY FALSE as formalised
-ThetaYCompatV	10	WP-B0d/Phase II	ThetaYCompat at the genuine Pi_v of D at v in V^bad (P_Y = piYTemp hv, P_Ydd = piYddTemp hv); same status (no published source, expected true, possibly false as formalised)
+ThetaYCompatV	11	WP-B0d/Phase II	ThetaYCompat at the genuine Pi_v of D at v in V^bad (P_Y = piYTemp hv, P_Ydd = piYddTemp hv); same status (no published source, expected true, possibly false as formalised)
 EtThThm16Pull	6	WP-B0d/Phase II	instance of the debt EtThThm16 at the chosen theta system (thetaSysEta, thetaSysC1) of E_q minus O and the base point phi(V) of the pull-back (same statement, same (verify) status and scope; the chosen system is known to satisfy only the conclusions of exists_thetaSys, EtThThm16 is expected only for the theta system)
-EtThThm16V	6	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite over Q_p, O its ring of integers: inside the claimed scope of EtThThm16)
+EtThThm16V	7	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite over Q_p, O its ring of integers: inside the claimed scope of EtThThm16)
 # WP-H2a (MR30 Phase I, 2026-12-22): HodgeTheater/TempSlotModel.lean (tempered data only at v in V^bad, so the
 # slot takes the genuine tempFrobV) and Multiradial/Theater/HT.lean (tempSlotV, HT, Cor 5.6 (i)/6.12 (i)). No new
 # debt. Cor53iv +3, TempAutLift +7: the hypothesis of cor53iv_tempSlotV / HT.isoToD_bijective(_phase1) / HT.nonempty_iso and
@@ -450,7 +455,7 @@ EtThThm16V	6	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite
 # ThetaAutLift +2 (14 -> 16: docstrings of GenuineRigidity.lean, the projection etThCor218i_of_etThCor219) and
 # EtThThm16 +2 (8 -> 10: docstring notes that the ThetaAutLift conjunct of EtThCor219 is to be derived from #14,
 # not counted twice). Mentions and pass-through only (recounted with shell_lint.sh --debts).
-TempSlimPiX	43	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin, and X-underline_v of the initial Theta-data at v in V^bad (tempSlim_piYTemp); a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
+TempSlimPiX	44	MR13	[SemiAnbd] (= [Mzk14], Semi-graphs of anabelioids, Publ. RIMS 42 (2006)) Example 3.10, last sentence: Pi = pi_1^temp(X_K) is temp-slim (open subgroups have trivial centralizer), X_K a smooth log curve over [K:Q_p] < oo; here X = Tate curve minus origin, and X-underline_v of the initial Theta-data at v in V^bad (tempSlim_piYTemp); a published theorem, reduced in tfg to VerticialTempSlim (tempSlim_temperedPi1)
 # P-PiYFIOpen (2026-12-23, MR30 Phase I plan section 3.2): FISlim and PiYFIOpen are DELETED (lines removed). The consumers
 # of [EtTh] Prop 2.11(ii) (Env/*, MonoTheta/*, HodgeTheater/TempEnv, Frobenioid/Tempered/ThetaEnvModel,
 # LogLink/Thm311Rest) now recover mu as the union of the centralizers of OPEN subgroups (openCentralizers,
