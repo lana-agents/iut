@@ -579,6 +579,7 @@ import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
+import Iut.Multiradial.MonoTheta.GaussThetaV
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
@@ -662,6 +663,7 @@ import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.PrimeStrip.XvTorsion
 import Iut.Multiradial.PsiLGP
+import Iut.Multiradial.PsiLGPTheta
 import Iut.Multiradial.Raw
 import Iut.Multiradial.RawSplit
 import Iut.Multiradial.Spec
