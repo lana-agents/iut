@@ -81,13 +81,22 @@ coric" **by construction**, not by a proof).
   (3) **the `l`-th root**: the evaluated value is `(q_v^{j²})^{−ℓ}·Θ̈(√−1)`; IUT's `Π_v` is the
   `l`-cover `X̿_v`, which yields `q_v^{j²}` itself; the repo's `Π_v` is `X̲_v` (WP-B0b), so only
   `γ^{−ℓ}` (after dividing by the label-`0` value, IUT II Cor. 3.5 (ii)) is accessible;
-  (4) the identification of WP-B2c's `s_v` (a chosen `2l`-th root of the Tate parameter, to the
-  power `ℓ`) with `q_v^ℓ` from `D.qroot` (they agree up to sign) is not formalised;
+  (4) (closed by WP-PSI2) the identification of WP-B2c's `s_v` (a chosen `2l`-th root of the
+  Tate parameter, to the power `ℓ`) with `q_v^ℓ` from `D.qroot` (they agree up to sign) is not
+  formalised;
   (5) **coefficients**: `Ẑ(1)` is `lim_n μ_n(\bar{ℚ}_p)`, not the group-theoretic cyclotome of
   `Π_v` (the cyclotomic rigidity of the mono-theta environment, [EtTh] Cor. 2.19 (i), a debt of
   WP-B0b, is not used); and the classes live on `G_v` (the decomposition groups of the evaluation
   points), not on `Π_v`: inflation along `Π_v ↠ G_v` would need the surjectivity of
   `Π_v → G_v` at `V^bad` (debt H3, `PrimeStrip.PiToGQuotient`, not proved at `V^bad`).
+* **WP-PSI2** (`Multiradial/PsiLGPTheta.lean`, `MonoTheta/GaussThetaV.lean`): gap (4) is
+  closed (`PsiLGPTheta.svSign_sq`: `s_v = ±q_v^ℓ`, from the uniqueness of the Tate parameter),
+  and `MonoTheta.thetaEvalKummer_gaussEt` proves that the theta class of `X̲_v`, on the open
+  subgroup of the decomposition group of a base point over the evaluation point labelled `j + 1`
+  that fixes the levels, is the pull-back (along any `K_v`-embedding `\bar{ℚ}_p → Ω_v`) of the
+  mod-`n` reduction of `(κ(±1)^{j+1} · gaussEt_j^ℓ)^{−1} · κ(Θ̈(i))`; at the label `0` it is the
+  pull-back of `κ(Θ̈(i))`. Gaps (1), (2), (3), (5) remain, as listed in the module docstring of
+  `GaussThetaV.lean`; `gaussEt` is still **defined** from `D.qroot`.
 * The splitting is the one of `Ψ⊥` (`μ_{2l} · γ^ℕ`), not of `∞Ψ⊥` (`ℚ_{≥0}`-exponents and all
   roots of unity), and only the units of `psiLGP` are computed (no `Ψ_LGP ⊇ Ψ⊥_LGP`, no
   `Ψ^×_LGP`).
