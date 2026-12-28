@@ -8,6 +8,7 @@ import Iut.EtaleTheta.Env.ThetaCoverGen
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.Util.SkipPremiseIndex
 
 /-!
 # The debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at the theta class: `hG` proved, `hsurj` proved
@@ -318,3 +319,7 @@ theorem etThCor219Cyc_thetaClassV_of (h : ThetaYddCompatV hv)
     (hLgen_of (thetaCommGenV_of hT hB))
 
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes; see
+-- `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

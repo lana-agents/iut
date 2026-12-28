@@ -28,6 +28,14 @@ of a cover `X̲ → X` (`Env/ThetaCover.lean`), to a statement purely about the 
   `commutator_mem_ker_of_comm`) and `CoverCommGen PY` holds, then `hL` holds for these inputs.
   The proof is group theory only (no property of `Δ_X^Θ` beyond its definition is used).
 
+* **`CoverCommTemp`** (WP-CYC2): `l·Δ_Θ` lies in the image of the commutator subgroup
+  `[Δ^tp_X̲, Δ^tp_X̲]` of the geometric tempered group. A `Prop` definition, not proved here;
+  **weaker** than `CoverCommGen PY` (`coverCommTemp_of_coverCommGen`, proved), and
+  **`coverCommGen_of_coverCommTemp`** (proved, group theory only): `CoverCommTemp` and a geometric
+  `δ` with `χ(δ) = 1 ∈ ℤ` give `CoverCommGen (Ker χ)`, because `Δ_X^Θ` has class `2`
+  (`thetaQuot_isClassTwo`) and every element of `Δ^tp_X̲` is `δ^m · b` with `b ∈ Ker χ`
+  (`map_commutator_le_closure_of_isClassTwo`, `exists_zpow_mul_mem_ker`).
+
 Also: **`exists_mem_ker_aug_eq`** (proved, elementary): if `aug : P → G` is surjective and some
 `δ ∈ Ker aug` has `χ(δ) = 1 ∈ ℤ`, then `Ker χ ↠ G` (the hypothesis `hsurj` of
 `cyclotomicRigidity_env` for `PY = Ker χ`).
