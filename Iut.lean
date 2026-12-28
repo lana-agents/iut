@@ -208,6 +208,7 @@ import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
 import Iut.EtaleTheta.Env.ThetaCover
+import Iut.EtaleTheta.Env.ThetaCoverGen
 import Iut.EtaleTheta.Env.ThetaLTors
 import Iut.EtaleTheta.Env.ThetaMonoid
 import Iut.EtaleTheta.Env.ThetaSystem
@@ -579,6 +580,7 @@ import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine
+import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
