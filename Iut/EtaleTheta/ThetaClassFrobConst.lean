@@ -148,6 +148,37 @@ lemma kummerMap_constUnit_eq (n : ℕ) [NeZero n] (c : kˣ) (α : (kbar k Ω)ˣ)
         (ContH1.mk (kummerCocycle α (smul_pow_of_pow_eq hα))) := by
   rw [kummerMap_const, kummer_eq c α hα]
 
+variable {P' : Type u} [Group P'] [TopologicalSpace P'] [MulDistribMulAction P' (Mu n Ω)]
+  (n : ℕ) [NeZero n] (φ : P' →* Gk k Ω) (hφ : Continuous φ)
+  (hcomp : ∀ (g : P') (ζ : Mu n (kbar k Ω)),
+    KummerTheory.muMap n (kbar k Ω) Ω (φ g • ζ) = g • KummerTheory.muMap n (kbar k Ω) Ω ζ)
+
+omit [IsGalois (K₀ k t) Ω] in
+variable (k) in
+/-- **The Galois Kummer map pulled back along `φ : P' → G_k`**: `c ↦ φ^* κ_k(c)`, with
+`μ_n(k̄) ⊆ μ_n(Ω)`. -/
+def kumPull : kˣ →* ContH1 P' (Mu n Ω) :=
+  (ContH1.map φ hφ (KummerTheory.muMap n (kbar k Ω) Ω) continuous_of_discreteTopology hcomp).comp
+    (kummer n k (kbar k Ω))
+
+omit [IsGalois (K₀ k t) Ω] in
+/-- `kumPull` with the Kummer class written with a given root `α`. -/
+lemma kumPull_eq (c : kˣ) (α : (kbar k Ω)ˣ)
+    (hα : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) c) :
+    kumPull k n φ hφ hcomp c = ContH1.mk (ContH1.cocyclesMap φ hφ
+      (KummerTheory.muMap n (kbar k Ω) Ω) continuous_of_discreteTopology hcomp
+      (kummerCocycle α (smul_pow_of_pow_eq hα))) := by
+  rw [kumPull, MonoidHom.comp_apply, kummer_eq c α hα, ContH1.map_mk]
+
+omit [IsGalois (K₀ k t) Ω] in
+/-- **A representative of `kumPull c`**: cohomologous to `g ↦ φ(g)(α)/α`. -/
+lemma cohomologous_repCocycle_kumPull (ψ : P' →* MulAut (Mu n Ω)) (hψ : ∀ g m, ψ g m = g • m)
+    (c : kˣ) (α : (kbar k Ω)ˣ)
+    (hα : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) c) :
+    Cohomologous ψ (Env.repCocycle (kumPull k n φ hφ hcomp c))
+      (fun g => KummerTheory.muMap n (kbar k Ω) Ω (kummerFun α (smul_pow_of_pow_eq hα) (φ g))) :=
+  Env.cohomologous_of_mk_eq ψ hψ (by rw [Env.mk_repCocycle, kumPull_eq n φ hφ hcomp c α hα])
+
 end KumConst
 
 /-! ### The action on the constants through the level and `ι` -/
@@ -244,27 +275,20 @@ lemma continuous_augP : Continuous (augP O hV P) :=
 /-- **The Galois Kummer class of `a ∈ K^×`, pulled back to `P` along the augmentation**:
 `(aug|_P)^* κ_K(a)` with `μ_N(K̄) ⊆ μ_N(Ω(E))`. -/
 def kumAug : Kˣ →* ContH1 P (Mu N (Ω E)) :=
-  (ContH1.map (augP O hV P) (continuous_augP O hV P) (KummerTheory.muMap N (kbar K (Ω E)) (Ω E))
-    continuous_of_discreteTopology (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
-      (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
-        ζ)).comp
-    (kummer N K (kbar K (Ω E)))
+  kumPull K N (augP O hV P) (continuous_augP O hV P) fun γ ζ =>
+    muMap_piToGk_smul (galoisData E ℓ M false) N
+      (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV)) ζ
 
-set_option maxHeartbeats 1000000 in
--- unifying `kumAug` with its unfolding is slow
-/-- `kumAug` with the Kummer class written with a given root `α`. -/
+/-- `kumAug` with the Kummer class written with a given root `α` (`kumPull_eq`). -/
 lemma kumAug_eq (a : Kˣ) (α : (kbar K (Ω E))ˣ)
     (hα : α ^ N = Units.map (algebraMap K (kbar K (Ω E)) : K →* kbar K (Ω E)) a) :
     kumAug O hV P N a =
-      ContH1.map (augP O hV P) (continuous_augP O hV P) (KummerTheory.muMap N (kbar K (Ω E)) (Ω E))
-        continuous_of_discreteTopology (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
+      ContH1.mk (ContH1.cocyclesMap (augP O hV P) (continuous_augP O hV P)
+        (KummerTheory.muMap N (kbar K (Ω E)) (Ω E)) continuous_of_discreteTopology
+        (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
           (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
-            ζ) (ContH1.mk (kummerCocycle α (smul_pow_of_pow_eq hα))) :=
-  congrArg (ContH1.map (augP O hV P) (continuous_augP O hV P)
-    (KummerTheory.muMap N (kbar K (Ω E)) (Ω E)) continuous_of_discreteTopology
-    (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
-      (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV)) ζ))
-    (kummer_eq a α hα)
+            ζ) (kummerCocycle α (smul_pow_of_pow_eq hα))) :=
+  kumPull_eq _ _ _ _ a α hα
 
 set_option maxHeartbeats 1000000 in
 -- `ι` at the Tate-curve objects is slow to unify
@@ -286,24 +310,16 @@ theorem kumLev_constUnit (j : ℕ) (a : Kˣ) :
     muEquiv_kummerFun (omegaEquiv hC) N a _ hα _ _
       (piToGk_toLevel_iotaP hgp hC O hV T hC1 P h1 j γ)))
 
-set_option maxHeartbeats 1000000 in
--- as for `kumAug_eq`
-/-- **A representative of `kumAug a`** (**proved**): for any `N`-th root `α ∈ K̄` of `a`, the
-representative cocycle of `(aug|_P)^* κ_K(a)` is cohomologous to `γ ↦ aug(γ)(α)/α`. -/
+/-- **A representative of `kumAug a`** (**proved**, `cohomologous_repCocycle_kumPull`): for any
+`N`-th root `α ∈ K̄` of `a`, the representative cocycle of `(aug|_P)^* κ_K(a)` is cohomologous to
+`γ ↦ aug(γ)(α)/α`. -/
 theorem cohomologous_repCocycle_kumAug (φ : P →* MulAut (Mu N (Ω E)))
     (hφ : ∀ g m, φ g m = g • m) (a : Kˣ) (α : (kbar K (Ω E))ˣ)
     (hα : α ^ N = Units.map (algebraMap K (kbar K (Ω E)) : K →* kbar K (Ω E)) a) :
     Cohomologous φ (Env.repCocycle (kumAug O hV P N a))
       (fun γ => KummerTheory.muMap N (kbar K (Ω E)) (Ω E)
         (kummerFun α (smul_pow_of_pow_eq hα) (augP O hV P γ))) :=
-  Env.cohomologous_of_mk_eq φ hφ (c := Quotient.out (kumAug O hV P N a))
-    (d := ContH1.cocyclesMap (augP O hV P) (continuous_augP O hV P)
-      (KummerTheory.muMap N (kbar K (Ω E)) (Ω E)) continuous_of_discreteTopology
-      (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
-        (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
-          ζ) (kummerCocycle α (smul_pow_of_pow_eq hα)))
-    ((Env.mk_repCocycle _).trans ((kumAug_eq O hV P N a α hα).trans
-      (ContH1.map_mk _ _ _ _ _ _)))
+  cohomologous_repCocycle_kumPull _ _ _ _ φ hφ a α hα
 
 end Const
 
