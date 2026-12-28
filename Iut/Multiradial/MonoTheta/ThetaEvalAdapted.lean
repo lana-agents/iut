@@ -311,8 +311,8 @@ theorem exists_decomp_tau [IsDiscreteValuationRing O] [IsAdicComplete (maximalId
   -- `σq` as an automorphism over `K(τ)`, and its conjugate `σE` over `K(x)`
   set σ' : Ωq ≃ₐ[K₀ K τq] Ωq :=
     AlgEquiv.ofRingEquiv (f := σq.toRingEquiv) fun c => hfixF₁ _ (F₁.algebraMap_mem c)
-  have hσ'L : ∀ (L : IntermediateField (K₀ K τq) Ωq) {n : ℕ} (bL : Module.Basis (Fin n) (K₀ K τq) L),
-      (∀ i, (bL i : Ωq) ∈ SQ) → ∀ z ∈ L, σq z = z := fun L n bL hbL =>
+  have hσ'L : ∀ (L : IntermediateField (K₀ K τq) Ωq) {n : ℕ}
+      (bL : Module.Basis (Fin n) (K₀ K τq) L), (∀ i, (bL i : Ωq) ∈ SQ) → ∀ z ∈ L, σq z = z := fun L n bL hbL =>
     (IntermediateField.mem_fixingSubgroup_iff _ _).mp
       (mem_fixingSubgroup_of_basis bL (τ := σ') fun i => hfixS _ (hbL i))
   have hσL0 := hσ'L _ b0 fun i => by simp [hSQ]
