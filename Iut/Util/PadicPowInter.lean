@@ -73,8 +73,8 @@ lemma norm_pow_pow_sub_one_le {x : E} {ε c : ℝ} (p : ℕ) (hx : ‖x - 1‖ �
     rw [pow_succ, pow_mul]
     refine (norm_pow_sub_one_le_mul (hx1 _ (hlt.trans_lt hε)) p).trans ?_
     calc ‖x ^ p ^ n - 1‖ * max ‖(p : E)‖ ‖x ^ p ^ n - 1‖ ≤ (c ^ n * ε) * c :=
-          mul_le_mul ih ((max_le_max le_rfl hlt).trans hc) (le_max_left _ _ |>.trans' (norm_nonneg _))
-            (mul_nonneg (pow_nonneg hc0 _) hε0)
+          mul_le_mul ih ((max_le_max le_rfl hlt).trans hc)
+            (le_max_left _ _ |>.trans' (norm_nonneg _)) (mul_nonneg (pow_nonneg hc0 _) hε0)
       _ = c ^ (n + 1) * ε := by ring
 
 variable [ProperSpace E]

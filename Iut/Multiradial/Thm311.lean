@@ -422,9 +422,9 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   function of the Hodge theater's tempered Frobenioid `tempFrobVF`, which has none), and its
   Kummer map `κ` to `∞Ψ_env`: `κ(Θ_F) = ∞θ_env` (**by definition**), `κ` on constants is the
   Kummer map of `K_v` through the augmentation (proved), `κ(Ψ_F) = ∞Ψ_env` (proved), `Θ_F` not a
-  unit, `κ` respects `⊥`, units, torsion (proved), and `Ψ_F → ∞Ψ_env` is injective iff the Kummer
-  map of `K_v` is injective on `O^×_{K_v}` (proved reduction; the latter is **not** proved, so the
-  Kummer isomorphism is not established). Not stated: the cyclotomic rigidity
+  unit, `κ` respects `⊥`, units, torsion (proved), and (WP-KUMINJ) the Kummer map of `K_v` on `Π_Ÿ̲`
+  is injective on `K_v^×`, hence `Ψ_F → ∞Ψ_env` is injective (proved; so `κ` is an isomorphism
+  `Ψ_F ≃* ∞Ψ_env`, `Kummer.kumPsiVEquiv`; for this `Ψ_F`, not the Hodge theater's). Not stated: the cyclotomic rigidity
   (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the
   poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 

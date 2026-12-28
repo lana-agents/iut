@@ -687,8 +687,9 @@ No new debt. The fourth conjunct of `Thm311iii` is now
 - **By definition:** `κ(Θ_F) = ∞θ_env` (`kumFrob_thetaFrob`; `infTheta` is built from the same classes).
 - **Why it is not a faithful Frobenius-like row:** `Θ_F` is not a theta function of the Hodge theater's
   tempered Frobenioid `tempFrobVF` (which has none); MR14's units are not embedded into `tempFrobVF`'s
-  function field; exponents `ℕ`, not `ℚ≥0`; no `Π_v`-conjugates; the injectivity of `kumV` on `O^×_{K_v}`
-  (hence the Kummer isomorphism) is not proved, only reduced (`kumPsiV_injective_iff`).
+  function field; exponents `ℕ`, not `ℚ≥0`; no `Π_v`-conjugates. (The injectivity of `kumV`, open here
+  in PR #115, is proved by WP-KUMINJ, PR #122: `Kummer.kumV_injective`, `Kummer.kumPsiVEquiv :
+  Ψ_F ≃* ∞Ψ_env`, from `PivCountable`, `PivGalSurj` only, no new debt.)
 
 ---
 
