@@ -67,7 +67,9 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   `etThCor219Cyc_of_debts` is the same for an arbitrary class `x` with the hypothesis `hx13`
   (vanishing on `thetaKV`; proved only for the theta class, `hx13_thetaClassV`).
 
-None of the new statements nor the reduction mentions the class `x`. The class `thetaClassV` is nontrivial for suitable `N`: WP-F2 (PR #106) proved
+None of the new statements nor the reduction mentions the class `x`.
+
+The class `thetaClassV` is nontrivial for suitable `N`: WP-F2 (PR #106) proved
 `ThetaGeomNontriv` (`thetaGeomNontriv`, from `ThetaYddCompatV` and the named debts `PivCountable`,
 `PivGalSurj`), using MR14's cusp clause of the chosen theta system (the specification of
 `exists_thetaSys` without the point and cusp clauses is also met by `η = 1`). So, modulo those
