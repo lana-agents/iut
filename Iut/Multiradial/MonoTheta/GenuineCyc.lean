@@ -365,7 +365,8 @@ theorem tempChiGeomV_of (hc : PivCountable D v) (hs : PivGalSurj D v) (hL : Tate
 
 /-- **A character with the same kernel taking the value `1` on a geometric element** (elementary;
 abstract groups). If `χ : P → ℤ` is nontrivial and `Ker χ ↠ G` along `aug`, then the normalised
-character `χ' = normChar χ = χ/n` (`n` the generator of the image; `EtaleTheta/TemperedCovering.lean`)
+character `χ' = normChar χ = χ/n` (`n` the generator of the image;
+`EtaleTheta/TemperedCovering.lean`)
 has `Ker χ' = Ker χ` and takes the value `1` on some `δ ∈ Ker aug`. -/
 theorem exists_normChar_geom {P G : Type*} [Group P] [Group G] (aug : P →* G)
     (χ : P →* Multiplicative ℤ) (hne : ∃ g, χ g ≠ 1) (hs : ∀ σ, ∃ b ∈ χ.ker, aug b = σ) :
