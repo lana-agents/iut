@@ -148,8 +148,8 @@ lemma kummerMap_constUnit_eq (n : ℕ) [NeZero n] (c : kˣ) (α : (kbar k Ω)ˣ)
         (ContH1.mk (kummerCocycle α (smul_pow_of_pow_eq hα))) := by
   rw [kummerMap_const, kummer_eq c α hα]
 
-variable {P' : Type u} [Group P'] [TopologicalSpace P'] [MulDistribMulAction P' (Mu n Ω)]
-  (n : ℕ) [NeZero n] (φ : P' →* Gk k Ω) (hφ : Continuous φ)
+variable (n : ℕ) [NeZero n] {P' : Type u} [Group P'] [TopologicalSpace P']
+  [MulDistribMulAction P' (Mu n Ω)] (φ : P' →* Gk k Ω) (hφ : Continuous φ)
   (hcomp : ∀ (g : P') (ζ : Mu n (kbar k Ω)),
     KummerTheory.muMap n (kbar k Ω) Ω (φ g • ζ) = g • KummerTheory.muMap n (kbar k Ω) Ω ζ)
 
