@@ -660,6 +660,7 @@ import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.PrimeStrip.XvTorsion
 import Iut.Multiradial.PsiLGP
+import Iut.Multiradial.PsiLGPTheta
 import Iut.Multiradial.Raw
 import Iut.Multiradial.RawSplit
 import Iut.Multiradial.Spec
