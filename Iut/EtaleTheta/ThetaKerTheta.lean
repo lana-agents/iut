@@ -808,7 +808,7 @@ theorem exists_thetaClassTemp_prop13 :
           MovesByPow (L j) (σ : Ω ≃ₐ[K₀ K τ] Ω)
             (((η j : (F (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))ˣ) :
               F (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))) : Ω) l) := by
-  obtain ⟨L, hL, h₁, η, het, -, -, -, htr, hcusp, hF, hL02, hsup, w, hw1, hw2, -, hw4⟩ :=
+  obtain ⟨L, hL, h₁, η, het, -, -, -, htr, hcusp, hF, hL02, hsup, -, w, hw1, hw2, -, hw4⟩ :=
     exists_etaleThetaSystem h2 h12 hs
   haveI hX : ∀ j, Fact ((hemiData t.tateCurve).L ≤ L j) := fun j => ⟨h₁ j⟩
   haveI het' : ∀ j, Algebra.Etale (DX t).R
