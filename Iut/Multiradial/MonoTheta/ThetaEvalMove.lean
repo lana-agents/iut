@@ -611,6 +611,44 @@ theorem thetaGaussRatioG_holds (P : Subgroup (TempPi (galoisData E ℓ M false) 
 
 end Move
 
+/-! ### Moved Galois elements and the characters `χ`, `ε` (generic) -/
+
+section Chars
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
+  (DG : Pi1.Orbifold.GaloisData k t) [CharZero k] [IsGalois (K₀ k t) Ω]
+  (O : ValuationSubring k)
+  {V : ValuationSubring Ω} (hV : V.comap (algebraMap k Ω) = O)
+  {V' : ValuationSubring Ω} (hV' : V'.comap (algebraMap k Ω) = O)
+  (ηF : tempFibre O DG.R DG.A V hV ≅ tempFibre O DG.R DG.A V' hV')
+
+set_option synthInstance.maxHeartbeats 200000 in
+-- `DivisionMonoid (Pi DG)` is slow to find
+/-- **A Galois element of `D_{V'}` moved to `V` along `η` lies in the kernel of the graph
+character `χ` of every Tate model and of the sign character `ε` of `√(γ²)` if it fixes `γ`**
+(generic; proved; no hypothesis on `η`): `χ` is invariant under the change of base point
+(`character_conjEquiv_symm`) and kills Galois elements (`character_galoisToTempered`); `ε`
+factors through `Π_U` with abelian target, so the conjugation by the étale transport cancels,
+and on Galois elements it is the action on `γ`. The conclusion is stated as membership in the
+kernel of `(χ, ε)`. -/
+theorem moved_mem_ker_sign [Subsingleton DG.A] (T : TateObject.Data O DG.R) {γ : Ω}
+    (hγ0 : γ ≠ 0) (hfix : ∀ σ ∈ DG.H, (σ : Ω ≃ₐ[K₀ k t] Ω) (γ ^ 2) = γ ^ 2)
+    (hS : ∀ σ ∈ DG.S, σ γ = γ) (τ : decompositionGroup DG.R V')
+    (hτγ : (τ : Ω ≃ₐ[DG.R] Ω) γ = γ) :
+    (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O DG.R DG.A hV' τ) ∈
+      ((TateObject.character (A := DG.A) T V hV).prod
+        (Iut.Anabelian.TateChar.tempSign DG hγ0 hfix O V hV hS)).ker := by
+  rw [MonoidHom.mem_ker, MonoidHom.prod_apply, Prod.mk_eq_one]
+  refine ⟨?_, ?_⟩
+  · rw [character_conjEquiv_symm]
+    exact character_galoisToTempered hV' T τ
+  · rw [Iut.Anabelian.TateChar.tempSign, MonoidHom.comp_apply, tempToPi_conjEquiv_symm, map_mul,
+      map_mul, map_inv, mul_comm, mul_inv_cancel_left, ← MonoidHom.comp_apply,
+      ← Iut.Anabelian.TateChar.tempSign, Iut.Anabelian.TateChar.tempSign_galoisToTempered,
+      if_pos hτγ]
+
+end Chars
+
 /-! ### At the genuine `Π_v` -/
 
 section Genuine
@@ -651,6 +689,23 @@ theorem thetaGaussRatio_holds (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D))
   thetaGaussRatioG_holds (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) hi (piYddTemp hv) h ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀
     _ (by rw [← Units.val_zpow_eq_zpow_val, sv_zpow_neg_sq])
+
+/-- **A Galois element of `D_{V'}` fixing `√(x − e)`, moved to the base point `Vv` of `Π_v`
+along any change of base point, lies in `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)`** (proved; no hypothesis on
+`η`; `moved_mem_ker_sign` at the data of `D`). -/
+theorem moved_mem_piYddTemp (V' : ValuationSubring (OmV D v))
+    (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
+    (ηF : tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Vv D v)
+      (Vv_comap D v) ≅ tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A V'
+        hV')
+    (τ : decompositionGroup (DGv D v).R V')
+    (hτγ : (τ : OmV D v ≃ₐ[(DGv D v).R] OmV D v) (gammaV hv) = gammaV hv) :
+    (PrimeStrip.FibreIso.conjEquiv ηF).symm
+      (galoisToTempered (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A hV' τ) ∈
+        piYddTemp hv :=
+  haveI : Subsingleton (DGv D v).A := Iut.EtaleTheta.subsingleton_A_of_le _ (DGv_HL D v).ge
+  (moved_mem_ker_sign (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv_comap D v) hV' ηF
+    (tateDataV hv) (gammaV_ne_zero hv) (gammaV_sq_fix hv) (gammaV_fix_S hv) τ hτγ)
 
 end Genuine
 
