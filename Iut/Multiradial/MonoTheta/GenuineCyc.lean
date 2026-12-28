@@ -24,16 +24,17 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   Thm. 1.7 (ii)). No new debt.
 
 * **`hsurj` is proved from the Phase I debts `PivCountable`, `PivGalSurj`** (`hsurj_of_piv`,
-  WP-CYC2): `Π^tp_Y̲ = Ker χ_v ↠ G_{K_v}`; also `augTemp_surjective`, `Π_v ↠ G_{K_v}`. Route: at a base
-  point `V'` lying over a `K_v`-rational point of `X̲_v` (`pivRatPoint`, proved), the Galois elements
-  of `V'` surject onto `G_{K_v}` and lie in `Ker χ` (tfg's `Kummer.exists_mem_ker_character_piToGk_eq`,
-  `Kummer.piToGk_tempToPi_surjective`); moving them to the base point `Vv D v` of `Π_v` along an
-  isomorphism of tempered fibre functors (`nonempty_fibreIso_V`, the only place where the two debts
-  enter) conjugates the augmentation by a fixed element and does not change `χ`
-  (`tempToPi_conjEquiv_symm`, `character_conjEquiv_symm`). Generic statements:
-  `augT_surjective_of_iso`, `exists_mem_ker_character_augT_eq_of_iso`. WP-CYC's named statements
-  `TempAugSurjV` (now `augTemp_surjective`) is deleted; `TempChiGeomV` (a geometric `δ` with `χ_v(δ) = 1`; **not
-  proved**) is no longer used for `hsurj` (it is now used for `hLgen`, see below). The surjectivity is that of the exact sequence
+  WP-CYC2): `Π^tp_Y̲ = Ker χ_v ↠ G_{K_v}`; also `augTemp_surjective`, `Π_v ↠ G_{K_v}`. Route: at
+  a base point `V'` lying over a `K_v`-rational point of `X̲_v` (`pivRatPoint`, proved), the Galois
+  elements of `V'` surject onto `G_{K_v}` and lie in `Ker χ` (tfg's
+  `Kummer.exists_mem_ker_character_piToGk_eq`, `Kummer.piToGk_tempToPi_surjective`); moving them
+  to the base point `Vv D v` of `Π_v` along an isomorphism of tempered fibre functors
+  (`nonempty_fibreIso_V`, the only place where the two debts enter) conjugates the augmentation by
+  a fixed element and does not change `χ` (`tempToPi_conjEquiv_symm`, `character_conjEquiv_symm`).
+  Generic statements: `augT_surjective_of_iso`, `exists_mem_ker_character_augT_eq_of_iso`. WP-CYC's
+  named statement `TempAugSurjV` (now `augTemp_surjective`) is deleted; `TempChiGeomV` (a geometric
+  `δ` with `χ_v(δ) = 1`; **not proved**) is no longer used for `hsurj` (it is now used for
+  `hLgen`, see below). The surjectivity is that of the exact sequence
   `1 → π₁^temp(X_{K̄}) → π₁^temp(X_K) → G_K → 1` ([SemiAnbd] §6, references/semianbd.txt
   l.3412–3425, citing [André] §4) **for tfg's model** `temperedPi1`/`augT`; that tfg's group is
   André's is not claimed.
@@ -73,7 +74,8 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   inputs listed. `etThCor219Cyc_of_debts` is the same for an arbitrary class `x` with the hypothesis
   `hx13` (vanishing on `thetaKV`; proved only for the theta class, `hx13_thetaClassV`).
 
-None of the new statements nor the reduction mentions the class `x`. The class `thetaClassV` is nontrivial for suitable `N`: WP-F2 (PR #106) proved
+None of the new statements nor the reduction mentions the class `x`. The class `thetaClassV` is
+nontrivial for suitable `N`: WP-F2 (PR #106) proved
 `ThetaGeomNontriv` (`thetaGeomNontriv`, from `ThetaYddCompatV` and the named debts `PivCountable`,
 `PivGalSurj`), using MR14's cusp clause of the chosen theta system (the specification of
 `exists_thetaSys` without the point and cusp clauses is also met by `η = 1`). So, modulo those
@@ -128,7 +130,8 @@ universe u
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   (DG : Pi1.Orbifold.GaloisData k t) [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
-  (O : ValuationSubring k) [IsDiscreteValuationRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+  (O : ValuationSubring k) [IsDiscreteValuationRing O]
+  [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
   (V : ValuationSubring Ω) (hV : V.comap (algebraMap k Ω) = O)
   (V' : ValuationSubring Ω) (hV' : V'.comap (algebraMap k Ω) = O)
   (η : tempFibre O DG.R DG.A V hV ≅ tempFibre O DG.R DG.A V' hV')
@@ -269,7 +272,8 @@ writes every element of `Δ^tp_X̲` as `δ^m · b` with `b ∈ Π^tp_Y̲ = Ker �
 theorem thetaCommGenV_of (hT : ThetaCommTempV D v) (hB : TempChiGeomV hv) : ThetaCommGenV hv :=
   hB.elim fun _ hδ => coverCommGen_of_coverCommTemp (chiTemp hv) hδ.1 hδ.2 hT
 
-/-- **`ThetaCommTempV` is weaker than `ThetaCommGenV`** (proved, `coverCommTemp_of_coverCommGen`). -/
+/-- **`ThetaCommTempV` is weaker than `ThetaCommGenV`** (proved,
+`coverCommTemp_of_coverCommGen`). -/
 theorem thetaCommTempV_of_thetaCommGenV (hC : ThetaCommGenV hv) : ThetaCommTempV D v :=
   coverCommTemp_of_coverCommGen hC
 
