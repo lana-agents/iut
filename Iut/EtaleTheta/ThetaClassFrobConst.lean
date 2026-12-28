@@ -22,13 +22,13 @@ among them are the constants `a ∈ K^×` (`constUnit`). This file computes it o
   and `ι` acts on `K̄ ⊆ K(Ē_q)^alg` as the conjugate `φ ∘ aug(γ) ∘ φ⁻¹` of the augmentation
   `aug : P → G_K` of `Π^tp_X̲` (`φ = omegaEquiv hC`, restricted to the algebraic closures `K̄` of
   `K`; `kbarEquiv`);
-* **`kumLev_constUnit`** (**proved**): the Kummer class at level `j` of the constant `a`, pulled back
+* **`kumLev_constUnit`** (**proved**): the Kummer class at level `j` of `a ∈ K^×`, pulled back
   to `P`, is the pull-back along `aug|_P` of the Galois Kummer class `κ_K(a) ∈ H¹(G_K, μ_N)`;
 * `kumFrob_constUnit` (**proved**): the same for `kumFrob` (level `N - 1` of the chosen system).
 
 So the Frobenius-like Kummer map `kumFrob` restricted to the constants is the étale-like Kummer
-map of the base field read through the augmentation (the "constant" part of IUT II, Prop. 3.3,
-and the unit part `O^× → M^×_TM` of its (i)). This uses only `kummerMap_const`
+map of the base field read through the augmentation (the part of IUT II, Prop. 3.3, on the
+constants, and the unit part `O^× → M^×_TM` of its (i)). This uses only `kummerMap_const`
 (continuous-kummer-theory: Kummer classes of constants come from `G_k`), the change of level
 `tempToPi_temperedPi1Map`, WP-B0c's `tempToPi_iota` and the fact that `⟨⟨S⟩⟩` fixes `K̄`
 (`eq_of_mem_ambientKernel_of_isAlgebraic`). No hypothesis.
@@ -292,7 +292,7 @@ lemma kumAug_eq (a : Kˣ) (α : (kbar K (Ω E))ˣ)
 
 set_option maxHeartbeats 1000000 in
 -- `ι` at the Tate-curve objects is slow to unify
-/-- **The Kummer class of a constant, through the level and `ι`, is the Galois Kummer class
+/-- **The Kummer class of `a ∈ K^×`, through the level and `ι`, is the Galois Kummer class
 pulled back along the augmentation** (**proved**): for `a ∈ K^×`,
 `kumLev j (constUnit a) = (aug|_P)^* κ_K(a)`. From `kummerMap_const` and
 `piToGk_toLevel_iotaP`; the two cocycles agree pointwise for the roots `α` and `φ⁻¹(α)`. -/

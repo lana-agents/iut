@@ -25,10 +25,10 @@ commutative groups `κ : Γ → Γ'` (to be the Kummer map), the algebra behind 
   (`envKum_surjective`), sends `θ` to `κ θ` (`envKum_theta`, by definition) and `U` onto `κ(U)`;
 * `envKum_injective_iff` (**proved**): if no positive power of `κ θ` lies in `κ(U)`, then `envKum`
   is injective **iff** `κ` is injective on `U`; `envKumEquiv`, the resulting isomorphism of monoids;
-* `envKum_mem_perpOf` / `envKum_mem_unitsOf` / `envKum_mem_torsionOf` (**proved**): `envKum`
-  maps the splitting monoid `M^⊥ = ⟨θ, M^μ⟩`, the units and the torsion of `U · θ^ℕ` into those of
-  `κ(U) · κ(θ)^ℕ` ("compatible with the splittings up to torsion"; the reverse inclusions follow from
-  surjectivity and `envKum_mem_*_iff` under the injectivity hypothesis).
+* `map_mem_perpOf` / `map_mem_unitsOf` / `map_mem_torsionOf` (**proved**): `κ` maps the splitting
+  monoid `M^⊥ = ⟨θ, M^μ⟩`, the units and the torsion of `U · θ^ℕ` into those of
+  `κ(U) · κ(θ)^ℕ` ("compatible with the splittings up to torsion"); `mem_unitsOf_iff_map`
+  (**proved**): if no positive power of `κ θ` lies in `κ(U)`, `κ` also reflects units.
 
 Nothing here refers to theta functions or Kummer classes; the instantiation is
 `Kummer/FrobThetaV.lean`.

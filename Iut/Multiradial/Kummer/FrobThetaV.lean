@@ -61,11 +61,11 @@ variable change, `omegaEquiv`, the base point `Vv` of `Π_v`) and the flagged
 
 * `kumFrobV_thetaFV`: `kumFrobV Θ_F = ∞θ_env`. **By definition** (`kumFrob_thetaFrob` and
   `infTheta` are the same construction); not a proof of IUT II, Prop. 3.3.
-* **`kumFrobV_constFV`** (**proved**, no hypothesis besides `h`): on the constants, `kumFrobV` is the
-  Kummer map `kumV` of `K_v` read through the augmentation `Π_v → G_{K_v}`
+* **`kumFrobV_constFV`** (**proved**, no hypothesis besides `h`): on the constants, `kumFrobV` is
+  the Kummer map `kumV` of `K_v` read through the augmentation `Π_v → G_{K_v}`
   (`CoordChange.kumFrob_constUnit`: Kummer classes of constants come from `G_K`, plus the action
   of `ι` on constants). This is the content of the unit part `O^× → M^×_TM` of Prop. 3.3 (i)
-  (and the constant part of Prop. 3.3 (ii) on units).
+  (and the part of Prop. 3.3 (ii) on the units of the base field).
 * **`map_psiFrobV`** (**proved**): `kumFrobV(Ψ_F) = ∞Ψ_env` (`infPsiEnv`). So the Kummer map
   restricts to a **surjection** `Ψ_F ↠ ∞Ψ_env` (`kumPsiV_surjective`) sending `Θ_F ↦ ∞θ_env`
   and `O^×_{K_v}` onto `M^×_TM`.
@@ -225,7 +225,7 @@ def kumPsiV (h : ThetaYddCompatV hv) :
 theorem kumPsiV_surjective (h : ThetaYddCompatV hv) : Function.Surjective (kumPsiV hv h) :=
   envKum_surjective _ _ _
 
-/-- No positive power of `∞θ_env` is a Kummer class of a constant (WP-F2). -/
+/-- No positive power of `∞θ_env` is the Kummer class of an element of `O^×_{K_v}` (WP-F2). -/
 lemma kum_theta_pow_notMem (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     (hs : PivGalSurj D v) : ∀ k : ℕ, 0 < k → kumFrobV hv h (thetaFV hv) ^ k ∉
       ((unitsKv D v).map (constFV hv)).map (kumFrobV hv h) := by
@@ -243,7 +243,8 @@ theorem thetaFV_notMem_units (h : ThetaYddCompatV hv) (hc : PivCountable D v)
 `PivCountable D v`, `PivGalSurj D v` through WP-F2). The right-hand side is **not proved**. -/
 theorem kumPsiV_injective_iff (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     (hs : PivGalSurj D v) :
-    Function.Injective (kumPsiV hv h) ↔ Function.Injective ((kumV hv).comp (unitsKv D v).subtype) := by
+    Function.Injective (kumPsiV hv h) ↔
+      Function.Injective ((kumV hv).comp (unitsKv D v).subtype) := by
   refine (envKum_injective_iff _ _ _ (kum_theta_pow_notMem hv h hc hs)).trans ⟨fun H a b hab => ?_,
     fun H x y hxy => ?_⟩
   · have e := @H ⟨constFV hv a, a, a.2, rfl⟩ ⟨constFV hv b, b, b.2, rfl⟩ (by
