@@ -287,6 +287,7 @@ import Iut.EtaleTheta.ThetaPullback
 import Iut.EtaleTheta.ThetaQuotIsogeny
 import Iut.EtaleTheta.ThetaQuotient
 import Iut.EtaleTheta.ThetaRigidity
+import Iut.EtaleTheta.ThetaSysUnique
 import Iut.EtaleTheta.ThetaTempered
 import Iut.EtaleTheta.ThetaTemperedClass
 import Iut.EtaleTheta.ThetaTemperedCusp
@@ -546,6 +547,7 @@ import Iut.Multiradial.LogLink.Column
 import Iut.Multiradial.LogLink.Local
 import Iut.Multiradial.LogLink.Prop12
 import Iut.Multiradial.LogLink.Prop12Borel
+import Iut.Multiradial.LogShell.ArcIsmPacket
 import Iut.Multiradial.LogShell.ArcPacket
 import Iut.Multiradial.LogShell.ArcPacketVol
 import Iut.Multiradial.LogShell.Frame
@@ -591,6 +593,7 @@ import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
+import Iut.Multiradial.MonoTheta.ThetaClassVUnique
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack

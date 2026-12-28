@@ -40,10 +40,13 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   inverse Kummer isomorphism). Its Gaussian element is **defined** as the Kummer class of the
   field-side values `q_v^{j²}`, not computed from the theta class of `Π_v` (gaps in
   `Multiradial/PsiLGP.lean`), so as a set (b') is the same as the positions of the field-side
-  `Ψ⊥` (`Raw.splitPosRun_eq_perpAt`). The action of the `ℤ/2`-copies on the archimedean
-  packets is missing. Since WP-RAW3 the copies of `Ism` act on the non-archimedean packets and fix
-  `I(P_j)_p` and the log-volumes (`raw_ind2_fixed`); the
-  (Ind2)-action on (b), (c) and the archimedean components is the identity. The
+  `Ψ⊥` (`Raw.splitPosRun_eq_perpAt`). Since WP-RAW3 the copies of `Ism` act on the
+  non-archimedean packets, and since WP-RAW4 the `ℤ/2`-copies act on the genuine archimedean
+  packets (`LogShell/ArcIsmPacket.lean`); both fix the integral structures and the log-volumes
+  (`raw_ind2_fixed`). The (Ind2)-action on (b) `gaussF` and (c) `modF` is the identity: they are
+  not subsets of the packets, and the paper's (b), (c) are acted on only as subsets of the packets
+  ((b'), (c'), (c'_∞) here, which are acted on). The multiplicative action of `Ψ⊥_LGP` on the
+  packets is not constructed. The
   functoriality part is formal given `run`, as in the paper. The last clause is stated for the
   `V^non`-parts and (WP-ARC) for the whole `D⊢`-prime-strips; at `V^arc` it uses only the
   horizontal arrows, whose archimedean portion is full **by construction**.
@@ -207,8 +210,8 @@ one log-link for both parts; at `V^arc` it induces the mono-analyticisation `ver
 portion `horizArc` of a horizontal arrow on `D⊢_w` holds **by construction** (a modelling choice).
 `LatticeUniformization` is not used. The raw output is not the paper's (the vertically coric
 `Ψ^⊥_LGP` of (b') is the Kummer image of the field-side `Ψ⊥`, its Gaussian element not computed
-from the theta class of `Π_v`, WP-PSI; the (Ind2)-action is trivial on (b), (c) and the
-archimedean components; `Main.lean`, `raw`). -/
+from the theta class of `Π_v`, WP-PSI; the (Ind2)-action is trivial on (b) `gaussF` and (c)
+`modF`, which are not subsets of the packets; `Main.lean`, `raw`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧

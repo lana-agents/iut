@@ -773,6 +773,31 @@ def MovesByPow {B : Type*} [Field B] [Algebra B Ω] (L' : IntermediateField B Ω
     (x : Ω) (l : ℕ) : Prop :=
   ∃ (d : K), ∃ y ∈ L', σ x = (algebraMap K Ω d * y) ^ l * x
 
+/-- **The explicit form of a theta system** (added in MR30 WP-RIG; a `Prop` def used as a
+conclusion): at every level `j` (`N = N_j = 2(j + 1)`, `m = 2N`) there are `g_X, g_Y, F ∈ K(E_q)`
+with their values at all Tate points `u` with `u^m ∉ q^ℤ` — `g_X(u) = x_Q(u^N)`,
+`g_Y(u) = y_Q(u^N)` (`Q = s^N`, `sqrtPow`) and `F(u) = f_N(u^N)` (`thetaLevel`) — such that the
+level is `L_j = K₀(ι_m g_X, ι_m g_Y)` (`ι_m = mulByNEmb m : K(E_q) → Ω`, the function field of
+the source of `[m]`) and the unit is `η_j = ι_m F`. These are exactly the data from which the
+proof of `exists_etaleThetaSystem` builds `L_j` and `η_j` (`exists_levelData`,
+`exists_unit_of_cover`). Since an element of `K(E_q)` is determined by its values at Tate points
+(`eq_of_hasTateValue`), this clause determines `L_j` and `η_j` (as an element of `Ω`) uniquely
+(`thetaSysExplicit_unique`, `ThetaSysUnique.lean`). -/
+def ThetaSysExplicit [t.tateCurve.IsElliptic] (h12 : (12 : K) ≠ 0) {s : Kˣ} (hs : s ^ 2 = t.q)
+    (L : ℕ → IntermediateField (K₀ K τ) Ω)
+    (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ω ≃ₐ[K₀ K τ] Ω)))
+    (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))) : Prop :=
+  ∀ j : ℕ, ∃ gX gY Fθ : TateField t,
+    L j = IntermediateField.adjoin (K₀ K τ)
+      (mulByNEmb t.tateCurve (2 * (2 * (j + 1))) '' {gX, gY}) ∧
+    (((η j : (F (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))ˣ) :
+        F (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))) : Ω) =
+      mulByNEmb t.tateCurve (2 * (2 * (j + 1))) Fθ ∧
+    ∀ (u : Kˣ) (hu : OffOrbit t u), OffOrbit t (u ^ (2 * (2 * (j + 1)))) →
+      HasTateValue t h12 gX hu ((sqrtPow hs (2 * (j + 1)) (by omega)).X (u ^ (2 * (j + 1)))) ∧
+      HasTateValue t h12 gY hu ((sqrtPow hs (2 * (j + 1)) (by omega)).Y (u ^ (2 * (j + 1)))) ∧
+      HasTateValue t h12 Fθ hu (thetaLevel t (2 * (j + 1)) (by omega) (u ^ (2 * (j + 1))))
+
 set_option maxHeartbeats 1000000 in
 -- the system now carries the translation homomorphisms of all levels (run 17)
 /-- **The étale theta classes form a projective system** (module docstring of
@@ -817,6 +842,7 @@ theorem exists_etaleThetaSystem (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0) 
                   F (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))) : Ω)) ∧
       L 0 ≤ mulByNField t.tateCurve 2 ∧
       (∀ j, L j ≤ L 0 ⊔ levelQN h2 h12 hs j) ∧
+      ThetaSysExplicit h12 hs L hL η ∧
       ∃ w : ∀ j, (hemiData t.tateCurve).L.fixingSubgroup →*
           Kˣ ⧸ (sqrtPow hs (2 * (j + 1)) (by omega)).qpowers,
         (∀ j (σ : (hemiData t.tateCurve).L.fixingSubgroup),
@@ -977,7 +1003,8 @@ theorem exists_etaleThetaSystem (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0) 
   refine ⟨L, hL, fun j => hemiL_le_adjoin _ _ (hmul j), η,
     fun j => etale_adjoin_image _ _ (hmul j), fun j => ?_, fun j => ?_, fun j => ?_,
     fun j j' M hjM hevM => ?_, fun j W hk hτ n _ hn => ?_, fun j n hn =>
-      ⟨adjoin_image_le_mulByNField _ _ _, fun σ hσ => ?_⟩, ?_, hsup, hW⟩
+      ⟨adjoin_image_le_mulByNField _ _ _, fun σ hσ => ?_⟩, ?_, hsup,
+      fun j => ⟨gX j, gY j, F j, rfl, hη j, hval j⟩, hW⟩
   · exact etaleThetaClass_points (by omega) (L j) (hL j) (adjoin_image_le_mulByNField _ _ _)
       (η j) ((hη j).trans (congrArg _ (hb j).symm)) (hpt j)
   · exact thetaValueAt_points (by omega) (L j) (hL j) (adjoin_image_le_mulByNField _ _ _)
