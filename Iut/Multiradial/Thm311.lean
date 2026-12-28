@@ -424,9 +424,10 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   Kummer map of `K_v` through the augmentation (proved), `κ(Ψ_F) = ∞Ψ_env` (proved), `Θ_F` not a
   unit, `κ` respects `⊥`, units, torsion (proved), and (WP-KUMINJ) the Kummer map of `K_v` on `Π_Ÿ̲`
   is injective on `K_v^×`, hence `Ψ_F → ∞Ψ_env` is injective (proved; so `κ` is an isomorphism
-  `Ψ_F ≃* ∞Ψ_env`, `Kummer.kumPsiVEquiv`; for this `Ψ_F`, not the Hodge theater's). Not stated: the cyclotomic rigidity
-  (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the
-  poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
+  `Ψ_F ≃* ∞Ψ_env`, `Kummer.kumPsiVEquiv`; for this `Ψ_F`, not the Hodge theater's). Not stated:
+  the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments,
+  (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex
+  argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
 conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
