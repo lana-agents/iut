@@ -8,7 +8,90 @@ import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Util.SkipPremiseIndex
 
 /-!
-# WIP
+# The Gaussian factor from the theta class of `Π_v`: base point and label-`0` normalisation
+# (MR30 Phase I, WP-PSI3)
+
+IUT I, Example 4.4 (i) (`references/iut1.txt` l.6374–6420) defines the evaluation sections
+`G_v → Π_v` of the evaluation points of `X̿_v` ("the value of the theta function `Θ_v` … at a point
+lying over an evaluation point arising from a cusp with label `j` is contained in the
+`μ_{2l}`-orbit of `{q_v^{j²}}`"); IUT II, Cor. 2.5 (ii) (`references/iut2.txt` l.4131–4200)
+restricts the theta class of `Π_v` to these decomposition groups, and IUT III, Prop. 3.5 (i)
+builds `Ψ⊥_LGP` from the resulting values. WP-PSI2 (`MonoTheta/GaussThetaV.lean`) compared the
+theta class of `X̲_v` at MR14's rational points over the evaluation points with `gaussEt`, but at
+base points `V'` over those points and keeping the label-`0` factor `κ(Θ̈(i))`. This file moves
+the comparison to an arbitrary base point `V` — in particular to the base point `Vv D v` of
+`Π_v` — along a change of base point, and divides label `a` by label `0`.
+
+## The mathematics
+
+The pulled-back theta class at an element acting trivially on `μ_n` is MR14's étale Kummer class
+`κ_n(η_{n-1})` at a lift in `Π_X̲` of its image (WP-F2's `evalTriv_classOfIotaP_eq`); this is
+base-point free. An isomorphism `η : F_V ≅ F_{V'}` of tempered fibre functors conjugates the image
+in `Π_X̲` by its étale transport `e` (`tempToPi_conjEquiv_symm`). So the value at `η⁻¹ ∘ τ ∘ η`
+(`τ ∈ D_{V'}`) is `κ_n(η_{n-1})` at `ê⁻¹ τ ê`, which equals its value at `τ` **if a lift `ê` of `e`
+fixes `μ_n`, the level `L (n-1)` and an `n`-th root of `η_{n-1}`** (`evalTriv_kummerMap_conj`).
+This condition is necessary in general, not an artefact: moving along `e` replaces the point over
+the evaluation point by its translate under `e`, and the theta function changes by the factors of
+its functional equation. We call such a change of base point *adapted* (`MovedEvalAt`); it is the
+formal counterpart of IUT's choice of the conjugate `Π^γ_{v▶̈}` with its labelled cusps in
+IUT II Cor. 2.4 (ii), Cor. 2.5 (ii), (iii).
+
+## Results (all **proved**; no sorry, no named or flagged hypothesis beyond those displayed)
+
+* `evalTriv_kummerMap_conj` (generic): `κ_n(u)` at `c⁻¹hc` equals its value at `h` if `c` fixes
+  `μ_n` and `u^{1/n}`.
+* `evalTriv_thetaClassPull_conj`, **`evalTriv_thetaClassPull_moved`** (generic, chosen system):
+  the theta class at two base points; at `η⁻¹ τ η` (base point `V`) it equals `thetaClassFull` at
+  `τ` (base point `V'`), for an adapted lift `ê`.
+* **`thetaClassPull_moved_evalPoint`**, **`thetaClassPull_movedEval`**: at moved evaluation
+  elements `γ` over MR14's point `x` over `u` (`u^{2(j+1)} = s^a·i`), the theta class mod `j + 1`
+  takes the value `σ(β)/β`, `σ = augT γ ∈ G_K` the image of `γ`, `β ∈ k̄` any `(j+1)`-th root of
+  `s^{−a²}·Θ̈(i)`. In particular the value depends on `γ` only through `σ`.
+* **`thetaClassPull_movedEval_div`**, `ThetaGaussRatioG`, `thetaGaussRatioG_holds`: label `a`
+  against label `0` at the same level: for moved evaluation elements `γ` (label `a`) and `γ₀`
+  (label `0`) **with the same image `σ` in `G_K`**, `θ(γ) = σ(β)/β · θ(γ₀)`, `β^{j+1} = s^{−a²}`:
+  the label-`0` value `Θ̈(i)` is divided out.
+* At `Π_v`: **`ThetaGaussRatio`**, **`thetaGaussRatio_holds`**: at the base point `Vv D v` of
+  `Π_v`, on `Π^tp_Ÿ̲ = piYddTemp hv` with the class `thetaClassV hv (m+1) h` (which exists only
+  under the flagged compatibility `h`, see `ThetaClassV.lean`; it enters only there), label `j + 1`
+  against label `0` gives the Kummer character of `g = (svSign^{j+1} · (q_v^{(j+1)²})^ℓ)^{−1}`,
+  i.e. of the element whose Kummer class is `(κ(±1)^{j+1}·gaussEt_j^ℓ)^{−1}`
+  (`PsiLGPTheta.sv_zpow_neg_sq`; `gaussEt_j = κ(gaussUnit v j)` by definition).
+  `moved_mem_piYddTemp` (generic `moved_mem_ker_sign`): a moved Galois element lies in
+  `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` as soon as `τ` fixes `√(x − e)` (no condition on `η`).
+
+**Inputs actually used.** The theta class is MR14's chosen system pulled back along `ι` (WP-B0c,
+WP-B2c); at `Π_v` it depends on `D` through `K_v`, `X̲_v`, its Tate structure, `s_v`, `O_v` and
+`Vv D v`. The statements quantify over the change of base point `η`, its lift `ê`, the base point
+`V'` and `τ`; the Gaussian side depends on `D` only through `K_v`, `l`, `D.qroot` and `s_v`.
+`i` (`i² = −1`) and the points `u`, `u₀` are inputs.
+
+## What remains (precisely)
+
+1. **Existence of adapted changes of base point.** `MovedEvalAt` requires a lift `ê` of the étale
+   transport of `η` acting trivially at the finite level `(L j, μ_{j+1}, η_j^{1/(j+1)})`. Changes of
+   base point exist from the debts `PivCountable`, `PivGalSurj` (`nonempty_fibreIso_V`); that one
+   can be chosen adapted would follow from composing with an automorphism of the fibre functor at
+   `V'` whose étale image approximates `e⁻¹` (density of the image of `Π^tp` in `Π` at finite
+   level). **Not proved here**, and not stated as a debt (no consumer). So the statements are
+   vacuous if there is no adapted change of base point.
+2. **The same image in `G_K`.** The label comparison is for `γ`, `γ₀` with equal image in `G_K`
+   (as for two evaluation sections evaluated at the same `σ`). That every `σ` (in an open subgroup)
+   is the image of moved evaluation elements at both labels is not proved here (it needs the
+   surjectivity of `D_{V'} ∩ (open conditions) → G_K` and of item 1).
+3. **Open subgroups, finite level, rational points**: as in WP-PSI2 (only `τ` fixing `μ_{j+1}`,
+   `L 0`, `L j`; only mod `j + 1`; `u`, `u₀ ∈ K_v` are inputs).
+4. **The `l`-th root.** Only `(q_v^{(j+1)²})^ℓ` occurs: `Π_v` is `X̲_v`, not `X̿_v` (WP-B0b).
+5. **The sign.** `svSign ∈ {±1}` is not determined (`PsiLGPTheta.svSign_eq_one_or_neg_one`); it lies
+   in the `μ_{2l}`-indeterminacy of IUT II Rem. 2.5.1 (i).
+6. **Galois groups.** `σ` lies in `G_{K_v} = Gal(k̄/K_v)`, `k̄ ⊆ Ω_v` (the target of `augTemp`),
+   while `gaussEt` lives in `H¹(Gal(\bar{ℚ}_p/K_v), Ẑ(1))`; the statement is the Kummer character
+   of the element `g` itself, the comparison of the two Galois groups (through a `K_v`-embedding
+   `\bar{ℚ}_p → Ω_v`) is not written out. Inflation from `G_{K_v}` to `Π_v` (debt H3 at `V^bad`)
+   is not used: the values are computed at elements of `Π_v`.
+7. **Flagged compatibility.** At `Π_v` the class `thetaClassV` exists only under the flagged
+   compatibility of `ThetaClassV.lean` (no published source; possibly false as formalised); the
+   generic results hold for every subgroup satisfying it, and for `thetaClassFull` without it.
 -/
 
 universe u
