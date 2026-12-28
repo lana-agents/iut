@@ -316,6 +316,86 @@ theorem evalTriv_thetaClassPull_moved (n : ℕ) [NeZero n]
     (tempToPi_galoisToTempered _ _ _ _ τ).symm (tempToPi_moved hV hV' ηF ê hê τ).symm ρ' c hρ'
     rfl hρμ hcμ hêr
 
+/-- Elementary: `τβ/β` does not depend on the `n`-th root `β` of a fixed element if `τ` fixes the
+`n`-th roots of unity. -/
+lemma div_root_eq {F : Type*} [Field F] (f : F →+* F) (n : ℕ) (hfμ : ∀ y : F, y ^ n = 1 → f y = y)
+    {β β₀ : F} (hβ0 : β ≠ 0) (hβ₀0 : β₀ ≠ 0) (h : β ^ n = β₀ ^ n) : f β / β = f β₀ / β₀ := by
+  have hξ : (β / β₀) ^ n = 1 := by rw [div_pow, h, div_self (pow_ne_zero _ hβ₀0)]
+  have hfξ := hfμ _ hξ
+  rw [map_div₀] at hfξ
+  have hfβ₀ : f β₀ ≠ 0 := (map_ne_zero f).2 hβ₀0
+  field_simp at hfξ ⊢
+  linear_combination hfξ
+
+variable {i : Kˣ} (hi : i ^ 2 = -1)
+
+set_option maxHeartbeats 4000000 in
+-- as for `thetaClassFull_evalPoint`
+include h2 hi in
+/-- **The theta class at the evaluation points, moved to an arbitrary base point** (generic in the
+data of `ThetaClassPull.lean`, chosen system; **proved**, no flagged hypothesis). For every label
+`a`, level `j` and `u ∈ K^×` with `u^{2(j+1)} = s^a·i`, there is MR14's rational point `x` of the
+level `L j` over `u` (`LiesOverEval`) such that: for every base point `V'` with `φ(V') ≤ x.A`,
+every base point `V`, every isomorphism `η : F_V ≅ F_{V'}` of tempered fibre functors with a
+lift `ê` of its étale transport as in `evalTriv_thetaClassPull_moved` (fixing `μ_{j+1}`, the level
+`L j` and the chosen `(j+1)`-th root of `η_j`), every `τ ∈ D_{V'}` fixing `μ_{j+1}` whose
+conjugate fixes `L 0`, `L j`, and every `P ∋ η⁻¹ τ η` with `ThetaYddCompat`, the theta class mod
+`j + 1` at `V` takes at `η⁻¹ τ η` the value `τβ/β`, for every `(j+1)`-th root `β` of
+`s^{−a²}·Θ̈(i)`. -/
+theorem thetaClassPull_moved_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j))),
+      LiesOverEval h2 h12 hs hO hi a j u hu x ∧
+      ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      valX hC (V := V') ≤ x.A →
+      ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O)
+        (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V
+          hV ≅ tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+        (ê : (galoisData E ℓ M false).H)
+        (hê : (ê : Pi (galoisData E ℓ M false)) =
+          transportPi (galoisData E ℓ M false) O V hV V' hV' ηF)
+        (hêμ : ∀ y : Ω E, y ^ (j + 1) = 1 → (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) y = y)
+        (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO j,
+          galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) x =
+            x)
+        (_ : galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC)
+            (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)
+            ((kummerRoot (j + 1) (F (fieldData (transcendental_tau t.tateCurve)
+            (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j))) Ωq
+            (thetaSysEta h2 h12 hs O hO j : (F (fieldData (transcendental_tau t.tateCurve)
+              (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j)))ˣ) : Ωqˣ) : Ωq) =
+          kummerRoot (j + 1) (F (fieldData (transcendental_tau t.tateCurve)
+            (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j))) Ωq
+            (thetaSysEta h2 h12 hs O hO j : (F (fieldData (transcendental_tau t.tateCurve)
+              (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j)))ˣ))
+        (τ : decompositionGroup (galoisData E ℓ M false).R V')
+        (hτμ : ∀ y : Ω E, y ^ (j + 1) = 1 →
+          (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y)
+        (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
+          decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x)
+        (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO j, ((conjIota hgp hC τ :
+          decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x)
+        (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+        (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P)
+        (hP : (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P)
+        (β : Ω E), β ^ (j + 1) = algebraMap K (Ω E) ((s : K) ^ (-a ^ 2) * etaleTheta t i) →
+        β ≠ 0 →
+        ((Mu.val (ContH1.evalTriv ⟨_, hP⟩ (moved_smul_mu hV hV' (j + 1) ηF ê hê hêμ τ hτμ)
+          (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) =
+          (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) β / β := by
+  obtain ⟨x, hx, -, H⟩ := thetaClassFull_evalPoint h2 h12 hs hO hi hgp hC a j u hu
+  refine ⟨x, hx, fun V' hV' hle V hV ηF ê hê hêμ hêL hêr τ hτμ hτ0 hτj P h1 hP β hβ hβ0 => ?_⟩
+  rw [evalTriv_thetaClassPull_moved h2 h12 hs hO hgp hC hV hV' (j + 1) ηF ê hê hêμ hêL hêr τ hτμ
+    hτ0 hτj P h1 hP]
+  obtain ⟨c, hc⟩ := ContH1.mk_surjective (thetaClassFull h2 h12 hs hO hgp hC hV' (j + 1))
+  obtain ⟨β₀, ζ, hβ₀, hβ₀0, hζ, hζ0, Hc⟩ := H V' hV' hle (j + 1) (dvd_mul_left (j + 1) 2) c hc
+  rw [← hc, ContH1.evalTriv_mk, Hc τ hτ0 hτj, hτμ ζ hζ, div_self hζ0, mul_one]
+  exact (div_root_eq (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E).toRingEquiv.toRingHom (j + 1)
+    hτμ hβ₀0 hβ0 (hβ₀.trans hβ.symm))
+
 end Move
 
 end Iut.Multiradial.MonoTheta
