@@ -67,9 +67,13 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   conjunct, not part of `Phase1Hyp`; no published source, possibly false as formalised, in which
   case that conjunct is vacuous): (av), nondegeneracy (`∞Ψ^× = M^×_TM`, `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ`), a
   surjective `×μ`-Kummer map from `O^×_{K_v}` (not shown injective), (cv), and the compatibility
-  with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v` (formal). The Frobenius-like theta side, the
-  cyclotomic rigidity (debt `EtThCor219Cyc`), (bv), (dv), (b) and the rest of (d) are not done.
-  Nothing at `V^arc`.
+  with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v` (formal); and (WP-FROB, WP-KUMINJ,
+  `Kummer.FrobRowV`, same hypotheses) a Frobenius-like row at `V^bad`: the monoid
+  `Ψ_F = O^×_{K_v} · Θ_F^ℕ` built from MR14's theta level units (not from a theta function of the
+  Hodge theater's tempered Frobenioid) and its Kummer map onto `∞Ψ_env`, an **isomorphism**
+  `Ψ_F ≅ ∞Ψ_env` (proved; `κ(Θ_F) = ∞θ_env` holds **by definition**). The Frobenioid-theoretic
+  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv), (dv), (b) and the rest of (d) are
+  not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.

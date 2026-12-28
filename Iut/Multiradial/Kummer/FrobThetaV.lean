@@ -6,6 +6,8 @@ Authors: LANA Project
 import Iut.EtaleTheta.Env.LimNKummer
 import Iut.EtaleTheta.ThetaClassFrobConst
 import Iut.Multiradial.Kummer.Thm311iiic
+import Iut.Multiradial.MonoTheta.GenuineCyc
+import Iut.Multiradial.MonoTheta.KummerInj
 import Iut.Util.SkipPremiseIndex
 
 /-!
@@ -71,10 +73,19 @@ variable change, `omegaEquiv`, the base point `Vv` of `Π_v`) and the flagged
   and `O^×_{K_v}` onto `M^×_TM`.
 * **`kumPsiV_injective_iff`** (**proved**, under the debts `PivCountable D v`, `PivGalSurj D v`
   through WP-F2's `thetaGeomNontriv`): `Ψ_F → ∞Ψ_env` is injective **iff** `kumV` is injective
-  on `O^×_{K_v}`. The latter (Kummer theory of `K_v` restricted to `Π_Ÿ̲`) is **not proved**: it
-  needs `Π_Ÿ̲ ↠ G_{K_v}` (not available) and `⋂_N (K_v^×)^N = 1`. So the Kummer *isomorphism* of
-  Prop. 3.3 (i) is reduced to it, not proved. `thetaFV_notMem_units`: `Θ_F` is not a unit of `Ψ_F`
-  (**proved**, same inputs).
+  on `O^×_{K_v}`. `thetaFV_notMem_units`: `Θ_F` is not a unit of `Ψ_F` (**proved**, same inputs).
+* **`kumV_injective`** (WP-KUMINJ, **proved**, from `PivCountable D v`, `PivGalSurj D v` only;
+  no new debt): `kumV` is injective on all of `K_v^×`. Surjectivity `Π_Ÿ̲ ↠ G_{K_v}` is not
+  needed: it suffices that the image `aug(Π_Ÿ̲)` is open (here: of index `≤ 2`,
+  `finiteIndex_map_piYddV`, from `hsurj_of_piv`), so its fixed field `L` is a finite extension of
+  `K_v`, plus `⋂_N (L^×)^N = 1` (`Iut.Util.eq_one_of_forall_pow_eq_of_padic`, proved for every
+  finite extension of `ℚ_p`). Generic part: `MonoTheta.kumHom_injective`
+  (`MonoTheta/KummerInj.lean`).
+* **`kumPsiV_injective`**, **`kumPsiVEquiv`** (**proved**, under `ThetaYddCompatV hv`,
+  `PivCountable D v`, `PivGalSurj D v`): `Ψ_F → ∞Ψ_env` is injective, and with
+  `kumPsiV_surjective` a monoid isomorphism `Ψ_F ≃* ∞Ψ_env` given by the Kummer map. This is the
+  analogue of the isomorphism `∞Ψ_{†F^Θ_v,α} ⥲ ∞Ψ^ι_env(M^Θ_∗)` of IUT II, Prop. 3.3 (i) **for
+  the monoid `Ψ_F` of this file** (deviations above and below), not that statement itself.
 * `kumPsiV_mem_perp`, `kumPsiV_mem_units`, `kumPsiV_mem_tors` (**proved**): compatibility with the
   splittings up to torsion (`⊥`, units, torsion), in the direction Frobenius-like → étale-like.
 * **`FrobRowV hv h`** / `frobRowV`: these, bundled as the Frobenius-like row of IUT III, Thm. 3.11
@@ -83,10 +94,9 @@ variable change, `omegaEquiv`, the base point `Vv` of `Π_v`) and the flagged
 ## Not done
 
 The Frobenioid-theoretic `Θ_v` of the Hodge theater (above), `ℚ≥0`-exponents, the
-`Π_v`-conjugates `Θ^α` and the equivariance under `Π_v` (inner automorphisms), the injectivity
-of `kumV` on `O^×_{K_v}` (hence the isomorphism), Prop. 3.3 (ii) beyond units (the monoid
-`O^▷` and `Ψ_cns`), Prop. 3.4's compatibility with automorphisms of `G_v ↷ (Ψ_F)^{×μ}`, cyclotomic
-rigidity (`EtThCor219Cyc`), `V^arc`.
+`Π_v`-conjugates `Θ^α` and the equivariance under `Π_v` (inner automorphisms), Prop. 3.3 (ii)
+beyond units (the monoid `O^▷` and `Ψ_cns`), Prop. 3.4's compatibility with automorphisms of
+`G_v ↷ (Ψ_F)^{×μ}`, cyclotomic rigidity (`EtThCor219Cyc`), `V^arc`.
 -/
 
 noncomputable section
@@ -319,6 +329,66 @@ theorem kumPsiV_injective_iff (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     subst hab
     rfl
 
+/-! ### Injectivity (WP-KUMINJ): the Kummer isomorphism `Ψ_F ≅ ∞Ψ_env` -/
+
+/-- **`aug(Π^tp_Ÿ̲)` has finite index in `G_{K_v}`** (**proved** from the debts `PivCountable D v`,
+`PivGalSurj D v`): `Π^tp_Y̲ = Ker χ_v ↠ G_{K_v}` (`hsurj_of_piv`, WP-CYC2) and
+`Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` with `ε_v` valued in `ℤ/2` (`finiteIndex_map_ker_prod`); so the index
+is at most `2`. -/
+theorem finiteIndex_map_piYddTemp (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    ((piYddTemp hv).map (augTemp D v)).FiniteIndex :=
+  finiteIndex_map_ker_prod (augTemp D v) (chiTemp hv) (epsTemp hv) (hsurj_of_piv hc hs)
+
+/-- The same for `Π_Ÿ̲ ⊆ Π_v` and `augV` (transport along `pivEquivTemp`). -/
+theorem finiteIndex_map_piYddV (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    ((piYddV hv).map (augV hv)).FiniteIndex := by
+  haveI := finiteIndex_map_piYddTemp hv hc hs
+  refine Subgroup.finiteIndex_of_le (H := (piYddTemp hv).map (augTemp D v)) ?_
+  rintro _ ⟨g, hg, rfl⟩
+  refine ⟨(pivEquivTemp D v hv).symm g, ?_, ?_⟩
+  · change (pivEquivTemp D v hv) ((pivEquivTemp D v hv).symm g) ∈ piYddTemp hv
+    rwa [ContinuousMulEquiv.apply_symm_apply]
+  · change augTemp D v ((pivEquivTemp D v hv) ((pivEquivTemp D v hv).symm g)) = augTemp D v g
+    rw [ContinuousMulEquiv.apply_symm_apply]
+
+/-- **The Kummer map `kumV : K_v^× → ∏_N ClsV N` is injective** (**proved**, from the debts
+`PivCountable D v`, `PivGalSurj D v` only): `MonoTheta.kumHom_injective` with `K_v` finite over
+`ℚ_{p_v}` (`LocalConstruct.finite_padicAlgebra`) and `aug(Π_Ÿ̲)` of finite index
+(`finiteIndex_map_piYddV`). The proof uses `⋂_N (L^×)^N = 1` for the finite extension
+`L = K̄_v^{aug(Π_Ÿ̲)}` of `K_v` (`Iut.Util.eq_one_of_forall_pow_eq_of_padic`). -/
+theorem kumV_injective (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    Function.Injective (kumV hv) := by
+  letI := padicAlg D v
+  haveI : FiniteDimensional ℚ_[pv D v] (Kv D v) :=
+    LocalConstruct.finite_padicAlgebra (p := pv D v) rfl
+  haveI := finiteIndex_map_piYddV hv hc hs
+  exact kumHom_injective (augV hv) (piYddV hv) (rootV D v) rootV_pow (pv D v)
+
+/-- **`Ψ_F → ∞Ψ_env` is injective** (**proved**; `kumPsiV_injective_iff` and `kumV_injective`;
+under `ThetaYddCompatV hv`, `PivCountable D v`, `PivGalSurj D v`). -/
+theorem kumPsiV_injective (h : ThetaYddCompatV hv) (hc : PivCountable D v)
+    (hs : PivGalSurj D v) : Function.Injective (kumPsiV hv h) :=
+  (kumPsiV_injective_iff hv h hc hs).2 (by
+    rw [MonoidHom.coe_comp]
+    exact (kumV_injective hv hc hs).comp Subtype.val_injective)
+
+/-- **The Kummer isomorphism `Ψ_F ≅ ∞Ψ_env`** at `v ∈ V^bad` (the analogue, for the
+Frobenius-like monoid `Ψ_F` of this file, of IUT II, Prop. 3.3 (i): "`∞Ψ_{†F^Θ_v,α} ⥲
+∞Ψ^ι_env(M^Θ_∗)`"): `kumPsiV` (**proved** bijective: `kumPsiV_surjective`, `kumPsiV_injective`)
+followed by `envOf_kum_eq` (target `= infPsiEnv`). Not the paper's statement: see the module
+docstring for the deviations (MR14's level units instead of the Frobenioid-theoretic `Θ_v`,
+`ℕ`-exponents, no `Π_v`-conjugates, no equivariance). -/
+def kumPsiVEquiv (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    psiFrobV hv ≃* infPsiEnv hv h :=
+  (MulEquiv.ofBijective (kumPsiV hv h)
+    ⟨kumPsiV_injective hv h hc hs, kumPsiV_surjective hv h⟩).trans
+    (MulEquiv.submonoidCongr (envOf_kum_eq hv h))
+
+/-- `kumPsiVEquiv` is the Kummer map `kumFrobV` on elements (**by definition**). -/
+lemma kumPsiVEquiv_apply (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v)
+    (x : psiFrobV hv) : (kumPsiVEquiv hv h hc hs x : ∀ N, ClsV hv N) = kumFrobV hv h x :=
+  rfl
+
 /-! ### Compatibility with the splittings up to torsion -/
 
 /-- `kumFrobV` maps `Ψ_F^⊥ = ⟨Θ_F, Ψ_F^μ⟩` into `∞Ψ⊥_env` (**proved**). -/
@@ -353,8 +423,9 @@ flagged `h : ThetaYddCompatV hv`. Conjuncts, and how each holds:
 3. `κ(Ψ_F) = ∞Ψ_env` (so `Ψ_F ↠ ∞Ψ_env`) — **proved** from 1, 2;
 4. `Θ_F` is not a unit of `Ψ_F` — **proved** (WP-F2, debts `PivCountable`, `PivGalSurj`);
 5. `κ` maps `Ψ_F^⊥`, `Ψ_F^×`, `Ψ_F^μ` into `∞Ψ⊥_env`, `∞Ψ^×_env`, `∞Ψ^μ_env` — **proved**;
-6. `Ψ_F → ∞Ψ_env` is injective **iff** `kumV` is injective on `O^×_{K_v}` — **proved**; the
-   right-hand side is **not** proved, so the Kummer isomorphism is reduced, not established. -/
+6. `kumV : K_v^× → ∏_N ClsV N` is injective, and hence `Ψ_F → ∞Ψ_env` is injective — **proved**
+   (WP-KUMINJ; same debts as 4). With 3 this is the Kummer isomorphism `Ψ_F ≅ ∞Ψ_env`
+   (`kumPsiVEquiv`). -/
 def FrobRowV (h : ThetaYddCompatV hv) : Prop :=
   kumFrobV hv h (thetaFV hv) = infTheta hv h ∧
     (∀ a : (Kv D v)ˣ, kumFrobV hv h (constFV hv a) = kumV hv a) ∧
@@ -363,8 +434,7 @@ def FrobRowV (h : ThetaYddCompatV hv) : Prop :=
     ((∀ c ∈ perpOf (psiFrobV hv) (thetaFV hv), kumFrobV hv h c ∈ infPsiPerp hv h) ∧
       (∀ c ∈ unitsOf (psiFrobV hv), kumFrobV hv h c ∈ infPsiUnits hv h) ∧
       (∀ c ∈ torsionOf (psiFrobV hv), kumFrobV hv h c ∈ infPsiTors hv h)) ∧
-    (Function.Injective (kumPsiV hv h) ↔
-      Function.Injective ((kumV hv).comp (unitsKv D v).subtype))
+    (Function.Injective (kumV hv) ∧ Function.Injective (kumPsiV hv h))
 
 /-- **`FrobRowV`** from the flagged `ThetaYddCompatV hv` and the debts `PivCountable D v`,
 `PivGalSurj D v` (conjuncts of `Phase1StripHyp`). Not a proof of IUT II, Prop. 3.3 (see
@@ -375,7 +445,7 @@ theorem frobRowV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSu
     thetaFV_notMem_units hv h hc hs,
     ⟨fun _ hc => kumFrobV_mem_perp hv h hc, fun _ hc => kumFrobV_mem_units hv h hc,
       fun _ hc => kumFrobV_mem_tors hv h hc⟩,
-    kumPsiV_injective_iff hv h hc hs⟩
+    ⟨kumV_injective hv hc hs, kumPsiV_injective hv h hc hs⟩⟩
 
 end Iut.Multiradial.Kummer
 
