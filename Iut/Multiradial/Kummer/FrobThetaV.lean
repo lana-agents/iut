@@ -224,7 +224,7 @@ def psiFrobV : Submonoid (FrobContV hv) :=
 /-- **The Kummer map of the Frobenius-like container** at `v`: `kumFrob` at every level (tempered
 Kummer classes pulled back along `ι`), followed by `clsV`. Under the flagged
 `ThetaYddCompatV hv`. -/
-def kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV hv N :=
+abbrev kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV hv N :=
   CoordChange.kumFrobComp (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
 
@@ -233,27 +233,19 @@ set_option maxHeartbeats 1000000 in
 /-- **`kumFrobV Θ_F = ∞θ_env`**. **By definition** (`kumFrob_thetaFrob`, `infTheta`); not a proof
 of IUT II, Prop. 3.3. -/
 theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) = infTheta hv h :=
-  funext fun N => (CoordChange.kumFrobComp_apply (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
-    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
-      (thetaFV hv) N).trans ((congrArg (clsV hv N) (CoordChange.kumFrob_thetaFrob (norm_two_Kv hv)
-        twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v)
-        (piYddTemp hv) h (N : ℕ))).trans (clsV_thetaClassV hv h N))
+  (CoordChange.kumFrobComp_thetaF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+    hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)).trans
+      (funext fun N => clsV_thetaClassV hv h N)
 
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
 /-- **On the constants, `kumFrobV` is the Kummer map `kumV` of `K_v` through the augmentation**
-(**proved**, `CoordChange.kumFrob_constUnit` at every level and `clsV_kumAug`). -/
+(**proved**, `CoordChange.kumFrobComp_constF` and `clsV_kumAug`). -/
 theorem kumFrobV_constFV (h : ThetaYddCompatV hv) (a : (Kv D v)ˣ) :
     kumFrobV hv h (constFV hv a) = kumV hv a :=
-  funext fun N => (CoordChange.kumFrobComp_apply (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
-    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
-      (constFV hv a) N).trans ((congrArg (clsV hv N) ((congrArg (CoordChange.kumFrob
-        (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC
-        (Vv_comap D v) (piYddTemp hv) h (N : ℕ)) (CoordChange.constF_apply (norm_two_Kv hv)
-        twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff a N)).trans
-      (CoordChange.kumFrob_constUnit (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
-        mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (N : ℕ) a))).trans
-      (clsV_kumAug hv N a))
+  (CoordChange.kumFrobComp_constF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+    hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv) a).trans
+      (funext fun N => clsV_kumAug hv N a)
 
 /-- **The Kummer image of the constants `O^×_{K_v}` is `M^×_TM`** (**proved**). -/
 theorem map_unitsF (h : ThetaYddCompatV hv) :

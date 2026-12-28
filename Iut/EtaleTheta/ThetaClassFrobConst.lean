@@ -429,6 +429,15 @@ lemma kumFrobComp_apply (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)
       c N (kumFrob h2 h12 hs hO hgp hC hV P h1 (N : ℕ) (f N)) :=
   rfl
 
+/-- **`kumFrobComp c Θ_F = (c N (thetaClassPull N))_N`**. **By definition**
+(`kumFrob_thetaFrob`, `rfl`); not a proof of IUT II, Prop. 3.3. -/
+theorem kumFrobComp_thetaF (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) {C : ℕ+ → Type*} [∀ N, Monoid (C N)]
+    (c : ∀ N : ℕ+, ContH1 P (Mu (N : ℕ) (Ω E)) →* C N) :
+    kumFrobComp h2 h12 hs hO hgp hC hV P h1 c (thetaF h2 h12 hs hO) =
+      fun N : ℕ+ => c N (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (N : ℕ)) :=
+  rfl
+
 /-- **`kumFrobAll Θ_F = (thetaClassPull N)_N`**. **By definition** (`kumFrob_thetaFrob`, `rfl`);
 not a proof of IUT II, Prop. 3.3. -/
 theorem kumFrobAll_thetaF (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
@@ -451,6 +460,14 @@ theorem kumFrob_constUnit (P : Subgroup (TempPi (galoisData E ℓ M false) O V h
   haveI := thetaSysL_etale h2 h12 hs O hO
   kumLev_constUnit hgp hC O hV (tateDataX O hO hs h12) (thetaSysC1 h2 h12 hs O hO _ _) P h1 N
     (N - 1) a
+
+/-- **`kumFrobComp c ∘ constF = (c N ∘ kumAug N)_N`** (**proved**, `kumFrob_constUnit`). -/
+theorem kumFrobComp_constF (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) {C : ℕ+ → Type*} [∀ N, Monoid (C N)]
+    (c : ∀ N : ℕ+, ContH1 P (Mu (N : ℕ) (Ω E)) →* C N) (a : Kˣ) :
+    kumFrobComp h2 h12 hs hO hgp hC hV P h1 c (constF h2 h12 hs hO a) =
+      fun N : ℕ+ => c N (kumAug O hV P (N : ℕ) a) :=
+  funext fun N => congrArg (c N) (kumFrob_constUnit h2 h12 hs hO hgp hC hV P h1 (N : ℕ) a)
 
 /-- **`kumFrobAll ∘ constF = (kumAug N)_N`** (**proved**, `kumFrob_constUnit`). -/
 theorem kumFrobAll_constF (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
