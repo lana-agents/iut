@@ -104,7 +104,10 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-F2 merge of main after #92/#88 (2026-12-27), recounted with shell_lint.sh --debts on the merged tree (main's
 # counts + WP-F2's mentions): PivCountable 77 -> 95, PivGalSurj 35 -> 53, ThetaYddCompat 25 -> 28, ThetaYddCompatV 72 -> 90.
 # Merge of main (#108 WP-IIIC) into PR #102 (WP-CYC), recounted with shell_lint.sh --debts: PivCountable 106 -> 107, PivGalSurj 64 -> 65, ThetaYddCompatV 94 -> 113, EtThCor219Cyc 25 -> 29, EtThThm16V 6 -> 7, TempSlimPiX 48 -> 49 (WP-CYC docstring mentions plus main's; no new debt).
-PivCountable	118	MR18	countability in [SemiAnbd] Prop 3.2
+# WP-CTBL (2026-12-28, branch wp-ctbl, in progress): the source attribution "[SemiAnbd] Prop 3.2" was wrong (Prop 3.2 is
+# the Grothendieck conjecture for temperoids). Countability of the tempered group: [SemiAnbd] Def 3.1 (i), Rem 3.1.1,
+# Ex 3.10 (references/semianbd.txt l.1558-1581, l.2075-2185; citing [André] §4). Being reduced to a level/model statement.
+PivCountable	118	MR18	dominating sequence of pointed Galois objects of X_v (tfg model); cf. [SemiAnbd] Def 3.1 (i), Ex 3.10
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
