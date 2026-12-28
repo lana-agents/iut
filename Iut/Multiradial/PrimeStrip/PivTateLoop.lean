@@ -38,8 +38,8 @@ point `x₀` (`TateObject.basePoint`) of the `ℤ`-torsor `Φ(X₀)` (`X₀ = Ta
 (`TateObject.exists_character_eq_of_loopG`: an automorphism `κ` of a Galois object over `X₀`
 acting on the fibre of `X₀` through `deck(d)`); tfg proves such a loop for **some** `d ≠ 1`
 (`TateObject.exists_loop_of_harmonicTate`, `TateObject.exists_character_ne_one`, for tfg's
-W-model Galois objects and Tate data satisfying the hypotheses of `exists_character_ne_one_of_goodTate`),
-not for `d = 1`. Inputs used at `v`: the Galois data `DGv D v` of `X̲_v`, the base point
+W-model Galois objects and Tate data satisfying the hypotheses of
+`exists_character_ne_one_of_goodTate`), not for `d = 1`. Inputs used at `v`: the Galois data `DGv D v` of `X̲_v`, the base point
 `Vv D v`, and the Tate data `tateDataV hv` of `v`; nothing else of `D`.
 -/
 

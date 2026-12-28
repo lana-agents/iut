@@ -330,6 +330,15 @@ theorem thetaCommGenV_of (hT : ThetaCommTempV D v) (hB : TempChiGeomV hv) : Thet
 theorem thetaCommTempV_of_thetaCommGenV (hC : ThetaCommGenV hv) : ThetaCommTempV D v :=
   coverCommTemp_of_coverCommGen hC
 
+/-- **A geometric element with the same character** (elementary; stated for abstract groups, as
+the concrete instance is slow to elaborate): if `χ(α) = c` and `b ∈ Ker χ` has `aug b = aug α`,
+then `δ = b⁻¹ α` has `aug δ = 1` and `χ(δ) = c`. -/
+theorem exists_geom_of_ker {P G Z : Type*} [Group P] [Group G] [Group Z] (aug : P →* G)
+    (χ : P →* Z) {α b : P} {c : Z} (hα : χ α = c) (hb : b ∈ χ.ker) (hbα : aug b = aug α) :
+    ∃ δ : P, aug δ = 1 ∧ χ δ = c :=
+  ⟨b⁻¹ * α, by rw [map_mul, map_inv, hbα, inv_mul_cancel], by
+    rw [map_mul, map_inv, MonoidHom.mem_ker.1 hb, inv_one, one_mul, hα]⟩
+
 set_option maxHeartbeats 1000000 in
 -- as for `hsurj_of_piv`: unifying `chiTemp hv` with the generic Tate character is slow
 /-- **`TempChiGeomV` from `PivCountable`, `PivGalSurj` and `TateLoopV`** (proved from these
@@ -344,9 +353,7 @@ theorem tempChiGeomV_of (hc : PivCountable D v) (hs : PivGalSurj D v) (hL : Tate
     TempChiGeomV hv := by
   obtain ⟨α, hα⟩ := exists_chiTemp_eq_one hv hc hs hL
   obtain ⟨b, hb, hbα⟩ := hsurj_of_piv hc hs (augTemp D v α)
-  refine ⟨b⁻¹ * α, ?_, ?_⟩
-  · rw [map_mul, map_inv, hbα, inv_mul_cancel]
-  · rw [map_mul, map_inv, MonoidHom.mem_ker.1 hb, inv_one, one_mul, hα]
+  exact exists_geom_of_ker (augTemp D v) (chiTemp hv) hα hb hbα
 
 /-- **`hLgen` from `ThetaCommGenV`** (proved; `closure_comm_sup_eq_of_coverCommGen`, with
 `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` containing all commutators since `ℤ × ℤ/2` is abelian). -/
