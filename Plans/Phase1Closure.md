@@ -44,19 +44,19 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `KummerLift` (max 19) | MR21 | `Iut.Multiradial.PrimeStrip.KummerLift` | — | no |
 | `DeltaCharacteristic` (max 55) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
 | `TempRecon` (max 6) | MR18 | `Iut.Multiradial.PrimeStrip.TempRecon` | — | no |
-| `PivCountable` (max 106) | MR18 | `Iut.Multiradial.PrimeStrip.PivCountable` | — | yes |
+| `PivCountable` (max 107) | MR18 | `Iut.Multiradial.PrimeStrip.PivCountable` | — | yes |
 | `IsThetaRootModel` (max 9) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
 | `GalFibreSurj` (max 14) | MR13 | `Iut.Multiradial.PrimeStrip.GalFibreSurj` | — | yes |
-| `PivGalSurj` (max 64) | MR13 | `Iut.Multiradial.PrimeStrip.PivGalSurj` | — | yes |
+| `PivGalSurj` (max 65) | MR13 | `Iut.Multiradial.PrimeStrip.PivGalSurj` | — | yes |
 | `CanLift27ArithNonCM` (max 9) | pi1 | `AffOrbicurve.CanLift27ArithNonCM` | — | yes |
 | `Phase1StripHyp` (max 19) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
 | `Phase1Hyp` (max 28) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
 | `ThetaYddCompat` (max 28) | WP-B0c/Phase II | `Iut.EtaleTheta.CoordChange.ThetaYddCompat` | — | yes |
-| `ThetaYddCompatV` (max 108) | WP-B0c/Phase II | `Iut.Multiradial.MonoTheta.ThetaYddCompatV` | — | yes |
+| `ThetaYddCompatV` (max 113) | WP-B0c/Phase II | `Iut.Multiradial.MonoTheta.ThetaYddCompatV` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `ThetaYCompat`, `ThetaYCompatV`, `EtThThm16Pull`, `EtThThm16V`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `ThetaYCompat`, `ThetaYCompatV`, `EtThThm16Pull`, `EtThThm16V`, `TempAugSurjV`, `TempChiGeomV`, `CoverCommGen`, `ThetaCommGenV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 

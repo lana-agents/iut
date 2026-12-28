@@ -286,7 +286,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-28 (`main` at 5a03944) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-28 (`main` at 1bf284c) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -296,7 +296,7 @@ Re-confirmed on 2026-12-28 (`main` at 5a03944) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 5a03944 (after WP-PSI, #109). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at 1bf284c (after WP-CYC, #102). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -386,7 +386,7 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 5a03944 plus this PR (the PR does not change the closure of `thm311`):
+Result on `main` at 1bf284c plus this PR (the PR does not change the closure of `thm311`):
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
 - **Size:** 9806 declarations in the statement closure, 92926 in the full closure. Of the full
@@ -409,7 +409,7 @@ Result on `main` at 5a03944 plus this PR (the PR does not change the closure of 
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  The remaining 55 identifiers of `scripts/debts.txt` are not reached (§3.2 there). These include
+  At `main` 1bf284c, the remaining 59 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
