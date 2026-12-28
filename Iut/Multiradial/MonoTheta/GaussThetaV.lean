@@ -117,12 +117,12 @@ def thetaI : (Kv D v)ˣ := Units.mk0 _ (etaleTheta_i_ne_zero hv hi)
 
 end Theta
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the torsion-freeness instances for `K_v → Ω_v` are found, but slowly
 /-- `K_v`-embeddings `\bar{ℚ}_p → Ω_v` exist (`IsAlgClosed.lift`). -/
 lemma nonempty_embV : Nonempty (PadicAlgCl (pv D v) →ₐ[Kv D v] OmV D v) := by
-  haveI : Module.IsTorsionFree (Kv D v) (OmV D v) := by
-    set_option synthInstance.maxHeartbeats 400000 in infer_instance
-  haveI : Module.IsTorsionFree (Kv D v) (PadicAlgCl (pv D v)) := by
-    set_option synthInstance.maxHeartbeats 400000 in infer_instance
+  haveI : Module.IsTorsionFree (Kv D v) (OmV D v) := inferInstance
+  haveI : Module.IsTorsionFree (Kv D v) (PadicAlgCl (pv D v)) := inferInstance
   exact ⟨IsAlgClosed.lift⟩
 
 /-! ### The generic statement (data of `EtaleTheta/ThetaClassPullEval.lean`) -/
