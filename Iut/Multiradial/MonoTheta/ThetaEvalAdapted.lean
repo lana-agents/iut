@@ -210,6 +210,7 @@ theorem exists_adapted (hd : TempDenseAt (galoisData E ℓ M false) O hV')
         (rootJ h2 h12 hs hO j) = rootJ h2 h12 hs hO j := by
   haveI hfin : FiniteDimensional (K₀ K τq) (thetaSysL h2 h12 hs O hO j) :=
     (InfiniteGalois.isOpen_iff_finite _).mp (thetaSysL_open h2 h12 hs O hO j)
+  haveI : Module.Free (K₀ K τq) (thetaSysL h2 h12 hs O hO j) := Module.Free.of_divisionRing _ _
   set b := Module.finBasis (K₀ K τq) (thetaSysL h2 h12 hs O hO j)
   set S : Finset (Ω E) := Polynomial.nthRootsFinset (j + 1) (1 : Ω E) ∪
     (Finset.univ.image fun i => (omegaEquiv hC).symm (b i : Ωq)) ∪
@@ -234,6 +235,8 @@ theorem exists_adapted (hd : TempDenseAt (galoisData E ℓ M false) O hV')
 
 set_option maxHeartbeats 4000000 in
 -- the chosen system at concrete Tate-curve objects is slow to unify
+set_option synthInstance.maxHeartbeats 400000 in
+-- `IsAlgClosure F₂ Ωq` (torsion-freeness) is slow to find
 include hV' in
 /-- **Galois elements of `D_{V'}` with prescribed image in an open subgroup of `G_K`** (proved;
 O a complete DVR). Let `x` be a `K`-rational point of the level `L j`, `V'` a base point with
@@ -271,6 +274,9 @@ theorem exists_decomp_tau [IsDiscreteValuationRing O] [IsAdicComplete (maximalId
     (InfiniteGalois.isOpen_iff_finite _).mp (by
       rw [GaloisData.fixingSubgroup_L]
       exact (galoisData E ℓ M false).isOpen_HL)
+  haveI : Module.Free (K₀ K τq) (thetaSysL h2 h12 hs O hO 0) := Module.Free.of_divisionRing _ _
+  haveI : Module.Free (K₀ K τq) (thetaSysL h2 h12 hs O hO j) := Module.Free.of_divisionRing _ _
+  haveI : Module.Free (K₀ K (xG E)) (galoisData E ℓ M false).L := Module.Free.of_divisionRing _ _
   set b0 := Module.finBasis (K₀ K τq) (thetaSysL h2 h12 hs O hO 0)
   set bj := Module.finBasis (K₀ K τq) (thetaSysL h2 h12 hs O hO j)
   set bX := Module.finBasis (K₀ K (xG E)) (galoisData E ℓ M false).L
@@ -391,7 +397,7 @@ theorem exists_movedEvalAt [IsDiscreteValuationRing O] [IsAdicComplete (maximalI
   obtain ⟨η₀⟩ := hiso V' hV'
   obtain ⟨ηF, ê, hê, hêμ, hêL, hêr⟩ := exists_adapted h2 h12 hs hO hC hV hV' (hd V' hV') η₀ j
   obtain ⟨T₀, hT₀⟩ := exists_decomp_tau h2 h12 hs hO hgp hC hV' j x hle TE
-  set ē := hToGk (galoisData E ℓ M false) ê
+  obtain ⟨ē, hē⟩ : ∃ ē, hToGk (galoisData E ℓ M false) ê = ē := ⟨_, rfl⟩
   refine ⟨T₀.image ⇑ē.symm, fun σ hσ => ?_⟩
   obtain ⟨τ, hτμ, hτ0, hτj, hτTE, hτg⟩ := hT₀ (ē * σ * ē⁻¹) fun y hy => by
     have h := hσ (ē.symm y) (Finset.mem_image_of_mem _ hy)
@@ -400,7 +406,7 @@ theorem exists_movedEvalAt [IsDiscreteValuationRing O] [IsAdicComplete (maximalI
   refine ⟨_, ⟨V', hV', hle, ηF, ê, hê, hêμ, hêL, hêr, τ, hτμ, hτ0, hτj, rfl⟩,
     hP V' hV' ηF τ hτTE, ?_⟩
   rw [augT, MonoidHom.comp_apply, tempToPi_moved hV hV' ηF ê hê τ, piToGk_mk, map_mul, map_mul,
-    map_inv, hτg]
+    map_inv, hτg, hē]
   group
 
 set_option maxHeartbeats 4000000 in
@@ -546,6 +552,8 @@ abbrev ThetaGaussRecovered (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m
     (tateS hv).hC (Vv_comap D v) hi (piYddTemp hv) h ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀
     (((svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ : (Kv D v)ˣ) : Kv D v)
 
+set_option maxHeartbeats 4000000 in
+-- unifying the generic statement with the data of `D` is slow
 include hi in
 /-- **The Gaussian factor `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` is recovered from the theta
 class of `Π_v` on an open subgroup of `G_{K_v}`** (proved from the named debts `PivCountable`,
