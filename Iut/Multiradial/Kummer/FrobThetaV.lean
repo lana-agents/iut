@@ -149,13 +149,13 @@ lemma pullEtaT_comp_aug {PX G μ : Type u} [Group PX] [Group G] [CommGroup μ]
     pullEtaT e (fun γ : PYdd => κ (aug γ)) = resAug (pullAug aug e) (pullSub e PYdd) κ :=
   rfl
 
-set_option maxHeartbeats 400000 in
--- the augmentations are unfolded at the genuine objects
 /-- The augmentation `P → G_{K_v}` of `CoordChange` at `Π^tp_Ÿ̲` is `augTemp` (**by definition**). -/
 lemma augP_eq (γ : piYddTemp hv) :
     CoordChange.augP (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
-      (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) γ = augTemp D v γ :=
-  CoordChange.augP_apply _ _ _ γ
+      (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) γ =
+      augT (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
+        (γ : TempPiv D v) := by
+  exact CoordChange.augP_apply _ _ _ γ
 
 /-- `kummerCocycleK` unfolded (**by definition**). -/
 lemma kummerCocycleK_rootV (N : ℕ+) (a : (Kv D v)ˣ) (σ : GKV D v) :
@@ -171,10 +171,12 @@ lemma kumAug_pt (N : ℕ+) (a : (Kv D v)ˣ) (γ : piYddTemp hv) :
       (kummerFun (rootV D v N a) (smul_pow_of_pow_eq (rootV_pow N a))
         (CoordChange.augP (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
           (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) γ)) =
-      kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a) (augTemp D v γ) :=
+      kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a)
+        (augT (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)
+          (γ : TempPiv D v)) :=
   (congrArg (fun σ => KummerTheory.muMap (N : ℕ) (KummerTheory.Curve.kbar (Kv D v) (OmV D v))
     (OmV D v) (kummerFun (rootV D v N a) (smul_pow_of_pow_eq (rootV_pow N a)) σ))
-      (augP_eq hv γ)).trans (kummerCocycleK_rootV N a (augTemp D v γ)).symm
+      (augP_eq hv γ)).trans (kummerCocycleK_rootV N a _).symm
 
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`
@@ -188,7 +190,8 @@ theorem clsV_kumAug (N : ℕ+) (a : (Kv D v)ˣ) :
     (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M) (canonicalValuationSubring (Kv D v))
     (Vv_comap D v) (piYddTemp hv) (N : ℕ) (actDD (augTemp D v) (psiMu (N : ℕ)) (piYddTemp hv))
     (actDD_augTemp_smul hv N) a (rootV D v N a) (rootV_pow N a)
-  have h3 := pullEtaT_comp_aug (pivEquivTemp D v hv) (augTemp D v)
+  have h3 := pullEtaT_comp_aug (pivEquivTemp D v hv)
+      (augT (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v))
       (piYddTemp hv) (kummerCocycleK (N : ℕ) a (rootV D v N a) (rootV_pow N a))
   have h5 := congrArg (fun f => (QuotientGroup.mk (pullEtaT (pivEquivTemp D v hv) f) :
     ClsV hv N)) (funext (kumAug_pt hv N a))
@@ -225,6 +228,8 @@ def kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV hv 
   CoordChange.kumFrobComp (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h (clsV hv)
 
+set_option maxHeartbeats 1000000 in
+-- as for `thetaClassV`
 /-- **`kumFrobV Θ_F = ∞θ_env`**. **By definition** (`kumFrob_thetaFrob`, `infTheta`); not a proof
 of IUT II, Prop. 3.3. -/
 theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) = infTheta hv h :=
@@ -293,6 +298,8 @@ theorem thetaFV_notMem_units (h : ThetaYddCompatV hv) (hc : PivCountable D v)
   rintro ⟨k, hk, hmem⟩
   exact kum_theta_pow_notMem hv h hc hs k hk (by rw [← map_pow]; exact ⟨_, hmem, rfl⟩)
 
+set_option maxHeartbeats 1000000 in
+-- the Kummer maps are unfolded at the genuine objects
 /-- **`Ψ_F → ∞Ψ_env` is injective iff `kumV` is injective on `O^×_{K_v}`** (**proved**; under
 `PivCountable D v`, `PivGalSurj D v` through WP-F2). The right-hand side is **not proved**. -/
 theorem kumPsiV_injective_iff (h : ThetaYddCompatV hv) (hc : PivCountable D v)
@@ -302,17 +309,14 @@ theorem kumPsiV_injective_iff (h : ThetaYddCompatV hv) (hc : PivCountable D v)
   refine (envKum_injective_iff _ _ _ (kum_theta_pow_notMem hv h hc hs)).trans ⟨fun H a b hab => ?_,
     fun H x y hxy => ?_⟩
   · have e := @H ⟨constFV hv a, a, a.2, rfl⟩ ⟨constFV hv b, b, b.2, rfl⟩ (by
-      change kumFrobV hv h (constFV hv a) = kumFrobV hv h (constFV hv b)
-      rw [kumFrobV_constFV, kumFrobV_constFV]
-      exact hab)
+      exact (kumFrobV_constFV hv h a).trans (hab.trans (kumFrobV_constFV hv h b).symm))
     exact Subtype.ext (CoordChange.constF_injective _ _ _ _ (congrArg Subtype.val e))
   · obtain ⟨_, a, ha, rfl⟩ := x
     obtain ⟨_, b, hb, rfl⟩ := y
-    have e : kumV hv a = kumV hv b := by
-      rw [← kumFrobV_constFV hv h, ← kumFrobV_constFV hv h]
-      exact hxy
-    have := @H ⟨a, ha⟩ ⟨b, hb⟩ e
-    cases this
+    have e : kumV hv a = kumV hv b :=
+      (kumFrobV_constFV hv h a).symm.trans (hxy.trans (kumFrobV_constFV hv h b))
+    have hab : a = b := congrArg Subtype.val (@H ⟨a, ha⟩ ⟨b, hb⟩ e)
+    subst hab
     rfl
 
 /-! ### Compatibility with the splittings up to torsion -/
