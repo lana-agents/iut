@@ -73,6 +73,14 @@ and the isomorphisms of processions (Ind1) act on it.
   does not state the invariance separately). **`arcPacketVolAt_map`**: they are natural (from
   WP-ARC2's `ArcReading.arcPacketVol_act`, invariance under relabelling).
 
+## Positions read through all identifications
+
+`posAt P A t`: the elements whose reading through some identifications lies in `A t`, for a
+label-indexed family `A` of model positions that is `PosStable` (closed under conjugation of
+summands, moved to `A (π t)` by a relabelling `π`). Proved: `mem_posAt_iff` (one identification
+suffices), `smul_posAt` (`ℤ/2` fixes the positions), `map_image_posAt` (naturality, with the
+relabelling). Used in `Raw.lean` for the positions of `M^⊛_MOD` in the archimedean packets.
+
 ## What this depends on
 
 An element of `ArcPacket P j` depends on `P` only through the `TM^⊢`-objects `C(P_{j,t,v})`,
@@ -661,5 +669,71 @@ theorem arcProcVolAt_map {Q : Input D} (f : P ⟶ Q)
     (S : ∀ j : Fin (lstar D + 1), Set (ArcPacket P j)) :
     arcProcVolAt Q (fun j => ArcPacket.map f j '' S j) = arcProcVolAt P S := by
   simp only [arcProcVolAt, arcPacketVolAt_map]
+
+/-! ### Label-indexed positions read through all identifications -/
+
+section Positions
+
+variable {j : Fin (lstar D + 1)}
+
+/-- A label-indexed family `A t ⊆ ArcPkt D j` of model positions is **stable** if it is closed
+under complex conjugation of any summands and moved to `A (π t)` by the relabelling `π`. -/
+def PosStable (A : Fin (j + 1) → Set (ArcPkt D j)) : Prop :=
+  (∀ b t y, y ∈ A t → (flips b).act y ∈ A t) ∧
+    ∀ π t y, y ∈ A t → (relabel π).act y ∈ A (π t)
+
+variable (P) in
+/-- **The positions `A t`, read through all identifications**: the elements of `log(S_j; P_∞)`
+whose reading through some identifications lies in `A t`. -/
+def posAt (A : Fin (j + 1) → Set (ArcPkt D j)) (t : Fin (j + 1)) : Set (ArcPacket P j) :=
+  {s | ∃ ψ, s.eval ψ ∈ A t}
+
+theorem mem_posAt_iff {A : Fin (j + 1) → Set (ArcPkt D j)} (hA : PosStable A)
+    (ψ : ArcFrames P j) (t : Fin (j + 1)) (s : ArcPacket P j) :
+    s ∈ posAt P A t ↔ s.eval ψ ∈ A t := by
+  refine ⟨fun ⟨ψ', h⟩ => ?_, fun h => ⟨ψ, h⟩⟩
+  obtain ⟨b, hb⟩ := exists_framesRel ψ' ψ
+  rw [ArcPacket.eval_of_rel hb]
+  exact hA.1 b t _ h
+
+/-- **The `ℤ/2`-copies fix the positions** (proved: the positions are read through all
+identifications, so they are closed under the conjugation of summands). -/
+theorem smul_mem_posAt {A : Fin (j + 1) → Set (ArcPkt D j)} (hA : PosStable A) (β : Ind2At P)
+    (t : Fin (j + 1)) (s : ArcPacket P j) : β • s ∈ posAt P A t ↔ s ∈ posAt P A t := by
+  let ψ := someArcFrames P j
+  rw [mem_posAt_iff hA ψ, mem_posAt_iff hA ψ, ArcPacket.eval_smul]
+  refine ⟨fun h => ?_, hA.1 _ t _⟩
+  have := hA.1 (ind2Flags β j) t _ h
+  rwa [flips_act_flips_self] at this
+
+theorem smul_posAt {A : Fin (j + 1) → Set (ArcPkt D j)} (hA : PosStable A) (β : Ind2At P)
+    (t : Fin (j + 1)) : (fun s => β • s) '' posAt P A t = posAt P A t :=
+  Set.image_smul_eq_of_forall (fun g s => smul_mem_posAt hA g t s) β
+
+theorem map_mem_posAt {Q : Input D} {A : Fin (j + 1) → Set (ArcPkt D j)} (hA : PosStable A)
+    (f : P ⟶ Q) (t : Fin (j + 1)) (s : ArcPacket P j) :
+    ArcPacket.map f j s ∈ posAt Q A (Procession.Hom.perm f j t) ↔ s ∈ posAt P A t := by
+  let ψ := someArcFrames Q j
+  rw [mem_posAt_iff hA ψ, mem_posAt_iff hA (ArcPacket.pullFrames f j ψ), ArcPacket.eval_map]
+  refine ⟨fun h => ?_, hA.2 _ t _⟩
+  have := hA.2 (Procession.Hom.perm f j).symm _ _ h
+  rwa [relabel_act_relabel, Equiv.symm_apply_apply, Equiv.self_trans_symm, relabel_one] at this
+
+/-- **The positions read through all identifications are natural** (proved; the label `t` of `P`
+goes to the label `π t` of `Q`). -/
+theorem map_image_posAt {Q : Input D} {A : Fin (j + 1) → Set (ArcPkt D j)} (hA : PosStable A)
+    (f : P ⟶ Q) (u : Fin (j + 1)) :
+    ArcPacket.map f j '' posAt P A ((Procession.Hom.perm f j).symm u) = posAt Q A u := by
+  ext s
+  constructor
+  · rintro ⟨s', hs', rfl⟩
+    have := (map_mem_posAt hA f _ s').2 hs'
+    rwa [Equiv.apply_symm_apply] at this
+  · intro hs
+    refine ⟨ArcPacket.map (inv f) j s, ?_, ArcPacket.map_inv_map f s⟩
+    rw [← map_mem_posAt hA f, ArcPacket.map_inv_map, Equiv.apply_symm_apply]
+    exact hs
+
+end Positions
 
 end Iut.Multiradial.LogShell

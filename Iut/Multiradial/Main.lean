@@ -45,8 +45,10 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     procession-normalised log-volumes (Prop. 3.9 (i), (ii), with the weights of Rem. 3.1.1 (ii));
     since WP-RAW3 the copies of `Ism` act on the packets (`LogShell/IsmPacket.lean`) and fix
     `I(P_j)_p` and all log-volumes (`raw_ind2_fixed`; the (Ind2)-invariance implicit in
-    Thm 3.11 (i)(a) and Prop. 3.9 (ii)); **missing:**
-    archimedean log-volumes and the action of the `ℤ/2`-copies on the archimedean packets;
+    Thm 3.11 (i)(a) and Prop. 3.9 (ii)); at `V^arc` (WP-ARC, WP-ARC2, WP-RAW4) the genuine
+    archimedean packets `LogShell.ArcPacket P j` (the model packet read through all
+    identifications `C(P_{j,t,v}) ≃ O^▷_ℂ`), their integral structures and log-volumes, with the
+    `ℤ/2`-copies acting as complex conjugation on the summands; `raw_ind2_fixed` also covers them;
   * (b) WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` at `V^non` with their generator
     `(1, (j² log p_v)_j)`; **this is not** the splitting monoid `Ψ^⊥_LGP` of IUT III,
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
@@ -66,12 +68,14 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     action on `∏_j I^ℚ(S_{j+1,j})` is not constructed;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
-    Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`; the Frobenioids
-    `F^⊛_MOD ≅ F^⊛_mod` are not constructed;
-  * the (Ind2)-group acts on the log-shells and (WP-RAW3) on the packet components (integral
-    structures, log-volumes, positions of (c) and of `Ψ⊥`); it acts trivially on (b), (c) and the
-    archimedean packets. For (b) (`Ψ^ss_gau`, not in the packets) and the archimedean packets this
-    is a gap, not a claim of the paper (the `ℤ/2`-copies at `V^arc` are not made to act).
+    Prop. 3.10 (ii)), read through all identifications `P_{j,t,v} ≌ B(G_v)⁰`, and since WP-RAW4
+    at `V^arc` (positions in the archimedean packets, read through all identifications and
+    embeddings `K_v → ℂ`); the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` are not part of `raw D` (WP-MOD);
+  * the (Ind2)-group acts on the log-shells, (WP-RAW3) on the packet components at `V^non`
+    (integral structures, log-volumes, positions of (c) and of `Ψ⊥`) and (WP-RAW4) on the
+    archimedean packet components (`ℤ/2`-copies). It acts trivially on (b) `gaussF` and (c)
+    `modF`, which are not subsets of the packets; the paper's (b), (c) are acted on as subsets of
+    the packets, i.e. as (b'), (c'), (c'_∞) here (`Multiradial/Raw.lean`).
 * **Theorem 3.11 (i)** for this raw output. The functoriality and étale-picture part
   (`thm311_i_functorial`) is formal given `run` ("follow immediately from the definitions",
   proof of Theorem 3.11); the content is the naturality of `run`. `thm311_i` adds the **last
@@ -151,44 +155,53 @@ variable (D : InitialThetaData.{0})
   Prop. 3.9 (i), (ii));
 * (c') `Raw.modPosF` (WP-RAW2): label-indexed regions of the packets; datum the positions of
   `M^⊛_MOD(∘D^⊚)` in the factor `t` (IUT III Prop. 3.10 (ii)), read through all identifications;
-* (a_∞) `Raw.arcIntegralF` (WP-ARC): regions of the archimedean tensor packets in the model
-  coordinates; datum the integral structures `I(S_j; D⊢_∞)` (IUT III Prop. 3.2 (ii) at `∞`);
-* (a'''_∞) `Raw.arcNvolF` (WP-ARC2): procession-normalised log-volume functions on the archimedean
-  packets (IUT III Prop. 3.9 (i), (ii) at `∞`), normalised by the mono-analytic integral structures;
+* (a_∞) `Raw.arcIntegralF` (WP-ARC, WP-RAW4): regions of the genuine archimedean tensor packets
+  `LogShell.ArcPacket P j`; datum the integral structures `I(S_j; P_∞)` (IUT III Prop. 3.2 (ii) at
+  `∞`);
+* (a'''_∞) `Raw.arcNvolF` (WP-ARC2, WP-RAW4): procession-normalised log-volume functions on the
+  genuine archimedean packets (IUT III Prop. 3.9 (i), (ii) at `∞`), normalised by the mono-analytic integral structures;
 * (b') `Raw.splitPosF` (WP-RAW3, `Multiradial/RawSplit.lean`): families of packet elements; datum
   (since WP-PSI) the positions of the vertically coric splitting monoids `Ψ⊥_LGP` at `w ∈ V^bad`
   (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b); `PsiLGP.psiLGP`, Kummer classes in
   `∏_j H¹(G_w, Ẑ(1))`), read through the inverse Kummer isomorphism and all identifications;
   equal as a set to the positions of the field-side `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ`
   (`Raw.splitPosRun_eq_perpAt`). The Gaussian element is defined from `D.qroot`, not computed
-  from the theta class of `Π_w` (`PsiLGP.lean`); no multiplicative action.
+  from the theta class of `Π_w` (`PsiLGP.lean`); no multiplicative action;
+* (c'_∞) `Raw.arcModPosF` (WP-RAW4): label-indexed regions of the archimedean packets; datum the
+  positions of `M^⊛_MOD(∘D^⊚)` in the factor `t` at `v_ℚ = ∞`, read through all identifications
+  and all continuous embeddings `K_v → ℂ`.
 
-The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and, since WP-RAW3, on
+The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`), since WP-RAW3 on
 (a'), (a''), (a'''), (c'), (b') through the action of the copies of `Ism(P_{j,t,v})` on the tensor
-packets
-(`LogShell.ismPacket`; naturality `Raw.*_map_smul`, from `TensorPacket.map_ismPacket`). It acts
-**trivially on (b), (c), (a_∞) and (a'''_∞)**: for (c) this matches the paper (the field is not
-acted on; its copies in the packets are (c')); for (b), (a_∞), (a'''_∞) it is a gap ((b) is not in
-the packets; the `ℤ/2`-copies at `V^arc` do not act on the archimedean packets). -/
+packets (`LogShell.ismPacket`; naturality `Raw.*_map_smul`, from `TensorPacket.map_ismPacket`),
+and since WP-RAW4 on (a_∞), (a'''_∞), (c'_∞) through the `ℤ/2`-copies at `V^arc` (complex
+conjugation on the summands of the genuine archimedean packets `LogShell.ArcPacket`; naturality
+from `LogShell.ArcPacket.map_smul`). It acts **trivially on (b) `gaussF` and (c) `modF`**: these
+are not subsets of the packets (the paper's (b), (c) are acted on only as subsets of the packets,
+which are (b'), (c'), (c'_∞) here); see `Multiradial/Raw.lean`, "Why (Ind2) acts trivially on (b)
+and (c)". -/
 def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
   F := Raw.pairF (Raw.shellsF D) (Raw.pairF (Raw.volF D) (Raw.pairF (Raw.gaussF D)
     (Raw.pairF (Raw.modF D) (Raw.pairF (Raw.integralF D)
       (Raw.pairF (Raw.nvolF D) (Raw.pairF (Raw.modPosF D)
-        (Raw.pairF (Raw.arcIntegralF D) (Raw.pairF (Raw.arcNvolF D) (Raw.splitPosF D)))))))))
+        (Raw.pairF (Raw.arcIntegralF D) (Raw.pairF (Raw.arcNvolF D)
+          (Raw.pairF (Raw.splitPosF D) (Raw.arcModPosF D))))))))))
   act _ :=
     { smul := fun β x => (β • x.1, β • x.2.1, x.2.2.1, x.2.2.2.1, β • x.2.2.2.2.1,
         β • x.2.2.2.2.2.1, β • x.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.2.1,
-        β • x.2.2.2.2.2.2.2.2.2)
+        β • x.2.2.2.2.2.2.2.2.2.1, β • x.2.2.2.2.2.2.2.2.2.2)
       one_smul := fun x => Prod.ext (one_smul _ x.1) (Prod.ext (one_smul _ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (one_smul _ x.2.2.2.2.1)
           (Prod.ext (one_smul _ x.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.1)
             (Prod.ext (one_smul _ x.2.2.2.2.2.2.2.1) (Prod.ext (one_smul _ x.2.2.2.2.2.2.2.2.1)
-              (one_smul _ x.2.2.2.2.2.2.2.2.2)))))))))
+              (Prod.ext (one_smul _ x.2.2.2.2.2.2.2.2.2.1)
+                (one_smul _ x.2.2.2.2.2.2.2.2.2.2))))))))))
       mul_smul := fun β γ x => Prod.ext (mul_smul β γ x.1) (Prod.ext (mul_smul β γ x.2.1)
         (Prod.ext rfl (Prod.ext rfl (Prod.ext (mul_smul β γ x.2.2.2.2.1)
           (Prod.ext (mul_smul β γ x.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.1)
             (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.2.1) (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.2.2.1)
-              (mul_smul β γ x.2.2.2.2.2.2.2.2.2))))))))) }
+              (Prod.ext (mul_smul β γ x.2.2.2.2.2.2.2.2.2.1)
+                (mul_smul β γ x.2.2.2.2.2.2.2.2.2.2)))))))))) }
   amap _ _ f := LogShell.Ind2At.map f
   natural _ _ f β x := Prod.ext (Raw.shellsF_map_smul D f β x.1)
     (Prod.ext (Raw.volF_map_smul D f β x.2.1) (Prod.ext rfl (Prod.ext rfl
@@ -197,15 +210,20 @@ def raw : RawOutput.{1, 0, 0, 0} (Input D) (LogShell.Ind2At (D := D)) where
           (Prod.ext (Raw.modPosF_map_smul D f β x.2.2.2.2.2.2.1)
             (Prod.ext (Raw.arcIntegralF_map_smul D f β x.2.2.2.2.2.2.2.1)
               (Prod.ext (Raw.arcNvolF_map_smul D f β x.2.2.2.2.2.2.2.2.1)
-                (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2.2)))))))))
+                (Prod.ext (Raw.splitPosF_map_smul D f β x.2.2.2.2.2.2.2.2.2.1)
+                  (Raw.arcModPosF_map_smul D f β x.2.2.2.2.2.2.2.2.2.2))))))))))
 
 /-- **The (Ind2)-indeterminacy fixes the integral structures and the log-volumes** of the raw
 output. IUT III, Theorem 3.11 (i), regards the data (a), "equipped with the procession-normalized
 mono-analytic log-volumes of Proposition 3.9, (ii)", up to (Ind2); this invariance is not a separate
 assertion of the paper. Here: for every `β ∈ Ind2At P`, `β` fixes the integral
 structures `I(P_j)_p` (`Raw.smul_integralRun`), the packet log-volumes (`Raw.smul_volRun`) and the
-procession-normalised log-volumes (`Raw.smul_nvolRun`). Proved for the action of `Ism` on the
-genuine packets (`LogShell/IsmPacket.lean`), not by construction; places `V^non`. -/
+procession-normalised log-volumes (`Raw.smul_nvolRun`) at `V^non` (proved for the action of `Ism`
+on the genuine packets, `LogShell/IsmPacket.lean`), and (WP-RAW4) the archimedean integral
+structures `I(S_j; P_∞)` (`Raw.smul_arcIntegralRun`) and procession-normalised log-volumes
+(`Raw.smul_arcNvolRun`) (proved for the action of the `ℤ/2`-copies on the genuine archimedean
+packets, `LogShell/ArcIsmPacket.lean`, from WP-ARC2's `ArcReading.arcPacketVol_act`). None of
+these holds by construction. -/
 theorem raw_ind2_fixed (P : Input D) (β : LogShell.Ind2At P) :
     β • Raw.integralRun D P = Raw.integralRun D P ∧ β • Raw.volRun D P = Raw.volRun D P ∧
       β • Raw.nvolRun D P = Raw.nvolRun D P ∧
@@ -227,19 +245,21 @@ independence of the identifications by construction, the datum being the union o
 `Aut(G_v)`-stability gives that each reading is exactly the lattice,
 `reading_packetIntegral`); (a''') `Raw.procNormVol_map` and `packetVol_map` (proved); (c')
 `Raw.modPosF_map_run` (relabelling proved; independence of the identifications by construction,
-the datum being the union over all of them); (a_∞), (a'''_∞) **by construction** (fixed values in
-the model coordinates; the independence of the identifications is proved,
-`ArcReading.image_act_arcIntegral`, `ArcReading.arcPacketVol_act`). -/
+the datum being the union over all of them); (a_∞), (a'''_∞) (WP-RAW4) proved
+(`LogShell.map_image_arcIntegralAt`, `LogShell.arcProcVolAt_map`: relabellings and changes of
+identification are isometries, WP-ARC2's `ArcReading.arcPacketVol_act`); (c'_∞)
+`Raw.arcModPosF_map_run` (proved, from `Raw.arcModModel_stable`). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
       Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P,
-      Raw.arcNvolRun D P, Raw.splitPosRun D P),
+      Raw.arcNvolRun D P, Raw.splitPosRun D P, Raw.arcModPosRun D P),
     fun {_ _} f =>
     Prod.ext (Raw.shellsF_map_run D f) (Prod.ext (Raw.volF_map_run D f)
       (Prod.ext (Raw.gaussF_map_run D f) (Prod.ext (Raw.modF_map_run D f)
         (Prod.ext (Raw.integralF_map_run D f) (Prod.ext (Raw.nvolF_map_run D f)
           (Prod.ext (Raw.modPosF_map_run D f) (Prod.ext (Raw.arcIntegralF_map_run D f)
-            (Prod.ext (Raw.arcNvolF_map_run D f) (Raw.splitPosF_map_run D f)))))))))⟩
+            (Prod.ext (Raw.arcNvolF_map_run D f) (Prod.ext (Raw.splitPosF_map_run D f)
+              (Raw.arcModPosF_map_run D f))))))))))⟩
 
 /-- **The multiradial representation** `n,∘R^LGP = alg (Prc(n,∘D⊢_T))` of IUT III,
 Theorem 3.11 (i): the output of `run`, up to the indeterminacies (Ind1), (Ind2). -/
