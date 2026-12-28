@@ -127,7 +127,8 @@ lemma svSign_pow_sq (j : ℕ) : svSign hv ^ ((j + 1) ^ 2) = svSign hv ^ (j + 1) 
 `s_v^{(j+1)²} = svSign^{j+1} · (q_v^{(j+1)²})^ℓ` in `K_v^×`. -/
 theorem sv_pow_sq (j : Fin (Iut.Wall.nC D)) :
     sv hv ^ ((j.1 + 1) ^ 2) = svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ := by
-  rw [sv_eq_svSign_mul, mul_pow, svSign_pow_sq, gaussUnit_eq, ← pow_mul, ← pow_mul, Nat.mul_comm D.ℓ]
+  rw [sv_eq_svSign_mul, mul_pow, svSign_pow_sq, gaussUnit_eq, ← pow_mul, ← pow_mul,
+    Nat.mul_comm D.ℓ]
 
 /-- **The Gaussian factor `s_v^{−(j+1)²}` of the evaluated theta class** (proved):
 `s_v^{−(j+1)²} = (svSign^{j+1} · (q_v^{(j+1)²})^ℓ)^{−1}`. -/
