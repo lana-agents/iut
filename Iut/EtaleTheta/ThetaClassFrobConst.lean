@@ -368,10 +368,16 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 
 /-- **The Frobenius-like container of the chosen theta system**: for every `N ≥ 1` the units of
 the coordinate ring of the level `L (N - 1)` (a finite étale cover `Ÿ'_{2N}` of `E_q ∖ {O}`, MR14);
-the product over `N`. Its elements are families of actual functions (Frobenius-like data). -/
-abbrev FrobCont : Type u :=
+the product over `N`. Its elements are families of actual functions (Frobenius-like data). A `def`
+(not an `abbrev`) with its own group instance, so that instances are found quickly at concrete
+fields. -/
+def FrobCont : Type u :=
   ∀ N : ℕ+, units (fieldData (transcendental_tau t.tateCurve)
     (thetaSysL h2 h12 hs O hO ((N : ℕ) - 1)) (thetaSysL_open h2 h12 hs O hO ((N : ℕ) - 1)))
+
+instance : CommGroup (FrobCont h2 h12 hs hO) :=
+  inferInstanceAs (CommGroup (∀ N : ℕ+, units (fieldData (transcendental_tau t.tateCurve)
+    (thetaSysL h2 h12 hs O hO ((N : ℕ) - 1)) (thetaSysL_open h2 h12 hs O hO ((N : ℕ) - 1)))))
 
 /-- **The constants `K^× → FrobCont`**: `a ↦ (N ↦ a)` (`constUnit` at every level). -/
 def constF : Kˣ →* FrobCont h2 h12 hs hO :=
@@ -402,6 +408,21 @@ def kumFrobAll (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
     FrobCont h2 h12 hs hO →* ∀ N : ℕ+, ContH1 P (Mu (N : ℕ) (Ω E)) :=
   MonoidHom.pi fun N : ℕ+ => (kumFrob h2 h12 hs hO hgp hC hV P h1 (N : ℕ)).comp
     (Pi.evalMonoidHom _ N)
+
+/-- **The Kummer map of the Frobenius-like container, followed by maps `c N` of the classes**:
+`(f_N)_N ↦ (c N (kumFrob N f_N))_N` (`kumFrobAll` for `c N = id`). -/
+def kumFrobComp (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) {C : ℕ+ → Type*} [∀ N, Monoid (C N)]
+    (c : ∀ N : ℕ+, ContH1 P (Mu (N : ℕ) (Ω E)) →* C N) : FrobCont h2 h12 hs hO →* ∀ N, C N :=
+  MonoidHom.pi fun N : ℕ+ => (c N).comp ((kumFrob h2 h12 hs hO hgp hC hV P h1 (N : ℕ)).comp
+    (Pi.evalMonoidHom _ N))
+
+lemma kumFrobComp_apply (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) {C : ℕ+ → Type*} [∀ N, Monoid (C N)]
+    (c : ∀ N : ℕ+, ContH1 P (Mu (N : ℕ) (Ω E)) →* C N) (f : FrobCont h2 h12 hs hO) (N : ℕ+) :
+    kumFrobComp h2 h12 hs hO hgp hC hV P h1 c f N =
+      c N (kumFrob h2 h12 hs hO hgp hC hV P h1 (N : ℕ) (f N)) :=
+  rfl
 
 /-- **`kumFrobAll Θ_F = (thetaClassPull N)_N`**. **By definition** (`kumFrob_thetaFrob`, `rfl`);
 not a proof of IUT II, Prop. 3.3. -/
