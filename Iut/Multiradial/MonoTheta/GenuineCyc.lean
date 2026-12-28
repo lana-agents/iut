@@ -181,6 +181,34 @@ theorem exists_mem_ker_character_augT_eq_of_iso [IsReduced DG.R] [Subsingleton D
     rw [tempToPi_conjEquiv_symm, map_mul, map_mul, map_inv, hσ']
     group
 
+omit [IsDiscreteValuationRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O] in
+/-- **`Π^tp → G_k` is surjective at a base point `V` isomorphic to all others** (proved; generic):
+`augT_surjective_of_iso` at a base point `V' ≤ x.A` (`ValuationSubring.exists_le_comap_eq`). -/
+theorem augT_surjective_of_ratPoint [IsDiscreteValuationRing O]
+    [IsAdicComplete (IsLocalRing.maximalIdeal O) O] (hHL : DG.HL = DG.H) (x : RatPoint DG)
+    (hiso : ∀ (V' : ValuationSubring Ω) (hV' : V'.comap (algebraMap k Ω) = O),
+      Nonempty (tempFibre O DG.R DG.A V hV ≅ tempFibre O DG.R DG.A V' hV')) :
+    Function.Surjective (augT DG O V hV) := by
+  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A) (O := O)
+    (hk := x.hk) (hkres := fun _ => rfl)
+  obtain ⟨η⟩ := hiso V' hV'
+  exact augT_surjective_of_iso DG O V hV V' hV' η hHL x hV'A
+
+omit [IsDiscreteValuationRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O] in
+/-- **`Π^tp_Y = Ker χ ↠ G_k` at a base point `V` isomorphic to all others** (proved; generic):
+`exists_mem_ker_character_augT_eq_of_iso` at a base point `V' ≤ x.A`. -/
+theorem exists_mem_ker_character_augT_eq_of_ratPoint [IsDiscreteValuationRing O]
+    [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [IsReduced DG.R] [Subsingleton DG.A]
+    (hHL : DG.HL = DG.H) (x : RatPoint DG)
+    (hiso : ∀ (V' : ValuationSubring Ω) (hV' : V'.comap (algebraMap k Ω) = O),
+      Nonempty (tempFibre O DG.R DG.A V hV ≅ tempFibre O DG.R DG.A V' hV'))
+    (T : TateObject.Data O DG.R) (σ : Gk k Ω) :
+    ∃ h ∈ (TateObject.character (A := DG.A) T V hV).ker, augT DG O V hV h = σ := by
+  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A) (O := O)
+    (hk := x.hk) (hkres := fun _ => rfl)
+  obtain ⟨η⟩ := hiso V' hV'
+  exact exists_mem_ker_character_augT_eq_of_iso DG O V hV V' hV' η hHL x hV'A T σ
+
 end Move
 
 /-! ### `hsurj` at the genuine `Π_v` (from `PivCountable`, `PivGalSurj`) -/
@@ -195,26 +223,23 @@ sequence `1 → π₁^temp(X_{K̄}) → π₁^temp(X_K) → G_K → 1` ([SemiAnb
 references/semianbd.txt l.3412–3425, citing [André] §4) **for tfg's model** `temperedPi1`/`augT`;
 that tfg's group is André's is not claimed. -/
 theorem augTemp_surjective (hc : PivCountable D v) (hs : PivGalSurj D v) :
-    Function.Surjective (augTemp D v) := by
-  obtain ⟨x⟩ := pivRatPoint D v
-  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A)
-    (O := canonicalValuationSubring (Kv D v)) (hk := x.hk) (hkres := fun _ => rfl)
-  obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
-  exact augT_surjective_of_iso (DGv D v) _ (Vv D v) (Vv_comap D v) V' hV' η (DGv_HL D v) x hV'A
+    Function.Surjective (augTemp D v) :=
+  (pivRatPoint D v).elim fun x => augT_surjective_of_ratPoint (DGv D v) _ (Vv D v) (Vv_comap D v)
+    (DGv_HL D v) x (fun V' hV' => nonempty_fibreIso_V V' hV' hc hs)
 
+set_option maxHeartbeats 1000000 in
+-- unifying the generic Tate character with `chiTemp hv` at the data of `D` is slow
 /-- **`hsurj`: `Π^tp_Y̲ = Ker χ_v ↠ G_{K_v}`** (proved from the named debts `PivCountable`,
 `PivGalSurj`; it replaces WP-CYC's reduction to `TempAugSurjV` and `TempChiGeomV`, both no longer
 needed). `exists_mem_ker_character_augT_eq_of_iso` at the rational point `pivRatPoint`, a base
 point `V'` over it and `η = nonempty_fibreIso_V`. -/
 theorem hsurj_of_piv {hv : v ∈ D.VBad} (hc : PivCountable D v) (hs : PivGalSurj D v) :
     ∀ σ : GKV D v, ∃ g ∈ piYTemp hv, augTemp D v g = σ := by
-  haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
+  haveI : IsDomain (DGv D v).R :=
+    inferInstanceAs (IsDomain (Iut.Anabelian.Genuine.galoisData _ _ _ false).R)
   obtain ⟨x⟩ := pivRatPoint D v
-  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A)
-    (O := canonicalValuationSubring (Kv D v)) (hk := x.hk) (hkres := fun _ => rfl)
-  obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
-  exact exists_mem_ker_character_augT_eq_of_iso (DGv D v) _ (Vv D v) (Vv_comap D v) V' hV' η
-    (DGv_HL D v) x hV'A (tateDataV hv)
+  exact exists_mem_ker_character_augT_eq_of_ratPoint (DGv D v) _ (Vv D v) (Vv_comap D v)
+    (DGv_HL D v) x (fun V' hV' => nonempty_fibreIso_V V' hV' hc hs) (tateDataV hv)
 
 /-! ### Named statements (Phase I debts; see `scripts/debts.txt`) -/
 
