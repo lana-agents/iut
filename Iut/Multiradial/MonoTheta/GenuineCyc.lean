@@ -66,8 +66,8 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
 
 * **`etThCor219Cyc_thetaClassV_of`**: `EtThCor219Cyc hv N (thetaClassV hv N h)` from
   `ThetaYddCompatV hv` (flagged, no published source), `TempSlimPiX` (published), `PivCountable`,
-  `PivGalSurj` (the change of base point of `Π_v`; Phase I debts, [SemiAnbd] Prop. 3.2 and
-  `GalFibreSurj`), `ThetaCommTempV` (adapted from [EtTh] Prop. 2.12(i), possibly false as
+  `PivGalSurj` (the change of base point of `Π_v`; Phase I debts, see `scripts/debts.txt`),
+  `ThetaCommTempV` (adapted from [EtTh] Prop. 2.12(i), possibly false as
   formalised) and `TempChiGeomV` (expected true, not verbatim published). This is a
   **reduction**, not a proof of [EtTh] Cor. 2.19(i): the debt `EtThCor219Cyc` stays, with these
   inputs listed. `etThCor219Cyc_of_debts` is the same for an arbitrary class `x` with the hypothesis
