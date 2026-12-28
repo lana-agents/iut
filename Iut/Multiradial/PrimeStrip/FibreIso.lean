@@ -215,8 +215,8 @@ lemma chainFamily_eq (p : PtGal Φ 𝒢) (n : ℕ) (f : (chain hdom hsurj s y₀
 lemma isCompatibleTo_chainFamily : IsCompatibleTo (chainFamily hdom hsurj s y₀ hs) := by
   intro p q f hf
   obtain ⟨n, f₀, hf₀⟩ := exists_chain_hom hdom hsurj s y₀ hs p
-  rw [chainFamily_eq hdom hsurj y₀ s hs hrig p n f₀ hf₀,
-    chainFamily_eq hdom hsurj y₀ s hs hrig q n (f₀ ≫ f)
+  rw [chainFamily_eq hdom hsurj s y₀ hs hrig p n f₀ hf₀,
+    chainFamily_eq hdom hsurj s y₀ hs hrig q n (f₀ ≫ f)
       (by rw [Functor.map_comp_apply, hf₀, hf]), Functor.map_comp_apply]
 
 end Chain
