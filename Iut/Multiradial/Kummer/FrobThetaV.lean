@@ -149,7 +149,8 @@ lemma pullEtaT_comp_aug {PX G μ : Type u} [Group PX] [Group G] [CommGroup μ]
     pullEtaT e (fun γ : PYdd => κ (aug γ)) = resAug (pullAug aug e) (pullSub e PYdd) κ :=
   rfl
 
-/-- The augmentation `P → G_{K_v}` of `CoordChange` at `Π^tp_Ÿ̲` is `augTemp` (**by definition**). -/
+/-- The augmentation `P → G_{K_v}` of `CoordChange` at `Π^tp_Ÿ̲` is that of `Π_v` (`augTemp`;
+**by definition**). -/
 lemma augP_eq (γ : piYddTemp hv) :
     CoordChange.augP (E := (Xv D v).E) (ℓ := (Xv D v).level) (M := (Xv D v).M)
       (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) γ =
