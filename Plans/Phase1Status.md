@@ -4,6 +4,10 @@
 `main` after WP-K (#83), WP-RAW2 (#84), WP-Λ2 (#85), WP-iii (#86, partial), WP-ii (#87) and WP-ARC
 (#91, archimedean places), all merged.*
 
+*WP-30b (PR #113, 2026-12-28) adds §6: the comparator challenge (§6.1), the closure report
+`Plans/Phase1Closure.md` with its script `scripts/phase1_closure.sh` (§6.2), and the comparison with
+`thetaPilotOn` (§6.3).*
+
 **Summary.** `thm311 (h : Phase1Hyp D)` is a theorem about objects computed from
 `D : InitialThetaData.{0}`. Its only hypothesis is the conjunction `Phase1Hyp D` of four named, published
 pre-IUT inputs (§3). It is the conjunction of everything the library currently states about IUT III,
@@ -282,6 +286,9 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
+Re-confirmed on 2026-12-28 (`main` at 5a03944) by `scripts/phase1_closure.sh`, which calls
+`Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
+
 ---
 
 ## 6. Closure, comparator challenge, comparison with `thetaPilotOn` (WP-30b, PR #113, 2026-12-28)
@@ -377,7 +384,52 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-CLOSURE_SUMMARY
+Result on `main` at 5a03944 plus this PR (the PR does not change the closure of `thm311`):
+
+- **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
+- **Size:** 9806 declarations in the statement closure, 92926 in the full closure. Of the full
+  closure, 14687 are in `Iut` and 24450 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10910.
+- **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
+  `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
+  hypothesis `h : Phase1Hyp D`, each hit is one of the following:
+  - **assumed, through `Phase1Hyp`:** `Phase1Hyp`, `Phase1StripHyp`, `DeltaCharacteristic`,
+    `PivCountable`, `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
+    `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
+    these names, all fed from `h`), `CanLift27ArithNonCM`;
+  - **an antecedent inside the statement:** `ThetaYddCompatV` in (iii).4, which unfolds to
+    `CoordChange.ThetaYddCompat` (hence that line too). Not assumed; the conjunct is vacuous at `v`
+    if it fails;
+  - **a defining condition of the data:** `IsThetaRootModel`, a field of `InitialThetaData`
+    (`Cor312/ThetaData/Basic.lean`; [EtTh] Def 2.5 (i) in the record model, ROADMAP shell #37). It
+    is not a hypothesis of `thm311`; it is part of what `D` is;
+  - **proved, in proofs only:** `KummerLift` (`kummerLift`, from `DeltaCharacteristic` and
+    `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
+    the statement closure.
+
+  The remaining 56 identifiers of `scripts/debts.txt` are not reached (§3.2 there). These include
+  `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
+  `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
+- **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
+  uses only:
+  - `Iut.LogLink.embFin`, `Iut.LogLink.logEquiv` (`LogLink/Global.lean`, `LogLink/Galois.lean`;
+    the embedding `F_mod → K_v` and a logarithm isomorphism, both in the statement of (ii));
+  - `Iut.ThetaLink.gaussGen` and `Iut.EtaleTheta.lgpValue` (the values `q_v^{j²}` of `Ψ⊥`, (ii).14–16
+    and (i)(b'));
+  - `Iut.Wall.nC` (`(ℓ - 1)/2`);
+  - seven `Iut.Arakelov` definitions around `ArithLineBundle` (through `ModFrob`, (ii).7–8).
+
+  All of these are in the statement closure except `primeNorm`, `finDeg`. No definition of
+  `Iut.WallEquiv` is used. The pre-MR30 layers contribute 80 (`Iut.Concrete`: completions, tensor
+  packets, log-shells, Haar log-volumes, `D.qroot`), 129 (`Iut.Cor312`: `InitialThetaData` and its
+  conditions) and 88 (`Iut.HodgeTheater`: labels, `D^⊚`, `F_mod`, `Elastic.IsVeryElastic`)
+  definitions.
+- **Shell lint of the closure** (`Plans/Phase1Closure.md` §5). No allowlist entry tagged `shell`,
+  `statement` or `new` has its structure in the full closure. 333 entries tagged `baseline` do, all
+  in lana-agents dependencies (`TemperedFundamentalGroups`/`SemistableReduction`, `OrbicurveCores`,
+  `Pi1`, `PadicField`, `TateCurvesTheta`, `Uniformization`, …), none in `Iut`. Since `thm311` has no
+  hypothesis besides `h`, every structure of these whose fields are read is constructed inside the
+  closure; none is an open input. They remain unclassified (MR0 baseline).
 
 ### 6.3 The theta-pilot objects of `thm311` and `thetaPilotOn` (ROADMAP shell #40)
 
