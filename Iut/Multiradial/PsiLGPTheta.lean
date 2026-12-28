@@ -38,7 +38,7 @@ curve equality of `D.orb`. No Hodge theater, strip, or theta class.
 **What this is, and what it is not.** These are identities in `K_v^×` (and their Kummer
 images); they relate the field-side values used in the evaluated theta class to the field-side
 values used by `gaussEt`. They do not by themselves compute anything from `Π_v`. The comparison
-with the theta class of `X̲_v` is `Kummer/PsiLGPTheta.lean`.
+with the theta class of `X̲_v` is in `MonoTheta/GaussThetaV.lean`.
 -/
 
 noncomputable section

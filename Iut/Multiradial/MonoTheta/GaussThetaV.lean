@@ -72,6 +72,12 @@ from `Π_v` alone**, for these reasons:
    (`references/iut2.txt` l.4219–4240: "the set `θ^j(Π_v)` consists of precisely the
    `μ_{2l}`-orbit of the “theta value” `q_v^{j²}`"). Rem. 2.5.1 (ii) (l.4243) speaks of "[the
    reciprocals of the `l`-th powers of] the theta values", which is what `X̲_v` gives here.
+7. **Label-0 normalisation.** Dividing out the label-`0` value `κ(Θ̈(i))` (IUT's
+   normalisation, IUT II Cor. 2.5 (ii)) is not done: it needs a comparison of base points over
+   different evaluation points (cf. gap 1); the statements keep the factor `κ(Θ̈(i))`.
+8. **Omitted conjunct.** `ThetaEvalKummerG` does not assert an existence conjunct
+   `∃ W ≤ x.A` (a base point below `x.A`); it only treats the base points `V'` with
+   `valX ≤ x.A`, so it is vacuous if there are none. This omission is deliberate.
 -/
 
 universe u
