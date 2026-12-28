@@ -79,6 +79,17 @@ theorem evalTriv_kummerMap_conj (D : Pi1.Orbifold.GaloisData k t) (n : ℕ) [NeZ
         exact (mul_one _).trans ((congrArg (· * ContH1.evalTriv (h : Pi D) hh (kummerMap D n u))
           k2).trans (one_mul _))
 
+omit [IsSepClosed Ω] in
+/-- An element of `H` fixing the `n`-th roots of unity of `Ω` acts trivially on `μ_n`. -/
+theorem mk_smul_mu_eq_self (D : Pi1.Orbifold.GaloisData k t) (n : ℕ) [NeZero n] (h : D.H)
+    (hfix : ∀ y : Ω, y ^ n = 1 → (h : Ω ≃ₐ[K₀ k t] Ω) y = y) (ζ : Mu n Ω) :
+    (h : Pi D) • ζ = ζ := by
+  apply Mu.ext
+  apply Units.ext
+  change toGalF D h ((Mu.val ζ : Ωˣ) : Ω) = _
+  rw [toGalF_apply]
+  exact hfix _ (by rw [← Units.val_pow_eq_pow_val, Mu.val_pow_n, Units.val_one])
+
 end KummerConj
 
 /-! ### The pulled-back class at two base points (chosen system) -/
@@ -167,6 +178,143 @@ theorem evalTriv_thetaClassPull_conj (n : ℕ) [NeZero n]
     (thetaSysEta h2 h12 hs O hO) (thetaSysC1 h2 h12 hs O hO _ _) P' h1' n γ' hγ' σ' hσ' ρ' hρ'
     hρμ).symm
   exact congrArg (muMap hC n) (evalTriv_kummerMap_conj _ n _ c ρ' hcμ hcr hρμ hcρcμ)
+
+set_option synthInstance.maxHeartbeats 200000 in
+-- `DivisionMonoid (Pi DG)` is slow to find
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- **The image in `Π_X̲` of a Galois element of `D_{V'}` moved to `V` along `η`** is the class
+of `ê⁻¹ τ ê`, for any lift `ê` of `transportPi η` (`tempToPi_conjEquiv_symm`,
+`tempToPi_galoisToTempered`). -/
+theorem tempToPi_moved (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V
+      hV ≅ tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+    (ê : (galoisData E ℓ M false).H)
+    (hê : (ê : Pi (galoisData E ℓ M false)) = transportPi (galoisData E ℓ M false) O V hV V' hV' ηF)
+    (τ : decompositionGroup (galoisData E ℓ M false).R V') :
+    tempToPi (galoisData E ℓ M false) O V hV
+        ((PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ)) =
+      ((ê⁻¹ * galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) * ê :
+        (galoisData E ℓ M false).H) : Pi (galoisData E ℓ M false)) := by
+  rw [tempToPi_conjEquiv_symm, tempToPi_galoisToTempered, ← hê, QuotientGroup.mk_mul,
+    QuotientGroup.mk_mul, QuotientGroup.mk_inv]
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- **The moved Galois element acts trivially on `μ_n`** if `τ` and the lift `ê` of the
+transport fix the `n`-th roots of unity of `Ω(E)`. -/
+theorem moved_smul_mu (n : ℕ) [NeZero n]
+    (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V
+      hV ≅ tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+    (ê : (galoisData E ℓ M false).H)
+    (hê : (ê : Pi (galoisData E ℓ M false)) = transportPi (galoisData E ℓ M false) O V hV V' hV' ηF)
+    (hêμ : ∀ y : Ω E, y ^ n = 1 → (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) y = y)
+    (τ : decompositionGroup (galoisData E ℓ M false).R V')
+    (hτμ : ∀ y : Ω E, y ^ n = 1 → (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y)
+    (z : Mu n (Ω E)) :
+    (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) • z = z := by
+  change tempToPi (galoisData E ℓ M false) O V hV
+    ((PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ)) • z = z
+  rw [tempToPi_moved hV hV' ηF ê hê τ]
+  refine mk_smul_mu_eq_self _ n _ (fun y hy => ?_) z
+  have h1 : (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)⁻¹ y = y := by
+    conv_lhs => rw [← hêμ y hy]
+    rw [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
+  change (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)⁻¹ ((galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) :
+    Ω E ≃ₐ[K₀ K (xG E)] Ω E) ((ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) y)) = y
+  rw [hêμ y hy, galoisToH_apply, hτμ y hy, h1]
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- `φ ê φ⁻¹` fixes the `n`-th roots of unity of `K(Ē_q)^alg` if `ê` fixes those of `Ω(E)`. -/
+lemma galConj_fix_roots (n : ℕ) (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)
+    (hêμ : ∀ y : Ω E, y ^ n = 1 → ê y = y) (y : Ωq) (hy : y ^ n = 1) :
+    galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) ê y = y := by
+  rw [galConjMul_apply]
+  have : ((omegaEquiv hC).toRingEquiv.symm y) ^ n = 1 := by rw [← map_pow, hy, map_one]
+  rw [hêμ _ this]
+  exact (omegaEquiv hC).toRingEquiv.apply_symm_apply y
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- Galois elements of `D_{V'}` fixing the `n`-th roots of unity act trivially on `μ_n`. -/
+lemma galoisToTempered_smul_mu (n : ℕ) [NeZero n]
+    (τ : decompositionGroup (galoisData E ℓ M false).R V')
+    (hτμ : ∀ y : Ω E, y ^ n = 1 → (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y)
+    (z : Mu n (Ω E)) :
+    galoisToTempered O (galoisData E ℓ M false).R (galoisData E ℓ M false).A hV' τ • z = z := by
+  apply Mu.ext
+  apply Units.ext
+  rw [val_galoisToTempered_smul (O := O) (hV := hV') (galoisData E ℓ M false) n τ z]
+  exact hτμ _ (by rw [← Units.val_pow_eq_pow_val, Mu.val_pow_n, Units.val_one])
+
+set_option maxHeartbeats 4000000 in
+-- the chosen system and `ι` at concrete Tate-curve objects are slow to unify
+include h2 in
+/-- **The theta class at a Galois element moved from `V'` to `V`** (generic in the data of
+`ThetaClassPull.lean`, chosen system; **proved**). Let `η : F_V ≅ F_{V'}` be an isomorphism of
+tempered fibre functors, `ê ∈ H_X̲` a lift of its étale transport (`transportPi η`) such that `ê`
+fixes `μ_n(Ω(E))` and `φ ê φ⁻¹` fixes the level `L (n - 1)` of the chosen system and the chosen
+`n`-th root of `η_{n-1}`. Let `τ ∈ D_{V'}` fix `μ_n` with `φ τ φ⁻¹` fixing `L 0` and `L (n - 1)`.
+Then the pulled-back class at `V` (on any `P` containing the moved element and satisfying
+`ThetaYddCompat`) takes at `η⁻¹ ∘ τ ∘ η` the value of `thetaClassFull` at `V'` at `τ`. -/
+theorem evalTriv_thetaClassPull_moved (n : ℕ) [NeZero n]
+    (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V
+      hV ≅ tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+    (ê : (galoisData E ℓ M false).H)
+    (hê : (ê : Pi (galoisData E ℓ M false)) = transportPi (galoisData E ℓ M false) O V hV V' hV' ηF)
+    (hêμ : ∀ y : Ω E, y ^ n = 1 → (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) y = y)
+    (hêL : ∀ x ∈ thetaSysL h2 h12 hs O hO (n - 1),
+      galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) x = x)
+    (hêr : galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)
+        ((kummerRoot n (F (fieldData (transcendental_tau t.tateCurve)
+        (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1)))) Ωq
+        (thetaSysEta h2 h12 hs O hO (n - 1) : (F (fieldData (transcendental_tau t.tateCurve)
+          (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1))))ˣ) :
+          Ωqˣ) : Ωq) =
+      kummerRoot n (F (fieldData (transcendental_tau t.tateCurve)
+        (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1)))) Ωq
+        (thetaSysEta h2 h12 hs O hO (n - 1) : (F (fieldData (transcendental_tau t.tateCurve)
+          (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1))))ˣ))
+    (τ : decompositionGroup (galoisData E ℓ M false).R V')
+    (hτμ : ∀ y : Ω E, y ^ n = 1 → (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y)
+    (hτ0 : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
+      decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x)
+    (hτn : ∀ x ∈ thetaSysL h2 h12 hs O hO (n - 1), ((conjIota hgp hC τ :
+      decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x)
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P)
+    (hP : (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P) :
+    ContH1.evalTriv ⟨_, hP⟩ (moved_smul_mu hV hV' n ηF ê hê hêμ τ hτμ)
+        (thetaClassPull h2 h12 hs hO hgp hC hV P h1 n) =
+      ContH1.evalTriv ⟨_, galoisToTempered_mem_piYddPre h2 h12 hs hO hgp hC hV' τ hτ0⟩
+        (galoisToTempered_smul_mu hV' n τ hτμ)
+        (thetaClassFull h2 h12 hs hO hgp hC hV' n) := by
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  set cj := galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC)
+  set ρ' : (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO (n - 1))
+      (thetaSysL_open h2 h12 hs O hO (n - 1))).H :=
+    galoisToH ((decompLevel (thetaSysL_open h2 h12 hs O hO) (n - 1) (conjIota hgp hC τ) hτn :
+      decompositionGroup _ _) : Ωq ≃ₐ[_] Ωq)
+  set c : (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO (n - 1))
+      (thetaSysL_open h2 h12 hs O hO (n - 1))).H :=
+    ⟨cj (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E), (IntermediateField.mem_fixingSubgroup_iff _ _).2 hêL⟩
+  have hρ' : (ρ' : Ωq ≃ₐ[K₀ K τq] Ωq) =
+      cj (galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) : Ω E ≃ₐ[K₀ K (xG E)] Ω E) :=
+    AlgEquiv.ext fun x => by
+      change (omegaEquiv hC) ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E)
+        ((omegaEquiv hC).symm x)) = _
+      rw [galConjMul_apply]
+      rfl
+  have hρμ : ∀ z : Mu n Ωq, (ρ' : Pi (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1)))) • z = z :=
+    mk_smul_mu_eq_self _ n ρ' fun y hy => by
+      rw [hρ']
+      exact galConj_fix_roots hC n _ (fun y hy => by rw [galoisToH_apply]; exact hτμ y hy) y hy
+  have hcμ : ∀ z : Mu n Ωq, (c : Pi (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO (n - 1)) (thetaSysL_open h2 h12 hs O hO (n - 1)))) • z = z :=
+    mk_smul_mu_eq_self _ n c fun y hy => galConj_fix_roots hC n _ hêμ y hy
+  exact evalTriv_thetaClassPull_conj h2 h12 hs hO hgp hC hV hV' n P h1 _
+    (thetaYddCompat_piYddPre h2 h12 hs hO hgp hC hV') ⟨_, hP⟩ _ _ _
+    (galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E)) ê
+    (tempToPi_galoisToTempered _ _ _ _ τ).symm (tempToPi_moved hV hV' ηF ê hê τ).symm ρ' c hρ'
+    rfl hρμ hcμ hêr
 
 end Move
 
