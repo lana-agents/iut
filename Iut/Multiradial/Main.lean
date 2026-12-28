@@ -55,11 +55,14 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
     since WP-RAW3 also (b') `Raw.splitPosF` (`Multiradial/RawSplit.lean`): the positions in the
     packets `I^ℚ(P_j)_p` (summand `w`, every label `t`, tensored with `1`'s; IUT III,
-    Prop. 3.1 (ii))
-    of the **field-side** splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at the bad places `w`
-    (IUT III, Prop. 3.5 (ii)(c)), read through all identifications; the generator is computed
-    from `D.qroot`, **not** obtained through the Kummer theory of the étale-like monoids of `Π_w`
-    (so this is `Ψ⊥_FLGP` of `D`, not the vertically coric `Ψ⊥_LGP`), and the multiplicative
+    Prop. 3.1 (ii)) of the splitting monoids at the bad places `w` (IUT III, Prop. 3.5 (ii)(c)),
+    read through all identifications. Since WP-PSI the datum is the étale-like
+    `Ψ⊥_LGP = PsiLGP.psiLGP w ⊆ ∏_j H¹(G_w, Ẑ(1))` (Kummer classes, `Multiradial/PsiLGP.lean`)
+    read through the inverse of the (injective, proved) Kummer map; as a set it equals the
+    positions of the field-side `Ψ⊥_FLGP = μ_{2l}·(q_w^{j²})_j^ℕ` (`Raw.splitPosRun_eq_perpAt`,
+    proved). **Gap:** the Gaussian element of `Ψ⊥_LGP` is **defined** as the Kummer class of
+    `q_w^{j²}` (from `D.qroot`), not computed from the theta class of `Π_w` along evaluation
+    sections (base points, sections, the `l`-th root: `PsiLGP.lean`); the multiplicative
     action on `∏_j I^ℚ(S_{j+1,j})` is not constructed;
   * (c) `M^⊛_MOD(∘D^⊚) ⊆ ∏_{v ∈ V} K_v` (WP-C2), **independent of the input**, and since WP-RAW2
     its positions in the factor `t` of the packets `I^ℚ(P_j)_p` at `V^non` (IUT III,
@@ -153,9 +156,12 @@ variable (D : InitialThetaData.{0})
 * (a'''_∞) `Raw.arcNvolF` (WP-ARC2): procession-normalised log-volume functions on the archimedean
   packets (IUT III Prop. 3.9 (i), (ii) at `∞`), normalised by the mono-analytic integral structures;
 * (b') `Raw.splitPosF` (WP-RAW3, `Multiradial/RawSplit.lean`): families of packet elements; datum
-  the positions of the field-side splitting monoids `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ` at `w ∈ V^bad`
-  (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b)), read through all identifications. Not the
-  vertically coric `Ψ⊥_LGP` (no Kummer theory of `Π_w`); no multiplicative action.
+  (since WP-PSI) the positions of the vertically coric splitting monoids `Ψ⊥_LGP` at `w ∈ V^bad`
+  (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b); `PsiLGP.psiLGP`, Kummer classes in
+  `∏_j H¹(G_w, Ẑ(1))`), read through the inverse Kummer isomorphism and all identifications;
+  equal as a set to the positions of the field-side `Ψ⊥ = μ_{2l}·(q_w^{j²})_j^ℕ`
+  (`Raw.splitPosRun_eq_perpAt`). The Gaussian element is defined from `D.qroot`, not computed
+  from the theta class of `Π_w` (`PsiLGP.lean`); no multiplicative action.
 
 The (Ind2)-group acts on (a) by images (WP-A3's `capsuleShells_map_smul`) and, since WP-RAW3, on
 (a'), (a''), (a'''), (c'), (b') through the action of the copies of `Ism(P_{j,t,v})` on the tensor

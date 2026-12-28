@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.LogLink.Split
+import Iut.Multiradial.PsiLGP
 import Iut.Multiradial.Raw
 
 /-!
@@ -33,30 +34,35 @@ natural injective homomorphism of ind-topological rings `log(α F_v) ↪ log(A,�
 * **`Raw.splitPosF` / `Raw.splitPosRun`**: for every prime `p`, the set of families
   `(s_{j,t})_{1 ≤ j ≤ l*, t ≤ j}` of elements of the packets `I^ℚ(P_j)_p` of the form
   `s_{j,t} = [(e_j, 1 ⊗ ⋯ ⊗ x_j|_w ⊗ ⋯ ⊗ 1)]` (factor `t`), for some bad place `w ∣ p`, some
-  `x = (x_j)_j ∈ Ψ⊥(w)` and some identifications `e_j` of the capsules — the positions of
-  `Ψ⊥` in the packets, **read through all identifications** (union, as for the positions of
-  `M^⊛_MOD` in `Raw.modPosRun`). Naturality (`splitPosF_map_run`) is proved from the behaviour of
-  `modelSplitEmb` under relabelling (`reindex_modelSplitEmb`); the independence of the
-  identifications holds **by construction** (the datum is the union over all of them).
+  `x = (x_j)_j ∈ (K_w^×)^{F*_l}` whose Kummer classes form an element of the étale-like
+  `Ψ⊥_LGP(w) = PsiLGP.psiLGP w ⊆ ∏_j H¹(G_w, Ẑ(1))` (since WP-PSI; WP-RAW3 used `x ∈ Ψ⊥(w)`
+  directly) and some identifications `e_j` of the capsules — the positions of
+  `Ψ⊥_LGP` in the packets, read through the inverse Kummer isomorphism and **through all
+  identifications** (union, as for the positions of `M^⊛_MOD` in `Raw.modPosRun`).
+  **`splitPosRun_eq_perpAt`** (proved, from the injectivity of the Kummer map of `K_w`): the
+  families `x` are exactly the elements of `Ψ⊥(w)`, so the set is the one of WP-RAW3.
+  Naturality (`splitPosF_map_run`) is proved from the behaviour of `modelSplitEmb` under
+  relabelling (`reindex_modelSplitEmb`); the independence of the identifications holds
+  **by construction** (the datum is the union over all of them).
 * `splitAct`, `splitPosF_map_smul`: the (Ind2)-group acts on these families through its action
   on the packets (`LogShell.ismPacket`), and the transport is equivariant
   (`TensorPacket.map_ismPacket`).
 
 **Inputs.** `splitPosRun D P` depends on `P` only through the constituents `P_{j,t,w}` (`w ∣ p`)
 of the capsules `j ≥ 1` and their identifications with `B(G_w)⁰`; the monoid itself depends on
-`D` only through `D.qroot` at the bad places and `l`.
+`D` only through `K_w ⊆ \bar{ℚ}_p` (Kummer theory), `D.qroot` at the bad places and `l`.
 
 ## Deviations and what is missing (honest scope)
 
-* **Not the étale-like `Ψ⊥_LGP(n,◦HT^{D-Θ±ellNF})_v`.** The paper's monoid is constructed from the
-  vertically coric `D-Θ±ellNF`-Hodge theater (Prop. 3.5 (i), via the Kummer isomorphisms of
-  IUT II, Cor. 4.6 (iii)); its field-side incarnation is `Ψ⊥_FLGP`. Here the field-side monoid of
-  `D` is used directly. The comparison with the theta class of the genuine `Π_v` needs the
-  evaluation sections and Gaussian values of WP-B2c (PR #88, not merged) and the class of WP-B0c
-  (which exists only under a flagged, unproved compatibility hypothesis, see
-  `MonoTheta/ThetaClassV.lean`); the existing derivation of `q_v^{ℓ j²}` from an evaluated
-  theta class (`ThetaLink.thetaClassAtEvalPoints_badPlace`) is for MR14's class of the Tate curve
-  over `K_v`, not for `Π_v`.
+* **`Ψ⊥_LGP` is the Kummer image of the field-side monoid.** The paper's monoid is constructed
+  from the vertically coric `D-Θ±ellNF`-Hodge theater (Prop. 3.5 (i), via the Kummer isomorphisms
+  of IUT II, Cor. 4.6 (iii)), i.e. from the theta class of `Π_v` evaluated along the evaluation
+  sections. Since WP-PSI the datum is defined from the étale-like `PsiLGP.psiLGP` (Kummer classes
+  in `H¹(G_v, Ẑ(1))`), but its Gaussian element is **defined** as the Kummer class of the
+  field-side values `q_v^{j²}` (`D.qroot`), not computed from the theta class: the gaps (base
+  points, evaluation sections, the `l`-th root, coefficients) are listed precisely in
+  `Multiradial/PsiLGP.lean`. In particular the datum is the same set as WP-RAW3's
+  (`splitPosRun_eq_perpAt`).
 * **Labels.** The paper places the `j`-component in the factor labelled `j` of the capsule
   `S_{j+1}`.
   Isomorphisms of processions permute the labels of a capsule, so the family is recorded at every
@@ -154,25 +160,56 @@ noncomputable def splitPosF : Input D ⥤ Type where
     rw [TensorPacket.map_comp_apply]
     rfl
 
-/-- **The datum (b) inside the packets**: for every prime `p`, the families
+/-- **The datum (b) inside the packets** (since WP-PSI: the positions of the vertically coric
+`Ψ⊥_LGP`): for every prime `p`, the families
 `s_{j,t} = [(e_j, 1 ⊗ ⋯ ⊗ (x_j at w) ⊗ ⋯ ⊗ 1)]` (factor `t` of the capsule `j ≥ 1`) for a bad place
-`w ∣ p`, an element `x = (x_j)_j` of the splitting monoid `Ψ⊥(w)` (`perpAt`) and identifications
-`e_j` of the capsules, **read through all identifications** (the union over all `e`). Depends on
-`P` only through the constituents `P_{j,t,w}` (`w ∣ p`) of the capsules `j ≥ 1`. -/
+`w ∣ p`, a family `x = (x_j)_j` of elements of `K_w^×` whose Kummer classes
+`(κ(x_j))_j = PsiLGP.kumVec w x` form an element of the étale-like splitting monoid
+`PsiLGP.psiLGP w ⊆ ∏_j H¹(G_w, Ẑ(1))` (i.e. `Ψ⊥_LGP` read through the inverse of the Kummer
+isomorphism, the paper's "natural poly-isomorphisms" `I^ℚ(S±_{j+1,j}; D⊢_v) ⥲ I^ℚ(S±_{j+1,j}
+F(D≻)_v)`), and identifications `e_j` of the capsules, **read through all identifications** (the
+union over all `e`). Depends on `P` only through the constituents `P_{j,t,w}` (`w ∣ p`) of the
+capsules `j ≥ 1`. By `kum_injective`, the families `x` are exactly those of `Ψ⊥_FLGP`
+(`splitPosRun_eq_perpAt`, proved). -/
 noncomputable def splitPosRun (P : Input D) : (splitPosF D).obj P := fun p =>
   {s | ∃ (e : ∀ j : PosCapsule D,
         Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j.1 p))
-      (w : Vp D p), Iut.IsBadK D (D.V.sectFin w.1) ∧ ∃ x ∈ perpAt D w.1,
-      s = fun j t => Packet.mk (e j) (modelSplitEmb j.1 p t w (x (splitIdx j)))}
+      (w : Vp D p), Iut.IsBadK D (D.V.sectFin w.1) ∧ ∃ y ∈ PsiLGP.psiLGP w.1,
+      ∃ x : Fin (Iut.Wall.nC D) → (Kv D w.1)ˣ, PsiLGP.kumVec w.1 x = y ∧
+      s = fun j t => Packet.mk (e j) (modelSplitEmb j.1 p t w ((x (splitIdx j) : (Kv D w.1)ˣ) :
+        Kv D w.1))}
+
+/-- **The positions of `Ψ⊥_LGP`, read through the inverse Kummer isomorphism, are those of the
+field-side `Ψ⊥_FLGP = perpAt`** (proved: `PsiLGP.kumVec_injective`, `PsiLGP.coe_mem_perpUnits`).
+So the datum (b) of the raw output did not change as a set when WP-PSI replaced `perpAt` by the
+Kummer transport of `psiLGP`; what changed is that it is now defined from the étale-like monoid. -/
+theorem splitPosRun_eq_perpAt (P : Input D) (p : Nat.Primes) :
+    splitPosRun D P p =
+      {s | ∃ (e : ∀ j : PosCapsule D,
+            Packet.Frames (G := fun v : Vp D p => Gv D v.1) (capsuleCat P j.1 p))
+          (w : Vp D p), Iut.IsBadK D (D.V.sectFin w.1) ∧ ∃ x ∈ perpAt D w.1,
+          s = fun j t => Packet.mk (e j) (modelSplitEmb j.1 p t w (x (splitIdx j)))} := by
+  ext s
+  constructor
+  · rintro ⟨e, w, hw, _, ⟨x', hx', rfl⟩, x, hx, rfl⟩
+    obtain rfl := PsiLGP.kumVec_injective w.1 hx
+    exact ⟨e, w, hw, fun j => ((x j : (Kv D w.1)ˣ) : Kv D w.1),
+      (PsiLGP.coe_mem_perpUnits w.1 _).2 ⟨x, hx', fun _ => rfl⟩, rfl⟩
+  · rintro ⟨e, w, hw, y, hy, rfl⟩
+    obtain ⟨x, hx, hxy⟩ := (PsiLGP.coe_mem_perpUnits w.1 y).1 hy
+    refine ⟨e, w, hw, _, ⟨x, hx, rfl⟩, x, rfl, ?_⟩
+    funext j t
+    rw [hxy]
 
 theorem splitPos_map_subset {P Q : Input D} (f : P ⟶ Q) (p : Nat.Primes) :
     (splitPosF D).map f (splitPosRun D P) p ⊆ splitPosRun D Q p := by
-  rintro _ ⟨_, ⟨e, w, hw, x, hx, rfl⟩, rfl⟩
+  rintro _ ⟨_, ⟨e, w, hw, y, hy, x, hxy, rfl⟩, rfl⟩
   refine ⟨fun j s v => (isoAtClass f j.1 p s v).out.symm.trans
-    (e j ((Procession.Hom.perm f j.1).symm s) v), w, hw, x, hx, ?_⟩
+    (e j ((Procession.Hom.perm f j.1).symm s) v), w, hw, y, hy, x, hxy, ?_⟩
   funext j t
   change Packet.mk _ (PiTensorProduct.reindex ℚ_[p] _ (Procession.Hom.perm f j.1)
-    (modelSplitEmb j.1 p ((Procession.Hom.perm f j.1).symm t) w (x (splitIdx j)))) = _
+    (modelSplitEmb j.1 p ((Procession.Hom.perm f j.1).symm t) w
+      ((x (splitIdx j) : (Kv D w.1)ˣ) : Kv D w.1))) = _
   rw [reindex_modelSplitEmb, Equiv.apply_symm_apply]
 
 /-- **The positions of `Ψ⊥` in the packets are natural** (with the relabelling of the factors).
