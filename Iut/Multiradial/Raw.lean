@@ -110,9 +110,10 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   every capsule `j` and label `t ≤ j`, the positions of `M^⊛_MOD(∘D^⊚)` in the factor `t` of
   `log(S_j; P_∞)`, `1 ⊗ ⋯ ⊗ (σ_v(x_v))_{v ∈ V^arc} ⊗ ⋯ ⊗ 1` (`arcModEmb`, coordinate `z/π`), read
   through all identifications and all continuous embeddings `σ_v : K_v → ℂ`. IUT III, Thm 3.11
-  (i)(c) puts `M^⊛_MOD` into `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ}) = ∏_{v_ℚ ∈ V_ℚ} I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})`; this
-  is the factor `v_ℚ = ∞`, (c') the factors `v_ℚ = p`. Naturality is proved
-  (`arcModPosF_map_run`, from `arcModModel_stable`).
+  (i)(c) puts `M^⊛_MOD` into
+  `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ}) = ∏_{v_ℚ ∈ V_ℚ} I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})`; this is the factor
+  `v_ℚ = ∞`, (c') the factors `v_ℚ = p`. Naturality is proved (`arcModPosF_map_run`, from
+  `arcModModel_stable`).
 
 ## The (Ind2)-action (WP-RAW3)
 
@@ -734,7 +735,7 @@ theorem arcModModel_stable (j : Fin (lstar D + 1)) : PosStable (arcModModel D j)
         exact Complex.continuous_conj.comp (hσ v)
       · simp only [hb]
         exact hσ v
-    · rw [act_arcTprod]
+    · rw [ArcReading.act_arcTprod]
       congr 1
       funext u v
       simp only [ArcReading.readFactors, ArcReading.flips, arcModEmb, Equiv.refl_symm,
@@ -742,10 +743,10 @@ theorem arcModModel_stable (j : Fin (lstar D + 1)) : PosStable (arcModModel D j)
       by_cases hu : u = t
       · subst hu
         by_cases hb : b u v <;> simp [hb, map_div₀, Complex.conj_ofReal]
-      · by_cases hb : b u v <;> simp [hu, hb, map_div₀, Complex.conj_ofReal]
+      · by_cases hb : b u v <;> simp [hu, hb, Complex.conj_ofReal]
   · rintro π t _ ⟨σ, hσ, x, hx, rfl⟩
     refine ⟨σ, hσ, x, hx, ?_⟩
-    rw [act_arcTprod]
+    rw [ArcReading.act_arcTprod]
     congr 1
     funext u v
     simp only [ArcReading.readFactors, ArcReading.relabel, arcModEmb, Bool.false_eq_true,

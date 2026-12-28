@@ -159,7 +159,8 @@ variable (D : InitialThetaData.{0})
   `LogShell.ArcPacket P j`; datum the integral structures `I(S_j; P_∞)` (IUT III Prop. 3.2 (ii) at
   `∞`);
 * (a'''_∞) `Raw.arcNvolF` (WP-ARC2, WP-RAW4): procession-normalised log-volume functions on the
-  genuine archimedean packets (IUT III Prop. 3.9 (i), (ii) at `∞`), normalised by the mono-analytic integral structures;
+  genuine archimedean packets (IUT III Prop. 3.9 (i), (ii) at `∞`), normalised by the
+  mono-analytic integral structures;
 * (b') `Raw.splitPosF` (WP-RAW3, `Multiradial/RawSplit.lean`): families of packet elements; datum
   (since WP-PSI) the positions of the vertically coric splitting monoids `Ψ⊥_LGP` at `w ∈ V^bad`
   (IUT III Prop. 3.5 (ii)(c), Thm 3.11 (i)(b); `PsiLGP.psiLGP`, Kummer classes in
