@@ -284,6 +284,143 @@ No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
 ---
 
+## 6. Closure, comparator challenge, comparison with `thetaPilotOn` (WP-30b, PR #113, 2026-12-28)
+
+### 6.1 Comparator challenge: what `thm311` asserts
+
+This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
+on `main` at 5a03944 (after WP-PSI, #109). Names are fully qualified below `Iut.Multiradial` unless
+stated otherwise.
+
+**Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
+Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classical.choice`, `Quot.sound`
+(`Plans/Phase1Closure.md` §1).
+
+**Hypothesis.** `Phase1Hyp D` is the conjunction of
+(1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; `PivCountable D v` and
+`PivGalSurj D v` at every `v ∈ V^bad`),
+(2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
+(3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
+(4) `AffOrbicurve.CanLift27ArithNonCM.{0}`.
+None is proved in the library. (4) is possibly false as formalised (§3.1), and no `D` is shown to
+satisfy `Phase1Hyp D`, so `thm311` may be vacuous.
+
+**Conclusion, (i)** (`Thm311i D h`, three conjuncts):
+1. `Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)`: `alg` is functorial in isomorphisms
+   of inputs (`IsFunctorialAlg`), and for all `n n' : ℤ` and every `f ∈ etalePicture D n n'`,
+   `MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')`. Here `alg D P` is the class of
+   the output of `run D` at `P` modulo `Aut P` (Ind1) and the (Ind2)-group (`MRRep.mk`), and
+   `coricProc D n` does not depend on `n`.
+2. For all `n n'`: `restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0)`, and every
+   `c ∈ biCoric h.1 (n, 0) (n', 0)` is `restrict0 f` for some `f ∈ etalePicture D n n'` with
+   `MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')`. This is the `V^non`-part of the
+   `D⊢`-prime-strips.
+3. The same as 2 with `restrictAll` and `biCoricAll` (whole strips, `V^non` and `V^arc`).
+
+Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll_eq_univ`).
+
+**Conclusion, (ii)** (`Thm311ii D h`): for every column `n : ℤ`, sixteen conjuncts:
+1. `UpperSemiCompatible (fun m => kumRegion D (n, m)) (MRRep.possibleRegion (reg D (coricProc D n))
+   (alg D (coricProc D n)))`, i.e. `kumRegion D (n, m) ⊆` the union of the possible regions, for
+   every `m`.
+2. For all `m`, labels `t`, `v ∈ V^non`: the image under `kummerTaut' v` of the étale-like region is
+   the Frobenius-like region `Kummer.frobRegion`.
+3. The Kummer image of the Frobenius-like packet lattice lies in `Raw.integralRun D (coricProc D n) j p`.
+4. For every packet region `S`: `packetVol (coricProc D n) j p c (kumPacket '' S) =
+   componentVol (.finite p) (placeOf ∘ c) (packetProj c '' S)`.
+5. Prop 3.9 (iv)(b) for one-label packets: for a measurable `A ⊆ closedBall 1 ‖2p‖` of `K_v`, the
+   log-link of every strip of `ht D (n, m)` maps `a ∈ A` to `ι(log a)`, and the packet log-volumes of
+   regions with summand projections `log A` and `A` are equal.
+6. The same for any number of labels, for product regions `Φ(∏ log A_i)` and `Φ(∏ A_i)` along any
+   `ℚ_p`-linear `Φ : K_v^σ ≅ ⊗_t K_{c t}`.
+7. `ModFrob.lgpVol` is invariant under isomorphisms in `ModFrob.LgpAmb D P`.
+8. `ModFrob.lgpVol (ofIdeals J)` is the average over `j` of the weighted sums of local log-volumes
+   (finite places) and `log` of radii (infinite places).
+9. `kumSplit D (n, m) v` is `G_v`-equivariant.
+10. A unit `u ∈ O^×_{K_v}` is killed by the log-link of a strip of `ht D (n, m)` iff `u` is torsion.
+11. The localisations of the Kummer images `kumModEt (kumMOD … (n, m) x)`, `x ∈ F_mod^×`, form exactly
+    `Raw.modRun D (coricProc D n)`.
+12. `Kummer.integralAll D ∩ Raw.modRun D (coricProc D n)` is the set of localisations of the roots of
+    unity of `F_mod`.
+13. If `locMod x ∈ integralAll D`, then at every `v ∈ V^non` the log-links of every strip of
+    `ht D (n, m)` kill the unit `u ∈ O^×_{K_v}` with `u = embFin v x`.
+14. `PsiLGP.kumVec v` is a bijection `PsiLGP.perpUnits v → PsiLGP.psiLGP v`, for every `v ∈ V^non`.
+15. At `v ∈ V^bad`, `y ∈ psiLGP v` is a unit iff `y` is the diagonal Kummer class of a `2l`-th root of
+    unity.
+16. At `v ∈ V^bad`, an element of `perpUnits v` with a component in `O^×_{K_v}` is the diagonal of a
+    `2l`-th root of unity, and that component is killed by every log-link of `ht D (n, m)`.
+
+**Conclusion, (iii)** (`Thm311iii D h`, four conjuncts):
+1. For every vertex `a : ℤ × ℤ`: `Kummer.kumConj '' horiz D a = Set.univ`. Every element of
+   `Kummer.fmuInduced c`, for any `c : TriIso D`, is `kumConj L` for some `L ∈ horiz D a` lying over `c`.
+   Some family of automorphisms of the `fmuTri D v` lies in no `fmuInduced c`.
+2. For every `A : DCircCat D` and `s : Global.MmodKum D A` whose image in `F_mod` has all local
+   absolute values `≤ 1`, every prime `p`, every `ι : F_mod^× →* unitsOneBar p` and every
+   automorphism `φ` of `OxMuBar p`: the class of `ι(kumFmod A s)` in `OxMuBar p` is `1` and is fixed by
+   `φ`.
+3. `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)`: the κ-coric part of (d) at `V^non`.
+4. For every `v ∈ V^bad` and every proof `hY` of `MonoTheta.ThetaYddCompatV hv`:
+   `Kummer.Thm311iiicV hv hY`, a part of (c) for WP-iii3's `lim_N` theta monoids. **The flagged
+   `ThetaYddCompatV` is an antecedent inside the statement**: if it is false, this conjunct says
+   nothing at `v`.
+
+**How much this asserts.** Several conjuncts hold by construction or by definition: (i).1; the
+fullness in (i).2, (i).3 and (iii).1; (ii).1; (ii).11; the surjectivity half of (ii).14. The
+Frobenius-like sides of (ii), (iii) are the same for every vertex. §1, §2 and the docstrings of
+`Thm311.lean` say which is which. A checker should read `thm311` as "these definitions and their
+stated properties exist and are consistent under `Phase1Hyp D`", **not** as IUT III, Theorem 3.11.
+
+### 6.2 Closure report (`Plans/Phase1Closure.md`)
+
+`scripts/phase1_closure.sh` runs `scripts/Phase1Closure.lean` and regenerates `Plans/Phase1Closure.md`.
+It computes two dependency closures of `thm311`. The *statement closure* follows types and the bodies
+of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
+counted but not expanded.
+
+CLOSURE_SUMMARY
+
+### 6.3 The theta-pilot objects of `thm311` and `thetaPilotOn` (ROADMAP shell #40)
+
+`InitialThetaData.thetaPilotOn` (`Concrete/ThetaRegion.lean`) is the hand-built theta-pilot region of the
+Corollary 3.12 track. `thm311` contains **no theta-pilot region** and no statement about the possible
+images of a Θ-pilot object under `alg`. Its theta objects are:
+- the splitting monoids `Ψ⊥_FLGP = PsiLGP.perpUnits v = μ_{2l} · (q_v^{j²})_j^ℕ` and
+  `Ψ⊥_LGP = PsiLGP.psiLGP v` of (ii).14–16;
+- their positions (b') in the packets of the raw output (`Raw.splitPosRun`, inside `raw D` of (i));
+- the `lim_N` theta monoids of (iii).4.
+
+So shell #40's check ("the possible images of the constructed Θ-pilot under `alg` lie in
+`thetaPilotOn`") **cannot be stated yet**. `Iut/Multiradial/ThetaPilotCompare.lean` proves what can be
+compared: both sides use the same theta values, placed in the same tensor factors.
+
+- `PsiLGP.coe_gaussUnit_eq_qroot` (by definition): the generator of `Ψ⊥` at index `i` is
+  `q_v^{(i+1)²}`, with `q_v = D.qroot (D.V.sectFin v)`.
+- `scaleEltAt_eq_incl_gaussUnit` (by definition): `thetaPilotOn` scales the summand of a tuple
+  `c = (v_l)_l` by an element. That element is the inclusion `1 ⊗ ⋯ ⊗ γ_i(v_l) ⊗ ⋯ ⊗ 1` (factor `l`,
+  capsule `i`) of the generator `γ_i(v_l) = PsiLGP.gaussUnit v_l i` of `Ψ⊥`. Reason:
+  `placeSect = D.V.sectFin`, and both sides use `D.qroot`.
+- `thetaFiniteOn_eq_gaussUnit`: the finite components of `thetaPilotOn`, rewritten with it:
+  `⋃_{φ ∈ indAut} φ(⋃_{l ∈ S} incl_l(γ_i(v_l)) · ⊗_l 𝓘_{v_l})`.
+- `Raw.packetProj_modelSplitEmb_self`, `_of_ne` (proved): the position (b') `1 ⊗ ⋯ ⊗ (y at w) ⊗ ⋯ ⊗ 1`
+  (factor `t`) projects to the summand `⊗_u K_{c u}` of a tuple `c` as
+  `LocalConstruct.incl … t … y` if `c t = w`, and as `0` otherwise.
+- `Raw.packetProj_splitPos_gauss`: for the generator of `Ψ⊥(c t)` at capsule `j ≥ 1` (`ζ = 1`, `N = 1`),
+  this projection is `1 ⊗ ⋯ ⊗ q_{c t}^{j²} ⊗ ⋯ ⊗ 1`. That is the element by which `thetaPilotOn` scales
+  `⊗_u 𝓘_{c u}` at the label `t` (concrete capsule `j - 1`).
+
+**Not identified.**
+- *Indexing.* The summands of `thetaPilotOn` are indexed by tuples on the labels
+  `InitialThetaData.Lab` of the standard procession; those of the raw output by `Fin (j + 1)`. The
+  comparison is made factor by factor, not region by region.
+- *Saturation.* `thetaPilotOn` takes the union over every `ℤ_p`-linear automorphism of the
+  log-shells (`indAut`, a deliberate enlargement of `Ism`) and over the labels `S` (Ind1). It scales
+  the log-shells (Ind3). In `thm311` the region of the output is the whole log-shell ((ii).1). The
+  positions (b') have no (Ind2)-saturation and no multiplicative action.
+- *Source of `q_v^{j²}`.* On both sides it is the field-side value `D.qroot`, not computed from the
+  theta class of `Π_v` (`Multiradial/PsiLGP.lean`).
+
+---
+
 ## WP-ARC2 (PR #98, 2026-12-26): archimedean places, continued
 
 Not used by `thm311` except through the new raw component `Raw.arcNvolF` (which changes the type of

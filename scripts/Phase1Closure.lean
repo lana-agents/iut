@@ -31,11 +31,15 @@ The report lists:
 3. for every identifier of `scripts/debts.txt`: the declarations of the full closure with that
    name (last component), the declarations of the full closure with a hypothesis (binder) of that
    name, and whether it is reached by the statement closure;
-4. every definition (not theorem) of the full closure that belongs to the *model layer*
-   (`modelPrefixes` below, with the reason for each prefix) or whose name contains `model`.
+4. every definition (not theorem) of the full closure that belongs to the *model layer* or to the
+   pre-MR30 layers (`modelPrefixes` below, with the tier and the reason for each prefix);
+5. the entries of `scripts/shell_lint_allowlist.txt` (`Prop` fields of structures) whose structure
+   is in the full closure, by tag;
+6. the other definitions of `Iut` in the full closure whose name contains `model`.
 
 Environment variables: `PHASE1_CLOSURE_OUTPUT` (the report path; without it the report is
-logged) and `PHASE1_CLOSURE_DEBTS` (default `scripts/debts.txt`).
+logged), `PHASE1_CLOSURE_DEBTS` (default `scripts/debts.txt`) and `PHASE1_CLOSURE_ALLOWLIST`
+(default `scripts/shell_lint_allowlist.txt`).
 -/
 
 open Lean Meta Elab Command
@@ -275,13 +279,49 @@ def report : CommandElabM String := do
       let s := if stmt.contains n then " **S**" else ""
       out := out.push s!"  - {code n.toString} ({k}){s}"
     out := out.push ""
+  let allowPath := (← IO.getEnv "PHASE1_CLOSURE_ALLOWLIST").getD "scripts/shell_lint_allowlist.txt"
+  let allow := parseDebts (← IO.FS.readFile allowPath)
+  out := out.push "## 5. Shell lint of the closure (`scripts/shell_lint_allowlist.txt`)"
+  out := out.push ""
+  out := out.push ("The `Prop` fields of structures recorded in the shell-lint allowlist (tag `def`: a " ++
+    "defining condition; `shell`, `statement`, `baseline`: to be removed or classified) whose " ++
+    "structure is in the full closure of `thm311`. *read* means that the projection of the field " ++
+    "is itself in the full closure; otherwise only the structure is. Entries tagged `def` are " ++
+    "counted only.")
+  out := out.push ""
+  out := out.push "| tag | entries in the allowlist | structure in the closure | field read |"
+  out := out.push "|---|---|---|---|"
+  let mut listed : Array String := #[]
+  for tag in ["def", "shell", "statement", "baseline", "new"] do
+    let es := allow.filter (·.max == tag)
+    let mut inStruct := 0
+    let mut read := 0
+    for e in es do
+      let field := e.id.toName
+      if full.contains field.getPrefix then
+        inStruct := inStruct + 1
+        let isRead := full.contains field
+        if isRead then read := read + 1
+        if tag != "def" then
+          listed := listed.push s!"- {code e.id} ({tag}){if isRead then ", read" else ""}"
+    out := out.push s!"| {code tag} | {es.size} | {inStruct} | {read} |"
+  out := out.push ""
+  if listed.isEmpty then
+    out := out.push "No entry tagged `shell`, `statement`, `baseline` or `new` has its structure in the closure."
+  else
+    out := out.push "Entries not tagged `def` with their structure in the closure:"
+    out := out.push ""
+    out := out ++ listed
+  out := out.push ""
+  out := out.push "## 6. Model layer by name"
+  out := out.push ""
   let named := projectNames.filter fun n =>
     match env.find? n with
     | some ci => isReportedDef env n ci && modelPrefixOf (moduleOf env n) == none &&
         (moduleOf env n).getRoot == `Iut &&
         ((n.toString.toLower.splitOn "model").length > 1)
     | none => false
-  out := out.push s!"### Other definitions of `Iut` with `model` in the name ({named.size})"
+  out := out.push s!"Definitions of `Iut` outside the prefixes of §4 with `model` in the name ({named.size})."
   out := out.push ""
   out := out.push ("Listed for review only: most of them are the mathematical notion of a model " ++
     "(the model Frobenioids of [FrdI] §5, Galois-model Frobenioids, the record model of " ++
