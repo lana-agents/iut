@@ -36,7 +36,7 @@ its functional equation. We call such a change of base point *adapted* (`MovedEv
 formal counterpart of IUT's choice of the conjugate `Π^γ_{v▶̈}` with its labelled cusps in
 IUT II Cor. 2.4 (ii), Cor. 2.5 (ii), (iii).
 
-## Results (all **proved**; no sorry, no named or flagged hypothesis beyond those displayed)
+## Results (all **proved**; no named or flagged hypothesis beyond those displayed)
 
 * `evalTriv_kummerMap_conj` (generic): `κ_n(u)` at `c⁻¹hc` equals its value at `h` if `c` fixes
   `μ_n` and `u^{1/n}`.
