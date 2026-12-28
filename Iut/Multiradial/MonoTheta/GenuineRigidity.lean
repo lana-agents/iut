@@ -62,7 +62,8 @@ The inputs are therefore:
 
 * **`EtThCor219Cyc hv N x`** ([EtTh] Cor. 2.19(i)): cyclotomic rigidity of `envD hv N x` with the
   inputs `thetaLV`, `thetaKV`. **The only debt of this file.** Per class: intended (expected true)
-  only for the theta class `η̈^Θ` mod `N` (see the model caveat).
+  only for the theta class `η̈^Θ` mod `N` (see the model caveat). At the theta class it is reduced
+  in `MonoTheta/GenuineCyc.lean` (WP-CYC) to named statements; it is not proved.
 
 Until WP-B0d the debt was `EtThCor219 := EtThCor219Cyc ∧ ThetaAutLift …` ([EtTh] Cor. 2.19(i),
 (iii)). The second conjunct (the class-level form `ThetaAutLift` of scalar multiple rigidity,
@@ -375,7 +376,8 @@ for the genuine setting: `TempSlim Π^tp_Y̲` (follows from the published `TempS
 the Weil pairing `⊆`, Rem. 2.12.1 is why it is `l·Δ_Θ` and not `Δ_Θ`; already attained by
 commutators with `Δ_Y̲`, and that `Π_v / Π^tp_Ÿ̲` is abelian) and the vanishing `hx13` of the class
 on `thetaKV` ([EtTh] Prop. 1.3; true only for the theta class). None of these is discharged here;
-this does not show the debt is satisfiable. -/
+this does not show the debt is satisfiable. (WP-CYC, `MonoTheta/GenuineCyc.lean`: `hG` is proved
+there, `hsurj` and `hLgen` are reduced to named statements, `etThCor219Cyc_of_debts`.) -/
 theorem etThCor219Cyc_of {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPY : Iut.EtaleTheta.TempSlim (piYTemp hv))
     (hG : ∀ τ : GKV D v, (∀ σ, τ * σ = σ * τ) → τ = 1)
