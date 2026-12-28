@@ -123,7 +123,7 @@ theorem isClosed_map_commutator_of_vertexLine [T2Space Q] {G : Type*} [Group G] 
       rw [hφ]
       exact map_zpow (commRightMonoidHom hQ p) (θ δ) m
     rw [h1]
-    exact inv_mem (zpow_mem ⟨_, rfl⟩ m)
+    exact inv_mem (zpow_mem (MonoidHom.mem_range.2 ⟨⟨p, hp⟩, rfl⟩) m)
   have heq : (commutator G).map θ = φ.range := by
     refine le_antisymm ((map_commutator_le_closure_of_isClassTwo θ hQ Y δ hgen).trans
       ((Subgroup.closure_le _).2 ?_)) ?_
@@ -131,7 +131,8 @@ theorem isClosed_map_commutator_of_vertexLine [T2Space Q] {G : Type*} [Group G] 
       exact hmem a b hb
     · rintro _ ⟨⟨p, hp⟩, rfl⟩
       obtain ⟨g, hg⟩ := hPT hp
-      rw [hφ, ← hg, ← map_commutatorElement]
+      change ⁅p, θ δ⁆ ∈ _
+      rw [← hg, ← map_commutatorElement]
       exact Subgroup.mem_map_of_mem _ (commutatorElement_mem_commutator g δ)
   rw [heq, MonoidHom.coe_range]
   haveI : CompactSpace P := isCompact_iff_compactSpace.1 hPc
@@ -158,7 +159,7 @@ def NikolovSegalLCSClosed : Prop :=
   ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [T2Space G] [TotallyDisconnectedSpace G],
     (∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) →
-    ∀ n : ℕ, IsClosed (lowerCentralSeries G n : Set G)
+    ∀ n : ℕ, IsClosed ((⊤ : Subgroup G).lowerCentralSeries n : Set G)
 
 /-- **`[[G, G], G]` is closed** (proved from `NikolovSegalLCSClosed`: it is the term
 `γ_3(G) = lowerCentralSeries G 2`). -/
@@ -166,16 +167,18 @@ theorem isClosed_thetaKernel_of (hNS : NikolovSegalLCSClosed.{u}) {G : Type u} [
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
     [TotallyDisconnectedSpace G] (hfg : ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) :
     IsClosed (thetaKernel G : Set G) := by
-  have h : thetaKernel G = lowerCentralSeries G 2 := by
-    rw [thetaKernel, lowerCentralSeries_succ, lowerCentralSeries_one]
+  have h : thetaKernel G = (⊤ : Subgroup G).lowerCentralSeries 2 := by
+    rw [thetaKernel, Subgroup.lowerCentralSeries_succ, Subgroup.top_lowerCentralSeries_one]
   rw [h]
   exact hNS G hfg 2
 
 section Profinite
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
-  (D : GaloisData k t) [IsGalois (K₀ k t) Ω]
+  (D : GaloisData k t) [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the topology of `Δ_U ⊆ Π_U` (a quotient group) is slow to synthesize
 /-- **`[[Δ_U, Δ_U], Δ_U]` is closed in `Δ_U`** (proved from `NikolovSegalLCSClosed` and the
 topological finite generation `hfg` of `Δ_U`). `Δ_U = Ker(Π_U ↠ G_k)` is a closed subgroup of
 the profinite `Π_U = H ⧸ ⟨⟨S⟩⟩` (`H` closed, `⟨⟨S⟩⟩` closed), hence profinite. -/
@@ -203,6 +206,8 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   (hH : D₁.H ≤ D₂.H) (hHL : D₁.HL ≤ D₂.HL)
   (O : ValuationSubring k) (V : ValuationSubring Ω) (hV : V.comap (algebraMap k Ω) = O)
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the topology of `Δ_X^Θ` (a quotient of a subgroup of a quotient group) is slow to synthesize
 /-- **The statement `CoverVertexLine PY`** (a `Prop` definition, not proved here): there is a
 compact commutative subgroup `P` of `Δ_X^Θ` (quotient topology), contained in the image `T` of
 the geometric tempered group `Δ^tp_X̲`, such that the image of every `b ∈ Δ^tp_X̲ ∩ PY` lies in
@@ -216,11 +221,12 @@ def CoverVertexLine (PY : Subgroup (TempPi D₁ O V hV)) : Prop :=
     ∀ b : (augT D₁ O V hV).ker, (b : TempPi D₁ O V hV) ∈ PY →
       ∃ p ∈ P, ∃ z ∈ Subgroup.center (deltaTheta D₂), tempToDeltaTheta hH hHL O V hV b = p * z
 
-omit [CharZero k] [IsAlgClosed Ω] in
 /-- `Δ_X̲ → Δ_X` is continuous. -/
 theorem continuous_coverDeltaMap : Continuous (coverDeltaMap hH hHL) :=
   ((continuous_coverPiMap hH hHL).comp continuous_subtype_val).subtype_mk _
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the topology of `Δ_X ⊆ Π_X` (a quotient group) is slow to synthesize
 /-- **`CoverCommTemp` from density, closedness and a compact vertex line** (proved; topology and
 group theory only). Inputs: the image of `Δ^tp_X̲` in `Δ_X̲` is dense (`hdense`);
 `[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X` (`hcl`), so `Δ_X^Θ` is Hausdorff; a geometric `δ` with
