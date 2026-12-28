@@ -90,6 +90,11 @@ the mono-analytic integral structure, not the local holomorphic one; see `ArcPac
 
 ## What is not done
 
+* **Scope of (Ind2) at `V^arc`.** Only the `ℤ/2` of automorphisms of `C(P_{j,t,v})` acts, i.e. the
+  angular inversion, which is complex conjugation. The paper's poly-automorphism of IUT III
+  Prop. 1.2 (vii) is the orbit under independent `{±1}` on the radial and on the angular factor;
+  the radial-sign copies and the `−1` copies of (Ind2) are not made to act (as in the deviation
+  note of WP-A2).
 * The Hermitian metric is that of WP-ARC (`ArcPkt` with `norm_sq_arcTprod`); its universal
   property as a tensor product is not formalised (as in `ArcPacket.lean`).
 * `arcElem` is not proved natural in `P` (the transport of log-shells along `f` uses the

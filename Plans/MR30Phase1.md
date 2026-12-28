@@ -31,12 +31,12 @@ proved for the genuine packets: `Ism` fixes `I(P_j)_p` and all packet and proces
 (`raw_ind2_fixed`; the (Ind2)-invariance implicit in IUT III Thm 3.11 (i)(a) / Prop. 3.9 (ii), not a separate
 assertion of the paper). New component (b') `Raw.splitPosF`: positions of the **field-side**
 splitting monoids `Ψ⊥ = μ_{2l}·(q_v^{j²})^ℕ` at `V^bad` in the packets (not the vertically coric `Ψ⊥_LGP`; §4 WP-RAW3).
-**WP-RAW4 (2026-12-28, PR #114):** the `ℤ/2`-copies of (Ind2) at `V^arc` act on the archimedean tensor
+**WP-RAW4 (2026-12-28, PR #114):** the `ℤ/2`-copies of (Ind2) at `V^arc` (only the angular inversion, i.e. complex conjugation: see the scope note below) act on the archimedean tensor
 packets, which are now computed from the procession (`LogShell/ArcIsmPacket.lean`: `ArcPacket P j`, the model
 packet read through all identifications `C(P_{j,t,v}) ≃ O^▷_ℂ`); proved: equivariance of the transport,
 the action is the one induced on the log-shells, `ℤ/2` fixes `I(S_j; P_∞)` and the archimedean log-volumes
 (`raw_ind2_fixed` extended). New component (c'_∞) `Raw.arcModPosF`: positions of `M^⊛_MOD` in the archimedean
-packets. (Ind2) on (b) `gaussF`, (c) `modF` stays the identity, with the reason (not subsets of the packets);
+packets (by construction, as (c'): independence of the identifications and `ℤ/2`-invariance, the datum being the union over all identifications and all `σ_v`; only the relabelling is a proof). Scope: Only the `ℤ/2` of automorphisms of `C(P_{j,t,v})` acts, i.e. the angular inversion, which is complex conjugation; the paper's poly-automorphism of IUT III Prop 1.2 (vii) is the orbit under independent `{±1}` on the radial and the angular factor, so the radial-sign and `−1` copies of (Ind2) are not made to act (as in WP-A2's deviation note). (Ind2) on (b) `gaussF`, (c) `modF` stays the identity, with the reason (not subsets of the packets);
 §3.2 row "raw output", §4 WP-RAW4.
 **WP-ARC (2026-12-25, PR #91):** caveat H5 lifted at the level of the model (the archimedean `D_v` is
 `E_{Λ_v}`, `Λ_v` the lattice of `E_v`, under the new §3.1 debt `LatticeUniformization`); the archimedean
@@ -1532,7 +1532,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     - **Not done:** the `ℤ/2`-copies at `V^arc` on the archimedean packets; archimedean log-volumes.
       *(Done in WP-RAW4, below.)*
 
-- **WP-RAW4** (after RAW3, ARC2) *`ℤ/2`-copies on the archimedean packets; (Ind2) on (b), (c).*
+- **WP-RAW4** (after RAW3, ARC2) *`ℤ/2`-copies on the archimedean packets; (Ind2) on (b), (c).* Scope: Only the `ℤ/2` of automorphisms of `C(P_{j,t,v})` acts, i.e. the angular inversion, which is complex conjugation; the paper's poly-automorphism of IUT III Prop 1.2 (vii) is the orbit under independent `{±1}` on the radial and the angular factor, so the radial-sign and `−1` copies of (Ind2) are not made to act (as in WP-A2's deviation note).
   - *Status (PR #114, branch `wp-raw4`, 2026-12-28): done, no new debts and no named hypotheses. `Thm311iShape`
     and `thm311_i` unchanged (the raw output has one more component, (c'_∞); `raw_ind2_fixed` has two more
     conjuncts).*
@@ -1563,6 +1563,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `D^⊚`) is the identity. Reason: the paper's (b), (c) are regarded "as a subset of" the packets and (Ind2)
       acts on the summands of the packets; in `raw D` these subsets are (b') `splitPosF`, (c') `modPosF`
       (acted on by `Ism`, WP-RAW3) and (c'_∞) `arcModPosF` (acted on by `ℤ/2`, WP-RAW4).
+    - **Scope of (Ind2) at `V^arc`:** Only the `ℤ/2` of automorphisms of `C(P_{j,t,v})` acts, i.e. the angular inversion, which is complex conjugation; the paper's poly-automorphism of IUT III Prop 1.2 (vii) is the orbit under independent `{±1}` on the radial and the angular factor, so the radial-sign and `−1` copies of (Ind2) are not made to act (as in WP-A2's deviation note).
     - **Not done:** the multiplicative action of `Ψ⊥_LGP` on `∏_j I^ℚ(S_{j+1,j})`; the naturality of `arcElem`
       (the transport of log-shells uses `Procession.Hom.isoAt`); the universal property of `ArcPkt` as a
       tensor product (as in WP-ARC).

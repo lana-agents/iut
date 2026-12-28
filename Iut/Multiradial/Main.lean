@@ -249,7 +249,9 @@ independence of the identifications by construction, the datum being the union o
 the datum being the union over all of them); (a_∞), (a'''_∞) (WP-RAW4) proved
 (`LogShell.map_image_arcIntegralAt`, `LogShell.arcProcVolAt_map`: relabellings and changes of
 identification are isometries, WP-ARC2's `ArcReading.arcPacketVol_act`); (c'_∞)
-`Raw.arcModPosF_map_run` (proved, from `Raw.arcModModel_stable`). -/
+`Raw.arcModPosF_map_run` (by construction, as (c'): `ℤ/2`-invariance and independence of the
+identifications hold because the datum is the union over all identifications and all `σ_v`
+(`Raw.arcModModel_stable`); only the relabelling part is a proof). -/
 def run : (raw D).F.sections :=
   ⟨fun P => (Raw.shellsRun D P, Raw.volRun D P, Raw.gaussRun D P, Raw.modRun D P,
       Raw.integralRun D P, Raw.nvolRun D P, Raw.modPosRun D P, Raw.arcIntegralRun D P,

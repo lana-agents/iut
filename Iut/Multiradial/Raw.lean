@@ -112,8 +112,8 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   through all identifications and all continuous embeddings `σ_v : K_v → ℂ`. IUT III, Thm 3.11
   (i)(c) puts `M^⊛_MOD` into
   `I^ℚ(S^±_{j+1}; D⊢_{V_ℚ}) = ∏_{v_ℚ ∈ V_ℚ} I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})`; this is the factor
-  `v_ℚ = ∞`, (c') the factors `v_ℚ = p`. Naturality is proved (`arcModPosF_map_run`, from
-  `arcModModel_stable`).
+  `v_ℚ = ∞`, (c') the factors `v_ℚ = p`. Independence of the identifications holds by
+  construction (`arcModModel_stable`); only the relabelling in `arcModPosF_map_run` is a proof.
 
 ## The (Ind2)-action (WP-RAW3)
 
@@ -146,6 +146,10 @@ WP-A2's action on the log-shells, `LogShell.arcElem_smul`). The transports are e
 `smul_arcNvolRun` (the archimedean log-volumes are (Ind2)-invariant, IUT III Prop 3.9 (i), (ii) at
 `∞`), `smul_arcModPosRun` (`ℤ/2` fixes the archimedean positions of `M^⊛_MOD`: they are read
 through all identifications, so they are closed under conjugation of summands).
+Only the `ℤ/2` of automorphisms of `C(P_{j,t,v})` acts, i.e. the angular inversion, which is
+complex conjugation. The paper's poly-automorphism of IUT III Prop. 1.2 (vii) is the orbit under
+independent `{±1}` on the radial and the angular factor, so the radial-sign and `−1` copies of
+(Ind2) are not made to act (as in WP-A2's deviation note).
 
 **Why (Ind2) acts trivially on (b) and (c).** The paper's (Ind2) acts on the summands of the
 factors of the tensor packets `I^ℚ(S^±_{j+1}; D⊢_{v_ℚ})` (Thm 3.11 (i), (Ind2)); its (b) and (c)
@@ -785,8 +789,10 @@ the `TM^⊢`-objects of the capsule `j`; the field is the input-independent datu
 def arcModPosRun (P : Input D) : (arcModPosF D).obj P := fun j t =>
   LogShell.posAt P (arcModModel D j) t
 
-/-- **The archimedean positions of `M^⊛_MOD` are natural** (proved, `LogShell.map_image_posAt`
-from the stability `arcModModel_stable`). -/
+/-- **The archimedean positions of `M^⊛_MOD` are natural.** As for (c'): independence of the
+identifications holds **by construction** (the datum is the union over all identifications and all
+`σ_v`, stable by `arcModModel_stable`); only the relabelling part is a proof
+(`LogShell.map_image_posAt`). -/
 theorem arcModPosF_map_run {P Q : Input D} (f : P ⟶ Q) :
     (arcModPosF D).map f (arcModPosRun D P) = arcModPosRun D Q :=
   funext fun j => funext fun s => LogShell.map_image_posAt (arcModModel_stable D j) f s
@@ -964,9 +970,10 @@ theorem arcModPosF_map_smul {P Q : Input D} (f : P ⟶ Q) (β : Ind2At P)
     rw [Set.image_image, Set.image_image]
     exact Set.image_congr fun s _ => LogShell.ArcPacket.map_smul f β s
 
-/-- **The `ℤ/2`-copies fix the archimedean positions of `M^⊛_MOD`** (proved,
-`LogShell.smul_posAt`: the datum is read through all identifications and all embeddings, so it
-is closed under the conjugation of summands). -/
+/-- **The `ℤ/2`-copies fix the archimedean positions of `M^⊛_MOD`.** **Holds by construction**
+(as (c')): the datum is the union over all identifications and all `σ_v`
+(`arcModModel_stable`), so it is closed under the conjugation of summands
+(`LogShell.smul_posAt` only unfolds this). -/
 theorem smul_arcModPosRun {P : Input D} (β : Ind2At P) :
     β • arcModPosRun D P = arcModPosRun D P :=
   funext fun j => funext fun t => LogShell.smul_posAt (arcModModel_stable D j) β t
