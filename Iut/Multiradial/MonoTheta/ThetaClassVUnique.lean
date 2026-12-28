@@ -16,20 +16,22 @@ of `exists_thetaSys`) of `E_{q_v} ∖ {O}`, pulled back along `ι`.
 
 * **`exists_eq_thetaClassV_of_explicit`**: for every theta system `(L, η)` of `E_{q_v} ∖ {O}`
   satisfying `ThetaSysExplicit` (levels and units given by elements of `K_v(E_q)` with prescribed
-  values at Tate points, `EtaleTheta/ThetaLevelTranslation.lean`), with C1 at the base point and
-  `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` for **its** `Π^tp_Ÿ`, the flagged compatibility `ThetaYddCompatV hv` holds
-  and the pulled-back class of that system is `thetaClassV hv N h`. It is the instance at `v` of
-  `CoordChange.classOfIotaP_eq_thetaClassPull` (`EtaleTheta/ThetaSysUnique.lean`), so it holds by
-  substitution from `eq_thetaSys_of_explicit` (the system is unique, proved from values at Tate
-  points); it is not a separate result.
+  values at Tate points, `EtaleTheta/ThetaLevelTranslation.lean`), with C1 at the base point
+  (`SysC1`) and `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` for **its** `Π^tp_Ÿ` (`SysCompat`), the flagged
+  compatibility `ThetaYddCompatV hv` holds and the pulled-back class of that system
+  (`classOfSys`) is `thetaClassV hv N h`. It is the instance at `v` of
+  `CoordChange.exists_classOfSys_eq_thetaClassPull` (`EtaleTheta/ThetaSysUnique.lean`), so it
+  holds by substitution from `eq_thetaSys_of_explicit` (the system is unique, proved from values
+  at Tate points); it is not a separate result.
 
 This is the independence of `thetaClassV` from the choice of the **system** only. It is not
 [EtTh] Thm. 1.6 (debt `EtThThm16V`, untouched), and `thetaClassV` still depends on the chosen
 `omegaEquiv` and the base point `Vv D v`.
 -/
 
-open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold KummerTheory KummerTheory.Curve
-open TateCurvesTheta CurvesJacobian.Cusp
+open WeierstrassCurve CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
+open AffOrbicurve IsLocalRing KummerTheory KummerTheory.Curve CurvesJacobian.Kummer
+open CurvesJacobian.Cusp TateCurvesTheta TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 
 noncomputable section
 
@@ -40,10 +42,9 @@ open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip NumberField
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)} (hv : v ∈ D.VBad)
   (N : ℕ) [NeZero N]
 
+set_option quotPrecheck false
 local notation "Ωq" => FFClosure (curveE (tateS hv).t.tateCurve)
 local notation "K₀q" => K₀ (Kv D v) (coordT (xN (tateS hv).t.tateCurve))
-local notation "Ov" => canonicalValuationSubring (Kv D v)
-local notation "Tv" => tateDataX Ov mem_canonical_iff (sv_sq hv) twelve_ne_zero_Kv
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (as for `thetaClassV`)
@@ -58,18 +59,16 @@ theorem exists_eq_thetaClassV_of_explicit {L : ℕ → IntermediateField K₀q �
     [∀ j, Algebra.Etale (DX (tateS hv).t).R
       (fieldData (transcendental_tau (tateS hv).t.tateCurve) (L j) (hL j)).R]
     {η : ∀ j, units (fieldData (transcendental_tau (tateS hv).t.tateCurve) (L j) (hL j))}
-    (hE : ThetaSysExplicit twelve_ne_zero_Kv (sv_sq hv) L hL η)
-    (hC1 : LevelsDominated (CoordChange.valX (tateS hv).hC (V := Vv D v))
-      (CoordChange.comap_V₂ (CoordChange.omegaEquiv (tateS hv).hC) Ov
-        (CoordChange.mem_valX (tateS hv).hC) (Vv_comap D v)) Tv hL)
-    (h1 : ∀ γ ∈ piYddTemp hv, CoordChange.iota hgp_Xv_le (tateS hv).hC Ov (Vv_comap D v) γ ∈
-      piYddotX (CoordChange.valX (tateS hv).hC (V := Vv D v))
-        (CoordChange.comap_V₂ (CoordChange.omegaEquiv (tateS hv).hC) Ov
-          (CoordChange.mem_valX (tateS hv).hC) (Vv_comap D v)) Tv hL) :
+    (hE : ThetaSysExplicit (K := Kv D v) (t := (tateS hv).t) twelve_ne_zero_Kv (sv_sq hv) L hL η)
+    (hC1 : CoordChange.SysC1 (K := Kv D v) (t := (tateS hv).t) twelve_ne_zero_Kv (sv_sq hv)
+      mem_canonical_iff (tateS hv).hC (Vv_comap D v) hL)
+    (h1 : CoordChange.SysCompat (K := Kv D v) (t := (tateS hv).t) twelve_ne_zero_Kv (sv_sq hv)
+      mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) hL (piYddTemp hv)) :
     ∃ h : ThetaYddCompatV hv,
-      CoordChange.classOfIotaP hgp_Xv_le (tateS hv).hC Ov (Vv_comap D v) Tv η hC1
-        (piYddTemp hv) h1 N = thetaClassV hv N h :=
-  CoordChange.classOfIotaP_eq_thetaClassPull (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+      CoordChange.classOfSys (K := Kv D v) (t := (tateS hv).t) twelve_ne_zero_Kv (sv_sq hv)
+        mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) η hC1 (piYddTemp hv) h1 N =
+        thetaClassV hv N h :=
+  CoordChange.exists_classOfSys_eq_thetaClassPull (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
     mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) hE hC1 (piYddTemp hv) h1 N
 
 end Iut.Multiradial.MonoTheta

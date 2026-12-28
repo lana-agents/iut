@@ -36,6 +36,12 @@ with prescribed values at Tate points. With it:
   equality for the latter, whose type does not depend on the system, together with the
   compatibility `ThetaYddCompat` of the chosen system). These follow from
   `eq_thetaSys_of_explicit` by substitution (`subst`/`rfl`); they are not separate results.
+* `SysC1`, `SysCompat`, `classOfSys` (abbreviations, by definition `LevelsDominated`, the
+  inclusion `ι(P) ⊆ Π^tp_Ÿ` and `classOfIotaP` for an arbitrary system) and
+  `exists_classOfSys_eq_thetaClassPull` (the previous statement in their terms): wrappers with the
+  argument pattern of `thetaClassPull`, so that the statement can be instantiated at the concrete
+  field `K_v` (`MonoTheta/ThetaClassVUnique.lean`, `exists_eq_thetaClassV_of_explicit`) without
+  re-elaborating the generic objects.
 
 ## What this is and is not
 
@@ -217,6 +223,55 @@ theorem classOfIotaP_eq_thetaClassPull {L : ℕ → IntermediateField (K₀ K τ
   obtain ⟨rfl, h⟩ := eq_thetaSys_of_explicit h2 h12 hs O hO hE
   obtain rfl := eq_of_heq h
   exact ⟨h1, rfl⟩
+
+/-- C1 at the base point of the pull-back (`valX hC`) for an arbitrary system of levels `L`
+(`LevelsDominated` at MR14's Tate data `tateDataX`). A wrapper with the argument pattern of
+`ThetaYddCompat`, so that it can be stated at concrete fields without re-elaborating the generic
+objects (it is `LevelsDominated …` by definition). -/
+abbrev SysC1 {L : ℕ → IntermediateField (K₀ K τq) Ωq}
+    (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)))
+    [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+    [∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R] :
+    Prop :=
+  LevelsDominated (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
+    (tateDataX O hO hs h12) hL
+
+/-- `ι(P) ⊆ Π^tp_Ÿ` for an arbitrary system of levels `L` (for the chosen system this is
+`ThetaYddCompat`, which is stated with `thetaSysL`). A wrapper, as `SysC1`. -/
+abbrev SysCompat {L : ℕ → IntermediateField (K₀ K τq) Ωq}
+    (hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq)))
+    [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+    [∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R]
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) : Prop :=
+  ∀ γ ∈ P, iota hgp hC O hV γ ∈
+    piYddotX (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV)
+      (tateDataX O hO hs h12) hL
+
+/-- MR14's class mod `N` of an arbitrary system `(L, η)`, pulled back to `P ⊆ Π^tp_X̲`
+(`classOfIotaP` at `tateDataX`; a wrapper, as `SysC1`). -/
+abbrev classOfSys {L : ℕ → IntermediateField (K₀ K τq) Ωq}
+    {hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq))}
+    [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+    [∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R]
+    (η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)))
+    (hC1 : SysC1 h12 hs hO hC hV hL) (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : SysCompat h12 hs hO hgp hC hV hL P) (N : ℕ) [NeZero N] : ContH1 P (Mu N (Ω E)) :=
+  classOfIotaP hgp hC O hV (tateDataX O hO hs h12) η hC1 P h1 N
+
+/-- `classOfIotaP_eq_thetaClassPull` in terms of the wrappers `SysC1`, `SysCompat`,
+`classOfSys` (the same statement). -/
+theorem exists_classOfSys_eq_thetaClassPull {L : ℕ → IntermediateField (K₀ K τq) Ωq}
+    {hL : ∀ j, IsOpen ((L j).fixingSubgroup : Set (Ωq ≃ₐ[K₀ K τq] Ωq))}
+    [∀ j, Fact ((hemiData t.tateCurve).L ≤ L j)]
+    [∀ j, Algebra.Etale (DX t).R (fieldData (transcendental_tau t.tateCurve) (L j) (hL j)).R]
+    {η : ∀ j, units (fieldData (transcendental_tau t.tateCurve) (L j) (hL j))}
+    (hE : ThetaSysExplicit h12 hs L hL η) (hC1 : SysC1 h12 hs hO hC hV hL)
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : SysCompat h12 hs hO hgp hC hV hL P) (N : ℕ) [NeZero N] :
+    ∃ h1' : ThetaYddCompat h2 h12 hs hO hgp hC hV P,
+      classOfSys h12 hs hO hgp hC hV η hC1 P h1 N =
+        thetaClassPull h2 h12 hs hO hgp hC hV P h1' N :=
+  classOfIotaP_eq_thetaClassPull h2 h12 hs hO hgp hC hV hE hC1 P h1 N
 
 end Pull
 
