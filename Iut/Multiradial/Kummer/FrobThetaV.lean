@@ -341,15 +341,9 @@ theorem finiteIndex_map_piYddTemp (hc : PivCountable D v) (hs : PivGalSurj D v) 
 
 /-- The same for `Π_Ÿ̲ ⊆ Π_v` and `augV` (transport along `pivEquivTemp`). -/
 theorem finiteIndex_map_piYddV (hc : PivCountable D v) (hs : PivGalSurj D v) :
-    ((piYddV hv).map (augV hv)).FiniteIndex := by
+    ((piYddV hv).map (augV hv)).FiniteIndex :=
   haveI := finiteIndex_map_piYddTemp hv hc hs
-  refine Subgroup.finiteIndex_of_le (H := (piYddTemp hv).map (augTemp D v)) ?_
-  rintro _ ⟨g, hg, rfl⟩
-  refine ⟨(pivEquivTemp D v hv).symm g, ?_, ?_⟩
-  · change (pivEquivTemp D v hv) ((pivEquivTemp D v hv).symm g) ∈ piYddTemp hv
-    rwa [ContinuousMulEquiv.apply_symm_apply]
-  · change augTemp D v ((pivEquivTemp D v hv) ((pivEquivTemp D v hv).symm g)) = augTemp D v g
-    rw [ContinuousMulEquiv.apply_symm_apply]
+  finiteIndex_map_comap_equiv (pivEquivTemp D v hv).toMulEquiv (augTemp D v) (piYddTemp hv)
 
 /-- **The Kummer map `kumV : K_v^× → ∏_N ClsV N` is injective** (**proved**, from the debts
 `PivCountable D v`, `PivGalSurj D v` only): `MonoTheta.kumHom_injective` with `K_v` finite over

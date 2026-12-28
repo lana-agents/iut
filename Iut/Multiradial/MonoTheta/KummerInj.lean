@@ -24,7 +24,8 @@ values in functions `Π_Ÿ → μ_N` modulo coboundaries.
   which is `1` since `L` is finite over `ℚ_p` (`Iut.Util.eq_one_of_forall_pow_eq_of_padic`).
 * `finiteIndex_map_ker_prod` (**proved**, group theory): if `aug` restricted to `Ker χ` is
   surjective and `ε` takes values in a finite group, then `aug(Ker(χ, ε))` has finite index.
-  This is the form in which the input `Π^tp_Y̲ = Ker χ_v ↠ G_{K_v}` is used at `v ∈ V^bad`.
+  This is the form in which the input `Π^tp_Y̲ = Ker χ_v ↠ G_{K_v}` is used at `v ∈ V^bad`;
+  `finiteIndex_map_comap_equiv` transports it along an isomorphism (`Π_v ≅ Π^tp_v`).
 
 Nothing here is specific to IUT; the inputs are exactly the displayed hypotheses.
 -/
@@ -163,5 +164,12 @@ theorem finiteIndex_map_ker_prod {PX G A B : Type*} [Group PX] [Group G] [Group 
   change (χ.prod ε) g = 1
   rw [MonoidHom.prod_apply, Prod.mk_eq_one]
   exact ⟨g.2, hg'⟩
+
+/-- Finite index of the image is invariant under pulling back along an isomorphism `e : P ≃* PX`
+(**proved**, formal). -/
+theorem finiteIndex_map_comap_equiv {P PX G : Type*} [Group P] [Group PX] [Group G] (e : P ≃* PX)
+    (aug : PX →* G) (S : Subgroup PX) [(S.map aug).FiniteIndex] :
+    ((S.comap e.toMonoidHom).map (aug.comp e.toMonoidHom)).FiniteIndex := by
+  rwa [← Subgroup.map_map, Subgroup.map_comap_eq_self_of_surjective e.surjective]
 
 end Iut.Multiradial.MonoTheta
