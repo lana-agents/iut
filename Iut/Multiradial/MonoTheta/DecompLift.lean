@@ -54,6 +54,7 @@ variable {k F₁ Ω : Type*} [Field k] [Field F₁] [Field Ω] [Algebra k F₁] 
 def resSet : Set (ResidueField A) :=
   {r | ∃ (a : Ω) (ha : a ∈ A), a ∈ F₂ ∧ residue A ⟨a, ha⟩ = r}
 
+omit [Algebra k F₁] [Algebra k Ω] [IsScalarTower k F₁ Ω] in
 include hrat in
 /-- **The residue-degree bound** (elementary form): a `k`-linearly independent finite family of
 residues of elements of `F₂` has at most `[F₂ : F₁]` members. -/
@@ -120,6 +121,7 @@ theorem card_le_finrank [FiniteDimensional F₁ F₂] (s : Finset (ResidueField 
   rw [hc₀] at this
   exact one_ne_zero this
 
+omit [Algebra k F₁] [Algebra k Ω] [IsScalarTower k F₁ Ω] in
 include hrat in
 /-- **The residues of `F₂` span a finite-dimensional `k`-subspace of `κ(A)`**: there is a finite
 set `b ⊆ κ(A)` whose `k`-span contains every residue of an element of `F₂` integral at `A`. -/
@@ -162,7 +164,7 @@ theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
       ∃ σ : Ω ≃ₐ[k] Ω, (∀ z ∈ F₂, σ z = z) ∧ (∀ z, σ z ∈ A ↔ z ∈ A) ∧
         ∀ y : kbar k Ω, σ (y : Ω) = ((g y : kbar k Ω) : Ω) := by
   haveI : IsScalarTower k F₂ Ω :=
-    IsScalarTower.of_algebraMap_eq fun c => IsScalarTower.algebraMap_apply k F₁ Ω c
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
   obtain ⟨b, hbfin, hb⟩ := finite_span_residues A hrat F₂ (k := k)
   set e := kbarEquiv A hk hkres
   refine ⟨(hbfin.image e.symm).toFinset, fun g hg => ?_⟩
@@ -188,10 +190,8 @@ theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
       ((σ₀.1 : Ω ≃ₐ[F₂] Ω).restrictScalars k).toAlgHom).isAlgebraic
   set y' : kbar k Ω := ⟨σ₀.1 (y : Ω), mem_algebraicClosure_iff.mpr hσy⟩
   have h1 : e y' = e (g y) := by
-    rw [kbarEquiv_apply, kbarEquiv_apply, kbarResidue_apply, kbarResidue_apply]
     have h2 := Decomposition.decompositionMap_residue F₂ A hk hkres σ₀ ⟨(y : Ω), hyA⟩
     rw [hσ₀] at h2
-    change ρ (residue A ⟨(y : Ω), hyA⟩) = _ at h2
     have h3 : ρ (residue A ⟨(y : Ω), hyA⟩) = e (g y) := by
       change e (g (e.symm (residue A ⟨(y : Ω), hyA⟩))) = _
       congr 2
