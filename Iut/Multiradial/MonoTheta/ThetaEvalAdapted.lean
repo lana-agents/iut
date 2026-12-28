@@ -557,6 +557,18 @@ theorem psi_evalTriv_kummer (ψ : Q →ₐ[K] Ω) (a : Kˣ) (τ : Ω ≃ₐ[K] �
   exact div_root_eq τ.toRingEquiv.toRingHom n hτ hα0 hβ0
     (by rw [← map_pow, hαn, AlgHom.commutes, hβ])
 
+omit [HasKummerRoots n K Q] in
+/-- **The same for the mod-`k.n` reduction of `κ(a) ∈ H¹(Gal(Q/K), Ẑ(1))`** (proved;
+`h1Proj_kummerZHat`, `psi_evalTriv_kummer`), `Q` separably closed. -/
+theorem psi_evalTriv_h1Proj [IsSepClosed Q] (ψ : Q →ₐ[K] Ω) (k : KummerIndex K) (a : Kˣ)
+    (τ : Ω ≃ₐ[K] Ω) (hτ : ∀ y : Ω, y ^ k.n = 1 → τ y = y) {β : Ω}
+    (hβ : β ^ k.n = algebraMap K Ω a) (hβ0 : β ≠ 0) :
+    ψ ((Mu.val (ContH1.evalTriv (resOf ψ τ) (resOf_smul_mu ψ τ k.n hτ)
+      (h1Proj K Q k (kummerZHat K Q a))) : Qˣ) : Q) = τ β / β := by
+  haveI : NeZero (k.n : K) := ⟨k.ne_zero⟩
+  rw [h1Proj_kummerZHat]
+  exact psi_evalTriv_kummer ψ a τ hτ hβ hβ0
+
 end GalComp
 
 /-! ### At the genuine `Π_v` -/
@@ -623,10 +635,11 @@ theorem thetaGaussRecovered_holds (hc : PivCountable D v) (hsurj : PivGalSurj D 
 
 section GaussKummer
 
-attribute [local instance] Iut.Multiradial.PrimeStrip.padicAlg Iut.Multiradial.LogLink.finiteDimensional_Kv
-  Iut.Multiradial.LogLink.algKv
+attribute [local instance] Iut.Multiradial.PrimeStrip.padicAlg
+  Iut.Multiradial.LogLink.finiteDimensional_Kv Iut.Multiradial.LogLink.algKv
 
-include hi in
+set_option maxHeartbeats 1000000 in
+-- the Galois groups and Kummer classes at `K_v` are slow to unify
 /-- **Gap (6) of WP-PSI3: the scalar of `thetaGaussRecovered_holds` is the Kummer class of the
 Gaussian factor in `H¹(Gal(\bar{ℚ}_p/K_v), μ_{m+1})`** (proved). For every `K_v`-embedding
 `ψ : \bar{ℚ}_p → k̄` (`k̄ ⊆ Ω_v` the constants), every `σ ∈ G_{K_v} = Gal(k̄/K_v)` fixing
@@ -648,16 +661,13 @@ theorem gaussKummer_eval (j : Fin (Iut.Wall.nC D)) (m : ℕ)
         (kum v (svSign hv) ^ (j.1 + 1) * gaussEt v j ^ D.ℓ)⁻¹)) :
         (PadicAlgCl (pv D v))ˣ) : PadicAlgCl (pv D v)) : kbar (Kv D v) (OmV D v)) : OmV D v) =
       ((σ β : kbar (Kv D v) (OmV D v)) : OmV D v) / β := by
-  have hy : (kum v (svSign hv) ^ (j.1 + 1) * gaussEt v j ^ D.ℓ)⁻¹ =
-      kum v (svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ := by
-    rw [map_inv, map_mul, map_pow, map_pow]
-    rfl
   have hβ' : β ^ (m + 1) = algebraMap (Kv D v) (kbar (Kv D v) (OmV D v))
       (((svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ : (Kv D v)ˣ) : Kv D v) :=
     Subtype.ext (by rw [IntermediateField.coe_pow]; exact hβ)
   have hβ0' : β ≠ 0 := fun h0 => hβ0 (by rw [h0]; rfl)
-  rw [hy, kum, h1Proj_kummerZHat, ← IntermediateField.coe_div]
-  exact congrArg Subtype.val (psi_evalTriv_kummer ψ _ σ hσ hβ' hβ0')
+  rw [← kum_sv_zpow_neg_sq hv j, sv_zpow_neg_sq hv j, ← IntermediateField.coe_div]
+  exact congrArg Subtype.val
+    (psi_evalTriv_h1Proj ψ ⟨m + 1, Nat.cast_add_one_ne_zero m⟩ _ σ hσ hβ' hβ0')
 
 end GaussKummer
 
