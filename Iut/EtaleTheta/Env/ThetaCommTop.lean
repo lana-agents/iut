@@ -123,7 +123,8 @@ theorem isClosed_map_commutator_of_vertexLine [T2Space Q] {G : Type*} [Group G] 
       rw [hφ]
       exact map_zpow (commRightMonoidHom hQ p) (θ δ) m
     rw [h1]
-    exact inv_mem (zpow_mem (φ.mem_range_self ⟨p, hp⟩) m)
+    have hr : φ ⟨p, hp⟩ ∈ φ.range := ⟨⟨p, hp⟩, rfl⟩
+    exact inv_mem (zpow_mem hr m)
   have heq : (commutator G).map θ = φ.range := by
     refine le_antisymm ((map_commutator_le_closure_of_isClassTwo θ hQ Y δ hgen).trans
       ((Subgroup.closure_le _).2 ?_)) ?_
