@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.EtaleTheta.ThetaClassFrob
 import Iut.Util.SkipPremiseIndex
 
@@ -59,6 +60,41 @@ def kbarHom (φ : Ω₁ →ₐ[K] Ω₂) : kbar K Ω₁ →ₐ[K] kbar K Ω₂ :
     mem_algebraicClosure_iff.2 ((mem_algebraicClosure_iff.1 x.2).algHom φ)
 
 @[simp] lemma coe_kbarHom (φ : Ω₁ →ₐ[K] Ω₂) (x : kbar K Ω₁) : (kbarHom φ x : Ω₂) = φ x := rfl
+
+/-- `kbarHom` maps `N`-th roots of `a` to `N`-th roots of `a`. -/
+lemma kbarHom_pow (φ : Ω₁ →ₐ[K] Ω₂) {N : ℕ} {a : Kˣ} {α : (kbar K Ω₁)ˣ}
+    (h : α ^ N = Units.map (algebraMap K (kbar K Ω₁) : K →* kbar K Ω₁) a) :
+    Units.map (kbarHom φ : kbar K Ω₁ →* kbar K Ω₂) α ^ N =
+      Units.map (algebraMap K (kbar K Ω₂) : K →* kbar K Ω₂) a := by
+  rw [← map_pow, h]
+  ext
+  simp
+
+set_option synthInstance.maxHeartbeats 400000 in
+-- the actions of `G_K` on `K̄^×` are found slowly
+/-- **Kummer cocycles along a `K`-isomorphism `φ : Ω₁ ≃ Ω₂`**: if `g ∈ G_K(Ω₂)` acts on `K̄` as
+`φ σ φ⁻¹`, then `φ⁻¹` maps the Kummer cocycle of the root `α` at `g` to that of `φ⁻¹(α)` at
+`σ`. -/
+lemma muEquiv_kummerFun (φ : Ω₁ ≃ₐ[K] Ω₂) (N : ℕ) [NeZero N] (a : Kˣ) (α : (kbar K Ω₂)ˣ)
+    (hα : α ^ N = Units.map (algebraMap K (kbar K Ω₂) : K →* kbar K Ω₂) a)
+    (g : Gk K Ω₂) (σ : Gk K Ω₁)
+    (hg : ∀ x : kbar K Ω₂, (g x : Ω₂) = φ (σ (kbarHom φ.symm.toAlgHom x) : Ω₁)) :
+    muEquiv φ.toRingEquiv N (KummerTheory.muMap N (kbar K Ω₂) Ω₂
+        (kummerFun α (smul_pow_of_pow_eq hα) g)) =
+      KummerTheory.muMap N (kbar K Ω₁) Ω₁
+        (kummerFun (Units.map (kbarHom φ.symm.toAlgHom : kbar K Ω₂ →* kbar K Ω₁) α)
+          (smul_pow_of_pow_eq (kbarHom_pow _ hα)) σ) := by
+  apply Mu.ext
+  apply Units.ext
+  change φ.symm (((g • α / α : (kbar K Ω₂)ˣ) : kbar K Ω₂) : Ω₂) =
+    (((σ • Units.map (kbarHom φ.symm.toAlgHom : kbar K Ω₂ →* kbar K Ω₁) α /
+      Units.map (kbarHom φ.symm.toAlgHom : kbar K Ω₂ →* kbar K Ω₁) α : (kbar K Ω₁)ˣ) :
+        kbar K Ω₁) : Ω₁)
+  simp only [Units.val_div_eq_div_val, AlgEquiv.smul_units_def, Units.coe_map,
+    MonoidHom.coe_coe, IntermediateField.coe_div, map_div₀]
+  congr 1
+  · change φ.symm ((g (α : kbar K Ω₂) : kbar K Ω₂) : Ω₂) = _
+    rw [hg, AlgEquiv.symm_apply_apply]
 
 end Kbar
 
@@ -145,29 +181,25 @@ def kumLev (j : ℕ) :
       (fun γ ζ => muMap_iota_smul hgp hC O hV N γ ζ)).comp
     ((resLevel hC1 j N).comp (kummerMapTempered _ O _ _ N))
 
-/-- **The augmentation `P → G_K`** (`Π^tp_X̲ → Π_X̲ → G_K`, restricted to `P`). -/
+/-- **The augmentation `P → G_K`** (`augT`: `Π^tp_X̲ → Π_X̲ → G_K`, restricted to `P`). -/
 def augP : P →* Gk K (Ω E) :=
-  ((piToGk (galoisData E ℓ M false)).comp (tempToPi (galoisData E ℓ M false) O V hV)).comp
-    P.subtype
+  (Env.augT (galoisData E ℓ M false) O V hV).comp P.subtype
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 lemma continuous_augP : Continuous (augP O hV P) :=
-  ((continuous_piToGk _).comp (continuous_tempToPi _ O V hV)).comp continuous_subtype_val
-
-lemma muMap_augP_smul (γ : P) (ζ : Mu N (kbar K (Ω E))) :
-    muMap N (kbar K (Ω E)) (Ω E) (augP O hV P γ • ζ) = γ • muMap N (kbar K (Ω E)) (Ω E) ζ :=
-  muMap_piToGk_smul (galoisData E ℓ M false) N
-    (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV)) ζ
+  (Env.continuous_augT _ O V hV).comp continuous_subtype_val
 
 /-- **The Galois Kummer class of `a ∈ K^×`, pulled back to `P` along the augmentation**:
 `(aug|_P)^* κ_K(a)` with `μ_N(K̄) ⊆ μ_N(Ω(E))`. -/
 def kumAug : Kˣ →* ContH1 P (Mu N (Ω E)) :=
-  (ContH1.map (augP O hV P) (continuous_augP O hV P) (muMap N (kbar K (Ω E)) (Ω E))
-    continuous_of_discreteTopology (muMap_augP_smul O hV P N)).comp
+  (ContH1.map (augP O hV P) (continuous_augP O hV P) (KummerTheory.muMap N (kbar K (Ω E)) (Ω E))
+    continuous_of_discreteTopology (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
+      (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
+        ζ)).comp
     (kummer N K (kbar K (Ω E)))
 
 set_option maxHeartbeats 1000000 in
 -- `ι` at the Tate-curve objects is slow to unify
-omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- **The Kummer class of a constant, through the level and `ι`, is the Galois Kummer class
 pulled back along the augmentation** (**proved**): for `a ∈ K^×`,
 `kumLev j (constUnit a) = (aug|_P)^* κ_K(a)`. From `kummerMap_const` and
@@ -176,26 +208,97 @@ theorem kumLev_constUnit (j : ℕ) (a : Kˣ) :
     kumLev hgp hC O hV T hC1 P h1 N j
         (constUnit (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)) a) =
       kumAug O hV P N a := by
-  set α := kummerRoot N K (kbar K Ωq) a
   have hα := kummerRoot_pow N K (kbar K Ωq) a
-  set α' : (kbar K (Ω E))ˣ := Units.map (kbarHom (omegaEquiv hC).symm.toAlgHom :
-    kbar K Ωq →* kbar K (Ω E)) α
-  have hα' : α' ^ N = Units.map (algebraMap K (kbar K (Ω E)) : K →* kbar K (Ω E)) a := by
-    rw [← map_pow, hα]
-    ext
-    simp [α']
   rw [kumLev, kumAug, MonoidHom.comp_apply, MonoidHom.comp_apply, MonoidHom.comp_apply,
-    kummerMapTempered, MonoidHom.comp_apply, kummerMap_const, kummer_eq a α hα,
-    MonoidHom.comp_apply, kummer_eq a α' hα']
+    kummerMapTempered, MonoidHom.comp_apply, kummerMap_const, kummer_eq a _ hα,
+    MonoidHom.comp_apply, kummer_eq a _ (kbarHom_pow (omegaEquiv hC).symm.toAlgHom hα)]
   simp only [toTempMu, resLevel, ContH1.map_mk]
-  refine congrArg ContH1.mk (Subtype.ext (funext fun γ => ?_))
-  apply Mu.ext
-  apply Units.ext
-  simp only [ContH1.cocyclesMap_apply, kummerCocycle_apply, val_muMap, MonoidHom.id_apply,
-    MulEquiv.coe_toMonoidHom]
-  sorry
+  exact congrArg ContH1.mk (Subtype.ext (funext fun γ =>
+    muEquiv_kummerFun (omegaEquiv hC) N a _ hα _ _
+      (piToGk_toLevel_iotaP hgp hC O hV T hC1 P h1 j γ)))
 
 end Const
+
+/-! ### The Frobenius-like container of the chosen system, its constants and `θ` -/
+
+section Frob
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
+  {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+  {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} (hC : C • E = t.tateCurve)
+  {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+
+/-- **The Frobenius-like container of the chosen theta system**: for every `N ≥ 1` the units of
+the coordinate ring of the level `L (N - 1)` (a finite étale cover `Ÿ'_{2N}` of `E_q ∖ {O}`, MR14);
+the product over `N`. Its elements are families of actual functions (Frobenius-like data). -/
+abbrev FrobCont : Type u :=
+  ∀ N : ℕ+, units (fieldData (transcendental_tau t.tateCurve)
+    (thetaSysL h2 h12 hs O hO ((N : ℕ) - 1)) (thetaSysL_open h2 h12 hs O hO ((N : ℕ) - 1)))
+
+/-- **The constants `K^× → FrobCont`**: `a ↦ (N ↦ a)` (`constUnit` at every level). -/
+def constF : Kˣ →* FrobCont h2 h12 hs hO :=
+  MonoidHom.pi fun N : ℕ+ => {
+    toFun := constUnit (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO ((N : ℕ) - 1)) (thetaSysL_open h2 h12 hs O hO ((N : ℕ) - 1)))
+    map_one' := Subtype.ext (by ext; simp [constUnit])
+    map_mul' := fun a b => Subtype.ext (by ext; simp [constUnit]) }
+
+lemma constF_apply (a : Kˣ) (N : ℕ+) :
+    constF h2 h12 hs hO a N = constUnit (fieldData (transcendental_tau t.tateCurve)
+      (thetaSysL h2 h12 hs O hO ((N : ℕ) - 1)) (thetaSysL_open h2 h12 hs O hO ((N : ℕ) - 1))) a :=
+  rfl
+
+/-- `constF` is injective (`K → F` is injective). -/
+lemma constF_injective : Function.Injective (constF h2 h12 hs hO) := by
+  intro a b h
+  have e := congrArg (fun f : FrobCont h2 h12 hs hO => ((f 1).1 : _).1) h
+  exact Units.ext ((algebraMap K _).injective e)
+
+/-- **The Frobenius-like theta function `Θ_F`**: the family `N ↦ η_{N-1}` (`thetaFrob`). -/
+def thetaF : FrobCont h2 h12 hs hO := fun N => thetaFrob h2 h12 hs hO (N : ℕ)
+
+/-- **The Kummer map of the Frobenius-like container, all levels**: `(f_N)_N ↦ (kumFrob N f_N)_N`
+with values in `∏_N H¹(P, μ_N)`. -/
+def kumFrobAll (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) :
+    FrobCont h2 h12 hs hO →* ∀ N : ℕ+, ContH1 P (Mu (N : ℕ) (Ω E)) :=
+  MonoidHom.pi fun N : ℕ+ => (kumFrob h2 h12 hs hO hgp hC hV P h1 (N : ℕ)).comp
+    (Pi.evalMonoidHom _ N)
+
+/-- **`kumFrobAll Θ_F = (thetaClassPull N)_N`**. **By definition** (`kumFrob_thetaFrob`, `rfl`);
+not a proof of IUT II, Prop. 3.3. -/
+theorem kumFrobAll_thetaF (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) :
+    kumFrobAll h2 h12 hs hO hgp hC hV P h1 (thetaF h2 h12 hs hO) =
+      fun N : ℕ+ => thetaClassPull h2 h12 hs hO hgp hC hV P h1 (N : ℕ) :=
+  rfl
+
+set_option maxHeartbeats 1000000 in
+-- `ι` at the Tate-curve objects is slow to unify
+/-- **`kumFrob` on the constants is the Galois Kummer map read through the augmentation**
+(**proved**, `kumLev_constUnit` at the chosen system): `kumFrob N (a) = (aug|_P)^* κ_K(a)`. -/
+theorem kumFrob_constUnit (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (N : ℕ) [NeZero N] (a : Kˣ) :
+    kumFrob h2 h12 hs hO hgp hC hV P h1 N
+        (constUnit (fieldData (transcendental_tau t.tateCurve)
+          (thetaSysL h2 h12 hs O hO (N - 1)) (thetaSysL_open h2 h12 hs O hO (N - 1))) a) =
+      kumAug O hV P N a :=
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  kumLev_constUnit hgp hC O hV (tateDataX O hO hs h12) (thetaSysC1 h2 h12 hs O hO _ _) P h1 N
+    (N - 1) a
+
+/-- **`kumFrobAll ∘ constF = (kumAug N)_N`** (**proved**, `kumFrob_constUnit`). -/
+theorem kumFrobAll_constF (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : Kˣ) :
+    kumFrobAll h2 h12 hs hO hgp hC hV P h1 (constF h2 h12 hs hO a) =
+      fun N : ℕ+ => kumAug O hV P (N : ℕ) a :=
+  funext fun N => kumFrob_constUnit h2 h12 hs hO hgp hC hV P h1 (N : ℕ) a
+
+end Frob
 
 end Iut.EtaleTheta.CoordChange
 
