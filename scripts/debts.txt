@@ -118,7 +118,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # resolution of indeterminacy by blow-ups of closed points, Liu AGAC §9.2; the countability itself is not in the literature
 # in this form). Count: definitions, statement and docstrings in PivLevelCofinal.lean, Input.lean, Main.lean, Thm311.lean.
 # PivGalSurj 76 -> 77 (re-wrapped docstring in Thm311.lean).
-PivLevelCofinal	21	WP-CTBL	cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form
+PivLevelCofinal	22	WP-CTBL	cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an

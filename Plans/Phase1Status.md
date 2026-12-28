@@ -216,9 +216,9 @@ in the library. The bundle itself has the line
 
 | Conjunct | debts.txt line (name, owner, source as recorded) | Used by | Source | Status; possibly false / vacuous? |
 |---|---|---|---|---|
-| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
+| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivLevelCofinal, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
-| … `PivCountable D v`, `v ∈ V^bad` | `PivCountable MR18 countability in [SemiAnbd] Prop 3.2` | via `Phase1StripHyp` | André, Duke 2003, §4; [SemiAnbd] Prop 3.2 | published; exact form **(verify)** (plan §3.1 row 7); not flagged as possibly false |
+| … `PivLevelCofinal D v`, `v ∈ V^bad` | `PivLevelCofinal cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form` | via `Phase1StripHyp` | none | **no published source in this form**; expected true, not shown false (WP-CTBL, PR #118). `PivCountable` is proved from it (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); countability itself is [SemiAnbd] Def 3.1 (i), Rem 3.1.1, Ex 3.10 |
 | … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. Expected true; not shown possibly false |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
@@ -304,7 +304,7 @@ Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classi
 (`Plans/Phase1Closure.md` §1).
 
 **Hypothesis.** `Phase1Hyp D` is the conjunction of
-(1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; `PivCountable D v` and
+(1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; `PivLevelCofinal D v` and
 `PivGalSurj D v` at every `v ∈ V^bad`),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
@@ -396,7 +396,7 @@ Result on `main` at 36e04c1 (regenerated after #110, #111, #112, #114; the reach
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
   - **assumed, through `Phase1Hyp`:** `Phase1Hyp`, `Phase1StripHyp`, `DeltaCharacteristic`,
-    `PivCountable`, `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
+    `PivLevelCofinal`, `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCM`;
   - **an antecedent inside the statement:** `ThetaYddCompatV` in (iii).4, which unfolds to
