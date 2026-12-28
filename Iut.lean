@@ -576,6 +576,7 @@ import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
+import Iut.Multiradial.MonoTheta.GaussThetaV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
 import Iut.Multiradial.MonoTheta.Genuine

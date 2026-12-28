@@ -88,6 +88,14 @@ coric" **by construction**, not by a proof).
   WP-B0b, is not used); and the classes live on `G_v` (the decomposition groups of the evaluation
   points), not on `Π_v`: inflation along `Π_v ↠ G_v` would need the surjectivity of
   `Π_v → G_v` at `V^bad` (debt H3, `PrimeStrip.PiToGQuotient`, not proved at `V^bad`).
+* **WP-PSI2** (`Multiradial/PsiLGPTheta.lean`, `MonoTheta/GaussThetaV.lean`): gap (4) is
+  closed (`PsiLGPTheta.svSign_sq`: `s_v = ±q_v^ℓ`, from the uniqueness of the Tate parameter),
+  and `MonoTheta.thetaEvalKummer_gaussEt` proves that the theta class of `X̲_v`, on the open
+  subgroup of the decomposition group of a base point over the evaluation point labelled `j + 1`
+  that fixes the levels, is the pull-back (along any `K_v`-embedding `\bar{ℚ}_p → Ω_v`) of the
+  mod-`n` reduction of `(κ(±1)^{j+1} · gaussEt_j^ℓ)^{−1} · κ(Θ̈(i))`; at the label `0` it is the
+  pull-back of `κ(Θ̈(i))`. Gaps (1), (2), (3), (5) remain, as listed in the module docstring of
+  `GaussThetaV.lean`; `gaussEt` is still **defined** from `D.qroot`.
 * The splitting is the one of `Ψ⊥` (`μ_{2l} · γ^ℕ`), not of `∞Ψ⊥` (`ℚ_{≥0}`-exponents and all
   roots of unity), and only the units of `psiLGP` are computed (no `Ψ_LGP ⊇ Ψ⊥_LGP`, no
   `Ψ^×_LGP`).
