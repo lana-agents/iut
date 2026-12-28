@@ -96,9 +96,9 @@ theorem card_le_finrank [FiniteDimensional F₁ F₂] (s : Finset (ResidueField 
     rw [this, map_one]
   -- the relation `∑ d r • a r = 0` in `A`
   have hrel : ∑ r, (⟨algebraMap F₁ Ω (d r), hdA r⟩ : A) * ⟨a r, ha r⟩ = 0 := by
-    apply A.subtype.injective
-    rw [map_sum, map_zero]
-    simp only [map_mul]
+    apply Subtype.ext
+    refine (map_sum A.subtype
+      (fun r => (⟨algebraMap F₁ Ω (d r), hdA r⟩ : A) * ⟨a r, ha r⟩) Finset.univ).trans ?_
     change ∑ r, algebraMap F₁ Ω (d r) * a r = 0
     have h1 := congrArg (fun z : F₂ => (z : Ω)) hg
     simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, f,
@@ -161,6 +161,8 @@ theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
     ∃ T : Finset (kbar k Ω), ∀ g : Gk k Ω, (∀ y ∈ T, g y = y) →
       ∃ σ : Ω ≃ₐ[k] Ω, (∀ z ∈ F₂, σ z = z) ∧ (∀ z, σ z ∈ A ↔ z ∈ A) ∧
         ∀ y : kbar k Ω, σ (y : Ω) = ((g y : kbar k Ω) : Ω) := by
+  haveI : IsScalarTower k F₂ Ω :=
+    IsScalarTower.of_algebraMap_eq fun c => IsScalarTower.algebraMap_apply k F₁ Ω c
   obtain ⟨b, hbfin, hb⟩ := finite_span_residues A hrat F₂ (k := k)
   set e := kbarEquiv A hk hkres
   refine ⟨(hbfin.image e.symm).toFinset, fun g hg => ?_⟩
