@@ -28,8 +28,8 @@ WP-F2 removes both:
   under a cusp place to `Vv D v` along an isomorphism of tempered fibre functors
   (`MonoTheta.exists_geom_thetaClassPull`, `MonoTheta/ThetaClassBasePoint.lean`). Such an
   isomorphism exists by `MonoTheta.nonempty_fibreIso_V`, which uses the two existing named debts
-  `PivCountable` ([SemiAnbd] Def 3.1 (i), Rem 3.1.1; proved here from `PivLevelCofinal`) and `PivGalSurj` (tempered Galois theory, André); both
-  are passed through unchanged. No new debt.
+  `PivCountable` ([SemiAnbd] Def 3.1 (i), Rem 3.1.1; proved here from `PivLevelCofinal`) and
+  `PivGalSurj` (tempered Galois theory, André); both are passed through unchanged. No new debt.
 
 ## Results
 
