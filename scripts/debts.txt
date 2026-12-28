@@ -174,11 +174,13 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
 PivGalSurj	88	MR13	GalFibreSurj for the presentation of X_v
-# WP-PSI4 (2026-12-28, PR #121, MonoTheta/DecompLift.lean, MonoTheta/ThetaEvalAdapted.lean): WP-PSI3 made non-vacuous.
+# WP-PSI4 (2026-12-28, PR #121, MonoTheta/DecompLift.lean, MonoTheta/ThetaEvalAdapted.lean): WP-PSI3 gaps (1), (2) closed.
 # Adapted changes of base point exist from the NEW named debt PivTempDense below (exists_adapted); every sigma in an open
 # subgroup Fix(T) of G_{K_v} is the image of moved evaluation elements at the labels j+1 and 0 (exists_decomp_tau, PROVED:
 # residue-degree bound + ckt's exists_decompositionMap_eq_of_fixes; exists_movedEvalAt_pair); thetaGaussRecovered_holds:
 # the Kummer character of (svSign^{j+1}.gaussUnit_j^l)^{-1} on Fix(T) is computed from the theta class of Pi_v.
+# Gap (3) of WP-PSI3 is NOT closed: the theorem is non-vacuous only when i (i^2=-1), u, u0 with u^(2(m+1)) = s_v^(j+1).i,
+# u0^(2(m+1)) = i exist in K_v (needs zeta_8 in K_v); nothing in D supplies them.
 # Recounted with shell_lint.sh --debts on the tree merged with main d4078a1 (#115 WP-FROB): PivCountable 127 -> 130,
 # PivGalSurj 85 -> 88 (pass-through of the change of base point nonempty_fibreIso_V in thetaGaussRecovered_holds and its
 # docstrings), ThetaYddCompat 55 -> 57 (generic statements quantify over P with the flagged compatibility, as WP-PSI3),
