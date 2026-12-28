@@ -208,6 +208,7 @@ import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
 import Iut.EtaleTheta.Env.ThetaCover
+import Iut.EtaleTheta.Env.ThetaCoverGen
 import Iut.EtaleTheta.Env.ThetaLTors
 import Iut.EtaleTheta.Env.ThetaMonoid
 import Iut.EtaleTheta.Env.ThetaSystem
@@ -579,7 +580,9 @@ import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
+import Iut.Multiradial.MonoTheta.GaussThetaV
 import Iut.Multiradial.MonoTheta.Genuine
+import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
@@ -662,6 +665,7 @@ import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.PrimeStrip.VdashRes
 import Iut.Multiradial.PrimeStrip.XvTorsion
 import Iut.Multiradial.PsiLGP
+import Iut.Multiradial.PsiLGPTheta
 import Iut.Multiradial.Raw
 import Iut.Multiradial.RawSplit
 import Iut.Multiradial.Spec
@@ -704,6 +708,7 @@ import Iut.Multiradial.Theater.ThetaPmBridge
 import Iut.Multiradial.ThetaData
 import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
+import Iut.Multiradial.ThetaPilotCompare
 import Iut.Multiradial.Thm311
 import Iut.NonVacuity.ThetaData
 import Iut.NumberTheory.SixExponentials.Basic
