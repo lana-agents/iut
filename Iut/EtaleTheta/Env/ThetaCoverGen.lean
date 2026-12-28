@@ -188,7 +188,8 @@ def CoverCommGen (PY : Subgroup (TempPi D₁ O V hV)) : Prop :=
 `[Δ^tp_X̲, Δ^tp_X̲]` of the geometric tempered group, i.e.
 `[Δ_X̲^Θ, Δ_X̲^Θ] ⊆ [(Δ^tp_X̲)^Θ, (Δ^tp_X̲)^Θ]` for the images of the profinite `Δ_X̲` and of
 the tempered `Δ^tp_X̲` in `Δ_X^Θ`. Weaker than `CoverCommGen PY` for every `PY`
-(`coverCommTemp_of_coverCommGen`); with a geometric element of graph character `1` it implies `CoverCommGen (Ker χ)` (`coverCommGen_of_coverCommTemp`). -/
+(`coverCommTemp_of_coverCommGen`); with a geometric element of graph character `1` it implies
+`CoverCommGen (Ker χ)` (`coverCommGen_of_coverCommTemp`). -/
 def CoverCommTemp : Prop :=
   coverThetaSub hH hHL ≤ (commutator (augT D₁ O V hV).ker).map (tempToDeltaTheta hH hHL O V hV)
 
