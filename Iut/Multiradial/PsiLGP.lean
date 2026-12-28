@@ -81,8 +81,9 @@ coric" **by construction**, not by a proof).
   (3) **the `l`-th root**: the evaluated value is `(q_v^{j²})^{−ℓ}·Θ̈(√−1)`; IUT's `Π_v` is the
   `l`-cover `X̿_v`, which yields `q_v^{j²}` itself; the repo's `Π_v` is `X̲_v` (WP-B0b), so only
   `γ^{−ℓ}` (after dividing by the label-`0` value, IUT II Cor. 3.5 (ii)) is accessible;
-  (4) (closed by WP-PSI2) the identification of WP-B2c's `s_v` (a chosen `2l`-th root of the Tate parameter, to the
-  power `ℓ`) with `q_v^ℓ` from `D.qroot` (they agree up to sign) is not formalised;
+  (4) (closed by WP-PSI2) the identification of WP-B2c's `s_v` (a chosen `2l`-th root of the
+  Tate parameter, to the power `ℓ`) with `q_v^ℓ` from `D.qroot` (they agree up to sign) is not
+  formalised;
   (5) **coefficients**: `Ẑ(1)` is `lim_n μ_n(\bar{ℚ}_p)`, not the group-theoretic cyclotome of
   `Π_v` (the cyclotomic rigidity of the mono-theta environment, [EtTh] Cor. 2.19 (i), a debt of
   WP-B0b, is not used); and the classes live on `G_v` (the decomposition groups of the evaluation
