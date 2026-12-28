@@ -1,9 +1,3 @@
-/-
-Copyright (c) 2026 LANA Project. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: LANA Project
--/
-
 import Iut.Abc.Classical
 import Iut.Abc.Counting.Basic
 import Iut.Abc.Counting.E1
@@ -207,6 +201,7 @@ import Iut.EtaleTheta.Env.ThetaAutLiftPull
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
+import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.ThetaCover
 import Iut.EtaleTheta.Env.ThetaCoverGen
 import Iut.EtaleTheta.Env.ThetaLTors
