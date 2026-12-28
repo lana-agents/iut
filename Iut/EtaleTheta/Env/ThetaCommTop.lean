@@ -169,6 +169,29 @@ theorem isClosed_thetaKernel_of (hNS : NikolovSegalCommClosed.{u}) {G : Type u} 
     exact hNS G hfg ⊤ inferInstance (by rw [Subgroup.coe_top]; exact isClosed_univ)
   exact hNS G hfg (commutator G) inferInstance h1
 
+section Profinite
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
+  (D : GaloisData k t) [IsGalois (K₀ k t) Ω]
+
+/-- **`[[Δ_U, Δ_U], Δ_U]` is closed in `Δ_U`** (proved from `NikolovSegalCommClosed` and the
+topological finite generation `hfg` of `Δ_U`). `Δ_U = Ker(Π_U ↠ G_k)` is a closed subgroup of
+the profinite `Π_U = H ⧸ ⟨⟨S⟩⟩` (`H` closed, `⟨⟨S⟩⟩` closed), hence profinite. -/
+theorem isClosed_thetaKernel_deltaPi (hNS : NikolovSegalCommClosed.{u})
+    (hfg : ∃ s : Finset (deltaPi D),
+      Dense (Subgroup.closure (s : Set (deltaPi D)) : Set (deltaPi D))) :
+    IsClosed (thetaKernel (deltaPi D) : Set (deltaPi D)) := by
+  haveI : CompactSpace D.H := GaloisPi1.compactSpace_of_isClosed _ D.isClosed_H
+  haveI : IsClosed (GaloisPi1.kernel D.H D.S : Set D.H) := GaloisPi1.isClosed_kernel _ _
+  haveI : TotallyDisconnectedSpace (Pi D) :=
+    QuotientGroup.totallyDisconnectedSpace_of_isClosed _ (GaloisPi1.isClosed_kernel _ _)
+  have hcl : IsClosed (deltaPi D : Set (Pi D)) :=
+    (isClosed_singleton (x := (1 : Gk k Ω))).preimage (continuous_piToGk D)
+  haveI : CompactSpace (deltaPi D) := isCompact_iff_compactSpace.1 hcl.isCompact
+  exact isClosed_thetaKernel_of hNS hfg
+
+end Profinite
+
 /-! ### `CoverCommTemp` from the three topological inputs -/
 
 section Cover

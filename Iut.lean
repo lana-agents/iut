@@ -590,6 +590,7 @@ import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.Multiradial.MonoTheta.ThetaCommTempV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaClassVUnique
 import Iut.Multiradial.MonoTheta.ThetaMonoid
