@@ -42,6 +42,42 @@ open CurvesJacobian.Cusp TateCurvesTheta TemperedFundamentalGroups TemperedFunda
 
 noncomputable section
 
+/-! ### Representatives of products and of the unit -/
+
+namespace Iut.EtaleTheta.Env
+
+variable {P M : Type*} [Group P] [TopologicalSpace P] [CommGroup M] [TopologicalSpace M]
+  [IsTopologicalGroup M] [MulDistribMulAction P M] (φ : P →* MulAut M)
+  (hφ : ∀ g m, φ g m = g • m)
+
+include hφ in
+/-- Cocycles with the same class are cohomologous (`Cohomologous` for any description `φ` of the
+action). -/
+lemma cohomologous_of_mk_eq {c d : ContH1.cocycles P M} (h : ContH1.mk c = ContH1.mk d) :
+    Cohomologous φ c d := by
+  obtain ⟨m, hm⟩ := (ContH1.mk_eq_mk_iff c d).1 h
+  refine ⟨m, fun g => ?_⟩
+  have e := hm g
+  rw [hφ]
+  rw [div_eq_div_iff_mul_eq_mul] at e
+  rw [eq_mul_inv_iff_mul_eq, mul_comm m, mul_comm _ (g • m), ← e, mul_comm]
+
+include hφ in
+/-- The representative of `x · y` is cohomologous to the product of the representatives. -/
+lemma cohomologous_repCocycle_mul (x y : ContH1 P M) :
+    Cohomologous φ (repCocycle (x * y)) (fun g => repCocycle x g * repCocycle y g) :=
+  cohomologous_of_mk_eq φ hφ (c := Quotient.out (x * y)) (d := Quotient.out x * Quotient.out y)
+    (by rw [map_mul, mk_repCocycle, mk_repCocycle, mk_repCocycle])
+
+include hφ in
+/-- The representative of `1` is cohomologous to `1`. -/
+lemma cohomologous_repCocycle_one :
+    Cohomologous φ (repCocycle (1 : ContH1 P M)) (fun _ => 1) :=
+  cohomologous_of_mk_eq φ hφ (c := Quotient.out (1 : ContH1 P M)) (d := 1)
+    (by rw [map_one, mk_repCocycle])
+
+end Iut.EtaleTheta.Env
+
 namespace Iut.EtaleTheta.CoordChange
 
 attribute [local instance low] Classical.propDecidable
@@ -216,6 +252,22 @@ theorem kumLev_constUnit (j : ℕ) (a : Kˣ) :
   exact congrArg ContH1.mk (Subtype.ext (funext fun γ =>
     muEquiv_kummerFun (omegaEquiv hC) N a _ hα _ _
       (piToGk_toLevel_iotaP hgp hC O hV T hC1 P h1 j γ)))
+
+/-- **A representative of `kumAug a`** (**proved**): for any `N`-th root `α ∈ K̄` of `a`, the
+representative cocycle of `(aug|_P)^* κ_K(a)` is cohomologous to `γ ↦ aug(γ)(α)/α`. -/
+theorem cohomologous_repCocycle_kumAug (φ : P →* MulAut (Mu N (Ω E)))
+    (hφ : ∀ g m, φ g m = g • m) (a : Kˣ) (α : (kbar K (Ω E))ˣ)
+    (hα : α ^ N = Units.map (algebraMap K (kbar K (Ω E)) : K →* kbar K (Ω E)) a) :
+    Cohomologous φ (Env.repCocycle (kumAug O hV P N a))
+      (fun γ => KummerTheory.muMap N (kbar K (Ω E)) (Ω E)
+        (kummerFun α (smul_pow_of_pow_eq hα) (augP O hV P γ))) :=
+  Env.cohomologous_of_mk_eq φ hφ (c := Quotient.out (kumAug O hV P N a))
+    (d := ContH1.cocyclesMap (augP O hV P) (continuous_augP O hV P)
+      (KummerTheory.muMap N (kbar K (Ω E)) (Ω E)) continuous_of_discreteTopology
+      (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
+        (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
+          ζ) (kummerCocycle α (smul_pow_of_pow_eq hα)))
+    (by rw [Env.mk_repCocycle, kumAug, MonoidHom.comp_apply, kummer_eq a α hα, ContH1.map_mk])
 
 end Const
 

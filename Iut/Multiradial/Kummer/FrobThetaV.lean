@@ -93,42 +93,6 @@ noncomputable section
 
 universe u
 
-/-! ### Representatives of products and of the unit -/
-
-namespace Iut.EtaleTheta.Env
-
-variable {P M : Type*} [Group P] [TopologicalSpace P] [CommGroup M] [TopologicalSpace M]
-  [IsTopologicalGroup M] [MulDistribMulAction P M] (φ : P →* MulAut M)
-  (hφ : ∀ g m, φ g m = g • m)
-
-include hφ in
-/-- Cocycles with the same class are cohomologous (`Cohomologous` for any description `φ` of the
-action). -/
-lemma cohomologous_of_mk_eq {c d : ContH1.cocycles P M} (h : ContH1.mk c = ContH1.mk d) :
-    Cohomologous φ c d := by
-  obtain ⟨m, hm⟩ := (ContH1.mk_eq_mk_iff c d).1 h
-  refine ⟨m, fun g => ?_⟩
-  have e := hm g
-  rw [hφ]
-  rw [div_eq_div_iff_mul_eq_mul] at e
-  rw [eq_mul_inv_iff_mul_eq, mul_comm m, mul_comm _ (g • m), ← e, mul_comm]
-
-include hφ in
-/-- The representative of `x · y` is cohomologous to the product of the representatives. -/
-lemma cohomologous_repCocycle_mul (x y : ContH1 P M) :
-    Cohomologous φ (repCocycle (x * y)) (fun g => repCocycle x g * repCocycle y g) :=
-  cohomologous_of_mk_eq φ hφ (c := Quotient.out (x * y)) (d := Quotient.out x * Quotient.out y)
-    (by rw [map_mul, mk_repCocycle, mk_repCocycle, mk_repCocycle])
-
-include hφ in
-/-- The representative of `1` is cohomologous to `1`. -/
-lemma cohomologous_repCocycle_one :
-    Cohomologous φ (repCocycle (1 : ContH1 P M)) (fun _ => 1) :=
-  cohomologous_of_mk_eq φ hφ (c := Quotient.out (1 : ContH1 P M)) (d := 1)
-    (by rw [map_one, mk_repCocycle])
-
-end Iut.EtaleTheta.Env
-
 namespace Iut.Multiradial.Kummer
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN Iut.Multiradial.PrimeStrip
@@ -166,6 +130,192 @@ def clsV (N : ℕ+) : ContH1 (piYddTemp hv) (Mu (N : ℕ) (OmV D v)) →* ClsV h
 lemma clsV_thetaClassV (h : ThetaYddCompatV hv) (N : ℕ+) :
     clsV hv N (thetaClassV hv (N : ℕ) h) = infTheta hv h N :=
   rfl
+
+/-- The action of `Π^tp_Ÿ̲` on `μ_N` is the one through the augmentation. -/
+lemma actDD_augTemp_smul (N : ℕ+) (g : piYddTemp hv) (m : Mu (N : ℕ) (OmV D v)) :
+    actDD (augTemp D v) (psiMu (N : ℕ)) (piYddTemp hv) g m = g • m :=
+  act_augT_psiMu (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) (N : ℕ)
+    (g : TempPiv D v) m
+
+set_option maxHeartbeats 1000000 in
+-- as for `thetaClassV`
+/-- **`clsV` of the pulled-back Galois Kummer class is `kumV`** (**proved**,
+`CoordChange.cohomologous_repCocycle_kumAug` with the chosen roots `rootV`). -/
+theorem clsV_kumAug (N : ℕ+) (a : (Kv D v)ˣ) :
+    clsV hv N (CoordChange.kumAug (canonicalValuationSubring (Kv D v)) (Vv_comap D v)
+      (piYddTemp hv) (N : ℕ) a) = kumV hv a N :=
+  (clsVFun_eq_of_cohomologous hv N _ _ (CoordChange.cohomologous_repCocycle_kumAug
+    (canonicalValuationSubring (Kv D v)) (Vv_comap D v) (piYddTemp hv) (N : ℕ) _
+    (actDD_augTemp_smul hv N) a (rootV D v N a) (rootV_pow N a))).trans rfl
+
+/-! ### The Frobenius-like container, `Θ_F` and `Ψ_F` at `v` -/
+
+variable (D v) in
+/-- **The Frobenius-like container at `v`** (`CoordChange.FrobCont` at `K_v`, `q_v`, `s_v`): the
+families `(f_N)_{N ≥ 1}` of units of the coordinate rings of the levels `L (N-1)` of the chosen
+theta system of `E_{q_v} ∖ {O}`. -/
+abbrev FrobContV : Type :=
+  CoordChange.FrobCont (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+
+/-- The constants `K_v^× → FrobContV`. -/
+abbrev constFV : (Kv D v)ˣ →* FrobContV hv :=
+  CoordChange.constF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+
+/-- **`Θ_F` at `v`**: MR14's theta level units `(η_{N-1})_N` of the chosen system. -/
+abbrev thetaFV : FrobContV hv :=
+  CoordChange.thetaF (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+
+/-- **The Frobenius-like theta monoid `Ψ_F = O^×_{K_v} · Θ_F^ℕ`** at `v ∈ V^bad` (the analogue of
+`Ψ_{F^Θ_v,id}` of IUT II, Ex. 3.2 (i); see the module docstring for the deviations). -/
+def psiFrobV : Submonoid (FrobContV hv) :=
+  envOf ((unitsKv D v).map (constFV hv)) (thetaFV hv)
+
+/-! ### The Kummer map -/
+
+/-- **The Kummer map of the Frobenius-like container** at `v`: `kumFrob` at every level (tempered
+Kummer classes pulled back along `ι`), followed by `clsV`. Under the flagged
+`ThetaYddCompatV hv`. -/
+def kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV hv N :=
+  (MonoidHom.pi fun N : ℕ+ => (clsV hv N).comp
+    (Pi.evalMonoidHom (fun N : ℕ+ => ContH1 (piYddTemp hv) (Mu (N : ℕ) (OmV D v))) N)).comp
+    (CoordChange.kumFrobAll (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+      hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h)
+
+/-- **`kumFrobV Θ_F = ∞θ_env`**. **By definition** (`kumFrob_thetaFrob`, `infTheta`); not a proof
+of IUT II, Prop. 3.3. -/
+theorem kumFrobV_thetaFV (h : ThetaYddCompatV hv) : kumFrobV hv h (thetaFV hv) = infTheta hv h :=
+  rfl
+
+set_option maxHeartbeats 1000000 in
+-- as for `thetaClassV`
+/-- **On the constants, `kumFrobV` is the Kummer map `kumV` of `K_v` through the augmentation**
+(**proved**, `CoordChange.kumFrobAll_constF` and `clsV_kumAug`). -/
+theorem kumFrobV_constFV (h : ThetaYddCompatV hv) (a : (Kv D v)ˣ) :
+    kumFrobV hv h (constFV hv a) = kumV hv a :=
+  funext fun N => (congrArg (clsV hv N) (congrFun (CoordChange.kumFrobAll_constF
+    (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le (tateS hv).hC
+    (Vv_comap D v) (piYddTemp hv) h a) N)).trans (clsV_kumAug hv N a)
+
+/-- **The Kummer image of the constants `O^×_{K_v}` is `M^×_TM`** (**proved**). -/
+theorem map_unitsF (h : ThetaYddCompatV hv) :
+    ((unitsKv D v).map (constFV hv)).map (kumFrobV hv h) = infUnitKum hv := by
+  rw [Subgroup.map_map]
+  exact congrArg (fun f => (unitsKv D v).map f) (MonoidHom.ext (kumFrobV_constFV hv h))
+
+/-- The target of the Kummer map of `Ψ_F` is `∞Ψ_env` (**proved**, `map_unitsF`). -/
+theorem envOf_kum_eq (h : ThetaYddCompatV hv) :
+    envOf (((unitsKv D v).map (constFV hv)).map (kumFrobV hv h)) (kumFrobV hv h (thetaFV hv)) =
+      infPsiEnv hv h := by
+  rw [map_unitsF, kumFrobV_thetaFV]
+  rfl
+
+/-- **`kumFrobV(Ψ_F) = ∞Ψ_env`** (**proved**). -/
+theorem map_psiFrobV (h : ThetaYddCompatV hv) :
+    (psiFrobV hv).map (kumFrobV hv h) = infPsiEnv hv h :=
+  (map_envOf _ _ _).trans (envOf_kum_eq hv h)
+
+/-- **The Kummer map `Ψ_F → ∞Ψ_env`** (with the target written as `κ(O^×) · κ(Θ_F)^ℕ`, equal to
+`infPsiEnv` by `envOf_kum_eq`). -/
+def kumPsiV (h : ThetaYddCompatV hv) :
+    psiFrobV hv →* envOf (((unitsKv D v).map (constFV hv)).map (kumFrobV hv h))
+      (kumFrobV hv h (thetaFV hv)) :=
+  envKum (kumFrobV hv h) _ _
+
+/-- **`Ψ_F → ∞Ψ_env` is surjective** (**proved**). -/
+theorem kumPsiV_surjective (h : ThetaYddCompatV hv) : Function.Surjective (kumPsiV hv h) :=
+  envKum_surjective _ _ _
+
+/-- No positive power of `∞θ_env` is a Kummer class of a constant (WP-F2). -/
+lemma kum_theta_pow_notMem (h : ThetaYddCompatV hv) (hc : PivCountable D v)
+    (hs : PivGalSurj D v) : ∀ k : ℕ, 0 < k → kumFrobV hv h (thetaFV hv) ^ k ∉
+      ((unitsKv D v).map (constFV hv)).map (kumFrobV hv h) := by
+  rw [map_unitsF, kumFrobV_thetaFV]
+  exact infTheta_pow_notMem hv h (thetaGeomNontriv hv h hc hs)
+
+/-- **`Θ_F` is not a unit of `Ψ_F`** (**proved**: its Kummer image `∞θ_env` is not a unit). -/
+theorem thetaFV_notMem_units (h : ThetaYddCompatV hv) (hc : PivCountable D v)
+    (hs : PivGalSurj D v) : thetaFV hv ∉ unitsOf (psiFrobV hv) := by
+  rw [psiFrobV, theta_mem_unitsOf_envOf_iff]
+  rintro ⟨k, hk, hmem⟩
+  exact kum_theta_pow_notMem hv h hc hs k hk (by rw [← map_pow]; exact ⟨_, hmem, rfl⟩)
+
+/-- **`Ψ_F → ∞Ψ_env` is injective iff `kumV` is injective on `O^×_{K_v}`** (**proved**; under
+`PivCountable D v`, `PivGalSurj D v` through WP-F2). The right-hand side is **not proved**. -/
+theorem kumPsiV_injective_iff (h : ThetaYddCompatV hv) (hc : PivCountable D v)
+    (hs : PivGalSurj D v) :
+    Function.Injective (kumPsiV hv h) ↔ Function.Injective ((kumV hv).comp (unitsKv D v).subtype) := by
+  refine (envKum_injective_iff _ _ _ (kum_theta_pow_notMem hv h hc hs)).trans ⟨fun H a b hab => ?_,
+    fun H x y hxy => ?_⟩
+  · have e := @H ⟨constFV hv a, a, a.2, rfl⟩ ⟨constFV hv b, b, b.2, rfl⟩ (by
+      change kumFrobV hv h (constFV hv a) = kumFrobV hv h (constFV hv b)
+      rw [kumFrobV_constFV, kumFrobV_constFV]
+      exact hab)
+    exact Subtype.ext (CoordChange.constF_injective _ _ _ _ (congrArg Subtype.val e))
+  · obtain ⟨_, a, ha, rfl⟩ := x
+    obtain ⟨_, b, hb, rfl⟩ := y
+    have e : kumV hv a = kumV hv b := by
+      rw [← kumFrobV_constFV hv h, ← kumFrobV_constFV hv h]
+      exact hxy
+    have := @H ⟨a, ha⟩ ⟨b, hb⟩ e
+    cases this
+    rfl
+
+/-! ### Compatibility with the splittings up to torsion -/
+
+/-- `kumFrobV` maps `Ψ_F^⊥ = ⟨Θ_F, Ψ_F^μ⟩` into `∞Ψ⊥_env` (**proved**). -/
+theorem kumFrobV_mem_perp (h : ThetaYddCompatV hv) {c : FrobContV hv}
+    (hc : c ∈ perpOf (psiFrobV hv) (thetaFV hv)) : kumFrobV hv h c ∈ infPsiPerp hv h := by
+  have := map_mem_perpOf (kumFrobV hv h) _ _ hc
+  rwa [envOf_kum_eq] at this
+
+/-- `kumFrobV` maps the units of `Ψ_F` into `∞Ψ^×_env` (**proved**). -/
+theorem kumFrobV_mem_units (h : ThetaYddCompatV hv) {c : FrobContV hv}
+    (hc : c ∈ unitsOf (psiFrobV hv)) : kumFrobV hv h c ∈ infPsiUnits hv h := by
+  have := map_mem_unitsOf (kumFrobV hv h) _ _ hc
+  rwa [envOf_kum_eq] at this
+
+/-- `kumFrobV` maps the torsion of `Ψ_F` into `∞Ψ^μ_env` (**proved**). -/
+theorem kumFrobV_mem_tors (h : ThetaYddCompatV hv) {c : FrobContV hv}
+    (hc : c ∈ torsionOf (psiFrobV hv)) : kumFrobV hv h c ∈ infPsiTors hv h := by
+  have := map_mem_torsionOf (kumFrobV hv h) _ _ hc
+  rwa [envOf_kum_eq] at this
+
+/-! ### The Frobenius-like row of IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad` -/
+
+/-- **The Frobenius-like row of IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`** (IUT III, Prop. 2.1
+(ii), (iii); IUT II, Prop. 3.3 (i), 3.4 (i)), for `Ψ_F = O^×_{K_v} · Θ_F^ℕ` (MR14's level units, not
+the Hodge theater's tempered Frobenioid; module docstring) and WP-iii3's `∞Ψ_env`, under the
+flagged `h : ThetaYddCompatV hv`. Conjuncts, and how each holds:
+
+1. `κ(Θ_F) = ∞θ_env` — **by definition**;
+2. `κ(a) = kumV a` for `a ∈ K_v^×` (Kummer classes of constants through the augmentation) —
+   **proved**;
+3. `κ(Ψ_F) = ∞Ψ_env` (so `Ψ_F ↠ ∞Ψ_env`) — **proved** from 1, 2;
+4. `Θ_F` is not a unit of `Ψ_F` — **proved** (WP-F2, debts `PivCountable`, `PivGalSurj`);
+5. `κ` maps `Ψ_F^⊥`, `Ψ_F^×`, `Ψ_F^μ` into `∞Ψ⊥_env`, `∞Ψ^×_env`, `∞Ψ^μ_env` — **proved**;
+6. `Ψ_F → ∞Ψ_env` is injective **iff** `kumV` is injective on `O^×_{K_v}` — **proved**; the
+   right-hand side is **not** proved, so the Kummer isomorphism is reduced, not established. -/
+def FrobRowV (h : ThetaYddCompatV hv) : Prop :=
+  kumFrobV hv h (thetaFV hv) = infTheta hv h ∧
+    (∀ a : (Kv D v)ˣ, kumFrobV hv h (constFV hv a) = kumV hv a) ∧
+    (psiFrobV hv).map (kumFrobV hv h) = infPsiEnv hv h ∧
+    thetaFV hv ∉ unitsOf (psiFrobV hv) ∧
+    ((∀ c ∈ perpOf (psiFrobV hv) (thetaFV hv), kumFrobV hv h c ∈ infPsiPerp hv h) ∧
+      (∀ c ∈ unitsOf (psiFrobV hv), kumFrobV hv h c ∈ infPsiUnits hv h) ∧
+      (∀ c ∈ torsionOf (psiFrobV hv), kumFrobV hv h c ∈ infPsiTors hv h)) ∧
+    (Function.Injective (kumPsiV hv h) ↔
+      Function.Injective ((kumV hv).comp (unitsKv D v).subtype))
+
+/-- **`FrobRowV`** from the flagged `ThetaYddCompatV hv` and the debts `PivCountable D v`,
+`PivGalSurj D v` (conjuncts of `Phase1StripHyp`). Not a proof of IUT II, Prop. 3.3 (see
+`FrobRowV`). -/
+theorem frobRowV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    FrobRowV hv h :=
+  ⟨kumFrobV_thetaFV hv h, kumFrobV_constFV hv h, map_psiFrobV hv h,
+    thetaFV_notMem_units hv h hc hs,
+    ⟨fun _ hc => kumFrobV_mem_perp hv h hc, fun _ hc => kumFrobV_mem_units hv h hc,
+      fun _ hc => kumFrobV_mem_tors hv h hc⟩,
+    kumPsiV_injective_iff hv h hc hs⟩
 
 end Iut.Multiradial.Kummer
 
