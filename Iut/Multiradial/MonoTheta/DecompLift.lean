@@ -62,7 +62,7 @@ theorem card_le_finrank [FiniteDimensional F₁ F₂] (s : Finset (ResidueField 
     (hli : LinearIndependent k ((↑) : s → ResidueField A)) :
     s.card ≤ Module.finrank F₁ F₂ := by
   by_contra hlt
-  push_neg at hlt
+  rw [not_le] at hlt
   choose a ha haF har using fun r : s => hs r.2
   set f : s → F₂ := fun r => ⟨a r, haF r⟩
   have hnli : ¬ LinearIndependent F₁ f := fun h => by
@@ -77,14 +77,14 @@ theorem card_le_finrank [FiniteDimensional F₁ F₂] (s : Finset (ResidueField 
     have h1 := hi₀ i (Finset.mem_univ _)
     rw [h0, map_zero, map_zero] at h1
     exact hi ((map_eq_zero_iff _ (algebraMap F₁ Ω).injective).mp
-      ((Valuation.zero_iff _).mp (le_antisymm h1 zero_le')))
+      ((Valuation.zero_iff _).mp (le_antisymm h1 zero_le)))
   set d : s → F₁ := fun r => g r / g i₀
   have hdA : ∀ r, algebraMap F₁ Ω (d r) ∈ A := fun r => by
     rw [← A.valuation_le_one_iff, map_div₀, map_div₀]
     have h0 : A.valuation (algebraMap F₁ Ω (g i₀)) ≠ 0 := by
       rw [Ne, Valuation.zero_iff, map_eq_zero_iff _ (algebraMap F₁ Ω).injective]
       exact hg₀
-    exact div_le_one_of_le₀ (hi₀ r (Finset.mem_univ _)) zero_le'
+    exact div_le_one_of_le₀ (hi₀ r (Finset.mem_univ _)) zero_le
   choose c hc using fun r => hrat (d r) (hdA r)
   have hd₀ : d i₀ = 1 := div_self hg₀
   have hc₀ : c i₀ = 1 := by
@@ -96,8 +96,9 @@ theorem card_le_finrank [FiniteDimensional F₁ F₂] (s : Finset (ResidueField 
     rw [this, map_one]
   -- the relation `∑ d r • a r = 0` in `A`
   have hrel : ∑ r, (⟨algebraMap F₁ Ω (d r), hdA r⟩ : A) * ⟨a r, ha r⟩ = 0 := by
-    apply Subtype.ext
-    rw [A.coe_sum]
+    apply A.subtype.injective
+    rw [map_sum, map_zero]
+    simp only [map_mul]
     change ∑ r, algebraMap F₁ Ω (d r) * a r = 0
     have h1 := congrArg (fun z : F₂ => (z : Ω)) hg
     simp only [IntermediateField.coe_sum, IntermediateField.coe_smul, f,
@@ -165,17 +166,13 @@ theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
   refine ⟨(hbfin.image e.symm).toFinset, fun g hg => ?_⟩
   set ρ : ResidueField A ≃ₐ[k] ResidueField A := (e.symm.trans g).trans e
   have hρb : ∀ r ∈ b, ρ r = r := fun r hr => by
-    have h := hg (e.symm r) (by simpa using ⟨r, hr, rfl⟩)
+    have h := hg (e.symm r) ((Set.Finite.mem_toFinset _).mpr (Set.mem_image_of_mem _ hr))
     change e (g (e.symm r)) = r
     rw [h, e.apply_symm_apply]
-  have hρspan : ∀ r ∈ Submodule.span k b, ρ r = r := fun r hr => by
-    induction hr using Submodule.span_induction with
-    | mem x hx => exact hρb x hx
-    | zero => exact map_zero ρ
-    | add x y _ _ hx hy => rw [map_add, hx, hy]
-    | smul c x _ hx => rw [map_smul, hx]
+  have hρspan : Submodule.span k b ≤ LinearMap.eqLocus ρ.toLinearMap LinearMap.id :=
+    Submodule.span_le.mpr fun r hr => hρb r hr
   obtain ⟨σ₀, hσ₀⟩ := Decomposition.exists_decompositionMap_eq_of_fixes (F := F₂) A hk hkres ρ
-    fun a ha => hρspan _ (hb ⟨_, ha, a.2, rfl⟩)
+    fun a ha => hρspan (hb ⟨_, ha, a.2, rfl⟩)
   have hσA : ∀ z, σ₀.1 z ∈ A ↔ z ∈ A := fun z => by
     have h := ValuationSubring.smul_mem_pointwise_smul_iff (g := σ₀.1) (S := A) (x := z)
     rw [MulAction.mem_stabilizer_iff.mp σ₀.2] at h
