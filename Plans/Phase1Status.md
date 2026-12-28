@@ -138,6 +138,7 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 | integral Kummer classes of `M^⊛_mod(†D^⊚)` have trivial image in `O^{×μ}` (`fmod_unit_insulated`) | (iii)(d), insulation of Rem 2.3.2 | **Proved** from Prop 3.10 (ii) (WP-C2's `nonInterference`). For an arbitrary homomorphism `F_mod^× → O^×`, not the embedding at `v` |
 | `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)` (WP-IIID, `thm311iiidKappa`; `prRat D` constructed and proved by WP-SGA) | (iii)(d), the poly-isomorphisms of the κ-coric data `{π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j → M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j})` induced by isomorphisms of `D^⊚`s, at `v ∈ V^non` | Seven conjuncts. **Proved:** (1) for every isomorphism `a : A ⟶ B` of `D^⊚`s and identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`, the induced poly-isomorphism `kapPoly (prRat D) a eA eB ⊆ π₁^{rat}` is nonempty (from `Mmod.allRelated`, i.e. `hEl`, `hDGC`, `hS`, `hj`, and the surjectivity of `prRat D`: the conjugating element of `N(π₁(C̲_K))` is lifted); (2) functoriality `kapPoly b · kapPoly a ⊆ kapPoly (a ≫ b)`; (3) stability under `ker(prRat)` (the indeterminacy of IUT I Ex 5.1 (i)); (4) every `γ ∈ π₁^{rat}` is bijective on `M^{∞κ}` and `M^{∞κ×}` (content: WP-KAPPA2's `apply_mem_MInfKappa`; `F_mod^×` fixed), and `γ(πf) = (γπγ⁻¹)(γf)` (formal); (5) `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}`; (6) the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` (all `ι : F̄ ↪ \bar{(F_mod)_v}`, all `Φ` over `ι`) is stabilized by every `γ` (`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`); (7) every localization maps `M^{∞κ}` into `M^{∞κ}_v`. **Definition / by construction:** `kapPoly` (uses `A`, `B` only through `eA`, `eB`, the class `a` and `prRat`); the pair is the genuine `GalMod D ↷ MInfKappa D`, the same for every `D^⊚` (**not** reconstructed from an abstract `π₁(†D^⊚)`); the compatibility with the horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain") holds **by construction**, since nothing depends on an `F^{⊢×μ}`-prime-strip (no Lean statement). **Not formalised:** the labels `j` and their symmetrizing isomorphisms (IUT II Cor 4.7 (ii)); `V^arc`; the Kummer classes in `lim→_H H¹(H, μ_Ẑ)` and the compatibility of `γ` with them; the evaluation maps of (ii)(c) up to (Ind1)–(Ind3); the Kummer isomorphisms of the first display of (ii) beyond (a). Uses the new debt `AbsTopIIIThm19Rat` (§3.1) |
 | `∀ v (hv : v ∈ V^bad) (hY : ThetaYddCompatV hv), Kummer.Thm311iiicV hv hY` (WP-IIIC, `Kummer.thm311iiicV`; uses `PivCountable`, `PivGalSurj` from `Phase1StripHyp`) | (iii)(c) at `v ∈ V^bad`, for `R^bad` = (av)–(dv) of Thm 2.2 (ii), represented by WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ` at the level `J = Π_v` | **Conditional on the flagged `ThetaYddCompatV hv`** (no published source, possibly false as formalised; a hypothesis **inside** the conjunct, so it is vacuous at `v` if the flag fails). Five conjuncts. (1) (av): `∞θ ∈ ∞Ψ⊥ ⊆ ∞Ψ`, `∞Ψ^μ ⊆ ∞Ψ⊥` (WP-iii3; partly **by definition** of `∞Ψ⊥`). (2) **Proved:** `∞θ` is not a unit, `∞Ψ^× = M^×_TM` (WP-F2), `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ` (new; the algebraic shape of the splitting, not the splitting by evaluation (dv)). (3) **Proved:** the `×μ`-Kummer map `kumXmuV : O^×_{K_v} → ∞Ψ^{×μ}` is surjective and kills torsion; **not** shown injective modulo torsion, so the Kummer poly-isomorphism `∞Ψ^{×μ} ⥲ Ψ^ss_cns(F⊢_△)^{×μ}_v` is not constructed. (4) (cv): transition isomorphisms of the projective system of environments (WP-iii3's `envTrans`; proved content: compatibility of the classes in `N`). (5) For every `φ : ∞Ψ^{×μ} → O^{×μ}(G_v)` and **every** automorphism `α` of `fmuTri D v`: `α ∘ φ ∘ (∞Ψ^μ → ∞Ψ^{×μ}) = φ ∘ (∞Ψ^μ → ∞Ψ^{×μ})` (**formal**, by definition of `×μ`). Not stated: the Frobenius-like theta data and their Kummer isomorphism, cyclotomic rigidity (`EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (identity **by construction**) |
+| `… ∧ Kummer.FrobRowV hv hY` (WP-FROB, `Kummer.frobRowV`; same inputs, conjoined with `Thm311iiicV` in the same conjunct) | (iii)(c) at `v ∈ V^bad`, the Frobenius-like row: IUT III Prop 2.1 (ii), (iii); IUT II Ex 3.2 (i), Prop 3.3 (i), 3.4 (i) | **Conditional on the flagged `ThetaYddCompatV hv`** (inside the conjunct). Frobenius-like side: `Ψ_F = O^×_{K_v} · Θ_F^ℕ` in `∏_N` units of the coordinate rings of the levels of **MR14's chosen theta system** (`Θ_F = (η_{N-1})_N`); **not** the theta function of the Hodge theater's tempered Frobenioid (`tempFrobVF` has none). Six conjuncts: (1) `κ(Θ_F) = ∞θ_env` **by definition**; (2) **proved:** `κ` on constants `a ∈ K_v^×` is `kumV a` (Kummer classes of constants through the levels and `ι` = Galois Kummer classes through the augmentation); (3) **proved:** `κ(Ψ_F) = ∞Ψ_env`; (4) **proved:** `Θ_F` is not a unit (WP-F2); (5) **proved:** `κ` maps `⊥`, units, torsion of `Ψ_F` into those of `∞Ψ_env`; (6) **proved reduction:** `Ψ_F → ∞Ψ_env` injective iff `kumV` injective on `O^×_{K_v}`; the latter is **not** proved, so the Kummer isomorphism of IUT II Prop 3.3 (i) is not established. Not stated: `ℚ≥0`-exponents, `Π_v`-conjugates and equivariance, `O^▷`/`Ψ_cns`, Prop 3.4's automorphism compatibility |
 
 Inputs actually used: `F⊢×μ_△(−)` is applied to the **group** `G_v` (`fmuAlg`), not to the category
 `B(G_v)⁰`. The category enters through [Mzk2] Prop 3.2. `fmuTri D v` and the Frobenius-like side
@@ -367,13 +368,14 @@ Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll
    `φ`.
 3. `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)`: the κ-coric part of (d) at `V^non`.
 4. For every `v ∈ V^bad` and every proof `hY` of `MonoTheta.ThetaYddCompatV hv`:
-   `Kummer.Thm311iiicV hv hY`, a part of (c) for WP-iii3's `lim_N` theta monoids. **The flagged
+   `Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY`, a part of (c) for WP-iii3's `lim_N` theta monoids,
+   with WP-FROB's Frobenius-like row (MR14's theta level units and their Kummer map onto `∞Ψ_env`). **The flagged
    `ThetaYddCompatV` is an antecedent inside the statement**: if it is false, this conjunct says
    nothing at `v`.
 
 **How much this asserts.** Several conjuncts hold by construction or by definition: (i).1; the
 fullness in (i).2, (i).3 and (iii).1; (iii).3's compatibility with the horizontal arrows (by
-construction); in (iii).4, (av) partly by definition, the last `α∘φ` clause (formal by definition of
+construction); in (iii).4, (av) partly by definition, `κ(Θ_F) = ∞θ_env` (WP-FROB, by definition), the last `α∘φ` clause (formal by definition of
 `×μ`) and `n,◦R ⥲ n+1,◦R` (the identity, by construction); (ii).1; (ii).11; the surjectivity half of (ii).14. The
 Frobenius-like sides of (ii), (iii) are the same for every vertex. §1, §2 and the docstrings of
 `Thm311.lean` say which is which. A checker should read `thm311` as "these definitions and their
@@ -666,6 +668,27 @@ uses `PivCountable D v`, `PivGalSurj D v` (conjuncts of `Phase1StripHyp`) throug
   (`etThCor218_thetaClassV`) needs the debts `EtThThm16V`, `EtThProp24V`, `ThetaYCompatV`, `TempSlimPiX` and is
   left out of `thm311`; the theta monoids are not shown to be `Aut(Π_v)`-stable (`ThetaAutLift` allows
   any cocycle of `G_{K_v}`); (bv), (dv), the evaluation maps of (ii)(b), `V^arc` are missing.
+
+## WP-FROB (PR #115, 2026-12-28): the Frobenius-like row of (iii)(c) at `V^bad`
+
+No new debt. The fourth conjunct of `Thm311iii` is now
+`∀ v (hv : v ∈ V^bad) (hY : ThetaYddCompatV hv), Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY`
+(`Kummer/FrobThetaV.lean`; §1.3). The proof of `FrobRowV` uses `PivCountable D v`, `PivGalSurj D v`
+(through WP-F2) like WP-IIIC.
+
+- **Inputs used:** the Frobenius-like side depends on `D`, `v` only through `K_v`, `q_v`, `s_v` and MR14's
+  theta system for `E_{q_v} ∖ {O}` chosen by `Classical.choose` (the same choice as for `thetaClassV`); the
+  Kummer map uses in addition everything `thetaClassV` uses and the flagged `ThetaYddCompatV`.
+- **Proved (new content):** `CoordChange.kumFrob_constUnit`: the tempered Kummer class of a constant
+  `a ∈ K^×` at a level of the theta system, restricted to `Π^tp_Ÿ` and pulled back along `ι`, is the
+  Galois Kummer class `κ_K(a)` pulled back along the augmentation `P → G_K` (from `kummerMap_const`, the
+  change of level and `tempToPi_iota`); hence `κ(Ψ_F) = ∞Ψ_env`; generic algebra of `U·θ^ℕ`
+  (`Env/LimNKummer.lean`): image, surjectivity, injectivity criterion, splittings.
+- **By definition:** `κ(Θ_F) = ∞θ_env` (`kumFrob_thetaFrob`; `infTheta` is built from the same classes).
+- **Why it is not a faithful Frobenius-like row:** `Θ_F` is not a theta function of the Hodge theater's
+  tempered Frobenioid `tempFrobVF` (which has none); MR14's units are not embedded into `tempFrobVF`'s
+  function field; exponents `ℕ`, not `ℚ≥0`; no `Π_v`-conjugates; the injectivity of `kumV` on `O^×_{K_v}`
+  (hence the Kummer isomorphism) is not proved, only reduced (`kumPsiV_injective_iff`).
 
 ---
 
