@@ -38,16 +38,17 @@ made those statements vacuous. This file closes (1) and (2):
   such that every `σ ∈ G_K` fixing `T` is `augT γ` for a moved evaluation element `γ` over `x`
   (resp. `γ`, `γ₀` over `x`, `x₀`, with the same `σ`), lying in any prescribed `P` containing the
   moved Galois elements fixing a finite set `T_E`.
-* **`thetaGaussRatioG_exists`** (generic) and at `Π_v` **`ThetaGaussRecovered`** /
-  **`thetaGaussRecovered_holds`**: there are MR14's points `x`, `x₀` over the evaluation points
-  labelled `j + 1` and `0` and a finite `T ⊆ k̄` such that for every `σ ∈ G_{K_v}` fixing `T`
-  there are moved evaluation elements `γ, γ₀ ∈ Π^tp_Ÿ̲ ⊆ Π_v` with `augTemp γ = augTemp γ₀ = σ`,
-  and for each such pair `θ(γ) = σ(β)/β · θ(γ₀)` for every `(m+1)`-th root `β ∈ k̄` of
-  `g = (svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}`. So **the Kummer character of `g` on the open subgroup
-  `Fix(T) ⊆ G_{K_v}` is computed from the theta class of `Π_v`** (`θ = thetaClassV hv (m+1) h`)
-  at elements of `Π_v`. Hypotheses: the named debts `PivCountable`, `PivGalSurj` (the change of
-  base point `nonempty_fibreIso_V`, as in WP-F2), the new named debt `PivTempDense`, and the
-  flagged compatibility `h` (only because `thetaClassV` needs it).
+* **`ThetaGaussRecoveredG`**, **`thetaGaussRecoveredG_holds`** (generic) and at `Π_v`
+  **`ThetaGaussRecovered`** / **`thetaGaussRecovered_holds`**: there are MR14's points `x`, `x₀`
+  over the evaluation points labelled `j + 1` and `0` and a finite `T ⊆ k̄` such that for every
+  `σ ∈ G_{K_v}` fixing `T` there are moved evaluation elements `γ, γ₀ ∈ Π^tp_Ÿ̲ ⊆ Π_v` with
+  `augTemp γ = augTemp γ₀ = σ`, and for each such pair `θ(γ) = σ(β)/β · θ(γ₀)` for every
+  `(m+1)`-th root `β ∈ k̄` of `g = (svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}`. So **the Kummer
+  character of `g` on the open subgroup `Fix(T) ⊆ G_{K_v}` is computed from the theta class of
+  `Π_v`** (`θ = thetaClassV hv (m+1) h`) at elements of `Π_v`. Hypotheses: the named debts
+  `PivCountable`, `PivGalSurj` (the change of base point `nonempty_fibreIso_V`, as in WP-F2), the
+  new named debt `PivTempDense`, and the flagged compatibility `h` (only because `thetaClassV`
+  needs it).
 
 ## The new named debt `PivTempDense`
 
@@ -58,10 +59,12 @@ open subgroups of the Krull topology: **the image of `Π^tp` in `Π` is dense**.
 [SemiAnbd] §6 (`references/semianbd.txt` l.3440–3447): "we shall write
 `Π_{X_K} := (Π^temp_{X_K})^∧` … It follows from the well-known residual finiteness of discrete
 free groups … that we have natural injections `Π^temp_{X_K} ↪ Π_{X_K}`, `Δ^temp_X ↪ Δ_X` [cf.
-the discussion of [André], §4.5]" — the étale group is the profinite completion of the tempered
-one, so the image is dense. Stated for **tfg's model** `temperedPi1`/`tempToPi` (that tfg's
-group is André's is not claimed); expected true, not verified for the model, **possibly false
-as formalised**. Same status line in `scripts/debts.txt`.
+the discussion of [André], §4.5]". There `Π_{X_K}` is *notation* for the profinite completion;
+that it is the étale fundamental group (which makes the image of `Π^temp` dense in the étale
+group) is attributed to [André] §4 (Y. André, Duke Math. J. 119 (2003)), which is not in
+`references/`; its exact statement is not checked here. Stated for **tfg's model**
+`temperedPi1`/`tempToPi` (that tfg's group is André's is not claimed); expected true, not
+verified for the model, **possibly false as formalised**. Same status line in `scripts/debts.txt`.
 
 **Inputs actually used.** `exists_decomp_tau` depends on `x` only through its place `x.A` and
 the rationality of `L j` at it, on `V'` only through `φ(V') ≤ x.A`; `exists_adapted` uses only
@@ -587,13 +590,14 @@ open Iut.Multiradial.PsiLGP Iut.Multiradial.PsiLGPTheta
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 variable (D v) in
-/-- **Named debt `PivTempDense`** (published: [SemiAnbd] §6, `references/semianbd.txt`
-l.3440–3447, citing [André] §4.5: the étale fundamental group is the profinite completion of the
-tempered one, so the image of `Π^tp` is dense; **for tfg's model** `temperedPi1`/`tempToPi` at
-the data of `v`, which is not claimed to be André's group: expected true, not verified for the
-model, possibly false as formalised). At every base point `V'` of `Ω_v` over `O_v`, the image of
-`Π^tp_{V'}` in the étale group `Π_X̲_v` meets every coset `Fix(S)·e` (`S` finite): `TempDenseAt`.
-A definition (a statement). -/
+/-- **Named debt `PivTempDense`** (source: [SemiAnbd] §6, `references/semianbd.txt`
+l.3440–3447, writes `Π_{X_K} := (Π^temp_{X_K})^∧` with a natural injection `Π^temp ↪ Π_{X_K}`,
+"cf. [André], §4.5"; that this profinite completion is the étale fundamental group, hence that the
+image of `Π^tp` is dense, is attributed to [André] §4, not in `references/`, not checked here.
+**For tfg's model** `temperedPi1`/`tempToPi` at the data of `v`, which is not claimed to be
+André's group: expected true, not verified for the model, possibly false as formalised). At
+every base point `V'` of `Ω_v` over `O_v`, the image of `Π^tp_{V'}` in the étale group `Π_X̲_v`
+meets every coset `Fix(S)·e` (`S` finite): `TempDenseAt`. A definition (a statement). -/
 def PivTempDense : Prop :=
   ∀ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v)),
