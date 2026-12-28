@@ -349,7 +349,223 @@ theorem exists_decomp_tau [IsDiscreteValuationRing O] [IsAdicComplete (maximalId
     rw [AlgEquiv.symm_apply_apply]
     exact (omegaEquiv hC).symm_apply_apply _
 
+set_option maxHeartbeats 4000000 in
+-- as for `exists_decomp_tau`
+/-- **Moved evaluation elements with prescribed image in an open subgroup of `G_K`** (proved
+from `hiso` and `hd`; generic, chosen system). Assume `F_V ≅ F_{V'}` for every base point `V'`
+over `O` (`hiso`) and density at every `V'` (`hd`). Let `x` be a `K`-rational point of the level
+`L j`, `T_E ⊆ Ω(E)` finite and `P ≤ Π^tp_V` a subgroup containing every Galois element of every
+base point `V'` fixing `T_E`, moved to `V` along any change of base point (`hP`). Then there is a
+finite `T ⊆ k̄` such that every `σ ∈ G_K` fixing `T` pointwise is `augT γ` for some
+`γ ∈ P` with `MovedEvalAt … x γ`. (A base point `V'` over `x` by `exists_le_comap_eq`,
+`exists_valX_eq`; an adapted `η` by `exists_adapted`; `τ ∈ D_{V'}` with image `ē σ ē⁻¹` by
+`exists_decomp_tau`, `ē` the image of the lift `ê` of the transport; `augT(η⁻¹ τ η) = ē⁻¹ τ̄ ē`.) -/
+theorem exists_movedEvalAt [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O]
+    (hiso : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      Nonempty (tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV'))
+    (hd : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      TempDenseAt (galoisData E ℓ M false) O hV')
+    (j : ℕ)
+    (x : haveI := thetaSysL_fact h2 h12 hs O hO
+      haveI := thetaSysL_etale h2 h12 hs O hO
+      RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j)))
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) (TE : Finset (Ω E))
+    (hP : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+      (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+      (τ : decompositionGroup (galoisData E ℓ M false).R V'),
+      (∀ y ∈ TE, (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y) →
+      (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P) :
+    ∃ T : Finset (kbar K (Ω E)), ∀ σ : Gk K (Ω E), (∀ y ∈ T, σ y = y) →
+      ∃ γ : TempPi (galoisData E ℓ M false) O V hV,
+        MovedEvalAt h2 h12 hs hO hgp hC hV j x γ ∧ γ ∈ P ∧
+          augT (galoisData E ℓ M false) O V hV γ = σ := by
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  obtain ⟨W, hWA, hW⟩ := ValuationSubring.exists_le_comap_eq (A := x.A) (O := O)
+    (hk := x.hk) (hkres := fun _ => rfl)
+  obtain ⟨V', hV', hVW⟩ := exists_valX_eq hC W hW
+  have hle : valX hC (V := V') ≤ x.A := hVW ▸ hWA
+  obtain ⟨η₀⟩ := hiso V' hV'
+  obtain ⟨ηF, ê, hê, hêμ, hêL, hêr⟩ := exists_adapted h2 h12 hs hO hC hV hV' (hd V' hV') η₀ j
+  obtain ⟨T₀, hT₀⟩ := exists_decomp_tau h2 h12 hs hO hgp hC hV' j x hle TE
+  set ē := hToGk (galoisData E ℓ M false) ê
+  refine ⟨T₀.image ⇑ē.symm, fun σ hσ => ?_⟩
+  obtain ⟨τ, hτμ, hτ0, hτj, hτTE, hτg⟩ := hT₀ (ē * σ * ē⁻¹) fun y hy => by
+    have h := hσ (ē.symm y) (Finset.mem_image_of_mem _ hy)
+    change ē (σ (ē.symm y)) = y
+    rw [h, AlgEquiv.apply_symm_apply]
+  refine ⟨_, ⟨V', hV', hle, ηF, ê, hê, hêμ, hêL, hêr, τ, hτμ, hτ0, hτj, rfl⟩,
+    hP V' hV' ηF τ hτTE, ?_⟩
+  rw [augT, MonoidHom.comp_apply, tempToPi_moved hV hV' ηF ê hê τ, piToGk_mk, map_mul, map_mul,
+    map_inv, hτg]
+  group
+
+set_option maxHeartbeats 4000000 in
+-- as for `exists_movedEvalAt`
+/-- **Moved evaluation elements at two rational points with the same image `σ`** (proved from
+`hiso`, `hd`; `exists_movedEvalAt` at `x` and `x₀`, `T = T_x ∪ T_{x₀}`). -/
+theorem exists_movedEvalAt_pair [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O]
+    (hiso : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      Nonempty (tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV'))
+    (hd : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      TempDenseAt (galoisData E ℓ M false) O hV')
+    (j : ℕ)
+    (x x₀ : haveI := thetaSysL_fact h2 h12 hs O hO
+      haveI := thetaSysL_etale h2 h12 hs O hO
+      RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j)))
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) (TE : Finset (Ω E))
+    (hP : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+      (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+      (τ : decompositionGroup (galoisData E ℓ M false).R V'),
+      (∀ y ∈ TE, (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y) →
+      (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P) :
+    ∃ T : Finset (kbar K (Ω E)), ∀ σ : Gk K (Ω E), (∀ y ∈ T, σ y = y) →
+      ∃ γ γ₀ : TempPi (galoisData E ℓ M false) O V hV,
+        MovedEvalAt h2 h12 hs hO hgp hC hV j x γ ∧ MovedEvalAt h2 h12 hs hO hgp hC hV j x₀ γ₀ ∧
+          γ ∈ P ∧ γ₀ ∈ P ∧ augT (galoisData E ℓ M false) O V hV γ = σ ∧
+            augT (galoisData E ℓ M false) O V hV γ₀ = σ := by
+  obtain ⟨T, hT⟩ := exists_movedEvalAt h2 h12 hs hO hgp hC hV hiso hd j x P TE hP
+  obtain ⟨T₀, hT₀⟩ := exists_movedEvalAt h2 h12 hs hO hgp hC hV hiso hd j x₀ P TE hP
+  refine ⟨T ∪ T₀, fun σ hσ => ?_⟩
+  obtain ⟨γ, hγ, hγP, hγσ⟩ := hT σ fun y hy => hσ y (Finset.mem_union_left _ hy)
+  obtain ⟨γ₀, hγ₀, hγ₀P, hγ₀σ⟩ := hT₀ σ fun y hy => hσ y (Finset.mem_union_right _ hy)
+  exact ⟨γ, γ₀, hγ, hγ₀, hγP, hγ₀P, hγσ, hγ₀σ⟩
+
+variable {i : Kˣ} (hi : i ^ 2 = -1)
+
+include hi in
+/-- **"The Kummer character of `g` on an open subgroup of `G_K` is read off from the theta class
+at moved evaluation elements"** (generic; a definition: a statement, no property asserted).
+There are MR14's rational points `x` (over `u`, label `a`) and `x₀` (over `u₀`, label `0`) of the
+level `L j` and a finite `T ⊆ k̄` such that for every `σ ∈ G_K` fixing `T` there are moved
+evaluation elements `γ` over `x` and `γ₀` over `x₀` in `P` with `augT γ = augT γ₀ = σ`, and for
+them `θ(γ) = σ(β)/β · θ(γ₀)` for every `(j+1)`-th root `β ∈ k̄` of `g`
+(`θ = thetaClassPull … P h1 (j+1)`). -/
+def ThetaGaussRecoveredG (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : ℤ) (j : ℕ) (u u₀ : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) (hu₀ : u₀ ^ (2 * (j + 1)) = evalPoint s i 0)
+    (g : K) : Prop :=
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  ∃ (x x₀ : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+      (thetaSysL_open h2 h12 hs O hO j))),
+    LiesOverEval h2 h12 hs hO hi a j u hu x ∧ LiesOverEval h2 h12 hs hO hi 0 j u₀ hu₀ x₀ ∧
+    ∃ T : Finset (kbar K (Ω E)), ∀ σ : Gk K (Ω E), (∀ y ∈ T, σ y = y) →
+      ∃ (γ γ₀ : TempPi (galoisData E ℓ M false) O V hV)
+        (hγ : MovedEvalAt h2 h12 hs hO hgp hC hV j x γ)
+        (hγ₀ : MovedEvalAt h2 h12 hs hO hgp hC hV j x₀ γ₀) (hP : γ ∈ P) (hP₀ : γ₀ ∈ P),
+        augT (galoisData E ℓ M false) O V hV γ = σ ∧
+        augT (galoisData E ℓ M false) O V hV γ₀ = σ ∧
+        ∀ β : kbar K (Ω E), (β : Ω E) ^ (j + 1) = algebraMap K (Ω E) g → (β : Ω E) ≠ 0 →
+          ((Mu.val (ContH1.evalTriv (⟨γ, hP⟩ : P) (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ)
+            (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) =
+            ((σ β : kbar K (Ω E)) : Ω E) / β *
+            ((Mu.val (ContH1.evalTriv (⟨γ₀, hP₀⟩ : P)
+              (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ₀)
+              (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E)
+
+set_option maxHeartbeats 4000000 in
+-- as for `thetaClassPull_movedEval_div`
+include hi in
+/-- **`ThetaGaussRecoveredG` holds for `g = s^{−a²}`** (proved from `hiso`, `hd`; generic):
+`thetaClassPull_movedEval_div` (WP-PSI3) gives the points and the ratio formula,
+`exists_movedEvalAt_pair` the elements. -/
+theorem thetaGaussRecoveredG_holds [IsDiscreteValuationRing O]
+    [IsAdicComplete (maximalIdeal O) O]
+    (hiso : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      Nonempty (tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV'))
+    (hd : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      TempDenseAt (galoisData E ℓ M false) O hV')
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (TE : Finset (Ω E))
+    (hP : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+      (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+      (τ : decompositionGroup (galoisData E ℓ M false).R V'),
+      (∀ y ∈ TE, (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y) →
+      (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P)
+    (a : ℤ) (j : ℕ) (u u₀ : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) (hu₀ : u₀ ^ (2 * (j + 1)) = evalPoint s i 0)
+    (g : K) (hg : (s : K) ^ (-a ^ 2) = g) :
+    ThetaGaussRecoveredG h2 h12 hs hO hgp hC hV hi P h1 a j u u₀ hu hu₀ g := by
+  obtain ⟨x, x₀, hx, hx₀, H⟩ :=
+    thetaClassPull_movedEval_div h2 h12 hs hO hgp hC hi a j u u₀ hu hu₀
+  obtain ⟨T, hT⟩ := exists_movedEvalAt_pair h2 h12 hs hO hgp hC hV hiso hd j x x₀ P TE hP
+  refine ⟨x, x₀, hx, hx₀, T, fun σ hσ => ?_⟩
+  obtain ⟨γ, γ₀, hγ, hγ₀, hγP, hγ₀P, hγσ, hγ₀σ⟩ := hT σ hσ
+  refine ⟨γ, γ₀, hγ, hγ₀, hγP, hγ₀P, hγσ, hγ₀σ, fun β hβ hβ0 => ?_⟩
+  rw [H V hV γ γ₀ hγ hγ₀ P h1 hγP hγ₀P (hγσ.trans hγ₀σ.symm) β (by rw [hg]; exact hβ) hβ0, hγσ]
+
 end Exists
+
+/-! ### At the genuine `Π_v` -/
+
+section Genuine
+
+open NumberField Anabelian Anabelian.Genuine Iut.Multiradial.PrimeStrip
+open Iut.Multiradial.PsiLGP Iut.Multiradial.PsiLGPTheta
+
+variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
+
+variable (D v) in
+/-- **Named debt `PivTempDense`** (published: [SemiAnbd] §6, `references/semianbd.txt`
+l.3440–3447, citing [André] §4.5: the étale fundamental group is the profinite completion of the
+tempered one, so the image of `Π^tp` is dense; **for tfg's model** `temperedPi1`/`tempToPi` at
+the data of `v`, which is not claimed to be André's group: expected true, not verified for the
+model, possibly false as formalised). At every base point `V'` of `Ω_v` over `O_v`, the image of
+`Π^tp_{V'}` in the étale group `Π_X̲_v` meets every coset `Fix(S)·e` (`S` finite): `TempDenseAt`.
+A definition (a statement). -/
+def PivTempDense : Prop :=
+  ∀ (V' : ValuationSubring (OmV D v))
+    (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v)),
+    TempDenseAt (DGv D v) (canonicalValuationSubring (Kv D v)) hV'
+
+variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
+
+include hi in
+/-- **"At `Π_v`, the Kummer character of the Gaussian factor on an open subgroup of `G_{K_v}`
+is computed from the theta class"**: `ThetaGaussRecoveredG` at the data of `D` (`X̲_v`, its Tate
+structure, `s_v`, `O_v`), the base point `Vv D v` of `Π_v`, `P = Π^tp_Ÿ̲ = piYddTemp hv` (class
+`thetaClassV hv (m+1) h`, by definition of `thetaClassV`), labels `j + 1` and `0`, level `m`,
+`g = (svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}`. Spelled out: MR14's points `x` over `u`, `x₀` over
+`u₀` and a finite `T ⊆ k̄` such that for every `σ ∈ G_{K_v}` fixing `T` there are moved
+evaluation elements `γ, γ₀ ∈ Π^tp_Ÿ̲ ⊆ Π_v` over `x`, `x₀` with `augTemp γ = augTemp γ₀ = σ`,
+and `θ(γ) = σ(β)/β · θ(γ₀)` for every `(m+1)`-th root `β ∈ k̄` of `g`. **A definition (a
+statement).** -/
+abbrev ThetaGaussRecovered (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
+    (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))
+    (hu₀ : u₀ ^ (2 * (m + 1)) = evalPoint (sv hv) i 0) : Prop :=
+  ThetaGaussRecoveredG (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
+    (tateS hv).hC (Vv_comap D v) hi (piYddTemp hv) h ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀
+    (((svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ : (Kv D v)ˣ) : Kv D v)
+
+include hi in
+/-- **The Gaussian factor `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` is recovered from the theta
+class of `Π_v` on an open subgroup of `G_{K_v}`** (proved from the named debts `PivCountable`,
+`PivGalSurj` (the change of base point `nonempty_fibreIso_V`), `PivTempDense` (density), and the
+flagged `ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
+holds. `thetaGaussRecoveredG_holds` with `T_E = {√(x − e)}` (`moved_mem_piYddTemp`: moved Galois
+elements fixing it lie in `Π^tp_Ÿ̲`) and `PsiLGPTheta.sv_zpow_neg_sq`. This makes WP-PSI3's
+`thetaGaussRatio_holds` non-vacuous on `Fix(T)`. -/
+theorem thetaGaussRecovered_holds (hc : PivCountable D v) (hsurj : PivGalSurj D v)
+    (hd : PivTempDense D v) (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
+    (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))
+    (hu₀ : u₀ ^ (2 * (m + 1)) = evalPoint (sv hv) i 0) :
+    ThetaGaussRecovered hv hi h j m u u₀ hu hu₀ :=
+  thetaGaussRecoveredG_holds (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+    hgp_Xv_le (tateS hv).hC (Vv_comap D v) hi (fun V' hV' => nonempty_fibreIso_V V' hV' hc hsurj)
+    hd (piYddTemp hv) h {gammaV hv}
+    (fun V' hV' ηF τ hτ => moved_mem_piYddTemp hv V' hV' ηF τ (hτ _ (Finset.mem_singleton_self _)))
+    ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀ _ (by rw [← Units.val_zpow_eq_zpow_val, sv_zpow_neg_sq])
+
+end Genuine
 
 end Iut.Multiradial.MonoTheta
 
