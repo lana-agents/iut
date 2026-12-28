@@ -396,6 +396,184 @@ theorem thetaClassPull_moved_evalPoint (a : ℤ) (j : ℕ) (u : Kˣ)
   exact (div_root_eq (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E).toRingEquiv.toRingHom (j + 1)
     hτμ hβ₀0 hβ0 (hβ₀.trans hβ.symm))
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- Elementary: for automorphisms `e`, `τ` of a field fixing `b` and the `n`-th roots of unity,
+`e⁻¹ τ e` and `τ` have the same Kummer value at an `n`-th root `β` of `b`. -/
+lemma conj_root_div {F : Type*} [Field F] (e τ : F ≃+* F) (n : ℕ) {b β : F} (hβ : β ^ n = b)
+    (hβ0 : β ≠ 0) (heb : e b = b) (hτb : τ b = b) (heμ : ∀ y : F, y ^ n = 1 → e y = y)
+    (hτμ : ∀ y : F, y ^ n = 1 → τ y = y) : e.symm (τ (e β)) / β = τ β / β := by
+  have heβ0 : e β ≠ 0 := (map_ne_zero_iff _ e.injective).2 hβ0
+  have hb0 : b ≠ 0 := hβ ▸ pow_ne_zero _ hβ0
+  have hξ : (τ β / β) ^ n = 1 := by
+    rw [div_pow, ← map_pow, hβ, hτb, div_self hb0]
+  have h1 : τ (e β) / e β = τ β / β :=
+    div_root_eq τ.toRingHom n hτμ heβ0 hβ0 (by rw [← map_pow, hβ, heb])
+  have h2 : τ (e β) = τ β / β * e β := by rw [← h1, div_mul_cancel₀ _ heβ0]
+  have hξe : e.symm (τ β / β) = τ β / β := by
+    conv_lhs => rw [← heμ _ hξ]
+    exact e.symm_apply_apply _
+  rw [h2, map_mul, hξe, e.symm_apply_apply, mul_div_assoc, div_self hβ0, mul_one]
+
+/-- **`γ` is a Galois element at a base point over `x`, moved to `V`** (a definition; a statement
+about `γ`, no property asserted): there are a base point `V'` with `φ(V') ≤ x.A`, an isomorphism
+`η : F_V ≅ F_{V'}` of tempered fibre functors with a lift `ê ∈ H_X̲` of its étale transport such
+that `ê` fixes `μ_{j+1}(Ω(E))` and `φ ê φ⁻¹` fixes the level `L j` and the chosen `(j+1)`-th
+root of `η_j`, and `τ ∈ D_{V'}` fixing `μ_{j+1}` whose conjugate fixes `L 0` and `L j`, with
+`γ = η⁻¹ ∘ τ ∘ η`. The conditions on `ê` say that the change of base point is trivial at the
+finite level `(L j, μ_{j+1}, η_j^{1/(j+1)})`; the conditions on `τ` cut out an open subgroup. -/
+def MovedEvalAt (j : ℕ)
+    (x : haveI := thetaSysL_fact h2 h12 hs O hO
+      haveI := thetaSysL_etale h2 h12 hs O hO
+      RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j)))
+    (γ : TempPi (galoisData E ℓ M false) O V hV) : Prop :=
+  ∃ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+    (_ : valX hC (V := V') ≤ x.A)
+    (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V
+      hV ≅ tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+    (ê : (galoisData E ℓ M false).H)
+    (_ : (ê : Pi (galoisData E ℓ M false)) =
+      transportPi (galoisData E ℓ M false) O V hV V' hV' ηF)
+    (_ : ∀ y : Ω E, y ^ (j + 1) = 1 → (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) y = y)
+    (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO j,
+      galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) x = x)
+    (_ : galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC)
+        (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E)
+        ((kummerRoot (j + 1) (F (fieldData (transcendental_tau t.tateCurve)
+        (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j))) Ωq
+        (thetaSysEta h2 h12 hs O hO j : (F (fieldData (transcendental_tau t.tateCurve)
+          (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j)))ˣ) : Ωqˣ) : Ωq) =
+      kummerRoot (j + 1) (F (fieldData (transcendental_tau t.tateCurve)
+        (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j))) Ωq
+        (thetaSysEta h2 h12 hs O hO j : (F (fieldData (transcendental_tau t.tateCurve)
+          (thetaSysL h2 h12 hs O hO j) (thetaSysL_open h2 h12 hs O hO j)))ˣ))
+    (τ : decompositionGroup (galoisData E ℓ M false).R V')
+    (_ : ∀ y : Ω E, y ^ (j + 1) = 1 → (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y)
+    (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO 0, ((conjIota hgp hC τ :
+      decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x)
+    (_ : ∀ x ∈ thetaSysL h2 h12 hs O hO j, ((conjIota hgp hC τ :
+      decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x),
+    γ = (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ)
+
+/-- A moved evaluation element acts trivially on `μ_{j+1}` (`moved_smul_mu`). -/
+theorem MovedEvalAt.smul_mu {j : ℕ} {x} {γ : TempPi (galoisData E ℓ M false) O V hV}
+    (hγ : MovedEvalAt h2 h12 hs hO hgp hC hV j x γ) (z : Mu (j + 1) (Ω E)) : γ • z = z := by
+  obtain ⟨V', hV', -, ηF, ê, hê, hêμ, -, -, τ, hτμ, -, -, rfl⟩ := hγ
+  exact moved_smul_mu hV hV' (j + 1) ηF ê hê hêμ τ hτμ z
+
+set_option maxHeartbeats 4000000 in
+-- as for `thetaClassFull_evalPoint`
+include h2 hi in
+/-- **The theta class at moved evaluation elements is the Kummer character of the theta value**
+(generic in the data of `ThetaClassPull.lean`, chosen system; **proved**, no flagged hypothesis).
+For every label `a`, level `j` and `u ∈ K^×` with `u^{2(j+1)} = s^a·i` there is MR14's rational
+point `x` of the level `L j` over `u` such that, at every base point `V`, for every `γ` with
+`MovedEvalAt … x γ` and every `P ∋ γ` with `ThetaYddCompat`, the value of the theta class
+mod `j + 1` at `γ` is `σ(β)/β`, `σ = augT γ ∈ G_K = Gal(k̄/K)` the image of `γ`, for every
+`(j+1)`-th root `β ∈ k̄` of `s^{−a²}·Θ̈(i)`. So the value depends on `γ` only through its image in
+`G_K`. (`thetaClassPull_moved_evalPoint` and `conj_root_div`.) -/
+theorem thetaClassPull_movedEval (a : ℤ) (j : ℕ) (u : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∃ (x : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j))),
+      LiesOverEval h2 h12 hs hO hi a j u hu x ∧
+      ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O)
+        (γ : TempPi (galoisData E ℓ M false) O V hV)
+        (hγ : MovedEvalAt h2 h12 hs hO hgp hC hV j x γ)
+        (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+        (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (hP : γ ∈ P)
+        (β : kbar K (Ω E)),
+        (β : Ω E) ^ (j + 1) = algebraMap K (Ω E) ((s : K) ^ (-a ^ 2) * etaleTheta t i) →
+        (β : Ω E) ≠ 0 →
+        ((Mu.val (ContH1.evalTriv (⟨γ, hP⟩ : P) (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ)
+          (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) =
+          ((augT (galoisData E ℓ M false) O V hV γ β : kbar K (Ω E)) : Ω E) / β := by
+  obtain ⟨x, hx, H⟩ := thetaClassPull_moved_evalPoint h2 h12 hs hO hgp hC hi a j u hu
+  refine ⟨x, hx, fun V hV γ hγ P h1 hP β hβ hβ0 => ?_⟩
+  obtain ⟨V', hV', hle, ηF, ê, hê, hêμ, hêL, hêr, τ, hτμ, hτ0, hτj, rfl⟩ := hγ
+  refine (H V' hV' hle V hV ηF ê hê hêμ hêL hêr τ hτμ hτ0 hτj P h1 hP β hβ hβ0).trans ?_
+  have haug : augT (galoisData E ℓ M false) O V hV
+      ((PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ)) =
+      hToGk (galoisData E ℓ M false)
+        (ê⁻¹ * galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) * ê) := by
+    rw [augT, MonoidHom.comp_apply, tempToPi_moved hV hV' ηF ê hê τ, piToGk_mk]
+  rw [haug]
+  refine Eq.trans ?_ (congrArg (· / (β : Ω E)) (algebraMap_hToGk_apply
+    (galoisData E ℓ M false) (ê⁻¹ * galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) * ê)
+    β).symm)
+  set b := algebraMap K (Ω E) ((s : K) ^ (-a ^ 2) * etaleTheta t i)
+  have heb : (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E) b = b :=
+    ((ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E).restrictScalars K).commutes _
+  have hτb : (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) b = b :=
+    ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E).restrictScalars K).commutes _
+  exact (conj_root_div (ê : Ω E ≃ₐ[K₀ K (xG E)] Ω E).toRingEquiv
+    (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E).toRingEquiv (j + 1) hβ hβ0 heb hτb hêμ
+    hτμ).symm
+
+set_option maxHeartbeats 4000000 in
+-- as for `thetaClassPull_movedEval`
+include h2 hi in
+/-- **Label `a` against label `0`: the Gaussian factor from the theta class** (generic in the
+data of `ThetaClassPull.lean`, chosen system; **proved**, no flagged hypothesis). For the labels
+`a` and `0` at the same level `j` (`u^{2(j+1)} = s^a·i`, `u₀^{2(j+1)} = i`), there are MR14's
+rational points `x` over `u` and `x₀` over `u₀` such that at every base point `V`, for moved
+evaluation elements `γ` (over `x`) and `γ₀` (over `x₀`) in a common `P` with `ThetaYddCompat`
+and **with the same image `σ` in `G_K`**, the values of the theta class mod `j + 1` satisfy
+`θ(γ) = σ(β)/β · θ(γ₀)` for every `(j+1)`-th root `β ∈ k̄` of `s^{−a²}`: the label-`0` value
+`Θ̈(i)` is divided out. (`thetaClassPull_movedEval` at both labels.) -/
+theorem thetaClassPull_movedEval_div (a : ℤ) (j : ℕ) (u u₀ : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) (hu₀ : u₀ ^ (2 * (j + 1)) = evalPoint s i 0) :
+    haveI := thetaSysL_fact h2 h12 hs O hO
+    haveI := thetaSysL_etale h2 h12 hs O hO
+    ∃ (x x₀ : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+        (thetaSysL_open h2 h12 hs O hO j))),
+      LiesOverEval h2 h12 hs hO hi a j u hu x ∧ LiesOverEval h2 h12 hs hO hi 0 j u₀ hu₀ x₀ ∧
+      ∀ (V : ValuationSubring (Ω E)) (hV : V.comap (algebraMap K (Ω E)) = O)
+        (γ γ₀ : TempPi (galoisData E ℓ M false) O V hV)
+        (hγ : MovedEvalAt h2 h12 hs hO hgp hC hV j x γ)
+        (hγ₀ : MovedEvalAt h2 h12 hs hO hgp hC hV j x₀ γ₀)
+        (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+        (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (hP : γ ∈ P) (hP₀ : γ₀ ∈ P),
+        augT (galoisData E ℓ M false) O V hV γ = augT (galoisData E ℓ M false) O V hV γ₀ →
+        ∀ β : kbar K (Ω E), (β : Ω E) ^ (j + 1) = algebraMap K (Ω E) ((s : K) ^ (-a ^ 2)) →
+        (β : Ω E) ≠ 0 →
+        ((Mu.val (ContH1.evalTriv (⟨γ, hP⟩ : P) (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ)
+          (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) =
+          ((augT (galoisData E ℓ M false) O V hV γ β : kbar K (Ω E)) : Ω E) / β *
+          ((Mu.val (ContH1.evalTriv (⟨γ₀, hP₀⟩ : P) (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ₀)
+            (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) := by
+  obtain ⟨x, hx, H⟩ := thetaClassPull_movedEval h2 h12 hs hO hgp hC hi a j u hu
+  obtain ⟨x₀, hx₀, H₀⟩ := thetaClassPull_movedEval h2 h12 hs hO hgp hC hi 0 j u₀ hu₀
+  refine ⟨x, x₀, hx, hx₀, fun V hV γ γ₀ hγ hγ₀ P h1 hP hP₀ hσ β hβ hβ0 => ?_⟩
+  have hθ0 : etaleTheta t i ≠ 0 := by
+    have h := etaleTheta_evalPoint_ne_zero (t := t) (by norm_num) hs hi 0
+    simpa [evalPoint] using h
+  obtain ⟨β₀, hβ₀⟩ := IsAlgClosed.exists_pow_nat_eq
+    (algebraMap K (kbar K (Ω E)) (etaleTheta t i)) (Nat.succ_pos j)
+  have hβ₀' : (β₀ : Ω E) ^ (j + 1) = algebraMap K (Ω E) ((s : K) ^ (-(0 : ℤ) ^ 2) *
+      etaleTheta t i) := by
+    rw [show (-(0 : ℤ) ^ 2) = 0 by norm_num, zpow_zero, one_mul, ← IntermediateField.coe_pow,
+      hβ₀]
+    rfl
+  have hβ₀0 : (β₀ : Ω E) ≠ 0 := by
+    intro h0
+    rw [h0, zero_pow (Nat.succ_ne_zero j), eq_comm, map_eq_zero_iff _
+      (algebraMap K (Ω E)).injective] at hβ₀'
+    rw [show (-(0 : ℤ) ^ 2) = 0 by norm_num, zpow_zero, one_mul] at hβ₀'
+    exact hθ0 hβ₀'
+  have hββ₀ : ((β * β₀ : kbar K (Ω E)) : Ω E) ^ (j + 1) =
+      algebraMap K (Ω E) ((s : K) ^ (-a ^ 2) * etaleTheta t i) := by
+    rw [IntermediateField.coe_mul, mul_pow, hβ, map_mul, hβ₀', show (-(0 : ℤ) ^ 2) = 0 by
+      norm_num, zpow_zero, one_mul]
+  have hββ₀0 : ((β * β₀ : kbar K (Ω E)) : Ω E) ≠ 0 := by
+    rw [IntermediateField.coe_mul]
+    exact mul_ne_zero hβ0 hβ₀0
+  rw [H V hV γ hγ P h1 hP (β * β₀) hββ₀ hββ₀0, H₀ V hV γ₀ hγ₀ P h1 hP₀ β₀ hβ₀' hβ₀0, ← hσ,
+    map_mul, IntermediateField.coe_mul, IntermediateField.coe_mul]
+  field_simp
+
 end Move
 
 end Iut.Multiradial.MonoTheta
