@@ -8,6 +8,14 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-PSI3 (2026-12-28, PR #117, MonoTheta/ThetaEvalMove.lean): the theta class at Galois elements moved along a change of
+# base point, its value at moved evaluation elements (Kummer character of s^{-a^2}.Theta(i) at the image in G_K) and the
+# label-a/label-0 ratio (Kummer character of s^{-a^2}; at Pi_v of (svSign^{j+1}.gaussUnit_j^l)^{-1}) are PROVED; no line
+# added. Pass-through only, recounted with shell_lint.sh --debts: ThetaYddCompat 28 -> 41 (the generic statements quantify
+# over subgroups P with the flagged compatibility, as thetaClassPull does; 34 -> 47 after merging main with #110 WP-RIG),
+# ThetaYddCompatV 113 -> 116 (116 -> 119 after merging #110) (ThetaGaussRatio,
+# thetaGaussRatio_holds take it because thetaClassV needs it), PivCountable 118 -> 119, PivGalSurj 76 -> 77 (docstring:
+# existence of changes of base point; whether an ADAPTED one exists is open, not a debt, no consumer).
 # WP-RAW4 (2026-12-28, PR #114, LogShell/ArcIsmPacket.lean, Raw.lean): the Z/2-copies of (Ind2) on the genuine
 # archimedean packets, their invariance of I(S_j; P_inf) and of the archimedean log-volumes, and the positions of
 # M_MOD in the archimedean packets are PROVED with no named hypothesis; no line added, no count changed.
@@ -104,7 +112,7 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-F2 merge of main after #92/#88 (2026-12-27), recounted with shell_lint.sh --debts on the merged tree (main's
 # counts + WP-F2's mentions): PivCountable 77 -> 95, PivGalSurj 35 -> 53, ThetaYddCompat 25 -> 28, ThetaYddCompatV 72 -> 90.
 # Merge of main (#108 WP-IIIC) into PR #102 (WP-CYC), recounted with shell_lint.sh --debts: PivCountable 106 -> 107, PivGalSurj 64 -> 65, ThetaYddCompatV 94 -> 113, EtThCor219Cyc 25 -> 29, EtThThm16V 6 -> 7, TempSlimPiX 48 -> 49 (WP-CYC docstring mentions plus main's; no new debt).
-PivCountable	118	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	119	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -164,7 +172,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	76	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	77	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -396,7 +404,7 @@ AbsTopIIICor110h	30	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # needs it): infPsiEnv, infTheta, infTheta_mem, infPsiTors/Units/Xmu/Perp, thm22_ii_V and docstrings.
 # Recounted with shell_lint.sh --debts on the tree merged with main 5485dee (#90 WP-iii2 merged): ThetaYddCompatV 23 -> 46 (also
 # kumV_mem_infPsiUnits, kumV_mem_infPsiTors, envTrans, cohomologous_transV_thetaClassV); ThetaYddCompat 12 -> 14 (kumFrob, kumFrob_thetaFrob in EtaleTheta/ThetaClassFrob.lean).
-ThetaYddCompat	34	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
+ThetaYddCompat	47	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
 # Review fix of PR #97 (∞Ψ_env := M^×_TM·∞θ^ℕ, Kummer/ThetaLink3.lean): ThetaYddCompatV 46 -> 57, pass-through only
 # (infPsiLim, infTheta_mem_infPsiLim, infUnitKum_le_infPsiLim, infPsiEnv_le_infPsiLim, infTheta_mem_infPsiUnits_iff,
 # ThetaGeomNontriv, infTheta_pow_notMem, infTheta_notMem_infPsiUnits, infPsiUnits_eq, infPsiTors_eq). ThetaGeomNontriv is an
@@ -418,7 +426,7 @@ ThetaYddCompat	34	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chose
 # Merge of main (#108 WP-IIIC, #109 WP-PSI) into PR #110 (WP-RIG), recounted with shell_lint.sh --debts on the merged tree:
 # (Superseded by the merge of #112 below.) ThetaYddCompatV 108 -> 111, EtThThm16V 7 -> 8 (WP-RIG's mentions in ThetaClassVUnique.lean added to main's; no new debt).
 # Merge of main (#102 WP-CYC, #112 WP-PSI2, #113 WP-30b) into PR #110 (WP-RIG), recounted with shell_lint.sh --debts: ThetaYddCompatV 113 -> 116, EtThThm16V 7 -> 8 (WP-RIG's mentions in ThetaClassVUnique.lean added to main's; no new debt).
-ThetaYddCompatV	116	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
+ThetaYddCompatV	119	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
 # Second merge of main (#97 WP-iii3, #100 WP-KAPPA2) into PR #92: EtThCor219 stays deleted; recounted with shell_lint.sh --debts: ThetaYddCompat 14 -> 21, ThetaYddCompatV 57 -> 63 (pass-through from the merged files; the PR's own additions are included).
 EtThCor219Cyc	29	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)); since WP-B0d the ONLY remaining content of the deleted EtThCor219 (per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class (proved for thetaClassV, hx13_thetaClassV); reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N); WP-CYC: at the theta class reduced to ThetaYddCompatV, TempSlimPiX, TempAugSurjV, TempChiGeomV, ThetaCommGenV (etThCor219Cyc_thetaClassV_of, MonoTheta/GenuineCyc.lean), hG proved (gkv_center_free); not found false
 # WP-B0d (2026-12-25, PR #92): the ThetaAutLift conjunct of EtThCor219 ([EtTh] Cor. 2.19(iii), class-level) is no longer a
