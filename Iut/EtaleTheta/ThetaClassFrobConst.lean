@@ -76,6 +76,29 @@ lemma cohomologous_repCocycle_one :
   cohomologous_of_mk_eq φ hφ (c := Quotient.out (1 : ContH1 P M)) (d := 1)
     (by rw [map_one, mk_repCocycle])
 
+/-- **Four pull-backs of a cocycle class** (generic, `ContH1.map_mk` four times): the class
+of `c` pulled back along `f₁, …, f₄` (with `ρ₁`, `id`, `id`, `ρ₄` on coefficients) is the class of
+any cocycle `d` agreeing pointwise with the composite. -/
+theorem map_map_map_map_mk {G₀ G₁ G₂ G₃ G₄ M₀ M₁ M₄ : Type*} [Group G₀] [TopologicalSpace G₀]
+    [Group G₁] [TopologicalSpace G₁] [Group G₂] [TopologicalSpace G₂] [Group G₃]
+    [TopologicalSpace G₃] [Group G₄] [TopologicalSpace G₄] [CommGroup M₀] [TopologicalSpace M₀]
+    [IsTopologicalGroup M₀] [CommGroup M₁] [TopologicalSpace M₁] [IsTopologicalGroup M₁]
+    [CommGroup M₄] [TopologicalSpace M₄] [IsTopologicalGroup M₄] [MulDistribMulAction G₀ M₀]
+    [MulDistribMulAction G₁ M₁] [MulDistribMulAction G₂ M₁] [MulDistribMulAction G₃ M₁]
+    [MulDistribMulAction G₄ M₄]
+    (f₁ : G₁ →* G₀) (hf₁ : Continuous f₁) (ρ₁ : M₀ →* M₁) (hρ₁ : Continuous ρ₁)
+    (h₁ : ∀ g m, ρ₁ (f₁ g • m) = g • ρ₁ m)
+    (f₂ : G₂ →* G₁) (hf₂ : Continuous f₂) (h₂ : ∀ g m, MonoidHom.id M₁ (f₂ g • m) = g • m)
+    (f₃ : G₃ →* G₂) (hf₃ : Continuous f₃) (h₃ : ∀ g m, MonoidHom.id M₁ (f₃ g • m) = g • m)
+    (f₄ : G₄ →* G₃) (hf₄ : Continuous f₄) (ρ₄ : M₁ →* M₄) (hρ₄ : Continuous ρ₄)
+    (h₄ : ∀ g m, ρ₄ (f₄ g • m) = g • ρ₄ m)
+    (c : ContH1.cocycles G₀ M₀) (d : ContH1.cocycles G₄ M₄)
+    (h : ∀ g, ρ₄ (ρ₁ (c (f₁ (f₂ (f₃ (f₄ g)))))) = d g) :
+    ContH1.map f₄ hf₄ ρ₄ hρ₄ h₄ (ContH1.map f₃ hf₃ (MonoidHom.id M₁) continuous_id h₃
+      (ContH1.map f₂ hf₂ (MonoidHom.id M₁) continuous_id h₂
+        (ContH1.map f₁ hf₁ ρ₁ hρ₁ h₁ (ContH1.mk c)))) = ContH1.mk d :=
+  congrArg ContH1.mk (Subtype.ext (funext h))
+
 end Iut.EtaleTheta.Env
 
 namespace Iut.EtaleTheta.CoordChange
@@ -177,7 +200,10 @@ lemma cohomologous_repCocycle_kumPull (ψ : P' →* MulAut (Mu n Ω)) (hψ : ∀
     (hα : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) c) :
     Cohomologous ψ (Env.repCocycle (kumPull k n φ hφ hcomp c))
       (fun g => KummerTheory.muMap n (kbar k Ω) Ω (kummerFun α (smul_pow_of_pow_eq hα) (φ g))) :=
-  Env.cohomologous_of_mk_eq ψ hψ (by rw [Env.mk_repCocycle, kumPull_eq n φ hφ hcomp c α hα])
+  Env.cohomologous_of_mk_eq ψ hψ (c := Quotient.out (kumPull k n φ hφ hcomp c))
+    (d := ContH1.cocyclesMap φ hφ (KummerTheory.muMap n (kbar k Ω) Ω)
+      continuous_of_discreteTopology hcomp (kummerCocycle α (smul_pow_of_pow_eq hα)))
+    ((Env.mk_repCocycle _).trans (kumPull_eq n φ hφ hcomp c α hα))
 
 end KumConst
 
@@ -279,6 +305,7 @@ def kumAug : Kˣ →* ContH1 P (Mu N (Ω E)) :=
     muMap_piToGk_smul (galoisData E ℓ M false) N
       (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV)) ζ
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- `kumAug` with the Kummer class written with a given root `α` (`kumPull_eq`). -/
 lemma kumAug_eq (a : Kˣ) (α : (kbar K (Ω E))ˣ)
     (hα : α ^ N = Units.map (algebraMap K (kbar K (Ω E)) : K →* kbar K (Ω E)) a) :
@@ -292,6 +319,7 @@ lemma kumAug_eq (a : Kˣ) (α : (kbar K (Ω E))ˣ)
 
 set_option maxHeartbeats 1000000 in
 -- `ι` at the Tate-curve objects is slow to unify
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- **The Kummer class of `a ∈ K^×`, through the level and `ι`, is the Galois Kummer class
 pulled back along the augmentation** (**proved**): for `a ∈ K^×`,
 `kumLev j (constUnit a) = (aug|_P)^* κ_K(a)`. From `kummerMap_const` and
@@ -301,15 +329,18 @@ theorem kumLev_constUnit (j : ℕ) (a : Kˣ) :
         (constUnit (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)) a) =
       kumAug O hV P N a := by
   have hα := kummerRoot_pow N K (kbar K Ωq) a
-  rw [kumAug_eq O hV P N a _ (kbarHom_pow (omegaEquiv hC).symm.toAlgHom hα)]
-  unfold kumLev
-  simp only [MonoidHom.comp_apply, kummerMapTempered]
-  rw [kummerMap_constUnit_eq _ N a _ hα]
-  simp only [toTempMu, resLevel, ContH1.map_mk]
-  exact congrArg ContH1.mk (Subtype.ext (funext fun γ =>
-    muEquiv_kummerFun (omegaEquiv hC) N a _ hα _ _
-      (piToGk_toLevel_iotaP hgp hC O hV T hC1 P h1 j γ)))
+  refine Eq.trans ?_ (kumAug_eq O hV P N a _ (kbarHom_pow (omegaEquiv hC).symm.toAlgHom hα)).symm
+  refine Eq.trans (congrArg (fun x => ContH1.map (iotaP hgp hC O hV T P h1)
+      (continuous_iotaP hgp hC O hV T P h1) (muMap hC N).toMonoidHom
+      continuous_of_discreteTopology (fun γ ζ => muMap_iota_smul hgp hC O hV N γ ζ)
+      (resLevel hC1 j N (toTempMu (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)) O
+        (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) N x)))
+      (kummerMap_constUnit_eq _ N a _ hα)) ?_
+  refine Env.map_map_map_map_mk _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ fun γ => ?_
+  exact muEquiv_kummerFun (omegaEquiv hC) N a _ hα _ _
+    (piToGk_toLevel_iotaP hgp hC O hV T hC1 P h1 j γ)
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- **A representative of `kumAug a`** (**proved**, `cohomologous_repCocycle_kumPull`): for any
 `N`-th root `α ∈ K̄` of `a`, the representative cocycle of `(aug|_P)^* κ_K(a)` is cohomologous to
 `γ ↦ aug(γ)(α)/α`. -/
