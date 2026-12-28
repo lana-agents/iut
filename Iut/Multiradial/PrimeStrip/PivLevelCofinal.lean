@@ -98,8 +98,8 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
 theorem isEquivariant_of_subsingleton {Lv' Lv : Level O R A} [Subsingleton Lv'.L.H]
     (ℓ : LevelHom O R A Lv' Lv) : ℓ.IsEquivariant := by
   intro h
-  rw [Subsingleton.elim h 1, map_one, map_one]
-  rfl
+  rw [Subsingleton.elim h 1, map_one, map_one, map_one]
+  exact (Category.id_comp _).trans (Category.comp_id _).symm
 
 end Equivariant
 

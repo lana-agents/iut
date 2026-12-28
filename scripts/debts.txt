@@ -104,10 +104,21 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # WP-F2 merge of main after #92/#88 (2026-12-27), recounted with shell_lint.sh --debts on the merged tree (main's
 # counts + WP-F2's mentions): PivCountable 77 -> 95, PivGalSurj 35 -> 53, ThetaYddCompat 25 -> 28, ThetaYddCompatV 72 -> 90.
 # Merge of main (#108 WP-IIIC) into PR #102 (WP-CYC), recounted with shell_lint.sh --debts: PivCountable 106 -> 107, PivGalSurj 64 -> 65, ThetaYddCompatV 94 -> 113, EtThCor219Cyc 25 -> 29, EtThThm16V 6 -> 7, TempSlimPiX 48 -> 49 (WP-CYC docstring mentions plus main's; no new debt).
-# WP-CTBL (2026-12-28, branch wp-ctbl, in progress): the source attribution "[SemiAnbd] Prop 3.2" was wrong (Prop 3.2 is
-# the Grothendieck conjecture for temperoids). Countability of the tempered group: [SemiAnbd] Def 3.1 (i), Rem 3.1.1,
-# Ex 3.10 (references/semianbd.txt l.1558-1581, l.2075-2185; citing [André] §4). Being reduced to a level/model statement.
-PivCountable	118	MR18	dominating sequence of pointed Galois objects of X_v (tfg model); cf. [SemiAnbd] Def 3.1 (i), Ex 3.10
+# WP-CTBL (2026-12-28, PR #118, PrimeStrip/PivLevelCofinal.lean): PivCountable is no longer a named debt; its line is
+# removed. It is PROVED from the new debt PivLevelCofinal (pivCountable_of_levelCofinal; generic hctbl_of_levelCofinal:
+# tfg's universal objects of levels with trivial H, lifted by GaloisObject.exists_hom_fibreMap; A is trivial for X_v,
+# subsingleton_DGv_A). PivCountable stays a defined Prop taken by the consumers (pass-through, 125 mentions, no
+# longer ratcheted). Phase1StripHyp now contains PivLevelCofinal instead of PivCountable (Phase1StripHyp.pivCountable).
+# The old source "[SemiAnbd] Prop 3.2" was wrong (Prop 3.2 is the Grothendieck conjecture for temperoids);
+# [SemiAnbd] Def 3.1 (i), Rem 3.1.1, Ex 3.10 (references/semianbd.txt l.1558-1581, l.2075-2185) concern Andre's group,
+# not the pointed Galois objects of tfg's category.
+# PivLevelCofinal: NO PUBLISHED SOURCE IN THIS FORM (expected true; not shown false or ill-posed as formalised). Expected
+# proof: finitely many connected finite etale covers of X_v of each degree ([SGA1] Exp. IX Thm 6.1, Exp. XII/XIII; finitely
+# many extensions of K_v of each degree) and countably many projective models up to domination (semistable reduction,
+# resolution of indeterminacy by blow-ups of closed points, Liu AGAC §9.2; the countability itself is not in the literature
+# in this form). Count: definitions, statement and docstrings in PivLevelCofinal.lean, Input.lean, Main.lean, Thm311.lean.
+# PivGalSurj 76 -> 77 (re-wrapped docstring in Thm311.lean).
+PivLevelCofinal	21	WP-CTBL	cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -167,7 +178,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	76	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	77	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
@@ -319,7 +330,8 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-ARC3 (PR #105): 14 -> 15: the section variable of Lattice/BiCoricArcVert.lean (vertArcVdash_image,
 # StepAll/PathAll/biCoricAll, restrictAll_etalePicture), used, as in BiCoric.lean, for the mono-analyticisation in
 # the vertical arrows at V^non (vertVdash) and for vert_nonempty; it is the third conjunct of thm311_i.
-Phase1StripHyp	19	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+# WP-CTBL (PR #118): Phase1StripHyp 19 -> 22 (Phase1StripHyp.pivCountable and its docstring, Input.lean).
+Phase1StripHyp	22	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivLevelCofinal, PivGalSurj (v in V^bad; PivRatPoint removed, proved; PivCountable proved from PivLevelCofinal), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC and
 # CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
 # hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
