@@ -67,7 +67,10 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   theta class `thetaClassV` of the genuine `Π_v` (WP-B0c, PR #73, merged) exists only under the
   flagged hypothesis `ThetaYddCompatV` and is not used, and `Ψ^ss_gau` has no field
   values that could be placed into the packets (its values are formal symbols), so (b) is not
-  embedded into the packets either.
+  embedded into the packets either. The splitting monoid `Ψ⊥_LGP` itself enters the raw output
+  as the component (b') `splitPosF` (`RawSplit.lean`; since WP-PSI defined from the Kummer
+  classes `PsiLGP.psiLGP`, `Multiradial/PsiLGP.lean`); `Ψ^ss_gau` is kept here because WP-K/WP-ii
+  use `gaussRun`.
 * **(a), archimedean packets** (`arcIntegralF`, datum `arcIntegralRun`, WP-ARC): `P ↦ ∏_j
   Set (log(S_j; D⊢_∞))` in the coordinates of the model (`LogShell.ArcPkt`, `⊗_{t ≤ j} ⊕_{v ∈ V^arc}
   ℂ` as a real Hilbert space); the datum is the closed unit ball of the tensor product Hermitian
