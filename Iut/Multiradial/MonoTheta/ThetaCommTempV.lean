@@ -59,8 +59,8 @@ not proved.
   tfg's Theorem B (`exists_chiTemp_ne_one`), the geometric `δ` of normalised graph character `1`
   (`exists_normChar_geom`, WP-CYC3), so that `Δ^tp_X̲ = δ^ℤ · Δ^tp_Y̲`.
 
-Proof (generic, `Env/ThetaCommTop.lean`): `[[Δ_X, Δ_X], Δ_X] = γ_3(Δ_X)` is closed (Nikolov–Segal), so
-`Δ_X^Θ` is Hausdorff; the image of `[Δ^tp_X̲, Δ^tp_X̲]` is `{⁅p, δ̄⁆ | p ∈ P}` (class `2`), compact,
+Proof (generic, `Env/ThetaCommTop.lean`): `[[Δ_X, Δ_X], Δ_X] = γ_3(Δ_X)` is closed
+(Nikolov–Segal), so `Δ_X^Θ` is Hausdorff; the image of `[Δ^tp_X̲, Δ^tp_X̲]` is `{⁅p, δ̄⁆ | p ∈ P}` (class `2`), compact,
 hence closed; by density and continuity of the commutator it contains `[Δ_X̲^Θ, Δ_X̲^Θ]`.
 
 Inputs actually used: `thetaCommTempV_of_top` uses `Π_v` only through tfg's `temperedPi1` of

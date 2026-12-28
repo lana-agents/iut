@@ -20,7 +20,8 @@ the Weil pairing or any coordinates on `Δ_X^{ab}`:
 * **closedness** (`IsClosed (thetaKernel (deltaPi D₂))`): `[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X`,
   so that `Δ_X^Θ` (with the quotient topology) is Hausdorff. `isClosed_thetaKernel_of` derives it
   from the statement `NikolovSegalLCSClosed` (Nikolov–Segal: the lower central series of a
-  finitely generated profinite group is closed; see its docstring) and the topological finite generation of `Δ_X`.
+  finitely generated profinite group is closed; see its docstring) and the topological finite
+  generation of `Δ_X`.
 * **a compact vertex line** (`CoverVertexLine PY`): a compact commutative subgroup `P` of the
   image `T` of `Δ^tp_X̲` in `Δ_X^Θ` such that the image of `Δ^tp_X̲ ∩ PY` lies in `P · Z(Δ_X^Θ)`;
   together with a geometric `δ` with `χ(δ) = 1` for `PY = Ker χ`.
@@ -117,8 +118,8 @@ theorem isClosed_map_commutator_of_vertexLine [T2Space Q] {G : Type*} [Group G] 
     obtain ⟨p', hp', z', hz', hb''⟩ := hY b' hb'Y
     rw [hb', hQ.commutatorElement_mul_center_right _ _ hz, map_mul, hb'', ← mul_assoc,
       hQ.commutatorElement_mul_center_left _ _ hz', hQ.commutatorElement_mul_left,
-      commutatorElement_eq_one_iff_mul_comm.2 (hPcomm p' hp' p hp), mul_one, ← commutatorElement_inv,
-      map_zpow]
+      commutatorElement_eq_one_iff_mul_comm.2 (hPcomm p' hp' p hp), mul_one,
+      ← commutatorElement_inv, map_zpow]
     have h1 : ⁅(p : Q), θ δ ^ m⁆ = (φ ⟨p, hp⟩) ^ m := by
       rw [hφ]
       exact map_zpow (commRightMonoidHom hQ p) (θ δ) m
@@ -166,7 +167,8 @@ def NikolovSegalLCSClosed : Prop :=
 `γ_3(G) = lowerCentralSeries G 2`). -/
 theorem isClosed_thetaKernel_of (hNS : NikolovSegalLCSClosed.{u}) {G : Type u} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
-    [TotallyDisconnectedSpace G] (hfg : ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) :
+    [TotallyDisconnectedSpace G]
+    (hfg : ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) :
     IsClosed (thetaKernel G : Set G) := by
   have h : thetaKernel G = (⊤ : Subgroup G).lowerCentralSeries 2 := by
     rw [thetaKernel, Subgroup.lowerCentralSeries_succ, Subgroup.top_lowerCentralSeries_one]
@@ -251,7 +253,8 @@ theorem coverCommTemp_of_top (hdense : DenseRange (tempToDelta (D₁ := D₁) O 
     QuotientGroup.continuous_mk.comp (continuous_coverDeltaMap hH hHL)
   have hL : (coverDeltaTheta hH hHL : Set (deltaTheta D₂)) ⊆ closure (Set.range θ) := by
     rintro _ ⟨x, rfl⟩
-    have hx : x ∈ closure (Set.range (tempToDelta (D₁ := D₁) O V hV)) := hdense.closure_eq ▸ Set.mem_univ x
+    have hx : x ∈ closure (Set.range (tempToDelta (D₁ := D₁) O V hV)) :=
+      hdense.closure_eq ▸ Set.mem_univ x
     refine (map_mem_closure hg hx fun y hy => ?_)
     obtain ⟨a, rfl⟩ := hy
     exact ⟨a, rfl⟩
