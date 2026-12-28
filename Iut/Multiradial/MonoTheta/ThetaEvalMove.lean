@@ -574,6 +574,88 @@ theorem thetaClassPull_movedEval_div (a : ℤ) (j : ℕ) (u u₀ : Kˣ)
     map_mul, IntermediateField.coe_mul, IntermediateField.coe_mul]
   field_simp
 
+include hi in
+/-- **"The theta class divides label `a` by label `0` to the Kummer character of `g`"**
+(generic form of `MonoTheta.ThetaGaussRatio`, which documents it), at a fixed base point `V` and
+subgroup `P` (`ThetaYddCompat`). A definition (a statement); no property is asserted here. -/
+def ThetaGaussRatioG (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : ℤ) (j : ℕ) (u u₀ : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) (hu₀ : u₀ ^ (2 * (j + 1)) = evalPoint s i 0)
+    (g : K) : Prop :=
+  haveI := thetaSysL_fact h2 h12 hs O hO
+  haveI := thetaSysL_etale h2 h12 hs O hO
+  ∃ (x x₀ : RatPoint (fieldData (transcendental_tau t.tateCurve) (thetaSysL h2 h12 hs O hO j)
+      (thetaSysL_open h2 h12 hs O hO j))),
+    LiesOverEval h2 h12 hs hO hi a j u hu x ∧ LiesOverEval h2 h12 hs hO hi 0 j u₀ hu₀ x₀ ∧
+    ∀ (γ γ₀ : TempPi (galoisData E ℓ M false) O V hV)
+      (hγ : MovedEvalAt h2 h12 hs hO hgp hC hV j x γ)
+      (hγ₀ : MovedEvalAt h2 h12 hs hO hgp hC hV j x₀ γ₀) (hP : γ ∈ P) (hP₀ : γ₀ ∈ P),
+      augT (galoisData E ℓ M false) O V hV γ = augT (galoisData E ℓ M false) O V hV γ₀ →
+      ∀ β : kbar K (Ω E), (β : Ω E) ^ (j + 1) = algebraMap K (Ω E) g → (β : Ω E) ≠ 0 →
+      ((Mu.val (ContH1.evalTriv (⟨γ, hP⟩ : P) (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ)
+        (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) =
+        ((augT (galoisData E ℓ M false) O V hV γ β : kbar K (Ω E)) : Ω E) / β *
+        ((Mu.val (ContH1.evalTriv (⟨γ₀, hP₀⟩ : P) (MovedEvalAt.smul_mu h2 h12 hs hO hgp hC hV hγ₀)
+          (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E)
+
+include hi in
+/-- **`ThetaGaussRatioG` holds for `g = s^{−a²}`** (proved; `thetaClassPull_movedEval_div`). -/
+theorem thetaGaussRatioG_holds (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : ℤ) (j : ℕ) (u u₀ : Kˣ)
+    (hu : u ^ (2 * (j + 1)) = evalPoint s i a) (hu₀ : u₀ ^ (2 * (j + 1)) = evalPoint s i 0)
+    (g : K) (hg : (s : K) ^ (-a ^ 2) = g) :
+    ThetaGaussRatioG h2 h12 hs hO hgp hC hV hi P h1 a j u u₀ hu hu₀ g := by
+  obtain ⟨x, x₀, hx, hx₀, H⟩ := thetaClassPull_movedEval_div h2 h12 hs hO hgp hC hi a j u u₀ hu hu₀
+  exact ⟨x, x₀, hx, hx₀, fun γ γ₀ hγ hγ₀ hP hP₀ hσ β hβ hβ0 =>
+    H V hV γ γ₀ hγ hγ₀ P h1 hP hP₀ hσ β (hg ▸ hβ) hβ0⟩
+
 end Move
 
+/-! ### At the genuine `Π_v` -/
+
+section Genuine
+
+open NumberField Anabelian Anabelian.Genuine Iut.Multiradial.PrimeStrip
+open Iut.Multiradial.PsiLGP Iut.Multiradial.PsiLGPTheta
+
+variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
+variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
+
+include hi in
+/-- **"At `Π_v`, the theta class divides label `j + 1` by label `0` to the Gaussian factor"**:
+`ThetaGaussRatioG` at the data of `D` (`X̲_v`, its Tate structure, `s_v`, `O_v`), the base point
+`Vv D v` of `Π_v`, `P = Π^tp_Ÿ̲ = piYddTemp hv` (so the class is `thetaClassV hv (m+1) h`, by
+definition of `thetaClassV`), the label `j + 1`, the level `m`, and
+`g = (svSign^{j+1} · (q_v^{(j+1)²})^ℓ)^{−1}` (`gaussUnit v j = q_v^{(j+1)²}`, so
+`κ(g) = (κ(±1)^{j+1}·gaussEt_j^ℓ)^{−1}`). Spelled out: there are MR14's rational points `x` over
+`u` (label `j + 1`) and `x₀` over `u₀` (label `0`) such that for all `γ, γ₀ ∈ Π^tp_Ÿ̲ ⊆ Π_v`
+which are Galois elements at base points over `x`, `x₀` moved to `Vv` along adapted changes of
+base point (`MovedEvalAt`) and **have the same image `σ ∈ G_{K_v} = Gal(k̄/K_v)`**,
+`θ(γ) = σ(β)/β · θ(γ₀)` for every `(m+1)`-th root `β ∈ k̄` of `g`. **A definition (a
+statement).** -/
+abbrev ThetaGaussRatio (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
+    (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))
+    (hu₀ : u₀ ^ (2 * (m + 1)) = evalPoint (sv hv) i 0) : Prop :=
+  ThetaGaussRatioG (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
+    (tateS hv).hC (Vv_comap D v) hi (piYddTemp hv) h ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀
+    (((svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ : (Kv D v)ˣ) : Kv D v)
+
+include hi in
+/-- **The Gaussian factor `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` from the theta class of `Π_v`**
+(proved; takes the flagged `ThetaYddCompatV hv` only because `thetaClassV` needs it):
+`ThetaGaussRatio` holds. From `thetaGaussRatioG_holds` and `PsiLGPTheta.sv_zpow_neg_sq`. -/
+theorem thetaGaussRatio_holds (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
+    (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))
+    (hu₀ : u₀ ^ (2 * (m + 1)) = evalPoint (sv hv) i 0) :
+    ThetaGaussRatio hv hi h j m u u₀ hu hu₀ :=
+  thetaGaussRatioG_holds (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+    hgp_Xv_le (tateS hv).hC (Vv_comap D v) hi (piYddTemp hv) h ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀
+    _ (by rw [← Units.val_zpow_eq_zpow_val, sv_zpow_neg_sq])
+
+end Genuine
+
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes (see
+-- `Iut/Util/SkipPremiseIndex.lean`)
+skip_premise_index
