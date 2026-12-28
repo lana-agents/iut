@@ -512,6 +512,53 @@ theorem thetaGaussRecoveredG_holds [IsDiscreteValuationRing O]
 
 end Exists
 
+/-! ### Gap (6): `Gal(k̄/K)` against `Gal(Q/K)` through a `K`-embedding (generic) -/
+
+section GalComp
+
+open Iut.Multiradial.PsiLGPTheta
+
+variable {K Q Ω : Type*} [Field K] [Field Q] [Field Ω] [Algebra K Q] [Algebra K Ω] [Normal K Q]
+
+/-- The restriction `resOf ψ τ` of an automorphism `τ` fixing the `n`-th roots of unity of `Ω`
+acts trivially on `μ_n(Q)` (`ψ` is injective and `ψ ∘ resOf ψ τ = τ ∘ ψ`). -/
+theorem resOf_smul_mu (ψ : Q →ₐ[K] Ω) (τ : Ω ≃ₐ[K] Ω) (n : ℕ)
+    (hτ : ∀ y : Ω, y ^ n = 1 → τ y = y) (ζ : Mu n Q) : resOf ψ τ • ζ = ζ := by
+  apply Mu.ext
+  apply Units.ext
+  rw [Mu.val_smul_coe]
+  apply ψ.toRingHom.injective
+  change ψ (resOf ψ τ ((Mu.val ζ : Qˣ) : Q)) = ψ ((Mu.val ζ : Qˣ) : Q)
+  rw [resOf_apply]
+  exact hτ _ (by rw [← map_pow, ← Units.val_pow_eq_pow_val, Mu.val_pow_n, Units.val_one, map_one])
+
+variable [Algebra.IsIntegral K Q] {n : ℕ} [HasKummerRoots n K Q]
+
+/-- **The Kummer class of `a` at the restriction of `τ`, read in `Ω` through `ψ`, is `τβ/β`**
+(proved): for `τ ∈ Gal(Ω/K)` fixing `μ_n(Ω)` and any `n`-th root `β ∈ Ω` of `a`, the value of
+`κ_n(a) ∈ H¹(Gal(Q/K), μ_n(Q))` at `resOf ψ τ` (which acts trivially on `μ_n(Q)`, so the value
+does not depend on the cocycle) maps under `ψ` to `τβ/β` (`kummer_eq`, `resOf_apply`,
+`div_root_eq`). -/
+theorem psi_evalTriv_kummer (ψ : Q →ₐ[K] Ω) (a : Kˣ) (τ : Ω ≃ₐ[K] Ω)
+    (hτ : ∀ y : Ω, y ^ n = 1 → τ y = y) {β : Ω} (hβ : β ^ n = algebraMap K Ω a) (hβ0 : β ≠ 0) :
+    ψ ((Mu.val (ContH1.evalTriv (resOf ψ τ) (resOf_smul_mu ψ τ n hτ) (kummer n K Q a)) : Qˣ) :
+      Q) = τ β / β := by
+  set α := kummerRoot n K Q a
+  have hα := kummerRoot_pow n K Q a
+  rw [kummer_eq a α hα, ContH1.evalTriv_mk]
+  change ψ (((resOf ψ τ • α / α : Qˣ)) : Q) = _
+  rw [Units.val_div_eq_div_val]
+  change ψ (resOf ψ τ (α : Q) / (α : Q)) = _
+  rw [map_div₀, resOf_apply]
+  have hα0 : ψ (α : Q) ≠ 0 := (map_ne_zero_iff _ ψ.toRingHom.injective).2 α.ne_zero
+  have hαn : (α : Q) ^ n = algebraMap K Q a := by
+    rw [← Units.val_pow_eq_pow_val, hα]
+    rfl
+  exact div_root_eq τ.toRingEquiv.toRingHom n hτ hα0 hβ0
+    (by rw [← map_pow, hαn, AlgHom.commutes, hβ])
+
+end GalComp
+
 /-! ### At the genuine `Π_v` -/
 
 section Genuine
@@ -573,6 +620,45 @@ theorem thetaGaussRecovered_holds (hc : PivCountable D v) (hsurj : PivGalSurj D 
     hd (piYddTemp hv) h {gammaV hv}
     (fun V' hV' ηF τ hτ => moved_mem_piYddTemp hv V' hV' ηF τ (hτ _ (Finset.mem_singleton_self _)))
     ((j.1 + 1 : ℕ) : ℤ) m u u₀ hu hu₀ _ (by rw [← Units.val_zpow_eq_zpow_val, sv_zpow_neg_sq])
+
+section GaussKummer
+
+attribute [local instance] Iut.Multiradial.PrimeStrip.padicAlg
+
+include hi in
+/-- **Gap (6) of WP-PSI3: the scalar of `thetaGaussRecovered_holds` is the Kummer class of the
+Gaussian factor in `H¹(Gal(\bar{ℚ}_p/K_v), μ_{m+1})`** (proved). For every `K_v`-embedding
+`ψ : \bar{ℚ}_p → k̄` (`k̄ ⊆ Ω_v` the constants), every `σ ∈ G_{K_v} = Gal(k̄/K_v)` fixing
+`μ_{m+1}(k̄)` and every `(m+1)`-th root `β ∈ k̄` of `g = (svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}`:
+`σβ/β = ψ(y(σ|_{\bar{ℚ}_p}))`, where `y` is the mod-`(m+1)` reduction (`h1Proj`) of
+`(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1} ∈ H¹(Gal(\bar{ℚ}_p/K_v), Ẑ(1))` and `σ|_{\bar{ℚ}_p} = resOf ψ σ`
+acts trivially on `μ_{m+1}` (so the value does not depend on the cocycle). With
+`thetaGaussRecovered_holds`: on `Fix(T) ∩ Fix(μ_{m+1})`, `θ(γ) = ψ(y(σ|_{\bar{ℚ}_p}))·θ(γ₀)`.
+(`psi_evalTriv_kummer`, `h1Proj_kummerZHat`, `gaussEt = kum ∘ gaussUnit` by definition.) -/
+theorem gaussKummer_eval (j : Fin (Iut.Wall.nC D)) (m : ℕ)
+    (ψ : PadicAlgCl (pv D v) →ₐ[Kv D v] kbar (Kv D v) (OmV D v)) (σ : GKV D v)
+    (hσ : ∀ y : kbar (Kv D v) (OmV D v), y ^ (m + 1) = 1 → σ y = y)
+    (β : kbar (Kv D v) (OmV D v))
+    (hβ : (β : OmV D v) ^ (m + 1) = algebraMap (Kv D v) (OmV D v)
+      (((svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ : (Kv D v)ˣ) : Kv D v))
+    (hβ0 : (β : OmV D v) ≠ 0) :
+    ((ψ ((Mu.val (ContH1.evalTriv (resOf ψ σ) (resOf_smul_mu ψ σ (m + 1) hσ)
+      (h1Proj (Kv D v) (PadicAlgCl (pv D v)) ⟨m + 1, Nat.cast_add_one_ne_zero m⟩
+        (kum v (svSign hv) ^ (j.1 + 1) * gaussEt v j ^ D.ℓ)⁻¹)) :
+        (PadicAlgCl (pv D v))ˣ) : PadicAlgCl (pv D v)) : kbar (Kv D v) (OmV D v)) : OmV D v) =
+      ((σ β : kbar (Kv D v) (OmV D v)) : OmV D v) / β := by
+  have hy : (kum v (svSign hv) ^ (j.1 + 1) * gaussEt v j ^ D.ℓ)⁻¹ =
+      kum v (svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ := by
+    rw [map_inv, map_mul, map_pow, map_pow]
+    rfl
+  have hβ' : β ^ (m + 1) = algebraMap (Kv D v) (kbar (Kv D v) (OmV D v))
+      (((svSign hv ^ (j.1 + 1) * gaussUnit v j ^ D.ℓ)⁻¹ : (Kv D v)ˣ) : Kv D v) :=
+    Subtype.ext (by rw [IntermediateField.coe_pow]; exact hβ)
+  have hβ0' : β ≠ 0 := fun h0 => hβ0 (by rw [h0]; rfl)
+  rw [hy, kum, h1Proj_kummerZHat, ← IntermediateField.coe_div]
+  exact congrArg Subtype.val (psi_evalTriv_kummer ψ _ σ hσ hβ' hβ0')
+
+end GaussKummer
 
 end Genuine
 
