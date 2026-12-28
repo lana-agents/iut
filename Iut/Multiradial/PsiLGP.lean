@@ -144,7 +144,7 @@ def gaussUnit (j : Fin (Iut.Wall.nC D)) : (Kv D v)ˣ :=
     ((gaussUnit v j : (Kv D v)ˣ) : Kv D v) = Iut.ThetaLink.gaussGen D (D.V.sectFin v) j := rfl
 
 /-- **The field-side splitting monoid `Ψ⊥_FLGP = μ_{2l}(K_v) · (q_v^{j²})_j^ℕ`** (IUT III,
-Prop. 3.5 (ii)(c); IUT II, Def. 2.4 (i)), as families of units. -/
+Prop. 3.5 (ii)(c); IUT III, Def. 2.4 (i)), as families of units. -/
 def perpUnits : Submonoid (Fin (Iut.Wall.nC D) → (Kv D v)ˣ) where
   carrier := {x | ∃ ζ : (Kv D v)ˣ, ζ ^ (2 * D.ℓ) = 1 ∧ ∃ N : ℕ, x = fun j => ζ * gaussUnit v j ^ N}
   mul_mem' := by

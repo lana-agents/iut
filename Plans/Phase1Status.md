@@ -27,11 +27,13 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   `thm311_ii_c_logKummer`, and WP-PSI's `thm311_ii_b_psiLGP`, `thm311_ii_b_psiLGP_units`,
   `thm311_ii_b_psiLGP_log` ((ii)(b) for the Kummer image `Ψ^⊥_LGP`). (iii) is WP-iii's partial result: (iii)(a) (`Kummer.thm311_iii_a`) and the
   `F_mod`-insulation of (iii)(d) (`Kummer.fmod_unit_insulated`), at `V^non` only, and (WP-IIID) the
-  κ-coric part of (iii)(d) at `V^non` (`Kappa.Genuine.thm311iiidKappa`, §1.3). (iii)(b) now exists
+  κ-coric part of (iii)(d) at `V^non` (`Kappa.Genuine.thm311iiidKappa`, §1.3), and (WP-IIIC) a part of
+  (iii)(c) at `V^bad` (`Kummer.thm311iiicV`, §1.3), conditional on the flagged `ThetaYddCompatV`, which is
+  a hypothesis inside that conjunct (not part of `Phase1Hyp`). (iii)(b) now exists
   at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a) conjugated by `natEnv`), but is
   not included in `Thm311iii`/`thm311`; see `Kummer.thm311_iii_partial`. Several conjuncts hold
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
-  ((ii)(b) beyond the Kummer image, the Frobenioids of (ii)(c), (iii)(b) in `thm311`, (c), much of (iii)(d), `V^arc` in (ii) and (iii))
+  ((ii)(b) beyond the Kummer image, the Frobenioids of (ii)(c), (iii)(b) in `thm311`, most of (iii)(c), much of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
 - **`thm311` may be vacuous.** `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
@@ -121,7 +123,7 @@ Left out of `Thm311ii` on purpose: `thm311_ii_b_gen` (by construction, and about
 `Ψ^⊥`), `thm311_ii_a_logVol` (a restatement of WP-L's Prop 1.2 (iii), valid for every strip alike), and
 the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 
-### 1.3 `Thm311iii D h`: pieces of Theorem 3.11 (iii) (`Kummer/ThetaLink.lean`, `Kappa/Thm311iiid.lean`)
+### 1.3 `Thm311iii D h`: pieces of Theorem 3.11 (iii) (`Kummer/ThetaLink.lean`, `Kappa/Thm311iiid.lean`, `Kummer/Thm311iiic.lean`)
 
 | Conjunct (Lean source) | Paper | How it holds |
 |---|---|---|
@@ -130,6 +132,7 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 | some `φ` is induced by no isomorphism of `D⊢_△` (`fmuInduced_not_full`) | Thm 1.5 (iii): "not full" (IUT II Rem 1.8.1) | **Proved** (`1 + p` is a non-torsion unit) |
 | integral Kummer classes of `M^⊛_mod(†D^⊚)` have trivial image in `O^{×μ}` (`fmod_unit_insulated`) | (iii)(d), insulation of Rem 2.3.2 | **Proved** from Prop 3.10 (ii) (WP-C2's `nonInterference`). For an arbitrary homomorphism `F_mod^× → O^×`, not the embedding at `v` |
 | `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)` (WP-IIID, `thm311iiidKappa`; `prRat D` constructed and proved by WP-SGA) | (iii)(d), the poly-isomorphisms of the κ-coric data `{π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j → M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j})` induced by isomorphisms of `D^⊚`s, at `v ∈ V^non` | Seven conjuncts. **Proved:** (1) for every isomorphism `a : A ⟶ B` of `D^⊚`s and identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`, the induced poly-isomorphism `kapPoly (prRat D) a eA eB ⊆ π₁^{rat}` is nonempty (from `Mmod.allRelated`, i.e. `hEl`, `hDGC`, `hS`, `hj`, and the surjectivity of `prRat D`: the conjugating element of `N(π₁(C̲_K))` is lifted); (2) functoriality `kapPoly b · kapPoly a ⊆ kapPoly (a ≫ b)`; (3) stability under `ker(prRat)` (the indeterminacy of IUT I Ex 5.1 (i)); (4) every `γ ∈ π₁^{rat}` is bijective on `M^{∞κ}` and `M^{∞κ×}` (content: WP-KAPPA2's `apply_mem_MInfKappa`; `F_mod^×` fixed), and `γ(πf) = (γπγ⁻¹)(γf)` (formal); (5) `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}`; (6) the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` (all `ι : F̄ ↪ \bar{(F_mod)_v}`, all `Φ` over `ι`) is stabilized by every `γ` (`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`); (7) every localization maps `M^{∞κ}` into `M^{∞κ}_v`. **Definition / by construction:** `kapPoly` (uses `A`, `B` only through `eA`, `eB`, the class `a` and `prRat`); the pair is the genuine `GalMod D ↷ MInfKappa D`, the same for every `D^⊚` (**not** reconstructed from an abstract `π₁(†D^⊚)`); the compatibility with the horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain") holds **by construction**, since nothing depends on an `F^{⊢×μ}`-prime-strip (no Lean statement). **Not formalised:** the labels `j` and their symmetrizing isomorphisms (IUT II Cor 4.7 (ii)); `V^arc`; the Kummer classes in `lim→_H H¹(H, μ_Ẑ)` and the compatibility of `γ` with them; the evaluation maps of (ii)(c) up to (Ind1)–(Ind3); the Kummer isomorphisms of the first display of (ii) beyond (a). Uses the new debt `AbsTopIIIThm19Rat` (§3.1) |
+| `∀ v (hv : v ∈ V^bad) (hY : ThetaYddCompatV hv), Kummer.Thm311iiicV hv hY` (WP-IIIC, `Kummer.thm311iiicV`; uses `PivCountable`, `PivGalSurj` from `Phase1StripHyp`) | (iii)(c) at `v ∈ V^bad`, for `R^bad` = (av)–(dv) of Thm 2.2 (ii), represented by WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ` at the level `J = Π_v` | **Conditional on the flagged `ThetaYddCompatV hv`** (no published source, possibly false as formalised; a hypothesis **inside** the conjunct, so it is vacuous at `v` if the flag fails). Five conjuncts. (1) (av): `∞θ ∈ ∞Ψ⊥ ⊆ ∞Ψ`, `∞Ψ^μ ⊆ ∞Ψ⊥` (WP-iii3; partly **by definition** of `∞Ψ⊥`). (2) **Proved:** `∞θ` is not a unit, `∞Ψ^× = M^×_TM` (WP-F2), `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ` (new; the algebraic shape of the splitting, not the splitting by evaluation (dv)). (3) **Proved:** the `×μ`-Kummer map `kumXmuV : O^×_{K_v} → ∞Ψ^{×μ}` is surjective and kills torsion; **not** shown injective modulo torsion, so the Kummer poly-isomorphism `∞Ψ^{×μ} ⥲ Ψ^ss_cns(F⊢_△)^{×μ}_v` is not constructed. (4) (cv): transition isomorphisms of the projective system of environments (WP-iii3's `envTrans`; proved content: compatibility of the classes in `N`). (5) For every `φ : ∞Ψ^{×μ} → O^{×μ}(G_v)` and **every** automorphism `α` of `fmuTri D v`: `α ∘ φ ∘ (∞Ψ^μ → ∞Ψ^{×μ}) = φ ∘ (∞Ψ^μ → ∞Ψ^{×μ})` (**formal**, by definition of `×μ`). Not stated: the Frobenius-like theta data and their Kummer isomorphism, cyclotomic rigidity (`EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (identity **by construction**) |
 
 Inputs actually used: `F⊢×μ_△(−)` is applied to the **group** `G_v` (`fmuAlg`), not to the category
 `B(G_v)⁰`. The category enters through [Mzk2] Prop 3.2. `fmuTri D v` and the Frobenius-like side
@@ -174,8 +177,10 @@ only through its unit portion.
   `F^⊛_mod`, `F^{⊛ℝ}` and the `F⊩`-strips of (c); the non-compatibility of `M_mod` with the log-links
   (Rem 3.10.1 (i)).
 - (iii): (b) beyond `Kummer.envConj_image` (`F⊩_env`, Prop 2.1 (vi); `envConj_image` is not in
-  `thm311`, see `thm311_iii_partial`); (c) (`n,∘R` of Cor 2.3 (ii), the evaluation maps, the mono-theta
-  environments of the tempered Frobenioids); (d) except the insulation and WP-IIID's κ-coric part
+  `thm311`, see `thm311_iii_partial`); (c) beyond WP-IIIC's `Thm311iiicV` (the Frobenius-like mono-theta
+  environments of the tempered Frobenioids and their Kummer isomorphisms, an injective `×μ`-Kummer map,
+  cyclotomic rigidity `EtThCor219Cyc`, (bv), (dv), the evaluation maps, `F⊩_env`; all conditional on
+  `ThetaYddCompatV`); (d) except the insulation and WP-IIID's κ-coric part
   (the labels `j`, the group-theoretic `M^⊛_{∞κ}(†D^⊚)` from an abstract `π₁(†D^⊚)`, the Kummer
   classes, the cyclotome of IUT I Ex 5.1 (v), `V^arc`); the `×μ`-Kummer structures; "strictly smaller" in
   Thm 1.5 (iii); `V^arc`. All of these need Theorem 2.2 for the genuine theta monoids (Frobenius-like theta
@@ -259,7 +264,8 @@ So the short hypothesis list reflects how little is stated, not that the rest ha
    `O` (factor `2`), WP-ii and WP-iii (also caveat H5).
 3. Frobenius-like data extracted from the vertices (strips of an HT for `horiz`, the field of `†F^⊚`),
    so that the Kummer isomorphisms are not identities by construction.
-4. Theorem 2.2 for the genuine theta monoids, and with it (iii)(c), (d) (and (iii)(b) beyond `Kummer.envConj_image`, see `thm311_iii_partial`).
+4. Theorem 2.2 for the genuine theta monoids, and with it the rest of (iii)(c) (WP-IIIC states a part,
+   conditional on `ThetaYddCompatV`) and (d) (and (iii)(b) beyond `Kummer.envConj_image`, see `thm311_iii_partial`).
 5. The Frobenioids of (c) and the non-compatibility of `M_mod`.
 
 ---
@@ -438,3 +444,33 @@ arrows at `V^non` and `V^arc`), §1.1 item 3. New results, with their inputs:
   `AbsTopIIIThm19Rat` is historical: what is proved is the classical surjection, not [AbsTopIII]
   Thm 1.9. The group-theoretic reconstruction from an abstract `π₁(†D^⊚)` is still replaced by
   `Mmod.allRelated`.
+
+## WP-IIIC (PR #108, 2026-12-27): a part of Theorem 3.11 (iii)(c) at `V^bad`
+
+No new debt. `Thm311iii` has a fourth conjunct,
+`∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv), Kummer.Thm311iiicV hv hY`
+(`Kummer/Thm311iiic.lean`; §1.3). `thm311` keeps its hypothesis `Phase1Hyp D`. The proof of the conjunct
+uses `PivCountable D v`, `PivGalSurj D v` (conjuncts of `Phase1StripHyp`) through WP-F2's
+`thetaGeomNontriv`.
+
+- **The flagged hypothesis is inside the statement.** `ThetaYddCompatV hv` (debts.txt line; no published
+  source; expected true; **possibly false as formalised**) is needed for `thetaClassV`, hence for every
+  theta object at `V^bad`. It is not added to `Phase1Hyp` (which contains only published inputs). If it
+  fails at `v`, the conjunct says nothing at `v`.
+- **Inputs used:** `R^bad` depends on `D`, `v` only through the inputs of WP-iii3's `infPsiEnv` (the
+  Galois presentation of `Π_v`, `Π_Ÿ̲`, `K_v ⊆ Ω`, chosen `N`-th roots, MR14's chosen theta system pulled
+  back along `ι`). Nothing depends on a vertex of the lattice or on an `F⊢×μ`-prime-strip.
+- **New, proved:** generic `xmuOfHom`, `xmuOfHom_surjective`, `xmuOfHom_eq_one_of_isOfFinOrder`,
+  `perpOf_inf_unitsOf` (`M^⊥ ∩ M^× = M^μ` for `M = U·θ^ℕ` with no positive power of `θ` in `U`); at
+  `V^bad`: `kumXmuV` and `kumXmuV_surjective`, `kumXmuV_eq_one_of_isOfFinOrder`,
+  `infPsiPerp_inf_infPsiUnits`. Assembled: `thm311iiicV` (with WP-iii3's `thm22_ii_V`, `envTrans` and
+  WP-F2's primed lemmas).
+- **Formal / by construction:** the compatibility with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v`
+  (by definition of `×μ`); the independence of the vertex (no vertex argument, not stated).
+- **Why it is not a faithful (iii)(c):** the Frobenius-like side (tempered Frobenioids of the Hodge
+  theater with a theta function) does not exist; `kumXmuV` is not shown injective (needs
+  `Π_Ÿ̲ ↠ G_{K_v}` and `⋂_N (K_v^×)^N = 1`); the cyclotomic rigidity of the environments is the debt
+  `EtThCor219Cyc` (PR #102 open, not used); the lifting of `Aut(Π_v)` to the environments
+  (`etThCor218_thetaClassV`) needs the debts `EtThThm16V`, `EtThProp24V`, `ThetaYCompatV`, `TempSlimPiX` and is
+  left out of `thm311`; the theta monoids are not shown to be `Aut(Π_v)`-stable (`ThetaAutLift` allows
+  any cocycle of `G_{K_v}`); (bv), (dv), the evaluation maps of (ii)(b), `V^arc` are missing.

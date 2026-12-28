@@ -8,6 +8,7 @@ import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
+import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
 
@@ -19,7 +20,9 @@ This file collects what the library states and proves about IUT III, Theorem 3.1
 variable is `D : InitialThetaData.{0}`, and the only hypothesis is `h : Phase1Hyp D`. Nothing
 here is new mathematics. `thm311` is the conjunction of results proved in `Main.lean` (WP-RAW,
 WP-Λ2), `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and
-`Kummer/ThetaLink.lean` (WP-iii). A full account, with every deviation from the paper, is
+`Kummer/ThetaLink.lean` (WP-iii), with WP-IIID's κ-coric part of (iii)(d) and WP-IIIC's part of
+(iii)(c) at `V^bad` (`Kummer/Thm311iiic.lean`). A full account, with every deviation from the paper,
+is
 `Plans/Phase1Status.md`. There is no single theorem `thm311_ii` or `thm311_iii` in the library:
 WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`,
 `thm311_ii_c_nonInterference`, `thm311_ii_c_logKummer`, next to WP-K's `thm311_ii_a_upperSemi`,
@@ -55,8 +58,14 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
 * (iii): only (a) at the `V^non`-level of the `F^{⊢×μ}`-prime-strips, the non-fullness of
   Thm. 1.5 (iii), the `F_mod`-insulation used in (d), and the κ-coric part of (d) at `V^non` for
   the genuine pair `π₁^{rat} ↷ M^{∞κ}` read through identifications (WP-IIID; not reconstructed
-  from an abstract `π₁(†D^⊚)`, unlabelled). (b), (c) and the rest of (d) need
-  Theorem 2.2 for the genuine theta monoids, which is not done. Nothing at `V^arc`.
+  from an abstract `π₁(†D^⊚)`, unlabelled), and (WP-IIIC) a part of (c) at `V^bad` for WP-iii3's
+  `lim_N` theta monoids, **under the flagged `ThetaYddCompatV`** (an explicit hypothesis inside the
+  conjunct, not part of `Phase1Hyp`; no published source, possibly false as formalised, in which
+  case that conjunct is vacuous): (av), nondegeneracy (`∞Ψ^× = M^×_TM`, `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ`), a
+  surjective `×μ`-Kummer map from `O^×_{K_v}` (not shown injective), (cv), and the compatibility
+  with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v` (formal). The Frobenius-like theta side, the
+  cyclotomic rigidity (debt `EtThCor219Cyc`), (bv), (dv), (b) and the rest of (d) are not done.
+  Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.
@@ -386,16 +395,35 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   depends on an `F^{⊢×μ}`-prime-strip). No labels `j`, no `V^arc`, no Kummer classes in
   `lim→_H H¹(H, μ_Ẑ)`.
 
+* (c) at `v ∈ V^bad`, the part that is stated (WP-IIIC, `Kummer.Thm311iiicV`, proved by
+  `Kummer.thm311iiicV` from the conjuncts `PivCountable D v`, `PivGalSurj D v` of
+  `Phase1StripHyp`): for every `v ∈ V^bad` **and every proof of the flagged
+  `MonoTheta.ThetaYddCompatV hv`** (no published source, possibly false as formalised; it is a
+  hypothesis of this conjunct, not of `Phase1Hyp`, and if it fails the conjunct is vacuous at `v`),
+  for WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ` at the level `J = Π_v`: (av)
+  (`∞θ ∈ ∞Ψ⊥ ⊆ ∞Ψ`, `∞Ψ^μ ⊆ ∞Ψ⊥`, partly **by definition**); `∞θ` is not a unit, `∞Ψ^× = M^×_TM`,
+  `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ` (proved; the algebraic shape of the splitting, not the splitting by
+  evaluation (dv)); the `×μ`-Kummer map `O^×_{K_v} → ∞Ψ^{×μ}` is surjective and kills torsion
+  (proved; **not** shown injective, so no Kummer poly-isomorphism); (cv) the transition
+  isomorphisms of the projective system of environments (proved); and for every homomorphism
+  `φ : ∞Ψ^{×μ} → O^{×μ}(G_v)` and **every** automorphism `α` of `fmuTri D v` (the domain/codomain
+  of the horizontal arrows), `α ∘ φ ∘ (∞Ψ^μ → ∞Ψ^{×μ}) = φ ∘ (∞Ψ^μ → ∞Ψ^{×μ})` (**formal**, by
+  definition of `×μ`). Not stated: the Frobenius-like theta data (no theta function in the
+  tempered Frobenioid of the Hodge theater), its Kummer isomorphism, the cyclotomic rigidity
+  (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the
+  poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
+
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
 conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
 `thm311`; see `Kummer.thm311_iii_partial`.
 
-Not formalised in `Thm311iii`: (b), (c), the rest of (d) (Theorem 2.2 for the genuine theta
-monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer classes and the
-group-theoretic reconstruction), and `V^arc`.
+Not formalised in `Thm311iii`: (b), the rest of (c) (see above), the rest of (d) (Theorem 2.2
+for the genuine theta monoids; for the `∞κ`-coric structures: the labels, `V^arc`, the Kummer
+classes and the group-theoretic reconstruction), and `V^arc`.
 
 Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
-from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. -/
+from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. The
+proof of the (c) conjunct uses `Phase1StripHyp` (`PivCountable`, `PivGalSurj` at `V^bad`). -/
 def Thm311iii (_h : Phase1Hyp D) : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
@@ -413,7 +441,9 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
         (QuotientGroup.mk (ι (Global.kumFmod A s)) : OxMuBar p) = 1 ∧
           φ (QuotientGroup.mk (ι (Global.kumFmod A s))) =
             QuotientGroup.mk (ι (Global.kumFmod A s))) ∧
-    Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)
+    Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
+    ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
+      Kummer.Thm311iiicV hv hY
 
 /-! ### The theorem -/
 
@@ -443,12 +473,14 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
     fun m t _ hv _ hx j u hu => thm311_ii_b_psiLGP_log (n, m) t hv hx j u hu⟩
 
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
-`Kummer.fmod_unit_insulated`, and WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
-of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), conjoined. -/
+`Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
+of `Kappa.Genuine.prRat D` and `Mmod.allRelated`) and WP-IIIC's `Kummer.thm311iiicV` (from
+`PivCountable`, `PivGalSurj` in `Phase1StripHyp`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
-      (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj)⟩
+      (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj),
+    fun v hv hY => Kummer.thm311iiicV hv hY (h.1.2 v hv).1 (h.1.2 v hv).2⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
@@ -463,7 +495,9 @@ horizontal ones being full by construction; (ii) and (iii) are conjunctions of p
 several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
 of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
-`π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`. `InitialThetaData` is nonempty
+`π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
+conditional on the flagged `ThetaYddCompatV` (inside the conjunct; vacuous if it fails).
+`InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
 (d)–(f) record model), but no `D` is shown to satisfy it, and
 `CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
