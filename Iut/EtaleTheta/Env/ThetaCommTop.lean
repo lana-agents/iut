@@ -19,8 +19,8 @@ the Weil pairing or any coordinates on `Δ_X^{ab}`:
   its profinite completion.)
 * **closedness** (`IsClosed (thetaKernel (deltaPi D₂))`): `[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X`,
   so that `Δ_X^Θ` (with the quotient topology) is Hausdorff. `isClosed_thetaKernel_of` derives it
-  from the statement `NikolovSegalCommClosed` (a profinite form of a theorem of Nikolov–Segal,
-  see its docstring) and the topological finite generation of `Δ_X`.
+  from the statement `NikolovSegalLCSClosed` (Nikolov–Segal: the lower central series of a
+  finitely generated profinite group is closed; see its docstring) and the topological finite generation of `Δ_X`.
 * **a compact vertex line** (`CoverVertexLine PY`): a compact commutative subgroup `P` of the
   image `T` of `Δ^tp_X̲` in `Δ_X^Θ` such that the image of `Δ^tp_X̲ ∩ PY` lies in `P · Z(Δ_X^Θ)`;
   together with a geometric `δ` with `χ(δ) = 1` for `PY = Ker χ`.
@@ -144,40 +144,42 @@ end Top
 
 /-! ### Closedness of `[[Δ, Δ], Δ]` (Nikolov–Segal) -/
 
-/-- **The statement `NikolovSegalCommClosed`** (a `Prop` definition; a named published theorem,
+/-- **The statement `NikolovSegalLCSClosed`** (a `Prop` definition; a named published theorem,
 used only as an explicit hypothesis): in a topologically finitely generated profinite group `G`
 (compact, Hausdorff, totally disconnected topological group with a finite subset generating a
-dense subgroup), for every closed normal subgroup `H` the abstract commutator subgroup `⁅H, G⁆` is
-closed. Source: N. Nikolov, D. Segal, *On finitely generated profinite groups, I: strong
-completeness and uniform bounds*, Ann. of Math. (2) **165** (2007), 171–238, Theorem 1.4 (as
-recalled; the paper is not in references/, so the statement and its numbering have not been
-checked against the text here). -/
-def NikolovSegalCommClosed : Prop :=
+dense subgroup), every term `γ_{n+1}(G) = lowerCentralSeries G n` of the lower central series
+(abstract commutator subgroups) is closed. Source: N. Nikolov, D. Segal, *On finitely generated
+profinite groups, I: strong completeness and uniform bounds*, Ann. of Math. (2) **165** (2007),
+171–238 (arXiv:math/0604399); the abstract states: "this implies that in every finitely
+generated profinite group, each term of the lower central series is closed". The paper is not
+in references/; the statement is checked against the arXiv abstract only, the theorem number in
+the body is not checked. -/
+def NikolovSegalLCSClosed : Prop :=
   ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [T2Space G] [TotallyDisconnectedSpace G],
     (∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) →
-    ∀ H : Subgroup G, H.Normal → IsClosed (H : Set G) → IsClosed (⁅H, ⊤⁆ : Set G)
+    ∀ n : ℕ, IsClosed (lowerCentralSeries G n : Set G)
 
-/-- **`[[G, G], G]` is closed** (proved from `NikolovSegalCommClosed`, applied twice: to `H = G`,
-giving `[G, G]` closed, and to `H = [G, G]`). -/
-theorem isClosed_thetaKernel_of (hNS : NikolovSegalCommClosed.{u}) {G : Type u} [Group G]
+/-- **`[[G, G], G]` is closed** (proved from `NikolovSegalLCSClosed`: it is the term
+`γ_3(G) = lowerCentralSeries G 2`). -/
+theorem isClosed_thetaKernel_of (hNS : NikolovSegalLCSClosed.{u}) {G : Type u} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
     [TotallyDisconnectedSpace G] (hfg : ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G)) :
     IsClosed (thetaKernel G : Set G) := by
-  have h1 : IsClosed (commutator G : Set G) := by
-    rw [commutator_def]
-    exact hNS G hfg ⊤ inferInstance (by rw [Subgroup.coe_top]; exact isClosed_univ)
-  exact hNS G hfg (commutator G) inferInstance h1
+  have h : thetaKernel G = lowerCentralSeries G 2 := by
+    rw [thetaKernel, lowerCentralSeries_succ, lowerCentralSeries_one]
+  rw [h]
+  exact hNS G hfg 2
 
 section Profinite
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   (D : GaloisData k t) [IsGalois (K₀ k t) Ω]
 
-/-- **`[[Δ_U, Δ_U], Δ_U]` is closed in `Δ_U`** (proved from `NikolovSegalCommClosed` and the
+/-- **`[[Δ_U, Δ_U], Δ_U]` is closed in `Δ_U`** (proved from `NikolovSegalLCSClosed` and the
 topological finite generation `hfg` of `Δ_U`). `Δ_U = Ker(Π_U ↠ G_k)` is a closed subgroup of
 the profinite `Π_U = H ⧸ ⟨⟨S⟩⟩` (`H` closed, `⟨⟨S⟩⟩` closed), hence profinite. -/
-theorem isClosed_thetaKernel_deltaPi (hNS : NikolovSegalCommClosed.{u})
+theorem isClosed_thetaKernel_deltaPi (hNS : NikolovSegalLCSClosed.{u})
     (hfg : ∃ s : Finset (deltaPi D),
       Dense (Subgroup.closure (s : Set (deltaPi D)) : Set (deltaPi D))) :
     IsClosed (thetaKernel (deltaPi D) : Set (deltaPi D)) := by

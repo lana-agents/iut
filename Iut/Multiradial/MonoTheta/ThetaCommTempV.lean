@@ -19,10 +19,11 @@ not proved.
 
 **`thetaCommTempV_of_top`** (proved) derives it from:
 
-* `NikolovSegalCommClosed` (**published**; Nikolov–Segal, Ann. of Math. 165 (2007), Thm. 1.4 as
-  recalled, not checked against the text, which is not in references/): in a topologically
-  finitely generated profinite group `G`, `⁅H, G⁆` is closed for every closed normal `H`. A
-  statement about all profinite groups (universe `0`), not about the Θ-data.
+* `NikolovSegalLCSClosed` (**published**; Nikolov–Segal, Ann. of Math. 165 (2007), 171–238,
+  arXiv:math/0604399, abstract: "in every finitely generated profinite group, each term of the
+  lower central series is closed"; the paper is not in references/, checked against the abstract
+  only). A statement about all profinite groups (universe `0`), not about the Θ-data; used for
+  `γ_3(Δ_X) = [[Δ_X, Δ_X], Δ_X]`.
 * `DeltaXFinGenV D v` (**published for the étale fundamental group**): the geometric group
   `Δ_X` of `X_v = E_v ∖ {O}` (`deltaPi (DGXv D v)`) is topologically finitely generated. Source:
   SGA 1, Exp. XIII, Cor. 2.12 (the prime-to-`p` fundamental group of a smooth curve of genus `g`
@@ -58,7 +59,7 @@ not proved.
   tfg's Theorem B (`exists_chiTemp_ne_one`), the geometric `δ` of normalised graph character `1`
   (`exists_normChar_geom`, WP-CYC3), so that `Δ^tp_X̲ = δ^ℤ · Δ^tp_Y̲`.
 
-Proof (generic, `Env/ThetaCommTop.lean`): `[[Δ_X, Δ_X], Δ_X]` is closed (Nikolov–Segal, twice), so
+Proof (generic, `Env/ThetaCommTop.lean`): `[[Δ_X, Δ_X], Δ_X] = γ_3(Δ_X)` is closed (Nikolov–Segal), so
 `Δ_X^Θ` is Hausdorff; the image of `[Δ^tp_X̲, Δ^tp_X̲]` is `{⁅p, δ̄⁆ | p ∈ P}` (class `2`), compact,
 hence closed; by density and continuity of the commutator it contains `[Δ_X̲^Θ, Δ_X̲^Θ]`.
 
@@ -117,20 +118,20 @@ def TempVertexLineV (hv : v ∈ D.VBad) : Prop :=
 
 variable {hv : v ∈ D.VBad}
 
-/-- **`[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X`** (proved from `NikolovSegalCommClosed` and
+/-- **`[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X`** (proved from `NikolovSegalLCSClosed` and
 `DeltaXFinGenV`; `isClosed_thetaKernel_deltaPi`). -/
-theorem isClosed_thetaKernel_Xv (hNS : NikolovSegalCommClosed.{0}) (hfg : DeltaXFinGenV D v) :
+theorem isClosed_thetaKernel_Xv (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFinGenV D v) :
     IsClosed (thetaKernel (deltaPi (DGXv D v)) : Set (deltaPi (DGXv D v))) :=
   isClosed_thetaKernel_deltaPi _ hNS hfg
 
 /-- **`ThetaCommTempV` from the topological inputs** (proved; a reduction, not a proof of [EtTh]
-Prop. 2.12(i)). Inputs: `NikolovSegalCommClosed` (published), `DeltaXFinGenV` (published for the
+Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXFinGenV` (published for the
 étale `π₁`, model caveat), `TempDenseV` (published for André's tempered group, model caveat),
 `TempVertexLineV` (no published source, possibly false as formalised), `PivCountable`,
 `PivGalSurj` (Phase I debts of `Π_v`). The geometric `δ` of normalised graph character `1` is
 `exists_normChar_geom` (tfg's Theorem B and `hsurj_of_piv`); the rest is
 `coverCommTemp_of_top`. -/
-theorem thetaCommTempV_of_top (hNS : NikolovSegalCommClosed.{0}) (hfg : DeltaXFinGenV D v)
+theorem thetaCommTempV_of_top (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFinGenV D v)
     (hd : TempDenseV D v) (hP : TempVertexLineV hv) (hc : PivCountable D v)
     (hs : PivGalSurj D v) : ThetaCommTempV D v := by
   obtain ⟨χ', hker, δ, hδ, hχ⟩ :=
@@ -144,12 +145,12 @@ theorem thetaCommTempV_of_top (hNS : NikolovSegalCommClosed.{0}) (hfg : DeltaXFi
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` reduced** (a reduction, not a
 proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with `thetaCommTempV_of_top`.
 Remaining inputs: `ThetaYddCompatV` (flagged), `TempSlimPiX` (published), `PivCountable`,
-`PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalCommClosed` (published), `DeltaXFinGenV`,
+`PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalLCSClosed` (published), `DeltaXFinGenV`,
 `TempDenseV` (published for the étale / André's groups; model caveats), `TempVertexLineV` (no
 published source, possibly false as formalised). -/
 theorem etThCor219Cyc_thetaClassV_of_top {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
-    (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalCommClosed.{0})
+    (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
     (hfg : DeltaXFinGenV D v) (hd : TempDenseV D v) (hP : TempVertexLineV hv) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
   etThCor219Cyc_thetaClassV_of h hPX hc hs (thetaCommTempV_of_top hNS hfg hd hP hc hs)
