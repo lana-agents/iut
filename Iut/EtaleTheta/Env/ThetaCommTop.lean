@@ -123,7 +123,7 @@ theorem isClosed_map_commutator_of_vertexLine [T2Space Q] {G : Type*} [Group G] 
       rw [hφ]
       exact map_zpow (commRightMonoidHom hQ p) (θ δ) m
     rw [h1]
-    exact inv_mem (zpow_mem (MonoidHom.mem_range.2 ⟨⟨p, hp⟩, rfl⟩) m)
+    exact inv_mem (zpow_mem (φ.mem_range_self ⟨p, hp⟩) m)
   have heq : (commutator G).map θ = φ.range := by
     refine le_antisymm ((map_commutator_le_closure_of_isClassTwo θ hQ Y δ hgen).trans
       ((Subgroup.closure_le _).2 ?_)) ?_
@@ -232,7 +232,7 @@ group theory only). Inputs: the image of `Δ^tp_X̲` in `Δ_X̲` is dense (`hden
 `[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X` (`hcl`), so `Δ_X^Θ` is Hausdorff; a geometric `δ` with
 `χ(δ) = 1 ∈ ℤ` (`hδ`, `hχ`); `CoverVertexLine (Ker χ)` (`hP`). See the module docstring for the
 argument. -/
-theorem coverCommTemp_of_top (hdense : DenseRange (tempToDelta O V hV))
+theorem coverCommTemp_of_top (hdense : DenseRange (tempToDelta (D₁ := D₁) O V hV))
     (hcl : IsClosed (thetaKernel (deltaPi D₂) : Set (deltaPi D₂)))
     (χ : TempPi D₁ O V hV →* Multiplicative ℤ) {δ : TempPi D₁ O V hV}
     (hδ : augT D₁ O V hV δ = 1) (hχ : χ δ = Multiplicative.ofAdd 1)
@@ -250,7 +250,7 @@ theorem coverCommTemp_of_top (hdense : DenseRange (tempToDelta O V hV))
     QuotientGroup.continuous_mk.comp (continuous_coverDeltaMap hH hHL)
   have hL : (coverDeltaTheta hH hHL : Set (deltaTheta D₂)) ⊆ closure (Set.range θ) := by
     rintro _ ⟨x, rfl⟩
-    have hx : x ∈ closure (Set.range (tempToDelta O V hV)) := hdense.closure_eq ▸ Set.mem_univ x
+    have hx : x ∈ closure (Set.range (tempToDelta (D₁ := D₁) O V hV)) := hdense.closure_eq ▸ Set.mem_univ x
     refine (map_mem_closure hg hx fun y hy => ?_)
     obtain ⟨a, rfl⟩ := hy
     exact ⟨a, rfl⟩
