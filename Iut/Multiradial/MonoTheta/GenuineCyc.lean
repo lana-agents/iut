@@ -125,7 +125,7 @@ theorem gkv_center_free (τ : GKV D v) (hτ : ∀ σ, τ * σ = σ * τ) : τ = 
 
 section Move
 
-open Kummer CurvesJacobian.Kummer
+open Kummer CurvesJacobian.Kummer AffOrbicurve
 
 universe u
 
@@ -139,6 +139,7 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- `DivisionMonoid (Pi DG)` (a quotient of a subgroup of a Galois group) is slow to find
+include η in
 /-- **`Π^tp → G_k` is surjective at a base point `V` isomorphic to one over a rational point**
 (proved; generic). Inputs: a `k`-rational point `x` (`RatPoint`), a base point `V' ≤ x.A`, and an
 isomorphism `η` of the tempered fibre functors at `V` and `V'`. At `V'` the Galois elements of the
@@ -148,9 +149,9 @@ element from `V'` to `V` along `η` conjugates its image in `G_k` by a fixed ele
 (`tempToPi_conjEquiv_symm`). -/
 theorem augT_surjective_of_iso (hHL : DG.HL = DG.H) (x : RatPoint DG) (hV'A : V' ≤ x.A) :
     Function.Surjective (augT DG O V hV) := fun σ => by
-  set π := transportPi DG O V hV V' hV' η
   obtain ⟨h', hσ'⟩ := piToGk_tempToPi_surjective DG O V' hV' x.A x.hk x.hkres x.hrat hHL hV'A
-    (piToGk DG π * σ * (piToGk DG π)⁻¹)
+    (piToGk DG (transportPi DG O V hV V' hV' η) * σ *
+      (piToGk DG (transportPi DG O V hV V' hV' η))⁻¹)
   refine ⟨(FibreIso.conjEquiv η).symm h', ?_⟩
   change piToGk DG (tempToPi DG O V hV ((FibreIso.conjEquiv η).symm h')) = σ
   rw [tempToPi_conjEquiv_symm, map_mul, map_mul, map_inv]
@@ -160,6 +161,7 @@ theorem augT_surjective_of_iso (hHL : DG.HL = DG.H) (x : RatPoint DG) (hV'A : V'
 
 set_option synthInstance.maxHeartbeats 200000 in
 -- as for `augT_surjective_of_iso`
+include η in
 /-- **`Π^tp_Y = Ker χ ↠ G_k` at a base point `V` isomorphic to one over a rational point**
 (proved; generic): the same with the element taken in the kernel of the graph character `χ` of
 Tate data `T`. At `V'` the Galois elements of the base point lie in `Ker χ` (tfg's
@@ -169,9 +171,9 @@ theorem exists_mem_ker_character_augT_eq_of_iso [IsReduced DG.R] [Subsingleton D
     (hHL : DG.HL = DG.H) (x : RatPoint DG) (hV'A : V' ≤ x.A) (T : TateObject.Data O DG.R)
     (σ : Gk k Ω) :
     ∃ h ∈ (TateObject.character (A := DG.A) T V hV).ker, augT DG O V hV h = σ := by
-  set π := transportPi DG O V hV V' hV' η
   obtain ⟨h', hh', hσ'⟩ := exists_mem_ker_character_piToGk_eq DG O V' hV' x.A x.hk x.hkres
-    x.hrat hHL hV'A T (piToGk DG π * σ * (piToGk DG π)⁻¹)
+    x.hrat hHL hV'A T (piToGk DG (transportPi DG O V hV V' hV' η) * σ *
+      (piToGk DG (transportPi DG O V hV V' hV' η))⁻¹)
   refine ⟨(FibreIso.conjEquiv η).symm h', ?_, ?_⟩
   · rw [MonoidHom.mem_ker, character_conjEquiv_symm]
     exact hh'
