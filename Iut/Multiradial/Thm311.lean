@@ -488,7 +488,8 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV` (both from `PivLevelCofinal` (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`), conjoined. -/
+`Kummer.frobRowV` (both from `PivLevelCofinal` (via `PivCountable`), `PivGalSurj` in
+`Phase1StripHyp`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
