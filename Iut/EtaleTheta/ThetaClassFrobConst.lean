@@ -134,6 +134,22 @@ lemma muEquiv_kummerFun (φ : Ω₁ ≃ₐ[K] Ω₂) (N : ℕ) [NeZero N] (a : K
 
 end Kbar
 
+section KumConst
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
+  (D : GaloisData k t) [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
+
+/-- `kummerMap_const` with the Kummer class of `c` written with a given root `α`. -/
+lemma kummerMap_constUnit_eq (n : ℕ) [NeZero n] (c : kˣ) (α : (kbar k Ω)ˣ)
+    (hα : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) c) :
+    kummerMap D n (constUnit D c) =
+      ContH1.map (piToGk D) (continuous_piToGk D) (KummerTheory.muMap n (kbar k Ω) Ω)
+        continuous_of_discreteTopology (muMap_piToGk_smul D n)
+        (ContH1.mk (kummerCocycle α (smul_pow_of_pow_eq hα))) := by
+  rw [kummerMap_const, kummer_eq c α hα]
+
+end KumConst
+
 /-! ### The action on the constants through the level and `ι` -/
 
 section Const
@@ -235,6 +251,22 @@ def kumAug : Kˣ →* ContH1 P (Mu N (Ω E)) :=
     (kummer N K (kbar K (Ω E)))
 
 set_option maxHeartbeats 1000000 in
+-- unifying `kumAug` with its unfolding is slow
+/-- `kumAug` with the Kummer class written with a given root `α`. -/
+lemma kumAug_eq (a : Kˣ) (α : (kbar K (Ω E))ˣ)
+    (hα : α ^ N = Units.map (algebraMap K (kbar K (Ω E)) : K →* kbar K (Ω E)) a) :
+    kumAug O hV P N a =
+      ContH1.map (augP O hV P) (continuous_augP O hV P) (KummerTheory.muMap N (kbar K (Ω E)) (Ω E))
+        continuous_of_discreteTopology (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
+          (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
+            ζ) (ContH1.mk (kummerCocycle α (smul_pow_of_pow_eq hα))) :=
+  congrArg (ContH1.map (augP O hV P) (continuous_augP O hV P)
+    (KummerTheory.muMap N (kbar K (Ω E)) (Ω E)) continuous_of_discreteTopology
+    (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
+      (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV)) ζ))
+    (kummer_eq a α hα)
+
+set_option maxHeartbeats 1000000 in
 -- `ι` at the Tate-curve objects is slow to unify
 /-- **The Kummer class of a constant, through the level and `ι`, is the Galois Kummer class
 pulled back along the augmentation** (**proved**): for `a ∈ K^×`,
@@ -245,14 +277,17 @@ theorem kumLev_constUnit (j : ℕ) (a : Kˣ) :
         (constUnit (fieldData (hemiData t.tateCurve).transcendental (L j) (hL j)) a) =
       kumAug O hV P N a := by
   have hα := kummerRoot_pow N K (kbar K Ωq) a
-  rw [kumLev, kumAug, MonoidHom.comp_apply, MonoidHom.comp_apply, MonoidHom.comp_apply,
-    kummerMapTempered, MonoidHom.comp_apply, kummerMap_const, kummer_eq a _ hα,
-    MonoidHom.comp_apply, kummer_eq a _ (kbarHom_pow (omegaEquiv hC).symm.toAlgHom hα)]
+  rw [kumAug_eq O hV P N a _ (kbarHom_pow (omegaEquiv hC).symm.toAlgHom hα)]
+  unfold kumLev
+  simp only [MonoidHom.comp_apply, kummerMapTempered]
+  rw [kummerMap_constUnit_eq _ N a _ hα]
   simp only [toTempMu, resLevel, ContH1.map_mk]
   exact congrArg ContH1.mk (Subtype.ext (funext fun γ =>
     muEquiv_kummerFun (omegaEquiv hC) N a _ hα _ _
       (piToGk_toLevel_iotaP hgp hC O hV T hC1 P h1 j γ)))
 
+set_option maxHeartbeats 1000000 in
+-- as for `kumAug_eq`
 /-- **A representative of `kumAug a`** (**proved**): for any `N`-th root `α ∈ K̄` of `a`, the
 representative cocycle of `(aug|_P)^* κ_K(a)` is cohomologous to `γ ↦ aug(γ)(α)/α`. -/
 theorem cohomologous_repCocycle_kumAug (φ : P →* MulAut (Mu N (Ω E)))
@@ -267,7 +302,8 @@ theorem cohomologous_repCocycle_kumAug (φ : P →* MulAut (Mu N (Ω E)))
       (fun γ ζ => muMap_piToGk_smul (galoisData E ℓ M false) N
         (tempToPi (galoisData E ℓ M false) O V hV (γ : TempPi (galoisData E ℓ M false) O V hV))
           ζ) (kummerCocycle α (smul_pow_of_pow_eq hα)))
-    (by rw [Env.mk_repCocycle, kumAug, MonoidHom.comp_apply, kummer_eq a α hα, ContH1.map_mk])
+    ((Env.mk_repCocycle _).trans ((kumAug_eq O hV P N a α hα).trans
+      (ContH1.map_mk _ _ _ _ _ _)))
 
 end Const
 
