@@ -55,6 +55,12 @@ not proved.
   is formalised: tfg has no vertex groups of `Π^tp`, and the identification of `Δ_X^{ab}` with the
   Tate module is not in the stack. This is the remaining **coordinate** content of WP-CYC3's
   analysis (b); the Weil pairing (a) and the continuity (c) are **not** needed any more.
+  **WP-VLINE** (`MonoTheta/TempVertexGal.lean`): the candidate for `P` that tfg's model offers is
+  the image `vertexGal η` of the geometric decomposition group of a base point `V'`, moved to
+  `Vv` along `η`; it is proved compact, inside the image of `Δ^tp_X̲` and inside the image of
+  `Δ^tp_Y̲`. `TempVertexLineV` follows from the named, unpublished `TempVertexGalV`
+  (commutativity of `vertexGal η` and the covering condition for some `V'`, `η`;
+  `tempVertexLineV_of_gal`). Neither is proved.
 * `PivCountable D v`, `PivGalSurj D v` (Phase I debts of `Π_v`, unchanged): they give, with
   tfg's Theorem B (`exists_chiTemp_ne_one`), the geometric `δ` of normalised graph character `1`
   (`exists_normChar_geom`, WP-CYC3), so that `Δ^tp_X̲ = δ^ℤ · Δ^tp_Y̲`.
@@ -113,7 +119,9 @@ commutative subgroup of `Δ_X^Θ` inside the image of `Δ^tp_X̲` containing, mo
 image of `Δ^tp_Y̲`. Why expected true (the image of a vertex group of `Δ^tp_Y̲` fills the
 `Ẑ(1)`-line of the Tate uniformisation): module docstring. Adapted from the description of the
 tempered group of the Tate curve ([André] §4, [SemiAnbd] Ex. 3.10); not formalised (tfg has no
-vertex groups). -/
+vertex groups). WP-VLINE: implied by `TempVertexGalV` (`tempVertexLineV_of_gal`,
+`MonoTheta/TempVertexGal.lean`; there `P` is a moved geometric decomposition group, proved
+compact and inside the image of `Δ^tp_X̲`), not proved. -/
 def TempVertexLineV (hv : v ∈ D.VBad) : Prop :=
   CoverVertexLine (DGv_H_le (D := D) (v := v)) DGv_HL_le (canonicalValuationSubring (Kv D v))
     (Vv D v) (Vv_comap D v) (piYTemp hv)
