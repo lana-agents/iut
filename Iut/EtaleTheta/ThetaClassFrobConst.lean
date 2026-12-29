@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.EtaleTheta.Env.ThetaAutLiftPull
 import Iut.EtaleTheta.Env.ThetaSystem
 import Iut.EtaleTheta.ThetaClassFrob
 import Iut.Util.SkipPremiseIndex
@@ -46,34 +47,22 @@ noncomputable section
 
 namespace Iut.EtaleTheta.Env
 
-variable {P M : Type*} [Group P] [TopologicalSpace P] [CommGroup M] [TopologicalSpace M]
+variable {P M : Type u} [Group P] [TopologicalSpace P] [CommGroup M] [TopologicalSpace M]
   [IsTopologicalGroup M] [MulDistribMulAction P M] (φ : P →* MulAut M)
   (hφ : ∀ g m, φ g m = g • m)
-
-include hφ in
-/-- Cocycles with the same class are cohomologous (`Cohomologous` for any description `φ` of the
-action). -/
-lemma cohomologous_of_mk_eq_frob {c d : ContH1.cocycles P M} (h : ContH1.mk c = ContH1.mk d) :
-    Cohomologous φ c d := by
-  obtain ⟨m, hm⟩ := (ContH1.mk_eq_mk_iff c d).1 h
-  refine ⟨m, fun g => ?_⟩
-  have e := hm g
-  rw [hφ]
-  rw [div_eq_div_iff_mul_eq_mul] at e
-  rw [eq_mul_inv_iff_mul_eq, mul_comm m, mul_comm _ (g • m), ← e, mul_comm]
 
 include hφ in
 /-- The representative of `x · y` is cohomologous to the product of the representatives. -/
 lemma cohomologous_repCocycle_mul (x y : ContH1 P M) :
     Cohomologous φ (repCocycle (x * y)) (fun g => repCocycle x g * repCocycle y g) :=
-  cohomologous_of_mk_eq_frob φ hφ (c := Quotient.out (x * y)) (d := Quotient.out x * Quotient.out y)
+  cohomologous_of_mk_eq hφ (c := Quotient.out (x * y)) (d := Quotient.out x * Quotient.out y)
     (by rw [map_mul, mk_repCocycle, mk_repCocycle, mk_repCocycle])
 
 include hφ in
 /-- The representative of `1` is cohomologous to `1`. -/
 lemma cohomologous_repCocycle_one :
     Cohomologous φ (repCocycle (1 : ContH1 P M)) (fun _ => 1) :=
-  cohomologous_of_mk_eq_frob φ hφ (c := Quotient.out (1 : ContH1 P M)) (d := 1)
+  cohomologous_of_mk_eq hφ (c := Quotient.out (1 : ContH1 P M)) (d := 1)
     (by rw [map_one, mk_repCocycle])
 
 /-- **Four pull-backs of a cocycle class** (generic, `ContH1.map_mk` four times): the class
@@ -200,7 +189,7 @@ lemma cohomologous_repCocycle_kumPull (ψ : P' →* MulAut (Mu n Ω)) (hψ : ∀
     (hα : α ^ n = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) c) :
     Cohomologous ψ (Env.repCocycle (kumPull k n φ hφ hcomp c))
       (fun g => KummerTheory.muMap n (kbar k Ω) Ω (kummerFun α (smul_pow_of_pow_eq hα) (φ g))) :=
-  Env.cohomologous_of_mk_eq_frob ψ hψ (c := Quotient.out (kumPull k n φ hφ hcomp c))
+  Env.cohomologous_of_mk_eq hψ (c := Quotient.out (kumPull k n φ hφ hcomp c))
     (d := ContH1.cocyclesMap φ hφ (KummerTheory.muMap n (kbar k Ω) Ω)
       continuous_of_discreteTopology hcomp (kummerCocycle α (smul_pow_of_pow_eq hα)))
     ((Env.mk_repCocycle _).trans (kumPull_eq n φ hφ hcomp c α hα))
