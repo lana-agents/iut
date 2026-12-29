@@ -29,6 +29,8 @@ This file contains what was proved:
   point, the form of `PivCountable`) to **transitivity of `temperedPi1 O R A V hV` on the fibres
   of all objects of `galO`** at every `V` (`GalFibreTrans`). The direction
   `GalFibreSurj → GalFibreTrans` is iut's `exists_fibreAut_app_eq` (`PrimeStrip/FibreIso.lean`).
+  `galFibreTrans_of_galFibreSurj` and `galFibreSurj_iff_trans` also take `hp`, `hR` (a prime in
+  the maximal ideal of `O`, and `ringKrullDim R = 1`).
 
 So `GalFibreSurj` holds iff every object of `galO` is "connected" in the sense that the tempered
 fundamental group acts transitively on its fibre. None of these results proves `GalFibreSurj`.
@@ -71,8 +73,13 @@ that the analogous construction works for the presentation `DGv D v` of `X̲_v` 
 theorem is vacuous.
 
 A corrected form would restrict `galO` to the objects whose `j` is an open immersion (tfg's (dom)
-construction `dom_midO` uses W10's model `j₁`, which W10 states to be an open immersion; not
-checked that the dominating objects keep this property). The corrected surjectivity is then
+construction: `dom_midO` uses the proved `StrongComponentAS` (tfg `SemistableReduction/
+StrongComponentAS.lean`), whose `j₁` is only scheme-theoretically dominant (`IsOpenImmersion j₁`
+is dropped there as unused, `StrongComponentA.lean`); only the unproved `Statement.StrongComponent`
+states it. So (dom) for the open-immersion class needs tfg's W10 proof (`W10MainComponent.lean`)
+strengthened to output `IsOpenImmersion j₁` (and an open-immersion top-level `j`), or another
+route; not checked that the dominating objects keep this property). The corrected
+surjectivity is then
 tempered Galois theory for **connected** tempered coverings ([Andre] = Y. André, *Period
 mappings and differential equations. From ℂ to ℂ_p*, MSJ Memoirs 12 (2003), Ch. III, for André's
 category; not in `references/`, not checked line by line), and it still needs tfg's category to
