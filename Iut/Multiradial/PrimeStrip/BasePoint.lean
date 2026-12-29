@@ -24,8 +24,11 @@ compares the fibre functors at two base points `V`, `V'` through the formal crit
   sheet `(1, Z̃)`, none of which depends on the base point;
 * **`isRigidTo_galClassO`** (cross-rigidity for `galClassO`) and `nonempty_fibre_galClassO`;
 * **`GalFibreSurj O R A Ω`**: morphisms between orbifold Galois objects are surjective on fibres
-  (at every base point). This is an input: in tempered Galois theory it says that morphisms
-  between connected Galois coverings are coverings, and it is not proved in tfg;
+  (at every base point). This is an unproved input, and it is **possibly false as formalised**
+  (WP-GFS, `PrimeStrip/GalFibreSurjEquiv.lean`). Tempered Galois theory gives surjectivity for
+  morphisms between **connected** coverings. But tfg's `galClassO` only asks the model map `j` to
+  be scheme-theoretically dominant, so it also contains objects presenting disconnected
+  coverings;
 * **`exists_tempFibre_iso`**: with `GalFibreSurj` and a sequence of pointed Galois objects at `V`
   dominating all of them (tfg's `hctbl`), `tempFibre V ≅ tempFibre V'`;
 * `temperedToEtale_conjEquiv`: conjugation by such an isomorphism commutes with the comparison
@@ -178,11 +181,14 @@ variable {K : Type u} [Field K] [CharZero K] {O : ValuationSubring K} [IsDiscret
   (hp : ∃ p : ℕ, p.Prime ∧ (p : O) ∈ IsLocalRing.maximalIdeal O) (hR : ringKrullDim R = 1)
 
 variable (O R A Ω) in
--- TODO(MR13): prove `GalFibreSurj` (tempered Galois theory: a morphism between connected Galois
--- tempered coverings is surjective on fibres; equivalently `Aut G → Aut H` is onto for the stage
--- groups of tfg's `Andre/OrbStageLimit.lean`).
 /-- **Surjectivity on fibres of morphisms between orbifold Galois objects**, at every base point
-(an input of the change of base point `exists_tempFibre_iso`). -/
+(an input of the change of base point `exists_tempFibre_iso`). This is a named unproved input
+(`scripts/debts.txt`). It has **no verbatim published source** for tfg's `galO`: [Andre] Ch. III
+treats connected tempered coverings (not in `references/`). It is **possibly false as
+formalised**. `galClassO` only asks `j` to be scheme-theoretically dominant, and WP-GFS sketches
+(not formalised) a morphism of objects of `galO` that is not surjective on fibres. See
+`PrimeStrip/GalFibreSurjEquiv.lean`, which proves the equivalent forms `galFibreSurj_iff_lift`
+(lifting of automorphisms) and `galFibreSurj_iff_trans` (transitivity of `temperedPi1`). -/
 def GalFibreSurj : Prop :=
   ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (G H : TempObj O R A),
     galO O R A Ω G → galO O R A Ω H → ∀ f : G ⟶ H,
