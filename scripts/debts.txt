@@ -113,9 +113,9 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # counts + WP-F2's mentions): PivCountable 77 -> 95, PivGalSurj 35 -> 53, ThetaYddCompat 25 -> 28, ThetaYddCompatV 72 -> 90.
 # Merge of main (#108 WP-IIIC) into PR #102 (WP-CYC), recounted with shell_lint.sh --debts: PivCountable 106 -> 107, PivGalSurj 64 -> 65, ThetaYddCompatV 94 -> 113, EtThCor219Cyc 25 -> 29, EtThThm16V 6 -> 7, TempSlimPiX 48 -> 49 (WP-CYC docstring mentions plus main's; no new debt).
 # WP-FROB (PR #115, 2026-12-28): no new debt; pass-through only. Recounted with shell_lint.sh --debts on the tree merged with main 951b786: PivCountable 119 -> 127, PivGalSurj 77 -> 85, Phase1StripHyp 19 -> 20, ThetaYddCompat 47 -> 55, ThetaYddCompatV 119 -> 140, EtThCor219Cyc 29 -> 30.
-# WP-KUMINJ (PR #122, 2026-12-28): no new debt; pass-through only (kumV_injective, kumPsiV_injective, kumPsiVEquiv, finiteIndex_map_piYddTemp/V in Kummer/FrobThetaV.lean and docstrings; the generic p-adic and Galois parts Util/PadicPowInter.lean, MonoTheta/KummerInj.lean use no debt). Recounted after merging main (#116 WP-CYC3): PivCountable 148 -> 159, PivGalSurj 106 -> 117.
+# WP-KUMINJ (PR #122, 2026-12-28): no new debt; pass-through only (kumV_injective, kumPsiV_injective, kumPsiVEquiv, finiteIndex_map_piYddTemp/V in Kummer/FrobThetaV.lean and docstrings; the generic p-adic and Galois parts Util/PadicPowInter.lean, MonoTheta/KummerInj.lean use no debt). Recounted after merging main (#116 WP-CYC3): PivCountable 148 -> 160, PivGalSurj 106 -> 118 (incl. the ThetaLink3 pointer to kumV_injective).
 # Merge of main (#115 WP-FROB, #117 WP-PSI3) into PR #116 (WP-CYC3), recounted with shell_lint.sh --debts: PivCountable 140 -> 148, PivGalSurj 98 -> 106, EtThCor219Cyc 30 -> 31 (docstring mentions only; no new debt).
-PivCountable	159	MR18	countability in [SemiAnbd] Prop 3.2
+PivCountable	160	MR18	countability in [SemiAnbd] Prop 3.2
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -175,7 +175,7 @@ FieldLiftEtAlg	22	MR9/MR21	local [AbsTopIII] Thm 1.9 (e) for pi_1(X_v): Aut(pi_1
 # (PrimeStrip/BasePoint.lean, PrimeStrip/PivBadH3.lean). The extra PivCountable lines are the
 # consumer piToGQuotient_of_pivCountable and its pass-throughs.
 GalFibreSurj	14	MR13	tempered Galois theory: morphisms between orbifold Galois objects are surjective on fibres
-PivGalSurj	117	MR13	GalFibreSurj for the presentation of X_v
+PivGalSurj	118	MR13	GalFibreSurj for the presentation of X_v
 # P-PivRatPoint (MR30 Phase I, 2026-12-23): PivRatPoint is PROVED (PrimeStrip.pivRatPoint, from
 # Anabelian/Genuine/RatPoint.lean `nonempty_ratPoint`: a place of Omega over the origin of the curve with generic
 # point Q_l; elementary, no published theorem assumed). Its line is deleted and the hypothesis removed from
