@@ -262,6 +262,7 @@ theorem galoisToH_geomDecompAut (h : geomDecomp D₁ V') :
   Subtype.ext (AlgEquiv.ext fun _ => rfl)
 
 set_option maxHeartbeats 800000 in
+-- unifying `tempToDeltaTheta` of the moved element with `vertexHom` is slow
 set_option synthInstance.maxHeartbeats 400000 in
 -- `DivisionMonoid (Pi D₁)` is slow to find
 /-- **Every element of `vertexGal η` is the image of a moved Galois element** (proved). For
