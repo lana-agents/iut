@@ -178,6 +178,7 @@ import Iut.Cor312.ThetaData.TwoTorsion
 import Iut.Cor312.ThetaData.UltrametricSqrt
 import Iut.Cor312.ThetaData.ValuationTransfer
 import Iut.Cor312.ThetaData.VariableChangePoint
+import Iut.EtaleTheta.CoverEtaleProof
 import Iut.EtaleTheta.CurveDivisorAux
 import Iut.EtaleTheta.CuspCount
 import Iut.EtaleTheta.CyclotomicEnvelope
@@ -293,6 +294,7 @@ import Iut.EtaleTheta.ThetaPullback
 import Iut.EtaleTheta.ThetaQuotIsogeny
 import Iut.EtaleTheta.ThetaQuotient
 import Iut.EtaleTheta.ThetaRigidity
+import Iut.EtaleTheta.ThetaRootTemp
 import Iut.EtaleTheta.ThetaSysUnique
 import Iut.EtaleTheta.ThetaTempered
 import Iut.EtaleTheta.ThetaTemperedClass
@@ -591,6 +593,7 @@ import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
+import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
@@ -603,6 +606,7 @@ import Iut.Multiradial.MonoTheta.KummerInj
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.TempDenseBasePoint
+import Iut.Multiradial.MonoTheta.TempDenseKer
 import Iut.Multiradial.MonoTheta.TempVertexGal
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
@@ -614,6 +618,7 @@ import Iut.Multiradial.MonoTheta.ThetaEvalExt
 import Iut.Multiradial.MonoTheta.ThetaEvalExtV
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
+import Iut.Multiradial.MonoTheta.ThetaRootV
 import Iut.Multiradial.MonoTheta.ThetaYddV
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack

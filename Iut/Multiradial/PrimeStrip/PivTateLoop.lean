@@ -22,7 +22,8 @@ point `x₀` (`TateObject.basePoint`) of the `ℤ`-torsor `Φ(X₀)` (`X₀ = Ta
   points `g, g'` with `f(g) = x₀`, `f(g') = deck(d) · x₀`, then the deck character takes the
   value `d`. **`GaloisLimit.exists_loop_of_deckCharacter_eq`** (proved; formal, from (dom) only)
   is the converse.
-* **`TateLoopV hv`** (a named statement, **not proved**; see its docstring and
+* **`TateLoopV hv`** (a named statement, **not proved**, possibly false (WP-ITR:
+  `χ_v(Π_v) ⊆ ℓℤ` with `M` the graph line, on paper; see `ThetaRootTempV`); see its docstring and
   `scripts/debts.txt`): the case `d = 1` for an orbifold Galois object with an open-immersion
   model map (tfg's `galOI`; `galO` before WP-GALOI) at the base point `Vv D v` of `Π_v`.
 * **`exists_chiTemp_eq_one`** (proved from `PivCountable`, `PivGalSurj` and `TateLoopV`):
@@ -107,7 +108,8 @@ Tate model of `X̲_v`. -/
 abbrev X₀V : TempObj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A :=
   TateObject.X₀ (A := (DGv D v).A) (tateDataV hv)
 
-/-- **Named statement `TateLoopV`** (NOT proved; no verbatim published source; expected true;
+/-- **Named statement `TateLoopV`** (NOT proved; no verbatim published source; possibly false
+(WP-ITR: `χ_v(Π_v) ⊆ ℓℤ` with `M` the graph line, on paper; see `ThetaRootTempV`);
 see `scripts/debts.txt`): some orbifold Galois object `G` with an open-immersion model map
 (tfg's `galOI`; tfg's `galO` before WP-GALOI) of `X̲_v` with a morphism `f : G ⟶ X₀`
 has, at the base point `Vv D v`, fibre points `g, g'` with `f(g) = x₀`
@@ -115,8 +117,10 @@ has, at the base point `Vv D v`, fibre points `g, g'` with `f(g) = x₀`
 `ℤ`-covering `X₀` of the special fibre is "connected for the fibre functor", in the sense that
 one Galois covering over it reaches both sheets `0` and `1` above `x₀`; in tempered Galois theory
 ([André] Ch. III §2.1–2.3 (fibre functors, Galois objects), not checked line by line;
-[EtTh] l.480–494 for the surjection `Π^tp_X ↠ ℤ` of the Tate curve) this holds because `Π^tp`
-acts transitively on the fibres of connected objects. Given `PivCountable`, `PivGalSurj` it is
+[EtTh] l.480–494 for the surjection `Π^tp_X ↠ ℤ` of the Tate curve, which is for `Π_X`, not
+`Π_X̲`) transitivity of `Π^tp` on the fibres of connected objects does not give this for `Π_v`
+(WP-ITR). If `ThetaRootTempV` holds, then `TateLoopV` is false.
+Given `PivCountable`, `PivGalSurj` it is
 **equivalent** to `∃ α, χ_v(α) = 1` (`exists_chiTemp_eq_one`, `tateLoopV_of_chiTemp_eq_one`).
 It is the case `d = 1` of the loop hypothesis of tfg's Theorem B, which tfg proves only for some
 `d ≠ 1` (module docstring). -/

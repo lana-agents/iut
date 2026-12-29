@@ -28,7 +28,8 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
   (`Iut/NonVacuity/ThetaData.lean`, §5): `λ = 3` and a large prime `ℓ`.
 * **Scope.** Definition 3.1 (a)–(c) are literal in the formalisation. (d)–(f) are in the
   *record model*: a genuine `K`-core and record-model type and theta-root conditions (debt
-  `IsThetaRootModel`, MR13/MR14). So this shows non-vacuity of the formal structure
+  `IsThetaRootModel`, MR13/MR14; its tempered form `ThetaRootTempV` is stated but not proved,
+  WP-ITR). So this shows non-vacuity of the formal structure
   `InitialThetaData` as formalised, not of a stack/tempered formalisation of Definition 3.1.
 * **No field of `InitialThetaData` is contradictory.** This is proved, not just argued:
   `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`, with only the
@@ -106,7 +107,7 @@ the formalisation takes it as an argument. For `λ ∈ ℚ` it is a computation 
 | `local_diagram_cartesian` | local cartesian diagrams | `rfl`-level |
 | `tateX`, `tateC` | Tate uniformisations at `V^bad` | `TateFamily` from Tate's theorem (`tateFamilyOfTorsion`) |
 | `bad_type` | `C_v` of type `(1, ℤ/ℓ)^±` | `localType`: graph line `= M` at the chosen place (uses `SL₂ ⊆ im ρ`, IUT IV proof of Cor. 2.2); record-model condition, not the stack/tempered one (MR13/MR14) |
-| `bad_theta_model` | theta-root model | `localThetaRoot`; record-model `IsThetaRootModel` (debt, MR13/MR14), not the stack/tempered one |
+| `bad_theta_model` | theta-root model | `localThetaRoot`; record-model `IsThetaRootModel` (debt, MR13/MR14), not the stack/tempered one (tempered first clause: `ThetaRootTempV`, not proved, WP-ITR) |
 | `epsilon_graph` | `ε_v` = canonical generator `±1` | proved in `localThetaData` |
 
 Built by `AdmissiblePrimeData.localThetaData` (`Iut/Anabelian/Existence.lean:606`).

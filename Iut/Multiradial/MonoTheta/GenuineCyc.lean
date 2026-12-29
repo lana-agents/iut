@@ -58,7 +58,9 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
     group; **adapted, not verbatim; possibly false as formalised** (abstract commutator subgroups,
     [EtTh]'s curves vs the repository's `X̲_v`, the tfg model; see its docstring).
   - `TempChiGeomV hv`: some `δ ∈ Δ^tp_X̲_v` has `χ_v(δ) = 1 ∈ ℤ` ([EtTh] l.480–494, not verbatim;
-    expected true). WP-CYC introduced it for `hsurj`, where it is no longer needed. **WP-CYC3:
+    possibly false (WP-ITR: `χ_v(Π_v) ⊆ ℓℤ` with `M` the graph line, on paper; see
+    `ThetaRootTempV`); [EtTh]'s surjection is for `Π_X`, not `Π_X̲`).
+    WP-CYC introduced it for `hsurj`, where it is no longer needed. **WP-CYC3:
     no longer a named debt**; `tempChiGeomV_of` proves it from `PivCountable`, `PivGalSurj` and
     the named statement `TateLoopV hv` (`PrimeStrip/PivTateLoop.lean`: one orbifold Galois object
     over tfg's Tate object `X₀` whose fibre meets the base point and its deck translate by `1`;
@@ -264,7 +266,10 @@ character `χ_v : Π_v → ℤ` of the Tate data of `v` takes the value `1` on t
 group `Δ^tp_X̲_v = Ker(Π_v ↠ G_{K_v})`, i.e. `χ_v|_{Δ^tp}` is surjective (the `ℤ`-covering
 `Y̲ → X̲_v` is geometrically connected). Source: [EtTh] l.480–494 (the surjection `Π^tp_X ↠ ℤ`
 "determined by the universal graph-covering of the dual graph" of the split special fibre; the
-dual graph is unchanged over `K̄`); not verbatim. For tfg's `TateObject.character`. Used only for
+dual graph is unchanged over `K̄`); not verbatim, and that surjection is for `Π_X`, not `Π_X̲`.
+**WP-ITR: possibly false** (`χ_v(Π_v) ⊆ ℓℤ` with `M` the graph line, on paper; see
+`ThetaRootTempV`; if it holds, `TateLoopV` and `TempChiGeomV` are
+false). For tfg's `TateObject.character`. Used only for
 `hLgen` (`thetaCommGenV_of`). WP-CYC2 noted that tfg constructs elements of `Π^tp` only as Galois
 elements of a base point or through a change of base point; WP-CYC3 constructs the needed fibre
 automorphism by the change-of-base-point machinery itself, started at a chosen point
@@ -309,8 +314,9 @@ in references/, not checked). (a) is the main obstacle.
 WP-TCT (`MonoTheta/ThetaCommTempV.lean`, `thetaCommTempV_of_top`): **reduced, not proved**, by a
 topological argument that needs neither (a) nor a separate (c): from the published
 `NikolovSegalLCSClosed` (the lower central series of a finitely generated profinite group is
-closed, so `Δ_X^Θ` is Hausdorff), `DeltaXFinGenV`, `TempDenseV` (published for the étale / André's
-groups; model caveats), `PivCountable`, `PivGalSurj`, and the unpublished, possibly false as
+closed, so `Δ_X^Θ` is Hausdorff), `DeltaXFinGenV`, the statement `TempDenseV` (proved from the named
+debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`, `tempDenseV_of_tempEtaleDenseV`),
+`PivCountable`, `PivGalSurj`, and the unpublished, possibly false as
 formalised `TempVertexLineV` (what remains of (b): a compact commutative subgroup of the image of
 `Δ^tp_X̲` containing the image of `Δ^tp_Y̲` modulo the centre). -/
 def ThetaCommTempV : Prop :=
