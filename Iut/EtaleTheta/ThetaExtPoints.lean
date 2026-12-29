@@ -117,7 +117,7 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 local notation "Ω" => FFClosure (curveE t.tateCurve)
 local notation "τ" => coordT (xN t.tateCurve)
 
-omit [IsUltrametricDist K] [CompleteSpace K'] [IsUltrametricDist K'] in
+omit [IsUltrametricDist K] [CharZero K] [CompleteSpace K'] [IsUltrametricDist K'] in
 theorem mapRing_algebraMap (c : K) :
     mapRing (K' := K') t (algebraMap K (TateRing t) c) =
       algebraMap K' (TateRing (t.bc K')) (algebraMap K K' c) := by
@@ -136,11 +136,13 @@ def evalCoverExt : coverRingN t.tateCurve m →+* K' :=
     (g := (evalTate (t.bc K') (twelve_ne_zero_bc h12) hu').comp (mapRing t))
     (by rw [RingHom.comp_apply, mapRing_psiN]; exact IsUnit.mk0 _ hψ)
 
+omit [IsUltrametricDist K] [CharZero K] [t.tateCurve.IsElliptic] [NeZero m] in
 theorem evalCoverExt_algebraMap (a : TateRing t) :
     evalCoverExt m h12 hu' hψ (algebraMap _ _ a) =
       evalTate (t.bc K') (twelve_ne_zero_bc h12) hu' (mapRing t a) :=
   IsLocalization.Away.lift_eq _ _ a
 
+omit [IsUltrametricDist K] [CharZero K] [t.tateCurve.IsElliptic] [NeZero m] in
 theorem evalCoverExt_algebraMap_K (c : K) :
     evalCoverExt m h12 hu' hψ (algebraMap K _ c) = algebraMap K K' c := by
   rw [IsScalarTower.algebraMap_apply K (TateRing t) (coverRingN t.tateCurve m),
@@ -150,10 +152,13 @@ theorem evalCoverExt_algebraMap_K (c : K) :
 def evalLevelExt : coordRing K τ (mulByNField t.tateCurve m) →+* K' :=
   (evalCoverExt m h12 hu' hψ).comp (coverEquivCoordRing t.tateCurve m).symm.toRingHom
 
+omit [IsUltrametricDist K] in
 theorem evalLevelExt_coverEquiv (b : coverRingN t.tateCurve m) :
-    evalLevelExt m h12 hu' hψ (coverEquivCoordRing t.tateCurve m b) = evalCoverExt m h12 hu' hψ b := by
+    evalLevelExt m h12 hu' hψ (coverEquivCoordRing t.tateCurve m b) =
+      evalCoverExt m h12 hu' hψ b := by
   simp [evalLevelExt]
 
+omit [IsUltrametricDist K] in
 theorem evalLevelExt_algebraMap (c : K) :
     evalLevelExt m h12 hu' hψ (algebraMap K _ c) = algebraMap K K' c := by
   rw [← coverEquivCoordRing_algebraMap, evalLevelExt_coverEquiv, evalCoverExt_algebraMap_K]
@@ -188,6 +193,7 @@ def FinResidues (A : ValuationSubring Ω) (hk : ∀ c : K, algebraMap K Ω c ∈
     ∀ (x : Ω) (_ : x ∈ M) (hxA : x ∈ A), residue A ⟨x, hxA⟩ ∈ k₁
 
 set_option maxHeartbeats 1000000 in
+-- the quotient of the coordinate ring and the residue maps are slow to elaborate
 set_option synthInstance.maxHeartbeats 400000 in
 -- the quotient of the coordinate ring of `L_m` and its `K`-module structure are slow to find
 /-- **The place over `u'` has a finite residue field on `L_m`** (proved; `K'/K` finite): the
@@ -270,7 +276,7 @@ theorem isIntegral_of_finResidues {A : ValuationSubring Ω} (hk : ∀ c : K, alg
     isIntegral_residueField_of_rational (E := M) A fun a ha => ⟨⟨_, hres _ a.2 ha⟩, rfl⟩
   exact Algebra.IsIntegral.trans k₁
 
-variable {m h12} in
+variable {m} in
 /-- **`A` lies over the `K'`-Tate point `u'`** (a definition, a statement): the functions on the
 cover `L_m` are integral at `A`, and such a function vanishes at `A` iff it vanishes at `u'`
 (the centre of `A` on `L_m` is the kernel of the evaluation at `u'`). -/

@@ -109,7 +109,7 @@ theorem thetaSys_evalPlaces (a : ℤ) (j : ℕ) (u' : K'ˣ)
       (hoff : OffOrbit (t.bc K') u')
       (hψ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hoff
         (psiN (t.bc K').tateCurve (2 * (2 * (j + 1)))) ≠ 0),
-      LiesOverExt (2 * (2 * (j + 1))) h12 hoff hψ A ∧
+      LiesOverExt h12 hoff hψ A ∧
       FinResidues K A hk (mulByNField t.tateCurve (2 * (2 * (j + 1)))) ∧
       (∃ V : ValuationSubring Ωq, V ≤ A ∧ V.comap (algebraMap K Ωq) = O) ∧
       ∀ (V : ValuationSubring Ωq) (hV : V.comap (algebraMap K Ωq) = O), V ≤ A →
