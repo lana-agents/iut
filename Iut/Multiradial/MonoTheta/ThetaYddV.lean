@@ -38,11 +38,17 @@ open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip NumberField
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)} (hv : v ∈ D.VBad)
 
+set_option maxHeartbeats 1000000 in
+-- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
+/-- `CoordChange.tateDataCover` at the data of `X̲_v` (by definition). -/
+abbrev tateDataCoverV : TemperedFundamentalGroups.TateObject.Data
+    (canonicalValuationSubring (Kv D v)) (DGv D v).R :=
+  CoordChange.tateDataCover twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+    (Xv D v).level (Xv D v).M (tateS hv).hC
+
 /-- **The Tate data of `X̲_v` is `CoordChange.tateDataCover`** at the data of `X̲_v` (same entries;
 `s_v² = q_v`). -/
-lemma tateDataV_eq :
-    tateDataV hv = CoordChange.tateDataCover twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
-      (Xv D v).level (Xv D v).M (tateS hv).hC := by
+lemma tateDataV_eq : tateDataV hv = tateDataCoverV hv := by
   refine CoordChange.tateData_ext (Subtype.ext rfl) (Subtype.ext ?_) (Subtype.ext ?_) rfl rfl
   · change (tateS hv).t.a₄ / (qv D v hv : Kv D v) = (tateS hv).t.a₄ / ((sv hv : Kv D v)) ^ 2
     rw [sv_sq_val]
@@ -57,23 +63,55 @@ lemma eV_eq : eV hv = (tateS hv).t.X (sv hv) :=
         rw [zpow_neg, ← mul_eq_one_iff_inv_eq₀ (zpow_ne_zero _ (tateS hv).t.q.ne_zero), hn]
       exact Units.ext (by rw [Units.val_zpow_eq_zpow_val]; exact h1)⟩
 
+set_option maxHeartbeats 4000000 in
+-- the kernel membership unfolds `piYddTemp` at `K_v` (slow, not a loop)
+/-- `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` lies in the kernel of the graph character of `tateDataCover`. -/
+lemma piYddTemp_le_ker :
+    piYddTemp hv ≤ (TateObject.character (A := (DGv D v).A) (tateDataCoverV hv) (Vv D v)
+      (Vv_comap D v)).ker := by
+  intro γ hγ
+  have h1 : TateObject.character (A := (DGv D v).A) (tateDataV hv) (Vv D v) (Vv_comap D v) γ =
+      1 := (Prod.ext_iff.1 hγ).1
+  rw [tateDataV_eq hv] at h1
+  exact h1
+
+/-- `γ_v² = x − X(s_v)` in `Ω_v`. -/
+lemma gammaV_sq' : gammaV hv ^ 2 = Anabelian.Genuine.xMod (Xv D v).E (tateS hv).C -
+    algebraMap (Kv D v) (Anabelian.Genuine.Ω (Xv D v).E) ((tateS hv).t.X (sv hv)) := by
+  rw [gammaV_sq hv, ← eV_eq hv]
+  simp only [cV, Anabelian.Genuine.cR, map_sub, Anabelian.Genuine.algebraMap_xR,
+    Anabelian.Genuine.algebraMap_R_k]
+
+/-- Generic: an element of the kernel of the tempered sign character fixes the square root
+through every lift of its image in `Π_U`. -/
+lemma fix_of_tempSign_eq_one {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [CharZero k]
+    {t : Ω} [IsGalois (AffOrbicurve.K₀ k t) Ω] {Dg : GaloisData k t} {γ₀ : Ω} (hγ0 : γ₀ ≠ 0)
+    (hfix : ∀ σ ∈ Dg.H, (σ : Ω ≃ₐ[AffOrbicurve.K₀ k t] Ω) (γ₀ ^ 2) = γ₀ ^ 2)
+    (O : ValuationSubring k) (V : ValuationSubring Ω) (hV : V.comap (algebraMap k Ω) = O)
+    (hS : ∀ σ ∈ Dg.S, σ γ₀ = γ₀) (γ : Kummer.TempPi Dg O V hV)
+    (hγ : Anabelian.TateChar.tempSign Dg hγ0 hfix O V hV hS γ = 1) (σ : Dg.H)
+    (hσ : (σ : KummerTheory.Curve.Pi Dg) = Kummer.tempToPi Dg O V hV γ) :
+    (σ : Ω ≃ₐ[AffOrbicurve.K₀ k t] Ω) γ₀ = γ₀ := by
+  rw [Anabelian.TateChar.tempSign, MonoidHom.comp_apply, ← hσ] at hγ
+  exact (Anabelian.TateChar.sqrtSign_eq_one_iff Dg hγ0 hfix σ).1 hγ
+
+/-- `Ker ε_v` fixes `γ_v` through every lift. -/
+lemma piYddTemp_fix : ∀ γ ∈ piYddTemp hv, ∀ σ : (DGv D v).H,
+    (σ : KummerTheory.Curve.Pi (DGv D v)) =
+      Kummer.tempToPi (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) γ →
+    (σ : Anabelian.Genuine.Ω (Xv D v).E ≃ₐ[AffOrbicurve.K₀ (Kv D v)
+      (Anabelian.Genuine.xG (Xv D v).E)] Anabelian.Genuine.Ω (Xv D v).E) (gammaV hv) =
+      gammaV hv := fun γ hγ σ hσ =>
+  fix_of_tempSign_eq_one (gammaV_ne_zero hv) (gammaV_sq_fix hv) _ (Vv D v) (Vv_comap D v)
+    (gammaV_fix_S hv) γ (Prod.ext_iff.1 hγ).2 σ hσ
+
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **`ThetaYddCompatV` holds** (proved; see the module docstring). -/
-theorem thetaYddCompatV : ThetaYddCompatV hv := by
-  refine CoordChange.thetaYddCompat_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
-    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) ?_ (γV := gammaV hv)
-    ?_ ?_
-  · intro γ hγ
-    have h1 : chiTemp hv γ = 1 := (Prod.ext_iff.1 hγ).1
-    rw [MonoidHom.mem_ker, ← tateDataV_eq hv]
-    exact h1
-  · rw [gammaV_sq hv, ← eV_eq hv]
-    simp only [cV, Genuine.cR, map_sub, Genuine.algebraMap_xR, Genuine.algebraMap_R_k]
-  · intro γ hγ σ hσ
-    have h2 : epsTemp hv γ = 1 := (Prod.ext_iff.1 hγ).2
-    rw [epsTemp, Anabelian.TateChar.tempSign, MonoidHom.comp_apply, ← hσ] at h2
-    exact (Anabelian.TateChar.sqrtSign_eq_one_iff _ _ _ σ).1 h2
+theorem thetaYddCompatV : ThetaYddCompatV hv :=
+  CoordChange.thetaYddCompat_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv)
+    (piYddTemp_le_ker hv) (gammaV_sq' hv) (piYddTemp_fix hv)
 
 end Iut.Multiradial.MonoTheta
 

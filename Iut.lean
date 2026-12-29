@@ -299,6 +299,8 @@ import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
 import Iut.EtaleTheta.ThetaValues
 import Iut.EtaleTheta.ThetaYddChi
+import Iut.EtaleTheta.ThetaYddLevel
+import Iut.EtaleTheta.ThetaYddProof
 import Iut.EtaleTheta.Wall
 import Iut.Frobenioid.Angular.Category
 import Iut.Frobenioid.Angular.Circle
@@ -606,6 +608,7 @@ import Iut.Multiradial.MonoTheta.ThetaCommTempV
 import Iut.Multiradial.MonoTheta.ThetaEvalAdapted
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
+import Iut.Multiradial.MonoTheta.ThetaYddV
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
 import Iut.Multiradial.PrimeStrip.ArcCor53
