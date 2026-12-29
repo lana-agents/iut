@@ -655,7 +655,9 @@ import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivBadTransfer
 import Iut.Multiradial.PrimeStrip.PivTate
+import Iut.Multiradial.PrimeStrip.PivTateB
 import Iut.Multiradial.PrimeStrip.PivTateFrob
+import Iut.Multiradial.PrimeStrip.PivTateLoop
 import Iut.Multiradial.PrimeStrip.PivTemp
 import Iut.Multiradial.PrimeStrip.QbarContinuity
 import Iut.Multiradial.PrimeStrip.QbarExtension
