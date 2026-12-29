@@ -151,7 +151,7 @@ hypotheses of MR15's `cyclotomicRigidity_env`, with `TempSlimPiX` (temp-slimness
 [SemiAnbd] Ex 3.10, debt line `TempSlimPiX`) in place of `TempSlim Π^tp_Y̲`; `G_{K_v}`
 center-free; surjectivity; `hLgen`; none discharged here): `etThCor219Cyc_of_tempSlimPiX` with
 `hx13` proved (`hx13_thetaClassV`).
-Still conditional on `ThetaYddCompatV hv` (needed for the class to exist). WP-CYC
+Takes `ThetaYddCompatV hv` (proved, `thetaYddCompatV`; needed for the class to exist). WP-CYC
 (`MonoTheta/GenuineCyc.lean`, `etThCor219Cyc_thetaClassV_of`): `hG` is proved there
 (`gkv_center_free`), `hsurj` and `hLgen` are reduced to named statements. -/
 theorem etThCor219Cyc_thetaClassV (h : ThetaYddCompatV hv)

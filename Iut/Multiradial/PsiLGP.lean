@@ -73,8 +73,8 @@ coric" **by construction**, not by a proof).
   `s = q_v^ℓ`). The remaining gaps are precisely:
   (1) **base points**: the evaluation is computed at base points `V'` depending on `a`, not at
   the fixed base point `Vv D v` of `Π_v`; base-point independence of `thetaClassV` is not
-  proved (WP-B2c), and `thetaClassV` itself exists only under WP-B0c's flagged compatibility
-  hypothesis;
+  proved (WP-B2c), and `thetaClassV` itself exists only under WP-B0c's compatibility
+  hypothesis `ThetaYddCompatV` (proved since, `thetaYddCompatV`);
   (2) **sections**: rational points over the evaluation points exist over `K_v` only given an
   `N`-th root `u ∈ K_v` of `s_v^a·√−1`, so genuine evaluation sections `G_v → Π_v` at all labels
   are not constructed (WP-B2c's `evalSecV` is for arbitrary rational points);

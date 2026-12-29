@@ -10,7 +10,7 @@ import Iut.Util.SkipPremiseIndex
 /-!
 # `ThetaYddCompatV` and `ThetaYCompatV` hold (WP-YDD)
 
-The flagged compatibility `ThetaYddCompatV hv` (`MonoTheta/ThetaClassV.lean`: `ι(Π^tp_Ÿ̲) ⊆
+The compatibility `ThetaYddCompatV hv` (`MonoTheta/ThetaClassV.lean`: `ι(Π^tp_Ÿ̲) ⊆
 Π^tp_Ÿ`, the hypothesis of `thetaClassV`, `envDTheta` and everything built on them) is **proved**
 here, `thetaYddCompatV`, from the generic `CoordChange.thetaYddCompat_of`
 (`EtaleTheta/ThetaYddProof.lean`):
@@ -28,11 +28,11 @@ identification of two constructions of the same subgroup, proved from tfg's base
 downstream results can be discharged by `thetaYddCompatV hv`; `thetaClassVU`, `envDThetaU` are the
 theta class and the mono-theta environment at this proof (by definition).
 
-**`thetaYCompatV`**: WP-B0d's flagged `ThetaYCompatV hv` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
+**`thetaYCompatV`**: WP-B0d's identification `ThetaYCompatV hv` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
 `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`, `MonoTheta/ThetaClassVAutLift.lean`) holds as well, from the generic
 `CoordChange.thetaYCompat_of` (`EtaleTheta/ThetaYCompatProof.lean`; the new input is that the level
 `L 0` of the chosen system contains `φ₂(√([2]^*x − X(s)))`, `sqrtTT_mem_L0`, from its explicit form
-`thetaSys_explicit`). So `thetaAutLift_thetaClassV` no longer depends on a flagged identification
+`thetaSys_explicit`). So `thetaAutLift_thetaClassV` no longer depends on an unproved identification
 (it still uses its two published [EtTh] inputs, Thm 1.6 and Prop 2.4).
 -/
 
@@ -159,7 +159,7 @@ lemma piYddTemp_iff (γ : TempPiv D v) : γ ∈ piYddTemp hv ↔ (γ ∈ piYTemp
 
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
-/-- **`ThetaYCompatV` holds** (WP-B0d's flagged identification `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
+/-- **`ThetaYCompatV` holds** (WP-B0d's identification `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
 `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`), from the generic `CoordChange.thetaYCompat_of`. -/
 theorem thetaYCompatV : ThetaYCompatV hv :=
   CoordChange.thetaYCompat_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff

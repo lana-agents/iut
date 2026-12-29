@@ -28,8 +28,8 @@ WP-F2 removes both:
   under a cusp place to `Vv D v` along an isomorphism of tempered fibre functors
   (`MonoTheta.exists_geom_thetaClassPull`, `MonoTheta/ThetaClassBasePoint.lean`). Such an
   isomorphism exists by `MonoTheta.nonempty_fibreIso_V`, which uses the two existing named debts
-  `PivCountable` ([SemiAnbd] Prop. 3.2) and `PivGalSurj` (tempered Galois theory, André); both
-  are passed through unchanged. No new debt.
+  `PivCountable` ([SemiAnbd] Def 3.1 (i), Rem 3.1.1; proved here from `PivLevelCofinal`) and
+  `PivGalSurj` (tempered Galois theory, André); both are passed through unchanged. No new debt.
 
 ## Results
 
@@ -40,7 +40,8 @@ WP-F2 removes both:
   cocycle at `g` is `ζ^{2m}` with `ζ` a primitive `N`-th root of unity, which has order `k + 1`.
 * **`infTheta_notMem_infPsiUnits'`**, **`infPsiUnits_eq'`**, **`infPsiTors_eq'`**: the three
   theorems of `Kummer/ThetaLink3.lean` with the hypothesis `ThetaGeomNontriv` replaced by
-  `PivCountable D v` and `PivGalSurj D v`. They are still conditional on `ThetaYddCompatV hv`.
+  `PivCountable D v` and `PivGalSurj D v`. They still take the hypothesis `ThetaYddCompatV hv`
+  (proved, `thetaYddCompatV`).
 
 ## What the proof uses (honesty requirement (1))
 

@@ -86,11 +86,15 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
 
 * `Phase1StripHyp D` (`Multiradial/Input.lean`; debts.txt `Phase1StripHyp`), used by the last
   clause of (i). It bundles `DeltaCharacteristic` (debts.txt `DeltaCharacteristic`; [AbsAnab]
-  Lemma 1.3.8; published), and at `V^bad` `PivCountable` (debts.txt `PivCountable`; the
-  countability in [SemiAnbd] Prop. 3.2) and `PivGalSurj` (debts.txt `PivGalSurj`, an instance of
-  `GalFibreSurj`; tempered Galois theory, André). For the last two the exact form is marked
-  **(verify)** in the plan (§3.1 row 7); `PivGalSurj` quantifies over every place of `Ω` over
-  `O_{K_v}`, a form that is not verbatim in the literature.
+  Lemma 1.3.8; published), and at `V^bad` `PivLevelCofinal` (debts.txt `PivLevelCofinal`; no
+  published source in this form; `PivCountable` is proved from it, WP-CTBL) and `PivGalSurj`
+  (debts.txt `PivGalSurj`, an instance of `GalFibreSurj`; tempered Galois theory, André). For
+  `PivGalSurj` the exact form is marked **(verify)** in the plan (§3.1 row 7); `PivGalSurj`
+  quantifies over every place of `Ω` over `O_{K_v}`, a form that is not verbatim in the literature.
+  `PivGalSurj` is moreover **possibly false as formalised** (WP-GFS,
+  `PrimeStrip/GalFibreSurjEquiv.lean`): tfg's `galO` contains objects with a non-birational
+  model map `j`, which can present disconnected coverings. If it is false, `Phase1StripHyp D` is
+  false and this theorem is vacuous.
 * `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (debts.txt `hEl`; [AbsTopI] Thm. 1.7
   (iii); published), used by `kumMOD` in (ii)(c).
 * `hDGC` (debts.txt `hDGC`), the existence half of the relative isomorphism version of the
@@ -117,8 +121,8 @@ composed with conjugation by a chosen field isomorphism `\bar{L}_C ≃ K(Ē_mod)
 The bundle itself has the debts.txt line `Phase1Hyp`.
 
 No IUT-internal claim and no flagged unpublished debt enters `Phase1Hyp` (the flagged debts
-that are not used, e.g. IUT I Cor. 5.3 (iv) at `V^bad` and the compatibility hypothesis of the
-theta class, are listed in `Plans/Phase1Status.md` §3.3). This is because the constructions that
+that are not used, e.g. IUT I Cor. 5.3 (iv) at `V^bad`, are listed in `Plans/Phase1Status.md`
+§3.3). This is because the constructions that
 need them (Hodge-theater isomorphisms at `V^bad`, the theta class, the theta monoids) are not
 consumed by the statement: the short list reflects how little is stated, not that the rest has
 been discharged.
@@ -152,8 +156,9 @@ formalised. All four are stated about genuine objects, are **not proved**, and h
 `scripts/debts.txt` (named in brackets; the bundle has the line `Phase1Hyp`).
 
 1. `Phase1StripHyp D` [`Phase1StripHyp`]: `DeltaCharacteristic` [`DeltaCharacteristic`;
-   [AbsAnab] Lemma 1.3.8], `PivCountable` [`PivCountable`], `PivGalSurj` [`PivGalSurj`]
-   (tempered Galois theory, [SemiAnbd] Prop. 3.2, André; exact form **(verify)**). Published.
+   [AbsAnab] Lemma 1.3.8; published], `PivLevelCofinal` [`PivLevelCofinal`; **no published
+   source in this form**, WP-CTBL], `PivGalSurj` [`PivGalSurj`] (tempered Galois theory, André;
+   exact form **(verify)**).
 2. `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` [`hEl`; [AbsTopI] Thm. 1.7 (iii)]. Published.
 3. `∀ k, RelIsomDGC.Exists k` [`hDGC`; existence half of [LocAn] Thm. A over number fields].
    Published.
@@ -404,12 +409,12 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   `lim→_H H¹(H, μ_Ẑ)`.
 
 * (c) at `v ∈ V^bad`, the part that is stated (WP-IIIC, `Kummer.Thm311iiicV`, proved by
-  `Kummer.thm311iiicV` from the conjuncts `PivCountable D v`, `PivGalSurj D v` of
-  `Phase1StripHyp`): for every `v ∈ V^bad` **and every proof of
-  `MonoTheta.ThetaYddCompatV hv`** (proved by `MonoTheta.thetaYddCompatV hv`, so `hY` can be
-  discharged and the conjunct is not vacuous; it is a hypothesis of this conjunct, not of
-  `Phase1Hyp`),
-  for WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ` at the level `J = Π_v`: (av)
+  `Kummer.thm311iiicV` from `PivCountable D v` (proved from the conjunct `PivLevelCofinal D v`)
+  and the conjunct `PivGalSurj D v` of `Phase1StripHyp`): for every `v ∈ V^bad` **and every
+  proof of `MonoTheta.ThetaYddCompatV hv`** (proved by `MonoTheta.thetaYddCompatV hv`, so `hY`
+  can be discharged and the conjunct is not vacuous; it is a hypothesis of this conjunct, not of
+  `Phase1Hyp`), for WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ`
+  at the level `J = Π_v`: (av)
   (`∞θ ∈ ∞Ψ⊥ ⊆ ∞Ψ`, `∞Ψ^μ ⊆ ∞Ψ⊥`, partly **by definition**); `∞θ` is not a unit, `∞Ψ^× = M^×_TM`,
   `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ` (proved; the algebraic shape of the splitting, not the splitting by
   evaluation (dv)); the `×μ`-Kummer map `O^×_{K_v} → ∞Ψ^{×μ}` is surjective and kills torsion
@@ -440,7 +445,7 @@ classes and the group-theoretic reconstruction), and `V^arc`.
 
 Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
 from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. The
-proof of the (c) conjunct uses `Phase1StripHyp` (`PivCountable`, `PivGalSurj` at `V^bad`). -/
+proof of the (c) conjunct uses `Phase1StripHyp` (`PivLevelCofinal`, `PivGalSurj` at `V^bad`). -/
 def Thm311iii (_h : Phase1Hyp D) : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
@@ -492,13 +497,14 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV` (both from `PivCountable`, `PivGalSurj` in `Phase1StripHyp`), conjoined. -/
+`Kummer.frobRowV` (both from `PivLevelCofinal` (via `PivCountable`), `PivGalSurj` in
+`Phase1StripHyp`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
       (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj),
-    fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.2 v hv).1 (h.1.2 v hv).2,
-      Kummer.frobRowV hv hY (h.1.2 v hv).1 (h.1.2 v hv).2⟩⟩
+    fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2,
+      Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named

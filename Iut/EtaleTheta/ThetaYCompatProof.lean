@@ -10,7 +10,7 @@ import Iut.Util.SkipPremiseIndex
 /-!
 # `ThetaYCompat` from the graph character and the square root of `x − X(s)` (WP-YDD)
 
-WP-B0d's flagged identification `ThetaYCompat … PY PYdd` (`ThetaClassPullAutLift.lean`:
+WP-B0d's identification `ThetaYCompat … PY PYdd` (`ThetaClassPullAutLift.lean`:
 `ι⁻¹(Π^tp_Y) = PY` and `ι⁻¹(Π^tp_Ÿ) = PYdd`) **holds** when `PY = Ker χ` (graph character of
 `tateDataCover`) and `PYdd` is the subgroup of `Ker χ` of the elements whose lifts fix a square
 root `γ` of `x − X(s)`: **`thetaYCompat_of`** (proved). The first conjunct is `comap_iota_piY`;

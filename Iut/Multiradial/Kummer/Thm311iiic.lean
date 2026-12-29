@@ -89,9 +89,10 @@ back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lat
   isomorphisms, [EtTh] Cor. 2.19 (i)) is the named debt `EtThCor219Cyc` (reduced, not discharged;
   `MonoTheta/GenuineRigidity.lean`, `etThCor219Cyc_thetaClassV`). It is not used here.
 * **Stabilization under automorphisms of `Π_v`** (lifting to the environments, [EtTh] Cor. 2.18):
-  `MonoTheta.etThCor218_thetaClassV` under the debts `EtThThm16V`, `EtThProp24V`, the flagged
-  `ThetaYCompatV` and `TempSlimPiX`. Not included in `Thm311iiicV`, to keep further debts out of
-  `thm311`. The theta monoids `thetaMonoidTheta` are not shown to be preserved by `Aut(Π_v)`:
+  `MonoTheta.etThCor218_thetaClassV` under the debts `EtThThm16V`, `EtThProp24V`, and
+  `TempSlimPiX` (`ThetaYCompatV` is proved, `thetaYCompatV`). Not included in `Thm311iiicV`, to
+  keep further debts out of `thm311`. The theta monoids `thetaMonoidTheta` are not shown to be
+  preserved by `Aut(Π_v)`:
   `ThetaAutLift` allows an arbitrary cocycle `κ` of `G_{K_v}` (not only unit Kummer classes).
 * **`n,◦R ⥲ n+1,◦R` and the permutation symmetries.** `R^bad` is computed from `D` and `v` with
   no vertex argument, so the poly-isomorphisms induced by permutations of the étale-picture are

@@ -1,8 +1,8 @@
-# WP-YDD: the flagged compatibility `ThetaYddCompat` / `ThetaYddCompatV` (result)
+# WP-YDD: the compatibility `ThetaYddCompat` / `ThetaYddCompatV` (result)
 
 **Status: proved.** `MonoTheta.thetaYddCompatV hv : ThetaYddCompatV hv`
 (`Iut/Multiradial/MonoTheta/ThetaYddV.lean`). No new named hypothesis, no debt; the debts.txt
-lines `ThetaYddCompat`, `ThetaYddCompatV` are deleted. In addition WP-B0d's flagged
+lines `ThetaYddCompat`, `ThetaYddCompatV` are deleted. In addition WP-B0d's
 `ThetaYCompatV` is proved (`MonoTheta.thetaYCompatV`, from `CoordChange.thetaYCompat_of`,
 `EtaleTheta/ThetaYCompatProof.lean`); its debts.txt lines `ThetaYCompat`, `ThetaYCompatV` are
 deleted too. Both theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
@@ -65,5 +65,5 @@ of `Π_v` only `Ker(χ_v, ε_v) ⊆ Ker χ_v` and that `Ker ε_v` fixes `γ_v`.
 * `ThetaYCompat(V)` (WP-B0d): **proved** as well (`thetaYCompatV`): the reverse inclusion
   `ι⁻¹(Π^tp_Ÿ) ⊆ Π^tp_Ÿ̲` uses that `L 0 = K(τ)(φ₂ x, φ₂ y)` contains `φ₂(sqrtTT)`
   (`sqrtTT_mem_L0`, from `thetaSys_explicit`). The docstrings of `ThetaYCompat`
-  (`ThetaClassPullAutLift.lean`) and `ThetaYCompatV` (`ThetaClassVAutLift.lean`) were not edited
-  either (same CI reason).
+  (`ThetaClassPullAutLift.lean`) and `ThetaYCompatV` (`ThetaClassVAutLift.lean`) were updated
+  in the same follow-up commit (they now say "proved").

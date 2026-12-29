@@ -14,8 +14,8 @@ import Iut.Util.SkipPremiseIndex
 `ThetaCommTempV D v` (`MonoTheta/GenuineCyc.lean`) is `CoverCommTemp` for the cover
 `X̲_v → X_v` at `v ∈ V^bad`, i.e. `l·Δ_Θ = [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ [(Δ^tp_X̲)^Θ, (Δ^tp_X̲)^Θ]` in
 `Δ_X^Θ = Δ_X/[[Δ_X, Δ_X], Δ_X]`. Since WP-CYC3 it is the only input of `EtThCor219Cyc` at the
-theta class, besides `ThetaYddCompatV`, `TempSlimPiX`, `PivCountable` and `PivGalSurj`, that is
-not proved.
+theta class, besides `TempSlimPiX`, `PivCountable` and `PivGalSurj` (`ThetaYddCompatV` is proved,
+`thetaYddCompatV`), that is not proved.
 
 **`thetaCommTempV_of_top`** (proved) derives it from:
 
