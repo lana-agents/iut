@@ -287,7 +287,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-28 (`main` at 36e04c1) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-29 (`main` at ceebf38) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -297,7 +297,7 @@ Re-confirmed on 2026-12-28 (`main` at 36e04c1) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 36e04c1 (after WP-RIG, #110). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at ceebf38 (after WP-KUMINJ, #122). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -388,12 +388,12 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 36e04c1 (regenerated after #110, #111, #112, #114; the reached set of `thm311` is unchanged):
+Result on `main` at ceebf38 (regenerated after #115, #116, #120, #121, #122; the reached set of `thm311` is unchanged):
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 9871 declarations in the statement closure, 93116 in the full closure. Of the full
-  closure, 14849 are in `Iut` and 24471 in Mathlib. The rest are in the lana-agents dependencies; the
-  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10910.
+- **Size:** 9991 declarations in the statement closure, 93360 in the full closure. Of the full
+  closure, 15083 are in `Iut` and 24478 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10912.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
@@ -411,7 +411,7 @@ Result on `main` at 36e04c1 (regenerated after #110, #111, #112, #114; the reach
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 36e04c1, the remaining 60 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` ceebf38, the remaining 66 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
