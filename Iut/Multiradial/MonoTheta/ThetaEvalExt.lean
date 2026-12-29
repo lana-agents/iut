@@ -545,7 +545,7 @@ theorem thetaGaussRecoveredExtG_holds [IsDiscreteValuationRing O]
     (hg : (s : K) ^ (-a ^ 2) = g) :
     ThetaGaussRecoveredExtG h2 h12 hs hO hgp hC hV hi P h1 a j g := by
   haveI : NeZero (2 * (2 * (j + 1))) := ⟨by omega⟩
-  obtain ⟨K', _, _, _, _, _, u, u₀, hu, hu₀⟩ :=
+  obtain ⟨K', iNF, iNA, iCS, iUD, iFD, u, u₀, hu, hu₀⟩ :=
     exists_finiteExt_roots t (2 * (j + 1)) (by omega) (evalPoint s i a) i
   have hu₀' : u₀ ^ (2 * (j + 1)) = unitsBC (evalPoint s i 0) := by
     rw [hu₀]; congr 1; simp [evalPoint]
@@ -555,9 +555,10 @@ theorem thetaGaussRecoveredExtG_holds [IsDiscreteValuationRing O]
     thetaSys_evalPlaces h2 h12 hs O hO hi 0 j u₀ hu₀'
   have hθ : etaleTheta t i ≠ 0 := by
     simpa [evalPoint] using etaleTheta_evalPoint_ne_zero (t := t) two_ne_zero hs hi 0
-  refine ⟨K', _, _, _, _, _, u, u₀, hu, hu₀, A, A₀, hoff, hoff₀, hψ, hψ₀, hlie, hlie₀,
+  refine ⟨K', iNF, iNA, iCS, iUD, iFD, u, u₀, hu, hu₀, A, A₀, hoff, hoff₀, hψ, hψ₀, hlie, hlie₀,
     thetaGaussRecoveredPl_holds h2 h12 hs hO hgp hC hV hiso hd P TE hP h1 j A A₀ hk hk₀ hfin hfin₀
       g (etaleTheta t i) hθ (by rw [← hg]; exact hA) ?_⟩
+  unfold PlaceClass
   intro W hW hWA n _ hn
   have h := hA₀ W hW hWA n hn
   simpa using h
