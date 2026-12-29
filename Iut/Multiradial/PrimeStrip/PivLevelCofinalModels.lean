@@ -476,6 +476,62 @@ theorem exists_dominated_of_classical (hE : EtaleCountable R) (hL : RegularModel
 
 end Step2
 
+/-! ### `LevelCofinal` from the four named statements -/
+
+section Generic
+
+variable {K : Type u} [Field K] {O : ValuationSubring K} [IsDiscreteValuationRing O]
+  {R : Type u} [CommRing R] [Algebra K R] [IsDomain R]
+  {A : Type u} [Group A] [MulSemiringAction A R] [SMulCommClass A K R] [Subsingleton A]
+  {Ω : Type u} [Field Ω] [Algebra R Ω]
+
+/-- **`LevelCofinal` from the four named statements** (proved; Steps 1 and 2). -/
+theorem levelCofinal_of_classical (hE : EtaleCountable R) (hL : RegularModelExists O R)
+    (hres : ResolveIndeterminacy O R) (hC : GoodModelsCountable O R) :
+    LevelCofinal O R A Ω := by
+  obtain ⟨T, hT, hne, hgood, hdom⟩ :=
+    exists_dominated_of_classical (A := A) (Ω := Ω) hE hL hres hC
+  exact levelCofinal_of_dominated T hT hne hgood hdom
+
+end Generic
+
+/-! ### At `X̲_v` -/
+
+section Theta
+
+variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
+
+/-- **Named debt `PivEtaleCountable`** (WP-PLC; **not published in this form**, a consequence of
+[SGA1] Exp. V, IX Thm. 6.1, XIII Cor. 2.12 and Krasner's lemma, module docstring):
+`EtaleCountable` for the ring of `X̲_v` (its Galois presentation `DGv D v`). -/
+def PivEtaleCountable : Prop := EtaleCountable (DGv D v).R
+
+/-- **Named debt `PivRegularModel`** (WP-PLC; Lipman, Lichtenbaum, Zariski; module docstring):
+`RegularModelExists` over `O_{K_v}` for the ring of `X̲_v`. -/
+def PivRegularModel : Prop :=
+  RegularModelExists (canonicalValuationSubring (Kv D v)) (DGv D v).R
+
+/-- **Named debt `PivResolveIndet`** (WP-PLC; [Liu] Cor. 4.1.17, Thm. 9.2.7, Thm. 8.1.19; module
+docstring): `ResolveIndeterminacy` over `O_{K_v}` for the ring of `X̲_v`. -/
+def PivResolveIndet : Prop :=
+  ResolveIndeterminacy (canonicalValuationSubring (Kv D v)) (DGv D v).R
+
+/-- **Named debt `PivModelsCountable`** (WP-PLC; **not published in this form**, a consequence
+of [Liu] Thm. 9.2.7, Thm. 9.2.2 and the finiteness of the residue field, module docstring):
+`GoodModelsCountable` over `O_{K_v}` for the ring of `X̲_v`. -/
+def PivModelsCountable : Prop :=
+  GoodModelsCountable (canonicalValuationSubring (Kv D v)) (DGv D v).R
+
+/-- **`PivLevelCofinal D v` from the four named statements** (proved;
+`levelCofinal_of_classical` with `subsingleton_DGv_A`). -/
+theorem pivLevelCofinal_of_classical (hE : PivEtaleCountable D v) (hL : PivRegularModel D v)
+    (hres : PivResolveIndet D v) (hC : PivModelsCountable D v) : PivLevelCofinal D v := by
+  haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
+  haveI := subsingleton_DGv_A D v
+  exact levelCofinal_of_classical hE hL hres hC
+
+end Theta
+
 end PrimeStrip
 
 end Multiradial
