@@ -90,7 +90,10 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   countability in [SemiAnbd] Prop. 3.2) and `PivGalSurj` (debts.txt `PivGalSurj`, an instance of
   `GalFibreSurj`; tempered Galois theory, André). For the last two the exact form is marked
   **(verify)** in the plan (§3.1 row 7); `PivGalSurj` quantifies over every place of `Ω` over
-  `O_{K_v}`, a form that is not verbatim in the literature.
+  `O_{K_v}`, a form that is not verbatim in the literature. `PivGalSurj` is moreover **possibly
+  false as formalised** (WP-GFS, `PrimeStrip/GalFibreSurjEquiv.lean`): tfg's `galO` contains
+  objects with a non-birational model map `j`, which can present disconnected coverings. If it
+  is false, `Phase1StripHyp D` is false and this theorem is vacuous.
 * `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (debts.txt `hEl`; [AbsTopI] Thm. 1.7
   (iii); published), used by `kumMOD` in (ii)(c).
 * `hDGC` (debts.txt `hDGC`), the existence half of the relative isomorphism version of the
