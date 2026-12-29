@@ -677,6 +677,7 @@ import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivBadTransfer
 import Iut.Multiradial.PrimeStrip.PivGalSurjFalse
 import Iut.Multiradial.PrimeStrip.PivLevelCofinal
+import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateB
 import Iut.Multiradial.PrimeStrip.PivTateFrob
