@@ -149,7 +149,7 @@ def trivLevel (C : EtaleCode R) : FiniteLevel R A where
 instance (C : EtaleCode R) : Subsingleton (trivLevel A C).H :=
   inferInstanceAs (Subsingleton (⊥ : Subgroup (SemilinearAut R A (LevelRing R C.n C.I))))
 
-variable (O) in
+variable (O R) in
 /-- The structure map `O → B` of an `R`-algebra `B` (as tfg's `levelStructureMap`). -/
 abbrev strMap (B : Type u) [CommRing B] [Algebra R B] : O →+* B :=
   (algebraMap R B).comp ((algebraMap K R).comp O.subtype)
@@ -158,7 +158,7 @@ variable (A) in
 /-- **The level with a model `(C.B, ⊥, c, j)`** (by construction; the action of `H = ⊥` on the
 model is trivial). -/
 def mkLevel (C : EtaleCode R) (c : ModelCode O) (j : Spec (CommRingCat.of C.B) ⟶ c.scheme)
-    (hj : j ≫ c.toSpec = Spec.map (CommRingCat.ofHom (strMap O C.B))) : Level O R A where
+    (hj : j ≫ c.toSpec = Spec.map (CommRingCat.ofHom (strMap O R C.B))) : Level O R A where
   L := trivLevel A C
   c := c
   j := j
@@ -178,12 +178,11 @@ end MkLevel
 
 /-! ### Step 1: cofinality from domination of models of connected covers -/
 
-section Step1
+section Defs
 
-variable {K : Type u} [Field K] [CharZero K] {O : ValuationSubring K} [IsDiscreteValuationRing O]
-  {R : Type u} [CommRing R] [Algebra K R]
-  {A : Type u} [Group A] [MulSemiringAction A R] [SMulCommClass A K R] [Subsingleton A]
-  {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+variable {K : Type u} [Field K] {O : ValuationSubring K}
+  {R : Type u} [CommRing R] [Algebra K R] {A : Type u} [Group A] [MulSemiringAction A R]
+  {Ω : Type u} [Field Ω] [Algebra R Ω]
 
 variable (Ω) in
 /-- **A good level**: trivial `H`, noetherian `T₀` quasi-sober connected special fibre of dimension
@@ -201,11 +200,20 @@ def SchemeDominated (T : Set (Level O R A)) : Prop :=
   ∀ (B₁ : Type u) [CommRing B₁] [Algebra R B₁] [Algebra.Etale R B₁] [Module.Finite R B₁],
     (∀ e : B₁, IsIdempotentElem e → e = 0 ∨ e = 1) →
     ∀ (c₁ : ModelCode O) (j₁ : Spec (CommRingCat.of B₁) ⟶ c₁.scheme),
-      j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O B₁)) →
+      j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B₁)) →
     ∀ s₁ : B₁ →ₐ[R] Ω, ∃ Lv ∈ T, ∃ (f : B₁ →ₐ[R] Lv.L.B) (ψ : Lv.c.scheme ⟶ c₁.scheme),
       ψ ≫ c₁.toSpec = Lv.c.toSpec ∧
       Lv.j ≫ ψ = Spec.map (CommRingCat.ofHom (f : B₁ →+* Lv.L.B)) ≫ j₁ ∧
       ∃ t : Lv.L.B →ₐ[R] Ω, t.comp f = s₁
+
+end Defs
+
+section Step1
+
+variable {K : Type u} [Field K] [CharZero K] {O : ValuationSubring K} [IsDiscreteValuationRing O]
+  {R : Type u} [CommRing R] [Algebra K R]
+  {A : Type u} [Group A] [MulSemiringAction A R] [SMulCommClass A K R] [Subsingleton A]
+  {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
 
 section Ind
 
@@ -296,6 +304,175 @@ theorem levelCofinal_of_dominated (T : Set (Level O R A)) (hT : T.Countable) (hn
   rfl
 
 end Step1
+
+/-! ### Step 2: the set of levels from the named classical statements -/
+
+section Step2
+
+variable {K : Type u} [Field K] {O : ValuationSubring K} [IsDiscreteValuationRing O]
+  {R : Type u} [CommRing R] [Algebra K R]
+
+variable (O R) in
+/-- **A good model** of an `R`-algebra `B`: a model `(c, j : Spec B → c)` over `O` (`c` a closed
+subscheme of some `ℙ^m_O`) with `c` regular (every stalk is a regular local ring), `j` an open
+immersion that is scheme-theoretically dominant, and special fibre connected of dimension `≤ 1`.
+(For `B` a connected finite étale algebra over the ring of a curve over `K`, these are the regular
+projective models of the smooth compactification of `Spec B` with a connected special fibre.) -/
+def IsGoodModel {B : Type u} [CommRing B] [Algebra R B] (c : ModelCode O)
+    (j : Spec (CommRingCat.of B) ⟶ c.scheme) : Prop :=
+  j ≫ c.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B)) ∧
+    (∀ x : c.scheme, IsRegularLocalRing (c.scheme.presheaf.stalk x)) ∧
+    IsOpenImmersion j ∧ IsSchemeTheoreticallyDominant j ∧
+    ConnectedSpace (specialFibre c.toSpec) ∧ topologicalKrullDim (specialFibre c.toSpec) ≤ 1
+
+variable (R) in
+/-- **Named statement (not published in this form): countably many connected finite étale
+covers.** There is a countable set of étale codes representing every connected finite étale
+`R`-algebra up to `R`-isomorphism. For `R` the ring of a hyperbolic curve over a `p`-adic field
+it follows from [SGA1] Exp. V §4–5, Exp. IX Thm. 6.1, Exp. XIII Cor. 2.12 and Krasner's lemma
+(finitely many extensions of each degree; [Lang, *Algebraic Number Theory*] Ch. II §5 Prop. 14,
+numbering to be checked) by an elementary argument on profinite groups that is not formalised
+(module docstring). -/
+def EtaleCountable : Prop :=
+  ∃ S : Set (EtaleCode R), S.Countable ∧
+    ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B],
+      (∀ e : B, IsIdempotentElem e → e = 0 ∨ e = 1) → ∃ C ∈ S, Nonempty (B ≃ₐ[R] C.B)
+
+variable (O R) in
+/-- **Named statement: existence of a good model** (Lipman's desingularization, Lichtenbaum's
+projectivity, Zariski's connectedness; sources in the module docstring). Every nontrivial
+connected finite étale `R`-algebra has a good model. -/
+def RegularModelExists : Prop :=
+  ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B] [Nontrivial B],
+    (∀ e : B, IsIdempotentElem e → e = 0 ∨ e = 1) →
+    ∃ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j
+
+variable (O R) in
+/-- **Named statement: resolution of indeterminacy** ([Liu] Cor. 4.1.17, Thm. 9.2.7,
+Thm. 8.1.19; sources in the module docstring). If a finite étale `R`-algebra `B` has a good model,
+then every model `(c₁, j₁)` of `B` over `O` is dominated by a good model `(c, j)`: there is
+`ψ : c → c₁` over `O` with `j ≫ ψ = j₁`. -/
+def ResolveIndeterminacy : Prop :=
+  ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B],
+    (∃ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j) →
+    ∀ (c₁ : ModelCode O) (j₁ : Spec (CommRingCat.of B) ⟶ c₁.scheme),
+      j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B)) →
+      ∃ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j ∧
+        ∃ ψ : c.scheme ⟶ c₁.scheme, ψ ≫ c₁.toSpec = c.toSpec ∧ j ≫ ψ = j₁
+
+variable (O R) in
+/-- **Named statement (not published in this form): countably many good models.** For every
+finite étale `R`-algebra `B` there is a countable set of good models of `B` such that every good
+model is isomorphic to one of them, compatibly with the maps from `Spec B` and over `O`
+([Liu] Thm. 9.2.7, Thm. 9.2.2 and finiteness of the residue field; module docstring). -/
+def GoodModelsCountable : Prop :=
+  ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B],
+    ∃ M : Set (Σ c : ModelCode O, Spec (CommRingCat.of B) ⟶ c.scheme), M.Countable ∧
+      (∀ p ∈ M, IsGoodModel O R p.1 p.2) ∧
+      ∀ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j →
+        ∃ p ∈ M, ∃ e : p.1.scheme ≅ c.scheme, e.hom ≫ c.toSpec = p.1.toSpec ∧ p.2 ≫ e.hom = j
+
+variable {A : Type u} [Group A] [MulSemiringAction A R] [Subsingleton A]
+  {Ω : Type u} [Field Ω] [Algebra R Ω]
+
+omit [IsDiscreteValuationRing O] in
+lemma isIdempotentElem_of_algEquiv {B B' : Type u} [CommRing B] [CommRing B'] [Algebra R B]
+    [Algebra R B'] (σ : B ≃ₐ[R] B') (h : ∀ e : B, IsIdempotentElem e → e = 0 ∨ e = 1) :
+    ∀ e : B', IsIdempotentElem e → e = 0 ∨ e = 1 := by
+  intro e he
+  rcases h (σ.symm e) (he.map σ.symm) with h0 | h1
+  · exact Or.inl (by simpa using congrArg σ h0)
+  · exact Or.inr (by simpa using congrArg σ h1)
+
+lemma goodLevel_mkLevel (C : EtaleCode R) (c : ModelCode O)
+    (j : Spec (CommRingCat.of C.B) ⟶ c.scheme) (hg : IsGoodModel O R c j)
+    (t : C.B →ₐ[R] Ω) : GoodLevel Ω (mkLevel A C c j hg.1) := by
+  obtain ⟨-, -, -, -, hc, hdim⟩ := hg
+  exact ⟨inferInstanceAs (Subsingleton (trivLevel A C).H),
+    ModelCode.noetherianSpace_specialFibre c, inferInstance,
+    ModelCode.quasiSober_specialFibre c, hc, hdim, ⟨t⟩⟩
+
+variable (A Ω) in
+/-- **The set of levels of Step 2** (by construction): the levels `mkLevel C p` with `C` in the
+countable set of étale codes of `EtaleCountable`, `p` in the countable set of good models of
+`C.B` of `GoodModelsCountable` (chosen), and `C.B` having a geometric point. -/
+def classicalLevels (S : Set (EtaleCode R))
+    (M : ∀ C : EtaleCode R, Set (Σ c : ModelCode O, Spec (CommRingCat.of C.B) ⟶ c.scheme)) :
+    Set (Level O R A) :=
+  {Lv | ∃ C ∈ S, ∃ p ∈ M C, ∃ h : IsGoodModel O R p.1 p.2,
+    Lv = mkLevel A C p.1 p.2 h.1 ∧ Nonempty (C.B →ₐ[R] Ω)}
+
+omit [IsDiscreteValuationRing O] in
+lemma countable_classicalLevels (S : Set (EtaleCode R)) (hS : S.Countable)
+    (M : ∀ C : EtaleCode R, Set (Σ c : ModelCode O, Spec (CommRingCat.of C.B) ⟶ c.scheme))
+    (hM : ∀ C, (M C).Countable) : (classicalLevels A Ω S M).Countable := by
+  refine ((hS.biUnion fun C _ => (hM C).biUnion fun p _ =>
+    Set.countable_range (fun h : IsGoodModel O R p.1 p.2 => mkLevel A C p.1 p.2 h.1))).mono ?_
+  rintro Lv ⟨C, hC, p, hp, h, rfl, -⟩
+  exact Set.mem_biUnion hC (Set.mem_biUnion hp ⟨h, rfl⟩)
+
+variable [IsScalarTower K R Ω] [IsDomain R] [Algebra.Etale R R]
+
+/-- **Step 2: the four named statements give a countable nonempty set of good levels dominating
+every model of every connected finite étale cover** (proved). -/
+theorem exists_dominated_of_classical (hE : EtaleCountable R) (hL : RegularModelExists O R)
+    (hres : ResolveIndeterminacy O R) (hC : GoodModelsCountable O R) :
+    ∃ T : Set (Level O R A), T.Countable ∧ T.Nonempty ∧ (∀ Lv ∈ T, GoodLevel Ω Lv) ∧
+      SchemeDominated Ω T := by
+  obtain ⟨S, hS, hSall⟩ := hE
+  have hM : ∀ C : EtaleCode R, ∃ M : Set (Σ c : ModelCode O, Spec (CommRingCat.of C.B) ⟶ c.scheme),
+      M.Countable ∧ (∀ p ∈ M, IsGoodModel O R p.1 p.2) ∧
+      ∀ (c : ModelCode O) (j : Spec (CommRingCat.of C.B) ⟶ c.scheme), IsGoodModel O R c j →
+        ∃ p ∈ M, ∃ e : p.1.scheme ≅ c.scheme, e.hom ≫ c.toSpec = p.1.toSpec ∧ p.2 ≫ e.hom = j :=
+    fun C => by
+      haveI := C.etale
+      haveI := C.finite
+      exact hC C.B
+  choose M hMc hMg hMall using hM
+  -- dominating a model of a connected cover `B₁` with a geometric point
+  have key : ∀ (B₁ : Type u) [CommRing B₁] [Algebra R B₁] [Algebra.Etale R B₁]
+      [Module.Finite R B₁], (∀ e : B₁, IsIdempotentElem e → e = 0 ∨ e = 1) →
+      ∀ (c₁ : ModelCode O) (j₁ : Spec (CommRingCat.of B₁) ⟶ c₁.scheme),
+        j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B₁)) →
+      ∀ s₁ : B₁ →ₐ[R] Ω, ∃ Lv ∈ classicalLevels A Ω S M,
+        ∃ (f : B₁ →ₐ[R] Lv.L.B) (ψ : Lv.c.scheme ⟶ c₁.scheme),
+        ψ ≫ c₁.toSpec = Lv.c.toSpec ∧
+        Lv.j ≫ ψ = Spec.map (CommRingCat.ofHom (f : B₁ →+* Lv.L.B)) ≫ j₁ ∧
+        ∃ t : Lv.L.B →ₐ[R] Ω, t.comp f = s₁ := by
+    intro B₁ _ _ _ _ hidem c₁ j₁ hj₁ s₁
+    obtain ⟨C, hCS, ⟨σ⟩⟩ := hSall B₁ hidem
+    haveI := C.etale
+    haveI := C.finite
+    haveI : Nontrivial C.B := (s₁.comp (σ.symm : C.B →ₐ[R] B₁)).toRingHom.domain_nontrivial
+    obtain ⟨c₀, j₀, h₀⟩ := hL C.B (isIdempotentElem_of_algEquiv σ hidem)
+    have hj₁' : (Spec.map (CommRingCat.ofHom (σ : B₁ →+* C.B)) ≫ j₁) ≫ c₁.toSpec =
+        Spec.map (CommRingCat.ofHom (strMap O R C.B)) := by
+      rw [Category.assoc, hj₁, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      congr 2
+      ext o
+      exact σ.commutes _
+    obtain ⟨c, j, hg, ψ₀, hψ₀, hjψ₀⟩ := hres C.B ⟨c₀, j₀, h₀⟩ c₁ _ hj₁'
+    obtain ⟨p, hp, e, he, hpe⟩ := hMall C c j hg
+    refine ⟨mkLevel A C p.1 p.2 (hMg C p hp).1,
+      ⟨C, hCS, p, hp, hMg C p hp, rfl, ⟨s₁.comp (σ.symm : C.B →ₐ[R] B₁)⟩⟩,
+      (σ : B₁ →ₐ[R] C.B), e.hom ≫ ψ₀, ?_, ?_, s₁.comp (σ.symm : C.B →ₐ[R] B₁), ?_⟩
+    · change e.hom ≫ ψ₀ ≫ c₁.toSpec = p.1.toSpec
+      rw [hψ₀, he]
+    · change p.2 ≫ e.hom ≫ ψ₀ = _
+      rw [← Category.assoc, hpe, hjψ₀]
+      rfl
+    · ext b
+      simp
+  refine ⟨classicalLevels A Ω S M, countable_classicalLevels S hS M hMc, ?_, ?_, key⟩
+  · obtain ⟨Lv, hLv, -⟩ := key R (fun _ he => IsIdempotentElem.iff_eq_zero_or_one.1 he)
+      (ModelCode.trivial O) (Spec.map (CommRingCat.ofHom (strMap O R R)) ≫
+        inv (ModelCode.trivial O).toSpec) (by rw [Category.assoc, IsIso.inv_hom_id,
+          Category.comp_id]) (Algebra.ofId R Ω)
+    exact ⟨Lv, hLv⟩
+  · rintro Lv ⟨C, -, p, -, h, rfl, ⟨t⟩⟩
+    exact goodLevel_mkLevel C p.1 p.2 h t
+
+end Step2
 
 end PrimeStrip
 
