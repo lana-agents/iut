@@ -220,10 +220,10 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
     the image is open and closed.
   * This is the most fragile clause. The form "at every `V`" is not verbatim in the literature
     (already flagged in `Plans/MR30Phase1.md` §3.1 row 7).
-  * **WP-GFS (PR #126): possibly false as formalised.** The bullet above assumed that every `galO`
+  * **WP-GFS2 (PR #128): refuted as formalised.** The bullet above assumed that every `galO`
     object is a universal topological covering over `B^an`. tfg's `galClassO` does not force this:
     it only asks the model map `j : Spec B → 𝒯` to be scheme-theoretically dominant, not
-    birational. Sketch (scheme case `A = 1`, not formalised):
+    birational. Obstruction (scheme case `A = 1`):
     * Setting: `E = 𝔾_m/q^ℤ`, `R = 𝒪(E ∖ 0)`, `B = R`.
     * `H`: `j_H = [2] ∘ (U ⊆ E)` into the `m/2`-gon model. It presents the pullback of the
       universal graph covering of `E` along `[2]`, which has **two** components. tfg's (gal)
@@ -231,7 +231,13 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
     * `G`: the `m`-gon model with `j_G` the inclusion.
     * The morphism `G ⟶ H` induced by `[2]` has image of **finite** index 2 in `Φ H ≅ ℤ`.
 
-    Not checked for `DGv D v` itself. `PrimeStrip/GalFibreSurjEquiv.lean` proves that
+    This is now **formalised for `DGv D v`**: `not_galFibreSurj_of_cover`, `not_pivGalSurj`,
+    `not_phase1StripHyp` (standard axioms only). Hence `Phase1StripHyp D` is false for every `D` with
+    `V^bad ≠ ∅`, unless `TateLevelGalV` or `FourGonCoverV` fails (both expected true, not proved).
+    So `thm311` is vacuous as currently formalised. This is a defect of the formalised class `galO`,
+    not of IUT. Repair: restrict `galO` to open-immersion `j`; this first needs tfg's W10 strengthened
+    to output `IsOpenImmersion j₁`. The repair is a prerequisite for any non-vacuity claim.
+    `PrimeStrip/GalFibreSurjEquiv.lean` proves that
     `GalFibreSurj` is equivalent to lifting of automorphisms, and (given `hctbl`) to transitivity of
     `temperedPi1` on the fibres of all of `galO`.
 
@@ -240,10 +246,9 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
 No field of `InitialThetaData` and no conjunct of `Phase1Hyp` was found to be unsatisfiable as
 formalised. For `InitialThetaData` this is a theorem (§5). For `Phase1Hyp` it is the outcome of
 tracing the definitions, with the residual risks named above (the Takeuchi/Sijsling matching in
-3.3; the form of `PivGalSurj` in 3.4). No `¬ Nonempty …` statement was proved. **Update (WP-GFS,
-PR #126):** there is now a candidate obstruction for `PivGalSurj` (§3.4: `galO` contains objects
-with non-birational `j`). It is sketched, not formalised, and not checked for `DGv D v`. If it
-holds there, `Phase1StripHyp D` is false for every `D` with `V^bad ≠ ∅`, and `thm311` is vacuous.
+3.3; the form of `PivGalSurj` in 3.4). **Update (WP-GFS2, PR #128):** `PivGalSurj` is refuted for
+`DGv D v` (§3.4): `Phase1StripHyp D` is false for every `D` with `V^bad ≠ ∅` unless `TateLevelGalV` or
+`FourGonCoverV` fails (both expected true, not proved). So `thm311` is vacuous as currently formalised.
 
 ## 4. What remains for non-vacuity of `thm311`
 
@@ -255,8 +260,10 @@ holds there, `Phase1StripHyp D` is false for every `D` with `V^bad ≠ ∅`, and
 3. `Phase1StripHyp D` for one `D` (e.g. the `D` of §5): `DeltaCharacteristic` (reduced to two
    local class field theory statements), `PivCountable`, `PivGalSurj` at the places of `V^bad`
    (for the `D` of §5, the places of `F_mod = ℚ` where `E₃` is multiplicative, of residue
-   characteristic `≠ 2, ℓ`). `PivGalSurj` is possibly false as formalised (§3.4, WP-GFS). If so,
-   it must first be restricted to `galO` objects with `j` an open immersion, with its consumers.
+   characteristic `≠ 2, ℓ`). `PivGalSurj` is **false as formalised** (§3.4, WP-GFS2) unless
+   `TateLevelGalV` or `FourGonCoverV` fails. The repair is a prerequisite for any non-vacuity claim: restrict
+   `galO` to open-immersion `j` (this first needs tfg's W10 strengthened to output `IsOpenImmersion j₁`),
+   with its consumers.
 
 Easiest next steps: `PivCountable` and `PivGalSurj` are statements about one explicit tempered
 `π₁` over a `p`-adic field; `GkHomRankAt` is local class field theory, partly in
