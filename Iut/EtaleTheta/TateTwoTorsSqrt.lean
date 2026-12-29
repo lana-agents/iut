@@ -34,7 +34,7 @@ noncomputable section
 
 namespace Iut.EtaleTheta.TwoTors
 
-variable {F : Type*} [Field F] {W : Affine F} [W.IsElliptic]
+variable {F : Type*} [Field F] [CharZero F] {W : Affine F} [W.IsElliptic]
 
 /-- `d = f'(e) = 3e² + e/2 + a₄`. -/
 def dTT (W : Affine F) (e : F) : F := 3 * e ^ 2 + e / 2 + W.a₄
@@ -47,6 +47,7 @@ def sqrtTT (e : F) : W.FunctionField :=
 
 variable (h₁ : W.a₁ = 1) (h₂ : W.a₂ = 0) (h₃ : W.a₃ = 0)
 
+omit [CharZero F] [W.IsElliptic] in
 include h₁ h₂ h₃ in
 /-- The Weierstrass equation of the generic point. -/
 lemma gen_eq : genY W ^ 2 + genX W * genY W = genX W ^ 3 +
@@ -58,6 +59,7 @@ lemma gen_eq : genY W ^ 2 + genX W * genY W = genX W ^ 3 +
     map_one, map_zero] at h
   linear_combination h
 
+omit [CharZero F] [W.IsElliptic] in
 include h₁ h₃ in
 lemma two_genY_add_genX_ne (h2 : (2 : F) ≠ 0) : 2 * genY W + genX W ≠ 0 := by
   intro h
@@ -66,16 +68,28 @@ lemma two_genY_add_genX_ne (h2 : (2 : F) ≠ 0) : 2 * genY W + genX W ≠ 0 := b
     map_one, map_zero]
   linear_combination h
 
+omit [W.IsElliptic] in
 include h₁ h₂ h₃ in
 lemma twoTors_eq {e : F} (hP : W.Equation e (-e / 2)) :
     e ^ 3 + e ^ 2 / 4 + W.a₄ * e + W.a₆ = 0 := by
   rw [Affine.equation_iff, h₁, h₂, h₃] at hP
   linear_combination -hP
 
+omit [W.IsElliptic] in
 include h₁ h₂ h₃ in
 /-- **Duplication**: `sqrtTT e ^ 2 = [2]^*X − e` for a `2`-torsion point `(e, −e/2)`. -/
 theorem sqrtTT_sq (h2 : (2 : F) ≠ 0) {e : F} (hP : W.Equation e (-e / 2)) :
     sqrtTT W e ^ 2 = mulByTwoEndo h2 (genX W) - algebraMap F W.FunctionField e := by
+  haveI : CharZero W.FunctionField :=
+    charZero_of_injective_algebraMap (algebraMap F W.FunctionField).injective
+  rw [← addX_gen_eq_mulByTwo h2]
+  have hsq : sqrtTT W e = ((genX W - algebraMap F W.FunctionField e) ^ 2 -
+      (3 * algebraMap F W.FunctionField e ^ 2 + algebraMap F W.FunctionField e / 2 +
+        algebraMap F W.FunctionField W.a₄)) / (2 * genY W + genX W) := by
+    simp only [sqrtTT, dTT, map_add, map_mul, map_pow, map_div₀, map_ofNat]
+  rw [hsq]
+  simp only [Affine.addX, Affine.map, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, h₁, h₂,
+    map_one, map_zero]
   have hc := gen_eq h₁ h₂ h₃
   have hden := two_genY_add_genX_ne h₁ h₃ h2
   have hFe := congrArg (algebraMap F W.FunctionField) (twoTors_eq h₁ h₂ h₃ hP)
@@ -96,13 +110,10 @@ theorem sqrtTT_sq (h2 : (2 : F) ≠ 0) {e : F} (hP : W.Equation e (-e / 2)) :
   have key : ((X - ε) ^ 2 - (3 * ε ^ 2 + ε / 2 + a)) ^ 2 = (3 * X ^ 2 + a - Y) ^ 2 +
       (3 * X ^ 2 + a - Y) * (2 * Y + X) - (2 * X + ε) * (2 * Y + X) ^ 2 := by
     linear_combination (1 + 4 * ε + 8 * X) * hc + (1 + 4 * ε + 8 * X) * hFe
-  rw [← addX_gen_eq_mulByTwo h2, ← hLdef]
-  simp only [Affine.addX, Affine.map, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, h₁, h₂,
-    map_one, map_zero]
-  rw [sqrtTT, dTT, div_pow, div_eq_iff (pow_ne_zero 2 hden)]
-  simp only [map_add, map_mul, map_pow, map_div₀, map_ofNat]
+  rw [div_pow, div_eq_iff (pow_ne_zero 2 hden)]
   linear_combination key - (L * (2 * Y + X) + (3 * X ^ 2 + a - Y) + (2 * Y + X)) * hL
 
+set_option maxRecDepth 20000 in
 include h₁ h₂ h₃ in
 /-- **Translation by a second `2`-torsion point changes the sign of `sqrtTT`** (`e₂(P, T) = −1`):
 for `2`-torsion points `P = (e, −e/2)`, `T = (t, −t/2)` with `e ≠ t`,
@@ -110,6 +121,8 @@ for `2`-torsion points `P = (e, −e/2)`, `T = (t, −t/2)` with `e ≠ t`,
 theorem translateEndo_sqrtTT (h2 : (2 : F) ≠ 0) {e t : F} (hP : W.Equation e (-e / 2))
     (hT : W.Equation t (-t / 2)) (het : e ≠ t) :
     translateEndo hT (sqrtTT W e) = - sqrtTT W e := by
+  haveI : CharZero W.FunctionField :=
+    charZero_of_injective_algebraMap (algebraMap F W.FunctionField).injective
   have hc := gen_eq h₁ h₂ h₃
   have hden := two_genY_add_genX_ne h₁ h₃ h2
   have hden' : translateEndo hT (2 * genY W + genX W) ≠ 0 :=
@@ -266,12 +279,16 @@ theorem translateEndo_sqrtTT (h2 : (2 : F) ≠ 0) {e t : F} (hP : W.Equation e (
   have e2 := (mul_eq_zero.1 e1).resolve_left (pow_ne_zero 4 hu)
   have hden'' : 2 * Y' + X' ≠ 0 := by
     simpa only [map_add, map_mul, map_ofNat] using hden'
-  rw [sqrtTT, dTT, map_div₀, map_sub, map_pow, map_sub, translateEndo_algebraMap_base,
-    translateEndo_algebraMap_base, map_add, map_mul, map_ofNat, ← hX'def, ← hY'def,
-    div_eq_iff hden'', neg_div, neg_mul, div_mul_eq_mul_div, eq_neg_iff_add_eq_zero,
-    div_add' _ _ _ hden, div_eq_zero_iff]
+  have hlhs : translateEndo hT (sqrtTT W e) =
+      ((X' - ε) ^ 2 - (3 * ε ^ 2 + ε / 2 + a)) / (2 * Y' + X') := by
+    simp only [sqrtTT, dTT, map_div₀, map_sub, map_pow, map_add, map_mul, map_ofNat,
+      translateEndo_algebraMap_base]
+    rfl
+  have hrhs : sqrtTT W e = ((X - ε) ^ 2 - (3 * ε ^ 2 + ε / 2 + a)) / (2 * Y + X) := by
+    simp only [sqrtTT, dTT, map_div₀, map_pow, map_add, map_mul, map_ofNat]
+    rfl
+  rw [hlhs, hrhs, eq_neg_iff_add_eq_zero, div_add_div _ _ hden'' hden, div_eq_zero_iff]
   left
-  simp only [map_add, map_mul, map_pow, map_div₀, map_ofNat]
   linear_combination e2
 
 end Iut.EtaleTheta.TwoTors

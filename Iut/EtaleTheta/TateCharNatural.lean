@@ -77,7 +77,7 @@ theorem deckCharacter_restrict (G : C' ⥤ C) (e : G ⋙ F ≅ F') {c' : C'} {c 
   have hall : ∀ x : F.obj c, γ.app c x = deckAct c δ d x := fun x => by
     obtain ⟨d', rfl, -⟩ := h x₀ x
     rw [app_deckAct, ← deckAct_deckCharacter c δ x₀ h γ, ← deckAct_mul, ← deckAct_mul, mul_comm]
-  show deckCharacterFun c' δ' x₀' h' _ = _
+  change deckCharacterFun c' δ' x₀' h' _ = _
   refine deckCharacterFun_eq c' δ' x₀' h' ?_
   let y : F.obj (G.obj c') := e.inv.app c' x₀'
   have key : γ.app (G.obj c') y = F.map (G.map (δ' d).hom) y := by
@@ -145,6 +145,16 @@ instance isReduced_bcUnit : IsReduced ((unitLevel R A).baseChange μ).B :=
       ((unitLevel R A).bcE' μ).toRingEquiv.injective)
 
 omit [IsScalarTower K R R'] in
+lemma toModel_congr' {T : Type u} [CommRing T] [IsReduced T] (π b₄ b₆ : O) {φ φ' : O →+* T}
+    {x x' y y' : T} (hφ : φ = φ') (hx : x = x') (hy : y = y')
+    (heq : y ^ 2 + x * y = x ^ 3 + φ (π ^ 2 * b₄) * x + φ (π ^ 2 * b₆)) (hπ : IsUnit (φ π))
+    (heq' : y' ^ 2 + x' * y' = x' ^ 3 + φ' (π ^ 2 * b₄) * x' + φ' (π ^ 2 * b₆))
+    (hπ' : IsUnit (φ' π)) :
+    TateModel.toModel π b₄ b₆ φ heq hπ = TateModel.toModel π b₄ b₆ φ' heq' hπ' := by
+  subst hφ hx hy
+  rfl
+
+omit [IsScalarTower K R R'] in
 /-- `Spec g₁ ≫ j(x₁, y₁) = Spec g₂ ≫ j(x₂, y₂)` when the points agree after `g₁`, `g₂`
 (`TateModel.SpecMap_toModel` on both sides). -/
 lemma specMap_toModel_eq {T T₁ T₂ : Type u} [CommRing T] [CommRing T₁] [CommRing T₂]
@@ -165,14 +175,28 @@ lemma specMap_toModel_eq {T T₁ T₂ : Type u} [CommRing T] [CommRing T₁] [Co
     simpa only [map_add, map_mul, map_pow, RingHom.comp_apply] using congrArg g₂ heq₂
   rw [TateModel.SpecMap_toModel π b₄ b₆ φ₁ x₁ y₁ g₁ heq₁ hπ₁ e₁ (hπ₁.map g₁),
     TateModel.SpecMap_toModel π b₄ b₆ φ₂ x₂ y₂ g₂ heq₂ hπ₂ e₂ (hπ₂.map g₂)]
-  generalize g₁.comp φ₁ = ψ₁ at *
-  generalize g₂.comp φ₂ = ψ₂ at *
-  generalize g₁ x₁ = u₁ at *
-  generalize g₂ x₂ = u₂ at *
-  generalize g₁ y₁ = v₁ at *
-  generalize g₂ y₂ = v₂ at *
-  subst hφ hx hy
-  rfl
+  exact toModel_congr' π b₄ b₆ hφ hx hy _ _ _ _
+
+/-- The maps to the model agree: `Spec(R' ⊗_R R) → Spec R → 𝒯` is `Spec(R' ⊗_R R) → Spec R' → 𝒯`. -/
+lemma bc_j_eq : Spec.map (CommRingCat.ofHom ((unitLevel R A).bcι μ)) ≫ (level (A := A) D).j =
+    Spec.map (CommRingCat.ofHom ((bcLevelHom μ).f : (unitLevel R' A').B →+* _)) ≫
+      (level (A := A') (D.map R')).j := by
+  have hφ : ((unitLevel R A).bcι μ).comp (levelStructureMap O R A (unitLevel R A)) =
+      ((bcLevelHom μ).f : (unitLevel R' A').B →+* _).comp
+        (levelStructureMap O R' A' (unitLevel R' A')) := by
+    ext o
+    rw [RingHom.comp_apply, RingHom.comp_apply, FiniteLevel.bcι_levelStructureMap]
+    exact ((bcLevelHom μ).f.commutes _).symm
+  have hx : (unitLevel R A).bcι μ (algebraMap R (unitLevel R A).B D.x) =
+      ((bcLevelHom μ).f : (unitLevel R' A').B →+* _)
+        (algebraMap R' (unitLevel R' A').B (algebraMap R R' D.x)) :=
+    (FiniteLevel.bcι_algebraMap μ _ _).trans ((bcLevelHom μ).f.commutes _).symm
+  have hy : (unitLevel R A).bcι μ (algebraMap R (unitLevel R A).B D.y) =
+      ((bcLevelHom μ).f : (unitLevel R' A').B →+* _)
+        (algebraMap R' (unitLevel R' A').B (algebraMap R R' D.y)) :=
+    (FiniteLevel.bcι_algebraMap μ _ _).trans ((bcLevelHom μ).f.commutes _).symm
+  exact specMap_toModel_eq D.π D.b₄ D.b₆ _ _ _ _ D.equation_B D.isUnit_π
+    (D.map R').equation_B (D.map R').isUnit_π hφ hx hy
 
 /-- **`(X₀ D) ×_R R' ⟶ X₀ (D.map R')`**: on levels `bcLevelHom`, the identity on the model and
 on the covering space of its special fibre. -/
@@ -181,30 +205,20 @@ def bcToX₀ : (X₀ (A := A) D).baseChange μ ⟶ X₀ (A := A') (D.map R') whe
   ψ := 𝟙 _
   ψ_toSpec := Category.id_comp _
   j_ψ := by
-    erw [Category.comp_id]
-    exact specMap_toModel_eq D.π D.b₄ D.b₆ ((unitLevel R A).bcι μ)
-      ((bcLevelHom μ).f : (unitLevel R' A').B →+* _) _ _ D.equation_B D.isUnit_π
-      (D.map R').equation_B (D.map R').isUnit_π
-      (RingHom.ext fun o => (FiniteLevel.bcι_levelStructureMap μ _ o).trans
-        ((bcLevelHom μ).f.commutes _).symm)
-      ((FiniteLevel.bcι_algebraMap μ _ _).trans ((bcLevelHom μ).f.commutes _).symm)
-      ((FiniteLevel.bcι_algebraMap μ _ _).trans ((bcLevelHom μ).f.commutes _).symm)
+    change (Spec.map (CommRingCat.ofHom ((unitLevel R A).bcι μ)) ≫ (level (A := A) D).j) ≫
+      𝟙 (TateModel.model D.π D.b₄ D.b₆).scheme = _
+    exact (Category.comp_id _).trans (bc_j_eq μ D)
   h := id
   continuous_h := continuous_id
   fst_h _ := rfl
-  h_act g x := by
-    change (X₀ (A := A) D).P.act ((unitLevel R A).bcPr μ g) x =
-      (X₀ (A := A') (D.map R')).P.act ((1 : _ →* _) g) x
-    rw [unitLevel_H_eq_one (A := A) ((unitLevel R A).bcPr μ g), MonoidHom.one_apply, map_one,
-      map_one]
-    rfl
+  h_act _ _ := rfl
 
 /-- **`bcToX₀` is compatible with the deck actions** (both are the deck transformations of the
 same covering space of the same special fibre). -/
 lemma bcToX₀_deck (d : Multiplicative ℤ) :
     (TempObj.bcFunctor μ).map (deck (A := A) D d).hom ≫ bcToX₀ μ D =
       bcToX₀ μ D ≫ (deck (A := A') (D.map R') d).hom := by
-  refine TempObj.Hom.ext ?_ rfl rfl
+  refine TempObj.Hom.ext ?_ rfl (funext fun x => rfl)
   change FiniteLevel.bcMap μ (𝟙 _) ≫ bcLevelHom μ = bcLevelHom μ ≫ 𝟙 _
   rw [show FiniteLevel.bcMap μ (𝟙 (unitLevel R A)) = 𝟙 _ from
     (FiniteLevel.bcFunctor μ).map_id _]
@@ -242,7 +256,7 @@ theorem character_temperedPi1PointEquiv (γ : temperedPi1 O R A V hV) :
         (temperedPi1PointEquiv O R A σ hσ hV γ) = character (A := A) D V hV γ :=
   Pi1.Orbifold.FibreAut.deckCharacter_restrict (𝟭 _)
     (Functor.leftUnitor _ ≪≫ pointFibreIso O R A σ hσ hV) _ _ _ _ (𝟙 _)
-    (fun d => by simp only [Functor.id_map, Category.comp_id, Category.id_comp]) γ
+    (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm) γ
 
 end Point
 
