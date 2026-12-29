@@ -44,8 +44,8 @@ at `Vv`), `PivCountable D v`, `PivGalSurj D v` (only through `augTemp_surjective
 model** `temperedPi1`/`tempToPi`; whether that model is André's group is not addressed here.
 -/
 
-open AffOrbicurve CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer Pi1.Orbifold
-  KummerTheory KummerTheory.Curve
+open AffOrbicurve CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
+  Pi1.Orbifold KummerTheory KummerTheory.Curve
 
 noncomputable section
 

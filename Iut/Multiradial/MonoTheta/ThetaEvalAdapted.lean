@@ -32,7 +32,8 @@ rational-point part of gap (3), see "What remains"):
   conjugation by `φ`.
 * **(1) adapted changes of base point** (`exists_adapted`): given any change of base point
   `η₀ : F_V ≅ F_{V'}` and the **density** of the image of `Π^tp_{V'}` in the étale group at
-  finite level (`TempDenseAt`, a *statement*; at `Π_v` the new named debt `PivTempDense`), the
+  finite level (`TempDenseAt`, a *statement*; at `Π_v` the statement `PivTempDense`, since WP-VLINE
+  proved from `TempDenseV`, `PivCountable`, `PivGalSurj`), the
   composite `η₀ ≫ α` with a suitable `α ∈ Π^tp_{V'}` is adapted (`transportPi_trans`: the
   transport of `η₀ ≫ α` is `α · transport(η₀)`).
 * **`exists_movedEvalAt`**, **`exists_movedEvalAt_pair`** (generic): with `F_V ≅ F_{V'}` for all
@@ -49,10 +50,18 @@ rational-point part of gap (3), see "What remains"):
   character of `g` on the open subgroup `Fix(T) ⊆ G_{K_v}` is computed from the theta class of
   `Π_v`** (`θ = thetaClassV hv (m+1) h`) at elements of `Π_v`. Hypotheses: the named debts
   `PivCountable`, `PivGalSurj` (the change of base point `nonempty_fibreIso_V`, as in WP-F2), the
-  new named debt `PivTempDense`, and the flagged compatibility `h` (only because `thetaClassV`
+  statement `PivTempDense` (since WP-VLINE not a named debt: `pivTempDense_of_tempDenseV`), and
+  the flagged compatibility `h` (only because `thetaClassV`
   needs it).
 
-## The new named debt `PivTempDense`
+## The statement `PivTempDense` (named debt of WP-PSI4; since WP-VLINE proved from `TempDenseV`)
+
+**WP-VLINE:** `PivTempDense D v` is no longer a named debt. `pivTempDense_of_tempDenseV`
+(`MonoTheta/TempDenseBasePoint.lean`, proved) derives it from the geometric density `TempDenseV D v`
+at `Vv` (WP-TCT; same source and model caveat as below) and `PivCountable`, `PivGalSurj` (through
+`augTemp_surjective` and the change of base point `nonempty_fibreIso_V`);
+`thetaGaussRecovered_holds_of_tempDenseV` is the consumer below with that input. The source
+discussion below is kept: it is the source of `TempDenseV`.
 
 `TempDenseAt DG O hV'`: for every finite `S ⊆ Ω` and every `e ∈ Π_U` (the étale group of the
 Galois data) there are `α ∈ Π^tp_{V'}` and `h ∈ H` fixing `S` pointwise with
@@ -75,7 +84,8 @@ its Tate structure, `s_v`, `O_v`, `Vv D v`, `gammaV hv`), as in WP-PSI3.
 
 ## What remains (precisely)
 
-* The debts above; `PivTempDense` has no proof in tfg's model (tfg constructs elements of `Π^tp`
+* The debts above; `PivTempDense` (equivalently, by WP-VLINE, `TempDenseV`) has no proof in tfg's
+  model (tfg constructs elements of `Π^tp`
   only as Galois elements of a base point or through a change of base point).
 * **Gap (3) of WP-PSI3 is NOT closed.** `thetaGaussRecovered_holds` takes as inputs `i ∈ K_v`
   with `i² = −1` and `u, u₀ ∈ K_v^×` with `u^{2(m+1)} = s_v^{j+1}·i` and `u₀^{2(m+1)} = i`
@@ -158,7 +168,8 @@ theorem transportPi_trans
 /-- **Density of the image of `Π^tp_{V'}` in `Π_U` at finite level** (a definition: a
 statement, no property asserted): for every finite `S ⊆ Ω` and `e ∈ Π_U` there are
 `α ∈ Π^tp_{V'}` and `h ∈ H` fixing `S` pointwise with `tempToPi α = h · e`. At `Π_v` this is the
-named debt `PivTempDense` (see the module docstring for the source). -/
+statement `PivTempDense` (see the module docstring for the source; since WP-VLINE proved from
+`TempDenseV`, `PivCountable`, `PivGalSurj`). -/
 def TempDenseAt : Prop :=
   ∀ (S : Finset Ω) (e : Pi DG), ∃ (α : TempPi DG O V' hV') (h : DG.H),
     (∀ y ∈ S, (h : Ω ≃ₐ[K₀ k t] Ω) y = y) ∧ tempToPi DG O V' hV' α = (h : Pi DG) * e
@@ -599,16 +610,17 @@ open Iut.Multiradial.PsiLGP Iut.Multiradial.PsiLGPTheta
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 variable (D v) in
-/-- **Named debt `PivTempDense`** (source: [SemiAnbd] §6, `references/semianbd.txt`
+/-- **The statement `PivTempDense`** (a named debt of WP-PSI4; **since WP-VLINE not a debt**: proved
+from `TempDenseV`, `PivCountable`, `PivGalSurj` as `pivTempDense_of_tempDenseV`,
+`MonoTheta/TempDenseBasePoint.lean`). Source of the density (now that of `TempDenseV`):
+[SemiAnbd] §6, `references/semianbd.txt`
 l.3440–3447, writes `Π_{X_K} := (Π^temp_{X_K})^∧` with a natural injection `Π^temp ↪ Π_{X_K}`,
 "cf. [André], §4.5"; that this profinite completion is the étale fundamental group, hence that the
 image of `Π^tp` is dense, is attributed to [André] §4, not in `references/`, not checked here.
 **For tfg's model** `temperedPi1`/`tempToPi` at the data of `v`, which is not claimed to be
 André's group: expected true, not verified for the model, possibly false as formalised). At
 every base point `V'` of `Ω_v` over `O_v`, the image of `Π^tp_{V'}` in the étale group `Π_X̲_v`
-meets every coset `Fix(S)·e` (`S` finite): `TempDenseAt`. A definition (a statement). Open PR #120
-(branch `wp-tct`) proposes `TempDenseV`, a geometric density statement at `Vv` with the same
-source; the two should be reconciled. -/
+meets every coset `Fix(S)·e` (`S` finite): `TempDenseAt`. A definition (a statement). -/
 def PivTempDense : Prop :=
   ∀ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v)),
@@ -638,7 +650,8 @@ set_option maxHeartbeats 4000000 in
 include hi in
 /-- **The Gaussian factor `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` is recovered from the theta
 class of `Π_v` on an open subgroup of `G_{K_v}`** (proved from the named debts `PivCountable`,
-`PivGalSurj` (the change of base point `nonempty_fibreIso_V`), `PivTempDense` (density), and the
+`PivGalSurj` (the change of base point `nonempty_fibreIso_V`), `PivTempDense` (density; since
+WP-VLINE proved from `TempDenseV`, see `thetaGaussRecovered_holds_of_tempDenseV`), and the
 flagged `ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
 holds. `thetaGaussRecoveredG_holds` with `T_E = {√(x − e)}` (`moved_mem_piYddTemp`: moved Galois
 elements fixing it lie in `Π^tp_Ÿ̲`) and `PsiLGPTheta.sv_zpow_neg_sq`. This makes WP-PSI3's
