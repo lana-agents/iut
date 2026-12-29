@@ -27,9 +27,13 @@ point of `Lv` maps to the geometric point of a fibre element of `X` (`exists_uni
 Therefore (`hctbl_of_levelCofinal`) the hypothesis `hctbl` of `temperedPi1_hasONSChainO` follows
 from **`LevelCofinal O R A Ω`**: a sequence of such levels `Lv n` such that every level of every
 orbifold Galois object, at every geometric point, receives a morphism of levels with models from
-some `Lv n` compatible with geometric points. The proof uses tfg's (gal) and (dom) for `galO`
-(through `tempHctbl_of_cofinal`) and the nonemptiness of the fibres of orbifold Galois objects
-(`nonempty_fibre_galClassO`). `LevelCofinal` does not mention the base point `V`.
+some `Lv n` compatible with geometric points. Since WP-GALOI `LevelCofinal` only asks this for
+the orbifold Galois objects with an **open-immersion** model map (tfg's `galOI`; before, for all of
+tfg's `galO`, a stronger statement). The proof uses tfg's (gal) and (dom) for `galOI`
+(`GaloisLimit.exists_ptGal_seq_of_cofinal` with `galoisLimitData_galOI`), the nonemptiness of the
+fibres (`nonempty_fibre_galClassOI`), and extends the resulting sequence from `galOI` to `galO`
+(`GaloisLimit.exists_ptGal_seq_extend`, formal, from (dom) for `galOI`). `LevelCofinal` does not
+mention the base point `V`.
 
 **At `X̲_v` (`v ∈ V^bad`).** The orbifold group `A` of the Galois presentation of `X̲_v` is
 trivial (`subsingleton_DGv_A`: `X̲_v` is a curve, `H_L = H`, `DGv_HL`). So levels with trivial
@@ -64,8 +68,8 @@ this form**. The expected proof needs two classical inputs, both outside the sta
    to us**.
 
 The statement is expected to be true. It is not shown to be false or ill-posed as formalised.
-Its exact formal content still depends on tfg's encodings: `ModelCode`, `Level`, and `galO` as
-the class of Galois objects. Comparison with the literature: [SemiAnbd] Def. 3.1 (i),
+Its exact formal content still depends on tfg's encodings: `ModelCode`, `Level`, and `galOI` (the
+open-immersion orbifold Galois objects; `galO` before WP-GALOI) as the class of Galois objects. Comparison with the literature: [SemiAnbd] Def. 3.1 (i),
 Rem. 3.1.1 and Ex. 3.10 (`references/semianbd.txt` l.1558–1581, l.2075–2185, citing [André] §4)
 state that `π₁^temp(X_K)` is a tempered group, and Ex. 3.10 writes `Δ = π₁^temp(X_{\bar K})` as
 the inverse limit of a sequence `Δ[i]` indexed by the positive integers. That is a statement about
@@ -152,7 +156,8 @@ variable (O R A Ω) in
 /-- **Cofinal levels with models** (the statement behind `PivLevelCofinal`): a sequence of levels
 with models `Lv n` of `[Spec R / A]` with trivial `H`, whose special fibres are noetherian, `T₀`,
 quasi-sober, connected and of dimension `≤ 1`, each with a geometric point, such that every level
-of every orbifold Galois object (`galO`), at every geometric point `s`, receives a morphism of
+of every orbifold Galois object with an open-immersion model map (tfg's `galOI`; tfg's `galO`
+before WP-GALOI), at every geometric point `s`, receives a morphism of
 levels with models `ℓ : Lv n ⟶ X.Lv` from some `Lv n` with `s = t ∘ ℓ` for a geometric point `t`
 of `Lv n`. No covering spaces occur. -/
 def LevelCofinal : Prop :=
@@ -160,7 +165,7 @@ def LevelCofinal : Prop :=
     (∀ n, Subsingleton (Lv n).L.H ∧ TopologicalSpace.NoetherianSpace (Lv n).Z ∧
       T0Space (Lv n).Z ∧ QuasiSober (Lv n).Z ∧ ConnectedSpace (Lv n).Z ∧
       topologicalKrullDim (Lv n).Z ≤ 1 ∧ Nonempty ((Lv n).L.B →ₐ[R] Ω)) ∧
-    ∀ X : TempObj O R A, galO O R A Ω X → ∀ s : X.Lv.L.B →ₐ[R] Ω,
+    ∀ X : TempObj O R A, galOI O R A Ω X → ∀ s : X.Lv.L.B →ₐ[R] Ω,
       ∃ n, ∃ ℓ : LevelHom O R A (Lv n) X.Lv, ∃ t : (Lv n).L.B →ₐ[R] Ω, t.comp ℓ.φ.f = s
 
 variable (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
@@ -168,7 +173,8 @@ variable (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
 
 include hp hR in
 /-- **The hypothesis `hctbl` of `temperedPi1_hasONSChainO` from cofinal levels with models**, at
-every base point `V`. -/
+every base point `V`: a dominating sequence for `galOI` (from (gal), (dom) of tfg's
+`galoisLimitData_galOI`), extended to `galO` by `exists_ptGal_seq_extend`. -/
 theorem hctbl_of_levelCofinal (h : LevelCofinal O R A Ω) :
     ∃ s : ℕ → PtGal (tempFibre O R A V hV) (galO O R A Ω), ∀ q, ∃ n, Nonempty (s n ⟶ q) := by
   obtain ⟨Lv, hLv, hcof⟩ := h
@@ -178,8 +184,10 @@ theorem hctbl_of_levelCofinal (h : LevelCofinal O R A Ω) :
     obtain ⟨h₁, h₂, h₃, h₄, h₅, hdim, ⟨t₀⟩⟩ := hLv n
     exact exists_universalObj_pt V hV (Lv n) hdim t₀
   choose Y hY using hY
-  refine tempHctbl_of_cofinal V hV hp hR Y fun G hG => ?_
-  obtain ⟨x⟩ := nonempty_fibre_galClassO V hV OrbGal.Unit₁.{u} G hG
+  have hOI := (galoisLimitData_galOI (R := R) (A := A) V hV hp hR)
+  refine GaloisLimit.exists_ptGal_seq_extend (fun _ hG => galClassOI_le O R A Ω _ hG) hOI.2.1
+    (GaloisLimit.exists_ptGal_seq_of_cofinal hOI.1 hOI.2.1 Y fun G hG => ?_)
+  obtain ⟨x⟩ := nonempty_fibre_galClassOI V hV OrbGal.Unit₁.{u} G hG
   obtain ⟨n, ℓ, t, ht⟩ := hcof G hG (Quotient.out x : PreFibre Ω V hV G).1.1
   exact ⟨n, hY n G (Quotient.out x) ℓ t ht⟩
 
