@@ -203,7 +203,8 @@ theorem denseRange_tempToDelta_of_tempDenseAt (hd : TempDenseAt DG O hV') :
   obtain ⟨α, hα, h, hhS, hαh⟩ := exists_ker_mul_mem DG O hHL x hV' hV'A hd
     (Finset.univ.image fun i => (b i : Ω)) h₀ hh₀'
   have hhE : (h : Ω ≃ₐ[K₀ k t] Ω) ∈ E.fixingSubgroup :=
-    Iut.Reconstruction.HemiGenuine.mem_fixingSubgroup_of_basis b fun i => hhS _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))
+    Iut.Reconstruction.HemiGenuine.mem_fixingSubgroup_of_basis b fun i =>
+      hhS _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))
   have hhU : h ∈ U₀ := hus (hEu hhE)
   refine ⟨tempToDelta (D₁ := DG) O V' hV' ⟨α, hα⟩, ?_, ⟨α, hα⟩, rfl⟩
   change tempToPi DG O V' hV' α ∈ W'
