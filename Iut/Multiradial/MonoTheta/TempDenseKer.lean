@@ -335,7 +335,7 @@ theorem tempDenseV_of_pivTempDense (hd : PivTempDense D v) (hc : PivCountable D 
   exact denseRange_tempToDelta_of_iso (DGv D v) _ hV' (Vv_comap D v) η
     (denseRange_tempToDelta_of_tempDenseAt (DGv D v) _ (DGv_HL D v) x hV' hV'A (hd V' hV'))
 
-/-- **`TempEtaleDenseV` from `TempDenseV`** (proved from the named debts `TempDenseV`,
+/-- **`TempEtaleDenseV` from `TempDenseV`** (proved from the statement `TempDenseV`,
 `PivCountable`, `PivGalSurj`): `denseRange_of_denseRange_ker` with `augTemp_surjective` gives
 dense range of `tempToPi = etaleToPi ∘ temperedToEtale`, and `etaleToPi` is a homeomorphism. -/
 theorem tempEtaleDenseV_of_tempDenseV (hd : TempDenseV D v) (hc : PivCountable D v)

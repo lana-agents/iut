@@ -25,7 +25,7 @@ Here:
   `A₀` with `augTemp γ = augTemp γ₀ = σ`, and `θ(γ) = σ(β)/β · θ(γ₀)` for every `(m+1)`-th root
   `β ∈ k̄` of `g`.
 * **`thetaGaussRecoveredExt_holds`**: it holds, for every `i ∈ K_v` with `i² = −1`, from the
-  named debts `PivCountable`, `PivGalSurj`, `TempDenseV` (through `pivTempDense_of_tempDenseV`;
+  `PivCountable`, `PivGalSurj`, the statement `TempDenseV` (through `pivTempDense_of_tempDenseV`;
   `PivTempDense` is a proved statement since WP-VLINE) and the `ThetaYddCompatV`,
   **with no hypothesis on roots of unity in `K_v`**: the extension `K'` and the roots are
   constructed (`exists_finiteExt_roots`).
