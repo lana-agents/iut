@@ -155,17 +155,20 @@ variable {k F₁ Ω : Type u} [Field k] [Field F₁] [Field Ω] [Algebra k F₁]
     ∃ c : k, residue A ⟨_, ha⟩ = algebraMap k (ResidueField A) c)
   (F₂ : IntermediateField F₁ Ω)
 
-include hrat hkres in
-/-- **Decomposition elements over a finite extension of a rational point** (proved): there is a
-finite set `T ⊆ k̄` such that every `g ∈ G_k` fixing `T` pointwise is the restriction to `k̄` of a
-`k`-automorphism `σ` of `Ω` fixing `F₂` pointwise and mapping `A` onto itself. -/
-theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
+include hkres in
+/-- **Decomposition elements over a finite extension, from finitely many residues** (proved;
+WP-PSI5 generalisation of `exists_decomp_lift`): if the residues at `A` of the elements of `F₂`
+lie in the `k`-span of a finite set `b ⊆ κ(A)`, there is a finite set `T ⊆ k̄` such that every
+`g ∈ G_k` fixing `T` pointwise is the restriction to `k̄` of a `k`-automorphism `σ` of `Ω` fixing
+`F₂` pointwise and mapping `A` onto itself. -/
+theorem exists_decomp_lift_of_span [IsGalois F₂ Ω]
+    (hspan : ∃ b : Set (ResidueField A), b.Finite ∧ resSet A F₂ ⊆ Submodule.span k b) :
     ∃ T : Finset (kbar k Ω), ∀ g : Gk k Ω, (∀ y ∈ T, g y = y) →
       ∃ σ : Ω ≃ₐ[k] Ω, (∀ z ∈ F₂, σ z = z) ∧ (∀ z, σ z ∈ A ↔ z ∈ A) ∧
         ∀ y : kbar k Ω, σ (y : Ω) = ((g y : kbar k Ω) : Ω) := by
   haveI : IsScalarTower k F₂ Ω :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
-  obtain ⟨b, hbfin, hb⟩ := finite_span_residues A hrat F₂ (k := k)
+  obtain ⟨b, hbfin, hb⟩ := hspan
   set e := kbarEquiv A hk hkres
   refine ⟨(hbfin.image e.symm).toFinset, fun g hg => ?_⟩
   set ρ : ResidueField A ≃ₐ[k] ResidueField A := (e.symm.trans g).trans e
@@ -200,6 +203,34 @@ theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
     rw [← h3, h2]
     rfl
   exact congrArg Subtype.val (e.injective h1)
+
+include hrat hkres in
+/-- **Decomposition elements over a finite extension of a rational point** (proved): there is a
+finite set `T ⊆ k̄` such that every `g ∈ G_k` fixing `T` pointwise is the restriction to `k̄` of a
+`k`-automorphism `σ` of `Ω` fixing `F₂` pointwise and mapping `A` onto itself. -/
+theorem exists_decomp_lift [FiniteDimensional F₁ F₂] [IsGalois F₂ Ω] :
+    ∃ T : Finset (kbar k Ω), ∀ g : Gk k Ω, (∀ y ∈ T, g y = y) →
+      ∃ σ : Ω ≃ₐ[k] Ω, (∀ z ∈ F₂, σ z = z) ∧ (∀ z, σ z ∈ A ↔ z ∈ A) ∧
+        ∀ y : kbar k Ω, σ (y : Ω) = ((g y : kbar k Ω) : Ω) :=
+  exists_decomp_lift_of_span A hk hkres F₂ (finite_span_residues A hrat F₂ (k := k))
+
+omit [Algebra k F₁] [Algebra k Ω] [IsScalarTower k F₁ Ω] [IsAlgClosed Ω]
+  [Algebra.IsIntegral k (ResidueField A)] in
+/-- **Residues over a point with finite residue field** (WP-PSI5; proved): if the residues of
+`F₁` lie in a subfield `k₁ ⊆ κ(A)` finite over `k` (a point over a finite extension of `k`), the
+residues of `F₂` lie in the `k`-span of a finite set (`finite_span_residues` over `k₁`, then a
+`k`-basis of `k₁`, `Submodule.span_smul_of_span_eq_top`). -/
+theorem finite_span_residues_of_fin (k₁ : IntermediateField k (ResidueField A))
+    [FiniteDimensional k k₁]
+    (hres : ∀ (a : F₁) (ha : algebraMap F₁ Ω a ∈ A), residue A ⟨_, ha⟩ ∈ k₁)
+    [FiniteDimensional F₁ F₂] :
+    ∃ b : Set (ResidueField A), b.Finite ∧ resSet A F₂ ⊆ Submodule.span k b := by
+  obtain ⟨b, hbfin, hb⟩ := finite_span_residues A (k := k₁)
+    (fun a ha => ⟨⟨_, hres a ha⟩, rfl⟩) F₂
+  refine ⟨(Set.range (Module.finBasis k k₁)) • b, (Set.finite_range _).smul hbfin,
+    fun r hr => ?_⟩
+  rw [Submodule.span_smul_of_span_eq_top (Module.finBasis k k₁).span_eq]
+  exact hb hr
 
 end Lift
 

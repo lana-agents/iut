@@ -87,7 +87,9 @@ its Tate structure, `s_v`, `O_v`, `Vv D v`, `gammaV hv`), as in WP-PSI3.
 * The debts above; `PivTempDense` (equivalently, by WP-VLINE, `TempDenseV`) has no proof in tfg's
   model (tfg constructs elements of `Π^tp`
   only as Galois elements of a base point or through a change of base point).
-* **Gap (3) of WP-PSI3 is NOT closed.** `thetaGaussRecovered_holds` takes as inputs `i ∈ K_v`
+* **Gap (3) of WP-PSI3 is NOT closed here; its rational-point part is closed by WP-PSI5**
+  (`MonoTheta/ThetaEvalExtV.lean`, `exists_thetaGaussRecoveredExt`: points over a finite
+  extension of `K_v`, same hypotheses). `thetaGaussRecovered_holds` takes as inputs `i ∈ K_v`
   with `i² = −1` and `u, u₀ ∈ K_v^×` with `u^{2(m+1)} = s_v^{j+1}·i` and `u₀^{2(m+1)} = i`
   (as `evalPoint s i 0 = i`). Then `(u₀^{m+1})² = i`, so `K_v` contains a primitive 8th root of
   unity, and `s_v^{j+1}·i` must be a `2(m+1)`-th power. Nothing in `D` supplies these. Hence at
@@ -657,8 +659,9 @@ holds. `thetaGaussRecoveredG_holds` with `T_E = {√(x − e)}` (`moved_mem_piYd
 elements fixing it lie in `Π^tp_Ÿ̲`) and `PsiLGPTheta.sv_zpow_neg_sq`. This makes WP-PSI3's
 `thetaGaussRatio_holds` effective on `Fix(T)` (where the inputs exist).
 **Non-vacuous only when the inputs `i`, `u`, `u₀`
-exist**, which needs `ζ₈ ∈ K_v` (`(u₀^{m+1})² = i`) and the power condition on `s_v^{j+1}·i`:
-WP-PSI3 gap (3) (rational points) is not closed. -/
+exist**, which needs `ζ₈ ∈ K_v` (`(u₀^{m+1})² = i`) and the power condition on `s_v^{j+1}·i`.
+WP-PSI5's `thetaGaussRecoveredExt_holds` (`ThetaEvalExtV.lean`) removes this condition (points
+over a finite extension of `K_v`). -/
 theorem thetaGaussRecovered_holds (hc : PivCountable D v) (hsurj : PivGalSurj D v)
     (hd : PivTempDense D v) (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
     (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))
