@@ -580,6 +580,7 @@ import Iut.Multiradial.ModFrob.PacketDeg
 import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
+import Iut.Multiradial.MonoTheta.DecompLift
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
@@ -594,6 +595,7 @@ import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaClassVUnique
+import Iut.Multiradial.MonoTheta.ThetaEvalAdapted
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
