@@ -220,7 +220,7 @@ in the library. The bundle itself has the line
 | `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivCountable D v`, `v ∈ V^bad` | `PivCountable MR18 countability in [SemiAnbd] Prop 3.2` | via `Phase1StripHyp` | André, Duke 2003, §4; [SemiAnbd] Prop 3.2 | published; exact form **(verify)** (plan §3.1 row 7); not flagged as possibly false |
-| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. **POSSIBLY FALSE as formalised (WP-GFS, PR #126).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` can contain disconnected coverings. Sketch (not formalised, not checked for `DGv D v`): `j_H = [2] ∘ (U ⊆ E)` on a Tate curve gives a morphism with image of index 2 in the fibre. If it is false, `Phase1StripHyp D` is false and `thm311` vacuous. Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal) |
+| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So `thm311` is vacuous unless an input fails. Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal) |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
@@ -723,3 +723,25 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   regarded as subsets of the packets; those subsets are (b'), (c'), (c'_∞), which are acted on.
 - **Not done:** the multiplicative action of `Ψ⊥_LGP`; naturality of `arcElem`; the universal property of
   `ArcPkt` as a tensor product.
+
+## WP-GFS2 (PR #128, 2026-12-29): `PivGalSurj D v` refuted modulo two named inputs
+
+* **Result.** `PivGalSurj D v` (a conjunct of `Phase1StripHyp D`, hence of the hypothesis of `thm311`) is
+  **false as formalised** unless one of two named inputs at `X̲_v` fails: `not_pivGalSurj`,
+  `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`; standard axioms only):
+  `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` for any `v ∈ V^bad`.
+* **Generic theorem.** `not_galFibreSurj_of_cover` / `not_galFibreSurj_of_fourGon`
+  (`PrimeStrip/GalFibreCounter.lean`): `GalFibreSurj O R A Ω` fails whenever the base carries Tate data
+  with `TateLevelGal` and a topological double cover with tfg's `4`-gon object. The counterexample: the
+  orbifold Galois object `H` over the level `(R', Tate model of the base, Spec(R → R') ≫ j_T)` (its `j` is
+  not birational), an object `G ∈ galO` dominating `H` and the `4`-gon object, and the morphism `G ⟶ H`,
+  which is not surjective on fibres (tfg's (dom), (rig), `OrbGal.twHom`, and the formal
+  `not_surjective_of_shadow`).
+* **Inputs (named hypotheses of the refutation, not of `thm311`; `scripts/debts.txt`):**
+  `TateLevelGalV` (side conditions of `galClassO` for tfg's Tate model of `E_v`: semistable, topology of
+  the special fibre, `j` dominant) and `FourGonCoverV` (a topological double cover of `X̲_v` with the
+  `4`-gon input; constructed in iut only for the Tate curve `E_q ∖ {O}`, `exists_fourGonInput`). Both are
+  expected true; neither is proved; neither has a verbatim published source.
+* **Not claimed.** Nothing about André's tempered group or the paper: the failure is a defect of the
+  formalised class `galO` (no birationality of `j`), not of IUT. Repair: restrict `galO` to
+  open-immersion `j` (Plans/MR30Phase1.md §3.2 row WP-GFS).

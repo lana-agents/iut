@@ -184,10 +184,12 @@ variable (O R A Ω) in
 /-- **Surjectivity on fibres of morphisms between orbifold Galois objects**, at every base point
 (an input of the change of base point `exists_tempFibre_iso`). This is a named unproved input
 (`scripts/debts.txt`). It has **no verbatim published source** for tfg's `galO`: [Andre] Ch. III
-treats connected tempered coverings (not in `references/`). It is **possibly false as
-formalised**. `galClassO` only asks `j` to be scheme-theoretically dominant, and WP-GFS sketches
-(not formalised) a morphism of objects of `galO` that is not surjective on fibres. See
-`PrimeStrip/GalFibreSurjEquiv.lean`, which proves the equivalent forms `galFibreSurj_iff_lift`
+treats connected tempered coverings (not in `references/`). It is **false as formalised** whenever
+the base carries a topological double cover with a `4`-gon input and Tate data satisfying
+`TateLevelGal` (WP-GFS2, proved: `not_galFibreSurj_of_cover`, `not_galFibreSurj_of_fourGon`,
+`PrimeStrip/GalFibreCounter.lean`): `galClassO` only asks `j` to be scheme-theoretically
+dominant, so `galO` contains objects presenting disconnected tempered coverings.
+`PrimeStrip/GalFibreSurjEquiv.lean` proves the equivalent forms `galFibreSurj_iff_lift`
 (lifting of automorphisms) and `galFibreSurj_iff_trans` (transitivity of `temperedPi1`). -/
 def GalFibreSurj : Prop :=
   ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (G H : TempObj O R A),
