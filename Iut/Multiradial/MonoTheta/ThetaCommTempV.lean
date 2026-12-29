@@ -98,8 +98,10 @@ variable (D v) in
 /-- **Named debt `TempDenseV`** (published for André's tempered group: [SemiAnbd] §6,
 references/semianbd.txt l.3440–3446, "`Δ_X = (Δ^temp_X)^∧`", citing [André] §4): the image of
 the geometric tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profinite `Δ_X̲` is dense.
-For tfg's model `temperedPi1`/`tempToPi`, not checked to be André's; possibly false as
-formalised only through that model gap. -/
+For tfg's model `temperedPi1`/`tempToPi`, not checked to be André's. Status: expected true
+for tfg's model, not verified; possibly false as formalised. The open PR #121 introduces
+`PivTempDense`, the arithmetic density of tfg's `Π^tp` at every base point (same source); this
+is the geometric version at `Vv`, and the two should be reconciled. -/
 def TempDenseV : Prop :=
   DenseRange (tempToDelta (D₁ := DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
     (Vv_comap D v))

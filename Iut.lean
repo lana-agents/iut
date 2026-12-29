@@ -196,6 +196,8 @@ import Iut.EtaleTheta.Env.Genuine
 import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.LimN
+import Iut.EtaleTheta.Env.LimNKummer
+import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.Model
 import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
@@ -204,7 +206,6 @@ import Iut.EtaleTheta.Env.Prop214
 import Iut.EtaleTheta.Env.Reduction
 import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaAutLiftPull
-import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
@@ -250,6 +251,7 @@ import Iut.EtaleTheta.TemperedNGonInput
 import Iut.EtaleTheta.TemperedTransport
 import Iut.EtaleTheta.Theta
 import Iut.EtaleTheta.ThetaClassFrob
+import Iut.EtaleTheta.ThetaClassFrobConst
 import Iut.EtaleTheta.ThetaClassPull
 import Iut.EtaleTheta.ThetaClassPullAutLift
 import Iut.EtaleTheta.ThetaClassPullEval
@@ -519,6 +521,7 @@ import Iut.Multiradial.Kappa.Thm311iiid
 import Iut.Multiradial.Kappa.Values
 import Iut.Multiradial.Kappa.ValuesLocal
 import Iut.Multiradial.Kappa.ValuesSol
+import Iut.Multiradial.Kummer.FrobThetaV
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.PacketLogLink
@@ -593,6 +596,7 @@ import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaClassVUnique
 import Iut.Multiradial.MonoTheta.ThetaCommTempV
+import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
