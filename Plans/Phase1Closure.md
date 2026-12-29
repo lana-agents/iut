@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10004 declarations. Full closure (with proofs): 93385 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10008 declarations. Full closure (with proofs): 93444 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -20,15 +20,15 @@ Statement closure (types and bodies of definitions, no proofs): 10004 declaratio
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
 | `Init` | 226 | 1319 |
-| `Iut` | 5025 | 15102 |
+| `Iut` | 5031 | 15153 |
 | `LocalClassFieldTheory` | 256 | 2138 |
-| `Mathlib` | 2318 | 24478 |
+| `Mathlib` | 2319 | 24482 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 1831 |
 | `PadicLogVolume` | 4 | 51 |
 | `Pi1` | 429 | 3346 |
 | `TateCurvesTheta` | 55 | 1097 |
-| `TemperedFundamentalGroups` | 879 | 10918 |
+| `TemperedFundamentalGroups` | 876 | 10922 |
 | `WeilCurves` | 2 | 848 |
 
 ## 3. Named debts (`scripts/debts.txt`)
@@ -44,12 +44,15 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `KummerLift` (max 19) | MR21 | `Iut.Multiradial.PrimeStrip.KummerLift` | — | no |
 | `DeltaCharacteristic` (max 55) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
 | `TempRecon` (max 6) | MR18 | `Iut.Multiradial.PrimeStrip.TempRecon` | — | no |
-| `PivLevelCofinal` (max 22) | WP-CTBL | `Iut.Multiradial.PrimeStrip.PivLevelCofinal` | — | yes |
+| `PivEtaleCountable` (max 11) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivEtaleCountable` | — | yes |
+| `PivRegularModel` (max 8) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivRegularModel` | — | yes |
+| `PivResolveIndet` (max 8) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
+| `PivModelsCountable` (max 10) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivModelsCountable` | — | yes |
 | `IsThetaRootModel` (max 9) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
 | `GalFibreSurj` (max 42) | MR13 | `Iut.Multiradial.PrimeStrip.GalFibreSurj` | — | yes |
 | `PivGalSurj` (max 163) | MR13 | `Iut.Multiradial.PrimeStrip.PivGalSurj` | — | yes |
 | `CanLift27ArithNonCM` (max 9) | pi1 | `AffOrbicurve.CanLift27ArithNonCM` | — | yes |
-| `Phase1StripHyp` (max 34) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
+| `Phase1StripHyp` (max 37) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
 | `Phase1Hyp` (max 28) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
@@ -822,7 +825,7 @@ Entries not tagged `def` with their structure in the closure:
 
 ## 6. Model layer by name
 
-Definitions of `Iut` outside the prefixes of §4 with `model` in the name (101).
+Definitions of `Iut` outside the prefixes of §4 with `model` in the name (106).
 
 Listed for review only: most of them are the mathematical notion of a model (the model Frobenioids of [FrdI] §5, Galois-model Frobenioids, the record model of orbicurves), not the model layer.
 
@@ -900,9 +903,14 @@ Listed for review only: most of them are the mathematical notion of a model (the
 - `Iut.Multiradial.PrimeStrip.GaloisModel.isoOf` (`Iut.Multiradial.PrimeStrip.Transport`)
 - `Iut.Multiradial.PrimeStrip.GaloisModel.orbitGen` (`Iut.Multiradial.PrimeStrip.Components`) **S**
 - `Iut.Multiradial.PrimeStrip.GaloisModel.piSplit` (`Iut.Multiradial.PrimeStrip.Components`) **S**
+- `Iut.Multiradial.PrimeStrip.GoodModelsCountable` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
+- `Iut.Multiradial.PrimeStrip.IsGoodModel` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
 - `Iut.Multiradial.PrimeStrip.Model.orbitSplitEnd` (`Iut.Multiradial.PrimeStrip.Strip`) **S**
 - `Iut.Multiradial.PrimeStrip.Model.splitEnd` (`Iut.Multiradial.PrimeStrip.Strip`) **S**
 - `Iut.Multiradial.PrimeStrip.Model.transportEquiv'` (`Iut.Multiradial.PrimeStrip.Transport`)
+- `Iut.Multiradial.PrimeStrip.PivModelsCountable` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
+- `Iut.Multiradial.PrimeStrip.PivRegularModel` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
+- `Iut.Multiradial.PrimeStrip.RegularModelExists` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
 - `Iut.Multiradial.PrimeStrip.ellModel` (`Iut.Multiradial.PrimeStrip.Arc`) **S**
 - `Iut.Multiradial.PrimeStrip.fArcModel` (`Iut.Multiradial.PrimeStrip.Arc`) **S**
 - `Iut.Multiradial.PrimeStrip.fBlackArcModel` (`Iut.Multiradial.PrimeStrip.Black`) **S**
