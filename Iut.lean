@@ -228,10 +228,12 @@ import Iut.EtaleTheta.MulByNInversion
 import Iut.EtaleTheta.MulByNTorsion
 import Iut.EtaleTheta.MulByTwoInertia
 import Iut.EtaleTheta.RigidSystems
+import Iut.EtaleTheta.TateCharNatural
 import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
+import Iut.EtaleTheta.TateTwoTorsSqrt
 import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
@@ -296,6 +298,7 @@ import Iut.EtaleTheta.ThetaTemperedPoint
 import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
 import Iut.EtaleTheta.ThetaValues
+import Iut.EtaleTheta.ThetaYddChi
 import Iut.EtaleTheta.Wall
 import Iut.Frobenioid.Angular.Category
 import Iut.Frobenioid.Angular.Circle
