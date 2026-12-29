@@ -294,7 +294,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-29 (`main` at ceebf38) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-29 (`main` at f528043) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -304,7 +304,7 @@ Re-confirmed on 2026-12-29 (`main` at ceebf38) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at ceebf38 (after WP-KUMINJ, #122). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at f528043 (after WP-YDD, #127). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -395,7 +395,7 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at ceebf38 (regenerated after #115, #116, #120, #121, #122; the reached set of `thm311` is unchanged):
+Result on `main` at f528043 (regenerated after #110, #111, #112, #114 and the merges up to WP-YDD, #127). The reached set of `thm311` changed against the previous report only in that the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127), so they are no longer rows of §3.1; `PivLevelCofinal` is the row that replaces `PivCountable`. §6.1's statement (comparator challenge) is unchanged:
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
 - **Size:** 9991 declarations in the statement closure, 93360 in the full closure. Of the full
@@ -408,9 +408,9 @@ Result on `main` at ceebf38 (regenerated after #115, #116, #120, #121, #122; the
     `PivLevelCofinal`, `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCM`;
-  - **an antecedent inside the statement:** `ThetaYddCompatV` in (iii).4, which unfolds to
-    `CoordChange.ThetaYddCompat` (hence that line too). Proved
-    (`thetaYddCompatV`), not assumed; the conjunct is not vacuous at `v`;
+  - **an antecedent inside the statement, not a debt:** `ThetaYddCompatV` in (iii).4 (unfolding to
+    `CoordChange.ThetaYddCompat`). Proved (`thetaYddCompatV`, WP-YDD, #127), not assumed; it is no longer a
+    line of `scripts/debts.txt`, hence no row of §3.1; the conjunct is not vacuous at `v`;
   - **a defining condition of the data:** `IsThetaRootModel`, a field of `InitialThetaData`
     (`Cor312/ThetaData/Basic.lean`; [EtTh] Def 2.5 (i) in the record model, ROADMAP shell #37). It
     is not a hypothesis of `thm311`; it is part of what `D` is;
@@ -418,7 +418,7 @@ Result on `main` at ceebf38 (regenerated after #115, #116, #120, #121, #122; the
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` ceebf38, the remaining 66 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` f528043, the remaining 68 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
