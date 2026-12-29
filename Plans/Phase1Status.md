@@ -223,9 +223,9 @@ in the library. The bundle itself has the line
 
 | Conjunct | debts.txt line (name, owner, source as recorded) | Used by | Source | Status; possibly false / vacuous? |
 |---|---|---|---|---|
-| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivLevelCofinal, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
+| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the rows below | an alias; its status is that of its parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
-| … `PivLevelCofinal D v`, `v ∈ V^bad` | `PivLevelCofinal cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form` | via `Phase1StripHyp` | none | **no published source in this form**; expected true, not shown false (WP-CTBL, PR #118). `PivCountable` is proved from it (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); countability itself is [SemiAnbd] Def 3.1 (i), Rem 3.1.1, Ex 3.10 |
+| … `PivEtaleCountable D v`, `PivRegularModel D v`, `PivResolveIndet D v`, `PivModelsCountable D v`, `v ∈ V^bad` (WP-PLC, PR #129) | one line each (`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`) | via `Phase1StripHyp` | [SGA1] V, IX Thm 6.1, XIII Cor 2.12, Krasner; Lipman 1978, Liu AGAC Thm 8.3.44, 8.3.16, Cor 4.1.17, Thm 9.2.7, 8.1.19, 9.2.2, 9.3.8 (Liu numbering **(verify)**) | `PivEtaleCountable` and `PivModelsCountable` are **not published in this form** (consequences of the cited theorems; combination not formalised); `PivRegularModel`, `PivResolveIndet` assemble published theorems. All expected true, none shown false. `PivLevelCofinal` (WP-CTBL; no published source in this form) is **proved** from them (`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`), and `PivCountable` from `PivLevelCofinal` (`pivCountable_of_levelCofinal`) |
 | … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So `thm311` is vacuous unless an input fails. Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal) |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
@@ -312,7 +312,8 @@ Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classi
 (`Plans/Phase1Closure.md` §1).
 
 **Hypothesis.** `Phase1Hyp D` is the conjunction of
-(1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; `PivLevelCofinal D v` and
+(1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; the four WP-PLC statements
+`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` and
 `PivGalSurj D v` at every `v ∈ V^bad`),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
@@ -405,7 +406,8 @@ Result on `main` at f528043 (regenerated after #110, #111, #112, #114 and the me
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
   - **assumed, through `Phase1Hyp`:** `Phase1Hyp`, `Phase1StripHyp`, `DeltaCharacteristic`,
-    `PivLevelCofinal`, `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
+    `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (WP-PLC; before
+    PR #129 `PivLevelCofinal`), `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCM`;
   - **an antecedent inside the statement, not a debt:** `ThetaYddCompatV` in (iii).4 (unfolding to
@@ -651,7 +653,7 @@ arrows at `V^non` and `V^arc`), §1.1 item 3. New results, with their inputs:
 No new debt. `Thm311iii` has a fourth conjunct,
 `∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv), Kummer.Thm311iiicV hv hY`
 (`Kummer/Thm311iiic.lean`; §1.3). `thm311` keeps its hypothesis `Phase1Hyp D`. The proof of the conjunct
-uses `PivCountable D v` (proved from the conjunct `PivLevelCofinal D v`, `pivCountable_of_levelCofinal`)
+uses `PivCountable D v` (proved from `PivLevelCofinal D v`, `pivCountable_of_levelCofinal`, which is proved from the WP-PLC conjuncts)
 and the conjunct `PivGalSurj D v`, through WP-F2's `thetaGeomNontriv`.
 
 - **The compatibility hypothesis is inside the statement.** `ThetaYddCompatV hv` is needed for

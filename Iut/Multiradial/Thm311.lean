@@ -86,8 +86,10 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
 
 * `Phase1StripHyp D` (`Multiradial/Input.lean`; debts.txt `Phase1StripHyp`), used by the last
   clause of (i). It bundles `DeltaCharacteristic` (debts.txt `DeltaCharacteristic`; [AbsAnab]
-  Lemma 1.3.8; published), and at `V^bad` `PivLevelCofinal` (debts.txt `PivLevelCofinal`; no
-  published source in this form; `PivCountable` is proved from it, WP-CTBL) and `PivGalSurj`
+  Lemma 1.3.8; published), and at `V^bad` the four WP-PLC statements `PivEtaleCountable`,
+  `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (debts.txt; `PivEtaleCountable` and
+  `PivModelsCountable` not published in this form; `PivLevelCofinal` is proved from them, WP-PLC,
+  and `PivCountable` from `PivLevelCofinal`, WP-CTBL) and `PivGalSurj`
   (debts.txt `PivGalSurj`, an instance of `GalFibreSurj`; tempered Galois theory, André). For
   `PivGalSurj` the exact form is marked **(verify)** in the plan (§3.1 row 7); `PivGalSurj`
   quantifies over every place of `Ω` over `O_{K_v}`, a form that is not verbatim in the literature.
@@ -158,8 +160,9 @@ formalised. All four are stated about genuine objects, are **not proved**, and h
 `scripts/debts.txt` (named in brackets; the bundle has the line `Phase1Hyp`).
 
 1. `Phase1StripHyp D` [`Phase1StripHyp`]: `DeltaCharacteristic` [`DeltaCharacteristic`;
-   [AbsAnab] Lemma 1.3.8; published], `PivLevelCofinal` [`PivLevelCofinal`; **no published
-   source in this form**, WP-CTBL], `PivGalSurj` [`PivGalSurj`] (tempered Galois theory, André;
+   [AbsAnab] Lemma 1.3.8; published], `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`,
+   `PivModelsCountable` [each its own line; the first and the last **not published in this
+   form**, WP-PLC], `PivGalSurj` [`PivGalSurj`] (tempered Galois theory, André;
    exact form **(verify)**).
 2. `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` [`hEl`; [AbsTopI] Thm. 1.7 (iii)]. Published.
 3. `∀ k, RelIsomDGC.Exists k` [`hDGC`; existence half of [LocAn] Thm. A over number fields].
@@ -411,7 +414,7 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   `lim→_H H¹(H, μ_Ẑ)`.
 
 * (c) at `v ∈ V^bad`, the part that is stated (WP-IIIC, `Kummer.Thm311iiicV`, proved by
-  `Kummer.thm311iiicV` from `PivCountable D v` (proved from the conjunct `PivLevelCofinal D v`)
+  `Kummer.thm311iiicV` from `PivCountable D v` (proved from the WP-PLC conjuncts at `v`)
   and the conjunct `PivGalSurj D v` of `Phase1StripHyp`): for every `v ∈ V^bad` **and every
   proof of `MonoTheta.ThetaYddCompatV hv`** (proved by `MonoTheta.thetaYddCompatV hv`, so `hY`
   can be discharged and the conjunct is not vacuous; it is a hypothesis of this conjunct, not of
@@ -447,7 +450,7 @@ classes and the group-theoretic reconstruction), and `V^arc`.
 
 Since WP-SGA the statement no longer refers to `Phase1Hyp` (the surjection is `prRat D`, not chosen
 from a conjunct); the argument `_h` is kept so that the signature of `thm311` is unchanged. The
-proof of the (c) conjunct uses `Phase1StripHyp` (`PivLevelCofinal`, `PivGalSurj` at `V^bad`). -/
+proof of the (c) conjunct uses `Phase1StripHyp` (WP-PLC conjuncts, `PivGalSurj` at `V^bad`). -/
 def Thm311iii (_h : Phase1Hyp D) : Prop :=
   (∀ a : ℤ × ℤ,
     Kummer.kumConj '' horiz D a = Set.univ ∧
@@ -499,7 +502,7 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV` (both from `PivLevelCofinal` (via `PivCountable`), `PivGalSurj` in
+`Kummer.frobRowV` (both from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in
 `Phase1StripHyp`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,

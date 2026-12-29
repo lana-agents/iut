@@ -119,9 +119,9 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 
 `Phase1StripHyp D` (defined in `Multiradial/Input.lean` since WP-Λ2, so that `Lattice/` can be
 imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
-`DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivLevelCofinal` (cofinal levels with models;
-no published source in this form, WP-CTBL; `PivCountable` is proved from it) and `PivGalSurj`
-(tempered Galois theory, [André]). It has a line of its own in
+`DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), the four WP-PLC statements on finite étale covers
+and regular models of `X̲_v` (`PivLevelCofinal` and `PivCountable` are proved from them) and
+`PivGalSurj` (tempered Galois theory, [André]). It has a line of its own in
 `scripts/debts.txt`. **`PivGalSurj` is false as formalised** unless one of two named inputs
 fails (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`, `not_phase1StripHyp`), so
 `Phase1StripHyp D` is false and the Phase I theorem is vacuous modulo these inputs.
