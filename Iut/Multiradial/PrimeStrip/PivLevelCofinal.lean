@@ -69,7 +69,8 @@ this form**. The expected proof needs two classical inputs, both outside the sta
 
 The statement is expected to be true. It is not shown to be false or ill-posed as formalised.
 Its exact formal content still depends on tfg's encodings: `ModelCode`, `Level`, and `galOI` (the
-open-immersion orbifold Galois objects; `galO` before WP-GALOI) as the class of Galois objects. Comparison with the literature: [SemiAnbd] Def. 3.1 (i),
+open-immersion orbifold Galois objects; `galO` before WP-GALOI) as the class of Galois objects.
+Comparison with the literature: [SemiAnbd] Def. 3.1 (i),
 Rem. 3.1.1 and Ex. 3.10 (`references/semianbd.txt` l.1558–1581, l.2075–2185, citing [André] §4)
 state that `π₁^temp(X_K)` is a tempered group, and Ex. 3.10 writes `Δ = π₁^temp(X_{\bar K})` as
 the inverse limit of a sequence `Δ[i]` indexed by the positive integers. That is a statement about

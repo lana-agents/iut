@@ -15,7 +15,8 @@ Galois data `DGv D v` of the local model `X̲_v` at `v ∈ V^bad`. Until WP-GALO
 conjunct `PivGalSurj D v` of `Phase1StripHyp D` (the hypothesis of the Phase I theorem); since
 WP-GALOI `PivGalSurj D v` is `GalFibreSurjOI` for tfg's open-immersion class `galOI`
 (`PrimeStrip/GalOI.lean`), to which the refutation below does **not** apply (its object is not in
-`galOI`: `not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`). `PrimeStrip/GalFibreCounter.lean` proves that `GalFibreSurj` fails as soon
+`galOI`: `not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`).
+`PrimeStrip/GalFibreCounter.lean` proves that `GalFibreSurj` fails as soon
 as the base carries Tate data whose Tate level satisfies the side conditions of `galClassO` and a
 topological double cover with a `4`-gon input. This file instantiates it at `DGv D v`:
 

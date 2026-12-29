@@ -102,7 +102,8 @@ abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 expected true, `PrimeStrip/PivLevelCofinal.lean`) and `PivGalSurj` (tempered Galois theory;
 since WP-GALOI for tfg's open-immersion class `galOI`, `PrimeStrip/GalOI.lean`: not proved, no
 refutation known; its former `galO` form `PivGalSurjO` is refuted modulo two named inputs,
-`PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL the countability input `PivCountable` is no longer part of the bundle: it is
+`PrimeStrip/PivGalSurjFalse.lean`).
+Since WP-CTBL the countability input `PivCountable` is no longer part of the bundle: it is
 proved from `PivLevelCofinal` (`pivCountable_of_levelCofinal`, `Phase1StripHyp.pivCountable`). -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
