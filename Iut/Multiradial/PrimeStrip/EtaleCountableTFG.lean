@@ -135,7 +135,8 @@ theorem exists_etaleCode (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale 
   obtain ⟨n, f, hf, -⟩ := Algebra.FinitePresentation.out (R := R) (A := B)
   let e : LevelRing R n (RingHom.ker f) ≃ₐ[R] B := Ideal.quotientKerAlgEquivOfSurjective hf
   haveI : Algebra.Etale R (LevelRing R n (RingHom.ker f)) := Algebra.Etale.of_equiv e.symm
-  haveI : Module.Finite R (LevelRing R n (RingHom.ker f)) := Module.Finite.equiv e.symm.toLinearEquiv
+  haveI : Module.Finite R (LevelRing R n (RingHom.ker f)) :=
+    Module.Finite.equiv e.symm.toLinearEquiv
   exact ⟨⟨n, RingHom.ker f, inferInstance, inferInstance⟩, ⟨e⟩⟩
 
 /-- `Spec B ⟶ Spec R` is finite étale for a finite étale `R`-algebra `B`. -/
@@ -221,7 +222,8 @@ theorem topFG_pi1_of_homotopyExact {k Ω R : Type u} [Field k] [Field Ω] [Algeb
     (hG : Belyi.TopologicallyFinitelyGenerated (Ω ≃ₐ[k] Ω)) :
     Belyi.TopologicallyFinitelyGenerated
       (Aut (FiniteEtale.fiber (x ≫ FiniteEtale.baseChangeSpec k Ω R))) :=
-  topFG_of_exact (FiniteEtale.fundamentalGroupMap (FiniteEtale.baseChangeSpec k Ω R) rfl).toMonoidHom
+  topFG_of_exact
+    (FiniteEtale.fundamentalGroupMap (FiniteEtale.baseChangeSpec k Ω R) rfl).toMonoidHom
     (FiniteEtale.fundamentalGroupMap (FiniteEtale.baseChangeSpec k Ω R) rfl).continuous
     (FiniteEtale.toGaloisGroup (Spec.map (CommRingCat.ofHom (algebraMap k R))) h)
     (FiniteEtale.continuous_toGaloisGroup _ h) hsurj
