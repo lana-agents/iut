@@ -60,6 +60,19 @@ The WP-GFS2 counterexample does **not** apply to `galOI`: its object `H` is not 
 (`not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`, proved). No counterexample for `galOI`
 is known; not shown false or ill-posed. Reductions (formal): `galFibreSurjOI_iff_lift`,
 `galFibreSurjOI_iff_trans` (transitivity of `temperedPi1` on the fibres of the objects of `galOI`).
+
+**Proof route (not formalised).** For `f : G ⟶ H` in `galOI` and a class `[(t', p')]` in the
+fibre of `H`:
+1. the model map `f.ψ : 𝒯_G → 𝒯_H` is surjective (`𝒯_G` projective over `O`, so `f.ψ` is closed;
+   its image contains `j_H(Spec B_H)` once `Spec B_G → Spec B_H` is surjective, and `j_H` is
+   dominant). This step does not use the open-immersion condition.
+2. `t'` lifts to a geometric point `t` of `B_G` (tfg's `exists_comp_eq_of_etale`, componentwise
+   on the induced level).
+3. Some lift `t` and some `p` over `sp t` with `f.h p` in the `H⁰`-orbit of `p'` exist. This step
+   is the content of André's theory: it compares the Galois action on the lifts of `t'` with the
+   deck action on the universal coverings of the special fibres. It is the step that fails for
+   WP-GFS2's object, whose model map has degree `2` onto its image. Neither tfg nor iut contains it.
+Steps 1 and 2 alone do not give `GalFibreSurjOI`. So it stays a named debt.
 -/
 
 universe u v w
