@@ -217,7 +217,11 @@ the geometric tempered group `Δ^tp_X̲`, such that the image of every `b ∈ Δ
 `P · Z(Δ_X^Θ)`. For `PY = Π^tp_Y̲` the intended `P` is the image of a vertex group (profinite, the
 fundamental group of a component of the special fibre) of `Δ^tp_Y̲`: `Δ^tp_Y̲` has trivial graph
 coordinate, so modulo the centre its image is the profinite `Ẑ(1)`-line of the Tate
-uniformisation, which the image of one vertex group already fills. Not published in this form. -/
+uniformisation, which the image of one vertex group already fills. Not published in this form.
+Since tfg's model has no vertex groups, WP-VLINE (`MonoTheta/TempVertexGal.lean`) uses for `P`
+the image of a geometric decomposition group of a base point moved along a change of base point
+(`vertexGal`; compact and inside `T`, proved); its commutativity and the covering condition are
+not proved. -/
 def CoverVertexLine (PY : Subgroup (TempPi D₁ O V hV)) : Prop :=
   ∃ P : Subgroup (deltaTheta D₂), IsCompact (P : Set (deltaTheta D₂)) ∧
     (∀ x ∈ P, ∀ y ∈ P, x * y = y * x) ∧ P ≤ (tempToDeltaTheta hH hHL O V hV).range ∧
