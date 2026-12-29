@@ -67,9 +67,13 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   conjunct, not part of `Phase1Hyp`; no published source, possibly false as formalised, in which
   case that conjunct is vacuous): (av), nondegeneracy (`∞Ψ^× = M^×_TM`, `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ`), a
   surjective `×μ`-Kummer map from `O^×_{K_v}` (not shown injective), (cv), and the compatibility
-  with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v` (formal). The Frobenius-like theta side, the
-  cyclotomic rigidity (debt `EtThCor219Cyc`), (bv), (dv), (b) and the rest of (d) are not done.
-  Nothing at `V^arc`.
+  with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v` (formal); and (WP-FROB, WP-KUMINJ,
+  `Kummer.FrobRowV`, same hypotheses) a Frobenius-like row at `V^bad`: the monoid
+  `Ψ_F = O^×_{K_v} · Θ_F^ℕ` built from MR14's theta level units (not from a theta function of the
+  Hodge theater's tempered Frobenioid) and its Kummer map onto `∞Ψ_env`, an **isomorphism**
+  `Ψ_F ≅ ∞Ψ_env` (proved; `κ(Θ_F) = ∞θ_env` holds **by definition**). The Frobenioid-theoretic
+  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv), (dv), (b) and the rest of (d) are
+  not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.
@@ -89,6 +93,10 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   (debts.txt `PivGalSurj`, an instance of `GalFibreSurj`; tempered Galois theory, André). For
   `PivGalSurj` the exact form is marked **(verify)** in the plan (§3.1 row 7); `PivGalSurj`
   quantifies over every place of `Ω` over `O_{K_v}`, a form that is not verbatim in the literature.
+  `PivGalSurj` is moreover **possibly false as formalised** (WP-GFS,
+  `PrimeStrip/GalFibreSurjEquiv.lean`): tfg's `galO` contains objects with a non-birational
+  model map `j`, which can present disconnected coverings. If it is false, `Phase1StripHyp D` is
+  false and this theorem is vacuous.
 * `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (debts.txt `hEl`; [AbsTopI] Thm. 1.7
   (iii); published), used by `kumMOD` in (ii)(c).
 * `hDGC` (debts.txt `hDGC`), the existence half of the relative isomorphism version of the
@@ -423,11 +431,12 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   function of the Hodge theater's tempered Frobenioid `tempFrobVF`, which has none), and its
   Kummer map `κ` to `∞Ψ_env`: `κ(Θ_F) = ∞θ_env` (**by definition**), `κ` on constants is the
   Kummer map of `K_v` through the augmentation (proved), `κ(Ψ_F) = ∞Ψ_env` (proved), `Θ_F` not a
-  unit, `κ` respects `⊥`, units, torsion (proved), and `Ψ_F → ∞Ψ_env` is injective iff the Kummer
-  map of `K_v` is injective on `O^×_{K_v}` (proved reduction; the latter is **not** proved, so the
-  Kummer isomorphism is not established). Not stated: the cyclotomic rigidity
-  (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the
-  poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
+  unit, `κ` respects `⊥`, units, torsion (proved), and (WP-KUMINJ) the Kummer map of `K_v` on `Π_Ÿ̲`
+  is injective on `K_v^×`, hence `Ψ_F → ∞Ψ_env` is injective (proved; so `κ` is an isomorphism
+  `Ψ_F ≃* ∞Ψ_env`, `Kummer.kumPsiVEquiv`; for this `Ψ_F`, not the Hodge theater's). Not stated:
+  the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments,
+  (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex
+  argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
 conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or

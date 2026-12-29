@@ -146,76 +146,77 @@ lemma step_spec (x : Pt₂ Φ Φ' 𝒢) (q : PtGal Φ 𝒢) :
       ∃ b : (step hdom hsurj x q).1.G ⟶ q.G, Φ.map b (step hdom hsurj x q).1.g = q.g :=
   (exists_step hdom hsurj x q).choose_spec
 
-variable (hne' : ∀ G, 𝒢 G → Nonempty (Φ'.obj G)) (s : ℕ → PtGal Φ 𝒢)
+variable (s : ℕ → PtGal Φ 𝒢) (y₀ : Φ'.obj (s 0).G)
 
-/-- **The chain** `t₀ ⟵ t₁ ⟵ ⋯`: `t (n + 1)` dominates `t n` and `s (n + 1)`. -/
+/-- **The chain** `t₀ ⟵ t₁ ⟵ ⋯` starting at the point `y₀` of `Φ' (s 0)`: `t (n + 1)`
+dominates `t n` and `s (n + 1)`. -/
 noncomputable def chain : ℕ → Pt₂ Φ Φ' 𝒢
-  | 0 => ⟨s 0, (hne' (s 0).G (s 0).mem).some⟩
+  | 0 => ⟨s 0, y₀⟩
   | n + 1 => step hdom hsurj (chain n) (s (n + 1))
 
 lemma chain_le {m n : ℕ} (h : m ≤ n) :
-    ∃ a : (chain hdom hsurj hne' s n).1.G ⟶ (chain hdom hsurj hne' s m).1.G,
-      Φ.map a (chain hdom hsurj hne' s n).1.g = (chain hdom hsurj hne' s m).1.g ∧
-      Φ'.map a (chain hdom hsurj hne' s n).2 = (chain hdom hsurj hne' s m).2 := by
+    ∃ a : (chain hdom hsurj s y₀ n).1.G ⟶ (chain hdom hsurj s y₀ m).1.G,
+      Φ.map a (chain hdom hsurj s y₀ n).1.g = (chain hdom hsurj s y₀ m).1.g ∧
+      Φ'.map a (chain hdom hsurj s y₀ n).2 = (chain hdom hsurj s y₀ m).2 := by
   induction n, h using Nat.le_induction with
   | base => exact ⟨𝟙 _, Functor.map_id_apply _ _ _, Functor.map_id_apply _ _ _⟩
   | succ n _ ih =>
     obtain ⟨a, ha, ha'⟩ := ih
-    obtain ⟨b, hb, hb'⟩ := (step_spec hdom hsurj (chain hdom hsurj hne' s n) (s (n + 1))).1
+    obtain ⟨b, hb, hb'⟩ := (step_spec hdom hsurj (chain hdom hsurj s y₀ n) (s (n + 1))).1
     refine ⟨b ≫ a, ?_, ?_⟩
-    · change Φ.map (b ≫ a) (step hdom hsurj (chain hdom hsurj hne' s n) (s (n + 1))).1.g = _
+    · change Φ.map (b ≫ a) (step hdom hsurj (chain hdom hsurj s y₀ n) (s (n + 1))).1.g = _
       rw [Functor.map_comp_apply, hb, ha]
-    · change Φ'.map (b ≫ a) (step hdom hsurj (chain hdom hsurj hne' s n) (s (n + 1))).2 = _
+    · change Φ'.map (b ≫ a) (step hdom hsurj (chain hdom hsurj s y₀ n) (s (n + 1))).2 = _
       rw [Functor.map_comp_apply, hb', ha']
 
 lemma chain_dom (n : ℕ) :
-    ∃ b : (chain hdom hsurj hne' s n).1.G ⟶ (s n).G,
-      Φ.map b (chain hdom hsurj hne' s n).1.g = (s n).g := by
+    ∃ b : (chain hdom hsurj s y₀ n).1.G ⟶ (s n).G,
+      Φ.map b (chain hdom hsurj s y₀ n).1.g = (s n).g := by
   cases n with
   | zero => exact ⟨𝟙 _, Functor.map_id_apply _ _ _⟩
-  | succ n => exact (step_spec hdom hsurj (chain hdom hsurj hne' s n) (s (n + 1))).2
+  | succ n => exact (step_spec hdom hsurj (chain hdom hsurj s y₀ n) (s (n + 1))).2
 
 variable (hs : ∀ q, ∃ n, Nonempty (s n ⟶ q))
 include hs
 
 lemma exists_chain_hom (p : PtGal Φ 𝒢) :
-    ∃ n, ∃ f : (chain hdom hsurj hne' s n).1.G ⟶ p.G,
-      Φ.map f (chain hdom hsurj hne' s n).1.g = p.g := by
+    ∃ n, ∃ f : (chain hdom hsurj s y₀ n).1.G ⟶ p.G,
+      Φ.map f (chain hdom hsurj s y₀ n).1.g = p.g := by
   obtain ⟨n, ⟨φ⟩⟩ := hs p
   obtain ⟨⟨f, hf⟩, hφ⟩ := φ.2
-  obtain ⟨b, hb⟩ := chain_dom hdom hsurj hne' s n
+  obtain ⟨b, hb⟩ := chain_dom hdom hsurj s y₀ n
   refine ⟨n, b ≫ f, ?_⟩
   rw [Functor.map_comp_apply, hb]
   exact (congrFun hf (s n).g).trans hφ
 
 /-- The family along the chain: `γ_p = Φ' f (t n)` for a pointed `f : t n ⟶ p`. -/
 noncomputable def chainFamily (p : PtGal Φ 𝒢) : Φ'.obj p.G :=
-  Φ'.map (exists_chain_hom hdom hsurj hne' s hs p).choose_spec.choose
-    (chain hdom hsurj hne' s (exists_chain_hom hdom hsurj hne' s hs p).choose).2
+  Φ'.map (exists_chain_hom hdom hsurj s y₀ hs p).choose_spec.choose
+    (chain hdom hsurj s y₀ (exists_chain_hom hdom hsurj s y₀ hs p).choose).2
 
 variable (hrig : IsRigidTo Φ Φ' 𝒢)
 include hrig
 
-lemma chainFamily_eq (p : PtGal Φ 𝒢) (n : ℕ) (f : (chain hdom hsurj hne' s n).1.G ⟶ p.G)
-    (hf : Φ.map f (chain hdom hsurj hne' s n).1.g = p.g) :
-    chainFamily hdom hsurj hne' s hs p = Φ'.map f (chain hdom hsurj hne' s n).2 := by
-  set m := (exists_chain_hom hdom hsurj hne' s hs p).choose
-  set f₀ := (exists_chain_hom hdom hsurj hne' s hs p).choose_spec.choose
-  have hf₀ : Φ.map f₀ (chain hdom hsurj hne' s m).1.g = p.g :=
-    (exists_chain_hom hdom hsurj hne' s hs p).choose_spec.choose_spec
-  change Φ'.map f₀ (chain hdom hsurj hne' s m).2 = _
-  obtain ⟨a, ha, ha'⟩ := chain_le hdom hsurj hne' s (le_max_left m n)
-  obtain ⟨a', ha₂, ha₂'⟩ := chain_le hdom hsurj hne' s (le_max_right m n)
+lemma chainFamily_eq (p : PtGal Φ 𝒢) (n : ℕ) (f : (chain hdom hsurj s y₀ n).1.G ⟶ p.G)
+    (hf : Φ.map f (chain hdom hsurj s y₀ n).1.g = p.g) :
+    chainFamily hdom hsurj s y₀ hs p = Φ'.map f (chain hdom hsurj s y₀ n).2 := by
+  set m := (exists_chain_hom hdom hsurj s y₀ hs p).choose
+  set f₀ := (exists_chain_hom hdom hsurj s y₀ hs p).choose_spec.choose
+  have hf₀ : Φ.map f₀ (chain hdom hsurj s y₀ m).1.g = p.g :=
+    (exists_chain_hom hdom hsurj s y₀ hs p).choose_spec.choose_spec
+  change Φ'.map f₀ (chain hdom hsurj s y₀ m).2 = _
+  obtain ⟨a, ha, ha'⟩ := chain_le hdom hsurj s y₀ (le_max_left m n)
+  obtain ⟨a', ha₂, ha₂'⟩ := chain_le hdom hsurj s y₀ (le_max_right m n)
   have he : Φ'.map (a ≫ f₀) = Φ'.map (a' ≫ f) :=
-    hrig _ (chain hdom hsurj hne' s (max m n)).1.mem _ _ (chain hdom hsurj hne' s (max m n)).1.g (by
+    hrig _ (chain hdom hsurj s y₀ (max m n)).1.mem _ _ (chain hdom hsurj s y₀ (max m n)).1.g (by
       rw [Functor.map_comp_apply, Functor.map_comp_apply, ha, ha₂, hf₀, hf])
   rw [← ha', ← ha₂', ← Functor.map_comp_apply, ← Functor.map_comp_apply, he]
 
-lemma isCompatibleTo_chainFamily : IsCompatibleTo (chainFamily hdom hsurj hne' s hs) := by
+lemma isCompatibleTo_chainFamily : IsCompatibleTo (chainFamily hdom hsurj s y₀ hs) := by
   intro p q f hf
-  obtain ⟨n, f₀, hf₀⟩ := exists_chain_hom hdom hsurj hne' s hs p
-  rw [chainFamily_eq hdom hsurj hne' s hs hrig p n f₀ hf₀,
-    chainFamily_eq hdom hsurj hne' s hs hrig q n (f₀ ≫ f)
+  obtain ⟨n, f₀, hf₀⟩ := exists_chain_hom hdom hsurj s y₀ hs p
+  rw [chainFamily_eq hdom hsurj s y₀ hs hrig p n f₀ hf₀,
+    chainFamily_eq hdom hsurj s y₀ hs hrig q n (f₀ ≫ f)
       (by rw [Functor.map_comp_apply, hf₀, hf]), Functor.map_comp_apply]
 
 end Chain
@@ -230,7 +231,7 @@ theorem exists_compatibleTo (hdom : IsDominating Φ 𝒢) (hrig : IsRigidTo Φ �
     (hctbl : ∃ s : ℕ → PtGal Φ 𝒢, ∀ q, ∃ n, Nonempty (s n ⟶ q)) :
     ∃ γ : ∀ p : PtGal Φ 𝒢, Φ'.obj p.G, IsCompatibleTo γ := by
   obtain ⟨s, hs⟩ := hctbl
-  exact ⟨_, isCompatibleTo_chainFamily hdom hsurj hne' s hs hrig⟩
+  exact ⟨_, isCompatibleTo_chainFamily hdom hsurj s (hne' (s 0).G (s 0).mem).some hs hrig⟩
 
 /-- **Change of fibre functor.** Two functors with the same class of Galois objects satisfying
 (gal) and (dom), with cross-rigidity in both directions, nonempty fibres on `𝒢`, surjective
@@ -243,6 +244,38 @@ theorem exists_natIso (hdom : IsDominating Φ 𝒢) (hgal' : IsGaloisClass Φ' �
     (hctbl : ∃ s : ℕ → PtGal Φ 𝒢, ∀ q, ∃ n, Nonempty (s n ⟶ q)) : Nonempty (Φ ≅ Φ') := by
   obtain ⟨γ, hγ⟩ := exists_compatibleTo hdom hrig hsurj hne' hctbl
   exact ⟨natIsoOfCompatible hdom hrig hγ hgal' hdom' hrig' hne⟩
+
+/-- **A compatible family taking a prescribed value at one pointed Galois object.** As
+`exists_compatibleTo`, with the chain started at `p` and at the point `y` of `Φ' p.G` (the
+dominating sequence is `p, s 0, s 1, …`). -/
+theorem exists_compatibleTo_eq (hdom : IsDominating Φ 𝒢) (hrig : IsRigidTo Φ Φ' 𝒢)
+    (hsurj : ∀ G H, 𝒢 G → 𝒢 H → ∀ f : G ⟶ H, Function.Surjective (Φ'.map f))
+    (hctbl : ∃ s : ℕ → PtGal Φ 𝒢, ∀ q, ∃ n, Nonempty (s n ⟶ q))
+    (p : PtGal Φ 𝒢) (y : Φ'.obj p.G) :
+    ∃ γ : ∀ p : PtGal Φ 𝒢, Φ'.obj p.G, IsCompatibleTo γ ∧ γ p = y := by
+  obtain ⟨s, hs⟩ := hctbl
+  let s' : ℕ → PtGal Φ 𝒢 := fun n => Nat.casesOn n p s
+  have hs' : ∀ q, ∃ n, Nonempty (s' n ⟶ q) := fun q =>
+    (hs q).elim fun n h => ⟨n + 1, h⟩
+  refine ⟨_, isCompatibleTo_chainFamily hdom hsurj s' y hs' hrig, ?_⟩
+  exact (chainFamily_eq hdom hsurj s' y hs' hrig p 0 (𝟙 _) (Functor.map_id_apply _ _ _)).trans
+    (Functor.map_id_apply _ _ _)
+
+/-- **Transitivity of `Aut Φ` on the fibres of the Galois objects** (proved; formal). If `Φ` has
+(gal), (dom), (rig) for `𝒢`, nonempty fibres on `𝒢`, surjective fibre maps between objects of
+`𝒢`, and a sequence of pointed Galois objects dominating all of them, then for every pointed
+Galois object `(G, g)` and every `y ∈ Φ G` some automorphism `α` of `Φ` has `α_G(g) = y`. The
+automorphism is `natIsoOfCompatible` (with `Φ' = Φ`) of the family of
+`exists_compatibleTo_eq`. -/
+theorem exists_fibreAut_app_eq (hgal : IsGaloisClass Φ 𝒢) (hdom : IsDominating Φ 𝒢)
+    (hrig : IsRigid Φ 𝒢) (hne : ∀ G, 𝒢 G → Nonempty (Φ.obj G))
+    (hsurj : ∀ G H, 𝒢 G → 𝒢 H → ∀ f : G ⟶ H, Function.Surjective (Φ.map f))
+    (hctbl : ∃ s : ℕ → PtGal Φ 𝒢, ∀ q, ∃ n, Nonempty (s n ⟶ q))
+    (p : PtGal Φ 𝒢) (y : Φ.obj p.G) : ∃ α : FibreAut Φ, α.app p.G p.g = y := by
+  obtain ⟨γ, hγ, hγp⟩ := exists_compatibleTo_eq hdom hrig hsurj hctbl p y
+  refine ⟨natIsoOfCompatible hdom hrig hγ hgal hdom hrig hne, ?_⟩
+  change extendTo hdom γ p.G p.g = y
+  rw [extendTo_eq hdom hrig hγ p (𝟙 _) (Functor.map_id_apply _ _ _), Functor.map_id_apply, hγp]
 
 end GaloisLimit
 
