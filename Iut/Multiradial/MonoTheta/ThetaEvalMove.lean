@@ -766,7 +766,7 @@ abbrev ThetaGaussRatio (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : �
 
 include hi in
 /-- **The Gaussian factor `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` from the theta class of `Π_v`**
-(proved; takes the flagged `ThetaYddCompatV hv` only because `thetaClassV` needs it):
+(proved; takes the `ThetaYddCompatV hv` only because `thetaClassV` needs it):
 `ThetaGaussRatio` holds. From `thetaGaussRatioG_holds` and `PsiLGPTheta.sv_zpow_neg_sq`. -/
 theorem thetaGaussRatio_holds (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
     (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))

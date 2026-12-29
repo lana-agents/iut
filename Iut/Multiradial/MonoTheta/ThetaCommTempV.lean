@@ -156,7 +156,8 @@ theorem thetaCommTempV_of_top (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFin
 
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` reduced** (a reduction, not a
 proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with `thetaCommTempV_of_top`.
-Remaining inputs: `ThetaYddCompatV` (flagged), `TempSlimPiX` (published), `PivCountable`,
+Remaining inputs: `ThetaYddCompatV` (proved by `thetaYddCompatV`), `TempSlimPiX` (published),
+`PivCountable`,
 `PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalLCSClosed` (published), `DeltaXFinGenV`,
 `TempDenseV` (published for the étale / André's groups; model caveats), `TempVertexLineV` (no
 published source, possibly false as formalised). -/

@@ -63,9 +63,9 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   Thm. 1.5 (iii), the `F_mod`-insulation used in (d), and the κ-coric part of (d) at `V^non` for
   the genuine pair `π₁^{rat} ↷ M^{∞κ}` read through identifications (WP-IIID; not reconstructed
   from an abstract `π₁(†D^⊚)`, unlabelled), and (WP-IIIC) a part of (c) at `V^bad` for WP-iii3's
-  `lim_N` theta monoids, **under the flagged `ThetaYddCompatV`** (an explicit hypothesis inside the
-  conjunct, not part of `Phase1Hyp`; no published source, possibly false as formalised, in which
-  case that conjunct is vacuous): (av), nondegeneracy (`∞Ψ^× = M^×_TM`, `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ`), a
+  `lim_N` theta monoids, **with `ThetaYddCompatV`** (an explicit hypothesis inside the
+  conjunct, not part of `Phase1Hyp`; proved by `MonoTheta.thetaYddCompatV`, so the conjunct is
+  not vacuous): (av), nondegeneracy (`∞Ψ^× = M^×_TM`, `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ`), a
   surjective `×μ`-Kummer map from `O^×_{K_v}` (not shown injective), (cv), and the compatibility
   with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v` (formal); and (WP-FROB, WP-KUMINJ,
   `Kummer.FrobRowV`, same hypotheses) a Frobenius-like row at `V^bad`: the monoid
@@ -405,9 +405,10 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
 
 * (c) at `v ∈ V^bad`, the part that is stated (WP-IIIC, `Kummer.Thm311iiicV`, proved by
   `Kummer.thm311iiicV` from the conjuncts `PivCountable D v`, `PivGalSurj D v` of
-  `Phase1StripHyp`): for every `v ∈ V^bad` **and every proof of the flagged
-  `MonoTheta.ThetaYddCompatV hv`** (no published source, possibly false as formalised; it is a
-  hypothesis of this conjunct, not of `Phase1Hyp`, and if it fails the conjunct is vacuous at `v`),
+  `Phase1StripHyp`): for every `v ∈ V^bad` **and every proof of
+  `MonoTheta.ThetaYddCompatV hv`** (proved by `MonoTheta.thetaYddCompatV hv`, so `hY` can be
+  discharged and the conjunct is not vacuous; it is a hypothesis of this conjunct, not of
+  `Phase1Hyp`),
   for WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ` at the level `J = Π_v`: (av)
   (`∞θ ∈ ∞Ψ⊥ ⊆ ∞Ψ`, `∞Ψ^μ ⊆ ∞Ψ⊥`, partly **by definition**); `∞θ` is not a unit, `∞Ψ^× = M^×_TM`,
   `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ` (proved; the algebraic shape of the splitting, not the splitting by
@@ -513,7 +514,7 @@ several of which hold by construction or by definition (labelled in `Thm311ii`, 
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
 of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
 `π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
-conditional on the flagged `ThetaYddCompatV` (inside the conjunct; vacuous if it fails).
+stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous).
 `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
 (d)–(f) record model), but no `D` is shown to satisfy it, and

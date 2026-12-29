@@ -11,7 +11,7 @@ WP-B0 was split (2026-12-22): WP-B0a (genuine theta setting of `Π_v`, `envD` up
 theta class of the genuine `Π_v`) is open, see §4 (2026-12-23: the input `l·Δ_Θ` is fixed and #13 consolidated in PR #55;
 the class itself is still open). **WP-B0c (PR #73, 2026-12-25):** the class is constructed (`thetaClassV`,
 `envDTheta`, `MonoTheta/ThetaClassV.lean`) by transporting MR14's class along generic tempered transports, conditional
-on one flagged, unproved compatibility `ThetaYddCompatV` (no published source; possibly false as formalised); `hx13`
+on one compatibility `ThetaYddCompatV` (proved since by WP-YDD, `thetaYddCompatV`); `hx13`
 is proved for it; see §4.
 WP-B2 was split (2026-12-23): WP-B2a (evaluation points, Gaussian values, PR #65) is done for MR14's class of
 the Tate curve; the transport to the genuine `Π_v` waits for WP-B0b; WP-B2b (Gaussian monoids, IUT II §3–4) is open.
@@ -550,8 +550,8 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       whose statements involve `envD`/`envDIso`. The pure restatement `cyclotomicRigidity_envD`
       (= `h.1`) was dropped for this reason.
   - *Status (2026-12-25, PR #73, branch `wp-b0c`): **WP-B0c** (steps 1–3 by route (a)): the class is
-    constructed, conditional on **one flagged compatibility** `ThetaYddCompatV` (not proved, no
-    published source, possibly false as formalised); `hx13` is proved for it. Merged with main
+    constructed, conditional on **one compatibility** `ThetaYddCompatV` (flagged at the time; proved
+    since by WP-YDD, `thetaYddCompatV`); `hx13` is proved for it. Merged with main
     `ef324c0` (#64, #75, #76, #79) on 2026-12-25; still open: the theta-system independence of the
     class, the `EtThCor219` hypotheses other than `hx13`, and the WP-B2a evaluation sections at `Π_v`.*
     - **Generic transport (route (a), proved, no hypotheses).** `EtaleTheta/TemperedTransport.lean`
@@ -600,7 +600,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `Π^tp_Ÿ ⊆ Π^tp_{E_q ∖ O}`, i.e. the curve `X_v` of type `(1, 1)`; `K_v` is finite over `ℚ_p`;
     - `h24 : EtThProp24V D v` — new debt line `EtThProp24` (**published**, [EtTh] Prop 2.4): every
       automorphism of `Π^tp_X̲_v` extends along the cover map to `Π^tp_{X_v}`;
-    - `hY : ThetaYCompatV hv` — new **flagged, unpublished** identification
+    - `hY : ThetaYCompatV hv` — new identification (flagged at the time; proved since, `thetaYCompatV`)
       `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`, `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲` (§3.2; implies `ThetaYddCompatV`).
 
     The variance (Thm 1.6 for `X_v`, Cor 2.19 for `X̲_v`) is bridged by `h24` and `hY`; the class is
@@ -614,7 +614,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
     Prop 2.6 is not needed (it concerns the dotted curves).
   - *Status WP-CYC (2026-12-26, PR #102, branch `wp-cyc`).* Debt #13 `EtThCor219Cyc` ([EtTh]
     Cor 2.19 (i)) is **reduced, not proved**, at the theta class: `etThCor219Cyc_thetaClassV_of h hPX hA hB hC`
-    (`MonoTheta/GenuineCyc.lean`) with `h : ThetaYddCompatV hv` (flagged), `hPX : TempSlimPiX` (#8),
+    (`MonoTheta/GenuineCyc.lean`) with `h : ThetaYddCompatV hv` (proved by `thetaYddCompatV`), `hPX : TempSlimPiX` (#8),
     `hA : TempAugSurjV D v` (#24, published), `hB : TempChiGeomV hv` (#25, not verbatim published) and
     `hC : ThetaCommGenV hv` (§3.2, flagged, possibly false as formalised). Proved (no hypothesis):
     `gkv_center_free` (`hG`; curves-jacobian's `isSlim_galoisGroup_padic`); `exists_mem_ker_aug_eq`,
@@ -1996,7 +1996,7 @@ outside IUT I–IV and is stated about genuine objects. Anything else must be pr
       `infPsiTors_eq'` (`Kummer/ThetaGeomNontriv.lean`). By construction the witness `g = x²` depends
       on a chosen cusp place, a chosen base point under it and the chosen fibre isomorphism. The
       class is computed at one element per level, not on all of `Π_Ÿ̲`.
-    - **What remains:** `ThetaYddCompatV` (flagged, no published source) is still needed for
+    - **What remains:** `ThetaYddCompatV` (proved since by WP-YDD, `thetaYddCompatV`) is still needed for
       `thetaClassV` to exist. `PivCountable` and `PivGalSurj` are the existing Phase I debts of the
       change of base point.
   - *Status WP-RIG (PR #110, branch `wp-rig`, 2026-12-27): the chosen theta system is the only one

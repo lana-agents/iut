@@ -58,7 +58,7 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
 * `CoordChange.transP_thetaClassPull` (**proved**): the pulled-back classes are compatible in the
   level, from `thetaSys_compatible` and the naturality of the pull-back along `ι` and
   `μ_N(K(Ē_q)^alg) ≅ μ_N(Ω(E))` (`muMap_transition`).
-* `MonoTheta.transV_thetaClassV` (**proved**, under the flagged `ThetaYddCompatV hv`; it is needed
+* `MonoTheta.transV_thetaClassV` (**proved**, under the `ThetaYddCompatV hv`; it is needed
   for the class to exist): `(thetaClassV hv h N)_N` is a compatible system, i.e. an element
   `∞θ_env` of `lim_N H¹(Π^tp_Ÿ̲, μ_N)`.
 * `MonoTheta.map_transition_thetaMonoidTheta` (**proved**, same condition): the theta monoids
@@ -306,8 +306,8 @@ transition `μ_n ↠ μ_m` maps `thetaClassV hv h n` to `thetaClassV hv h m`. So
 `(thetaClassV hv h N)_N` is an element of `lim_N H¹(Π^tp_Ÿ̲, μ_N)`.
 **Proved** (`CoordChange.transP_thetaClassPull`), from MR14's compatibility theorem for the chosen
 theta system (`thetaClassCompatible_tate`) and the naturality of the pull-back along `ι`.
-Conditional on the flagged `ThetaYddCompatV hv` (no published source, possibly false as
-formalised), which `thetaClassV` needs to exist at all. -/
+Takes `ThetaYddCompatV hv` (proved by `thetaYddCompatV`), which `thetaClassV`
+needs to exist at all. -/
 theorem transV_thetaClassV (h : ThetaYddCompatV hv) {m n : ℕ} (hmn : m ∣ n) [NeZero m]
     [NeZero n] : transV hv hmn (thetaClassV hv n h) = thetaClassV hv m h :=
   CoordChange.transP_thetaClassPull (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
@@ -353,7 +353,7 @@ set_option maxHeartbeats 1000000 in
 transition `μ_n ↠ μ_m` maps `Ψ_env(envDTheta hv h n)` into `Ψ_env(envDTheta hv h m)` (IUT II,
 Prop. 3.1 (i), the system over `N` behind `∞Ψ_env`). **Proved**: WP-B1's
 `map_transition_thetaMonoidV` with its compatibility hypothesis discharged by
-`transV_thetaClassV`. Under the flagged `ThetaYddCompatV hv`. The limit `lim_N` itself is not
+`transV_thetaClassV`. Under the `ThetaYddCompatV hv`. The limit `lim_N` itself is not
 formed (see the module docstring). -/
 theorem map_transition_thetaMonoidTheta (h : ThetaYddCompatV hv) {m n : ℕ} (hmn : m ∣ n)
     [NeZero m] [NeZero n] :
@@ -466,7 +466,7 @@ what is missing is listed in the module docstring; (d) is not included here, see
   poly-isomorphisms are not full;
 * (b) at `V^non` (`envConj_image`): (a) conjugated by the by-construction `natEnv`
   `F⊢×μ_△ ⥲ F⊢×μ_env` (**both sides full**); it adds no content beyond (a);
-* not (iii)(c): two projective-system ingredients at `v ∈ V^bad`, under the flagged
+* not (iii)(c): two projective-system ingredients at `v ∈ V^bad`, under
   `ThetaYddCompatV hv` (IUT II Prop. 3.1 (i), Thm. 2.2): the theta classes of the chosen theta
   system, in the chosen Galois presentation `galK`, form a compatible system over `N`
   (`transV_thetaClassV`), and the theta monoids `Ψ_env(envDTheta hv h N)` a projective system

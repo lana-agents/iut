@@ -21,11 +21,12 @@ back to `Π^tp_Ÿ̲ ⊆ Π_v` along
 
 (the tempered map of the cover `X̲_v → X_v`, then the transport along the Tate variable change
 `C • E_v = E_{q_v}` of `D.localData.tateX v hv`; `EtaleTheta/ThetaClassTransport.lean`), under
-**one flagged compatibility**, `ThetaYddCompatV hv`: `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` (MR14's `piYddotX`).
+**one compatibility**, `ThetaYddCompatV hv`: `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` (MR14's `piYddotX`), proved
+by `MonoTheta.thetaYddCompatV`.
 
 * `norm_two_Kv`: `‖2‖ = 1` in `K_v` (`V^bad` has odd residue characteristic, IUT I Def 3.1 (b));
 * **`ThetaYddCompatV hv`**: the compatibility (a `Prop` about constructed subgroups and the
-  constructed `ι`; no class in it). Not proved; see "Status" below;
+  constructed `ι`; no class in it). Proved (`MonoTheta.thetaYddCompatV`); see "Status" below;
 * **`thetaClassV hv h N`** `: H¹(Π^tp_Ÿ̲, μ_N)`, `h : ThetaYddCompatV hv`;
 * **`envDTheta hv h N := envD hv N (thetaClassV hv h N)`** (by definition);
 * `hx13_thetaClassV` (proved), `etThCor219Cyc_thetaClassV` (reduction);
@@ -47,14 +48,13 @@ ambiguity) is [EtTh] Thm 1.6-type rigidity and is **not** proved here.
 
 ## Status (honest)
 
-* The class is a genuine construction (no input class), conditional on the compatibility
-  `ThetaYddCompatV hv`, which is **not proved**. It is not a published theorem: it says that `ι`
+* The class is a genuine construction (no input class), formally taking the compatibility
+  `ThetaYddCompatV hv`, which is **proved** (`CoordChange.thetaYddCompat_of`,
+  `MonoTheta.thetaYddCompatV`; no longer in `scripts/debts.txt`). It says that `ι`
   maps `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` (graph character of `tateDataV` in the coordinates of `X̲_v`,
   double cover `√(x − e)`, `e = X(q_v^{1/2})`) into MR14's `Π^tp_Y ∩ Π^tp_{L 0}` (graph character
-  of `tateDataX`, level `L 0` of the chosen system). Expected true (argument in the docstring of
-  `CoordChange.ThetaYddCompat`: naturality of tfg's graph character, which tfg does not provide,
-  and `Π^tp_Y ∩ Ker ε_v = Π^tp_Y ∩ Π^tp_Ẍ ⊆ Π^tp_{L 0}` by the Weil pairing), but unverified in
-  Lean and possibly false as formalised; flagged in `scripts/debts.txt` and the plan.
+  of `tateDataX`, level `L 0` of the chosen system); the proof is `thetaYddCompat_of`
+  (naturality of the graph character along the cover, and `Π^tp_Y ∩ Ker ε_v ⊆ Π^tp_{L 0}`).
 * `hx13` ([EtTh] Prop 1.3: the class vanishes on `thetaKV`) **is proved** (`hx13_thetaClassV`),
   from MR14's Prop 1.3 for the chosen system and `ι(Kθ of the cover) ⊆ Kθ`
   (`EtaleTheta/ThetaClassPullKer.lean`); hence `etThCor219Cyc_thetaClassV` reduces the cyclotomic
@@ -102,9 +102,9 @@ instance tateCurve_isElliptic_V : (tateS hv).t.tateCurve.IsElliptic :=
   (tateS hv).t.tateCurve_isElliptic twelve_ne_zero_Kv
 
 /-- **The compatibility `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ`** at `v ∈ V^bad` (`ThetaYddCompat` of
-`EtaleTheta/ThetaClassPull.lean` at the data of `X̲_v`). **Flagged, not proved**: an identification
-of two constructions of the same subgroup (no published source; expected true, see the module
-docstring, but unverified and possibly false as formalised), recorded in `scripts/debts.txt`. -/
+`EtaleTheta/ThetaClassPull.lean` at the data of `X̲_v`). **Proved** (`MonoTheta.thetaYddCompatV`,
+from `CoordChange.thetaYddCompat_of`): an identification of two constructions of the same
+subgroup; no longer in `scripts/debts.txt`. -/
 def ThetaYddCompatV : Prop :=
   CoordChange.ThetaYddCompat (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv)
@@ -115,8 +115,8 @@ set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **The theta class mod `N` of the genuine `Π_v`**: MR14's étale theta class mod `N` of
 `E_{q_v} ∖ {O}` (one chosen system), pulled back along `ι : Π^tp_Ÿ̲ → Π^tp_Ÿ` and
-`μ_N(K_v(Ē_q)^alg) ≅ μ_N(Ω_v)`. Uses `ThetaYddCompatV hv` (flagged). A construction; no property
-of it is asserted here. -/
+`μ_N(K_v(Ē_q)^alg) ≅ μ_N(Ω_v)`. Uses `ThetaYddCompatV hv` (proved by `thetaYddCompatV`). A
+construction; no property of it is asserted here. -/
 def thetaClassV (h : ThetaYddCompatV hv) : ContH1 (piYddTemp hv) (Mu N (OmV D v)) :=
   CoordChange.thetaClassPull (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv) h N

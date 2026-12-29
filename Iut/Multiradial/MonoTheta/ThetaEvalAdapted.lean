@@ -654,7 +654,7 @@ include hi in
 class of `Π_v` on an open subgroup of `G_{K_v}`** (proved from the named debts `PivCountable`,
 `PivGalSurj` (the change of base point `nonempty_fibreIso_V`), `PivTempDense` (density; since
 WP-VLINE proved from `TempDenseV`, see `thetaGaussRecovered_holds_of_tempDenseV`), and the
-flagged `ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
+`ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
 holds. `thetaGaussRecoveredG_holds` with `T_E = {√(x − e)}` (`moved_mem_piYddTemp`: moved Galois
 elements fixing it lie in `Π^tp_Ÿ̲`) and `PsiLGPTheta.sv_zpow_neg_sq`. This makes WP-PSI3's
 `thetaGaussRatio_holds` effective on `Fix(T)` (where the inputs exist).

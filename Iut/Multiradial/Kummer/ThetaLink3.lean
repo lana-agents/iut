@@ -33,7 +33,7 @@ definitions and the references quoted in the statements of these assertions."
 
 ## What is constructed, and from which inputs (honesty requirement (1))
 
-All objects below are at `v ∈ V^bad` and take the flagged `h : ThetaYddCompatV hv` as an
+All objects below are at `v ∈ V^bad` and take `h : ThetaYddCompatV hv` as an
 **explicit hypothesis** (no published source, possibly false as formalised; `thetaClassV` needs it
 to exist). Apart from it they depend on `D` and `v` only through the objects `thetaMonoidTheta`
 (WP-B1/WP-B0c) is built from: `Π_v` with its canonical Galois presentation (`pivEquivTemp`,
@@ -187,7 +187,7 @@ families of classes of elements of the finite-level theta monoids
 `thetaMonoidTheta hv N h`. Every element of `Π_Ÿ̲ → μ_N` has order dividing `N`, so each
 finite-level monoid, and hence this limit, is closed under inverses: it is a **group**, not the
 paper's `∞Ψ_env` (in which `θ` is not a unit). It serves as the ambient limit of `infPsiEnv`
-(`infPsiEnv_le_infPsiLim`). Under the flagged `ThetaYddCompatV hv`. -/
+(`infPsiEnv_le_infPsiLim`). Under the `ThetaYddCompatV hv`. -/
 def infPsiLim (h : ThetaYddCompatV hv) : Submonoid (∀ N, ClsV hv N) :=
   infPsi (trV D v) trV_psiV (fun N => thetaMonoidTheta hv (N : ℕ) h)
 
@@ -266,7 +266,7 @@ theorem infUnitKum_le_infPsiLim (h : ThetaYddCompatV hv) :
 
 /-- **`∞Ψ_env` at `v ∈ V^bad`** (IUT II, Prop. 3.1 (i), iut2 l.5150ff: `∞Ψ_env = M^×_TM ·
 ∞θ_env^ℕ`; limit over `N`, class level, `J = Π_v`): the submonoid of `lim_N ClsV N` generated
-by the unit Kummer classes `infUnitKum` and `infTheta`. Under the flagged `ThetaYddCompatV hv`
+by the unit Kummer classes `infUnitKum` and `infTheta`. Under the `ThetaYddCompatV hv`
 (needed for `infTheta`). -/
 def infPsiEnv (h : ThetaYddCompatV hv) : Submonoid (∀ N, ClsV hv N) :=
   envOf (infUnitKum hv) (infTheta hv h)
@@ -425,7 +425,7 @@ set_option maxHeartbeats 1000000 in
 an isomorphism from the induced environment `envDTempRed hmn (thetaClassV n)` to
 `envDTemp m (thetaClassV m)` (the identity of `Π^tp_Y̲[μ_m]`). **Proved** content:
 `modelEnv_eq_of_cohomologous` with WP-iii2's `transV_thetaClassV` (compatibility of the genuine
-theta classes in `N`). Under the flagged `ThetaYddCompatV hv`. The induced environment is formed
+theta classes in `N`). Under the `ThetaYddCompatV hv`. The induced environment is formed
 in the model (`envDTempRed`). -/
 def envTrans (h : ThetaYddCompatV hv) {m n : ℕ+} (hmn : (m : ℕ) ∣ n) :
     MonoThetaEnv.Iso (envDTempRed hv hmn (thetaClassV hv (n : ℕ) h))
@@ -455,7 +455,7 @@ theorem natEnv_G_piToG (g : (Piv D v).carrier) : (natEnv v).G (piToG D v g) = au
 /-! ### IUT III, Thm. 2.2 (ii) at `v ∈ V^bad` -/
 
 /-- **IUT III, Thm. 2.2 (ii) at `v ∈ V^bad`, the clauses with content on the genuine `lim_N`
-theta monoids** (under the flagged `ThetaYddCompatV hv`):
+theta monoids** (under the `ThetaYddCompatV hv`):
 
 1. `∞θ_env ∈ ∞Ψ⊥_env ⊆ ∞Ψ_env` (**proved**, `infTheta_mem`);
 2. (av) `∞Ψ⊥_env ⊇ ∞Ψ^μ_env` (**by definition** of `∞Ψ⊥_env`) and `∞Ψ^μ_env ⊆ ∞Ψ^×_env`

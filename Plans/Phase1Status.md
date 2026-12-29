@@ -251,7 +251,8 @@ No IUT-internal claim and no unpublished or flagged debt is a hypothesis of `thm
 following are **not** used, because the constructions that need them are not consumed by the statement:
 `Cor53iv` (IUT I Cor 5.3 (iv) at `V^bad`; false as formalised for the old slot), `TempAutLift`,
 `CuspDivFixed` (possibly false), `KummerGeomV`, `ConstNoDivV`, `TauLift` at `V^bad`, `ThetaYddCompatV`
-(possibly false as formalised), `EtThCor219Cyc`, `EtThProp24V`, `ThetaYCompatV`, `EtThThm16V`,
+(proved, `thetaYddCompatV`), `EtThCor219Cyc`, `EtThProp24V`, `ThetaYCompatV` (proved,
+`thetaYCompatV`), `EtThThm16V`,
 `EtThThm16`, `CuspDecompFix` (false unrestricted),
 `hEvalKummer`, `CmodSemiAbsConj`, `TempToEtInjV`, `AbsTopIIICor110h`, `LatticeUniformization` (WP-ARC,
 Silverman AEC VI Thm 5.1; used only by `lamV_g₂`, `lamV_g₃`, `lamV_equation`, not by the third conjunct
@@ -375,9 +376,9 @@ Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll
 3. `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)`: the κ-coric part of (d) at `V^non`.
 4. For every `v ∈ V^bad` and every proof `hY` of `MonoTheta.ThetaYddCompatV hv`:
    `Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY`, a part of (c) for WP-iii3's `lim_N` theta monoids,
-   with WP-FROB's Frobenius-like row (MR14's theta level units and their Kummer map onto `∞Ψ_env`). **The flagged
-   `ThetaYddCompatV` is an antecedent inside the statement**: if it is false, this conjunct says
-   nothing at `v`.
+   with WP-FROB's Frobenius-like row (MR14's theta level units and their Kummer map onto `∞Ψ_env`). **`ThetaYddCompatV`
+   is an antecedent inside the statement**; it is proved (`MonoTheta.thetaYddCompatV`), so
+   `hY` can be discharged and the conjunct is not vacuous.
 
 **How much this asserts.** Several conjuncts hold by construction or by definition: (i).1; the
 fullness in (i).2, (i).3 and (iii).1; (iii).3's compatibility with the horizontal arrows (by
@@ -408,8 +409,8 @@ Result on `main` at ceebf38 (regenerated after #115, #116, #120, #121, #122; the
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCM`;
   - **an antecedent inside the statement:** `ThetaYddCompatV` in (iii).4, which unfolds to
-    `CoordChange.ThetaYddCompat` (hence that line too). Not assumed; the conjunct is vacuous at `v`
-    if it fails;
+    `CoordChange.ThetaYddCompat` (hence that line too). Proved
+    (`thetaYddCompatV`), not assumed; the conjunct is not vacuous at `v`;
   - **a defining condition of the data:** `IsThetaRootModel`, a field of `InitialThetaData`
     (`Cor312/ThetaData/Basic.lean`; [EtTh] Def 2.5 (i) in the record model, ROADMAP shell #37). It
     is not a hypothesis of `thm311`; it is part of what `D` is;
@@ -653,10 +654,10 @@ No new debt. `Thm311iii` has a fourth conjunct,
 uses `PivCountable D v`, `PivGalSurj D v` (conjuncts of `Phase1StripHyp`) through WP-F2's
 `thetaGeomNontriv`.
 
-- **The flagged hypothesis is inside the statement.** `ThetaYddCompatV hv` (debts.txt line; no published
-  source; expected true; **possibly false as formalised**) is needed for `thetaClassV`, hence for every
-  theta object at `V^bad`. It is not added to `Phase1Hyp` (which contains only published inputs). If it
-  fails at `v`, the conjunct says nothing at `v`.
+- **The compatibility hypothesis is inside the statement.** `ThetaYddCompatV hv` is needed for
+  `thetaClassV`, hence for every theta object at `V^bad`. It is **proved** (`CoordChange.thetaYddCompat_of`,
+  `MonoTheta.thetaYddCompatV`; no longer in scripts/debts.txt), so `hY` can be discharged by
+  `thetaYddCompatV hv` and the conjunct is not vacuous. It is not added to `Phase1Hyp`.
 - **Inputs used:** `R^bad` depends on `D`, `v` only through the inputs of WP-iii3's `infPsiEnv` (the
   Galois presentation of `Π_v`, `Π_Ÿ̲`, `K_v ⊆ Ω`, chosen `N`-th roots, MR14's chosen theta system pulled
   back along `ι`). Nothing depends on a vertex of the lattice or on an `F⊢×μ`-prime-strip.

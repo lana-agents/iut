@@ -40,7 +40,7 @@ WP-iii3's `lim_N` theta monoids (`Kummer/ThetaLink3.lean`) at the level `J = Π_
 
 ## What is constructed, and from which inputs (honesty requirement (1))
 
-All objects are at `v ∈ V^bad` and take the flagged `h : ThetaYddCompatV hv` as an **explicit
+All objects are at `v ∈ V^bad` and take `h : ThetaYddCompatV hv` as an **explicit
 hypothesis** (debts.txt line `ThetaYddCompatV`: no published source, expected true, **possibly
 false as formalised**; `thetaClassV` needs it to exist). Apart from `h` they depend on `D` and `v`
 only through the inputs of WP-iii3's `infPsiEnv` (`Π_v` with its canonical Galois presentation,
@@ -196,7 +196,7 @@ lemma map_kumV_le (h : ThetaYddCompatV hv) : (unitsKv D v).map (kumV hv) ≤ inf
   le_unitsOf_envOf
 
 /-- **The `×μ`-Kummer map `O^×_{K_v} → ∞Ψ^{×μ}_env`** at `v ∈ V^bad` (level `J = Π_v`):
-`a ↦ [kumV a]`. Under the flagged `ThetaYddCompatV hv` (needed for `∞Ψ_env`). Not shown to be
+`a ↦ [kumV a]`. Under the `ThetaYddCompatV hv` (needed for `∞Ψ_env`). Not shown to be
 injective modulo `μ(K_v)` (module docstring). -/
 def kumXmuV (h : ThetaYddCompatV hv) : unitsKv D v →* infPsiXmu hv h :=
   xmuOfHom (kumV hv) (unitsKv D v) (map_kumV_le hv h)
@@ -264,7 +264,7 @@ def Thm311iiicV (h : ThetaYddCompatV hv) : Prop :=
         φ.comp ((xmuProj (infPsiEnv hv h)).comp (torsToUnits (infPsiEnv hv h)))
 
 /-- **`Thm311iiicV`** (IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`, the part that is stated), from
-the flagged `ThetaYddCompatV hv` and the debts `PivCountable D v`, `PivGalSurj D v` (both
+the `ThetaYddCompatV hv` and the debts `PivCountable D v`, `PivGalSurj D v` (both
 conjuncts of `Phase1StripHyp`). Assembled from WP-iii3 (`thm22_ii_V`, `envTrans`), WP-F2
 (`infTheta_notMem_infPsiUnits'`, `infPsiUnits_eq'`) and this file. Not a proof of (iii)(c); see
 `Thm311iiicV`. -/
