@@ -197,7 +197,6 @@ import Iut.EtaleTheta.Env.Inputs
 import Iut.EtaleTheta.Env.Lift
 import Iut.EtaleTheta.Env.LimN
 import Iut.EtaleTheta.Env.LimNKummer
-import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.Model
 import Iut.EtaleTheta.Env.Normalized
 import Iut.EtaleTheta.Env.Padic
@@ -206,6 +205,7 @@ import Iut.EtaleTheta.Env.Prop214
 import Iut.EtaleTheta.Env.Reduction
 import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaAutLiftPull
+import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
