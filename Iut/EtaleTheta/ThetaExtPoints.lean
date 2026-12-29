@@ -4,9 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.EtaleTheta.TateBaseChange
-import Iut.EtaleTheta.ThetaEvalPoints
-import Iut.EtaleTheta.ThetaClassPull
-import Iut.Util.SkipPremiseIndex
 
 /-!
 # Points of MR14's levels over finite extensions of `K` (MR30 WP-PSI5)
@@ -57,6 +54,7 @@ section Residue
 variable {k Ω K' : Type u} [Field k] [Field Ω] [Algebra k Ω] [Field K'] [Algebra k K'] {t : Ω}
   {W : ValuationSubring Ω}
 
+omit [Algebra k K'] in
 /-- If the centre of `W` on `M` is the kernel of `ev : k[M] → K'` (a `k`-algebra map), the
 residue of `b` vanishes iff `ev b = 0`. -/
 theorem residue_eq_zero_iff_ext (hW : IsCentered k t W) (M : IntermediateField (K₀ k t) Ω)
@@ -64,7 +62,6 @@ theorem residue_eq_zero_iff_ext (hW : IsCentered k t W) (M : IntermediateField (
     residue W ⟨toΩ t M b, toΩ_mem hW M b⟩ = 0 ↔ ev b = 0 := by
   rw [residue_eq_zero_iff, ← RingHom.mem_ker, ← hQ, mem_centerIdeal_iff_mem_nonunits,
     mem_maximalIdeal]
-  rfl
 
 /-- If the centre of `W` on `M` is the kernel of `ev` and `ev b` is the image of `c ∈ k`, the
 residue of `b` is the residue of `c`. -/
@@ -75,7 +72,7 @@ theorem residue_toΩ_eq_ext (hW : IsCentered k t W) (M : IntermediateField (K₀
     residue W ⟨toΩ t M b, toΩ_mem hW M b⟩ = residue W ⟨algebraMap k Ω c, hW.1 _⟩ := by
   rw [← sub_eq_zero, ← map_sub]
   have h := (residue_eq_zero_iff_ext hW M ev hQ (b - algebraMap k _ c)).2
-    (by rw [map_sub, hev, hb, sub_self])
+    (by rw [RingHom.map_sub, hev, hb, sub_self])
   convert h using 2
   apply Subtype.ext
   change toΩ t M b - algebraMap k Ω c = toΩ t M (b - algebraMap k _ c)
@@ -120,8 +117,7 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 local notation "Ω" => FFClosure (curveE t.tateCurve)
 local notation "τ" => coordT (xN t.tateCurve)
 
-omit [CompleteSpace K] [IsUltrametricDist K] [CharZero K] [CompleteSpace K']
-  [IsUltrametricDist K'] in
+omit [IsUltrametricDist K] [CompleteSpace K'] [IsUltrametricDist K'] in
 theorem mapRing_algebraMap (c : K) :
     mapRing (K' := K') t (algebraMap K (TateRing t) c) =
       algebraMap K' (TateRing (t.bc K')) (algebraMap K K' c) := by
@@ -129,7 +125,7 @@ theorem mapRing_algebraMap (c : K) :
     RingHom.comp_apply, mapRing, AdjoinRoot.lift_of, RingHom.comp_apply]
   simp
 
-variable [t.tateCurve.IsElliptic] (m : ℕ) [NeZero m] {h12 : (12 : K) ≠ 0} {u' : K'ˣ}
+variable [t.tateCurve.IsElliptic] (m : ℕ) [NeZero m] (h12 : (12 : K) ≠ 0) {u' : K'ˣ}
   (hu' : OffOrbit (t.bc K') u')
   (hψ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hu' (psiN (t.bc K').tateCurve m) ≠ 0)
 
@@ -141,44 +137,44 @@ def evalCoverExt : coverRingN t.tateCurve m →+* K' :=
     (by rw [RingHom.comp_apply, mapRing_psiN]; exact IsUnit.mk0 _ hψ)
 
 theorem evalCoverExt_algebraMap (a : TateRing t) :
-    evalCoverExt m hu' hψ (algebraMap _ _ a) =
+    evalCoverExt m h12 hu' hψ (algebraMap _ _ a) =
       evalTate (t.bc K') (twelve_ne_zero_bc h12) hu' (mapRing t a) :=
   IsLocalization.Away.lift_eq _ _ a
 
 theorem evalCoverExt_algebraMap_K (c : K) :
-    evalCoverExt m hu' hψ (algebraMap K _ c) = algebraMap K K' c := by
+    evalCoverExt m h12 hu' hψ (algebraMap K _ c) = algebraMap K K' c := by
   rw [IsScalarTower.algebraMap_apply K (TateRing t) (coverRingN t.tateCurve m),
     evalCoverExt_algebraMap, mapRing_algebraMap, evalTate_algebraMap]
 
 /-- Evaluation of the coordinate ring of `L_m` at `u'`. -/
 def evalLevelExt : coordRing K τ (mulByNField t.tateCurve m) →+* K' :=
-  (evalCoverExt m hu' hψ).comp (coverEquivCoordRing t.tateCurve m).symm.toRingHom
+  (evalCoverExt m h12 hu' hψ).comp (coverEquivCoordRing t.tateCurve m).symm.toRingHom
 
 theorem evalLevelExt_coverEquiv (b : coverRingN t.tateCurve m) :
-    evalLevelExt m hu' hψ (coverEquivCoordRing t.tateCurve m b) = evalCoverExt m hu' hψ b := by
+    evalLevelExt m h12 hu' hψ (coverEquivCoordRing t.tateCurve m b) = evalCoverExt m h12 hu' hψ b := by
   simp [evalLevelExt]
 
 theorem evalLevelExt_algebraMap (c : K) :
-    evalLevelExt m hu' hψ (algebraMap K _ c) = algebraMap K K' c := by
+    evalLevelExt m h12 hu' hψ (algebraMap K _ c) = algebraMap K K' c := by
   rw [← coverEquivCoordRing_algebraMap, evalLevelExt_coverEquiv, evalCoverExt_algebraMap_K]
 
 /-- `evalLevelExt` as a `K`-algebra map. -/
 def evalLevelExtₐ : coordRing K τ (mulByNField t.tateCurve m) →ₐ[K] K' :=
-  { evalLevelExt m hu' hψ with commutes' := evalLevelExt_algebraMap m hu' hψ }
+  { evalLevelExt m h12 hu' hψ with commutes' := evalLevelExt_algebraMap m h12 hu' hψ }
 
 /-- The kernel of the evaluation at a point over an algebraic extension is maximal. -/
 theorem ker_evalLevelExt_isMaximal [Algebra.IsAlgebraic K K'] :
-    (RingHom.ker (evalLevelExt m hu' hψ)).IsMaximal := by
-  have hF := Subalgebra.isField_of_algebraic (evalLevelExtₐ m hu' hψ).range
-  have e := (evalLevelExtₐ m hu' hψ).quotientKerEquivRange
+    (RingHom.ker (evalLevelExt m h12 hu' hψ)).IsMaximal := by
+  have hF := Subalgebra.isField_of_algebraic (evalLevelExtₐ m h12 hu' hψ).range
+  have e := (evalLevelExtₐ m h12 hu' hψ).quotientKerEquivRange
   exact Ideal.Quotient.maximal_of_isField _ (MulEquiv.isField hF e.toMulEquiv)
 
 /-- **A place of `Ω` over the `K'`-Tate point `u'`**: a valuation subring centred on the
 `τ`-line whose centre on `L_m` is the kernel of the evaluation at `u'`. -/
 theorem exists_place_ext [Algebra.IsAlgebraic K K'] :
     ∃ (W : ValuationSubring Ω) (hW : IsCentered K τ W),
-      centerIdeal hW (mulByNField t.tateCurve m) = RingHom.ker (evalLevelExt m hu' hψ) := by
-  haveI := ker_evalLevelExt_isMaximal m hu' hψ
+      centerIdeal hW (mulByNField t.tateCurve m) = RingHom.ker (evalLevelExt m h12 hu' hψ) := by
+  haveI := ker_evalLevelExt_isMaximal m h12 hu' hψ
   exact exists_isCentered_centerIdeal_eq _ _
 
 variable (K) in
@@ -191,36 +187,43 @@ def FinResidues (A : ValuationSubring Ω) (hk : ∀ c : K, algebraMap K Ω c ∈
   ∃ k₁ : IntermediateField K (ResidueField A), FiniteDimensional K k₁ ∧
     ∀ (x : Ω) (_ : x ∈ M) (hxA : x ∈ A), residue A ⟨x, hxA⟩ ∈ k₁
 
+set_option maxHeartbeats 1000000 in
+set_option synthInstance.maxHeartbeats 400000 in
+-- the quotient of the coordinate ring of `L_m` and its `K`-module structure are slow to find
 /-- **The place over `u'` has a finite residue field on `L_m`** (proved; `K'/K` finite): the
 residues of the coordinate ring are the image of `k[L_m]/ker ev ↪ K'` (finite over `K`) under
 the residue map, and residues of `L_m ∩ A` are quotients of those (`exists_eq_div`). -/
 theorem finResidues_ext [FiniteDimensional K K'] {W : ValuationSubring Ω} (hW : IsCentered K τ W)
-    (hQ : centerIdeal hW (mulByNField t.tateCurve m) = RingHom.ker (evalLevelExt m hu' hψ)) :
+    (hQ : centerIdeal hW (mulByNField t.tateCurve m) = RingHom.ker (evalLevelExt m h12 hu' hψ)) :
     FinResidues K W hW.1 (mulByNField t.tateCurve m) := by
   letI := resAlg W hW.1
-  set M := mulByNField t.tateCurve m
-  set f := evalLevelExtₐ m hu' hψ
+  let M := mulByNField t.tateCurve m
+  let f := evalLevelExtₐ m h12 hu' hψ
   -- the residue map on the coordinate ring, a `K`-algebra map
-  set ρ : coordRing K τ M →ₐ[K] ResidueField W :=
+  let ρ : coordRing K τ M →ₐ[K] ResidueField W :=
     { toRingHom := (residue W).comp (toW hW M)
-      commutes' := fun c => rfl }
+      commutes' := fun c => by
+        change residue W (toW hW M (algebraMap K _ c)) = residue W ⟨algebraMap K Ω c, hW.1 c⟩
+        exact congrArg (residue W) (Subtype.ext (toΩ_algebraMap_k M c)) }
   have hρ : ∀ b ∈ RingHom.ker f, ρ b = 0 := fun b hb => by
     change residue W (toW hW M b) = 0
     rw [residue_eq_zero_iff]
     have : b ∈ centerIdeal hW M := by rw [hQ]; exact hb
     exact this
-  set ψQ := Ideal.Quotient.liftₐ (RingHom.ker f) ρ hρ
+  let ψQ := Ideal.Quotient.liftₐ (RingHom.ker f) ρ hρ
   haveI : FiniteDimensional K (coordRing K τ M ⧸ RingHom.ker f) :=
     Module.Finite.of_injective (Ideal.kerLiftAlg f).toLinearMap (Ideal.kerLiftAlg_injective f)
-  set S : Subalgebra K (ResidueField W) := ψQ.range
+  let S : Subalgebra K (ResidueField W) := ψQ.range
   haveI : FiniteDimensional K S := by
+    have e : Subalgebra.toSubmodule ψQ.range = LinearMap.range ψQ.toLinearMap := by
+      ext; rfl
     change FiniteDimensional K (Subalgebra.toSubmodule ψQ.range)
-    rw [AlgHom.range_toSubmodule]
+    rw [e]
     infer_instance
   have hinv : ∀ x ∈ S, x⁻¹ ∈ S := fun x hx => by
     have hi : IsIntegral K (⟨x, hx⟩ : S) := Algebra.IsIntegral.isIntegral _
-    exact S.inv_mem_of_algebraic (hi.map S.val).isAlgebraic
-  set k₁ := S.toIntermediateField hinv
+    exact S.inv_mem_of_algebraic (x := ⟨x, hx⟩) (hi.map S.val).isAlgebraic
+  let k₁ := S.toIntermediateField hinv
   haveI : FiniteDimensional K k₁ := by
     change FiniteDimensional K S
     infer_instance
@@ -229,8 +232,8 @@ theorem finResidues_ext [FiniteDimensional K K'] {W : ValuationSubring Ω} (hW :
   haveI := isSeparable_of_charZero (t := τ) M
   haveI : Algebra.IsAlgebraic K K' := Algebra.IsAlgebraic.of_finite K K'
   obtain ⟨b, s, hs, rfl⟩ := exists_eq_div (transcendental_tau t.tateCurve) hW M
-    (centerIdeal_ne_bot_ext (transcendental_tau t.tateCurve) hW M (evalLevelExt m hu' hψ)
-      (evalLevelExt_algebraMap m hu' hψ) hQ) hxM hxA
+    (centerIdeal_ne_bot_ext (transcendental_tau t.tateCurve) hW M (evalLevelExt m h12 hu' hψ)
+      (evalLevelExt_algebraMap m h12 hu' hψ) hQ) hxM hxA
   have hs0 : ρ s ≠ 0 := by
     change residue W (toW hW M s) ≠ 0
     rw [Ne, residue_eq_zero_iff]
@@ -253,7 +256,7 @@ theorem finResidues_ext [FiniteDimensional K K'] {W : ValuationSubring Ω} (hW :
   rw [this]
   exact mul_mem (hρS b) (inv_mem (hρS s))
 
-omit [CompleteSpace K'] [IsUltrametricDist K'] in
+omit [CompleteSpace K] [IsUltrametricDist K] [CompleteSpace K'] [IsUltrametricDist K'] in
 /-- **The residue field of a place with finite residues on `M` is algebraic over `K`**
 (proved; `isIntegral_residueField_of_rational` over the finite subfield `k₁`, then
 transitivity). -/
@@ -266,6 +269,15 @@ theorem isIntegral_of_finResidues {A : ValuationSubring Ω} (hk : ∀ c : K, alg
   haveI : Algebra.IsIntegral k₁ (ResidueField A) :=
     isIntegral_residueField_of_rational (E := M) A fun a ha => ⟨⟨_, hres _ a.2 ha⟩, rfl⟩
   exact Algebra.IsIntegral.trans k₁
+
+variable {m h12} in
+/-- **`A` lies over the `K'`-Tate point `u'`** (a definition, a statement): the functions on the
+cover `L_m` are integral at `A`, and such a function vanishes at `A` iff it vanishes at `u'`
+(the centre of `A` on `L_m` is the kernel of the evaluation at `u'`). -/
+def LiesOverExt (A : ValuationSubring Ω) : Prop :=
+  ∃ hmem : ∀ b : coverRingN t.tateCurve m, mulByNEmb t.tateCurve m (algebraMap _ _ b) ∈ A,
+    ∀ b : coverRingN t.tateCurve m,
+      residue A ⟨_, hmem b⟩ = 0 ↔ evalCoverExt m h12 hu' hψ b = 0
 
 end Point
 
