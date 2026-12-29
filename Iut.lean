@@ -293,6 +293,7 @@ import Iut.EtaleTheta.ThetaPullback
 import Iut.EtaleTheta.ThetaQuotIsogeny
 import Iut.EtaleTheta.ThetaQuotient
 import Iut.EtaleTheta.ThetaRigidity
+import Iut.EtaleTheta.ThetaRootTemp
 import Iut.EtaleTheta.ThetaSysUnique
 import Iut.EtaleTheta.ThetaTempered
 import Iut.EtaleTheta.ThetaTemperedClass
@@ -616,6 +617,7 @@ import Iut.Multiradial.MonoTheta.ThetaEvalExt
 import Iut.Multiradial.MonoTheta.ThetaEvalExtV
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
+import Iut.Multiradial.MonoTheta.ThetaRootV
 import Iut.Multiradial.MonoTheta.ThetaYddV
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
