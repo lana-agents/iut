@@ -7,6 +7,7 @@ import Iut.Multiradial.PrimeStrip.BasePoint
 import TemperedFundamentalGroups.Andre.OrbGaloisAut
 import TemperedFundamentalGroups.Andre.OrbGaloisGal
 import TemperedFundamentalGroups.Andre.GaloisClass2
+import TemperedFundamentalGroups.Andre.TateFourGonCover
 import TemperedFundamentalGroups.Andre.TateObject
 import TemperedFundamentalGroups.Tempered.CoverImage
 
@@ -452,6 +453,32 @@ theorem not_galFibreSurj_of_cover
   have hbc : (tempFibre O R A V hV).map (u ≫ b) = (tempFibre O R A V hV).map (w ≫ c) :=
     hrigO G hG _ _ g (by rw [Functor.map_comp_apply, Functor.map_comp_apply, hu, hw, hb, h1])
   exact not_surjective_of_shadow _ w u a e b c hae hbc hinj he' hc' (hs V hV G H hG hH w)
+
+include V hV in
+/-- **`GalFibreSurj` is false given a `4`-gon input** (WP-GFS2): the instance of
+`not_galFibreSurj_of_cover` with the object `Z` of tfg's `FourGon.exists_object`. The inputs are
+the Tate data `T` with `TateLevelGal T` (a hypothesis), and a finite étale domain `R'` over `R`
+carrying `FourGon.Input` (the `4`-gon model of `E_{q²}` over the Tate model of `E_q`, Vélu's
+formulas) with an `R`-involution `σ` swapping `(x₁, y₁) ↔ (x₂, y₂)` such that every geometric
+point of `R'` is `t` or `t ∘ σ`, and `x₁ ≠ x₂` at the base point. -/
+theorem not_galFibreSurj_of_fourGon
+    (hp : ∃ p : ℕ, p.Prime ∧ (p : O) ∈ IsLocalRing.maximalIdeal O) (hR : ringKrullDim R = 1)
+    (T : TateObject.Data O R) (hT : TateLevelGal T)
+    (R' : Type u) [CommRing R'] [Algebra K R'] [Algebra R R'] [IsScalarTower K R R']
+    [Algebra.Etale R R'] [Module.Finite R R'] [IsDomain R'] [Algebra R' Ω]
+    [IsScalarTower K R' Ω] [IsScalarTower R R' Ω]
+    (I : FourGon.Input O R' T) (hinjR : Function.Injective (algebraMap R R'))
+    (σ : R' ≃ₐ[R] R') (hσx₁ : σ I.x₁ = I.x₂) (hσy₁ : σ I.y₁ = I.y₂) (hσx₂ : σ I.x₂ = I.x₁)
+    (hσy₂ : σ I.y₂ = I.y₁) (hσ : ∀ t t' : R' →ₐ[R] Ω, t' = t ∨ t' = t.comp σ.toAlgHom)
+    (hsep : algebraMap R' Ω I.x₁ ≠ algebraMap R' Ω I.x₂) :
+    ¬ GalFibreSurj O R A Ω := by
+  obtain ⟨Z, a, b, z₀, ha, hb, hinj⟩ := FourGon.exists_object (A := A) I V hV (fun τ τ' => by
+    rcases hσ τ τ' with h | h
+    · exact Or.inl h
+    · refine Or.inr ⟨?_, ?_, ?_, ?_⟩ <;> rw [h] <;>
+        simp [hσx₁, hσy₁, hσx₂, hσy₂])
+  exact not_galFibreSurj_of_cover V hV hp hR T hT R' hinjR σ hσ
+    ⟨I.x₁, by rw [hσx₁]; exact hsep.symm⟩ Z a b z₀ ha hb hinj
 
 end Main
 
