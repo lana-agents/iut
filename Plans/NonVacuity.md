@@ -33,9 +33,14 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
 * **No field of `InitialThetaData` is contradictory.** This is proved, not just argued:
   `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`, with only the
   standard three axioms (`propext`, `Classical.choice`, `Quot.sound`).
-* **`Phase1Hyp D` is false for every `D` as formalised, modulo `TateLevelGalV` and `FourGonCoverV`
-  (both expected true, not proved).** Its four conjuncts are unproved inputs (§3), and the
-  `PivGalSurj` clause of `Phase1StripHyp D` is refuted (§3.4, WP-GFS2). Two of them do not mention
+* **Update (WP-GALOI, PR #130): `Phase1Hyp D` is no longer known to be false.** `PivGalSurj` is now
+  stated for tfg's open-immersion class `galOI` (`GalFibreSurjOI`, not proved, no refutation known), and
+  WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). The refutation below
+  applies only to the former form `PivGalSurjO` (`not_pivGalSurjO`); `not_phase1StripHyp` was removed.
+  The rest of this bullet describes the state before WP-GALOI.
+* **(Before WP-GALOI.) `Phase1Hyp D` was false for every `D` as formalised, modulo `TateLevelGalV` and
+  `FourGonCoverV` (both expected true, not proved).** Its four conjuncts are unproved inputs (§3), and the
+  `PivGalSurj` clause of `Phase1StripHyp D` was refuted (§3.4, WP-GFS2). Two of them do not mention
   `D` at all (`hDGC`, `CanLift27ArithNonCM`), and `hEl` mentions only `F_mod` and `F̄`. So
   `thm311` would be non-vacuous iff some `D` satisfies `Phase1StripHyp D` and `hEl`, and the two
   global statements hold. For each conjunct the definitions were traced down to the packages. One
@@ -129,8 +134,9 @@ Built by `AdmissiblePrimeData.localThetaData` (`Iut/Anabelian/Existence.lean:606
 ∧ CanLift27ArithNonCM.{0}` (PR #89).
 
 Verdicts: "likely true" means the definitions were traced and match the published statement. No
-proof of the conjunct and no proof of its negation is known, except for `PivGalSurj` (§3.4), whose
-negation is proved modulo `TateLevelGalV`, `FourGonCoverV`.
+proof of the conjunct and no proof of its negation is known. (Before WP-GALOI, PR #130, the exception
+was `PivGalSurj` (§3.4), whose former `galO` form, now `PivGalSurjO`, is refuted modulo
+`TateLevelGalV`, `FourGonCoverV`.)
 
 ### 3.1 `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (`hEl`): likely true
 
@@ -189,7 +195,13 @@ negation is proved modulo `TateLevelGalV`, `FourGonCoverV`.
   derive `j ∉ excJ`, it is not needed for the `D` of §5 (`j_C₃_notMem_excJ` is proved directly).
   A `Phase1Hyp'` with this conjunct replaced by `D.E.j ∉ excJ` would be strictly weaker.
 
-### 3.4 `Phase1StripHyp D`: false as formalised (modulo `TateLevelGalV`, `FourGonCoverV`)
+### 3.4 `Phase1StripHyp D`: was false as formalised (modulo `TateLevelGalV`, `FourGonCoverV`); repaired by WP-GALOI
+
+**WP-GALOI (PR #130).** `PivGalSurj` is now `GalFibreSurjOI` for tfg's open-immersion class `galOI`
+(`PrimeStrip/GalOI.lean`); WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`,
+`PrimeStrip/GalOICounter.lean`, proved). So `Phase1StripHyp D` is **not known to be false** any more;
+`GalFibreSurjOI` is not proved (expected true, [André] Ch. III). The text below describes the state
+before WP-GALOI (the refuted statement is now `PivGalSurjO`, `not_pivGalSurjO`).
 
 `Phase1StripHyp D` (`Iut/Multiradial/Input.lean:101`) is
 `(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, PivLevelCofinal D v ∧ PivGalSurj D v`.
@@ -246,6 +258,10 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
     So `thm311` is vacuous as currently formalised. This is a defect of the formalised class `galO`,
     not of IUT. Repair: restrict `galO` to open-immersion `j`; this first needs tfg's W10 strengthened
     to output `IsOpenImmersion j₁`. The repair is a prerequisite for any non-vacuity claim.
+    **Done in WP-GALOI (PR #130)** with tfg PR #4 (`galClassOI`, `StrongComponentASOI`): `PivGalSurj` is
+    now `GalFibreSurjOI` (open-immersion class `galOI`), whose truth is open (expected true, not proved);
+    the counterexample `H` is not in `galOI` (`not_galOI_coverTateObj`). The refutation is kept for the
+    former form `PivGalSurjO` (`not_pivGalSurjO`); `not_phase1StripHyp` was removed.
     `PrimeStrip/GalFibreSurjEquiv.lean` proves that
     `GalFibreSurj` is equivalent to lifting of automorphisms, and (given `hctbl`) to transitivity of
     `temperedPi1` on the fibres of all of `galO`.
@@ -270,10 +286,9 @@ modulo `TateLevelGalV`, `FourGonCoverV`, for
 3. `Phase1StripHyp D` for one `D` (e.g. the `D` of §5): `DeltaCharacteristic` (reduced to two
    local class field theory statements), `PivLevelCofinal`, `PivGalSurj` at the places of `V^bad`
    (for the `D` of §5, the places of `F_mod = ℚ` where `E₃` is multiplicative, of residue
-   characteristic `≠ 2, ℓ`). `PivGalSurj` is **false as formalised** (§3.4, WP-GFS2) unless
-   `TateLevelGalV` or `FourGonCoverV` fails. The repair is a prerequisite for any non-vacuity claim: restrict
-   `galO` to open-immersion `j` (this first needs tfg's W10 strengthened to output `IsOpenImmersion j₁`),
-   with its consumers.
+   characteristic `≠ 2, ℓ`). Its former `galO` form (`PivGalSurjO`) is **false as formalised** (§3.4,
+   WP-GFS2) unless `TateLevelGalV` or `FourGonCoverV` fails; WP-GALOI (PR #130) restated `PivGalSurj` for
+   the open-immersion class `galOI` (`GalFibreSurjOI`, open: not proved, not refuted).
 
 Easiest next steps: `PivLevelCofinal` and `PivGalSurj` are statements about one explicit tempered
 `π₁` over a `p`-adic field; `GkHomRankAt` is local class field theory, partly in
@@ -303,11 +318,12 @@ The construction does not give an explicit `ℓ`: the bound `T_K` of `cyclicBoun
 * Done: `Nonempty InitialThetaData.{0}` (`Iut/NonVacuity/ThetaData.lean`; axioms `propext`,
   `Classical.choice`, `Quot.sound`; no new debt, no `debts.txt` line).
 * Done: the audit of every field of `InitialThetaData` (§2) and every conjunct of `Phase1Hyp`
-  (§3). `PivGalSurj` is refuted as formalised, modulo `TateLevelGalV`, `FourGonCoverV` (§3.4),
-  so `Phase1Hyp D` is false for every `D` unless one of those fails. Nothing else was found
-  to be unsatisfiable.
-* Not done: any conjunct of `Phase1Hyp`, and the `galO` repair (§3.4). `thm311` is vacuous as
-  formalised through `Phase1Hyp`, no longer through `InitialThetaData`. The docstrings of `Thm311.lean` and
+  (§3). The former form of `PivGalSurj` (`PivGalSurjO`, class `galO`) is refuted as formalised,
+  modulo `TateLevelGalV`, `FourGonCoverV` (§3.4); the current `PivGalSurj` (class `galOI`, WP-GALOI)
+  is not known to be false. Nothing else was found to be unsatisfiable.
+* Done (WP-GALOI, PR #130): the `galO` repair (§3.4). Not done: any conjunct of `Phase1Hyp`.
+  `thm311` is not known to be vacuous through this route any more (it was, through `PivGalSurjO`, before
+  WP-GALOI). The docstrings of `Thm311.lean` and
   `Plans/Phase1Status.md` (PR #89) still say "the library does not construct any
   `InitialThetaData`". They are not edited here (other packages' files). After both PRs merge,
   they should point to `Iut.NonVacuity.nonempty_initialThetaData`.

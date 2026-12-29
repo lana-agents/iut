@@ -220,7 +220,7 @@ in the library. The bundle itself has the line
 | `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivLevelCofinal, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivLevelCofinal D v`, `v ∈ V^bad` | `PivLevelCofinal cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form` | via `Phase1StripHyp` | none | **no published source in this form**; expected true, not shown false (WP-CTBL, PR #118). `PivCountable` is proved from it (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); countability itself is [SemiAnbd] Def 3.1 (i), Rem 3.1.1, Ex 3.10 |
-| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So `thm311` is vacuous unless an input fails. Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal) |
+| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurjOI for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André Ch. III, connected coverings; [SemiAnbd] §3) | **Since WP-GALOI (PR #130): `GalFibreSurjOI`, for tfg's open-immersion class `galOI`; not proved, no refutation known, expected true; not a verbatim published statement for tfg's category (not compared with André's).** WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). Exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all objects of `galOI`. *History (before WP-GALOI, now the form `PivGalSurjO`, no consumer):* **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So the former `thm311` was vacuous unless an input fails (`not_phase1StripHyp`, removed with that form). Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal), and for `galOI` `galFibreSurjOI_iff_lift`, `galFibreSurjOI_iff_trans` (`PrimeStrip/GalOI.lean`) |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
@@ -724,7 +724,29 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
 - **Not done:** the multiplicative action of `Ψ⊥_LGP`; naturality of `arcElem`; the universal property of
   `ArcPkt` as a tensor product.
 
+## WP-GALOI (PR #130, 2026-12-29): `PivGalSurj` moved to tfg's open-immersion class `galOI`
+
+* **Result.** `PivGalSurj D v` is now `GalFibreSurjOI` at `DGv D v` (`PrimeStrip/GalOI.lean`): surjectivity on
+  fibres of morphisms between objects of tfg's `galOI` (`galClassO` + `IsOpenImmersion Lv₁.j`, tfg PR #4,
+  commit `1f3ea1c`, (gal), (dom), (rig) proved unconditionally). **Not proved; no refutation known.** The
+  WP-GFS2 counterexample object is not in `galOI` (`not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`,
+  proved), so `Phase1StripHyp D` is **no longer known to be false**. The former `galO` form is kept as
+  `PivGalSurjO` (refuted, `not_pivGalSurjO`; no consumer).
+* **`Π_v` unchanged.** tfg's `temperedPi1` is the automorphism group of the fibre functor on all of
+  `TempObj`; it does not depend on the class. Only the named hypothesis changed.
+* **Countability.** `PivCountable` stays with `galO` (tfg's `temperedPi1_hasONSChainO` is stated so); the
+  `galO` and `galOI` forms are equivalent (`hctblOI_iff`, formal). `PivLevelCofinal` now only concerns
+  `galOI` (a weaker debt).
+* **Consumers.** The change of base point is `exists_tempFibre_isoOI`; `tempQuotient_of_ratPoint`,
+  `nonempty_fibreIso_V` use it, so all their consumers run on `galOI` unchanged. `TateLoopV` and
+  `exists_fibreAut_app_eq_V` are stated with `galOI`.
+* **Not done.** A proof of `GalFibreSurjOI` (needs that the objects of `galOI` are connected for the fibre
+  functor, the content of [André] Ch. III for tfg's category).
+
 ## WP-GFS2 (PR #128, 2026-12-29): `PivGalSurj D v` refuted modulo two named inputs
+
+*Superseded in part by WP-GALOI (above): the refuted statement is now `PivGalSurjO`; `not_pivGalSurj` is
+`not_pivGalSurjO`, and `not_phase1StripHyp` was removed with the former form of `Phase1StripHyp`.*
 
 * **Result.** `PivGalSurj D v` (a conjunct of `Phase1StripHyp D`, hence of the hypothesis of `thm311`) is
   **false as formalised** unless one of two named inputs at `X̲_v` fails: `not_pivGalSurj`,
