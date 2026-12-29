@@ -38,13 +38,17 @@ theta class, besides `TempSlimPiX`, `PivCountable` and `PivGalSurj` (`ThetaYddCo
   (`GaloisData.equivPi1Spec`) identifies with `π₁ᵉᵗ(Spec R_{K̄_v})`, `R_{K̄_v}` the coordinate ring
   of `D_{K̄_v}` (a smooth affine curve over `K̄_v`). The former model caveat is not needed any
   more: the statement is proved for the model group `deltaPi (DGXv D v)` itself.
-* `TempDenseV D v` (**published for André's tempered group**): the image of the geometric
+* `TempDenseV D v` (**statement, proved from the named debt `TempEtaleDenseV` + `PivCountable`,
+  `PivGalSurj`**, `tempDenseV_of_tempEtaleDenseV`): the image of the geometric
   tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profinite `Δ_X̲` is dense. Source:
   [SemiAnbd] §6, references/semianbd.txt l.3440–3446: "we shall write `Π_{X_K} = (Π^temp_{X_K})^∧`;
   `Δ_X = (Δ^temp_X)^∧`" (`∧` the profinite completion; tempered group of [André] §4), and the
   image of a group in its profinite completion is dense. **Model caveat** (as for all of tfg's
   `Π_v`, `MonoTheta/GenuineRigidity.lean`): tfg's `temperedPi1` and the map `tempToPi` are not
   checked to be André's group and the completion map; possibly false as formalised.
+  **WP-TDV** (`MonoTheta/TempDenseKer.lean`): proved from the named debt `TempEtaleDenseV` (density
+  of tfg's comparison map `temperedToEtale`; same source and caveat) and `PivCountable`,
+  `PivGalSurj` (`tempDenseV_of_tempEtaleDenseV`).
 * `TempVertexLineV hv` (**no published source; possibly false as formalised**): `CoverVertexLine`
   for `PY = Π^tp_Y̲` (`piYTemp hv`): a compact commutative subgroup `P` of `Δ_X^Θ` inside the
   image of `Δ^tp_X̲` such that the image of `Δ^tp_Y̲ = Δ^tp_X̲ ∩ Ker χ_v` lies in `P · Z(Δ_X^Θ)`.
@@ -94,14 +98,19 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 /-! ### Named statements (see `scripts/debts.txt`) -/
 
 variable (D v) in
-/-- **Named debt `TempDenseV`** (published for André's tempered group: [SemiAnbd] §6,
+/-- **Statement `TempDenseV`** (proved from the named debt `TempEtaleDenseV` + `PivCountable`,
+`PivGalSurj`, `tempDenseV_of_tempEtaleDenseV`; the statement is published for André's tempered
+group: [SemiAnbd] §6,
 references/semianbd.txt l.3440–3446, "`Δ_X = (Δ^temp_X)^∧`", citing [André] §4): the image of
 the geometric tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profinite `Δ_X̲` is dense.
 For tfg's model `temperedPi1`/`tempToPi`, not checked to be André's. Status: expected true
 for tfg's model, not verified; possibly false as formalised. WP-VLINE: it implies, with
 `PivCountable`, `PivGalSurj`, the arithmetic density `PivTempDense` at every base point (WP-PSI4),
 which is therefore no longer a named debt (`pivTempDense_of_tempDenseV`,
-`MonoTheta/TempDenseBasePoint.lean`). -/
+`MonoTheta/TempDenseBasePoint.lean`). **WP-TDV: no longer a named debt itself**: proved from the
+named debt `TempEtaleDenseV` (dense range of tfg's `temperedToEtale` at `Vv D v`; same source,
+model caveat and status) and `PivCountable`, `PivGalSurj` (`tempDenseV_of_tempEtaleDenseV`,
+`MonoTheta/TempDenseKer.lean`); also from `PivTempDense` (`tempDenseV_of_pivTempDense`). -/
 def TempDenseV : Prop :=
   DenseRange (tempToDelta (D₁ := DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
     (Vv_comap D v))
@@ -131,8 +140,9 @@ theorem isClosed_thetaKernel_Xv (hNS : NikolovSegalLCSClosed.{0}) (hC : SmoothCu
 
 /-- **`ThetaCommTempV` from the topological inputs** (proved; a reduction, not a proof of [EtTh]
 Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `SmoothCurvePi1TFG` (published, not
-verbatim; gives `DeltaXFinGenV`, WP-DXF), `TempDenseV` (published for André's tempered group,
-model caveat), `TempVertexLineV` (no published source, possibly false as formalised),
+verbatim; gives `DeltaXFinGenV`, WP-DXF), the statement `TempDenseV` (proved from the named debt
+`TempEtaleDenseV` + `PivCountable`, `PivGalSurj`, `tempDenseV_of_tempEtaleDenseV`),
+`TempVertexLineV` (no published source, possibly false as formalised),
 `PivCountable`, `PivGalSurj` (Phase I debts of `Π_v`). The geometric `δ` of normalised graph
 character `1` is `exists_normChar_geom` (tfg's Theorem B and `hsurj_of_piv`); the rest is
 `coverCommTemp_of_top`. -/
@@ -152,8 +162,9 @@ proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with `thetaCommTem
 Remaining inputs: `ThetaYddCompatV` (proved by `thetaYddCompatV`), `TempSlimPiX` (published),
 `PivCountable`,
 `PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalLCSClosed` (published),
-`SmoothCurvePi1TFG` (published, not verbatim), `TempDenseV` (published for André's group; model
-caveat), `TempVertexLineV` (no published source, possibly false as formalised). -/
+`SmoothCurvePi1TFG` (published, not verbatim), the statement `TempDenseV` (proved from the named
+debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`, `tempDenseV_of_tempEtaleDenseV`),
+`TempVertexLineV` (no published source, possibly false as formalised). -/
 theorem etThCor219Cyc_thetaClassV_of_top {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
