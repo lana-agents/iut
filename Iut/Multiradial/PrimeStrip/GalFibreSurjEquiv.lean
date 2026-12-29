@@ -7,15 +7,18 @@ import Iut.Multiradial.PrimeStrip.BasePoint
 import Iut.Multiradial.PrimeStrip.FibreIso
 
 /-!
-# Equivalent forms of `GalFibreSurj`, and why it is possibly false as formalised (WP-GFS)
+# Equivalent forms of `GalFibreSurj`, and why it is false as formalised (WP-GFS, WP-GFS2)
 
 `GalFibreSurj O R A Ω` (`PrimeStrip/BasePoint.lean`) says: at every base point `V`, every
 morphism `f : G ⟶ H` between objects of tfg's class `galO = galClassO O R A Ω Unit₁` of orbifold
 Galois objects is surjective on the fibres of `tempFibre O R A V hV`. Its instance
 `PivGalSurj D v` (`PrimeStrip/PivBadH3.lean`) is a conjunct of `Phase1StripHyp`.
 
-WP-GFS was asked to prove it. **It was not proved, and it is possibly false as formalised.**
-This file contains what was proved:
+WP-GFS was asked to prove it. **It was not proved.** WP-GFS2 then proved it **false** in the
+presence of a topological double cover (`not_galFibreSurj_of_cover`,
+`PrimeStrip/GalFibreCounter.lean`) and `PivGalSurj D v` false given two named inputs at `X̲_v`
+(`not_pivGalSurj`, `PrimeStrip/PivGalSurjFalse.lean`); see the end of this docstring.
+This file contains what WP-GFS proved:
 
 * `surjective_map_iff_lift` (**formal**, abstract): for a class `𝒢` with (gal) and (rig) and a
   morphism `f : G ⟶ H` between objects of `𝒢` with `Φ G` nonempty, `Φ f` is surjective iff every
@@ -35,7 +38,7 @@ This file contains what was proved:
 So `GalFibreSurj` holds iff every object of `galO` is "connected" in the sense that the tempered
 fundamental group acts transitively on its fibre. None of these results proves `GalFibreSurj`.
 
-## Why `GalFibreSurj` is possibly false as formalised
+## Why `GalFibreSurj` is false as formalised
 
 An object of `galClassO` is (isomorphic to) `OrbGal.obj D hX …`, built from a scheme level
 `Lv₁ = (B, model 𝒯, j : Spec B → 𝒯)`. Among the conditions of `galClassO`, `j` is only required
@@ -68,9 +71,18 @@ Not checked: that `ψ` exists as a morphism of the given projective models; that
 covering of the Zariski-topology special fibre of the `m/2`-gon (`m/2 ≥ 3`) has fibre `ℤ`; and
 that the analogous construction works for the presentation `DGv D v` of `X̲_v` (the instance
 `PivGalSurj D v`; the conditions `hsym`, `hact` then have to be arranged for `A`).
-`GalFibreSurj` and `PivGalSurj` are therefore marked **possibly false as formalised** in
-`scripts/debts.txt`. If `PivGalSurj D v` is false, `Phase1StripHyp D` is false and the Phase I
-theorem is vacuous.
+**WP-GFS2 (formalised, a variant of this sketch).** Instead of `[2]` on the models, the level is
+enlarged: `H` is the orbifold Galois object over the level `(R', 𝒯_T, Spec(R → R') ≫ j_T)`, `R'`
+a topological double cover (the `4`-gon input of tfg's `FourGon`, i.e. the `2`-isogeny
+`E_{q²} → E_q`, `u ↦ u`) and `𝒯_T` the Tate model of the base. `not_galFibreSurj_of_cover`
+(`PrimeStrip/GalFibreCounter.lean`, proved, standard axioms) shows `¬ GalFibreSurj` from the
+hypothesis `TateLevelGal T` (side conditions of `galClassO` for the Tate model: semistable,
+noetherian special fibre of dimension `≤ 1`, `j` dominant; expected true, not proved) and the
+cover data;
+`not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`) instantiate it at
+`DGv D v` with the two named inputs `TateLevelGalV`, `FourGonCoverV` (expected true, not
+proved). So `GalFibreSurj` and `PivGalSurj` are marked **false as formalised (modulo these
+inputs)** in `scripts/debts.txt`, and `Phase1StripHyp D` is false unless an input fails.
 
 A corrected form would restrict `galO` to the objects whose `j` is an open immersion (tfg's (dom)
 construction: `dom_midO` uses the proved `StrongComponentAS` (tfg `SemistableReduction/
@@ -153,7 +165,8 @@ variable (O R A Ω) in
 objects**, at every base point: for every `H ∈ galO` and `y, y' ∈ Φ_V H` some
 `α ∈ temperedPi1 O R A V hV` has `α_H(y) = y'`. Equivalent to `GalFibreSurj O R A Ω` given the
 countability hypothesis at every base point (`galFibreSurj_iff_trans`); like `GalFibreSurj`
-it is **possibly false as formalised** (see the module docstring). -/
+it is **false as formalised** given a topological double cover (see the module docstring and
+`not_galFibreSurj_of_cover`). -/
 def GalFibreTrans : Prop :=
   ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (H : TempObj O R A),
     galO O R A Ω H → ∀ y y' : (tempFibre O R A V hV).obj H,
