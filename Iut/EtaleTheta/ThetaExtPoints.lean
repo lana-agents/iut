@@ -19,8 +19,8 @@ complete; e.g. `K' = K(u, u₀)` with the spectral norm). Everything is **proved
   `Ω = K(E_q)^alg` containing `K` whose centre on the level `L_m` (`mulByNField`) is the kernel of
   this evaluation, so (`residue_eq_zero_iff_ext`) **`A` lies over `u'`**: a function on `L_m`
   vanishes at `A` iff it vanishes at `u'`; its residue field is algebraic over `K`
-  (`isIntegral_ext`), and the residues of the functions on `L_m` lie in a subfield of `κ(A)`
-  finite over `K` (the residue field of the point; `FinResidues`);
+  (`isIntegral_of_finResidues`), and the residues of the functions on `L_m` lie in a subfield of
+  `κ(A)` finite over `K` (the residue field of the point; `FinResidues`);
 * **`thetaSys_evalPlaces`**: for the chosen system, every label `a`, level `j` and every
   `u' ∈ K'^×` with `u'^{2(j+1)} = s^a·i` (`i ∈ K`, `i² = −1`) there is such a place `A` over `u'`,
   base points `V ≤ A` over `O` exist, and at each of them the class `classAt η j n` (`n ∣ 2(j+1)`)

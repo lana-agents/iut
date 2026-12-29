@@ -21,7 +21,7 @@ statements are **proved**; the hypotheses are those of WP-PSI4 (`hiso`, `hd`, `h
 
 * `thetaClassFull_evalPl` (`classOfIotaP_galois` at `A`), `MovedEvalAtPl` (the definition
   `MovedEvalAt` with `φ(V') ≤ A` for a place `A`; `MovedEvalAt … x` is `MovedEvalAtPl … x.A`
-  by definition), `thetaClassPull_moved_evalPl`, `thetaClassPull_movedEvalPl`: the value of
+  by definition), `thetaClassPull_movedEvalPl`: the value of
   the theta class at moved evaluation elements over `A` is `σ(β)/β`, `β^{j+1} = b`;
 * **`thetaClassPull_movedEvalPl_div`**: labels with values `g·b₀` and `b₀` give
   `θ(γ) = σ(β)/β·θ(γ₀)`, `β^{j+1} = g`;

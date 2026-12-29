@@ -17,15 +17,16 @@ elementary (power series with coefficients in `K` map termwise):
   so it commutes with every `tsum`, summable or not);
 * `bc_X`, `bc_Y`, `bc_theta`, `etaleTheta_bc`, `thetaLevel_bc`: the Tate coordinates, `θ`, `Θ̈`
   and MR14's level function `f_N = Θ̈_q/Θ̈_{q^N}^N` commute with `K → K'` at `K`-points;
-* `evalExt`: evaluation of `K[E_q]` at a `K'`-Tate point (`= evalTate` over `K'` after the base
-  change `K[E_q] → K'[E_{q'}]`, `CoordinateRing.map`);
-* **`hasTateValueExt_thetaLevel`**: for MR14's level function `F_N ∈ K(E_q)` (any element with
-  the values `f_N(u^N)` at all `K`-Tate points, as in `exists_levelData`) and every `K'`-Tate point
-  `u'` with `ψ_{2N}(u') ≠ 0`, `F_N` has a representation `n/ψ_{2N}^k` (`n ∈ K[E_q]`) whose value
-  at `u'` is `f_N(u'^N)` computed over `K'`. Proof: `exists_levelData` over `K'` gives
-  `F' = n'/d'` with these values at all `K'`-points; `F_N ⊗ K'` and `F'` agree at the images of
-  the `K`-points, which have infinitely many `X`-coordinates (`infinite_range_X` over `K` and
-  injectivity of `K → K'`), so `n·d' = n'·ψ^k` in `K'[E_{q'}]` (`poly_eq_zero_of_eval_bc`).
+* `mapRing`, `evalTate_mapRing`: the base change `K[E_q] → K'[E_{q'}]` of coordinate rings
+  (`CoordinateRing.map`) commutes with evaluation at `K`-Tate points;
+* **`evalTate_mapRing_thetaLevel`**: for MR14's level function `F_N ∈ K(E_q)` (any element with
+  the values `f_N(u^N)` at all `K`-Tate points, as in `exists_levelData`) written as
+  `F_N · ψ_{2N}^k = a`, the base change of `a = F_N·ψ_{2N}^k` has the value
+  `f_N(u'^N) · ψ_{2N}(u')^k` at every `K'`-Tate point `u'` with `ψ_{2N}(u') ≠ 0`. Proof:
+  `exists_levelData` over `K'` gives `F' = n'/d'` with these values at all `K'`-points;
+  `F_N ⊗ K'` and `F'` agree at the images of the `K`-points, which have infinitely many
+  `X`-coordinates (`infinite_range_X` over `K` and injectivity of `K → K'`), so
+  `n·d' = n'·ψ^k` in `K'[E_{q'}]` (`poly_eq_zero_of_eval_bc`).
 
 This is the analytic input for points of MR14's levels over finite extensions (WP-PSI5).
 -/
