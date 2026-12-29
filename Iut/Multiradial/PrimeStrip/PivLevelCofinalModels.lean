@@ -97,9 +97,10 @@ universe u
 /-! ### Points of finite products of rings -/
 
 /-- **A ring map from a finite product of rings to a domain factors through one projection.** -/
-theorem exists_comp_evalRingHom {S : Type*} [Fintype S] [DecidableEq S] {B : S → Type*}
+theorem exists_comp_evalRingHom {S : Type*} [Finite S] [DecidableEq S] {B : S → Type*}
     [∀ x, CommRing (B x)] {Ω : Type*} [CommRing Ω] [IsDomain Ω] (g : (Π x, B x) →+* Ω) :
     ∃ x, ∃ g₁ : B x →+* Ω, g = g₁.comp (Pi.evalRingHom B x) := by
+  haveI := Fintype.ofFinite S
   have hsum : ∑ x, (Pi.single x 1 : Π x, B x) = 1 := Finset.univ_sum_single 1
   obtain ⟨x, hx⟩ : ∃ x, g (Pi.single x 1) ≠ 0 := by
     by_contra h
