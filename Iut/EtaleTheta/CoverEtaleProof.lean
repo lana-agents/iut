@@ -71,9 +71,11 @@ lemma isIntegral_of_nsmul_eq_zero {m : ℕ} (hm : m ≠ 0) {x y : F}
     (hT : m • (WeierstrassCurve.Affine.Point.some x y h : (E.baseChange F).toAffine.Point) = 0) :
     IsIntegral K x ∧ IsIntegral K y := by
   haveI : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
-  have hψ := (WeierstrassCurve.Affine.nsmul_eq_zero_iff_ψ_evalEval_eq_zero_of_isElliptic two_ne_zero h m).mp hT
+  have hψ := (WeierstrassCurve.Affine.nsmul_eq_zero_iff_ψ_evalEval_eq_zero_of_isElliptic
+    two_ne_zero h m).mp hT
   have hsq := WeierstrassCurve.Affine.ψ_sq_evalEval h.1 (m : ℤ)
-  rw [hψ, zero_pow two_ne_zero, WeierstrassCurve.baseChange, WeierstrassCurve.map_ΨSq, eval_map_algebraMap] at hsq
+  rw [hψ, zero_pow two_ne_zero, WeierstrassCurve.baseChange, WeierstrassCurve.map_ΨSq,
+    eval_map_algebraMap] at hsq
   have hm' : ((m : ℤ) : K) ≠ 0 := by exact_mod_cast hm
   have hne : E.ΨSq (m : ℤ) ≠ 0 := fun h0 => by
     have := E.leadingCoeff_ΨSq hm'
@@ -91,7 +93,8 @@ lemma isIntegral_of_nsmul_eq_zero {m : ℕ} (hm : m ≠ 0) {x y : F}
   have ha₁ : (E.baseChange F).a₁ = algebraMap K F E.a₁ := rfl
   have ha₃ : (E.baseChange F).a₃ = algebraMap K F E.a₃ := rfl
   have e : y = algebraMap K F (1 / 2) *
-      ((2 * y + (E.baseChange F).a₁ * x + (E.baseChange F).a₃) - algebraMap K F E.a₁ * x - algebraMap K F E.a₃) := by
+      ((2 * y + (E.baseChange F).a₁ * x + (E.baseChange F).a₃) - algebraMap K F E.a₁ * x -
+        algebraMap K F E.a₃) := by
     rw [ha₁, ha₃, map_div₀, map_one, map_ofNat]
     field_simp
     ring
@@ -185,7 +188,6 @@ lemma phi1_symm_embE_genY :
     rfl
   rw [h, ← omegaEquiv_yMod (hC1 E), AlgEquiv.symm_apply_apply, yMod_one]
 
-set_option maxHeartbeats 1000000 in
 /-- **The inertia condition for `X̲ → X`**: an element of the inertia group of a valuation
 subring `W ⊆ Ω` centered on the `x`-line (`k ⊆ W`, `x ∈ W`) fixing `L_X = K(E)` fixes `L_X̲`.
 Proof: through `φ = omegaEquiv`, it fixes the source `L_m` of MR14's étale `[m]`
@@ -271,6 +273,29 @@ theorem coverEtale {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point}
   exact ⟨key, module_finite_of_charZero (transcendental_xG E) hLN⟩
 
 end Cover
+
+/-! ### The reduction of `ThetaRootTemp` without `CoverEtale` -/
+
+section Main
+
+open WeierstrassCurve TateCurvesTheta Anabelian Anabelian.Genuine TemperedFundamentalGroups.Kummer
+open Iut.Reconstruction.HemiGenuine
+
+variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
+  {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
+  {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
+  {E : WeierstrassCurve K} [E.IsElliptic]
+  {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point} (hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false)
+  {C : VariableChange K} (hC : C • E = t.tateCurve)
+  {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
+
+/-- **`ThetaRootField hC j ⇒ ThetaRootTemp`**: `thetaRootTemp_of` with its input `CoverEtale`
+discharged by `coverEtale`. -/
+theorem thetaRootTemp_of_field (j : ℕ) (hF : ThetaRootField h2 h12 hs ℓ M hC j) :
+    ThetaRootTemp h12 hs hO hgp hC hV :=
+  thetaRootTemp_of h2 h12 hs hO hgp hC hV (coverEtale E hgp) j hF
+
+end Main
 
 end Iut.EtaleTheta.CoordChange
 

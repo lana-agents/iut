@@ -3,7 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.EtaleTheta.ThetaRootTemp
+import Iut.EtaleTheta.CoverEtaleProof
 import Iut.Multiradial.MonoTheta.ThetaClassV
 
 /-!
@@ -54,9 +54,16 @@ theorem isThetaRootModel_Xv (hv : v ∈ D.VBad) :
 
 variable (D v) in
 /-- **The genuine cover `X̲_v → X_v` is finite étale** on coordinate rings
-(`CoordChange.CoverEtale` at the cover of `v`). Expected true; **not proved**. -/
+(`CoordChange.CoverEtale` at the cover of `v`). Proved: `coverEtaleV`. -/
 def CoverEtaleV : Prop :=
   CoordChange.CoverEtale (Xv D v).E (hgp_Xv_le (D := D) (v := v))
+
+variable (D v) in
+/-- **`CoverEtaleV` holds** (an instance of the generic `CoordChange.coverEtale`, proved from
+pi1's inertia criterion and MR14's étale `[m]`). Holds for every `v`, not only `v ∈ V^bad`, and
+uses about `X̲_v` only the inclusion `hgp_Xv_le` of its Galois data in those of `X_v`. -/
+theorem coverEtaleV : CoverEtaleV D v :=
+  CoordChange.coverEtale (Xv D v).E (hgp_Xv_le (D := D) (v := v))
 
 variable (hv : v ∈ D.VBad)
 
@@ -82,6 +89,13 @@ instance of `CoordChange.thetaRootTemp_of`, from MR14's proved `zM`). -/
 theorem thetaRootTempV_of (hE : CoverEtaleV D v) (hF : ThetaRootFieldV hv) : ThetaRootTempV hv :=
   CoordChange.thetaRootTemp_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) hE _ hF
+
+set_option maxHeartbeats 1000000 in
+-- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
+/-- **Reduction at `v`, without `CoverEtaleV`**: `ThetaRootFieldV ⇒ ThetaRootTempV`
+(`thetaRootTempV_of` with the proved `coverEtaleV`). -/
+theorem thetaRootTempV_of_field (hF : ThetaRootFieldV hv) : ThetaRootTempV hv :=
+  thetaRootTempV_of hv (coverEtaleV D v) hF
 
 end Iut.Multiradial.MonoTheta
 
