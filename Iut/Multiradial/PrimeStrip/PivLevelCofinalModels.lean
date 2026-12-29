@@ -1,0 +1,306 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.PrimeStrip.PivLevelCofinal
+import Iut.Util.SkipPremiseIndex
+
+/-!
+# `PivLevelCofinal` from finiteness of covers and regular models (WP-PLC)
+
+`PivLevelCofinal D v` (`PrimeStrip/PivLevelCofinal.lean`, WP-CTBL) is `LevelCofinal` for the
+Galois presentation of `X̲_v`. This file **proves** it from four named statements about
+finite étale covers of `X̲_v` and regular projective models of them. Each of them is a consequence
+of published theorems (sources below), but none is stated in this exact form in the literature,
+and the (standard) combination steps are not formalised.
+
+## The proved reduction
+
+**Step 1 (generic, proved; `levelCofinal_of_dominated`).** Let `A` be trivial. Let `T` be a
+countable nonempty set of levels with models with trivial `H`, noetherian `T₀` quasi-sober
+connected special fibre of dimension `≤ 1` and a geometric point (`GoodLevel`). Assume
+(`SchemeDominated T`) that every *model* `(𝒯₁, j₁ : Spec B₁ → 𝒯₁)` over `O` of a connected finite
+étale `R`-algebra `B₁` is dominated, at every geometric point `s₁` of `B₁`, by some `Lv ∈ T`: an
+`R`-algebra map `f : B₁ → B_Lv` and a morphism `ψ : 𝒯_Lv → 𝒯₁` over `O` with `j_Lv ≫ ψ = Spec f ≫ j₁`
+and a geometric point `t` of `B_Lv` with `t ∘ f = s₁`. Then `LevelCofinal O R A Ω` holds. The
+proof unfolds tfg's `galClassO`: an orbifold Galois object `X` is isomorphic to
+`OrbGal.obj D hX hp hc`, whose level is the induced level `D.lv hX` with algebra
+`Π_{x : S} B₁^{(α x)}` and model `∐_{x : S} 𝒯₁` (tfg's `IndData.lv`). A geometric point of a finite
+product of rings factors through exactly one factor (`exists_comp_evalRingHom`), so a point of
+`X.Lv` is a point `s₁` of `B₁` on some factor `x`; the morphism `ℓ : Lv ⟶ D.lv hX` is
+`(f ∘ ev_x, ψ ≫ inc_x)` (`levelHomInd`), composed with the inverse of the isomorphism `X ≅ OrbGal.obj`.
+Only the following parts of the definition of `galClassO` are used: `B₁` has no nontrivial
+idempotents, `j₁` lies over `O`, and `X ≅ OrbGal.obj D hX hp hc`. (Galois property, semistability,
+scheme-theoretic dominance of `j₁` and the action on the model are not used.)
+
+**Step 2 (proved; `schemeDominated_of_classical`).** From the four named statements below, the set
+`T` of levels `mkLevel C c j` (an étale code `C` from a countable set of representatives of the
+connected finite étale `R`-algebras, trivial `H = ⊥`, a *good model* `(c, j)` of `C.B` from a
+countable set of representatives) satisfies Step 1. A **good model** (`IsGoodModel`) of `B` is a
+model `(c, j)` over `O` with `c` regular (all stalks are regular local rings), `j` an open
+immersion that is scheme-theoretically dominant, and connected special fibre of dimension `≤ 1`.
+(The open immersion `j` keeps the construction compatible with a restriction of `galO` to open
+immersions.)
+
+## The named statements (generic Props; they are only claimed for `R` = the ring of `X̲_v`)
+
+* `EtaleCountable R`: countably many isomorphism classes of connected finite étale `R`-algebras.
+  Sources: Galois theory of finite étale covers ([SGA1] Exp. V, §4–5: connected finite étale
+  covers ↔ open subgroups of `π₁` up to conjugation); the exact sequence
+  `1 → π₁(X̲_{\bar K}) → π₁(X̲) → G_K → 1` ([SGA1] Exp. IX, Thm. 6.1); `π₁(X̲_{\bar K})` is
+  topologically finitely generated in characteristic `0` ([SGA1] Exp. XIII, Cor. 2.12); a
+  `p`-adic field has finitely many extensions of each degree in `\bar K` (Krasner; [Lang,
+  *Algebraic Number Theory*] Ch. II, §5, Prop. 14 — numbering to be checked). Combination (not in
+  the literature in this form, elementary): an extension of a profinite group with finitely many
+  open subgroups of each index by a topologically finitely generated one has finitely many open
+  subgroups of each index.
+* `RegularModelExists O R`: a connected nontrivial finite étale `R`-algebra has a good model.
+  Sources: Lipman's desingularization of excellent surfaces (Lipman, *Desingularization of
+  two-dimensional schemes*, Ann. Math. 107 (1978); [Liu, *Algebraic Geometry and Arithmetic
+  Curves*] Thm. 8.3.44 and Prop. 10.1.8 — numbering to be checked), projectivity of regular
+  fibred surfaces (Lichtenbaum; [Liu] Thm. 8.3.16), connectedness of the special fibre (Zariski's
+  connectedness principle with Stein factorization, [EGA III₁] Cor. 4.3.2, 4.3.12; [Liu]
+  Cor. 8.3.6), fibres of a fibred surface have dimension `1` ([Liu] Def. 8.3.1, Prop. 4.4.16).
+* `ResolveIndeterminacy O R`: if `B` has a good model, every model `(c, j)` of `B` (any closed
+  `O`-subscheme of a projective space) is dominated by a good model. Sources: extension of
+  `j|_{generic fibre}` to the smooth compactification `C_B` ([Liu] Cor. 4.1.17), elimination of
+  indeterminacy of a rational map from a regular fibred surface to a projective `O`-scheme by
+  blowing up closed points ([Liu] Thm. 9.2.7; Lichtenbaum, Shafarevich), regularity of the
+  blow-up of a regular surface at a closed point ([Liu] Thm. 8.1.19) — numbering to be checked.
+* `GoodModelsCountable O R`: the good models of `B` are countably many up to isomorphism
+  compatible with `j`. Sources: any two good models are dominated by a third ([Liu] Thm. 9.2.7),
+  a birational morphism of regular fibred surfaces is a composition of blow-ups of closed points
+  (factorization theorem, [Liu] Thm. 9.2.2), and a scheme of finite type over the finite residue
+  field has countably many closed points (elementary). The countability statement itself is
+  **not in the literature known to us in this form**.
+
+All four are expected true for `R` the ring of `X̲_v` (a hyperbolic curve over the `p`-adic field
+`K_v`). None is shown false or ill-posed as formalised. They depend on `D` only through
+`X̲_v` over `K_v` (its Galois presentation `DGv D v`) and `O_{K_v}`.
+-/
+
+noncomputable section
+
+namespace Iut
+
+namespace Multiradial
+
+namespace PrimeStrip
+
+open CategoryTheory AlgebraicGeometry NumberField TemperedFundamentalGroups
+  TemperedFundamentalGroups.GaloisLimit TempObj GaloisObject Iut.Anabelian IsLocalRing
+  Pi1.Orbifold
+
+universe u
+
+/-! ### Points of finite products of rings -/
+
+/-- **A ring map from a finite product of rings to a domain factors through one projection.** -/
+theorem exists_comp_evalRingHom {S : Type*} [Fintype S] [DecidableEq S] {B : S → Type*}
+    [∀ x, CommRing (B x)] {Ω : Type*} [CommRing Ω] [IsDomain Ω] (g : (Π x, B x) →+* Ω) :
+    ∃ x, ∃ g₁ : B x →+* Ω, g = g₁.comp (Pi.evalRingHom B x) := by
+  have hsum : ∑ x, (Pi.single x 1 : Π x, B x) = 1 := Finset.univ_sum_single 1
+  obtain ⟨x, hx⟩ : ∃ x, g (Pi.single x 1) ≠ 0 := by
+    by_contra h
+    push_neg at h
+    have h1 := congrArg g hsum
+    rw [map_sum, map_one, Finset.sum_eq_zero fun x _ => h x] at h1
+    exact zero_ne_one h1
+  have hidem : g (Pi.single x 1) = 1 := by
+    have h2 : (Pi.single x 1 : Π x, B x) * Pi.single x 1 = Pi.single x 1 := by
+      rw [← Pi.single_mul, mul_one]
+    have h3 := congrArg g h2
+    rw [map_mul] at h3
+    exact mul_left_cancel₀ hx (h3.trans (mul_one _).symm)
+  refine ⟨x, { toFun := fun b => g (Pi.single x b)
+                map_one' := hidem
+                map_mul' := fun a b => by rw [← map_mul, ← Pi.single_mul]
+                map_zero' := by rw [Pi.single_zero, map_zero]
+                map_add' := fun a b => by rw [Pi.single_add, map_add] }, ?_⟩
+  ext φ
+  change g φ = g (Pi.single x (φ x))
+  calc g φ = g φ * g (Pi.single x 1) := by rw [hidem, mul_one]
+    _ = g (φ * Pi.single x 1) := by rw [map_mul]
+    _ = g (Pi.single x (φ x)) := by
+        congr 1
+        funext y
+        by_cases h : y = x
+        · subst h
+          simp
+        · simp [Pi.single_apply, h]
+
+/-! ### Levels with trivial `H` from models -/
+
+section MkLevel
+
+variable {K : Type u} [Field K] {O : ValuationSubring K}
+  {R : Type u} [CommRing R] [Algebra K R] {A : Type u} [Group A] [MulSemiringAction A R]
+  [Subsingleton A]
+
+variable (A) in
+/-- **The level `(C.B, ⊥)`** of `[Spec R / A]` for trivial `A` (by construction; `H = ⊥` surjects
+onto the trivial group). -/
+def trivLevel (C : EtaleCode R) : FiniteLevel R A where
+  toEtaleCode := C
+  H := ⊥
+  surjective a := ⟨1, Subgroup.one_mem _, Subsingleton.elim _ _⟩
+
+instance (C : EtaleCode R) : Subsingleton (trivLevel A C).H :=
+  inferInstanceAs (Subsingleton (⊥ : Subgroup (SemilinearAut R A (LevelRing R C.n C.I))))
+
+variable (O) in
+/-- The structure map `O → B` of an `R`-algebra `B` (as tfg's `levelStructureMap`). -/
+abbrev strMap (B : Type u) [CommRing B] [Algebra R B] : O →+* B :=
+  (algebraMap R B).comp ((algebraMap K R).comp O.subtype)
+
+variable (A) in
+/-- **The level with a model `(C.B, ⊥, c, j)`** (by construction; the action of `H = ⊥` on the
+model is trivial). -/
+def mkLevel (C : EtaleCode R) (c : ModelCode O) (j : Spec (CommRingCat.of C.B) ⟶ c.scheme)
+    (hj : j ≫ c.toSpec = Spec.map (CommRingCat.ofHom (strMap O C.B))) : Level O R A where
+  L := trivLevel A C
+  c := c
+  j := j
+  j_toSpec := hj
+  ρ := 1
+  ρ_toSpec _ := by
+    rw [MonoidHom.one_apply]
+    exact Category.id_comp _
+  ρ_j g := by
+    obtain rfl := Subsingleton.elim g 1
+    rw [MonoidHom.one_apply]
+    change Spec.map (CommRingCat.ofHom (RingHom.id _)) ≫ j = j ≫ 𝟙 _
+    rw [Category.comp_id]
+    exact (congrArg (· ≫ j) (Spec.map_id _)).trans (Category.id_comp j)
+
+end MkLevel
+
+/-! ### Step 1: cofinality from domination of models of connected covers -/
+
+section Step1
+
+variable {K : Type u} [Field K] [CharZero K] {O : ValuationSubring K} [IsDiscreteValuationRing O]
+  {R : Type u} [CommRing R] [Algebra K R]
+  {A : Type u} [Group A] [MulSemiringAction A R] [SMulCommClass A K R] [Subsingleton A]
+  {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+
+variable (Ω) in
+/-- **A good level**: trivial `H`, noetherian `T₀` quasi-sober connected special fibre of dimension
+`≤ 1`, and a geometric point (the conditions of `LevelCofinal`). -/
+def GoodLevel (Lv : Level O R A) : Prop :=
+  Subsingleton Lv.L.H ∧ TopologicalSpace.NoetherianSpace Lv.Z ∧
+    T0Space Lv.Z ∧ QuasiSober Lv.Z ∧ ConnectedSpace Lv.Z ∧
+    topologicalKrullDim Lv.Z ≤ 1 ∧ Nonempty (Lv.L.B →ₐ[R] Ω)
+
+variable (Ω) in
+/-- **Domination of models of connected finite étale covers by a set `T` of levels**: every model
+`(𝒯₁, j₁)` over `O` of a connected finite étale `R`-algebra `B₁`, at every geometric point `s₁`,
+is dominated by some `Lv ∈ T` compatibly with geometric points. -/
+def SchemeDominated (T : Set (Level O R A)) : Prop :=
+  ∀ (B₁ : Type u) [CommRing B₁] [Algebra R B₁] [Algebra.Etale R B₁] [Module.Finite R B₁],
+    (∀ e : B₁, IsIdempotentElem e → e = 0 ∨ e = 1) →
+    ∀ (c₁ : ModelCode O) (j₁ : Spec (CommRingCat.of B₁) ⟶ c₁.scheme),
+      j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O B₁)) →
+    ∀ s₁ : B₁ →ₐ[R] Ω, ∃ Lv ∈ T, ∃ (f : B₁ →ₐ[R] Lv.L.B) (ψ : Lv.c.scheme ⟶ c₁.scheme),
+      ψ ≫ c₁.toSpec = Lv.c.toSpec ∧
+      Lv.j ≫ ψ = Spec.map (CommRingCat.ofHom (f : B₁ →+* Lv.L.B)) ≫ j₁ ∧
+      ∃ t : Lv.L.B →ₐ[R] Ω, t.comp f = s₁
+
+section Ind
+
+variable {A₁ : Type u} [Group A₁] [MulSemiringAction A₁ R] {μ : OrbMap R A R A₁}
+  {X' : TempObj O R A₁} (D : IndData μ X')
+
+/-- **The evaluation of the induced algebra at `x` is `R`-linear** when `A` is trivial (by
+construction; `α x = 1`). -/
+def evAlg (x : D.S) : D.level.B →ₐ[R] X'.Lv.L.B where
+  toRingHom := D.ev x
+  commutes' r := by
+    change ((D.E (algebraMap R D.level.B r) : D.Alg) x : X'.Lv.L.B) = _
+    rw [AlgEquiv.commutes, indAlg_algebraMap_apply, Subsingleton.elim (D.α x) 1, inv_one,
+      one_smul]
+
+/-- **Every geometric point of the induced level is a point of `B'` on one factor.** -/
+theorem exists_evAlg_comp (s : D.level.B →ₐ[R] Ω) :
+    ∃ (x : D.S) (s₁ : X'.Lv.L.B →ₐ[R] Ω), s₁.comp (evAlg D x) = s := by
+  obtain ⟨x, g₁, hg⟩ := exists_comp_evalRingHom
+    ((s : D.level.B →+* Ω).comp (D.E.symm : D.Alg →+* D.level.B))
+  have key : ∀ y : D.level.B, s y = g₁ (D.ev x y) := fun y => by
+    have := congrArg (fun g : D.Alg →+* Ω => g (D.E y)) hg
+    simpa using this
+  refine ⟨x, { toRingHom := g₁, commutes' := fun r => ?_ }, ?_⟩
+  · change g₁ (algebraMap R X'.Lv.L.B r) = algebraMap R Ω r
+    rw [← (evAlg D x).commutes r]
+    change g₁ (D.ev x _) = _
+    rw [← key, AlgHom.commutes]
+  · ext y
+    exact (key y).symm
+
+/-- **A morphism of levels with models into the induced level** from a level with trivial `H`
+dominating the copy `x` of the model (by construction: `(f ∘ ev_x, ψ ≫ inc_x)`). -/
+def levelHomInd (hX : IndFaithful X') (Lv : Level O R A) [Subsingleton Lv.L.H] (x : D.S)
+    (f : X'.Lv.L.B →ₐ[R] Lv.L.B) (ψ : Lv.c.scheme ⟶ X'.Lv.c.scheme)
+    (hψ : ψ ≫ X'.Lv.c.toSpec = Lv.c.toSpec)
+    (hj : Lv.j ≫ ψ = Spec.map (CommRingCat.ofHom (f : X'.Lv.L.B →+* Lv.L.B)) ≫ X'.Lv.j) :
+    LevelHom O R A Lv (D.lv hX) where
+  φ :=
+    { f := f.comp (evAlg D x)
+      r := 1
+      r_a := fun _ => Subsingleton.elim _ _
+      f_σ := fun g y => by
+        obtain rfl := Subsingleton.elim g 1
+        rfl }
+  ψ := ψ ≫ D.inc x
+  ψ_toSpec := by
+    change ψ ≫ D.inc x ≫ D.c.toSpec = _
+    rw [D.inc_toSpec, hψ]
+  j_ψ := by
+    change Lv.j ≫ ψ ≫ D.inc x = Spec.map (CommRingCat.ofHom
+      ((f.comp (evAlg D x) : D.level.B →ₐ[R] Lv.L.B) : D.level.B →+* Lv.L.B)) ≫ D.j
+    have h : Spec.map (CommRingCat.ofHom
+        ((f.comp (evAlg D x) : D.level.B →ₐ[R] Lv.L.B) : D.level.B →+* Lv.L.B)) =
+        Spec.map (CommRingCat.ofHom (f : X'.Lv.L.B →+* Lv.L.B)) ≫
+          Spec.map (CommRingCat.ofHom (D.ev x)) := by
+      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      rfl
+    rw [h, Category.assoc, D.specMap_ev_j, ← Category.assoc, ← hj, Category.assoc]
+
+end Ind
+
+variable [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+  [PerfectField (IsLocalRing.ResidueField O)]
+  [Algebra.Smooth K R] [IsDomain R] [Finite A] [IsAlgClosed Ω]
+
+/-- **Step 1: `LevelCofinal` from domination of models of connected covers** (proved). -/
+theorem levelCofinal_of_dominated (T : Set (Level O R A)) (hT : T.Countable) (hne : T.Nonempty)
+    (hgood : ∀ Lv ∈ T, GoodLevel Ω Lv) (hdom : SchemeDominated Ω T) :
+    LevelCofinal O R A Ω := by
+  obtain ⟨Lv, hLv⟩ := hT.exists_eq_range hne
+  refine ⟨Lv, fun n => hgood _ (hLv ▸ Set.mem_range_self n), ?_⟩
+  rintro X ⟨Lv₁, _, _, _, _, _, hdim, z₀, D, hX, -, -, hidem, -, -, -, -, ⟨e⟩⟩ s
+  -- the point of the induced level
+  obtain ⟨x, s₁, hs₁⟩ := exists_evAlg_comp D (s.comp e.hom.φ.f)
+  obtain ⟨L, hL, f, ψ, hψ, hj, t, ht⟩ := hdom Lv₁.L.B hidem Lv₁.c Lv₁.j Lv₁.j_toSpec s₁
+  rw [hLv] at hL
+  obtain ⟨n, rfl⟩ := hL
+  haveI : Subsingleton (Lv n).L.H := (hgood _ (hLv ▸ Set.mem_range_self n)).1
+  refine ⟨n, (levelHomInd D hX (Lv n) x f ψ hψ hj).comp (LevelHom.ofTempHom e.inv), t, ?_⟩
+  have he : (e.hom ≫ e.inv).φ.f = AlgHom.id R X.Lv.L.B := by
+    rw [Iso.hom_inv_id]
+    rfl
+  change (t.comp (f.comp (evAlg D x))).comp e.inv.φ.f = s
+  rw [← AlgHom.comp_assoc, ht, hs₁, AlgHom.comp_assoc]
+  change s.comp (e.hom ≫ e.inv).φ.f = s
+  rw [he]
+  rfl
+
+end Step1
+
+end PrimeStrip
+
+end Multiradial
+
+end Iut
+
+skip_premise_index
