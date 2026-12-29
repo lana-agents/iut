@@ -82,7 +82,7 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   checked). None of these facts is formalised.
 
 * **`etThCor219Cyc_thetaClassV_of`**: `EtThCor219Cyc hv N (thetaClassV hv N h)` from
-  `ThetaYddCompatV hv` (flagged, no published source), `TempSlimPiX` (published), `PivCountable`,
+  `ThetaYddCompatV hv` (proved by `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable`,
   `PivGalSurj` (the change of base point of `Π_v`; Phase I debts, see `scripts/debts.txt`),
   `ThetaCommTempV` (adapted from [EtTh] Prop. 2.12(i), possibly false as
   formalised). This is a
@@ -429,7 +429,8 @@ theorem etThCor219Cyc_of_debts {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
 
 /-- **`EtThCor219Cyc` at the theta class, from the named statements** (a reduction, not a proof
 of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV` with `hG` proved, `hsurj` and `hLgen` reduced.
-Remaining inputs: `ThetaYddCompatV hv` (flagged; needed for the class to exist), `TempSlimPiX`
+Remaining inputs: `ThetaYddCompatV hv` (proved by `thetaYddCompatV`; needed for the class),
+`TempSlimPiX`
 ([SemiAnbd] Ex. 3.10, published), `PivCountable`, `PivGalSurj` (the change of base point of
 `Π_v`, used for `hsurj`; already Phase I debts of `Π_v`), `ThetaCommTempV` (adapted from [EtTh]
 Prop. 2.12(i), possibly false as formalised), used with `PivCountable`, `PivGalSurj` for `hLgen`

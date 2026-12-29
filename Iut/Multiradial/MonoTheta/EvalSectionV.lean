@@ -22,7 +22,7 @@ Cor. 2.5 (ii)).
   `V'` of `Ω_v` over `O_v`, on `ι⁻¹(Π^tp_Ÿ) ⊆ Π^tp_{X̲_v}` (`CoordChange.thetaClassFull` at the data
   of `D`). Hypothesis-free (no `ThetaYddCompatV`). A construction; no property is asserted by it.
 * **`thetaClassV_eq_res`**: `thetaClassV hv N h` is the restriction of `thetaClassAtV hv (Vv D v)`
-  to `Π^tp_Ÿ̲ = piYddTemp hv ⊆ ι⁻¹(Π^tp_Ÿ)`. It takes the flagged `ThetaYddCompatV hv` as an
+  to `Π^tp_Ÿ̲ = piYddTemp hv ⊆ ι⁻¹(Π^tp_Ÿ)`. It takes the `ThetaYddCompatV hv` as an
   **explicit hypothesis** (it is needed for `thetaClassV` to exist, and it is exactly the inclusion,
   `thetaYddCompatV_iff_le`, by definition).
 * **`thetaClassAtV_evalPoint`** (proved; no flagged hypothesis): for every label `a`, level
@@ -112,7 +112,7 @@ lemma thetaYddCompatV_iff_le :
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **`thetaClassV` is the restriction of `thetaClassAtV` at `Vv`** to `Π^tp_Ÿ̲ = piYddTemp hv`
-(`CoordChange.thetaClassPull_eq_res` at the data of `D`). Takes the flagged `ThetaYddCompatV hv`
+(`CoordChange.thetaClassPull_eq_res` at the data of `D`). Takes the `ThetaYddCompatV hv`
 as an explicit hypothesis (it is needed for `thetaClassV` to exist). -/
 theorem thetaClassV_eq_res (h : ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
     thetaClassV hv N h =
@@ -188,8 +188,9 @@ set_option maxHeartbeats 2000000 in
 -- as for `CoordChange.thetaClassPull_evalPoint`
 include hi in
 /-- **`thetaClassV` at the evaluation points, at the fixed base point `Vv`**
-(`CoordChange.thetaClassPull_evalPoint` at `V = Vv D v`, `P = piYddTemp hv`). Takes the flagged
-`ThetaYddCompatV hv` as an explicit hypothesis (needed for `thetaClassV` to exist). The form is
+(`CoordChange.thetaClassPull_evalPoint` at `V = Vv D v`, `P = piYddTemp hv`). Takes
+`ThetaYddCompatV hv` (proved, WP-YDD) as an explicit hypothesis (needed for `thetaClassV` to
+exist). The form is
 `∃ x, LiesOverEval … hu x ∧ (φ(Vv D v) ≤ x.A → …)`: `x` is a rational point of the level `L j`
 over `u` (hence over the evaluation point labelled `a`), and the value is computed only **if** the
 fixed base point `Vv D v` of `Π_v` lies over `x`. This is **not** proved for any such `x`

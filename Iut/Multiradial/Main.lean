@@ -54,7 +54,7 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
     are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
-    merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
+    merged) gives `thetaClassV` only under the hypothesis `ThetaYddCompatV`, unused here;
     since WP-RAW3 also (b') `Raw.splitPosF` (`Multiradial/RawSplit.lean`): the positions in the
     packets `I^ℚ(P_j)_p` (summand `w`, every label `t`, tensored with `1`'s; IUT III,
     Prop. 3.1 (ii)) of the splitting monoids at the bad places `w` (IUT III, Prop. 3.5 (ii)(c)),

@@ -37,7 +37,7 @@ i.e. that `natEnv` is induced by the identity of `Π_v`. This file proves it.
   `piData_fst_of_bad`).
 * **`galK_augV`** (**proved**): `galK (X̲_v) p_v ∘ augV hv = piToG D v` on `Π_v`.
 
-No hypothesis is used (in particular not WP-B0c's flagged compatibility `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ`).
+No hypothesis is used (in particular not WP-B0c's compatibility `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ`).
 
 **Lean note.** Proving these by `rw`/`exact` directly at the concrete `Π_v` (letting Lean
 reduce the `Sigma` projections of the presentation, or find `piToG D v g` by `rw`, which

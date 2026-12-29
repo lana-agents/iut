@@ -17,8 +17,8 @@ of `exists_thetaSys`) of `E_{q_v} ∖ {O}`, pulled back along `ι`.
 * **`exists_eq_thetaClassV_of_explicit`**: for every theta system `(L, η)` of `E_{q_v} ∖ {O}`
   satisfying `ThetaSysExplicit` (levels and units given by elements of `K_v(E_q)` with prescribed
   values at Tate points, `EtaleTheta/ThetaLevelTranslation.lean`), with C1 at the base point
-  (`SysC1`) and `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` for **its** `Π^tp_Ÿ` (`SysCompat`), the flagged
-  compatibility `ThetaYddCompatV hv` holds and the pulled-back class of that system
+  (`SysC1`) and `ι(Π^tp_Ÿ̲) ⊆ Π^tp_Ÿ` for **its** `Π^tp_Ÿ` (`SysCompat`), the
+  compatibility `ThetaYddCompatV hv` (proved, WP-YDD) holds and the pulled-back class of that system
   (`classOfSys`) is `thetaClassV hv N h`. It is the instance at `v` of
   `CoordChange.exists_classOfSys_eq_thetaClassPull` (`EtaleTheta/ThetaSysUnique.lean`), so it
   holds by substitution from `eq_thetaSys_of_explicit` (the system is unique, proved from values

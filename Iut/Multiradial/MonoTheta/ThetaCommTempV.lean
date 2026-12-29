@@ -14,8 +14,8 @@ import Iut.Util.SkipPremiseIndex
 `ThetaCommTempV D v` (`MonoTheta/GenuineCyc.lean`) is `CoverCommTemp` for the cover
 `X̲_v → X_v` at `v ∈ V^bad`, i.e. `l·Δ_Θ = [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ [(Δ^tp_X̲)^Θ, (Δ^tp_X̲)^Θ]` in
 `Δ_X^Θ = Δ_X/[[Δ_X, Δ_X], Δ_X]`. Since WP-CYC3 it is the only input of `EtThCor219Cyc` at the
-theta class, besides `ThetaYddCompatV`, `TempSlimPiX`, `PivCountable` and `PivGalSurj`, that is
-not proved.
+theta class, besides `TempSlimPiX`, `PivCountable` and `PivGalSurj` (`ThetaYddCompatV` is proved,
+`thetaYddCompatV`), that is not proved.
 
 **`thetaCommTempV_of_top`** (proved) derives it from:
 
@@ -156,7 +156,8 @@ theorem thetaCommTempV_of_top (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFin
 
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` reduced** (a reduction, not a
 proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with `thetaCommTempV_of_top`.
-Remaining inputs: `ThetaYddCompatV` (flagged), `TempSlimPiX` (published), `PivCountable`,
+Remaining inputs: `ThetaYddCompatV` (proved by `thetaYddCompatV`), `TempSlimPiX` (published),
+`PivCountable`,
 `PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalLCSClosed` (published), `DeltaXFinGenV`,
 `TempDenseV` (published for the étale / André's groups; model caveats), `TempVertexLineV` (no
 published source, possibly false as formalised). -/

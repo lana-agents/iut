@@ -51,7 +51,7 @@ rational-point part of gap (3), see "What remains"):
   `Π_v`** (`θ = thetaClassV hv (m+1) h`) at elements of `Π_v`. Hypotheses: the named debts
   `PivCountable`, `PivGalSurj` (the change of base point `nonempty_fibreIso_V`, as in WP-F2), the
   statement `PivTempDense` (since WP-VLINE not a named debt: `pivTempDense_of_tempDenseV`), and
-  the flagged compatibility `h` (only because `thetaClassV`
+  the compatibility `h` (proved, `thetaYddCompatV`; only because `thetaClassV`
   needs it).
 
 ## The statement `PivTempDense` (named debt of WP-PSI4; since WP-VLINE proved from `TempDenseV`)
@@ -98,7 +98,8 @@ its Tate structure, `s_v`, `O_v`, `Vv D v`, `gammaV hv`), as in WP-PSI3.
   writes out (6), not this rational-point part of (3). The rest of (3), and (4), (5), (7), are
   unchanged: only an open subgroup `Fix(T)` and level `m`,
   only the `l`-th power `(q_v^{(j+1)²})^ℓ` (`X̲_v`, not `X̿_v`), the sign `svSign` is
-  undetermined, and the flagged compatibility of `thetaClassV`. `T` is not explicit (it comes
+  undetermined, and the compatibility hypothesis of `thetaClassV` (proved). `T` is not explicit
+  (it comes
   from a basis of the residues of a finite extension).
 * Gap (6) (`Gal(k̄/K_v)` against `Gal(\bar{ℚ}_p/K_v)`, the group of `gaussEt`) is written out by
   **`gaussKummer_eval`** (proved; generic `psi_evalTriv_kummer`, `psi_evalTriv_h1Proj`): for
@@ -654,7 +655,7 @@ include hi in
 class of `Π_v` on an open subgroup of `G_{K_v}`** (proved from the named debts `PivCountable`,
 `PivGalSurj` (the change of base point `nonempty_fibreIso_V`), `PivTempDense` (density; since
 WP-VLINE proved from `TempDenseV`, see `thetaGaussRecovered_holds_of_tempDenseV`), and the
-flagged `ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
+`ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
 holds. `thetaGaussRecoveredG_holds` with `T_E = {√(x − e)}` (`moved_mem_piYddTemp`: moved Galois
 elements fixing it lie in `Π^tp_Ÿ̲`) and `PsiLGPTheta.sv_zpow_neg_sq`. This makes WP-PSI3's
 `thetaGaussRatio_holds` effective on `Fix(T)` (where the inputs exist).

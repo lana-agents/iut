@@ -30,7 +30,7 @@ with `C • E = E'`.
   statement about the constructed `ι` and `P` (not an assumption on the class).
 
 Everything is generic and proved. At the genuine `Π_v` (`MonoTheta/ThetaClassV.lean`), `h1` for
-`P = Π^tp_Ÿ̲` is the flagged hypothesis `ThetaYddCompat`.
+`P = Π^tp_Ÿ̲` is the hypothesis `ThetaYddCompat`.
 -/
 
 universe u

@@ -38,8 +38,8 @@ All objects are at `v ∈ V^bad`. The Frobenius-like ones depend on `D` and `v` 
 the Tate parameter `q_v` with `s_v = q_v^{1/2}` (`tateS hv`, `sv_sq`), and **MR14's theta system for
 `E_{q_v} ∖ {O}` chosen by `Classical.choose`** (`thetaSysL`, `thetaSysEta`; the same choice as for
 `thetaClassV`). The Kummer map additionally uses everything `thetaClassV` uses (`X̲_v`, the Tate
-variable change, `omegaEquiv`, the base point `Vv` of `Π_v`) and the flagged
-`h : ThetaYddCompatV hv` (no published source, **possibly false as formalised**).
+variable change, `omegaEquiv`, the base point `Vv` of `Π_v`) and
+`h : ThetaYddCompatV hv` (proved by `thetaYddCompatV`).
 
 * **`FrobContV hv`** (the Frobenius-like container): `∏_{N ≥ 1}` of the units of the coordinate
   ring of the level `Ÿ'_{2N}` (`L (N-1)`) of the chosen system; families of actual functions.
@@ -233,7 +233,7 @@ def psiFrobV : Submonoid (FrobContV hv) :=
 /-! ### The Kummer map -/
 
 /-- **The Kummer map of the Frobenius-like container** at `v`: `kumFrob` at every level (tempered
-Kummer classes pulled back along `ι`), followed by `clsV`. Under the flagged
+Kummer classes pulled back along `ι`), followed by `clsV`. Under
 `ThetaYddCompatV hv`. -/
 abbrev kumFrobV (h : ThetaYddCompatV hv) : FrobContV hv →* ∀ N : ℕ+, ClsV hv N :=
   CoordChange.kumFrobComp (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
@@ -409,7 +409,7 @@ theorem kumFrobV_mem_tors (h : ThetaYddCompatV hv) {c : FrobContV hv}
 /-- **The Frobenius-like row of IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`** (IUT III, Prop. 2.1
 (ii), (iii); IUT II, Prop. 3.3 (i), 3.4 (i)), for `Ψ_F = O^×_{K_v} · Θ_F^ℕ` (MR14's level units, not
 the Hodge theater's tempered Frobenioid; module docstring) and WP-iii3's `∞Ψ_env`, under the
-flagged `h : ThetaYddCompatV hv`. Conjuncts, and how each holds:
+`h : ThetaYddCompatV hv`. Conjuncts, and how each holds:
 
 1. `κ(Θ_F) = ∞θ_env` — **by definition**;
 2. `κ(a) = kumV a` for `a ∈ K_v^×` (Kummer classes of constants through the augmentation) —
@@ -430,7 +430,7 @@ def FrobRowV (h : ThetaYddCompatV hv) : Prop :=
       (∀ c ∈ torsionOf (psiFrobV hv), kumFrobV hv h c ∈ infPsiTors hv h)) ∧
     (Function.Injective (kumV hv) ∧ Function.Injective (kumPsiV hv h))
 
-/-- **`FrobRowV`** from the flagged `ThetaYddCompatV hv` and the debts `PivCountable D v`,
+/-- **`FrobRowV`** from the `ThetaYddCompatV hv` and the debts `PivCountable D v`,
 `PivGalSurj D v` (conjuncts of `Phase1StripHyp`). Not a proof of IUT II, Prop. 3.3 (see
 `FrobRowV`). -/
 theorem frobRowV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v) :
