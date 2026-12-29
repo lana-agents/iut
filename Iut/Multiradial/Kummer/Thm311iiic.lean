@@ -67,8 +67,8 @@ back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lat
   `×μ`-Kummer map is surjective. `kumXmuV_eq_one_of_isOfFinOrder` (**proved**): it kills the
   roots of unity of `K_v`. The inputs for the kernel are now available
   (`Kummer.kumV_injective`, WP-KUMINJ: injectivity of `H¹(G_{K_v}, μ_N) → H¹(Π_Ÿ̲, μ_N)` from
-  `Π_Ÿ̲ ↠ G_{K_v}`, and `⋂_N (K_v^×)^N = 1`), but "kernel of `kumXmuV` = `μ(K_v)`" is **not
-  formalised**.
+  `aug(Π_Ÿ̲)` of finite index (≤ 2) in `G_{K_v}`, and `⋂_N (L^×)^N = 1` for finite `L/ℚ_p`),
+  but "kernel of `kumXmuV` = `μ(K_v)`" is **not formalised**.
   So `kumXmuV` is **not** shown to be an isomorphism, and the Kummer poly-isomorphism
   `∞Ψ^{×μ}_env ⥲ Ψ^ss_cns(†F⊢_△)^{×μ}_v` (IUT II, Cor. 4.6 (ii)) is not constructed.
 * **`Thm311iiicV`** / **`thm311iiicV`**: the statement assembled for `Thm311iii` (see its
