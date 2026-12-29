@@ -25,7 +25,8 @@ So `ThetaYddCompatV` is a **theorem**; it is not a published statement and neede
 identification of two constructions of the same subgroup, proved from tfg's base change, MR14's
 `(Z_0)` and an explicit computation on the Tate curve; see `ThetaYddChi.lean`,
 `ThetaYddLevel.lean`, `TateTwoTorsSqrt.lean`). The hypothesis `h : ThetaYddCompatV hv` of the
-downstream results can be discharged by `thetaYddCompatV hv`.
+downstream results can be discharged by `thetaYddCompatV hv`; `thetaClassVU`, `envDThetaU` are the
+theta class and the mono-theta environment at this proof (by definition).
 
 **`thetaYCompatV`**: WP-B0d's flagged `ThetaYCompatV hv` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
 `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`, `MonoTheta/ThetaClassVAutLift.lean`) holds as well, from the generic
@@ -164,6 +165,18 @@ theorem thetaYCompatV : ThetaYCompatV hv :=
   CoordChange.thetaYCompat_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYTemp hv) (piYddTemp hv) (piYTemp_iff hv)
     (gammaV_sq' hv) (piYddTemp_iff hv)
+
+variable (N : ℕ) [NeZero N]
+
+/-- **The theta class mod `N` of the genuine `Π_v`, unconditionally**: `thetaClassV` at the proof
+`thetaYddCompatV hv` (by definition; MR14's class of the chosen system pulled back along `ι`). -/
+def thetaClassVU : ContH1 (piYddTemp hv) (Mu N (OmV D v)) :=
+  thetaClassV hv N (thetaYddCompatV hv)
+
+/-- **The mono-theta environment of the genuine `Π_v` at the theta class, unconditionally** (by
+definition: `envDTheta` at `thetaYddCompatV hv`). -/
+def envDThetaU : MonoThetaEnv.{0} :=
+  envDTheta hv N (thetaYddCompatV hv)
 
 end Iut.Multiradial.MonoTheta
 
