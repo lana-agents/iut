@@ -310,9 +310,8 @@ WP-TCT (`MonoTheta/ThetaCommTempV.lean`, `thetaCommTempV_of_top`): **reduced, no
 topological argument that needs neither (a) nor a separate (c): from the published
 `NikolovSegalLCSClosed` (the lower central series of a finitely generated profinite group is
 closed, so `Δ_X^Θ` is Hausdorff), `DeltaXFinGenV`, the statement `TempDenseV` (proved from the named
-debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`, `tempDenseV_of_tempEtaleDenseV`), `PivCountable`,
-`PivGalSurj`, and the unpublished,
-possibly false as
+debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`, `tempDenseV_of_tempEtaleDenseV`),
+`PivCountable`, `PivGalSurj`, and the unpublished, possibly false as
 formalised `TempVertexLineV` (what remains of (b): a compact commutative subgroup of the image of
 `Δ^tp_X̲` containing the image of `Δ^tp_Y̲` modulo the centre). -/
 def ThetaCommTempV : Prop :=
