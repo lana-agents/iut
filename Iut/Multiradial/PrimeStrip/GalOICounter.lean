@@ -60,8 +60,8 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
   {A₁ : Type u} [Group A₁] [Subsingleton A₁] [MulSemiringAction A₁ R]
   {Ω : Type u} [Field Ω] [Algebra R Ω]
 
-/-- The evaluation `ev x : B → B'` of an induced level at a coset is surjective (the constant
-family is a preimage). -/
+/-- The evaluation `ev x : B → B'` of an induced level at a coset is surjective (the family
+`indConst b` with all entries `b` is a preimage of `b`). -/
 lemma ev_surjective_ind {X' : TempObj O R A₁} (D : IndData (μ₁ A A₁) X') (x : D.S) :
     Function.Surjective (D.ev x) := fun b =>
   ⟨D.E.symm (indConst b), by rw [IndData.ev_apply, AlgEquiv.apply_symm_apply]; rfl⟩
