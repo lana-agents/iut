@@ -304,7 +304,15 @@ image of `Δ^tp_X̲`), while `L` is an index-`ℓ` lattice; then `ω(L, L) = ℓ
 direct computation in coordinates; (c) `ω` evaluated on `Ẑ`-multiples, i.e. continuity of
 `x ↦ ⁅g, x⁆` on the abstract quotient `Q`, which needs `[[Δ_X, Δ_X], Δ_X]` closed (true for
 topologically finitely generated profinite groups by Nikolov–Segal, Ann. of Math. 165 (2007); not
-in references/, not checked). (a) is the main obstacle. -/
+in references/, not checked). (a) is the main obstacle.
+
+WP-TCT (`MonoTheta/ThetaCommTempV.lean`, `thetaCommTempV_of_top`): **reduced, not proved**, by a
+topological argument that needs neither (a) nor a separate (c): from the published
+`NikolovSegalLCSClosed` (the lower central series of a finitely generated profinite group is
+closed, so `Δ_X^Θ` is Hausdorff), `DeltaXFinGenV`, `TempDenseV` (published for the étale / André's
+groups; model caveats), `PivCountable`, `PivGalSurj`, and the unpublished, possibly false as
+formalised `TempVertexLineV` (what remains of (b): a compact commutative subgroup of the image of
+`Δ^tp_X̲` containing the image of `Δ^tp_Y̲` modulo the centre). -/
 def ThetaCommTempV : Prop :=
   CoverCommTemp (DGv_H_le (D := D) (v := v)) DGv_HL_le (canonicalValuationSubring (Kv D v))
     (Vv D v) (Vv_comap D v)

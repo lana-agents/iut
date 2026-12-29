@@ -205,6 +205,7 @@ import Iut.EtaleTheta.Env.Prop214
 import Iut.EtaleTheta.Env.Reduction
 import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaAutLiftPull
+import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
@@ -595,6 +596,7 @@ import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaClassVUnique
+import Iut.Multiradial.MonoTheta.ThetaCommTempV
 import Iut.Multiradial.MonoTheta.ThetaEvalAdapted
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
