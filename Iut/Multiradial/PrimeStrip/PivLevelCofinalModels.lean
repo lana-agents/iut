@@ -10,74 +10,85 @@ import Iut.Util.SkipPremiseIndex
 # `PivLevelCofinal` from finiteness of covers and regular models (WP-PLC)
 
 `PivLevelCofinal D v` (`PrimeStrip/PivLevelCofinal.lean`, WP-CTBL) is `LevelCofinal` for the
-Galois presentation of `X̲_v`. This file **proves** it from four named statements about
-finite étale covers of `X̲_v` and regular projective models of them. Each of them is a consequence
-of published theorems (sources below), but none is stated in this exact form in the literature,
-and the (standard) combination steps are not formalised.
+Galois presentation of `X̲_v`. This file **proves** it from four named statements about connected
+finite étale covers of `X̲_v` and their regular projective models (`pivLevelCofinal_of_classical`).
+Two of them (`PivEtaleCountable`, `PivModelsCountable`) are **not published in this form**; all
+four are consequences of published theorems (sources below), but each assembles several of them,
+and none of these combination steps is formalised. `Phase1StripHyp` (`Input.lean`) now contains
+the four statements instead of `PivLevelCofinal`.
 
 ## The proved reduction
 
 **Step 1 (generic, proved; `levelCofinal_of_dominated`).** Let `A` be trivial. Let `T` be a
 countable nonempty set of levels with models with trivial `H`, noetherian `T₀` quasi-sober
 connected special fibre of dimension `≤ 1` and a geometric point (`GoodLevel`). Assume
-(`SchemeDominated T`) that every *model* `(𝒯₁, j₁ : Spec B₁ → 𝒯₁)` over `O` of a connected finite
-étale `R`-algebra `B₁` is dominated, at every geometric point `s₁` of `B₁`, by some `Lv ∈ T`: an
-`R`-algebra map `f : B₁ → B_Lv` and a morphism `ψ : 𝒯_Lv → 𝒯₁` over `O` with `j_Lv ≫ ψ = Spec f ≫ j₁`
-and a geometric point `t` of `B_Lv` with `t ∘ f = s₁`. Then `LevelCofinal O R A Ω` holds. The
-proof unfolds tfg's `galClassO`: an orbifold Galois object `X` is isomorphic to
-`OrbGal.obj D hX hp hc`, whose level is the induced level `D.lv hX` with algebra
-`Π_{x : S} B₁^{(α x)}` and model `∐_{x : S} 𝒯₁` (tfg's `IndData.lv`). A geometric point of a finite
-product of rings factors through exactly one factor (`exists_comp_evalRingHom`), so a point of
-`X.Lv` is a point `s₁` of `B₁` on some factor `x`; the morphism `ℓ : Lv ⟶ D.lv hX` is
-`(f ∘ ev_x, ψ ≫ inc_x)` (`levelHomInd`), composed with the inverse of the isomorphism `X ≅ OrbGal.obj`.
-Only the following parts of the definition of `galClassO` are used: `B₁` has no nontrivial
-idempotents, `j₁` lies over `O`, and `X ≅ OrbGal.obj D hX hp hc`. (Galois property, semistability,
-scheme-theoretic dominance of `j₁` and the action on the model are not used.)
+(`SchemeDominated T`) that for every *model* `(𝒯₁, j₁ : Spec B₁ → 𝒯₁)` over `O` of a connected
+finite étale `R`-algebra `B₁` and every geometric point `s₁` of `B₁` there are `Lv ∈ T`, an
+`R`-algebra map `f : B₁ → B_Lv`, a morphism `ψ : 𝒯_Lv → 𝒯₁` over `O` with
+`j_Lv ≫ ψ = Spec f ≫ j₁` and a geometric point `t` of `B_Lv` with `t ∘ f = s₁`. Then
+`LevelCofinal O R A Ω` holds. The proof unfolds tfg's `galClassO`: an orbifold Galois object `X`
+is isomorphic to `OrbGal.obj D hX hp hc`, whose level is the induced level `D.lv hX` with algebra
+`Π_{x : S} B₁^{(α x)}` and model `∐_{x : S} 𝒯₁` (tfg's `IndData.lv`). A ring map from a finite
+product of rings to a field factors through one factor (`exists_comp_evalRingHom`), so a geometric
+point of `X.Lv` is a point `s₁` of `B₁` on some factor `x`; the morphism `Lv ⟶ D.lv hX` is
+`(f ∘ ev_x, ψ ≫ inc_x)` (`levelHomInd`), composed with the inverse of `X ≅ OrbGal.obj ..`.
+Of the conditions in `galClassO` only these are used: `B₁` has no nontrivial idempotents, `j₁`
+lies over `O` (a field of the level), and `X ≅ OrbGal.obj D hX hp hc`. The Galois conditions,
+semistability, scheme-theoretic dominance of `j₁` and the extension of automorphisms to the model
+are not used.
 
-**Step 2 (proved; `schemeDominated_of_classical`).** From the four named statements below, the set
-`T` of levels `mkLevel C c j` (an étale code `C` from a countable set of representatives of the
-connected finite étale `R`-algebras, trivial `H = ⊥`, a *good model* `(c, j)` of `C.B` from a
-countable set of representatives) satisfies Step 1. A **good model** (`IsGoodModel`) of `B` is a
-model `(c, j)` over `O` with `c` regular (all stalks are regular local rings), `j` an open
-immersion that is scheme-theoretically dominant, and connected special fibre of dimension `≤ 1`.
-(The open immersion `j` keeps the construction compatible with a restriction of `galO` to open
-immersions.)
+**Step 2 (proved; `exists_dominated_of_classical`).** The set `T = classicalLevels` consists of
+the levels `mkLevel C c j`: an étale code `C` from the countable set of `EtaleCountable`, the
+trivial group `H = ⊥`, and a *good model* `(c, j)` of `C.B` from the countable set of
+`GoodModelsCountable`, such that `C.B` has a geometric point. A **good model** (`IsGoodModel`) of
+`B` is a model `(c, j)` over `O` with `c` regular (every stalk is a regular local ring in Mathlib's
+sense), `j` an open immersion that is scheme-theoretically dominant, and connected special fibre of
+dimension `≤ 1`. Given `(𝒯₁, j₁)` and `s₁`, choose `C` with `σ : B₁ ≃ C.B`, a good model of
+`C.B` (`RegularModelExists`), a good model dominating `(𝒯₁, Spec σ ≫ j₁)` (`ResolveIndeterminacy`)
+and its representative in the countable set (`GoodModelsCountable`). Nonemptiness uses `B₁ = R`
+with the trivial model `Spec O`. The maps `j` of the levels built here are open immersions, so the
+construction stays compatible with a restriction of `galO` to open-immersion models.
 
-## The named statements (generic Props; they are only claimed for `R` = the ring of `X̲_v`)
+## The named statements (generic Props; only claimed for `R` = the ring of `X̲_v`)
 
-* `EtaleCountable R`: countably many isomorphism classes of connected finite étale `R`-algebras.
-  Sources: Galois theory of finite étale covers ([SGA1] Exp. V, §4–5: connected finite étale
-  covers ↔ open subgroups of `π₁` up to conjugation); the exact sequence
-  `1 → π₁(X̲_{\bar K}) → π₁(X̲) → G_K → 1` ([SGA1] Exp. IX, Thm. 6.1); `π₁(X̲_{\bar K})` is
-  topologically finitely generated in characteristic `0` ([SGA1] Exp. XIII, Cor. 2.12); a
-  `p`-adic field has finitely many extensions of each degree in `\bar K` (Krasner; [Lang,
-  *Algebraic Number Theory*] Ch. II, §5, Prop. 14 — numbering to be checked). Combination (not in
-  the literature in this form, elementary): an extension of a profinite group with finitely many
-  open subgroups of each index by a topologically finitely generated one has finitely many open
-  subgroups of each index.
-* `RegularModelExists O R`: a connected nontrivial finite étale `R`-algebra has a good model.
-  Sources: Lipman's desingularization of excellent surfaces (Lipman, *Desingularization of
-  two-dimensional schemes*, Ann. Math. 107 (1978); [Liu, *Algebraic Geometry and Arithmetic
-  Curves*] Thm. 8.3.44 and Prop. 10.1.8 — numbering to be checked), projectivity of regular
-  fibred surfaces (Lichtenbaum; [Liu] Thm. 8.3.16), connectedness of the special fibre (Zariski's
-  connectedness principle with Stein factorization, [EGA III₁] Cor. 4.3.2, 4.3.12; [Liu]
-  Cor. 8.3.6), fibres of a fibred surface have dimension `1` ([Liu] Def. 8.3.1, Prop. 4.4.16).
-* `ResolveIndeterminacy O R`: if `B` has a good model, every model `(c, j)` of `B` (any closed
-  `O`-subscheme of a projective space) is dominated by a good model. Sources: extension of
-  `j|_{generic fibre}` to the smooth compactification `C_B` ([Liu] Cor. 4.1.17), elimination of
-  indeterminacy of a rational map from a regular fibred surface to a projective `O`-scheme by
-  blowing up closed points ([Liu] Thm. 9.2.7; Lichtenbaum, Shafarevich), regularity of the
-  blow-up of a regular surface at a closed point ([Liu] Thm. 8.1.19) — numbering to be checked.
-* `GoodModelsCountable O R`: the good models of `B` are countably many up to isomorphism
-  compatible with `j`. Sources: any two good models are dominated by a third ([Liu] Thm. 9.2.7),
-  a birational morphism of regular fibred surfaces is a composition of blow-ups of closed points
-  (factorization theorem, [Liu] Thm. 9.2.2), and a scheme of finite type over the finite residue
-  field has countably many closed points (elementary). The countability statement itself is
-  **not in the literature known to us in this form**.
+Numbering of [Liu] (*Algebraic Geometry and Arithmetic Curves*, OUP 2002) and [Lang]
+(*Algebraic Number Theory*) is quoted from memory and **to be checked**; neither book is in
+`references/`.
 
-All four are expected true for `R` the ring of `X̲_v` (a hyperbolic curve over the `p`-adic field
-`K_v`). None is shown false or ill-posed as formalised. They depend on `D` only through
-`X̲_v` over `K_v` (its Galois presentation `DGv D v`) and `O_{K_v}`.
+* `EtaleCountable R` (**not published in this form**): a countable set of étale codes represents
+  every connected finite étale `R`-algebra up to `R`-isomorphism. Sources: Galois theory of finite
+  étale covers ([SGA1] Exp. V, §4–5: connected covers ↔ open subgroups of `π₁` up to
+  conjugation), the exact sequence `1 → π₁(X̲_{\bar K}) → π₁(X̲) → G_K → 1` ([SGA1] Exp. IX,
+  Thm. 6.1), topological finite generation of `π₁(X̲_{\bar K})` in characteristic `0` ([SGA1]
+  Exp. XIII, Cor. 2.12), finitely many extensions of a `p`-adic field of each degree (Krasner;
+  [Lang] Ch. II, §5, Prop. 14). Elementary combination, not formalised: then `π₁(X̲)` has only
+  finitely many open subgroups of each index.
+* `RegularModelExists O R`: a nontrivial connected finite étale `R`-algebra `B` has a good model.
+  Sources: Lipman's desingularization of excellent two-dimensional schemes (J. Lipman,
+  *Desingularization of two-dimensional schemes*, Ann. Math. 107 (1978); [Liu] Thm. 8.3.44,
+  Prop. 10.1.8) applied to a projective model of the smooth compactification `C_B` of `Spec B`;
+  projectivity of regular fibred surfaces (Lichtenbaum; [Liu] Thm. 8.3.16); connectedness of the
+  special fibre (Zariski's connectedness theorem with Stein factorization, [EGA III₁] Cor. 4.3.2,
+  4.3.12); the special fibre of a fibred surface has dimension `1`.
+* `ResolveIndeterminacy O R`: if `B` has a good model, every model `(c₁, j₁)` of `B` over `O`
+  (`c₁` any closed subscheme of a `ℙ^m_O`) is dominated by a good model `(c, j)`
+  (`ψ : c → c₁` over `O`, `j ≫ ψ = j₁`). Sources: extension of `j₁` on the generic fibre to `C_B`
+  ([Liu] Cor. 4.1.17), elimination of indeterminacy of a rational map from a regular fibred
+  surface to a projective `O`-scheme by blowing up closed points ([Liu] Thm. 9.2.7), regularity
+  of such blow-ups ([Liu] Thm. 8.1.19).
+* `GoodModelsCountable O R` (**not published in this form**): the good models of `B` are
+  countably many up to isomorphism over `O` compatible with `j`. Sources: two good models are
+  dominated by an iterated blow-up of the first at closed points ([Liu] Thm. 9.2.7); a birational
+  morphism of regular fibred surfaces is a composition of blow-ups of closed points ([Liu]
+  Thm. 9.2.2), so a good model is obtained from such an iterated blow-up by contracting
+  exceptional curves (finitely many choices; Castelnuovo, [Liu] Thm. 9.3.8); the special fibres
+  are of finite type over the finite residue field, hence have countably many closed points.
+
+All four are expected true for `R` the ring of `X̲_v`, a hyperbolic curve over the `p`-adic field
+`K_v` (for the countability statements the finiteness of the residue field and of the extensions
+of `K_v` of each degree are essential). None is shown false or ill-posed as formalised.
+`PivEtaleCountable D v` etc. depend on `D` only through the ring `(DGv D v).R` of the Galois
+presentation of `X̲_v = (E_v, ℓ, M, false)` over `K_v` and the valuation ring `O_{K_v}`.
 -/
 
 noncomputable section
@@ -97,9 +108,10 @@ universe u
 /-! ### Points of finite products of rings -/
 
 /-- **A ring map from a finite product of rings to a domain factors through one projection.** -/
-theorem exists_comp_evalRingHom {S : Type*} [Finite S] [DecidableEq S] {B : S → Type*}
+theorem exists_comp_evalRingHom {S : Type*} [Finite S] {B : S → Type*}
     [∀ x, CommRing (B x)] {Ω : Type*} [CommRing Ω] [IsDomain Ω] (g : (Π x, B x) →+* Ω) :
     ∃ x, ∃ g₁ : B x →+* Ω, g = g₁.comp (Pi.evalRingHom B x) := by
+  classical
   haveI := Fintype.ofFinite S
   have hsum : ∑ x, (Pi.single x 1 : Π x, B x) = 1 := Finset.univ_sum_single 1
   obtain ⟨x, hx⟩ : ∃ x, g (Pi.single x 1) ≠ 0 := by
