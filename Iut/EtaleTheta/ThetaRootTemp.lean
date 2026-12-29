@@ -43,7 +43,9 @@ reduces it to MR14's proved domination `zM` and two Galois-theoretic statements:
   `σ(Q_{2N}) − Q_{2N} ∈ {ζ s^a}` (the kernel of `u ↦ u^{2N}`, `E_q → E_{q^N}`); multiplying by
   `2N/ℓ` gives `σ(Q_ℓ) − Q_ℓ ∈ μ_ℓ` for the division point `Q_ℓ = (2N/ℓ)·Q_{2N}`, and another
   choice of `Q_ℓ` changes it by a rational `ℓ`-torsion point. False for other `M` (for example
-  a line `M ≠ μ_ℓ`), so it is a condition on `M`, as the record-model condition is.
+  a line `M ≠ μ_ℓ`), so it is a condition on `M`, as the record-model condition is. This
+  argument is on paper only (it has to match `Genuine.divSys` with the embeddings `chainEmb` of
+  MR14's levels), so the statement is **possibly false as formalised**.
 
 **Proved (`thetaRootTemp_of`)**: `CoverEtale ∧ ThetaRootField hC j ⇒ ThetaRootTemp` for every
 `j`, from MR14's **proved** `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, TFGD run 8), the tempered
@@ -144,7 +146,8 @@ variable (ℓ M) in
 /-- **The field-theoretic input**: every `σ ∈ H_L` of `X` (fixing the generic point) whose
 transport `φσφ⁻¹` fixes MR14's level `K(E_{q^{N_j}}) = levelQN j` fixes `L_X̲`. A statement about
 function fields; **no published source in this form, not proved**; expected true only when `M` is
-the graph line `μ_ℓ` in the coordinates of `C`, `ℓ ∣ N_j` and `E[ℓ] ⊆ E(K)` (module docstring). -/
+the graph line `μ_ℓ` in the coordinates of `C`, `ℓ ∣ N_j` and `E[ℓ] ⊆ E(K)` (module docstring);
+possibly false as formalised. -/
 def ThetaRootField (j : ℕ) : Prop :=
   ∀ σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E, σ ∈ (dataXG E).HL →
     galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ ∈ (levelQN h2 h12 hs j).fixingSubgroup →

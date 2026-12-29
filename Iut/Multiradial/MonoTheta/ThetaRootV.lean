@@ -26,7 +26,7 @@ This file states the first clause of [EtTh] Def. 2.5(i) on the genuine tempered 
 * `ThetaRootFieldV hv`: the field-theoretic input at level `j = ℓ − 1` (`N_j = 2ℓ`, so `ℓ ∣ N_j`).
   **No published source in this form, not proved.** Expected true because `bad_theta_model` holds:
   it gives `E_v[ℓ] ⊆ E_v(K_v)` and `M = μ_ℓ`, the two conditions the expected proof uses
-  (`ThetaRootTemp.lean`).
+  (`ThetaRootTemp.lean`); that argument is on paper only, so it is possibly false as formalised.
 
 **Proved**: `thetaRootTempV_of` (`CoverEtaleV ∧ ThetaRootFieldV ⇒ ThetaRootTempV`, an instance of
 `CoordChange.thetaRootTemp_of`, which uses MR14's proved `zM`). `isThetaRootModel_Xv` is the
@@ -62,11 +62,13 @@ variable (hv : v ∈ D.VBad)
 
 /-- **The field-theoretic input at `v`** (`CoordChange.ThetaRootField` at the data of `X̲_v`, level
 `j = ℓ − 1`, `N_j = 2ℓ`). No published source in this form; **not proved**; expected true by
-`isThetaRootModel_Xv` (see the module docstring). -/
+`isThetaRootModel_Xv` (see the module docstring), possibly false as formalised. -/
 def ThetaRootFieldV : Prop :=
   CoordChange.ThetaRootField (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) (Xv D v).level
     (Xv D v).M (tateS hv).hC ((Xv D v).level - 1)
 
+set_option maxHeartbeats 1000000 in
+-- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **[EtTh] Def. 2.5(i), first clause, for the genuine `Π_v`**: `Π^tp_Y ≤ ι(Π^tp_X̲_v)`
 (`CoordChange.ThetaRootTemp` at the data of `X̲_v`). **Not proved**; see `thetaRootTempV_of`. -/
 def ThetaRootTempV : Prop :=
