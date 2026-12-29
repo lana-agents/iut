@@ -178,6 +178,7 @@ import Iut.Cor312.ThetaData.TwoTorsion
 import Iut.Cor312.ThetaData.UltrametricSqrt
 import Iut.Cor312.ThetaData.ValuationTransfer
 import Iut.Cor312.ThetaData.VariableChangePoint
+import Iut.EtaleTheta.CoverEtaleProof
 import Iut.EtaleTheta.CurveDivisorAux
 import Iut.EtaleTheta.CuspCount
 import Iut.EtaleTheta.CyclotomicEnvelope
