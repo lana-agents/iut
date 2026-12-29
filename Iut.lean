@@ -205,6 +205,7 @@ import Iut.EtaleTheta.Env.Prop214
 import Iut.EtaleTheta.Env.Reduction
 import Iut.EtaleTheta.Env.Shift
 import Iut.EtaleTheta.Env.ThetaAutLiftPull
+import Iut.EtaleTheta.Env.ThetaCommTop
 import Iut.EtaleTheta.Env.ThetaConjLevel
 import Iut.EtaleTheta.Env.ThetaConjModL
 import Iut.EtaleTheta.Env.ThetaConjTemp
@@ -592,12 +593,14 @@ import Iut.Multiradial.MonoTheta.GaussThetaV
 import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
+import Iut.Multiradial.MonoTheta.KummerInj
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
 import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaClassVUnique
+import Iut.Multiradial.MonoTheta.ThetaCommTempV
 import Iut.Multiradial.MonoTheta.ThetaEvalAdapted
 import Iut.Multiradial.MonoTheta.ThetaEvalExt
 import Iut.Multiradial.MonoTheta.ThetaEvalExtV
@@ -986,6 +989,7 @@ import Iut.Tripod.TpdTorsionRep
 import Iut.Tripod.TwoAdic
 import Iut.Tripod.Unramified
 import Iut.Tripod.WildRamIdx
+import Iut.Util.PadicPowInter
 import Iut.Util.SkipPremiseIndex
 import Iut.Wall.BPS
 import Iut.Wall.Checks
