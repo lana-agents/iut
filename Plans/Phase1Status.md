@@ -738,8 +738,8 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   which is not surjective on fibres (tfg's (dom), (rig), `OrbGal.twHom`, and the formal
   `not_surjective_of_shadow`).
 * **Inputs (named hypotheses of the refutation, not of `thm311`; `scripts/debts.txt`):**
-  `TateLevelGalV` (side conditions of `galClassO` for tfg's Tate model of `E_v`: semistable, topology of
-  the special fibre, `j` dominant) and `FourGonCoverV` (a topological double cover of `X̲_v` with the
+  `TateLevelGalV` (side conditions of `galClassO` for tfg's Tate model of `E_v`: semistable, special fibre
+  noetherian of dimension `≤ 1`, `j` dominant; `T₀`, quasi-sober, connected are proved) and `FourGonCoverV` (a topological double cover of `X̲_v` with the
   `4`-gon input; constructed in iut only for the Tate curve `E_q ∖ {O}`, `exists_fourGonInput`). Both are
   expected true; neither is proved; neither has a verbatim published source.
 * **Not claimed.** Nothing about André's tempered group or the paper: the failure is a defect of the

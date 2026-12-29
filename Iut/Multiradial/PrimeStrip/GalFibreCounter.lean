@@ -20,10 +20,10 @@ class `galO = galClassO O R A Ω Unit₁` to be surjective on the fibres of `tem
 `j : Spec B → 𝒯` of a scheme level only to be scheme-theoretically dominant. This file
 **proves that it is false** whenever the base `[Spec R / A]` (`A` trivial) carries
 
-* Tate data `T` (`TateObject.Data`) whose Tate level satisfies the side conditions of
+* Tate data `T` (`TateObject.Data`) whose Tate level satisfies the remaining side conditions of
   `galClassO` (`TateLevelGal T`: the Tate model `V(F) ⊆ ℙ²_O` is semistable, its special fibre is
-  a connected noetherian `T₀` quasi-sober space of dimension `≤ 1`, and `j` is
-  scheme-theoretically dominant), and
+  noetherian of dimension `≤ 1`, and `j` is scheme-theoretically dominant; that the special
+  fibre is `T₀`, quasi-sober and connected is proved here), and
 * a **topological double cover**: a finite étale domain `R'` over `R` with an involution `σ`
   (every geometric point of `R'` is `t` or `t ∘ σ`, and `σ` moves the base point), together with
   an object `Z` with morphisms `a : Z ⟶ X₀` to the `ℤ`-covering `X₀` of the Tate model and
@@ -117,17 +117,37 @@ trivial group `Unit₁` (the scheme case of `galClassO`). -/
 noncomputable abbrev tateLevel₁ (T : TateObject.Data O R) : Level O R OrbGal.Unit₁ :=
   TateObject.level (A := OrbGal.Unit₁) T
 
-/-- **The side conditions of `galClassO` for the Tate level** (a named hypothesis, not a
-theorem): the Tate model is a semistable level (`IsSemistableLevel`), its special fibre is a
-noetherian, `T₀`, quasi-sober, connected space of dimension `≤ 1`, and `j = [x : y : π]` is
-scheme-theoretically dominant. Expected true for the Tate data of a Tate curve (the special
-fibre is the `2`-gon `C ∪ E'` when `b₆` is a unit, with nodes `uv = ϖⁿ` at `p, q`, tfg
-`TateNodeGerm`); **not proved** in tfg or iut. No published source states it for this model
-verbatim (the semistable models of Tate curves: [DR] Deligne–Rapoport, *Les schémas de modules
-de courbes elliptiques*, LNM 349, VII; not in `references/`). -/
+/-- **The special fibre of the Tate model is quasi-sober** (proved: a closed subspace of a scheme). -/
+lemma quasiSober_tateLevel₁ [IsReduced R] (T : TateObject.Data O R) :
+    QuasiSober (tateLevel₁ T).Z := by
+  have hcl : IsClosed (specialFibre (tateLevel₁ T).c.toSpec) :=
+    (PrimeSpectrum.isClosed_singleton_iff_isMaximal _ |>.2
+      (IsLocalRing.maximalIdeal.isMaximal O)).preimage (tateLevel₁ T).c.toSpec.continuous
+  exact hcl.isClosedEmbedding_subtypeVal.quasiSober
+
+/-- **The special fibre of the Tate model is connected** (proved: tfg's decomposition `C ∪ E'`
+with `C`, `E'` connected meeting in `p`, `TateObject.decomp_spec`). -/
+lemma connectedSpace_tateLevel₁ [IsReduced R] (T : TateObject.Data O R) :
+    ConnectedSpace (tateLevel₁ T).Z := by
+  obtain ⟨hp, -, -, hC, hE⟩ := TateObject.decomp_spec (A := OrbGal.Unit₁) T
+  set D := TateObject.decomp (A := OrbGal.Unit₁) T
+  have hpC : TateModel.pZ T.π T.b₄ T.b₆ T.π_mem ∈ D.Cp := by rw [hp]; rfl
+  refine connectedSpace_iff_univ.2 ⟨⟨_, Set.mem_univ (TateModel.pZ T.π T.b₄ T.b₆ T.π_mem)⟩, ?_⟩
+  rw [← D.union]
+  exact hC.union _ (D.mem_C_of_mem_Cp hpC) (D.mem_E_of_mem_Cp hpC) hE
+
+/-- **The remaining side conditions of `galClassO` for the Tate level** (a named hypothesis,
+not a theorem): the Tate model is a semistable level (`IsSemistableLevel`), its special fibre is
+a noetherian space of dimension `≤ 1`, and `j = [x : y : π]` is scheme-theoretically dominant.
+(The other conditions on the special fibre are proved: `T₀` by instance, `quasiSober_tateLevel₁`,
+`connectedSpace_tateLevel₁`.) Expected true for the Tate data of a Tate curve (the special fibre
+is the `2`-gon `C ∪ E'` when `b₆` is a unit, with nodes `uv = ϖⁿ` at `p, q`, tfg
+`TateNodeGerm`; `j` is dominant when `x` is transcendental, tfg `TateSurjective`); **not
+proved** in tfg or iut. No published source states it for this model verbatim (the semistable
+models of Tate curves: [DR] Deligne–Rapoport, *Les schémas de modules de courbes elliptiques*,
+LNM 349, VII; not in `references/`). -/
 def TateLevelGal (T : TateObject.Data O R) : Prop :=
   IsSemistableLevel (tateLevel₁ T) ∧ TopologicalSpace.NoetherianSpace (tateLevel₁ T).Z ∧
-    T0Space (tateLevel₁ T).Z ∧ QuasiSober (tateLevel₁ T).Z ∧ ConnectedSpace (tateLevel₁ T).Z ∧
     topologicalKrullDim (tateLevel₁ T).Z ≤ 1 ∧ IsSchemeTheoreticallyDominant (tateLevel₁ T).j
 
 /-! ### The level `(R', 𝒯_T, Spec(R → R') ≫ j_T)` -/
@@ -247,12 +267,12 @@ theorem not_galFibreSurj_of_cover
     ¬ GalFibreSurj O R A Ω := by
   classical
   intro hs
-  obtain ⟨hss, hN, hT0, hQS, hC, hdim, hdomT⟩ := hT
+  obtain ⟨hss, hN, hdim, hdomT⟩ := hT
   let Lv₁ : Level O R OrbGal.Unit₁ := coverTateLevel T R'
   haveI : TopologicalSpace.NoetherianSpace Lv₁.Z := hN
-  haveI : T0Space Lv₁.Z := hT0
-  haveI : QuasiSober Lv₁.Z := hQS
-  haveI : ConnectedSpace Lv₁.Z := hC
+  haveI : T0Space Lv₁.Z := inferInstanceAs (T0Space (tateLevel₁ T).Z)
+  haveI : QuasiSober Lv₁.Z := quasiSober_tateLevel₁ T
+  haveI : ConnectedSpace Lv₁.Z := connectedSpace_tateLevel₁ T
   haveI : Subsingleton Lv₁.L.H := inferInstanceAs (Subsingleton (coverLevel₁ R R').H)
   have hdim₁ : topologicalKrullDim Lv₁.Z ≤ 1 := hdim
   let z₁ : Lv₁.Z := Classical.arbitrary _
