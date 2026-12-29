@@ -3,12 +3,12 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.EtaleTheta.ThetaYddProof
-import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.EtaleTheta.ThetaYCompatProof
+import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Util.SkipPremiseIndex
 
 /-!
-# `ThetaYddCompatV` holds (WP-YDD)
+# `ThetaYddCompatV` and `ThetaYCompatV` hold (WP-YDD)
 
 The flagged compatibility `ThetaYddCompatV hv` (`MonoTheta/ThetaClassV.lean`: `ι(Π^tp_Ÿ̲) ⊆
 Π^tp_Ÿ`, the hypothesis of `thetaClassV`, `envDTheta` and everything built on them) is **proved**
@@ -26,6 +26,13 @@ identification of two constructions of the same subgroup, proved from tfg's base
 `(Z_0)` and an explicit computation on the Tate curve; see `ThetaYddChi.lean`,
 `ThetaYddLevel.lean`, `TateTwoTorsSqrt.lean`). The hypothesis `h : ThetaYddCompatV hv` of the
 downstream results can be discharged by `thetaYddCompatV hv`.
+
+**`thetaYCompatV`**: WP-B0d's flagged `ThetaYCompatV hv` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
+`ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`, `MonoTheta/ThetaClassVAutLift.lean`) holds as well, from the generic
+`CoordChange.thetaYCompat_of` (`EtaleTheta/ThetaYCompatProof.lean`; the new input is that the level
+`L 0` of the chosen system contains `φ₂(√([2]^*x − X(s)))`, `sqrtTT_mem_L0`, from its explicit form
+`thetaSys_explicit`). So `thetaAutLift_thetaClassV` no longer depends on a flagged identification
+(it still uses its two published [EtTh] inputs, Thm 1.6 and Prop 2.4).
 -/
 
 open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold KummerTheory KummerTheory.Curve
@@ -112,6 +119,51 @@ theorem thetaYddCompatV : ThetaYddCompatV hv :=
   CoordChange.thetaYddCompat_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
     mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYddTemp hv)
     (piYddTemp_le_ker hv) (gammaV_sq' hv) (piYddTemp_fix hv)
+
+/-- Generic: the converse of `fix_of_tempSign_eq_one`. -/
+lemma tempSign_eq_one_of_fix {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [CharZero k]
+    {t : Ω} [IsGalois (AffOrbicurve.K₀ k t) Ω] {Dg : GaloisData k t} {γ₀ : Ω} (hγ0 : γ₀ ≠ 0)
+    (hfix : ∀ σ ∈ Dg.H, (σ : Ω ≃ₐ[AffOrbicurve.K₀ k t] Ω) (γ₀ ^ 2) = γ₀ ^ 2)
+    (O : ValuationSubring k) (V : ValuationSubring Ω) (hV : V.comap (algebraMap k Ω) = O)
+    (hS : ∀ σ ∈ Dg.S, σ γ₀ = γ₀) (γ : Kummer.TempPi Dg O V hV) (σ : Dg.H)
+    (hσ : (σ : KummerTheory.Curve.Pi Dg) = Kummer.tempToPi Dg O V hV γ)
+    (hσγ : (σ : Ω ≃ₐ[AffOrbicurve.K₀ k t] Ω) γ₀ = γ₀) :
+    Anabelian.TateChar.tempSign Dg hγ0 hfix O V hV hS γ = 1 := by
+  rw [Anabelian.TateChar.tempSign, MonoidHom.comp_apply, ← hσ]
+  exact (Anabelian.TateChar.sqrtSign_eq_one_iff Dg hγ0 hfix σ).2 hσγ
+
+set_option maxHeartbeats 4000000 in
+-- as `piYddTemp_le_ker`
+/-- `Π^tp_Y̲ = Ker χ_v` is the kernel of the graph character of `tateDataCover`. -/
+lemma piYTemp_iff (γ : TempPiv D v) : γ ∈ piYTemp hv ↔
+    TemperedFundamentalGroups.TateObject.character (A := (DGv D v).A) (tateDataCoverV hv)
+      (Vv D v) (Vv_comap D v) γ = 1 := by
+  rw [← tateDataV_eq hv]
+  rfl
+
+set_option maxHeartbeats 4000000 in
+-- as `piYddTemp_le_ker`
+/-- `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` is the subgroup of `Π^tp_Y̲` of the elements whose lifts fix `γ_v`. -/
+lemma piYddTemp_iff (γ : TempPiv D v) : γ ∈ piYddTemp hv ↔ (γ ∈ piYTemp hv ∧
+    ∀ σ : (DGv D v).H, (σ : KummerTheory.Curve.Pi (DGv D v)) =
+      Kummer.tempToPi (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) γ →
+    (σ : Anabelian.Genuine.Ω (Xv D v).E ≃ₐ[AffOrbicurve.K₀ (Kv D v)
+      (Anabelian.Genuine.xG (Xv D v).E)] Anabelian.Genuine.Ω (Xv D v).E) (gammaV hv) =
+      gammaV hv) := by
+  refine ⟨fun hγ => ⟨(Prod.ext_iff.1 hγ).1, piYddTemp_fix hv γ hγ⟩, fun h => ?_⟩
+  obtain ⟨σ, hσ⟩ := QuotientGroup.mk_surjective
+    (Kummer.tempToPi (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) γ)
+  exact Prod.ext h.1 (tempSign_eq_one_of_fix (gammaV_ne_zero hv) (gammaV_sq_fix hv) _ (Vv D v)
+    (Vv_comap D v) (gammaV_fix_S hv) γ σ hσ (h.2 σ hσ))
+
+set_option maxHeartbeats 1000000 in
+-- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
+/-- **`ThetaYCompatV` holds** (WP-B0d's flagged identification `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
+`ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`), from the generic `CoordChange.thetaYCompat_of`. -/
+theorem thetaYCompatV : ThetaYCompatV hv :=
+  CoordChange.thetaYCompat_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
+    hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYTemp hv) (piYddTemp hv) (piYTemp_iff hv)
+    (gammaV_sq' hv) (piYddTemp_iff hv)
 
 end Iut.Multiradial.MonoTheta
 

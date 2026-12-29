@@ -1,8 +1,11 @@
 # WP-YDD: the flagged compatibility `ThetaYddCompat` / `ThetaYddCompatV` (result)
 
 **Status: proved.** `MonoTheta.thetaYddCompatV hv : ThetaYddCompatV hv`
-(`Iut/Multiradial/MonoTheta/ThetaYddV.lean`). No new named hypothesis, no debt; the two debts.txt
-lines `ThetaYddCompat`, `ThetaYddCompatV` are deleted.
+(`Iut/Multiradial/MonoTheta/ThetaYddV.lean`). No new named hypothesis, no debt; the debts.txt
+lines `ThetaYddCompat`, `ThetaYddCompatV` are deleted. In addition WP-B0d's flagged
+`ThetaYCompatV` is proved (`MonoTheta.thetaYCompatV`, from `CoordChange.thetaYCompat_of`,
+`EtaleTheta/ThetaYCompatProof.lean`); its debts.txt lines `ThetaYCompat`, `ThetaYCompatV` are
+deleted too. Both theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 
 ## 1. What the statement says
 
@@ -60,7 +63,8 @@ of `Π_v` only `Ker(χ_v, ε_v) ⊆ Ker χ_v` and that `Ker ε_v` fixes `γ_v`.
   `thetaYddCompatV hv`. The docstrings of `ThetaYddCompat` (`ThetaClassPull.lean`) and
   `ThetaYddCompatV` (`ThetaClassV.lean`) still say "not proved"; they were not edited because those
   modules are upstream of most of `Multiradial` (CI time). This file and plan §3.2 are authoritative.
-* `ThetaYCompat(V)` (WP-B0d): its first conjunct is now `comap_iota_piY`, and the inclusion
-  `Π^tp_Ÿ̲ ⊆ ι⁻¹(Π^tp_Ÿ)` of its second conjunct is `thetaYddCompatV`; the reverse inclusion
-  `ι⁻¹(Π^tp_Ÿ) ⊆ Π^tp_Ÿ̲` remains (it needs `√(τ − X(s)) ∈ L 0`, expected from the explicit form
-  `L 0 = K(τ)(φ₂ x, φ₂ y)` of the chosen system).
+* `ThetaYCompat(V)` (WP-B0d): **proved** as well (`thetaYCompatV`): the reverse inclusion
+  `ι⁻¹(Π^tp_Ÿ) ⊆ Π^tp_Ÿ̲` uses that `L 0 = K(τ)(φ₂ x, φ₂ y)` contains `φ₂(sqrtTT)`
+  (`sqrtTT_mem_L0`, from `thetaSys_explicit`). The docstrings of `ThetaYCompat`
+  (`ThetaClassPullAutLift.lean`) and `ThetaYCompatV` (`ThetaClassVAutLift.lean`) were not edited
+  either (same CI reason).

@@ -298,6 +298,7 @@ import Iut.EtaleTheta.ThetaTemperedPoint
 import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
 import Iut.EtaleTheta.ThetaValues
+import Iut.EtaleTheta.ThetaYCompatProof
 import Iut.EtaleTheta.ThetaYddChi
 import Iut.EtaleTheta.ThetaYddLevel
 import Iut.EtaleTheta.ThetaYddProof

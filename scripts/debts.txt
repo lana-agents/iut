@@ -471,8 +471,10 @@ EtThProp24V	8	WP-B0d/Phase II	instance of the debt EtThProp24 at the cover X_v_ 
 # tau_T(sqrtTT) = -sqrtTT for 2-torsion points (EtaleTheta/TateTwoTorsSqrt.lean, polynomial identities, the computational
 # content of e_2(P,T) = -1); fix_mulByNField_two (EtaleTheta/ThetaYddLevel.lean); thetaSys_L0. No new debt. The identifiers
 # ThetaYddCompat(V) remain as the (now dischargeable) hypothesis of the downstream statements; they are no longer debts.
-ThetaYCompat	8	WP-B0d/Phase II	iota^{-1}(Pi^tp_Y) = P_Y and iota^{-1}(Pi^tp_Ydd) = P_Ydd (Pi^tp_Y, Pi^tp_Ydd of MR14's Tate data and chosen theta system; EtaleTheta/ThetaClassPullAutLift.lean); implies ThetaYddCompat (thetaYddCompat_of_thetaYCompat). NOT a published statement: identification of two constructions of the same subgroups; expected true (naturality of tfg's graph character along the cover and tempPiXEquiv, Y -> X_ the universal combinatorial covering of X_, [EtTh] Def. 2.5(i); for Ydd the argument of ThetaYddCompat and index 2 on both sides), unverified and POSSIBLY FALSE as formalised
-ThetaYCompatV	11	WP-B0d/Phase II	ThetaYCompat at the genuine Pi_v of D at v in V^bad (P_Y = piYTemp hv, P_Ydd = piYddTemp hv); same status (no published source, expected true, possibly false as formalised)
+# WP-YDD (PR #127): ThetaYCompat / ThetaYCompatV DISCHARGED as well (lines deleted): MonoTheta.thetaYCompatV
+# (Multiradial/MonoTheta/ThetaYddV.lean) from CoordChange.thetaYCompat_of (EtaleTheta/ThetaYCompatProof.lean); the first
+# conjunct is comap_iota_piY, the second is thetaYddCompat_of (one inclusion) and lift_fix_of_iota_mem (the other: L 0 of the
+# chosen system contains phi_2(sqrtTT), sqrtTT_mem_L0, from thetaSys_explicit and levelCoords_zero). No new debt.
 EtThThm16Pull	6	WP-B0d/Phase II	instance of the debt EtThThm16 at the chosen theta system (thetaSysEta, thetaSysC1) of E_q minus O and the base point phi(V) of the pull-back (same statement, same (verify) status and scope; the chosen system is known to satisfy only the conclusions of exists_thetaSys, EtThThm16 is expected only for the theta system)
 EtThThm16V	8	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite over Q_p, O its ring of integers: inside the claimed scope of EtThThm16)
 # WP-CYC (2026-12-26, PR #102, MonoTheta/GenuineCyc.lean, EtaleTheta/Env/ThetaCoverGen.lean): EtThCor219Cyc (#13) at the theta
