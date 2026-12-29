@@ -74,11 +74,13 @@ WP-B2c); at `Π_v` it depends on `D` through `K_v`, `X̲_v`, its Tate structure,
    can be chosen adapted would follow from composing with an automorphism of the fibre functor at
    `V'` whose étale image approximates `e⁻¹` (density of the image of `Π^tp` in `Π` at finite
    level). **Not proved here**, and not stated as a debt (no consumer). So the statements are
-   vacuous if there is no adapted change of base point.
+   vacuous if there is no adapted change of base point. *Closed in `ThetaEvalAdapted.lean`
+   (WP-PSI4)* from the density of the image of tfg's `Π^tp` in `Π` (a named debt there).
 2. **The same image in `G_K`.** The label comparison is for `γ`, `γ₀` with equal image in `G_K`
    (as for two evaluation sections evaluated at the same `σ`). That every `σ` (in an open subgroup)
    is the image of moved evaluation elements at both labels is not proved here (it needs the
-   surjectivity of `D_{V'} ∩ (open conditions) → G_K` and of item 1).
+   surjectivity of `D_{V'} ∩ (open conditions) → G_K` and of item 1). *Closed in
+   `ThetaEvalAdapted.lean` (WP-PSI4)* for `σ` in an open subgroup (`exists_movedEvalAt_pair`).
 3. **Open subgroups, finite level, rational points**: as in WP-PSI2 (only `τ` fixing `μ_{j+1}`,
    `L 0`, `L j`; only mod `j + 1`; `u`, `u₀ ∈ K_v` are inputs).
 4. **The `l`-th root.** Only `(q_v^{(j+1)²})^ℓ` occurs: `Π_v` is `X̲_v`, not `X̿_v` (WP-B0b).
@@ -88,7 +90,8 @@ WP-B2c); at `Π_v` it depends on `D` through `K_v`, `X̲_v`, its Tate structure,
    while `gaussEt` lives in `H¹(Gal(\bar{ℚ}_p/K_v), Ẑ(1))`; the statement is the Kummer character
    of the element `g` itself, the comparison of the two Galois groups (through a `K_v`-embedding
    `\bar{ℚ}_p → Ω_v`) is not written out. Inflation from `G_{K_v}` to `Π_v` (debt H3 at `V^bad`)
-   is not used: the values are computed at elements of `Π_v`.
+   is not used: the values are computed at elements of `Π_v`. *Written out in
+   `ThetaEvalAdapted.lean` (WP-PSI4, `gaussKummer_eval`)* for `σ` fixing `μ_{j+1}`.
 7. **Flagged compatibility.** At `Π_v` the class `thetaClassV` exists only under the flagged
    compatibility of `ThetaClassV.lean` (no published source; possibly false as formalised); the
    generic results hold for every subgroup satisfying it, and for `thetaClassFull` without it.
