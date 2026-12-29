@@ -65,9 +65,10 @@ back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lat
   points", and the evaluation sections at `V^bad` are not used here.
 * `kumXmuV_surjective` (**proved**, from WP-F2's `infPsiUnits_eq'`: `∞Ψ^×_env = M^×_TM`): the
   `×μ`-Kummer map is surjective. `kumXmuV_eq_one_of_isOfFinOrder` (**proved**): it kills the
-  roots of unity of `K_v`. **Not proved**: that its kernel is exactly `μ(K_v)` (this needs the
-  injectivity of `H¹(G_{K_v}, μ_N) → H¹(Π_Ÿ̲, μ_N)`, i.e. `Π_Ÿ̲ ↠ G_{K_v}`, and
-  `⋂_N (K_v^×)^N = 1`).
+  roots of unity of `K_v`. The inputs for the kernel are now available
+  (`Kummer.kumV_injective`, WP-KUMINJ: injectivity of `H¹(G_{K_v}, μ_N) → H¹(Π_Ÿ̲, μ_N)` from
+  `Π_Ÿ̲ ↠ G_{K_v}`, and `⋂_N (K_v^×)^N = 1`), but "kernel of `kumXmuV` = `μ(K_v)`" is **not
+  formalised**.
   So `kumXmuV` is **not** shown to be an isomorphism, and the Kummer poly-isomorphism
   `∞Ψ^{×μ}_env ⥲ Ψ^ss_cns(†F⊢_△)^{×μ}_v` (IUT II, Cor. 4.6 (ii)) is not constructed.
 * **`Thm311iiicV`** / **`thm311iiicV`**: the statement assembled for `Thm311iii` (see its
