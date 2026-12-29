@@ -138,7 +138,7 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 | integral Kummer classes of `M^⊛_mod(†D^⊚)` have trivial image in `O^{×μ}` (`fmod_unit_insulated`) | (iii)(d), insulation of Rem 2.3.2 | **Proved** from Prop 3.10 (ii) (WP-C2's `nonInterference`). For an arbitrary homomorphism `F_mod^× → O^×`, not the embedding at `v` |
 | `Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D)` (WP-IIID, `thm311iiidKappa`; `prRat D` constructed and proved by WP-SGA) | (iii)(d), the poly-isomorphisms of the κ-coric data `{π₁^{κ-sol}(n,◦D^⊛) ↷ M^⊛_{∞κ}(n,◦D^⊚)}_j → M_{∞κv}(n,◦D_{v_j}) ⊆ M_{∞κ×v}(n,◦D_{v_j})` induced by isomorphisms of `D^⊚`s, at `v ∈ V^non` | Seven conjuncts. **Proved:** (1) for every isomorphism `a : A ⟶ B` of `D^⊚`s and identifications `eA`, `eB` with `B(π₁(C̲_K))⁰`, the induced poly-isomorphism `kapPoly (prRat D) a eA eB ⊆ π₁^{rat}` is nonempty (from `Mmod.allRelated`, i.e. `hEl`, `hDGC`, `hS`, `hj`, and the surjectivity of `prRat D`: the conjugating element of `N(π₁(C̲_K))` is lifted); (2) functoriality `kapPoly b · kapPoly a ⊆ kapPoly (a ≫ b)`; (3) stability under `ker(prRat)` (the indeterminacy of IUT I Ex 5.1 (i)); (4) every `γ ∈ π₁^{rat}` is bijective on `M^{∞κ}` and `M^{∞κ×}` (content: WP-KAPPA2's `apply_mem_MInfKappa`; `F_mod^×` fixed), and `γ(πf) = (γπγ⁻¹)(γf)` (formal); (5) `π₁^{rat/κ-sol}` acts trivially on `M^{∞κ}`; (6) the localization poly-morphism `M^{∞κ} → M^{∞κ}_v` (all `ι : F̄ ↪ \bar{(F_mod)_v}`, all `Φ` over `ι`) is stabilized by every `γ` (`Φ ∘ γ` lies over `ι ∘ γ|_{F̄}`); (7) every localization maps `M^{∞κ}` into `M^{∞κ}_v`. **Definition / by construction:** `kapPoly` (uses `A`, `B` only through `eA`, `eB`, the class `a` and `prRat`); the pair is the genuine `GalMod D ↷ MInfKappa D`, the same for every `D^⊚` (**not** reconstructed from an abstract `π₁(†D^⊚)`); the compatibility with the horizontal arrows ("stabilized with respect to arbitrary automorphisms of the domain and codomain") holds **by construction**, since nothing depends on an `F^{⊢×μ}`-prime-strip (no Lean statement). **Not formalised:** the labels `j` and their symmetrizing isomorphisms (IUT II Cor 4.7 (ii)); `V^arc`; the Kummer classes in `lim→_H H¹(H, μ_Ẑ)` and the compatibility of `γ` with them; the evaluation maps of (ii)(c) up to (Ind1)–(Ind3); the Kummer isomorphisms of the first display of (ii) beyond (a). Uses the new debt `AbsTopIIIThm19Rat` (§3.1) |
 | `∀ v (hv : v ∈ V^bad) (hY : ThetaYddCompatV hv), Kummer.Thm311iiicV hv hY` (WP-IIIC, `Kummer.thm311iiicV`; uses `PivCountable` (derived from `PivLevelCofinal`) and `PivGalSurj` from `Phase1StripHyp`) | (iii)(c) at `v ∈ V^bad`, for `R^bad` = (av)–(dv) of Thm 2.2 (ii), represented by WP-iii3's `lim_N` theta monoids `∞Ψ_env = M^×_TM · ∞θ^ℕ` at the level `J = Π_v` | **Conditional on the flagged `ThetaYddCompatV hv`** (no published source, possibly false as formalised; a hypothesis **inside** the conjunct, so it is vacuous at `v` if the flag fails). Five conjuncts. (1) (av): `∞θ ∈ ∞Ψ⊥ ⊆ ∞Ψ`, `∞Ψ^μ ⊆ ∞Ψ⊥` (WP-iii3; partly **by definition** of `∞Ψ⊥`). (2) **Proved:** `∞θ` is not a unit, `∞Ψ^× = M^×_TM` (WP-F2), `∞Ψ⊥ ∩ ∞Ψ^× = ∞Ψ^μ` (new; the algebraic shape of the splitting, not the splitting by evaluation (dv)). (3) **Proved:** the `×μ`-Kummer map `kumXmuV : O^×_{K_v} → ∞Ψ^{×μ}` is surjective and kills torsion; **not** shown injective modulo torsion, so the Kummer poly-isomorphism `∞Ψ^{×μ} ⥲ Ψ^ss_cns(F⊢_△)^{×μ}_v` is not constructed. (4) (cv): transition isomorphisms of the projective system of environments (WP-iii3's `envTrans`; proved content: compatibility of the classes in `N`). (5) For every `φ : ∞Ψ^{×μ} → O^{×μ}(G_v)` and **every** automorphism `α` of `fmuTri D v`: `α ∘ φ ∘ (∞Ψ^μ → ∞Ψ^{×μ}) = φ ∘ (∞Ψ^μ → ∞Ψ^{×μ})` (**formal**, by definition of `×μ`). Not stated: the Frobenius-like theta data and their Kummer isomorphism, cyclotomic rigidity (`EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments, (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (identity **by construction**) |
-| `… ∧ Kummer.FrobRowV hv hY` (WP-FROB, `Kummer.frobRowV`; same inputs, conjoined with `Thm311iiicV` in the same conjunct) | (iii)(c) at `v ∈ V^bad`, the Frobenius-like row: IUT III Prop 2.1 (ii), (iii); IUT II Ex 3.2 (i), Prop 3.3 (i), 3.4 (i) | **Conditional on the flagged `ThetaYddCompatV hv`** (inside the conjunct). Frobenius-like side: `Ψ_F = O^×_{K_v} · Θ_F^ℕ` in `∏_N` units of the coordinate rings of the levels of **MR14's chosen theta system** (`Θ_F = (η_{N-1})_N`); **not** the theta function of the Hodge theater's tempered Frobenioid (`tempFrobVF` has none). Six conjuncts: (1) `κ(Θ_F) = ∞θ_env` **by definition**; (2) **proved:** `κ` on constants `a ∈ K_v^×` is `kumV a` (Kummer classes of constants through the levels and `ι` = Galois Kummer classes through the augmentation); (3) **proved:** `κ(Ψ_F) = ∞Ψ_env`; (4) **proved:** `Θ_F` is not a unit (WP-F2); (5) **proved:** `κ` maps `⊥`, units, torsion of `Ψ_F` into those of `∞Ψ_env`; (6) **proved reduction:** `Ψ_F → ∞Ψ_env` injective iff `kumV` injective on `O^×_{K_v}`; the latter is **not** proved, so the Kummer isomorphism of IUT II Prop 3.3 (i) is not established. Not stated: `ℚ≥0`-exponents, `Π_v`-conjugates and equivariance, `O^▷`/`Ψ_cns`, Prop 3.4's automorphism compatibility |
+| `… ∧ Kummer.FrobRowV hv hY` (WP-FROB, `Kummer.frobRowV`; same inputs, conjoined with `Thm311iiicV` in the same conjunct) | (iii)(c) at `v ∈ V^bad`, the Frobenius-like row: IUT III Prop 2.1 (ii), (iii); IUT II Ex 3.2 (i), Prop 3.3 (i), 3.4 (i) | **Conditional on the flagged `ThetaYddCompatV hv`** (inside the conjunct). Frobenius-like side: `Ψ_F = O^×_{K_v} · Θ_F^ℕ` in `∏_N` units of the coordinate rings of the levels of **MR14's chosen theta system** (`Θ_F = (η_{N-1})_N`); **not** the theta function of the Hodge theater's tempered Frobenioid (`tempFrobVF` has none). Six conjuncts: (1) `κ(Θ_F) = ∞θ_env` **by definition**; (2) **proved:** `κ` on constants `a ∈ K_v^×` is `kumV a` (Kummer classes of constants through the levels and `ι` = Galois Kummer classes through the augmentation); (3) **proved:** `κ(Ψ_F) = ∞Ψ_env`; (4) **proved:** `Θ_F` is not a unit (WP-F2); (5) **proved:** `κ` maps `⊥`, units, torsion of `Ψ_F` into those of `∞Ψ_env`; (6) **proved:** `kumV` is injective on `K_v^×` and hence `Ψ_F → ∞Ψ_env` is injective (WP-KUMINJ, from `PivCountable`/`PivGalSurj`, plus the flagged `ThetaYddCompatV` for `Ψ_F`); with (3) this gives `Kummer.kumPsiVEquiv : Ψ_F ≃* ∞Ψ_env` for this `Ψ_F`. Not stated: `ℚ≥0`-exponents, `Π_v`-conjugates and equivariance, `O^▷`/`Ψ_cns`, Prop 3.4's automorphism compatibility |
 
 Inputs actually used: `F⊢×μ_△(−)` is applied to the **group** `G_v` (`fmuAlg`), not to the category
 `B(G_v)⁰`. The category enters through [Mzk2] Prop 3.2. `fmuTri D v` and the Frobenius-like side
@@ -220,7 +220,7 @@ in the library. The bundle itself has the line
 | `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivLevelCofinal, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the three rows below | an alias; its status is that of its three parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivLevelCofinal D v`, `v ∈ V^bad` | `PivLevelCofinal cofinal levels with models (trivial H) of the Galois presentation of X_v; no published source in this form` | via `Phase1StripHyp` | none | **no published source in this form**; expected true, not shown false (WP-CTBL, PR #118). `PivCountable` is proved from it (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); countability itself is [SemiAnbd] Def 3.1 (i), Rem 3.1.1, Ex 3.10 |
-| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. Expected true; not shown possibly false |
+| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurj for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André; [SemiAnbd] §3) | exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all orbifold Galois objects; not verbatim in the literature. **POSSIBLY FALSE as formalised (WP-GFS, PR #126).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` can contain disconnected coverings. Sketch (not formalised, not checked for `DGv D v`): `j_H = [2] ∘ (U ⊆ E)` on a Tate curve gives a morphism with image of index 2 in the fibre. If it is false, `Phase1StripHyp D` is false and `thm311` vacuous. Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal) |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
@@ -287,7 +287,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-28 (`main` at 36e04c1) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-29 (`main` at ceebf38) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -297,7 +297,7 @@ Re-confirmed on 2026-12-28 (`main` at 36e04c1) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 36e04c1 (after WP-RIG, #110). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at ceebf38 (after WP-KUMINJ, #122). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -388,12 +388,12 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 36e04c1 (regenerated after #110, #111, #112, #114; the reached set of `thm311` is unchanged):
+Result on `main` at ceebf38 (regenerated after #115, #116, #120, #121, #122; the reached set of `thm311` is unchanged):
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 9871 declarations in the statement closure, 93116 in the full closure. Of the full
-  closure, 14849 are in `Iut` and 24471 in Mathlib. The rest are in the lana-agents dependencies; the
-  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10910.
+- **Size:** 9991 declarations in the statement closure, 93360 in the full closure. Of the full
+  closure, 15083 are in `Iut` and 24478 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10912.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
@@ -411,7 +411,7 @@ Result on `main` at 36e04c1 (regenerated after #110, #111, #112, #114; the reach
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 36e04c1, the remaining 60 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` ceebf38, the remaining 66 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
@@ -687,8 +687,9 @@ No new debt. The fourth conjunct of `Thm311iii` is now
 - **By definition:** `κ(Θ_F) = ∞θ_env` (`kumFrob_thetaFrob`; `infTheta` is built from the same classes).
 - **Why it is not a faithful Frobenius-like row:** `Θ_F` is not a theta function of the Hodge theater's
   tempered Frobenioid `tempFrobVF` (which has none); MR14's units are not embedded into `tempFrobVF`'s
-  function field; exponents `ℕ`, not `ℚ≥0`; no `Π_v`-conjugates; the injectivity of `kumV` on `O^×_{K_v}`
-  (hence the Kummer isomorphism) is not proved, only reduced (`kumPsiV_injective_iff`).
+  function field; exponents `ℕ`, not `ℚ≥0`; no `Π_v`-conjugates. (The injectivity of `kumV`, open here
+  in PR #115, is proved by WP-KUMINJ, PR #122: `Kummer.kumV_injective`, `Kummer.kumPsiVEquiv :
+  Ψ_F ≃* ∞Ψ_env`, from `PivCountable`, `PivGalSurj` only, no new debt.)
 
 ---
 
