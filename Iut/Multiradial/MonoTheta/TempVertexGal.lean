@@ -70,8 +70,8 @@ vanishes on the line (bilinear and alternating on `ℤ`-multiples, continuous by
 stack: the Tate uniformisation of `Δ_X^{ab}` (and `Δ_X^{ab} ≅ Ẑ(1)²` at all) is not formalised,
 nor is the Kummer-theoretic computation at the Gauss point. **Possibly false as formalised**
 (model caveat for tfg's `Π^tp` and for continuous-kummer-theory's Galois model of `Δ_X`; and
-(ii) is false for `V'` whose geometric decomposition group is small, e.g. trivial, which is why
-the statement is existential in `V'`).
+(ii) is expected to fail (not proved) for `V'` whose geometric decomposition group is small,
+which is why the statement is existential in `V'`).
 
 **Inputs actually used.** `vertexGal η` depends on `V'` only through `geomDecomp O V'` (the
 geometric decomposition group of `V'` inside `H`) and on `η` only through `transportPi η ∈ Π_X̲`;
