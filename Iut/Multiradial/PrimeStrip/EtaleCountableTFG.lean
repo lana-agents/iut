@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Belyi.GaloisCategoryFiniteness
+import Pi1.FundamentalGroup.AlgClosedBaseChange
 import Pi1.FundamentalGroup.HomotopyExact
 import Pi1.Orbifold.Level
 
@@ -225,6 +226,124 @@ theorem topFG_pi1_of_homotopyExact {k Ω R : Type u} [Field k] [Field Ω] [Algeb
     (FiniteEtale.toGaloisGroup (Spec.map (CommRingCat.ofHom (algebraMap k R))) h)
     (FiniteEtale.continuous_toGaloisGroup _ h) hsurj
     (FiniteEtale.ker_toGaloisGroup_eq_range x hx h) hΔ hG
+
+/-! ### Surjectivity of `Π_X → G_k` from geometric integrality -/
+
+section Surj
+
+open TensorProduct Limits
+
+variable {k Ω R : Type u} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [CommRing R]
+  [Algebra k R]
+
+omit [IsAlgClosed Ω] in
+/-- `K ⊗[k] R` is a domain if `Ω ⊗[k] R` is and `K` embeds into `Ω` over `k`. -/
+lemma isDomain_tensor_of_algHom {K : Type u} [CommRing K] [Algebra k K] (ι : K →ₐ[k] Ω)
+    (hι : Function.Injective ι) [IsDomain (Ω ⊗[k] R)] [Nontrivial (K ⊗[k] R)] :
+    IsDomain (K ⊗[k] R) :=
+  Function.Injective.isDomain (Algebra.TensorProduct.map ι (AlgHom.id k R)).toRingHom
+    (Module.Flat.rTensor_preserves_injective_linearMap (M := R) ι.toLinearMap hι)
+
+/-- **Connected finite étale `k`-schemes stay connected over `Spec R`** if `Ω ⊗[k] R` is a domain
+(`Ω` algebraically closed): for `A` connected, `Γ(A)` is a field (pi1's
+`isField_of_isConnected`) embedding into `Ω`, so `A ×_k Spec R = Spec (Γ(A) ⊗[k] R)` is the
+spectrum of a domain. -/
+theorem connectedSpace_pullback_of_isDomain [IsDomain (Ω ⊗[k] R)]
+    (A : FiniteEtale (Spec (.of k))) [ConnectedSpace A.left] :
+    ConnectedSpace ↥(pullback A.hom (Spec.map (CommRingCat.ofHom (algebraMap k R)))) := by
+  haveI : PreGaloisCategory.IsConnected A :=
+    (FiniteEtale.isConnected_iff_connectedSpace A).2 inferInstance
+  let φ := FiniteEtale.ringHomΓ A
+  let T : Type u := Γ(A.left, ⊤)
+  letI : Field T := inferInstanceAs (Field Γ(A.left, ⊤))
+  letI : Algebra k T := φ.hom.toAlgebra
+  haveI : Module.Finite k T := by
+    have := FiniteEtale.finiteEtale_ringHomΓ A
+    exact this.toFinite
+  haveI : Algebra.IsAlgebraic k T := inferInstance
+  have hT : Spec.map (CommRingCat.ofHom (algebraMap k T)) = Spec.map φ := rfl
+  -- `T ⊗[k] R` is a domain, so its spectrum is connected
+  haveI : Nontrivial (T ⊗[k] R) := by
+    haveI : Nontrivial R := by
+      by_contra hR
+      rw [not_nontrivial_iff_subsingleton] at hR
+      have : Subsingleton (Ω ⊗[k] R) := inferInstance
+      exact not_subsingleton (Ω ⊗[k] R) this
+    infer_instance
+  haveI : IsDomain (T ⊗[k] R) := isDomain_tensor_of_algHom (IsAlgClosed.lift (M := Ω))
+    (IsAlgClosed.lift (M := Ω) (R := k) (S := T)).toRingHom.injective
+  haveI : ConnectedSpace (Spec (.of (T ⊗[k] R))) := inferInstance
+  -- comparison with the pullback
+  let e := A.left.isoSpec
+  let g : pullback (Spec.map (CommRingCat.ofHom (algebraMap k T)))
+      (Spec.map (CommRingCat.ofHom (algebraMap k R))) ⟶
+      pullback A.hom (Spec.map (CommRingCat.ofHom (algebraMap k R))) :=
+    pullback.map _ _ _ _ e.inv (𝟙 _) (𝟙 _)
+      (by
+        rw [FiniteEtale.hom_eq_isoSpec_hom_comp A]
+        exact (Category.comp_id _).trans (e.inv_hom_id_assoc _).symm)
+      (Category.comp_id _ |>.trans (Category.id_comp _).symm)
+  haveI : IsIso g := @pullback.map_isIso _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    inferInstance (IsIso.id _) (IsIso.id _)
+  have hg : Function.Surjective ((pullbackSpecIso k T R).inv ≫ g) :=
+    (asIso ((pullbackSpecIso k T R).inv ≫ g)).hom.homeomorph.surjective
+  exact hg.connectedSpace ((pullbackSpecIso k T R).inv ≫ g).continuous
+
+/-- **`Π_X → G_k` is surjective** if `Ω ⊗[k] R` is a domain (`Ω` an algebraically closed Galois
+extension of `k`): pi1's `fundamentalGroupMap_surjective_of_connectedSpace` (SGA 1 V.6.9) with
+`connectedSpace_pullback_of_isDomain`. -/
+theorem toGaloisGroup_surjective_of_isDomain [IsGalois k Ω] [IsDomain (Ω ⊗[k] R)]
+    [ConnectedSpace (Spec (.of R))] {x : Spec (.of Ω) ⟶ Spec (.of R)}
+    (h : x ≫ Spec.map (CommRingCat.ofHom (algebraMap k R)) =
+      Spec.map (CommRingCat.ofHom (algebraMap k Ω))) :
+    Function.Surjective
+      (FiniteEtale.toGaloisGroup (Spec.map (CommRingCat.ofHom (algebraMap k R))) h) :=
+  (FiniteEtale.mulEquivAutFiber k Ω).symm.surjective.comp
+    (FiniteEtale.fundamentalGroupMap_surjective_of_connectedSpace _ h
+      fun A _ => connectedSpace_pullback_of_isDomain (Ω := Ω) A)
+
+/-- **Countably many finite étale covers from topological finite generation of `Δ_X` and `G_k`.**
+Let `k` be a field, `Ω` an algebraically closed Galois extension of `k` (an algebraic closure in
+characteristic `0`), and `R` a finitely generated `k`-algebra with `Ω ⊗[k] R` a domain
+(`Spec R` geometrically integral). If `Gal(Ω/k)` is topologically finitely generated and
+`π₁ᵉᵗ(Spec (Ω ⊗[k] R), x)` is topologically finitely generated at every `Ω`-rational geometric
+point `x`, then countably many étale codes represent every finite étale `R`-algebra up to
+`R`-isomorphism (proved). -/
+theorem exists_countable_etaleCodes_of_geom [IsGalois k Ω] [IsDomain R]
+    [IsDomain (Ω ⊗[k] R)] [Algebra.FiniteType k R]
+    (hΔ : ∀ x : Spec (.of Ω) ⟶ Spec (.of (Ω ⊗[k] R)),
+      x ≫ Spec.map (CommRingCat.ofHom (algebraMap Ω (Ω ⊗[k] R))) =
+        Spec.map (CommRingCat.ofHom (algebraMap Ω Ω)) →
+      Belyi.TopologicallyFinitelyGenerated (Aut (FiniteEtale.fiber x)))
+    (hG : Belyi.TopologicallyFinitelyGenerated (Ω ≃ₐ[k] Ω)) :
+    ∃ S : Set (EtaleCode R), S.Countable ∧
+      ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B],
+        ∃ C ∈ S, Nonempty (B ≃ₐ[R] C.B) := by
+  -- an `Ω`-rational point of `X_Ω` (Nullstellensatz)
+  obtain ⟨χ, -⟩ := Algebra.exists_algHom_ne_zero_of_isAlgClosed (k := Ω) (A := Ω ⊗[k] R)
+    (one_ne_zero (α := Ω ⊗[k] R))
+  let x : Spec (.of Ω) ⟶ Spec (.of (Ω ⊗[k] R)) := Spec.map (CommRingCat.ofHom χ.toRingHom)
+  have hx : x ≫ Spec.map (CommRingCat.ofHom (algebraMap Ω (Ω ⊗[k] R))) =
+      Spec.map (CommRingCat.ofHom (algebraMap Ω Ω)) := by
+    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    congr 2
+    exact χ.comp_algebraMap
+  have h : (x ≫ FiniteEtale.baseChangeSpec k Ω R) ≫
+      Spec.map (CommRingCat.ofHom (algebraMap k R)) =
+        Spec.map (CommRingCat.ofHom (algebraMap k Ω)) := by
+    simp only [x, FiniteEtale.baseChangeSpec, ← Spec.map_comp,
+      ← CommRingCat.ofHom_comp]
+    congr 2
+    ext c
+    change χ ((1 : Ω) ⊗ₜ[k] algebraMap k R c) = algebraMap k Ω c
+    rw [← Algebra.TensorProduct.algebraMap_apply']
+    exact (χ.restrictScalars k).commutes c
+  haveI : ConnectedSpace (Spec (.of R)) := inferInstance
+  haveI : ConnectedSpace (Spec (.of (Ω ⊗[k] R))) := inferInstance
+  exact exists_countable_etaleCodes _ (topFG_pi1_of_homotopyExact x hx h
+    (toGaloisGroup_surjective_of_isDomain h) (hΔ x hx) hG)
+
+end Surj
 
 end PrimeStrip
 
