@@ -18,6 +18,11 @@ of the geometric tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profi
 with the Phase I debts `PivCountable`, `PivGalSurj` (pass-through, for a change of base point).
 The geometric part (the kernel of the augmentation) is the content proved here.
 
+**Caveat (vacuity).** The reduction uses `PivGalSurj`, which is FALSE as formalised unless
+`TateLevelGalV` or `FourGonCoverV` fails (see WP-GFS2); so the reduction may be vacuous for tfg's
+model. `TempEtaleDenseV` is from the same source as `TempDenseV` ([SemiAnbd] §6) and is no closer
+to a published statement.
+
 ## Proved
 
 * `exists_decomp_fix` (generic Galois data, scheme case `H_L = H`, `O` a complete DVR, a base

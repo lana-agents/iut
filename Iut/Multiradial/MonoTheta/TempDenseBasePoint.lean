@@ -174,8 +174,10 @@ open NumberField Anabelian
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
-/-- **`PivTempDense` from `TempDenseV`** (proved from the named debts `TempDenseV`,
-`PivCountable`, `PivGalSurj`; this removes `PivTempDense` from the named debts):
+/-- **`PivTempDense` from `TempDenseV`** (proved from the statement `TempDenseV`, itself proved
+from the named debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`
+(`tempDenseV_of_tempEtaleDenseV`), and `PivCountable`, `PivGalSurj`; this removes
+`PivTempDense` from the named debts):
 `tempDenseAt_of_denseRange_delta` at `V = Vv D v`, with `augTemp_surjective` and a change of base
 point `η : F_{Vv} ≅ F_{V'}` from `nonempty_fibreIso_V` (both from `PivCountable`, `PivGalSurj`).
 A statement about tfg's model; not a proof of [André] §4 or of [SemiAnbd] §6. -/
@@ -188,7 +190,8 @@ variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
 
 include hi in
 /-- **`thetaGaussRecovered_holds` with `TempDenseV` in place of `PivTempDense`** (proved from
-the named debts `PivCountable`, `PivGalSurj`, `TempDenseV` and the `ThetaYddCompatV hv`;
+`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the named debt
+`TempEtaleDenseV`, `tempDenseV_of_tempEtaleDenseV`) and the `ThetaYddCompatV hv`;
 `pivTempDense_of_tempDenseV`). Same statement and same caveats (gap (3) of WP-PSI3) as
 `thetaGaussRecovered_holds`. -/
 theorem thetaGaussRecovered_holds_of_tempDenseV (hc : PivCountable D v) (hsurj : PivGalSurj D v)
