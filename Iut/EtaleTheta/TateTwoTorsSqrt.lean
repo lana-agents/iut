@@ -118,9 +118,10 @@ include h₁ h₂ h₃ in
 /-- **Translation by a second `2`-torsion point changes the sign of `sqrtTT`** (`e₂(P, T) = −1`):
 for `2`-torsion points `P = (e, −e/2)`, `T = (t, −t/2)` with `e ≠ t`,
 `τ_T^* (sqrtTT e) = − sqrtTT e`. -/
-theorem translateEndo_sqrtTT (h2 : (2 : F) ≠ 0) {e t : F} (hP : W.Equation e (-e / 2))
-    (hT : W.Equation t (-t / 2)) (het : e ≠ t) :
+theorem translateEndo_sqrtTT (h2 : (2 : F) ≠ 0) {e t yT : F} (hP : W.Equation e (-e / 2))
+    (hT : W.Equation t yT) (hyT : yT = -t / 2) (het : e ≠ t) :
     translateEndo hT (sqrtTT W e) = - sqrtTT W e := by
+  subst hyT
   haveI : CharZero W.FunctionField :=
     charZero_of_injective_algebraMap (algebraMap F W.FunctionField).injective
   have hc := gen_eq h₁ h₂ h₃
@@ -290,5 +291,29 @@ theorem translateEndo_sqrtTT (h2 : (2 : F) ≠ 0) {e t : F} (hP : W.Equation e (
   rw [hlhs, hrhs, eq_neg_iff_add_eq_zero, div_add_div _ _ hden'' hden, div_eq_zero_iff]
   left
   linear_combination e2
+
+omit [CharZero F] [W.IsElliptic] in
+include h₁ h₂ h₃ in
+/-- **The duplication formula pushed along an algebra map**: for `f : F(W) →ₐ[F] L`,
+`f([2]^*X) = λ² + λ − 2 f(X)` with `λ = (3 f(X)² + a₄ − f(Y))/(2 f(Y) + f(X))`. -/
+theorem map_mulByTwoEndo_genX (h2 : (2 : F) ≠ 0) {L : Type*} [Field L] [Algebra F L]
+    (f : W.FunctionField →ₐ[F] L) :
+    f (mulByTwoEndo h2 (genX W)) =
+      ((3 * f (genX W) ^ 2 + algebraMap F L W.a₄ - f (genY W)) /
+        (2 * f (genY W) + f (genX W))) ^ 2 +
+      (3 * f (genX W) ^ 2 + algebraMap F L W.a₄ - f (genY W)) / (2 * f (genY W) + f (genX W)) -
+      2 * f (genX W) := by
+  have hden := two_genY_add_genX_ne h₁ h₃ h2
+  have hL : (W.map (algebraMap F W.FunctionField)).toAffine.slope (genX W) (genX W) (genY W)
+      (genY W) = (3 * genX W ^ 2 + algebraMap F W.FunctionField W.a₄ - genY W) /
+        (2 * genY W + genX W) := by
+    rw [slope_of_Y_ne rfl (genY_ne_negY_gen h2)]
+    simp only [Affine.negY, Affine.map, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
+      WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, h₁, h₂, h₃, map_one, map_zero]
+    congr 1 <;> ring
+  rw [← addX_gen_eq_mulByTwo h2, hL]
+  simp only [Affine.addX, Affine.map, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, h₁, h₂,
+    map_one, map_zero, map_add, map_sub, map_mul, map_pow, map_div₀, map_ofNat, AlgHom.commutes]
+  ring
 
 end Iut.EtaleTheta.TwoTors
