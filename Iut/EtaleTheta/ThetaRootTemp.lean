@@ -18,7 +18,7 @@ that the choice of a splitting of `D_x → G_K` [cf. Proposition 2.2, (ii)] that
 covering `X̲^log → X^log` is compatible with the "`{±1}`-structure" of Theorem 1.10, (iii). Then we
 shall say that the orbicurve of type `(1, l-tors)` … under consideration is of type `(1, ℤ/lℤ)`."*
 
-The record model of the Θ-data states this as `Orbicurve.IsThetaRootModel` (`M` is the graph line
+The record model of the Θ-data states this as its theta-root-model condition (`M` is the graph line
 `μ_ℓ` of the Tate structure, `Anabelian/Local.lean`), with the graph quotient of `k^×/q^ℤ`, not of
 the tempered group. This file states the **first clause** on the genuine tempered groups and
 reduces it to MR14's proved domination `zM` and two Galois-theoretic statements:
@@ -58,8 +58,9 @@ nor here.
 
 universe u
 
-open WeierstrassCurve AffOrbicurve Pi1.Orbifold TemperedFundamentalGroups
-  TemperedFundamentalGroups.Kummer KummerTheory KummerTheory.Curve
+open WeierstrassCurve CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
+open AffOrbicurve IsLocalRing KummerTheory KummerTheory.Curve CurvesJacobian.Kummer
+open CurvesJacobian.Cusp TateCurvesTheta TemperedFundamentalGroups TemperedFundamentalGroups.Kummer
 
 noncomputable section
 
@@ -121,6 +122,8 @@ end Cover
 
 section Main
 
+open Iut.Reconstruction.HemiGenuine
+
 variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
   {t : TateParameter K} [t.tateCurve.IsElliptic] (h2 : ‖(2 : K)‖ = 1) (h12 : (12 : K) ≠ 0)
   {s : Kˣ} (hs : s ^ 2 = t.q) {O : ValuationSubring K} (hO : ∀ x : K, x ∈ O ↔ ‖x‖ ≤ 1)
@@ -137,6 +140,7 @@ def ThetaRootTemp : Prop :=
   TateObject.piY (A := (dataX t.tateCurve).A) (tateDataX O hO hs h12) (valX hC (V := V))
       (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) ≤ (iota hgp hC O hV).range
 
+variable (ℓ M) in
 /-- **The field-theoretic input**: every `σ ∈ H_L` of `X` (fixing the generic point) whose
 transport `φσφ⁻¹` fixes MR14's level `K(E_{q^{N_j}}) = levelQN j` fixes `L_X̲`. A statement about
 function fields; **no published source in this form, not proved**; expected true only when `M` is
@@ -146,6 +150,7 @@ def ThetaRootField (j : ℕ) : Prop :=
     galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ ∈ (levelQN h2 h12 hs j).fixingSubgroup →
       σ ∈ (galoisData E ℓ M false).HL
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- `tempToPi` of `tempPiXEquiv γ` is the class of `φσφ⁻¹` for a lift `σ ∈ H_X` of
 `tempToPi γ` (as `tempToPi_iota`, without the cover). -/
 theorem tempToPi_tempPiXEquiv (γ : TempPi (dataXG E) O V hV) (σ : (dataXG E).H)
@@ -163,14 +168,14 @@ theorem tempToPi_tempPiXEquiv (γ : TempPi (dataXG E) O V hV) (σ : (dataXG E).H
 /-- **Reduction of [EtTh] Def. 2.5(i) (first clause) on the genuine tempered groups**:
 `CoverEtale` and `ThetaRootField hC j` (any `j`) imply `Π^tp_Y ≤ ι(Π^tp_X̲)`. Uses MR14's
 proved domination `zM` at level `j`. -/
-theorem thetaRootTemp_of (hEt : CoverEtale E hgp) (j : ℕ) (hF : ThetaRootField h2 h12 hs hgp hC j) :
-    ThetaRootTemp h2 h12 hs hO hgp hC hV := by
+theorem thetaRootTemp_of (hEt : CoverEtale E hgp) (j : ℕ) (hF : ThetaRootField h2 h12 hs ℓ M hC j) :
+    ThetaRootTemp h12 hs hO hgp hC hV := by
   intro γ hγ
   have hZ := zM h2 h12 hs O hO (valX hC (V := V)) (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) j hγ
   set γ' := (tempPiXEquiv hC O hV).symm γ with hγ'
   have hγγ : tempPiXEquiv hC O hV γ' = γ := (tempPiXEquiv hC O hV).apply_symm_apply γ
   obtain ⟨σ, hσ⟩ := QuotientGroup.mk_surjective (tempToPi (dataXG E) O V hV γ')
-  have hlift := tempToPi_tempPiXEquiv hs hO hC hV γ' σ hσ
+  have hlift := tempToPi_tempPiXEquiv hC hV γ' σ hσ
   rw [hγγ] at hlift
   have hfix := (mem_range_muL_iff_forall (transcendental_tau t.tateCurve) (hemiL_open t)
     (levelQN h2 h12 hs j) (isOpen_levelQN h2 h12 hs j) O _ _ γ).1 hZ
