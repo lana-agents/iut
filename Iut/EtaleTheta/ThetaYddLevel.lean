@@ -195,6 +195,142 @@ lemma evalTate_psiTwo_ne {u : Kˣ} (hu : OffOrbit t u) (hu4 : OffOrbit t (u ^ (2
   obtain ⟨n, hn⟩ := (t.mem_qpowers_iff _).1 h4
   exact hu4 n hn
 
+include h2 in
+/-- **The level coordinates of `Ÿ'_2` are `[2]^*x`, `[2]^*y`** (identity principle on Tate values:
+`(sqrtPow hs 2) = t`, and `[2]^*x` has the value `X(u²)` at `u`). -/
+theorem levelCoords_zero :
+    (levelCoords h2 h12 hs 0).1 =
+        pb t.tateCurve 2 (algebraMap (TateRing t) (TateField t) (xE t.tateCurve)) ∧
+      (levelCoords h2 h12 hs 0).2 =
+        pb t.tateCurve 2 (algebraMap (TateRing t) (TateField t) (mkT t Polynomial.X)) := by
+  have hval : LevelVals h12 hs (N := 2 * (0 + 1)) (Nat.mul_pos two_pos (Nat.succ_pos 0))
+      (pb t.tateCurve 2 (algebraMap (TateRing t) (TateField t) (xE t.tateCurve)))
+      (pb t.tateCurve 2 (algebraMap (TateRing t) (TateField t) (mkT t Polynomial.X))) := by
+    intro u hu hu4
+    have hψ := evalTate_psiTwo_ne h2 h12 hu hu4
+    obtain ⟨hum, hv⟩ := hasTateValue_mulByNHom (m := 2) h2 hu hψ
+    rw [sqrtPow_two_eq hs]
+    refine ⟨?_, ?_⟩
+    · have h1 := hv (xE t.tateCurve)
+      rw [algebraMap_mulByNHom_eq_pb t.tateCurve 2,
+        show xE t.tateCurve = mkT t (Polynomial.C Polynomial.X) from rfl, evalTate_mkT,
+        Polynomial.evalEval_C, Polynomial.eval_X] at h1
+      exact h1
+    · have h1 := hv (mkT t Polynomial.X)
+      rw [algebraMap_mulByNHom_eq_pb t.tateCurve 2, evalTate_mkT] at h1
+      simpa using h1
+  exact ⟨(eq_levelCoords h2 h12 hs 0 hval).1.symm, (eq_levelCoords h2 h12 hs 0 hval).2.symm⟩
+
+omit [CompleteSpace K] [IsUltrametricDist K] in
+/-- `[2]^*x` is the `x`-coordinate of the generic double (`mulByTwoEndo`). -/
+lemma pb_two_genX (h2K : (2 : K) ≠ 0) :
+    pb t.tateCurve 2 (genX t.tateCurve.toAffine) =
+      mulByTwoEndo h2K (genX t.tateCurve.toAffine) := by
+  classical
+  simp only [pb, mulByNEndoAlgHom_apply]
+  rw [mulByNEndo_genX, two_nsmul, genericPoint_add_self h2K]
+  rfl
+
+set_option maxHeartbeats 1000000 in
+-- the Tate parameter `sqrtPow hs 2` is `t` only propositionally
+include h2 in
+/-- **`σ` fixing `K(E_{q²})` and `√(τ − X(s))` fixes `K(E_q[2])`** (the `L 0`-half of
+`ThetaYddCompat`, on the Tate curve): for `σ ∈ Gal(Ω/K(τ))` fixing `levelQN 0` and a square root
+`w` of `τ − X(s)` (`s² = q`), `σ` fixes the field `mulByNField 2` of the `[2]`-covering. -/
+theorem fix_mulByNField_two (σ : Ω ≃ₐ[K₀ K τ] Ω) (hσ : σ ∈ (levelQN h2 h12 hs 0).fixingSubgroup)
+    {w : Ω} (hw : w ^ 2 = τ - algebraMap K Ω (t.X s)) (hσw : σ w = w) :
+    ∀ z ∈ mulByNField t.tateCurve 2, σ z = z := by
+  classical
+  haveI := isElliptic_sqrtPow h12 hs 0
+  have h2K : (2 : K) ≠ 0 := two_ne_zero
+  obtain ⟨zx, -, hρz, -, -⟩ := exists_iota_xy h2 h12 hs 0
+  obtain ⟨hgX, hgY⟩ := levelCoords_zero h2 h12 hs
+  set T := sqrtPow hs (2 * (0 + 1)) (Nat.mul_pos two_pos (Nat.succ_pos 0)) with hTdef
+  have hTt : T = t := sqrtPow_two_eq hs
+  have hsT : s ^ 2 = T.q := by rw [hTdef, sqrtPow_q]; norm_num
+  set ι : TateField T →ₐ[K] Ω := (mulByNEmb t.tateCurve (2 * (2 * (0 + 1)))).comp
+      (pullbackT (levelCoords h2 h12 hs 0).1 (levelCoords h2 h12 hs 0).2
+        (isTPoint_levelCoords h2 h12 hs 0) (transcendental_levelCoords h2 h12 hs 0)) with hιdef
+  set ρ := transT h12 (offOrbit_neg_one T h2) with hρdef
+  have hfix : ∀ c, ρ c = c → σ (ι c) = ι c := fun c hc =>
+    (IntermediateField.mem_fixingSubgroup_iff _ _).1 hσ _
+      (IntermediateField.subset_adjoin _ _ ⟨_, ⟨c, hc, rfl⟩, rfl⟩)
+  -- `ι` on the generators: `ι(x) = φ₂(x)`, `ι(y) = φ₂(y)`
+  have hm42 := mulByNEmb_comp_pb_mul (E := t.tateCurve) (m := 2) 2
+  have hιX : ι (genX T.tateCurve.toAffine) =
+      mulByNEmb t.tateCurve 2 (genX t.tateCurve.toAffine) := by
+    rw [hιdef, AlgHom.comp_apply]
+    erw [pullbackT_genX]
+    rw [hgX]
+    exact DFunLike.congr_fun hm42 _
+  have hιY : ι (genY T.tateCurve.toAffine) =
+      mulByNEmb t.tateCurve 2 (genY t.tateCurve.toAffine) := by
+    rw [hιdef, AlgHom.comp_apply]
+    erw [pullbackT_genY]
+    rw [hgY]
+    exact DFunLike.congr_fun hm42 _
+  -- the `2`-torsion points `P(s)`, `P(−1)` of `E_T`
+  have hmem : ∀ v : Kˣ, (∀ n : ℤ, (T.q : K) ^ n * (v : K) ≠ 1) →
+      T.tateCurve.toAffine.Equation (T.X v) (T.Y v) := fun v hv => T.tatePoint_mem' h12 hv
+  have tame : TameResidueChar K := ⟨h2, h12⟩
+  have hsn : s ∉ T.qpowers := by simpa using pm_s_notMem hsT 1 (by simp)
+  have hss : s * s ∈ T.qpowers := ⟨1, by
+    change T.q ^ (1 : ℤ) = s * s
+    rw [zpow_one, ← hsT, sq]⟩
+  have hn1 : (-1 : Kˣ) ∉ T.qpowers := fun h =>
+    ((T.mem_qpowers_iff _).1 h).elim fun n hn => offOrbit_neg_one T h2 n hn
+  have hn11 : (-1 : Kˣ) * -1 ∈ T.qpowers := by rw [neg_one_mul, neg_neg]; exact one_mem _
+  have hYs := tate_Y_twoTors T h2 h12 hsn hss
+  have hY1 := tate_Y_twoTors T h2 h12 hn1 hn11
+  have hoff : OffOrbit T s := fun n hn => hsn ((T.mem_qpowers_iff s).2 ⟨n, hn⟩)
+  have hPs : T.tateCurve.toAffine.Equation (T.X s) (-T.X s / 2) := hYs ▸ tateEquation h12 hoff
+  have het : T.X s ≠ T.X (-1) := by
+    intro h
+    have hpt : T.tatePoint hmem tame s = T.tatePoint hmem tame (-1) := by
+      rw [T.tatePoint_of_notMem hmem tame hsn, T.tatePoint_of_notMem hmem tame hn1,
+        Point.some.injEq]
+      exact ⟨h, by rw [hYs, hY1, h]⟩
+    have hm : (-1 : Kˣ) * s ∈ T.qpowers := by
+      rw [← T.tatePoint_eq_zero_iff hmem tame, T.tatePoint_mul, hpt, ← T.tatePoint_mul,
+        neg_one_mul, neg_neg, T.tatePoint_one]
+    exact pm_s_notMem hsT (-1) (by simp) hm
+  -- the anti-invariant element `g = √([2]^*x − X(s))`
+  set g := TwoTors.sqrtTT T.tateCurve.toAffine (T.X s) with hgdef
+  have hρg : ρ g = -g :=
+    TwoTors.translateEndo_sqrtTT (tateCurve_a₁ T) (tateCurve_a₂ T) (tateCurve_a₃ T) h2K hPs
+      (tateEquation h12 (offOrbit_neg_one T h2)) hY1 het
+  have hg2 : ι g ^ 2 = τ - algebraMap K Ω (t.X s) := by
+    rw [← map_pow, TwoTors.sqrtTT_sq (tateCurve_a₁ T) (tateCurve_a₂ T) (tateCurve_a₃ T) h2K hPs,
+      map_sub, AlgHom.commutes,
+      TwoTors.map_mulByTwoEndo_genX (tateCurve_a₁ T) (tateCurve_a₂ T) (tateCurve_a₃ T) h2K ι,
+      hιX, hιY, hTt,
+      ← TwoTors.map_mulByTwoEndo_genX (tateCurve_a₁ t) (tateCurve_a₂ t) (tateCurve_a₃ t) h2K
+        (mulByNEmb t.tateCurve 2), ← pb_two_genX h2K, ← AlgHom.comp_apply,
+      mulByNEmb_comp_pb, embE_genX]
+  have hg0 : g ≠ 0 := by
+    intro h
+    rw [h, map_zero, zero_pow two_ne_zero, eq_comm, sub_eq_zero] at hg2
+    exact transcendental_tau t.tateCurve (hg2 ▸ isAlgebraic_algebraMap _)
+  have h2F : (2 : TateField T) ≠ 0 := by
+    have h := (algebraMap K (TateField T)).injective.ne h2K
+    rwa [map_ofNat, map_zero] at h
+  have h2Ω : (2 : Ω) ≠ 0 := by
+    have h := (algebraMap K Ω).injective.ne h2K
+    rwa [map_ofNat, map_zero] at h
+  have hall := fix_of_involution_of_sign (B := K₀ K τ) ι ρ (transT_transT_negOne h2 h12 T) h2F
+    h2Ω hρz hρg hg0 σ hfix (hw.trans hg2.symm) hσw
+  have hext : ((σ : Ω ≃ₐ[K₀ K τ] Ω).toAlgHom.restrictScalars K).comp
+      (mulByNEmb t.tateCurve 2) = mulByNEmb t.tateCurve 2 := by
+    refine algHom_ext_genXY ?_ ?_
+    · change σ (mulByNEmb t.tateCurve 2 (genX t.tateCurve.toAffine)) = _
+      rw [← hιX]
+      exact hall _
+    · change σ (mulByNEmb t.tateCurve 2 (genY t.tateCurve.toAffine)) = _
+      rw [← hιY]
+      exact hall _
+  rintro _ ⟨f, rfl⟩
+  exact DFunLike.congr_fun hext f
+
 end Level
 
 end Iut.EtaleTheta
