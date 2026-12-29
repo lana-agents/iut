@@ -59,7 +59,8 @@ variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
 
 include hi in
 /-- **"At `Π_v`, the Kummer character of the Gaussian factor on an open subgroup of `G_{K_v}` is
-computed from the theta class, at points over a finite extension of `K_v`"**: `ThetaGaussRecoveredExtG`
+computed from the theta class, at points over a finite extension of `K_v`"**:
+`ThetaGaussRecoveredExtG`
 at the data of `D` (see the module docstring). **A definition (a statement).** -/
 abbrev ThetaGaussRecoveredExt (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ) : Prop :=
   ThetaGaussRecoveredExtG (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
