@@ -111,7 +111,8 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   them (`thetaFrob`) and the Kummer map `kumFrob` (tempered Kummer map, restriction to `Π^tp_Ÿ`,
   pull-back along `ι`), with `kumFrob (thetaFrob N) = thetaClassPull … N` **by definition**. The
   unit part of IUT II Prop. 3.3 (Kummer classes of the constants = restricted unit Kummer classes
-  of `K_v`, needs the compatibility of `ι` with the augmentations) is not proved; injectivity of `kumV` is `Kummer.kumV_injective` (WP-KUMINJ).
+  of `K_v`, needs the compatibility of `ι` with the augmentations) is not proved; injectivity of `kumV` is
+  `Kummer.kumV_injective` (WP-KUMINJ).
 * **The Kummer poly-isomorphism `∞Ψ^{×μ}_env ≅ Ψ^ss_cns(†D⊢_△)^{×μ}_v`** (IUT II Cor. 4.6 (ii)):
   not constructed; `thm22_ii_V` quantifies over all homomorphisms `φ` instead.
 * **(bv)**: the natural isomorphism `Πμ ⊗ Q/Z ≅ ∞Ψ^μ_env` of IUT II Rem. 1.5.2 needs the direct
