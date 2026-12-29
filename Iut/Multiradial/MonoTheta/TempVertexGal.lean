@@ -115,7 +115,7 @@ theorem isClopen_setOf_apply_mem (x : Ω) (s : Set Ω) :
         rwa [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply] at this
       rw [h2]
       exact hσ
-    · simp [MulAction.mem_stabilizer_iff]
+    · simp
   refine ⟨?_, ho s⟩
   rw [← isOpen_compl_iff]
   exact ho sᶜ
@@ -136,21 +136,23 @@ def decompGal (V' : ValuationSubring Ω) : Subgroup (Ω ≃ₐ[K₀ k t] Ω) whe
 theorem isClosed_decompGal (V' : ValuationSubring Ω) :
     IsClosed (decompGal (k := k) (t := t) V' : Set (Ω ≃ₐ[K₀ k t] Ω)) := by
   have h : (decompGal (k := k) (t := t) V' : Set (Ω ≃ₐ[K₀ k t] Ω)) =
-      ⋂ x : Ω, {σ | σ x ∈ (if x ∈ V' then (V' : Set Ω) else (V' : Set Ω)ᶜ)} := by
+      ⋂ x : Ω, {σ | σ x ∈ V' ↔ x ∈ V'} := by
     ext σ
     simp only [Set.mem_iInter, Set.mem_setOf_eq]
-    refine ⟨fun hσ x => ?_, fun hσ x => ?_⟩
-    · by_cases hx : x ∈ V'
-      · simpa [hx] using (hσ x).2 hx
-      · simpa [hx] using fun h => hx ((hσ x).1 h)
-    · have := hσ x
-      by_cases hx : x ∈ V'
-      · simp only [hx, if_true] at this
-        exact ⟨fun _ => hx, fun _ => this⟩
-      · simp only [hx, if_false, Set.mem_compl_iff, SetLike.mem_coe] at this
-        exact ⟨fun h => absurd h this, fun h => absurd h hx⟩
+    rfl
   rw [h]
-  exact isClosed_iInter fun x => (isClopen_setOf_apply_mem x _).isClosed
+  refine isClosed_iInter fun x => ?_
+  by_cases hx : x ∈ V'
+  · have : {σ : Ω ≃ₐ[K₀ k t] Ω | σ x ∈ V' ↔ x ∈ V'} = {σ | σ x ∈ (V' : Set Ω)} := by
+      ext σ
+      simp [hx]
+    rw [this]
+    exact (isClopen_setOf_apply_mem x _).isClosed
+  · have : {σ : Ω ≃ₐ[K₀ k t] Ω | σ x ∈ V' ↔ x ∈ V'} = {σ | σ x ∈ (V' : Set Ω)ᶜ} := by
+      ext σ
+      simp [hx]
+    rw [this]
+    exact (isClopen_setOf_apply_mem x _).isClosed
 
 end Krull
 
@@ -165,6 +167,7 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
 def fixRGal : Subgroup (Ω ≃ₐ[K₀ k t] Ω) :=
   ⨅ r : D.R, MulAction.stabilizer (Ω ≃ₐ[K₀ k t] Ω) (algebraMap D.R Ω r)
 
+omit [CharZero k] [IsAlgClosed Ω] in
 theorem isClosed_fixRGal : IsClosed (fixRGal D : Set (Ω ≃ₐ[K₀ k t] Ω)) := by
   rw [fixRGal, Subgroup.coe_iInf]
   exact isClosed_iInter fun r =>
@@ -250,6 +253,7 @@ def geomDecompAut (h : geomDecomp D₁ V') : Ω ≃ₐ[D₁.R] Ω :=
     rw [MulAction.mem_stabilizer_iff, AlgEquiv.smul_def] at this
     exact this
 
+omit [IsGalois (K₀ k t) Ω] in
 theorem geomDecompAut_mem (h : geomDecomp D₁ V') :
     geomDecompAut h ∈ decompositionGroup D₁.R V' := fun x => h.2.1.2 x
 
@@ -257,6 +261,7 @@ theorem galoisToH_geomDecompAut (h : geomDecomp D₁ V') :
     galoisToH (D := D₁) (geomDecompAut h) = (h : D₁.H) :=
   Subtype.ext (AlgEquiv.ext fun _ => rfl)
 
+set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 400000 in
 -- `DivisionMonoid (Pi D₁)` is slow to find
 /-- **Every element of `vertexGal η` is the image of a moved Galois element** (proved). For
@@ -289,7 +294,9 @@ theorem exists_vertexHom_eq [IsReduced D₁.R] [Subsingleton D₁.A] (h : geomDe
     apply Subtype.ext
     change tempToPi D₁ O V hV b0 = (transportPi D₁ O V hV V' hV' η)⁻¹ * ((h : D₁.H) : Pi D₁) *
       (transportPi D₁ O V hV V' hV' η)⁻¹⁻¹
-    rw [hpi, inv_inv]
+    rw [hpi]
+    exact congrArg (fun c => (transportPi D₁ O V hV V' hV' η)⁻¹ * ((h : D₁.H) : Pi D₁) * c)
+      (inv_inv _).symm
 
 /-- **`vertexGal η` lies in the image `T` of `Δ^tp_X̲`** (proved; `exists_vertexHom_eq`). -/
 theorem vertexGal_le_range [IsReduced D₁.R] [Subsingleton D₁.A] :
@@ -303,7 +310,7 @@ set_option synthInstance.maxHeartbeats 400000 in
 /-- **The statement `CoverVertexGal η T`** (a `Prop` definition, not proved here): the moved
 vertex candidate `vertexGal η` is commutative, and the image of every `b ∈ Δ^tp_X̲ ∩ Ker χ_T`
 lies in `vertexGal η · Z(Δ_X^Θ)`. -/
-def CoverVertexGal (T : TateObject.Data O D₁.R) : Prop :=
+def CoverVertexGal [Subsingleton D₁.A] (T : TateObject.Data O D₁.R) : Prop :=
   (∀ x ∈ vertexGal hH hHL O hV hV' η, ∀ y ∈ vertexGal hH hHL O hV hV' η, x * y = y * x) ∧
     ∀ b : (augT D₁ O V hV).ker,
       (b : TempPi D₁ O V hV) ∈ (TateObject.character (A := D₁.A) T V hV).ker →
