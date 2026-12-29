@@ -103,7 +103,7 @@ theorem exists_comp_evalRingHom {S : Type*} [Fintype S] [DecidableEq S] {B : S �
   have hsum : ∑ x, (Pi.single x 1 : Π x, B x) = 1 := Finset.univ_sum_single 1
   obtain ⟨x, hx⟩ : ∃ x, g (Pi.single x 1) ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h1 := congrArg g hsum
     rw [map_sum, map_one, Finset.sum_eq_zero fun x _ => h x] at h1
     exact zero_ne_one h1
@@ -113,12 +113,13 @@ theorem exists_comp_evalRingHom {S : Type*} [Fintype S] [DecidableEq S] {B : S �
     have h3 := congrArg g h2
     rw [map_mul] at h3
     exact mul_left_cancel₀ hx (h3.trans (mul_one _).symm)
-  refine ⟨x, { toFun := fun b => g (Pi.single x b)
-                map_one' := hidem
-                map_mul' := fun a b => by rw [← map_mul, ← Pi.single_mul]
-                map_zero' := by rw [Pi.single_zero, map_zero]
-                map_add' := fun a b => by rw [Pi.single_add, map_add] }, ?_⟩
-  ext φ
+  let g₁ : B x →+* Ω :=
+    { toFun := fun b => g (Pi.single x b)
+      map_one' := hidem
+      map_mul' := fun a b => by rw [← map_mul, ← Pi.single_mul]
+      map_zero' := by rw [Pi.single_zero, map_zero]
+      map_add' := fun a b => by rw [Pi.single_add, map_add] }
+  refine ⟨x, g₁, RingHom.ext fun φ => ?_⟩
   change g φ = g (Pi.single x (φ x))
   calc g φ = g φ * g (Pi.single x 1) := by rw [hidem, mul_one]
     _ = g (φ * Pi.single x 1) := by rw [map_mul]
@@ -128,7 +129,7 @@ theorem exists_comp_evalRingHom {S : Type*} [Fintype S] [DecidableEq S] {B : S �
         by_cases h : y = x
         · subst h
           simp
-        · simp [Pi.single_apply, h]
+        · simp [h]
 
 /-! ### Levels with trivial `H` from models -/
 
@@ -144,7 +145,7 @@ onto the trivial group). -/
 def trivLevel (C : EtaleCode R) : FiniteLevel R A where
   toEtaleCode := C
   H := ⊥
-  surjective a := ⟨1, Subgroup.one_mem _, Subsingleton.elim _ _⟩
+  surjective _ := ⟨1, Subgroup.one_mem _, Subsingleton.elim _ _⟩
 
 instance (C : EtaleCode R) : Subsingleton (trivLevel A C).H :=
   inferInstanceAs (Subsingleton (⊥ : Subgroup (SemilinearAut R A (LevelRing R C.n C.I))))
@@ -210,10 +211,10 @@ end Defs
 
 section Step1
 
-variable {K : Type u} [Field K] [CharZero K] {O : ValuationSubring K} [IsDiscreteValuationRing O]
+variable {K : Type u} [Field K] {O : ValuationSubring K}
   {R : Type u} [CommRing R] [Algebra K R]
   {A : Type u} [Group A] [MulSemiringAction A R] [SMulCommClass A K R] [Subsingleton A]
-  {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+  {Ω : Type u} [Field Ω] [Algebra R Ω]
 
 section Ind
 
@@ -235,7 +236,8 @@ theorem exists_evAlg_comp (s : D.level.B →ₐ[R] Ω) :
   obtain ⟨x, g₁, hg⟩ := exists_comp_evalRingHom
     ((s : D.level.B →+* Ω).comp (D.E.symm : D.Alg →+* D.level.B))
   have key : ∀ y : D.level.B, s y = g₁ (D.ev x y) := fun y => by
-    have := congrArg (fun g : D.Alg →+* Ω => g (D.E y)) hg
+    have := DFunLike.congr_fun hg (D.E y)
+    rw [IndData.ev_apply]
     simpa using this
   refine ⟨x, { toRingHom := g₁, commutes' := fun r => ?_ }, ?_⟩
   · change g₁ (algebraMap R X'.Lv.L.B r) = algebraMap R Ω r
@@ -272,13 +274,9 @@ def levelHomInd (hX : IndFaithful X') (Lv : Level O R A) [Subsingleton Lv.L.H] (
           Spec.map (CommRingCat.ofHom (D.ev x)) := by
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
       rfl
-    rw [h, Category.assoc, D.specMap_ev_j, ← Category.assoc, ← hj, Category.assoc]
+    rw [h, Category.assoc, D.specMap_ev_j, ← Category.assoc, hj, Category.assoc]
 
 end Ind
-
-variable [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
-  [PerfectField (IsLocalRing.ResidueField O)]
-  [Algebra.Smooth K R] [IsDomain R] [Finite A] [IsAlgClosed Ω]
 
 /-- **Step 1: `LevelCofinal` from domination of models of connected covers** (proved). -/
 theorem levelCofinal_of_dominated (T : Set (Level O R A)) (hT : T.Countable) (hne : T.Nonempty)
@@ -297,9 +295,12 @@ theorem levelCofinal_of_dominated (T : Set (Level O R A)) (hT : T.Countable) (hn
   have he : (e.hom ≫ e.inv).φ.f = AlgHom.id R X.Lv.L.B := by
     rw [Iso.hom_inv_id]
     rfl
-  change (t.comp (f.comp (evAlg D x))).comp e.inv.φ.f = s
-  rw [← AlgHom.comp_assoc, ht, hs₁, AlgHom.comp_assoc]
-  change s.comp (e.hom ≫ e.inv).φ.f = s
+  have h1 : ∀ z, t (f z) = s₁ z := fun z => DFunLike.congr_fun ht z
+  have h2 : ∀ w, s₁ (evAlg D x w) = s (e.hom.φ.f w) := fun w => DFunLike.congr_fun hs₁ w
+  ext y
+  change t (f (evAlg D x (e.inv.φ.f y))) = s y
+  rw [h1, h2]
+  change s ((e.hom ≫ e.inv).φ.f y) = s y
   rw [he]
   rfl
 
@@ -411,7 +412,7 @@ lemma countable_classicalLevels (S : Set (EtaleCode R)) (hS : S.Countable)
   rintro Lv ⟨C, hC, p, hp, h, rfl, -⟩
   exact Set.mem_biUnion hC (Set.mem_biUnion hp ⟨h, rfl⟩)
 
-variable [IsScalarTower K R Ω] [IsDomain R] [Algebra.Etale R R]
+variable [IsDomain R]
 
 /-- **Step 2: the four named statements give a countable nonempty set of good levels dominating
 every model of every connected finite étale cover** (proved). -/
@@ -462,7 +463,8 @@ theorem exists_dominated_of_classical (hE : EtaleCountable R) (hL : RegularModel
       rw [← Category.assoc, hpe, hjψ₀]
       rfl
     · ext b
-      simp
+      change s₁ (σ.symm (σ b)) = s₁ b
+      rw [AlgEquiv.symm_apply_apply]
   refine ⟨classicalLevels A Ω S M, countable_classicalLevels S hS M hMc, ?_, ?_, key⟩
   · obtain ⟨Lv, hLv, -⟩ := key R (fun _ he => IsIdempotentElem.iff_eq_zero_or_one.1 he)
       (ModelCode.trivial O) (Spec.map (CommRingCat.ofHom (strMap O R R)) ≫
