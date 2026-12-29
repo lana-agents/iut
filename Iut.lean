@@ -228,6 +228,7 @@ import Iut.EtaleTheta.MulByNInversion
 import Iut.EtaleTheta.MulByNTorsion
 import Iut.EtaleTheta.MulByTwoInertia
 import Iut.EtaleTheta.RigidSystems
+import Iut.EtaleTheta.TateBaseChange
 import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
@@ -270,6 +271,8 @@ import Iut.EtaleTheta.ThetaCuspTame
 import Iut.EtaleTheta.ThetaDelta
 import Iut.EtaleTheta.ThetaDivision
 import Iut.EtaleTheta.ThetaEvalPoints
+import Iut.EtaleTheta.ThetaExtPoints
+import Iut.EtaleTheta.ThetaExtPointsSys
 import Iut.EtaleTheta.ThetaIsogeny
 import Iut.EtaleTheta.ThetaKerTheta
 import Iut.EtaleTheta.ThetaLevel
@@ -601,6 +604,8 @@ import Iut.Multiradial.MonoTheta.ThetaClassVAutLift
 import Iut.Multiradial.MonoTheta.ThetaClassVUnique
 import Iut.Multiradial.MonoTheta.ThetaCommTempV
 import Iut.Multiradial.MonoTheta.ThetaEvalAdapted
+import Iut.Multiradial.MonoTheta.ThetaEvalExt
+import Iut.Multiradial.MonoTheta.ThetaEvalExtV
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.PrimeStrip.Arc
