@@ -316,7 +316,142 @@ theorem not_galFibreSurj_of_cover
   let H : TempObj O R A := OrbGal.obj D hX hpU hcU
   have hH : galO O R A Ω H := ⟨Lv₁, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, hdim₁, z₁, D, hX, ⟨t₀⟩, hgal, hidem, hsym, hact, hss, hdom, ⟨Iso.refl _⟩⟩
-  sorry
+  -- its base point
+  haveI := hpU.connectedSpace
+  obtain ⟨e₀, he₀⟩ := hpU.isCoveringMap.surjective_of_connectedSpace (Lv₁.sp V hV t₀)
+  let q₀ : PreFibre Ω V hV H := OrbGal.basePre D hX hpU hcU V hV t₀ e₀ he₀
+  let y : (tempFibre O R A V hV).obj H := Quotient.mk _ q₀
+  -- the map `e : H ⟶ X₀`
+  let X₀ := TateObject.X₀ (A := A) T
+  haveI hsub : Subsingleton (X₀.Lv.L.B →ₐ[R] Ω) :=
+    inferInstanceAs (Subsingleton ((TateObject.unitLevel R A).B →ₐ[R] Ω))
+  let mX : X₀.Lv.L.B →ₐ[R] X₁.Lv.L.B := m₁ T R'
+  have hθX : ∀ s : D.S, (((1 : D.S →* X₀.Lv.L.H) s : X₀.Lv.L.H) :
+      SemilinearAut R A X₀.Lv.L.B).a = D.α s := fun _ => Subsingleton.elim _ _
+  have hdSX : 𝟙 X₁.Lv.c.scheme ≫ X₀.Lv.c.toSpec = X₁.Lv.c.toSpec := Category.id_comp _
+  have hdjX : X₁.Lv.j ≫ 𝟙 X₁.Lv.c.scheme =
+      Spec.map (CommRingCat.ofHom (mX : X₀.Lv.L.B →+* X₁.Lv.L.B)) ≫ X₀.Lv.j := by
+    rw [Category.comp_id]
+    rfl
+  obtain ⟨e, -, he⟩ := exists_hom_preMap V hV (Lv := D.lv hX)
+    (hp := OrbGal.isUniversalCovering_proj D hX hpU) (hc := OrbGal.countable_proj D hX hcU)
+    (OrbGal.indℓ D hX mX 1 hθX hdSX hdjX) (OrbGal.indℓ_isEquivariant D hX mX 1 hθX hdSX hdjX)
+    q₀ e₀ rfl (Quotient.out (TateObject.basePoint (A := A) T V hV))
+    (Subsingleton.elim _ _)
+  -- the map `c : H ⟶ coverObj R'`
+  let Y := coverObj O R A R'
+  haveI : IsIso (TemperedFundamentalGroups.ModelCode.trivial O).toSpec :=
+    TemperedFundamentalGroups.ModelCode.instIsIsoSchemeToSpecTrivial
+  let mC : Y.Lv.L.B →ₐ[R] X₁.Lv.L.B := AlgHom.id R X₁.Lv.L.B
+  have hθC : ∀ s : D.S, (((1 : D.S →* Y.Lv.L.H) s : Y.Lv.L.H) :
+      SemilinearAut R A Y.Lv.L.B).a = D.α s := fun _ => Subsingleton.elim _ _
+  let domC : X₁.Lv.c.scheme ⟶ (TemperedFundamentalGroups.ModelCode.trivial O).scheme :=
+    X₁.Lv.c.toSpec ≫ inv (TemperedFundamentalGroups.ModelCode.trivial O).toSpec
+  have hdSC : domC ≫ (TemperedFundamentalGroups.ModelCode.trivial O).toSpec =
+      X₁.Lv.c.toSpec := by
+    simp only [domC, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+  have hdjC : X₁.Lv.j ≫ domC =
+      Spec.map (CommRingCat.ofHom (mC : Y.Lv.L.B →+* X₁.Lv.L.B)) ≫
+        Spec.map (CommRingCat.ofHom (levelStructureMap O R A Y.Lv.L)) ≫
+          inv (TemperedFundamentalGroups.ModelCode.trivial O).toSpec := by
+    simp only [domC]
+    rw [← Category.assoc, X₁.Lv.j_toSpec, ← Category.assoc, ← Spec.map_comp,
+      ← CommRingCat.ofHom_comp]
+    rfl
+  obtain ⟨c, hcℓ, hc⟩ := exists_hom_preMap V hV (Lv := D.lv hX)
+    (hp := OrbGal.isUniversalCovering_proj D hX hpU) (hc := OrbGal.countable_proj D hX hcU)
+    (OrbGal.indℓ D hX mC 1 hθC hdSC hdjC) (OrbGal.indℓ_isEquivariant D hX mC 1 hθC hdSC hdjC)
+    q₀ e₀ rfl qc (AlgHom.ext fun b => by
+      change t₀ (D.ev 1 (OrbGal.indF D mC 1 hθC b)) = _
+      rw [OrbGal.ev₁_indF]
+      rfl)
+  -- the twisted automorphism `T_σ` of `H`
+  let γσ : SemilinearAut R A X₁.Lv.L.B :=
+    ⟨1, σB.toRingEquiv, fun r => by
+      rw [one_smul]
+      exact σB.commutes r⟩
+  have hγ : γσ.a = D.α 1 := Subsingleton.elim _ _
+  have hψ : 𝟙 X₁.Lv.c.scheme ≫ X₁.Lv.c.toSpec = X₁.Lv.c.toSpec := Category.id_comp _
+  have hjγ : X₁.Lv.j ≫ 𝟙 _ =
+      Spec.map (CommRingCat.ofHom (γσ.σ : X₁.Lv.L.B →+* X₁.Lv.L.B)) ≫ X₁.Lv.j := hjσ γσ
+  let Tσ : H ⟶ H := OrbGal.twHom D hX hpU hcU 1 γσ hγ hψ hjγ continuous_id (fun _ => rfl)
+  have hTh : Tσ.h q₀.1.2 = q₀.1.2 := by
+    have h := OrbGal.twHom_h_one D hX hpU hcU 1 γσ hγ hψ hjγ continuous_id (fun _ => rfl) e₀
+    refine h.trans ?_
+    have hsubH : ∀ g g' : (D.lv hX).L.H, g = g' := fun g g' => by
+      obtain ⟨t, rfl⟩ := (D.equivT hX).surjective g
+      obtain ⟨t', rfl⟩ := (D.equivT hX).surjective g'
+      rw [Subsingleton.elim t t']
+    exact congrArg (fun g => OrbGal.Θo D hX hpU hcU ⟨g, e₀⟩) (hsubH _ _)
+  -- `T_σ` does not move the image in `X₀`
+  have he' : (tempFibre O R A V hV).map e y =
+      (tempFibre O R A V hV).map e ((tempFibre O R A V hV).map Tσ y) := by
+    change Quotient.mk _ (preMap V hV e q₀) =
+      Quotient.mk _ (preMap V hV e (preMap V hV Tσ q₀))
+    congr 1
+    apply Subtype.ext
+    refine Prod.ext (Subsingleton.elim _ _) ?_
+    change e.h q₀.1.2 = e.h (Tσ.h q₀.1.2)
+    rw [hTh]
+  -- `T_σ` moves the image in `coverObj R'`
+  let cE : Y ⟶ Y := (etaleToTemp O R A).map (coverEndEt (R := R) (A := A) σ.toAlgHom)
+  have h1 : (tempFibre O R A V hV).map c y = coverFibrePt V hV := by
+    change Quotient.mk _ (preMap V hV c q₀) = _
+    rw [hc]
+    exact Quotient.out_eq _
+  have h2 : (tempFibre O R A V hV).map c ((tempFibre O R A V hV).map Tσ y) =
+      (tempFibre O R A V hV).map cE (coverFibrePt V hV) := by
+    rw [← h1]
+    change Quotient.mk _ (preMap V hV c (preMap V hV Tσ q₀)) =
+      Quotient.mk _ (preMap V hV cE (preMap V hV c q₀))
+    congr 1
+    apply Subtype.ext
+    refine Prod.ext ?_ ?_
+    · have hcf : c.φ.f = OrbGal.indF D mC 1 hθC := congrArg (fun ℓ => ℓ.φ.f) hcℓ
+      refine AlgHom.ext fun x => ?_
+      change t₀ (D.ev 1 (Tσ.φ.f (c.φ.f x))) = t₀ (D.ev 1 (c.φ.f (cE.φ.f x)))
+      rw [hcf]
+      change t₀ (D.ev 1 (OrbGal.twF D 1 γσ hγ (OrbGal.indF D mC 1 hθC x))) =
+        t₀ (D.ev 1 (OrbGal.indF D mC 1 hθC (cE.φ.f x)))
+      rw [OrbGal.ev_twF, one_mul, OrbGal.ev₁_indF, OrbGal.ev₁_indF]
+      rfl
+    · change c.h (Tσ.h q₀.1.2) = c.h q₀.1.2
+      rw [hTh]
+  have h3 : (tempFibre O R A V hV).map cE (coverFibrePt V hV) ≠ coverFibrePt V hV := by
+    intro h
+    obtain ⟨b₀, hb₀⟩ := hne
+    have hE := etaleToTempFibreEquiv_map (O := O) V hV
+      (coverEndEt (R := R) (A := A) σ.toAlgHom) (coverFibrePt V hV)
+    have hP : (etaleToTempFibreEquiv O R A V hV (coverEt R A R') (coverFibrePt V hV) :
+        (coverEt R A R').B →ₐ[R] Ω) = coverPt R A R' Ω := Equiv.apply_symm_apply _ _
+    have hx : (etaleToTempFibreEquiv O R A V hV (coverEt R A R')
+        ((tempFibre O R A V hV).map cE (coverFibrePt V hV)) : (coverEt R A R').B →ₐ[R] Ω) =
+        (etaleToTempFibreEquiv O R A V hV (coverEt R A R') (coverFibrePt V hV) :
+          (coverEt R A R').B →ₐ[R] Ω) := by rw [h]
+    rw [tempFibre_map_apply, hE, hP] at hx
+    have hx' := congrArg (fun (f : (coverEt R A R').B →ₐ[R] Ω) => f ((coverE R A R').symm b₀)) hx
+    apply hb₀
+    simpa [coverPt, coverEndEt] using hx'
+  have hc' : (tempFibre O R A V hV).map c y ≠
+      (tempFibre O R A V hV).map c ((tempFibre O R A V hV).map Tσ y) := by
+    rw [h1, h2]
+    exact fun h => h3 h.symm
+  -- an object of `galO` dominating `(H, y)` and `(Z, z₀)`
+  obtain ⟨hgalO, hdomO, hrigO⟩ := galoisLimitData_galO (R := R) (A := A) V hV hp hR
+  obtain ⟨G, hG, g, f, hf⟩ := hdomO 2 ![⟨H, y⟩, ⟨Z, z₀⟩]
+  let w : G ⟶ H := f 0
+  let u : G ⟶ Z := f 1
+  have hw : (tempFibre O R A V hV).map w g = y := hf 0
+  have hu : (tempFibre O R A V hV).map u g = z₀ := hf 1
+  have hey : (tempFibre O R A V hV).map e y = TateObject.basePoint (A := A) T V hV := by
+    change Quotient.mk _ (preMap V hV e q₀) = _
+    rw [he]
+    exact Quotient.out_eq _
+  have hae : (tempFibre O R A V hV).map (u ≫ a) = (tempFibre O R A V hV).map (w ≫ e) :=
+    hrigO G hG _ _ g (by rw [Functor.map_comp_apply, Functor.map_comp_apply, hu, hw, ha, hey])
+  have hbc : (tempFibre O R A V hV).map (u ≫ b) = (tempFibre O R A V hV).map (w ≫ c) :=
+    hrigO G hG _ _ g (by rw [Functor.map_comp_apply, Functor.map_comp_apply, hu, hw, hb, h1])
+  exact not_surjective_of_shadow _ w u a e b c hae hbc hinj he' hc' (hs V hV G H hG hH w)
 
 end Main
 
