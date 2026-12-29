@@ -38,7 +38,7 @@ change of variables `C • E = E_q`, and a model curve `X̲ = (E, ℓ, M, false)
 * `ThetaYddCompat h2 h12 hs hO hgp hC hV P`: the **compatibility** `ι(P) ⊆ Π^tp_Ÿ`
   (`ι = iota`: `Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` of `ThetaClassTransport.lean`, `Π^tp_Ÿ = piYddotX`
   of the chosen system and MR14's Tate data `tateDataX`). A statement about constructed objects
-  (no class in it); not proved here, see its docstring.
+  (no class in it); proved (`CoordChange.thetaYddCompat_of`), see its docstring.
 * **`thetaClassPull`**: MR14's étale theta class mod `N` of the chosen system on `Π^tp_Ÿ`,
   pulled back to `P` along `ι|_P` and `μ_N(K(Ē_q)^alg) ≅ μ_N(Ω(E))` (`classOfIotaP`), under
   `ThetaYddCompat`. Depends on the data only through `E`, `ℓ`, `M`, `C`, `t`, `s`, `O`, `V`, `P`,
@@ -296,16 +296,16 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 `ι : Π^tp_X̲ → Π^tp_X ≅ Π^tp_{X'}` lies in MR14's `Π^tp_Ÿ = Π^tp_Y ∩ Π^tp_{L 0}` (graph character
 of `tateDataX`, level `L 0`). For `P = Ker(χ, ε)` with `χ` the graph character of the Tate data
 of `X̲` in the coordinates of `C` and `ε` the character of `√(x − e)` (`e = X(q^{1/2})`) this
-is expected true, by an argument not formalised:
+is **proved** (`CoordChange.thetaYddCompat_of`), by:
 (a) naturality of tfg's graph character `TateObject.character` along the cover and along
-`tempPiXEquiv` (tfg has no such lemma), so that `χ = χ_T ∘ ι`; (b) `Π^tp_Y ∩ Ker ε ⊆ Π^tp_{L 0}`:
+`tempPiXEquiv`, so that `χ = χ_T ∘ ι`; (b) `Π^tp_Y ∩ Ker ε ⊆ Π^tp_{L 0}`:
 `L 0` lies in the field of the `[2]`-covering `Ẍ` (`thetaSys_L0`), `√(x − e) ∈ K(E[2])`
 (duplication formula; `x − e` is a square in `K(E[2])`), so `ε` factors through `Gal(Ẍ/X)`, and
 on `Π^tp_Y` the kernel of `ε` is `Π^tp_Y ∩ Π^tp_Ẍ` (the image of `Π^tp_Y` in `E[2]` is
 `μ_2 = ⟨−1⟩`, and the Weil pairing of the `2`-torsion point `q^{1/2}` of `ε` with `−1` is
 nontrivial).
-**Not proved** (flagged; not a published theorem: an inclusion between two constructions of the
-same kind of subgroup; possibly false as formalised if (a) or (b) fails for the Lean objects). -/
+**Proved** by `CoordChange.thetaYddCompat_of` (an inclusion between two constructions of the
+same kind of subgroup); no longer in `scripts/debts.txt`. -/
 def ThetaYddCompat (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) : Prop :=
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO

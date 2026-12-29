@@ -22,8 +22,8 @@ for the theta class `thetaClassV hv N h` (WP-B0c), from:
   is expected only for the theta system);
 * `EtThProp24V hv`: the debt `EtThProp24` (published: [EtTh] Prop. 2.4) for the cover
   `X̲_v → X_v`;
-* `ThetaYCompatV hv`: the flagged identification `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`, `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`
-  (not published; expected true; possibly false as formalised). It implies the flagged
+* `ThetaYCompatV hv`: the identification `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`, `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`
+  (proved: `MonoTheta.thetaYCompatV`). It implies
   `ThetaYddCompatV hv` that the class needs (`thetaYddCompatV_of_thetaYCompatV`).
 
 Results:
@@ -37,9 +37,10 @@ Results:
   the generic consequences `etThCor218i_of_thetaAutLift` (a projection, true by construction) and
   `etThCor218_of_thetaAutLift_of_tempSlimPiX` applied to `thetaAutLift_thetaClassV`.
 
-**Honesty.** None of the three hypotheses is discharged here. `EtThThm16` is an adapted (verify)
-form of Thm. 1.6, `EtThProp24` is published but its hypotheses (stable split reduction, `ℓ` odd)
-are not checked in Lean, and `ThetaYCompatV` has no published source. What is proved is the
+**Honesty.** Of the three hypotheses, `ThetaYCompatV` is proved (`thetaYCompatV`) and the other two
+are not discharged here. `EtThThm16` is an adapted (verify)
+form of Thm. 1.6, and `EtThProp24` is published but its hypotheses (stable split reduction, `ℓ`
+odd) are not checked in Lean. What is proved is the
 deduction (the formal pull-back of `ThetaAutLift` along `ι`, the comparison of the augmentations,
 of the cyclotomic characters and of the Kummer cocycles along `omegaEquiv`), not Cor. 2.19(iii).
 -/
@@ -65,13 +66,13 @@ def EtThProp24V (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.
 
 /-- **`ι⁻¹(Π^tp_Y) = Π^tp_Y̲` and `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲` at `v ∈ V^bad`**
 (`CoordChange.ThetaYCompat` at the data of `X̲_v`, `P_Y = piYTemp hv`, `P_Ÿ = piYddTemp hv`).
-**Flagged, not proved; not a published statement** (expected true, possibly false as formalised;
-see the generic docstring), recorded in `scripts/debts.txt`. -/
+**Proved** (`MonoTheta.thetaYCompatV`, from `CoordChange.thetaYCompat_of`; see the generic
+docstring); no longer in `scripts/debts.txt`. -/
 def ThetaYCompatV : Prop :=
   CoordChange.ThetaYCompat (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff
     hgp_Xv_le (tateS hv).hC (Vv_comap D v) (piYTemp hv) (piYddTemp hv)
 
-/-- `ThetaYCompatV` implies `ThetaYddCompatV` (the flagged hypothesis needed for the class). -/
+/-- `ThetaYCompatV` implies `ThetaYddCompatV` (the hypothesis needed for the class). -/
 theorem thetaYddCompatV_of_thetaYCompatV (h : ThetaYCompatV hv) : ThetaYddCompatV hv :=
   CoordChange.thetaYddCompat_of_thetaYCompat _ _ _ _ _ _ _ h
 
@@ -88,9 +89,10 @@ def EtThThm16V : Prop :=
 set_option maxHeartbeats 1000000 in
 -- as for `thetaClassV`: unifying the generic objects with those of `K_v` is slow
 /-- **[EtTh] Cor. 2.19(iii), class-level form `ThetaAutLift`, for the theta class of `Π_v`,
-derived from [EtTh] Thm. 1.6** (`EtThThm16V`), [EtTh] Prop. 2.4 (`EtThProp24V`) and the flagged
-`ThetaYCompatV`: an instance of `CoordChange.thetaAutLift_thetaClassPull`. Not a proof of
-Cor. 2.19(iii): the three hypotheses are not discharged. -/
+derived from [EtTh] Thm. 1.6** (`EtThThm16V`), [EtTh] Prop. 2.4 (`EtThProp24V`) and
+`ThetaYCompatV` (proved by `thetaYCompatV`): an instance of
+`CoordChange.thetaAutLift_thetaClassPull`. Not a proof of
+Cor. 2.19(iii): the other hypotheses are not discharged. -/
 theorem thetaAutLift_thetaClassV (hY : ThetaYCompatV hv) (h : ThetaYddCompatV hv)
     (h24 : EtThProp24V D v) (h16 : EtThThm16V hv N) :
     ThetaAutLift (augTemp D v) (psiMu N) (contCocycles (psiMu N)) (piYddTemp_le hv)

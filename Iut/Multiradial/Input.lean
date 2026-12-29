@@ -8,7 +8,7 @@ import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBadH3
-import Iut.Multiradial.PrimeStrip.PivLevelCofinal
+import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.Spec
@@ -98,23 +98,35 @@ abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 
 /-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
 `scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
-`PivLevelCofinal` (cofinal levels with models of `X̲_v`; **no published source in this form**,
-expected true, `PrimeStrip/PivLevelCofinal.lean`) and `PivGalSurj` (tempered Galois theory;
-since WP-GALOI for tfg's open-immersion class `galOI`, `PrimeStrip/GalOI.lean`: not proved, no
-refutation known; its former `galO` form `PivGalSurjO` is refuted modulo two named inputs,
-`PrimeStrip/PivGalSurjFalse.lean`).
-Since WP-CTBL the countability input `PivCountable` is no longer part of the bundle: it is
-proved from `PivLevelCofinal` (`pivCountable_of_levelCofinal`, `Phase1StripHyp.pivCountable`). -/
+the four statements on finite étale covers and regular models of `X̲_v` of WP-PLC
+(`PrimeStrip/PivLevelCofinalModels.lean`): `PivEtaleCountable` and `PivModelsCountable` (**not
+published in this form**; consequences of [SGA1] and Krasner's lemma, resp. of [Liu] §9.2–9.3),
+`PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7), and
+`PivGalSurj` (tempered Galois theory; since WP-GALOI for tfg's open-immersion class `galOI`,
+`PrimeStrip/GalOI.lean`: not proved, no refutation known; its former `galO` form `PivGalSurjO` is
+refuted modulo `TateLevelGalV`, `FourGonCoverV`, `PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL
+the countability input `PivCountable` is proved from `PivLevelCofinal`; since WP-PLC
+`PivLevelCofinal` is proved from the four statements (`pivLevelCofinal_of_classical`,
+`Phase1StripHyp.pivLevelCofinal`) and is no longer a conjunct. -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
-    ∀ v : Vnon D, v ∈ D.VBad → PivLevelCofinal D v ∧ PivGalSurj D v
+    ∀ v : Vnon D, v ∈ D.VBad → (PivEtaleCountable D v ∧ PivRegularModel D v ∧
+      PivResolveIndet D v ∧ PivModelsCountable D v) ∧ PivGalSurj D v
+
+variable {D} in
+/-- `PivLevelCofinal D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved,
+`pivLevelCofinal_of_classical`). -/
+theorem Phase1StripHyp.pivLevelCofinal (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
+    PivLevelCofinal D v :=
+  pivLevelCofinal_of_classical D v (h.2 v hv).1.1 (h.2 v hv).1.2.1 (h.2 v hv).1.2.2.1
+    (h.2 v hv).1.2.2.2
 
 variable {D} in
 /-- `PivCountable D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from `PivLevelCofinal`,
 `pivCountable_of_levelCofinal`). -/
 theorem Phase1StripHyp.pivCountable (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
     PivCountable D v :=
-  pivCountable_of_levelCofinal D v (h.2 v hv).1
+  pivCountable_of_levelCofinal D v (h.pivLevelCofinal v hv)
 
 variable {D} in
 /-- The quotient `Π_v ↠ G_v` (debt H3) at every `v ∈ V^non`, from `Phase1StripHyp`. -/

@@ -26,7 +26,7 @@ Here:
   `β ∈ k̄` of `g`.
 * **`thetaGaussRecoveredExt_holds`**: it holds, for every `i ∈ K_v` with `i² = −1`, from the
   named debts `PivCountable`, `PivGalSurj`, `TempDenseV` (through `pivTempDense_of_tempDenseV`;
-  `PivTempDense` is a proved statement since WP-VLINE) and the flagged `ThetaYddCompatV`,
+  `PivTempDense` is a proved statement since WP-VLINE) and the `ThetaYddCompatV`,
   **with no hypothesis on roots of unity in `K_v`**: the extension `K'` and the roots are
   constructed (`exists_finiteExt_roots`).
 * **`exists_thetaGaussRecoveredExt`**: for every `v ∈ V^bad`, `j`, `m` there is `i` (the image
@@ -36,7 +36,7 @@ So the Kummer character of `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` on an op
 `G_{K_v}` is computed from the theta class of `Π_v` at every `v ∈ V^bad`. What remains of WP-PSI3's
 gaps (3)–(7) is listed in the plan (§3.2 row WP-PSI5): only an open subgroup `Fix(T)` (not
 explicit) and level `m`; only `(q_v^{(j+1)²})^ℓ` (`X̲_v`); the sign `svSign` undetermined; the
-flagged `ThetaYddCompatV`; the debts above.
+`ThetaYddCompatV`; the debts above.
 -/
 
 universe u
@@ -74,7 +74,7 @@ set_option maxHeartbeats 4000000 in
 include hi in
 /-- **The Gaussian factor is recovered from the theta class of `Π_v` at every `v ∈ V^bad`**
 (proved from `PivCountable`, `PivGalSurj`, the statement `PivTempDense` (proved from `TempDenseV`,
-see `thetaGaussRecoveredExt_holds_of_tempDenseV`) and the flagged `ThetaYddCompatV hv`;
+see `thetaGaussRecoveredExt_holds_of_tempDenseV`) and the `ThetaYddCompatV hv`;
 **no hypothesis on roots of unity in `K_v`**): `ThetaGaussRecoveredExt` holds.
 `thetaGaussRecoveredExtG_holds` with
 `T_E = {√(x − e)}` (`moved_mem_piYddTemp`) and `PsiLGPTheta.sv_zpow_neg_sq`. -/
@@ -89,7 +89,7 @@ theorem thetaGaussRecoveredExt_holds (hc : PivCountable D v) (hsurj : PivGalSurj
 
 include hi in
 /-- **`thetaGaussRecoveredExt_holds` with `TempDenseV` in place of `PivTempDense`** (proved from
-the named debts `PivCountable`, `PivGalSurj`, `TempDenseV` and the flagged `ThetaYddCompatV hv`;
+the named debts `PivCountable`, `PivGalSurj`, `TempDenseV` and the `ThetaYddCompatV hv`;
 `pivTempDense_of_tempDenseV`). -/
 theorem thetaGaussRecoveredExt_holds_of_tempDenseV (hc : PivCountable D v)
     (hsurj : PivGalSurj D v) (hd : TempDenseV D v) (h : ThetaYddCompatV hv)
@@ -110,7 +110,7 @@ theorem exists_sqrt_neg_one_Kv : ∃ i : (Kv D v)ˣ, i ^ 2 = -1 := by
   exact ⟨Units.mk0 _ h0, Units.ext (by simp [sq, hf])⟩
 
 /-- **WP-PSI5 at every bad place** (proved from `PivCountable`, `PivGalSurj`, the statement
-`PivTempDense` and the flagged `ThetaYddCompatV`; see
+`PivTempDense` and the `ThetaYddCompatV`; see
 `exists_thetaGaussRecoveredExt_of_tempDenseV`): for every `v ∈ V^bad`, `j` and `m` there are
 `i ∈ K_v` with `i² = −1` and the data of `ThetaGaussRecoveredExt` — points over the evaluation
 points in a
@@ -124,7 +124,7 @@ theorem exists_thetaGaussRecoveredExt (hc : PivCountable D v) (hsurj : PivGalSur
   exact ⟨i, hi, thetaGaussRecoveredExt_holds hv hi hc hsurj hd h j m⟩
 
 /-- **`exists_thetaGaussRecoveredExt` with `TempDenseV` in place of `PivTempDense`** (proved from
-`PivCountable`, `PivGalSurj`, `TempDenseV` and the flagged `ThetaYddCompatV`). -/
+`PivCountable`, `PivGalSurj`, `TempDenseV` and the `ThetaYddCompatV`). -/
 theorem exists_thetaGaussRecoveredExt_of_tempDenseV (hc : PivCountable D v)
     (hsurj : PivGalSurj D v) (hd : TempDenseV D v) (h : ThetaYddCompatV hv)
     (j : Fin (Iut.Wall.nC D)) (m : ℕ) :

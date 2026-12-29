@@ -32,7 +32,7 @@ Proved here (no hypothesis):
 Named hypotheses:
 
 * **`EtThProp24`** (debt, published): [EtTh] Prop. 2.4 for the cover `X̲ → X`;
-* **`ThetaYCompat`** (flagged, **not published**, possibly false as formalised):
+* **`ThetaYCompat`** (proved: `CoordChange.thetaYCompat_of`):
   `ι⁻¹(Π^tp_Y) = P_Y`, `ι⁻¹(Π^tp_Ÿ) = P_Ÿ`; implies `ThetaYddCompat`;
 * **`EtThThm16Pull`**: the debt `EtThThm16` at the chosen system and the base point `φ(V)`.
 
@@ -262,16 +262,15 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 
 /-- **`ι⁻¹(Π^tp_Y) = P_Y` and `ι⁻¹(Π^tp_Ÿ) = P_Ÿ`** for subgroups `P_Y`, `P_Ÿ` of `Π^tp_X̲`
 (`ι = iota`, `Π^tp_Y`, `Π^tp_Ÿ` of MR14's Tate data `tateDataX` and the chosen theta system).
-**Not a published statement; flagged, not proved** (an identification of two constructions of
-the same subgroups, like `ThetaYddCompat`, which is the `→` direction of the second conjunct, see
-`thetaYddCompat_of_thetaYCompat`). For `P_Y = Ker χ`, `P_Ÿ = Ker(χ, ε)` of the genuine `Π_v` it is
-expected true: (a) naturality of tfg's graph character along the cover and along `tempPiXEquiv`
-(not in tfg), and the fact that the `ℤ`-covering `Y → X` factors through `X̲` with `Y → X̲` the
+**Proved** (`CoordChange.thetaYCompat_of`; no longer in `scripts/debts.txt`): an identification
+of two constructions of the same subgroups, like `ThetaYddCompat`, which is the `→` direction of
+the second conjunct, see `thetaYddCompat_of_thetaYCompat`). For `P_Y = Ker χ`,
+`P_Ÿ = Ker(χ, ε)` of the genuine `Π_v` the argument is: (a) naturality of tfg's graph character
+along the cover and along `tempPiXEquiv`, and the fact that the `ℤ`-covering `Y → X` factors
+through `X̲` with `Y → X̲` the
 universal combinatorial covering of `X̲` (the quotient defining `X̲` factors through the graph
 character, [EtTh] Def. 2.5(i)), so `ι⁻¹(Π^tp_Y) = Π^tp_Y̲`; (b) for `Ÿ`, the argument of
-`ThetaYddCompat` (Weil pairing) and `[Π^tp_Y : Π^tp_Ÿ] = 2 = [Π^tp_Y̲ : Π^tp_Ÿ̲]`. Unverified in
-Lean;
-**possibly false as formalised**. -/
+`ThetaYddCompat` (Weil pairing) and `[Π^tp_Y : Π^tp_Ÿ] = 2 = [Π^tp_Y̲ : Π^tp_Ÿ̲]`. -/
 def ThetaYCompat (PY PYdd : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) : Prop :=
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO
@@ -307,9 +306,9 @@ def EtThThm16Pull : Prop :=
   class `thetaClassTemp` of the **chosen** theta system (`thetaSysEta`, `thetaSysC1`) at the base
   point `φ(V)`, mod `N`;
 * `h24 : EtThProp24 …` — the named debt [EtTh] Prop. 2.4 (published) for the cover `X̲ → X`;
-* `hY : ThetaYCompat …` — the flagged identification `ι⁻¹(Π^tp_Y) = P_Y`, `ι⁻¹(Π^tp_Ÿ) = P_Ÿ`
-  (not published); `h1 : ThetaYddCompat …` is needed for the class to exist and follows from
-  `hY` (`thetaYddCompat_of_thetaYCompat`).
+* `hY : ThetaYCompat …` — the identification `ι⁻¹(Π^tp_Y) = P_Y`, `ι⁻¹(Π^tp_Ÿ) = P_Ÿ`
+  (proved by `thetaYCompat_of`); `h1 : ThetaYddCompat …` is needed for the class to exist and
+  follows from `hY` (`thetaYddCompat_of_thetaYCompat`).
 
 The proof is `thetaAutLift_pull` (formal) at `ι`, `gkEquivOf (omegaEquiv hC)` and `muMap`, with
 `augT_iota`, `muEquiv_psiMu`, `mem_contCocycles_iff_transport` (proved here) and

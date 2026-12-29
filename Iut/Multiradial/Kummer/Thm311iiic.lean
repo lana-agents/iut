@@ -40,9 +40,9 @@ WP-iii3's `lim_N` theta monoids (`Kummer/ThetaLink3.lean`) at the level `J = Π_
 
 ## What is constructed, and from which inputs (honesty requirement (1))
 
-All objects are at `v ∈ V^bad` and take the flagged `h : ThetaYddCompatV hv` as an **explicit
-hypothesis** (debts.txt line `ThetaYddCompatV`: no published source, expected true, **possibly
-false as formalised**; `thetaClassV` needs it to exist). Apart from `h` they depend on `D` and `v`
+All objects are at `v ∈ V^bad` and take `h : ThetaYddCompatV hv` as an **explicit
+hypothesis** (proved by `thetaYddCompatV hv`, WP-YDD; `thetaClassV` needs it to
+exist). Apart from `h` they depend on `D` and `v`
 only through the inputs of WP-iii3's `infPsiEnv` (`Π_v` with its canonical Galois presentation,
 `Π_Ÿ̲`, `K_v ⊆ Ω`, chosen `N`-th roots for the Kummer classes, MR14's chosen theta system pulled
 back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lattice or on an
@@ -89,9 +89,10 @@ back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lat
   isomorphisms, [EtTh] Cor. 2.19 (i)) is the named debt `EtThCor219Cyc` (reduced, not discharged;
   `MonoTheta/GenuineRigidity.lean`, `etThCor219Cyc_thetaClassV`). It is not used here.
 * **Stabilization under automorphisms of `Π_v`** (lifting to the environments, [EtTh] Cor. 2.18):
-  `MonoTheta.etThCor218_thetaClassV` under the debts `EtThThm16V`, `EtThProp24V`, the flagged
-  `ThetaYCompatV` and `TempSlimPiX`. Not included in `Thm311iiicV`, to keep further debts out of
-  `thm311`. The theta monoids `thetaMonoidTheta` are not shown to be preserved by `Aut(Π_v)`:
+  `MonoTheta.etThCor218_thetaClassV` under the debts `EtThThm16V`, `EtThProp24V`, and
+  `TempSlimPiX` (`ThetaYCompatV` is proved, `thetaYCompatV`). Not included in `Thm311iiicV`, to
+  keep further debts out of `thm311`. The theta monoids `thetaMonoidTheta` are not shown to be
+  preserved by `Aut(Π_v)`:
   `ThetaAutLift` allows an arbitrary cocycle `κ` of `G_{K_v}` (not only unit Kummer classes).
 * **`n,◦R ⥲ n+1,◦R` and the permutation symmetries.** `R^bad` is computed from `D` and `v` with
   no vertex argument, so the poly-isomorphisms induced by permutations of the étale-picture are
@@ -196,7 +197,7 @@ lemma map_kumV_le (h : ThetaYddCompatV hv) : (unitsKv D v).map (kumV hv) ≤ inf
   le_unitsOf_envOf
 
 /-- **The `×μ`-Kummer map `O^×_{K_v} → ∞Ψ^{×μ}_env`** at `v ∈ V^bad` (level `J = Π_v`):
-`a ↦ [kumV a]`. Under the flagged `ThetaYddCompatV hv` (needed for `∞Ψ_env`). Not shown to be
+`a ↦ [kumV a]`. Under the `ThetaYddCompatV hv` (needed for `∞Ψ_env`). Not shown to be
 injective modulo `μ(K_v)` (module docstring). -/
 def kumXmuV (h : ThetaYddCompatV hv) : unitsKv D v →* infPsiXmu hv h :=
   xmuOfHom (kumV hv) (unitsKv D v) (map_kumV_le hv h)
@@ -222,8 +223,8 @@ theorem infPsiPerp_inf_infPsiUnits (h : ThetaYddCompatV hv) (hc : PivCountable D
   perpOf_inf_unitsOf (infTheta_pow_notMem hv h (thetaGeomNontriv hv h hc hs))
 
 /-- **IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`, the part that is stated** (for the data
-`R^bad` = WP-iii3's `lim_N` theta monoids at the level `J = Π_v`, under the flagged
-`h : ThetaYddCompatV hv`). Conjuncts, and how each holds:
+`R^bad` = WP-iii3's `lim_N` theta monoids at the level `J = Π_v`, under
+`h : ThetaYddCompatV hv` (proved, WP-YDD)). Conjuncts, and how each holds:
 
 1. (av) of Thm. 2.2 (ii): `∞θ_env ∈ ∞Ψ⊥_env ⊆ ∞Ψ_env` and `∞Ψ^μ_env ⊆ ∞Ψ⊥_env` (WP-iii3,
    `thm22_ii_V`; `∞θ_env ∈ ∞Ψ⊥_env` and `∞Ψ^μ_env ⊆ ∞Ψ⊥_env` hold **by definition** of `∞Ψ⊥_env`).
@@ -264,7 +265,7 @@ def Thm311iiicV (h : ThetaYddCompatV hv) : Prop :=
         φ.comp ((xmuProj (infPsiEnv hv h)).comp (torsToUnits (infPsiEnv hv h)))
 
 /-- **`Thm311iiicV`** (IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`, the part that is stated), from
-the flagged `ThetaYddCompatV hv` and the debts `PivCountable D v`, `PivGalSurj D v` (both
+the `ThetaYddCompatV hv` and the debts `PivCountable D v`, `PivGalSurj D v` (both
 conjuncts of `Phase1StripHyp`). Assembled from WP-iii3 (`thm22_ii_V`, `envTrans`), WP-F2
 (`infTheta_notMem_infPsiUnits'`, `infPsiUnits_eq'`) and this file. Not a proof of (iii)(c); see
 `Thm311iiicV`. -/

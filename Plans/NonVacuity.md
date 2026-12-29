@@ -204,7 +204,9 @@ was `PivGalSurj` (§3.4), whose former `galO` form, now `PivGalSurjO`, is refute
 before WP-GALOI (the refuted statement is now `PivGalSurjO`, `not_pivGalSurjO`).
 
 `Phase1StripHyp D` (`Iut/Multiradial/Input.lean:101`) is
-`(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, PivLevelCofinal D v ∧ PivGalSurj D v`.
+`(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, (PivEtaleCountable D v ∧ PivRegularModel D v ∧
+PivResolveIndet D v ∧ PivModelsCountable D v) ∧ PivGalSurj D v` (since WP-PLC, PR #129; before:
+`PivLevelCofinal D v ∧ PivGalSurj D v`, and `PivLevelCofinal` is now proved from the four).
 `Π_v` (`Iut/Multiradial/PrimeStrip/Local.lean:248`) is the tempered `π₁` of `X̲_v` at `V^bad`
 and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the constants.
 
@@ -227,7 +229,10 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
   covers (finitely many of each degree, by topological finite generation); models are taken up to
   domination via regular proper models plus finite sequences of blow-ups at closed points
   (countably many, as the residue field is finite), and indeterminacy is resolved by such
-  blow-ups (Liu, Algebraic Geometry and Arithmetic Curves §9.2).
+  blow-ups (Liu, Algebraic Geometry and Arithmetic Curves §9.2). Since WP-PLC (PR #129) it is
+  **proved** from four named statements following this sketch (`PivEtaleCountable`,
+  `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`; `PrimeStrip/PivLevelCofinalModels.lean`),
+  which replace it in `Phase1StripHyp`.
   * `PivCountable` (`PrimeStrip/PivTemp.lean:176`) is now **proved** from it
     (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); it is no longer a
     conjunct. It is cofinality, not countability of all subgroups.
@@ -284,7 +289,7 @@ modulo `TateLevelGalV`, `FourGonCoverV`, for
    Lean projects;
 2. `hEl` for `F_mod` (for the `D` of §5: `G_ℚ` very elastic): published, big project;
 3. `Phase1StripHyp D` for one `D` (e.g. the `D` of §5): `DeltaCharacteristic` (reduced to two
-   local class field theory statements), `PivLevelCofinal`, `PivGalSurj` at the places of `V^bad`
+   local class field theory statements), the four WP-PLC statements, `PivGalSurj` at the places of `V^bad`
    (for the `D` of §5, the places of `F_mod = ℚ` where `E₃` is multiplicative, of residue
    characteristic `≠ 2, ℓ`). Its former `galO` form (`PivGalSurjO`) is **false as formalised** (§3.4,
    WP-GFS2) unless `TateLevelGalV` or `FourGonCoverV` fails; WP-GALOI (PR #130) restated `PivGalSurj` for

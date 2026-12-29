@@ -229,10 +229,12 @@ import Iut.EtaleTheta.MulByNTorsion
 import Iut.EtaleTheta.MulByTwoInertia
 import Iut.EtaleTheta.RigidSystems
 import Iut.EtaleTheta.TateBaseChange
+import Iut.EtaleTheta.TateCharNatural
 import Iut.EtaleTheta.TateCoordChange
 import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
+import Iut.EtaleTheta.TateTwoTorsSqrt
 import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
@@ -299,6 +301,10 @@ import Iut.EtaleTheta.ThetaTemperedPoint
 import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
 import Iut.EtaleTheta.ThetaValues
+import Iut.EtaleTheta.ThetaYCompatProof
+import Iut.EtaleTheta.ThetaYddChi
+import Iut.EtaleTheta.ThetaYddLevel
+import Iut.EtaleTheta.ThetaYddProof
 import Iut.EtaleTheta.Wall
 import Iut.Frobenioid.Angular.Category
 import Iut.Frobenioid.Angular.Circle
@@ -608,6 +614,7 @@ import Iut.Multiradial.MonoTheta.ThetaEvalExt
 import Iut.Multiradial.MonoTheta.ThetaEvalExtV
 import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
+import Iut.Multiradial.MonoTheta.ThetaYddV
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
 import Iut.Multiradial.PrimeStrip.ArcCor53
@@ -672,6 +679,7 @@ import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivBadTransfer
 import Iut.Multiradial.PrimeStrip.PivGalSurjFalse
 import Iut.Multiradial.PrimeStrip.PivLevelCofinal
+import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels
 import Iut.Multiradial.PrimeStrip.PivTate
 import Iut.Multiradial.PrimeStrip.PivTateB
 import Iut.Multiradial.PrimeStrip.PivTateFrob

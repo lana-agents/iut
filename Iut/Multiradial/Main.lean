@@ -54,7 +54,7 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
     Prop. 3.5 (ii)(c) (no theta values, no log-link, not inside the packets); the étale-like
     Gaussian monoids at `V^bad` need the theta class and the evaluation sections of `Π_v`, which
     are not constructed at the genuine `Π_v` (WP-B0b, WP-B2a), and are not used; WP-B0c (PR #73,
-    merged) gives `thetaClassV` only under the flagged hypothesis `ThetaYddCompatV`, unused here;
+    merged) gives `thetaClassV` only under the hypothesis `ThetaYddCompatV`, unused here;
     since WP-RAW3 also (b') `Raw.splitPosF` (`Multiradial/RawSplit.lean`): the positions in the
     packets `I^ℚ(P_j)_p` (summand `w`, every label `t`, tensored with `1`'s; IUT III,
     Prop. 3.1 (ii)) of the splitting monoids at the bad places `w` (IUT III, Prop. 3.5 (ii)(c)),
@@ -119,11 +119,11 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 
 `Phase1StripHyp D` (defined in `Multiradial/Input.lean` since WP-Λ2, so that `Lattice/` can be
 imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
-`DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivLevelCofinal` (cofinal levels with models;
-no published source in this form, WP-CTBL; `PivCountable` is proved from it) and `PivGalSurj`
-(tempered Galois theory, [André]; since WP-GALOI for tfg's open-immersion class `galOI`). It has
-a line of its own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's class `galO`) is
-false as formalised unless one of two named inputs fails (WP-GFS2,
+`DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), the four WP-PLC statements on finite étale covers
+and regular models of `X̲_v` (`PivLevelCofinal` and `PivCountable` are proved from them) and
+`PivGalSurj` (tempered Galois theory, [André]; since WP-GALOI for tfg's open-immersion class
+`galOI`). It has a line of its own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
+class `galO`) is false as formalised unless one of two named inputs fails (WP-GFS2,
 `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`); its counterexample is not in `galOI`
 (`PrimeStrip/GalOICounter.lean`), and no refutation of the current `Phase1StripHyp D` is known.
 (The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`, is proved:

@@ -132,7 +132,35 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # resolution of indeterminacy by blow-ups of closed points, Liu AGAC §9.2; the countability itself is not in the literature
 # in this form). Count: definitions, statement and docstrings in PivLevelCofinal.lean, Input.lean, Main.lean, Thm311.lean.
 # PivGalSurj 76 -> 77 (re-wrapped docstring in Thm311.lean).
-PivLevelCofinal	22	WP-CTBL	cofinal levels with models (trivial H) of the Galois presentation of X_v (since WP-GALOI only for the levels of objects of tfg's galOI, a weaker statement); no published source in this form
+# WP-PLC (2026-12-29, PR #129, PrimeStrip/PivLevelCofinalModels.lean): PivLevelCofinal is no longer a named debt; its
+# line is removed. It is PROVED (pivLevelCofinal_of_classical; generic levelCofinal_of_classical, Step 1
+# levelCofinal_of_dominated: tfg's galClassO unfolded, a geometric point of the induced level Prod_{x:S} B_1 lies on one
+# factor, map (f o ev_x, psi >> inc_x) into the induced level; Step 2 exists_dominated_of_classical: levels (C.B, H = bot,
+# good model)) from four new named statements about X_v (generic Props EtaleCountable, RegularModelExists,
+# ResolveIndeterminacy, GoodModelsCountable, instantiated at the ring of X_v as the Piv* names below; as for LevelCofinal,
+# only the instantiated names are ratcheted). A "good model" (IsGoodModel) of B: closed O-subscheme c of P^m_O, j : Spec B
+# -> c over O, all stalks regular local rings, j an open immersion and scheme-theoretically dominant, special fibre
+# connected of dimension <= 1. Phase1StripHyp now contains the four statements instead of PivLevelCofinal
+# (Phase1StripHyp.pivLevelCofinal); PivLevelCofinal stays a defined Prop (pass-through, 22 mentions, not ratcheted).
+# PivEtaleCountable: NOT PUBLISHED IN THIS FORM (expected true). Consequence of [SGA1] Exp. V 4-5 (Galois theory of finite
+# etale covers), Exp. IX Thm 6.1 (homotopy exact sequence), Exp. XIII Cor 2.12 (geometric pi_1 topologically finitely
+# generated) and Krasner (finitely many extensions of K_v of each degree; Lang ANT Ch. II 5 Prop 14, numbering to be
+# checked); the combination (finitely many open subgroups of each index) is elementary but not formalised.
+# PivRegularModel: Lipman's desingularization (Ann. Math. 107 (1978); Liu AGAC Thm 8.3.44 / Prop 10.1.8, numbering to be
+# checked), Lichtenbaum's projectivity (Liu Thm 8.3.16), Zariski connectedness with Stein factorization (EGA III_1 4.3.2,
+# 4.3.12) for the special fibre. Not verbatim (the four conditions of IsGoodModel are assembled).
+# PivResolveIndet: Liu Cor 4.1.17 (extension to the smooth compactification), Thm 9.2.7 (elimination of indeterminacy by
+# blowing up closed points), Thm 8.1.19 (blow-ups of regular surfaces at closed points are regular); numbering to be
+# checked. Not verbatim.
+# PivModelsCountable: NOT PUBLISHED IN THIS FORM (expected true). Consequence of Liu Thm 9.2.7, Thm 9.2.2 (factorization),
+# Thm 9.3.8 (Castelnuovo: contractions, finitely many per model) and countably many closed points of the special fibres
+# (finite residue field); not formalised.
+PivEtaleCountable	11	WP-PLC	countably many connected finite etale covers of X_v up to isomorphism; not published in this form (SGA1 V, IX 6.1, XIII 2.12, Krasner)
+PivRegularModel	8	WP-PLC	a good (regular, projective, connected special fibre) model of each connected finite etale cover of X_v (Lipman, Lichtenbaum, Zariski)
+PivResolveIndet	8	WP-PLC	every model of a cover of X_v is dominated by a good model (Liu AGAC Thm 9.2.7, resolution of indeterminacy)
+# WP-GALOI (PR #130): LevelCofinal (hence PivLevelCofinal) now quantifies over tfg's galOI only (weaker); levelCofinal_of_dominated
+# adapted (one more field of galClassOI, unused).
+PivModelsCountable	10	WP-PLC	countably many good models of each cover of X_v up to isomorphism; not published in this form (Liu 9.2.2, 9.2.7, 9.3.8)
 # WP-KUMINJ (PR #122, 2026-12-28): no new debt; pass-through only (kumV_injective, kumPsiV_injective, kumPsiVEquiv, finiteIndex_map_piYddTemp/V in Kummer/FrobThetaV.lean and docstrings; the generic p-adic and Galois parts Util/PadicPowInter.lean, MonoTheta/KummerInj.lean use no debt). Recounted after merging main (#116 WP-CYC3): PivCountable 148 -> 160, PivGalSurj 106 -> 118 (incl. the ThetaLink3 pointer to kumV_injective); after merging #121 WP-PSI4: PivCountable 163, PivGalSurj 121, ThetaYddCompatV 148.
 # Merge of main (#115 WP-FROB, #117 WP-PSI3) into PR #116 (WP-CYC3), recounted with shell_lint.sh --debts: PivCountable 140 -> 148, PivGalSurj 98 -> 106, EtThCor219Cyc 30 -> 31 (docstring mentions only; no new debt).
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
@@ -224,8 +252,8 @@ GalFibreSurjOI	32	MR13/WP-GALOI	tempered Galois theory for tfg's galOI (orbifold
 PivGalSurj	166	MR13	GalFibreSurjOI for the presentation DGv D v of X_v (since WP-GALOI; class galOI). Not proved, no refutation known, expected true (see GalFibreSurjOI). Its former galO form is PivGalSurjO (refuted modulo TateLevelGalV, FourGonCoverV)
 PivGalSurjO	17	WP-GALOI (refuted, no consumer)	the former PivGalSurj (GalFibreSurj for tfg's galO at DGv D v). FALSE as formalised unless TateLevelGalV or FourGonCoverV fails (WP-GFS2, not_pivGalSurjO, proved). Kept only as the statement refuted by WP-GFS2; no consumer
 TateLevelGal	14	WP-GFS2 (refutation input)	side conditions of galClassO for tfg's Tate model V(F) in P^2_O (IsSemistableLevel; special fibre noetherian of dim <= 1; j dominant; that it is T0, quasi-sober and connected is PROVED: quasiSober_tateLevel1, connectedSpace_tateLevel1). Hypothesis of not_galFibreSurj_of_cover only. Expected true (2-gon with nodes uv = pi^n, tfg TateNodeGerm), NOT proved; NO published source verbatim for this model ([DR] Deligne-Rapoport VII, not in references/)
-TateLevelGalV	7	WP-GFS2 (refutation input)	TateLevelGal for iut's Tate data tateDataV of X_v. Hypothesis of not_pivGalSurjO only (not_phase1StripHyp removed by WP-GALOI). Expected true, NOT proved; no published source verbatim
-FourGonCoverV	7	WP-GFS2 (refutation input)	a topological double cover R' of X_v (pullback of the 2-isogeny E_{q^2} -> E_q, u -> u) with tfg's FourGon.Input for tateDataV, the deck involution and the fibre property. Hypothesis of not_pivGalSurjO only (not_phase1StripHyp removed by WP-GALOI). Expected true (connected since ell is odd); constructed in iut only for the Tate curve E_q minus O (EtaleTheta exists_fourGonInput), the transport to X_v is NOT done; not a published theorem (elementary geometry of Tate curves)
+TateLevelGalV	8	WP-GFS2 (refutation input)	TateLevelGal for iut's Tate data tateDataV of X_v. Hypothesis of not_pivGalSurjO only (not_phase1StripHyp removed by WP-GALOI). Expected true, NOT proved; no published source verbatim
+FourGonCoverV	8	WP-GFS2 (refutation input)	a topological double cover R' of X_v (pullback of the 2-isogeny E_{q^2} -> E_q, u -> u) with tfg's FourGon.Input for tateDataV, the deck involution and the fibre property. Hypothesis of not_pivGalSurjO only (not_phase1StripHyp removed by WP-GALOI). Expected true (connected since ell is odd); constructed in iut only for the Tate curve E_q minus O (EtaleTheta exists_fourGonInput), the transport to X_v is NOT done; not a published theorem (elementary geometry of Tate curves)
 # WP-PSI4 (2026-12-28, PR #121, MonoTheta/DecompLift.lean, MonoTheta/ThetaEvalAdapted.lean): WP-PSI3 gaps (1), (2) closed.
 # Adapted changes of base point exist from the NEW named debt PivTempDense below (exists_adapted); every sigma in an open
 # subgroup Fix(T) of G_{K_v} is the image of moved evaluation elements at the labels j+1 and 0 (exists_decomp_tau, PROVED:
@@ -394,9 +422,10 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # WP-ARC3 (PR #105): 14 -> 15: the section variable of Lattice/BiCoricArcVert.lean (vertArcVdash_image,
 # StepAll/PathAll/biCoricAll, restrictAll_etalePicture), used, as in BiCoric.lean, for the mono-analyticisation in
 # the vertical arrows at V^non (vertVdash) and for vert_nonempty; it is the third conjunct of thm311_i.
-# WP-GFS2 merge of main 97f1001 (#118): PivGalSurj 163, Phase1StripHyp 34.
 # WP-CTBL (PR #118): Phase1StripHyp 20 -> 28 after merging main (WP-FROB 19 -> 20, WP-GFS 25; PivGalSurj 155 -> 156 for the Thm311 docstring) (Phase1StripHyp.pivCountable and its docstring, Input.lean).
-Phase1StripHyp	32	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivLevelCofinal, PivGalSurj (v in V^bad; PivRatPoint removed, proved; PivCountable proved from PivLevelCofinal), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+# WP-PLC (PR #129): Phase1StripHyp 28 -> 31 (Phase1StripHyp.pivLevelCofinal, its docstring, WP-PLC module docstring); after merging main (#128 WP-GFS2, 34) and the false-as-formalised note in Input.lean: 37; TateLevelGalV and FourGonCoverV 11 -> 12 (same note).
+# WP-GALOI merge of main (#129 WP-PLC, #127): Phase1StripHyp 37 -> 35 (not_phase1StripHyp removed), TateLevelGalV, FourGonCoverV 12 -> 8 (same; Input.lean names them for PivGalSurjO).
+Phase1StripHyp	35	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved; PivCountable proved from PivLevelCofinal, PivLevelCofinal proved from the four WP-PLC statements), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC and
 # CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
 # hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
@@ -476,7 +505,6 @@ AbsTopIIICor110h	30	MR9 (Phase II)	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) at v (
 # needs it): infPsiEnv, infTheta, infTheta_mem, infPsiTors/Units/Xmu/Perp, thm22_ii_V and docstrings.
 # Recounted with shell_lint.sh --debts on the tree merged with main 5485dee (#90 WP-iii2 merged): ThetaYddCompatV 23 -> 46 (also
 # kumV_mem_infPsiUnits, kumV_mem_infPsiTors, envTrans, cohomologous_transV_thetaClassV); ThetaYddCompat 12 -> 14 (kumFrob, kumFrob_thetaFrob in EtaleTheta/ThetaClassFrob.lean).
-ThetaYddCompat	64	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chosen theta system and Tate data tateDataX), iota = cover map Pi^tp_Xu -> Pi^tp_X followed by the transport along the Tate variable change (EtaleTheta/ThetaClassPull.lean). NOT a published statement: an identification of two constructions of the same subgroup (for P = Ker(chi_v, eps_v)); expected true by (a) naturality of tfg's graph character TateObject.character along the cover and along tempPiXEquiv (not available in tfg) and (b) Pi^tp_Y cap Ker eps_v = Pi^tp_Y cap Pi^tp_Xdd <= Pi^tp_{L 0} (L 0 <= field of the [2]-cover Xdd; Weil pairing of q^{1/2} with -1), but unverified and POSSIBLY FALSE as formalised
 # Review fix of PR #97 (∞Ψ_env := M^×_TM·∞θ^ℕ, Kummer/ThetaLink3.lean): ThetaYddCompatV 46 -> 57, pass-through only
 # (infPsiLim, infTheta_mem_infPsiLim, infUnitKum_le_infPsiLim, infPsiEnv_le_infPsiLim, infTheta_mem_infPsiUnits_iff,
 # ThetaGeomNontriv, infTheta_pow_notMem, infTheta_notMem_infPsiUnits, infPsiUnits_eq, infPsiTors_eq). ThetaGeomNontriv is an
@@ -498,7 +526,6 @@ ThetaYddCompat	64	WP-B0c/Phase II	iota(P) <= Pi^tp_Ydd (piYddotX of MR14's chose
 # Merge of main (#108 WP-IIIC, #109 WP-PSI) into PR #110 (WP-RIG), recounted with shell_lint.sh --debts on the merged tree:
 # (Superseded by the merge of #112 below.) ThetaYddCompatV 108 -> 111, EtThThm16V 7 -> 8 (WP-RIG's mentions in ThetaClassVUnique.lean added to main's; no new debt).
 # Merge of main (#102 WP-CYC, #112 WP-PSI2, #113 WP-30b) into PR #110 (WP-RIG), recounted with shell_lint.sh --debts: ThetaYddCompatV 113 -> 116, EtThThm16V 7 -> 8 (WP-RIG's mentions in ThetaClassVUnique.lean added to main's; no new debt).
-ThetaYddCompatV	164	WP-B0c/Phase II	ThetaYddCompat at the genuine Pi_v of D at v in V^bad (P = piYddTemp hv = Ker(chi_v, eps_v)); needed for thetaClassV / envDTheta to exist; same status (no published source, expected true, possibly false as formalised)
 # Second merge of main (#97 WP-iii3, #100 WP-KAPPA2) into PR #92: EtThCor219 stays deleted; recounted with shell_lint.sh --debts: ThetaYddCompat 14 -> 21, ThetaYddCompatV 57 -> 63 (pass-through from the merged files; the PR's own additions are included).
 EtThCor219Cyc	34	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD hv N x with the inputs thetaLV = Pi_Ydd cap (preimage of l.Delta_Theta = [Delta_Xu^Theta, Delta_Xu^Theta] in Delta_X^Theta, X = X_v once-punctured; with the preimage of Delta_Theta, as in b3b1526, it was false) and thetaKV = Pi_Ydd cap (preimage of Ker(Delta_X ->> Delta_X^Theta)); since WP-B0d the ONLY remaining content of the deleted EtThCor219 (per class x: intended, expected true, only for x = the theta class mod N, since its justification etThCor219Cyc_of needs hx13 (vanishing on thetaKV, [EtTh] Prop. 1.3), true only for the theta class (proved for thetaClassV, hx13_thetaClassV); reduces to the undischarged hypotheses of cyclotomicRigidity_env, among them hLgen: thetaLV is generated by thetaKV and geometric commutators, expected true by [EtTh] Prop. 2.12(i) for X = ⊆ X_ (l.Delta_Theta in the commutator subgroup), the Weil pairing (reverse inclusion) and Rem. 2.12.1 (cusp inertia: Ker(Delta^Theta -> Delta^ell) = Delta_Theta on X_, hence l.Delta_Theta); for x = the theta class itself, not its l-th root, the resulting pairing is l times an isomorphism, degenerate for l | N); WP-CYC: at the theta class reduced to ThetaYddCompatV, TempSlimPiX, TempAugSurjV, TempChiGeomV, ThetaCommGenV (state of WP-CYC; since WP-CYC3 the consumer takes ThetaYddCompatV, TempSlimPiX, PivCountable, PivGalSurj, ThetaCommTempV; etThCor219Cyc_thetaClassV_of, MonoTheta/GenuineCyc.lean), hG proved (gkv_center_free); not found false
 # WP-B0d (2026-12-25, PR #92): the ThetaAutLift conjunct of EtThCor219 ([EtTh] Cor. 2.19(iii), class-level) is no longer a
@@ -516,8 +543,19 @@ EtThCor219Cyc	34	WP-B0b/Phase II	[EtTh] Cor. 2.19(i) cyclotomic rigidity of envD
 # recounted with shell_lint.sh --debts: ThetaYddCompat 18 -> 19, ThetaYddCompatV 22 -> 29, EtThCor219Cyc 13 -> 15, TempSlimPiX 42 -> 43.
 EtThProp24	12	WP-B0d/Phase II	[EtTh] Prop. 2.4 (Publ. RIMS 45 (2009), p. 35, references/etth.txt l.1971-2021, PUBLISHED) for the cover X_ -> X: every automorphism of Pi^tp_X_ extends along the cover map coverTempMap to an automorphism of Pi^tp_X (the paper: gamma induces isomorphisms compatible with the natural maps between the Pi^tp's of X, C, Ydd, up to an inner automorphism, absorbed here). Hypotheses of the paper (K finite over Q_p, l odd, split stable reduction) not checked in Lean: claimed only there; possibly false for the general K, l, M of the generic signature
 EtThProp24V	8	WP-B0d/Phase II	instance of the debt EtThProp24 at the cover X_v_ -> X_v of v in V^bad (same statement; K_v finite over Q_p, l >= 5 prime, E_v split multiplicative)
-ThetaYCompat	8	WP-B0d/Phase II	iota^{-1}(Pi^tp_Y) = P_Y and iota^{-1}(Pi^tp_Ydd) = P_Ydd (Pi^tp_Y, Pi^tp_Ydd of MR14's Tate data and chosen theta system; EtaleTheta/ThetaClassPullAutLift.lean); implies ThetaYddCompat (thetaYddCompat_of_thetaYCompat). NOT a published statement: identification of two constructions of the same subgroups; expected true (naturality of tfg's graph character along the cover and tempPiXEquiv, Y -> X_ the universal combinatorial covering of X_, [EtTh] Def. 2.5(i); for Ydd the argument of ThetaYddCompat and index 2 on both sides), unverified and POSSIBLY FALSE as formalised
-ThetaYCompatV	11	WP-B0d/Phase II	ThetaYCompat at the genuine Pi_v of D at v in V^bad (P_Y = piYTemp hv, P_Ydd = piYddTemp hv); same status (no published source, expected true, possibly false as formalised)
+# WP-YDD (PR #127, 2026-12-29): ThetaYddCompat / ThetaYddCompatV DISCHARGED (lines deleted). ThetaYddCompatV is a theorem,
+# MonoTheta.thetaYddCompatV (Multiradial/MonoTheta/ThetaYddV.lean), from the generic CoordChange.thetaYddCompat_of
+# (EtaleTheta/ThetaYddProof.lean): ThetaYddCompat holds for every P <= Ker chi (graph character of the cover's Tate data
+# tateDataCover) that fixes a square root of x - X(s). Ingredients, all proved: naturality of tfg's deck character along
+# temperedPi1Map and the change of geometric point (EtaleTheta/TateCharNatural.lean), hence iota^{-1}(Pi^tp_Y) = Ker chi
+# (EtaleTheta/ThetaYddChi.lean, comap_iota_piY); MR14's (Z_0) (zM); the explicit identities sqrtTT^2 = [2]^*x - e and
+# tau_T(sqrtTT) = -sqrtTT for 2-torsion points (EtaleTheta/TateTwoTorsSqrt.lean, polynomial identities, the computational
+# content of e_2(P,T) = -1); fix_mulByNField_two (EtaleTheta/ThetaYddLevel.lean); thetaSys_L0. No new debt. The identifiers
+# ThetaYddCompat(V) remain as the (now dischargeable) hypothesis of the downstream statements; they are no longer debts.
+# WP-YDD (PR #127): ThetaYCompat / ThetaYCompatV DISCHARGED as well (lines deleted): MonoTheta.thetaYCompatV
+# (Multiradial/MonoTheta/ThetaYddV.lean) from CoordChange.thetaYCompat_of (EtaleTheta/ThetaYCompatProof.lean); the first
+# conjunct is comap_iota_piY, the second is thetaYddCompat_of (one inclusion) and lift_fix_of_iota_mem (the other: L 0 of the
+# chosen system contains phi_2(sqrtTT), sqrtTT_mem_L0, from thetaSys_explicit and levelCoords_zero). No new debt.
 EtThThm16Pull	6	WP-B0d/Phase II	instance of the debt EtThThm16 at the chosen theta system (thetaSysEta, thetaSysC1) of E_q minus O and the base point phi(V) of the pull-back (same statement, same (verify) status and scope; the chosen system is known to satisfy only the conclusions of exists_thetaSys, EtThThm16 is expected only for the theta system)
 EtThThm16V	8	WP-B0d/Phase II	instance of EtThThm16Pull at v in V^bad (K_v finite over Q_p, O its ring of integers: inside the claimed scope of EtThThm16)
 # WP-CYC (2026-12-26, PR #102, MonoTheta/GenuineCyc.lean, EtaleTheta/Env/ThetaCoverGen.lean): EtThCor219Cyc (#13) at the theta

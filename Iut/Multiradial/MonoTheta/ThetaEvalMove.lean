@@ -53,7 +53,7 @@ IUT II Cor. 2.4 (ii), Cor. 2.5 (ii), (iii).
   the label-`0` value `Θ̈(i)` is divided out.
 * At `Π_v`: **`ThetaGaussRatio`**, **`thetaGaussRatio_holds`**: at the base point `Vv D v` of
   `Π_v`, on `Π^tp_Ÿ̲ = piYddTemp hv` with the class `thetaClassV hv (m+1) h` (which exists only
-  under the flagged compatibility `h`, see `ThetaClassV.lean`; it enters only there), label `j + 1`
+  under the compatibility `h` (proved), see `ThetaClassV.lean`; it enters only there), label `j + 1`
   against label `0` gives the Kummer character of `g = (svSign^{j+1} · (q_v^{(j+1)²})^ℓ)^{−1}`,
   i.e. of the element whose Kummer class is `(κ(±1)^{j+1}·gaussEt_j^ℓ)^{−1}`
   (`PsiLGPTheta.sv_zpow_neg_sq`; `gaussEt_j = κ(gaussUnit v j)` by definition).
@@ -92,8 +92,8 @@ WP-B2c); at `Π_v` it depends on `D` through `K_v`, `X̲_v`, its Tate structure,
    `\bar{ℚ}_p → Ω_v`) is not written out. Inflation from `G_{K_v}` to `Π_v` (debt H3 at `V^bad`)
    is not used: the values are computed at elements of `Π_v`. *Written out in
    `ThetaEvalAdapted.lean` (WP-PSI4, `gaussKummer_eval`)* for `σ` fixing `μ_{j+1}`.
-7. **Flagged compatibility.** At `Π_v` the class `thetaClassV` exists only under the flagged
-   compatibility of `ThetaClassV.lean` (no published source; possibly false as formalised); the
+7. **Compatibility hypothesis.** At `Π_v` the class `thetaClassV` takes the compatibility
+   `ThetaYddCompatV` of `ThetaClassV.lean` as a hypothesis (proved, `thetaYddCompatV`); the
    generic results hold for every subgroup satisfying it, and for `thetaClassFull` without it.
 -/
 
@@ -766,7 +766,7 @@ abbrev ThetaGaussRatio (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : �
 
 include hi in
 /-- **The Gaussian factor `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` from the theta class of `Π_v`**
-(proved; takes the flagged `ThetaYddCompatV hv` only because `thetaClassV` needs it):
+(proved; takes the `ThetaYddCompatV hv` only because `thetaClassV` needs it):
 `ThetaGaussRatio` holds. From `thetaGaussRatioG_holds` and `PsiLGPTheta.sv_zpow_neg_sq`. -/
 theorem thetaGaussRatio_holds (h : ThetaYddCompatV hv) (j : Fin (Iut.Wall.nC D)) (m : ℕ)
     (u u₀ : (Kv D v)ˣ) (hu : u ^ (2 * (m + 1)) = evalPoint (sv hv) i ((j.1 + 1 : ℕ) : ℤ))

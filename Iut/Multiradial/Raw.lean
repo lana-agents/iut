@@ -65,7 +65,7 @@ assembles them into `raw D : RawOutput (Input D) LogShell.Ind2At`.
   (`MonoTheta/GaussMonoid.lean`) need the theta class and the evaluation sections of `Π_v` as
   inputs (WP-B0b, WP-B2a open); they are **not** part of the raw output. WP-RAW2 kept this: the
   theta class `thetaClassV` of the genuine `Π_v` (WP-B0c, PR #73, merged) exists only under the
-  flagged hypothesis `ThetaYddCompatV` and is not used, and `Ψ^ss_gau` has no field
+  hypothesis `ThetaYddCompatV` and is not used, and `Ψ^ss_gau` has no field
   values that could be placed into the packets (its values are formal symbols), so (b) is not
   embedded into the packets either. The splitting monoid `Ψ⊥_LGP` itself enters the raw output
   as the component (b') `splitPosF` (`RawSplit.lean`; since WP-PSI defined from the Kummer

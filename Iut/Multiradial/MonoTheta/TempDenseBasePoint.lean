@@ -187,7 +187,7 @@ variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
 
 include hi in
 /-- **`thetaGaussRecovered_holds` with `TempDenseV` in place of `PivTempDense`** (proved from
-the named debts `PivCountable`, `PivGalSurj`, `TempDenseV` and the flagged `ThetaYddCompatV hv`;
+the named debts `PivCountable`, `PivGalSurj`, `TempDenseV` and the `ThetaYddCompatV hv`;
 `pivTempDense_of_tempDenseV`). Same statement and same caveats (gap (3) of WP-PSI3) as
 `thetaGaussRecovered_holds`. -/
 theorem thetaGaussRecovered_holds_of_tempDenseV (hc : PivCountable D v) (hsurj : PivGalSurj D v)

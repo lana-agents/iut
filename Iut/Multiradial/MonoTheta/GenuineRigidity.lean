@@ -73,8 +73,8 @@ Cor. 2.19(iii), which also contains Cor. 2.18(i) and `DeltaCharacteristic`) is n
   consequences below (it is a statement about the class `x`, false for a general `x`);
 * for the theta class `thetaClassV` it is **derived** from the debt `EtThThm16` ([EtTh] Thm. 1.6,
   curve `X_v` of type `(1, 1)`), the published [EtTh] Prop. 2.4 (`EtThProp24V`, the cover
-  `X̲_v → X_v`) and the flagged identification `ThetaYCompatV` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
-  `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`; no published source): `thetaAutLift_thetaClassV`
+  `X̲_v → X_v`) and the identification `ThetaYCompatV` (`ι⁻¹(Π^tp_Y) = Π^tp_Y̲`,
+  `ι⁻¹(Π^tp_Ÿ) = Π^tp_Ÿ̲`; proved, `thetaYCompatV`): `thetaAutLift_thetaClassV`
   (`MonoTheta/ThetaClassVAutLift.lean`). So `EtThThm16` is no longer duplicated by a parallel debt.
 
 The other statements of WP-B0a are **not debts**; they are conclusions:
