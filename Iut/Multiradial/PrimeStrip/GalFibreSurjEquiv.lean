@@ -77,7 +77,8 @@ a topological double cover (the `4`-gon input of tfg's `FourGon`, i.e. the `2`-i
 `E_{q²} → E_q`, `u ↦ u`) and `𝒯_T` the Tate model of the base. `not_galFibreSurj_of_cover`
 (`PrimeStrip/GalFibreCounter.lean`, proved, standard axioms) shows `¬ GalFibreSurj` from the
 hypothesis `TateLevelGal T` (side conditions of `galClassO` for the Tate model: semistable,
-noetherian special fibre of dimension `≤ 1`, `j` dominant; expected true, not proved) and the cover data;
+noetherian special fibre of dimension `≤ 1`, `j` dominant; expected true, not proved) and the
+cover data;
 `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`) instantiate it at
 `DGv D v` with the two named inputs `TateLevelGalV`, `FourGonCoverV` (expected true, not
 proved). So `GalFibreSurj` and `PivGalSurj` are marked **false as formalised (modulo these

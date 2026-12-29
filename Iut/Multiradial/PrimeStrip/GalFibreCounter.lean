@@ -117,7 +117,8 @@ trivial group `Unit₁` (the scheme case of `galClassO`). -/
 noncomputable abbrev tateLevel₁ (T : TateObject.Data O R) : Level O R OrbGal.Unit₁ :=
   TateObject.level (A := OrbGal.Unit₁) T
 
-/-- **The special fibre of the Tate model is quasi-sober** (proved: a closed subspace of a scheme). -/
+/-- **The special fibre of the Tate model is quasi-sober** (proved: a closed subspace of a
+scheme). -/
 lemma quasiSober_tateLevel₁ [IsReduced R] (T : TateObject.Data O R) :
     QuasiSober (tateLevel₁ T).Z := by
   have hcl : IsClosed (specialFibre (tateLevel₁ T).c.toSpec) :=
