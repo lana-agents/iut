@@ -99,8 +99,10 @@ abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 /-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
 `scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
 `PivLevelCofinal` (cofinal levels with models of `X̲_v`; **no published source in this form**,
-expected true, `PrimeStrip/PivLevelCofinal.lean`) and `PivGalSurj` (tempered Galois theory).
-Since WP-CTBL the countability input `PivCountable` is no longer part of the bundle: it is
+expected true, `PrimeStrip/PivLevelCofinal.lean`) and `PivGalSurj` (tempered Galois theory;
+since WP-GALOI for tfg's open-immersion class `galOI`, `PrimeStrip/GalOI.lean`: not proved, no
+refutation known; its former `galO` form `PivGalSurjO` is refuted modulo two named inputs,
+`PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL the countability input `PivCountable` is no longer part of the bundle: it is
 proved from `PivLevelCofinal` (`pivCountable_of_levelCofinal`, `Phase1StripHyp.pivCountable`). -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧

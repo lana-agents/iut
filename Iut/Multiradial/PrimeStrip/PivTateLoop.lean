@@ -3,7 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.Multiradial.PrimeStrip.BasePoint
+import Iut.Multiradial.PrimeStrip.GalOI
 import Iut.Multiradial.PrimeStrip.FibreIso
 import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivTate
@@ -23,13 +23,14 @@ point `x₀` (`TateObject.basePoint`) of the `ℤ`-torsor `Φ(X₀)` (`X₀ = Ta
   value `d`. **`GaloisLimit.exists_loop_of_deckCharacter_eq`** (proved; formal, from (dom) only)
   is the converse.
 * **`TateLoopV hv`** (a named statement, **not proved**; see its docstring and
-  `scripts/debts.txt`): the case `d = 1` for an orbifold Galois object (`galO`) at the base point
-  `Vv D v` of `Π_v`.
+  `scripts/debts.txt`): the case `d = 1` for an orbifold Galois object with an open-immersion
+  model map (tfg's `galOI`; `galO` before WP-GALOI) at the base point `Vv D v` of `Π_v`.
 * **`exists_chiTemp_eq_one`** (proved from `PivCountable`, `PivGalSurj` and `TateLoopV`):
   some `α ∈ Π_v` has `χ_v(α) = 1`. Transitivity of `Π_v` on the fibres of the orbifold Galois
-  objects is `GaloisLimit.exists_fibreAut_app_eq` (`PrimeStrip/FibreIso.lean`), with (gal),
-  (dom), (rig) of tfg's `galoisLimitData_galO`, nonempty fibres (`nonempty_fibre_galClassO`),
-  the surjectivity of fibre maps `PivGalSurj` and the dominating sequence `PivCountable`.
+  objects of `galOI` is `GaloisLimit.exists_fibreAut_app_eq` (`PrimeStrip/FibreIso.lean`), with
+  (gal), (dom), (rig) of tfg's `galoisLimitData_galOI`, nonempty fibres
+  (`nonempty_fibre_galClassOI`), the surjectivity of fibre maps `PivGalSurj` (for `galOI`) and the
+  dominating sequence `PivCountable` (for `galO`, restricted to `galOI` by `hctblOI_of_hctbl`).
 * **`tateLoopV_of_chiTemp_eq_one`** (proved, no debt): conversely, an `α` with `χ_v(α) = 1`
   gives `TateLoopV hv` (from (dom)). So, given `PivCountable` and `PivGalSurj`, `TateLoopV hv`
   is **equivalent** to `∃ α, χ_v(α) = 1`; it is not a stronger statement.
@@ -107,8 +108,8 @@ abbrev X₀V : TempObj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v
   TateObject.X₀ (A := (DGv D v).A) (tateDataV hv)
 
 /-- **Named statement `TateLoopV`** (NOT proved; no verbatim published source; expected true;
-see `scripts/debts.txt`): some orbifold Galois object `G` (tfg's `galO`) of `X̲_v` with a
-morphism `f : G ⟶ X₀` has, at the base point `Vv D v`, fibre points `g, g'` with `f(g) = x₀`
+see `scripts/debts.txt`): some orbifold Galois object `G` with an open-immersion model map
+(tfg's `galOI`; tfg's `galO` before WP-GALOI) of `X̲_v` with a morphism `f : G ⟶ X₀` has, at the base point `Vv D v`, fibre points `g, g'` with `f(g) = x₀`
 (tfg's `TateObject.basePoint`) and `f(g') = deck(1) · x₀`. Geometrically: the connected
 `ℤ`-covering `X₀` of the special fibre is "connected for the fibre functor", in the sense that
 one Galois covering over it reaches both sheets `0` and `1` above `x₀`; in tempered Galois theory
@@ -120,42 +121,54 @@ It is the case `d = 1` of the loop hypothesis of tfg's Theorem B, which tfg prov
 `d ≠ 1` (module docstring). -/
 def TateLoopV : Prop :=
   ∃ G : TempObj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A,
-    galO (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Genuine.Ω (Xv D v).E) G ∧
+    galOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Genuine.Ω (Xv D v).E) G ∧
     ∃ (f : G ⟶ X₀V hv) (g g' : (PhiV D v).obj G),
       (PhiV D v).map f g = TateObject.basePoint (tateDataV hv) (Vv D v) (Vv_comap D v) ∧
       (PhiV D v).map f g' = FibreAut.deckAct (F := PhiV D v) (X₀V hv)
         (TateObject.deck (tateDataV hv)) (Multiplicative.ofAdd 1)
         (TateObject.basePoint (tateDataV hv) (Vv D v) (Vv_comap D v))
 
-/-- (gal), (dom), (rig) of the orbifold Galois objects of `X̲_v` at `Vv D v` (tfg's
-`galoisLimitData_galO`; no debt). -/
-theorem galoisLimitData_galO_V :
+/-- (gal), (dom), (rig) of the orbifold Galois objects with an open-immersion model map of `X̲_v`
+at `Vv D v` (tfg's `galoisLimitData_galOI`; no debt). -/
+theorem galoisLimitData_galOI_V :
     IsGaloisClass (PhiV D v)
-        (galO (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
+        (galOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
           (Genuine.Ω (Xv D v).E)) ∧
       IsDominating (PhiV D v)
-        (galO (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
+        (galOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
           (Genuine.Ω (Xv D v).E)) ∧
       IsRigid (PhiV D v)
-        (galO (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
+        (galOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
           (Genuine.Ω (Xv D v).E)) := by
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   haveI : Finite (DGv D v).A := inferInstanceAs (Finite (Genuine.galoisData _ _ _ false).A)
-  exact galoisLimitData_galO (Vv D v) (Vv_comap D v)
+  exact galoisLimitData_galOI (Vv D v) (Vv_comap D v)
     (AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal)
     (Pi1.Orbifold.GaloisData.ringKrullDim_R _)
 
-/-- **Transitivity of `Π_v` on the fibres of the orbifold Galois objects of `X̲_v`** (proved from
-the named debts `PivCountable` (the dominating sequence) and `PivGalSurj` (surjectivity of fibre
-maps); `GaloisLimit.exists_fibreAut_app_eq`). -/
+/-- `PivCountable D v` as a dominating sequence of pointed objects of `galOI` at `Vv D v`
+(`hctbl_of_pivCountable` restricted by `hctblOI_of_hctbl`; formal). -/
+theorem hctblOI_of_pivCountable (hc : PivCountable D v) :
+    ∃ s : ℕ → PtGal (PhiV D v) (galOI (canonicalValuationSubring (Kv D v)) (DGv D v).R
+      (DGv D v).A (Genuine.Ω (Xv D v).E)), ∀ q, ∃ n, Nonempty (s n ⟶ q) := by
+  haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
+  haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
+  haveI : Finite (DGv D v).A := inferInstanceAs (Finite (Genuine.galoisData _ _ _ false).A)
+  exact hctblOI_of_hctbl (Vv D v) (Vv_comap D v)
+    (AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal)
+    (Pi1.Orbifold.GaloisData.ringKrullDim_R _) (hctbl_of_pivCountable D v hc)
+
+/-- **Transitivity of `Π_v` on the fibres of the orbifold Galois objects with an open-immersion
+model map of `X̲_v`** (proved from the named debts `PivCountable` (the dominating sequence) and
+`PivGalSurj` (surjectivity of fibre maps for `galOI`); `GaloisLimit.exists_fibreAut_app_eq`). -/
 theorem exists_fibreAut_app_eq_V (hc : PivCountable D v) (hs : PivGalSurj D v)
-    (p : PtGal (PhiV D v) (galO (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
+    (p : PtGal (PhiV D v) (galOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
       (Genuine.Ω (Xv D v).E)))
     (y : (PhiV D v).obj p.G) : ∃ α : FibreAut (PhiV D v), α.app p.G p.g = y :=
-  GaloisLimit.exists_fibreAut_app_eq galoisLimitData_galO_V.1 galoisLimitData_galO_V.2.1
-    galoisLimitData_galO_V.2.2 (nonempty_fibre_galClassO (Vv D v) (Vv_comap D v) _)
-    (hs (Vv D v) (Vv_comap D v)) (hctbl_of_pivCountable D v hc) p y
+  GaloisLimit.exists_fibreAut_app_eq galoisLimitData_galOI_V.1 galoisLimitData_galOI_V.2.1
+    galoisLimitData_galOI_V.2.2 (nonempty_fibre_galClassOI (Vv D v) (Vv_comap D v) _)
+    (hs (Vv D v) (Vv_comap D v)) (hctblOI_of_pivCountable hc) p y
 
 /-- **`χ_v` takes the value `1`** (proved from the named debts `PivCountable`, `PivGalSurj` and
 `TateLoopV`): `exists_deckCharacter_eq_of_loop` with the transitivity
@@ -168,10 +181,10 @@ theorem exists_chiTemp_eq_one (hc : PivCountable D v) (hs : PivGalSurj D v)
     (exists_fibreAut_app_eq_V hc hs) _ hG f g g' hg hg'
 
 /-- **Conversely, `χ_v(α) = 1` for some `α` gives `TateLoopV hv`** (proved; no debt: (dom) of
-`galoisLimitData_galO_V`). So `TateLoopV` is not stronger than the surjectivity of `χ_v`. -/
+`galoisLimitData_galOI_V`). So `TateLoopV` is not stronger than the surjectivity of `χ_v`. -/
 theorem tateLoopV_of_chiTemp_eq_one {α : TempPiv D v}
     (hα : chiTemp hv α = Multiplicative.ofAdd 1) : TateLoopV hv :=
-  GaloisLimit.exists_loop_of_deckCharacter_eq _ _ _ _ galoisLimitData_galO_V.2.1 _ α hα
+  GaloisLimit.exists_loop_of_deckCharacter_eq _ _ _ _ galoisLimitData_galOI_V.2.1 _ α hα
 
 end
 

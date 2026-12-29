@@ -88,15 +88,15 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   clause of (i). It bundles `DeltaCharacteristic` (debts.txt `DeltaCharacteristic`; [AbsAnab]
   Lemma 1.3.8; published), and at `V^bad` `PivLevelCofinal` (debts.txt `PivLevelCofinal`; no
   published source in this form; `PivCountable` is proved from it, WP-CTBL) and `PivGalSurj`
-  (debts.txt `PivGalSurj`, an instance of `GalFibreSurj`; tempered Galois theory, André). For
+  (debts.txt `PivGalSurj`, an instance of `GalFibreSurjOI`; tempered Galois theory, André). For
   `PivGalSurj` the exact form is marked **(verify)** in the plan (§3.1 row 7); `PivGalSurj`
   quantifies over every place of `Ω` over `O_{K_v}`, a form that is not verbatim in the literature.
-  `PivGalSurj` is moreover **false as formalised** unless one of two named inputs at `X̲_v` fails
-  (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`: `not_phase1StripHyp : TateLevelGalV hv →
-  FourGonCoverV hv → ¬ Phase1StripHyp D`, proved): tfg's `galO` contains objects with a
-  non-birational model map `j`, which present disconnected coverings. So `Phase1StripHyp D` is
-  false and this theorem is vacuous, unless `TateLevelGalV` or `FourGonCoverV` (both expected
-  true) fails.
+  Since WP-GALOI `PivGalSurj` is stated for tfg's class `galOI` of orbifold Galois objects with an
+  **open-immersion** model map (`PrimeStrip/GalOI.lean`). Its former form `PivGalSurjO` (tfg's
+  `galO`) is **false as formalised** unless one of two named inputs at `X̲_v` fails (WP-GFS2,
+  `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`, proved), which made the former
+  `Phase1StripHyp D` false; that counterexample is not in `galOI` (`not_galOI_coverTateObj`,
+  proved). No refutation of the current `PivGalSurj` is known; it is not proved either.
 * `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (debts.txt `hEl`; [AbsTopI] Thm. 1.7
   (iii); published), used by `kumMOD` in (ii)(c).
 * `hDGC` (debts.txt `hDGC`), the existence half of the relative isomorphism version of the

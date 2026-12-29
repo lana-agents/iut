@@ -8,11 +8,14 @@ import Iut.Multiradial.PrimeStrip.GalFibreCounter
 import Pi1.Orbifold.Smooth
 
 /-!
-# `PivGalSurj D v` is false given two inputs at `X̲_v` (WP-GFS2)
+# `PivGalSurjO D v` is false given two inputs at `X̲_v` (WP-GFS2)
 
-`PivGalSurj D v` (`PrimeStrip/PivBadH3.lean`) is `GalFibreSurj` for the Galois data `DGv D v` of
-the local model `X̲_v` at `v ∈ V^bad`, and a conjunct of `Phase1StripHyp D` (the hypothesis of
-the Phase I theorem). `PrimeStrip/GalFibreCounter.lean` proves that `GalFibreSurj` fails as soon
+`PivGalSurjO D v` (`PrimeStrip/PivBadH3.lean`) is `GalFibreSurj` (tfg's class `galO`) for the
+Galois data `DGv D v` of the local model `X̲_v` at `v ∈ V^bad`. Until WP-GALOI it was the
+conjunct `PivGalSurj D v` of `Phase1StripHyp D` (the hypothesis of the Phase I theorem); since
+WP-GALOI `PivGalSurj D v` is `GalFibreSurjOI` for tfg's open-immersion class `galOI`
+(`PrimeStrip/GalOI.lean`), to which the refutation below does **not** apply (its object is not in
+`galOI`: `not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`). `PrimeStrip/GalFibreCounter.lean` proves that `GalFibreSurj` fails as soon
 as the base carries Tate data whose Tate level satisfies the side conditions of `galClassO` and a
 topological double cover with a `4`-gon input. This file instantiates it at `DGv D v`:
 
@@ -30,11 +33,13 @@ topological double cover with a `4`-gon input. This file instantiates it at `DGv
   `DX t`); the transport to `X̲_v` (pullback along `X̲_v → X_v`, and the comparison of the
   Galois data of `X_v` with `DX t`) is **not done**.
 
-**`not_pivGalSurj`**: `TateLevelGalV hv → FourGonCoverV hv → ¬ PivGalSurj D v`, and
-**`not_phase1StripHyp`**: under the same two inputs at one `v ∈ V^bad`, `¬ Phase1StripHyp D`.
-So, unless one of the two inputs fails, the hypothesis of the Phase I theorem is false and the
-theorem is vacuous. Both results depend on `D` only through `v ∈ V^bad`, the Galois data
-`DGv D v`, the Tate data `tateDataV hv`, the base point `Vv D v` and the two inputs.
+**`not_pivGalSurjO`**: `TateLevelGalV hv → FourGonCoverV hv → ¬ PivGalSurjO D v`. So, unless
+one of the two inputs fails, the **former** (pre-WP-GALOI) hypothesis of the Phase I theorem, with
+`PivGalSurjO` in place of `PivGalSurj`, was false and the theorem was vacuous (WP-GFS2's
+`not_phase1StripHyp`, removed by WP-GALOI together with that form of the hypothesis). The current
+`Phase1StripHyp D` is **not** known to be false: no refutation of `PivGalSurj` is known. The
+result depends on `D` only through `v ∈ V^bad`, the Galois data `DGv D v`, the Tate data
+`tateDataV hv`, the base point `Vv D v` and the two inputs.
 -/
 
 open TemperedFundamentalGroups Pi1.Orbifold NumberField
@@ -78,21 +83,16 @@ def FourGonCoverV : Prop :=
       (∀ t t' : R' →ₐ[(DGv D v).R] Genuine.Ω (Xv D v).E, t' = t ∨ t' = t.comp σ.toAlgHom) ∧
       algebraMap R' (Genuine.Ω (Xv D v).E) I.x₁ ≠ algebraMap R' (Genuine.Ω (Xv D v).E) I.x₂
 
-/-- **`PivGalSurj D v` is false**, given the two inputs `TateLevelGalV hv` and
-`FourGonCoverV hv` (`not_galFibreSurj_of_fourGon` at `DGv D v`, base point `Vv D v`). -/
-theorem not_pivGalSurj (hT : TateLevelGalV hv) (h4 : FourGonCoverV hv) : ¬ PivGalSurj D v := by
+/-- **`PivGalSurjO D v` is false** (the `galO` form, before WP-GALOI the conjunct `PivGalSurj`
+of `Phase1StripHyp`), given the two inputs `TateLevelGalV hv` and `FourGonCoverV hv`
+(`not_galFibreSurj_of_fourGon` at `DGv D v`, base point `Vv D v`). -/
+theorem not_pivGalSurjO (hT : TateLevelGalV hv) (h4 : FourGonCoverV hv) :
+    ¬ PivGalSurjO D v := by
   obtain ⟨R', _, _, _, _, _, _, _, _, _, _, I, σ, hinjR, h1, h2, h3, h4', hσ, hsep⟩ := h4
   have hp := AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal
   exact not_galFibreSurj_of_fourGon (Vv D v) (Vv_comap D v)
     ⟨hp.choose, hp.choose_spec.1, hp.choose_spec.2⟩ (GaloisData.ringKrullDim_R _) (tateDataV hv)
     hT R' I hinjR σ h1 h2 h3 h4' hσ hsep
-
-/-- **`Phase1StripHyp D` is false**, given the two inputs `TateLevelGalV hv`, `FourGonCoverV hv`
-at one `v ∈ V^bad`: its conjunct `PivGalSurj D v` is false (`not_pivGalSurj`). So, unless one
-of the two inputs fails, the hypothesis of the Phase I theorem is never satisfied. -/
-theorem not_phase1StripHyp (hT : TateLevelGalV hv) (h4 : FourGonCoverV hv) :
-    ¬ Phase1StripHyp D :=
-  fun h => not_pivGalSurj hv hT h4 (h.2 v hv).2
 
 end
 
