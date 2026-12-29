@@ -9,7 +9,7 @@ import Iut.Util.SkipPremiseIndex
 /-!
 # `TempDenseV` from the density of tfg's comparison map (MR30 Phase I, WP-TDV)
 
-`TempDenseV D v` (`MonoTheta/ThetaCommTempV.lean`) says that at the base point `Vv D v` the image
+`TempDenseV D v` (WP-TCT) says that at the base point `Vv D v` the image
 of the geometric tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profinite
 `Δ_X̲ = Ker(Π_X̲ ↠ G_{K_v})` is dense (`DenseRange (tempToDelta …)`). WP-TDV was asked to prove it.
 **It is not proved here.** This file proves it from the density of **all** of `Π_v` in the
@@ -42,6 +42,11 @@ The geometric part (the kernel of the augmentation) is the content proved here.
 * **`tempDenseV_of_tempEtaleDenseV`** (at the genuine `Π_v`): `TempDenseV D v` from
   `TempEtaleDenseV D v`, `PivCountable D v`, `PivGalSurj D v` (rational point `pivRatPoint`,
   change of base point `nonempty_fibreIso_V`).
+* `tempDenseV_of_pivTempDense`: `TempDenseV D v` from the arithmetic density `PivTempDense D v`
+  (WP-PSI4's statement, `TempDenseAt` at every base point), `PivCountable`, `PivGalSurj` — the
+  converse of WP-VLINE's `pivTempDense_of_tempDenseV`, left open in
+  `MonoTheta/TempDenseBasePoint.lean` (there thought to need a continuous section of `augT`; the
+  Galois elements of a base point over a rational point suffice).
 * `tempEtaleDenseV_of_tempDenseV`: conversely `TempEtaleDenseV D v` from `TempDenseV D v`,
   `PivCountable`, `PivGalSurj` (`denseRange_of_denseRange_ker`, `augTemp_surjective`, and
   `etaleToPi` is a homeomorphism). So, given the two Phase I debts, the two density statements are
@@ -308,6 +313,21 @@ theorem tempDenseV_of_tempEtaleDenseV (hd : TempEtaleDenseV D v) (hc : PivCounta
     (O := canonicalValuationSubring (Kv D v)) (hk := x.hk) (hkres := fun _ => rfl)
   obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
   exact denseRange_tempToDelta_of_etale (DGv D v) _ (DGv_HL D v) x hV' hV'A (Vv_comap D v) η hd
+
+/-- **`TempDenseV` from the arithmetic density `PivTempDense`** (proved from the statement
+`PivTempDense` and the named debts `PivCountable`, `PivGalSurj`): `TempDenseAt` at a base point
+`V' ≤ x.A` over `pivRatPoint` gives density of `Δ^tp_{V'}` in `Δ`
+(`denseRange_tempToDelta_of_tempDenseAt`), moved to `Vv D v` along `nonempty_fibreIso_V`. With
+`pivTempDense_of_tempDenseV` (WP-VLINE) the two are equivalent given `PivCountable`, `PivGalSurj`;
+this is the converse that `MonoTheta/TempDenseBasePoint.lean` left open. -/
+theorem tempDenseV_of_pivTempDense (hd : PivTempDense D v) (hc : PivCountable D v)
+    (hs : PivGalSurj D v) : TempDenseV D v := by
+  obtain ⟨x⟩ := pivRatPoint D v
+  obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A)
+    (O := canonicalValuationSubring (Kv D v)) (hk := x.hk) (hkres := fun _ => rfl)
+  obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
+  exact denseRange_tempToDelta_of_iso (DGv D v) _ hV' (Vv_comap D v) η
+    (denseRange_tempToDelta_of_tempDenseAt (DGv D v) _ (DGv_HL D v) x hV' hV'A (hd V' hV'))
 
 /-- **`TempEtaleDenseV` from `TempDenseV`** (proved from the named debts `TempDenseV`,
 `PivCountable`, `PivGalSurj`): `denseRange_of_denseRange_ker` with `augTemp_surjective` gives

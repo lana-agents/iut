@@ -45,6 +45,9 @@ theta class, besides `TempSlimPiX`, `PivCountable` and `PivGalSurj` (`ThetaYddCo
   image of a group in its profinite completion is dense. **Model caveat** (as for all of tfg's
   `Π_v`, `MonoTheta/GenuineRigidity.lean`): tfg's `temperedPi1` and the map `tempToPi` are not
   checked to be André's group and the completion map; possibly false as formalised.
+  **WP-TDV** (`MonoTheta/TempDenseKer.lean`): proved from the named debt `TempEtaleDenseV` (density
+  of tfg's comparison map `temperedToEtale`; same source and caveat) and `PivCountable`,
+  `PivGalSurj` (`tempDenseV_of_tempEtaleDenseV`).
 * `TempVertexLineV hv` (**no published source; possibly false as formalised**): `CoverVertexLine`
   for `PY = Π^tp_Y̲` (`piYTemp hv`): a compact commutative subgroup `P` of `Δ_X^Θ` inside the
   image of `Δ^tp_X̲` such that the image of `Δ^tp_Y̲ = Δ^tp_X̲ ∩ Ker χ_v` lies in `P · Z(Δ_X^Θ)`.
@@ -101,7 +104,10 @@ For tfg's model `temperedPi1`/`tempToPi`, not checked to be André's. Status: ex
 for tfg's model, not verified; possibly false as formalised. WP-VLINE: it implies, with
 `PivCountable`, `PivGalSurj`, the arithmetic density `PivTempDense` at every base point (WP-PSI4),
 which is therefore no longer a named debt (`pivTempDense_of_tempDenseV`,
-`MonoTheta/TempDenseBasePoint.lean`). -/
+`MonoTheta/TempDenseBasePoint.lean`). **WP-TDV: no longer a named debt itself**: proved from the
+named debt `TempEtaleDenseV` (dense range of tfg's `temperedToEtale` at `Vv D v`; same source,
+model caveat and status) and `PivCountable`, `PivGalSurj` (`tempDenseV_of_tempEtaleDenseV`,
+`MonoTheta/TempDenseKer.lean`); also from `PivTempDense` (`tempDenseV_of_pivTempDense`). -/
 def TempDenseV : Prop :=
   DenseRange (tempToDelta (D₁ := DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
     (Vv_comap D v))

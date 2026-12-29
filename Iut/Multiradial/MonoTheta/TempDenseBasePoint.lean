@@ -35,8 +35,9 @@ Both had the same source ([SemiAnbd] §6, `references/semianbd.txt` l.3440–344
    `TempDenseAt` at `V'`, because `{h ∈ H | h fixes S}` (`S` finite) is open in `H`
    (Krull topology, `stabilizer_isOpen_of_isIntegral`) and `H ↠ Π` is an open map.
 
-The converse (`TempDenseV` from `PivTempDense`) is not proved here: it would need a continuous
-section of `Π^tp ↠ G_{K_v}` near `1`.
+The converse (`TempDenseV` from `PivTempDense`) is not proved here; WP-TDV proves it
+(`tempDenseV_of_pivTempDense`, `MonoTheta/TempDenseKer.lean`) with Galois elements of a base point
+over a rational point instead of a continuous section of `Π^tp ↠ G_{K_v}`.
 
 **Inputs actually used.** `pivTempDense_of_tempDenseV` uses `TempDenseV D v` (geometric density
 at `Vv`), `PivCountable D v`, `PivGalSurj D v` (only through `augTemp_surjective` and
