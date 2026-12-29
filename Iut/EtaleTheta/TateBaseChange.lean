@@ -126,4 +126,205 @@ theorem offOrbit_bc {u : Kˣ} (hu : OffOrbit t u) : OffOrbit (t.bc K') (unitsBC 
   rw [map_mul, map_zpow₀, map_one]
   simpa using hn
 
+/-! ### The coordinate ring: base change and evaluation at `K'`-points -/
+
+theorem polynomial_bc :
+    t.tateCurve.toAffine.polynomial.map (mapRingHom (algebraMap K K')) =
+      (t.bc K').tateCurve.toAffine.polynomial := by
+  rw [bc_tateCurve]
+  exact (Affine.map_polynomial (W := t.tateCurve.toAffine) (f := algebraMap K K')).symm
+
+/-- **The base change `K[E_q] → K'[E_{q'}]`** (`mk p ↦ mk (p ⊗ K')`). -/
+def mapRing : TateRing t →+* TateRing (t.bc K') :=
+  AdjoinRoot.lift ((AdjoinRoot.of _).comp (mapRingHom (algebraMap K K'))) (AdjoinRoot.root _)
+    (by rw [← eval₂_map, polynomial_bc, AdjoinRoot.eval₂_root])
+
+theorem mapRing_mkT (p : K[X][X]) :
+    mapRing (K' := K') t (mkT t p) = mkT (t.bc K') (p.map (mapRingHom (algebraMap K K'))) := by
+  rw [mapRing, mkT, CoordinateRing.mk, AdjoinRoot.lift_mk, ← eval₂_map]
+  exact AdjoinRoot.aeval_eq _
+
+/-- `ψ_m` base-changes to `ψ_m` (`map_ψ`). -/
+theorem mapRing_psiN (m : ℕ) :
+    mapRing (K' := K') t (psiN t.tateCurve m) = psiN (t.bc K').tateCurve m := by
+  rw [psiN, ← mkT, mapRing_mkT, ← WeierstrassCurve.map_ψ, psiN, ← bc_tateCurve]
+
+omit [CompleteSpace K] in
+theorem twelve_ne_zero_bc (h12 : (12 : K) ≠ 0) : (12 : K') ≠ 0 := by
+  rw [← map_ofNat (algebraMap K K')]
+  exact (_root_.map_ne_zero _).2 h12
+
+omit [CompleteSpace K] in
+theorem norm_two_bc (h2 : ‖(2 : K)‖ = 1) : ‖(2 : K')‖ = 1 := by
+  rw [← map_ofNat (algebraMap K K'), norm_algebraMap', h2]
+
+variable [IsUltrametricDist K] [CompleteSpace K'] [IsUltrametricDist K']
+
+variable {t} (h12 : (12 : K) ≠ 0)
+
+/-- **Evaluation commutes with base change at `K`-points** (proved). -/
+theorem evalTate_mapRing {u : Kˣ} (hu : OffOrbit t u) (a : TateRing t) :
+    evalTate (t.bc K') (twelve_ne_zero_bc h12) (offOrbit_bc t hu) (mapRing t a) =
+      algebraMap K K' (evalTate t h12 hu a) := by
+  obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq a
+  have hs : ∀ (r : K[X]) (y : TateRing t), mapRing (K' := K') t (r • y) =
+      r.map (algebraMap K K') • mapRing t y := fun r y => by
+    rw [CoordinateRing.smul, CoordinateRing.smul, map_mul]
+    congr 1
+    change mapRing t (mkT t (C r)) = _
+    rw [mapRing_mkT, Polynomial.map_C]
+    rfl
+  rw [map_add, hs, hs, map_one, mapRing_mkT, Polynomial.map_X, evalTate_smul_basis,
+    evalTate_smul_basis, map_add, map_mul, eval_map, eval_map, ← bc_X, ← bc_Y, eval₂_hom,
+    eval₂_hom]
+
+variable (t) in
+include h12 in
+/-- **Independence of `Xⁱ`, `XⁱY` over `K'` tested at `K`-points** (proved; as
+`poly_eq_zero_of_eval`, with the infinitely many `X`-values of `K`-points, `infinite_range_X`,
+mapped injectively to `K'`). -/
+theorem poly_eq_zero_of_eval_bc (P Q : K'[X])
+    (h : ∀ u : Kˣ, OffOrbit t u → P.eval ((t.bc K').X (unitsBC u)) +
+      (t.bc K').Y (unitsBC u) * Q.eval ((t.bc K').X (unitsBC u)) = 0) :
+    P = 0 ∧ Q = 0 := by
+  set t' := t.bc K'
+  have h12' := twelve_ne_zero_bc (K' := K') h12
+  have hinv : ∀ u : Kˣ, OffOrbit t u →
+      (2 * t'.Y (unitsBC u) + t'.X (unitsBC u)) * Q.eval (t'.X (unitsBC u)) = 0 := by
+    intro u hu
+    have h1 := h u hu
+    have h2 := h u⁻¹ (offOrbit_inv t hu)
+    rw [map_inv, t'.X_inv (offOrbit_bc t hu), t'.Y_inv (offOrbit_bc t hu)] at h2
+    linear_combination h1 - h2
+  set C : Polynomial K' := Polynomial.C (4 : K') * Polynomial.X ^ 3 + Polynomial.X ^ 2 +
+    Polynomial.C (4 * t'.a₄) * Polynomial.X + Polynomial.C (4 * t'.a₆) with hCdef
+  have hC : C ≠ 0 := by
+    intro h0
+    have := congrArg (fun p : Polynomial K' => p.coeff 2) h0
+    simp [hCdef, Polynomial.coeff_X_pow] at this
+  have hroot : ∀ u : Kˣ, OffOrbit t u → (Q * C).eval (t'.X (unitsBC u)) = 0 := by
+    intro u hu
+    rw [Polynomial.eval_mul]
+    by_cases hQ : Q.eval (t'.X (unitsBC u)) = 0
+    · rw [hQ, zero_mul]
+    · have hY : 2 * t'.Y (unitsBC u) + t'.X (unitsBC u) = 0 :=
+        (mul_eq_zero.mp (hinv u hu)).resolve_right hQ
+      have hdef := t'.tateDefect_eq_zero h12' (offOrbit_bc t hu)
+      rw [tateDefect_apply] at hdef
+      have : C.eval (t'.X (unitsBC u)) = 0 := by
+        simp only [hCdef, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
+          Polynomial.eval_X, Polynomial.eval_C]
+        linear_combination (-4 : K') * hdef + (2 * t'.Y (unitsBC u) + t'.X (unitsBC u)) * hY
+      rw [this, mul_zero]
+  have hinf : ∀ R : Polynomial K', (∀ u : Kˣ, OffOrbit t u → R.eval (t'.X (unitsBC u)) = 0) →
+      R = 0 := by
+    intro R hR
+    apply Polynomial.eq_zero_of_infinite_isRoot
+    refine ((infinite_range_X t).image (algebraMap K K').injective.injOn).mono ?_
+    rintro _ ⟨_, ⟨⟨u, hu⟩, rfl⟩, rfl⟩
+    change R.IsRoot (algebraMap K K' (t.X u))
+    rw [bc_X]
+    exact hR u hu
+  have hQ0 : Q = 0 := by
+    by_contra hQ
+    exact mul_ne_zero hQ hC (hinf _ hroot)
+  refine ⟨hinf P fun u hu => ?_, hQ0⟩
+  have := h u hu
+  rwa [hQ0, Polynomial.eval_zero, mul_zero, add_zero] at this
+
+variable (t) in
+/-- **An element of `K'[E_{q'}]` vanishing at all `K`-Tate points is zero** (proved). -/
+theorem eq_zero_of_evalTate_bc (a : TateRing (t.bc K'))
+    (h : ∀ (u : Kˣ) (hu : OffOrbit t u),
+      evalTate (t.bc K') (twelve_ne_zero_bc h12) (offOrbit_bc t hu) a = 0) : a = 0 := by
+  obtain ⟨p, q, rfl⟩ := CoordinateRing.exists_smul_basis_eq a
+  obtain ⟨hp, hq⟩ := poly_eq_zero_of_eval_bc t h12 p q fun u hu => by
+    rw [← evalTate_smul_basis (h12 := twelve_ne_zero_bc h12) (offOrbit_bc t hu)]
+    exact h u hu
+  rw [hp, hq, zero_smul, zero_smul, add_zero]
+
+omit [IsUltrametricDist K] [CompleteSpace K'] [IsUltrametricDist K'] [CompleteSpace K] in
+/-- The value of `g = n/d` read off from any representation with `d(u) ≠ 0`. -/
+theorem HasTateValue.mul_eval {L : Type*} [NormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    {T : TateParameter L} {h12 : (12 : L) ≠ 0} {g : TateField T} {n d : TateRing T}
+    (hgd : g * algebraMap _ (TateField T) d = algebraMap _ (TateField T) n) {u : Lˣ}
+    {hu : OffOrbit T u} (hd : evalTate T h12 hu d ≠ 0) {v : L} (hv : HasTateValue T h12 g hu v) :
+    v * evalTate T h12 hu d = evalTate T h12 hu n := by
+  have h : HasTateValue T h12 g hu (evalTate T h12 hu n / evalTate T h12 hu d) :=
+    ⟨n, d, hgd, hd, by field_simp⟩
+  rw [hv.unique h, div_mul_cancel₀ _ hd]
+
+variable [CharZero K] [CharZero K']
+
+set_option maxHeartbeats 1000000 in
+-- `exists_levelData` over `K'` and the coordinate rings of two Tate curves
+/-- **MR14's level function at `K'`-points** (proved; WP-PSI5). Let `F ∈ K(E_q)` have the values
+`f_N(u^N)` (`thetaLevel`) at all `K`-Tate points `u` with `u^{2N} ∉ q^ℤ` (as `F_N` of
+`exists_levelData`), and `F·ψ_{2N}^k = a ∈ K[E_q]`. Then at every `K'`-Tate point `u'` with
+`ψ_{2N}(u') ≠ 0`, the base change of `a` has the value `f_N(u'^N)·ψ_{2N}(u')^k`, `f_N`
+computed over `K'`: so `F` has the value `f_N(u'^N)` at `u'`. (Compare with `F'` of
+`exists_levelData` over `K'` at the images of the `K`-points, `eq_zero_of_evalTate_bc`.) -/
+theorem evalTate_mapRing_thetaLevel (h2 : ‖(2 : K)‖ = 1) {s : Kˣ} (hs : s ^ 2 = t.q) {N : ℕ}
+    (hN : 0 < N) (hev : Even N) {F : TateField t} {a : TateRing t} {k : ℕ}
+    (hFa : F * algebraMap _ (TateField t) (psiN t.tateCurve (2 * N) ^ k) =
+      algebraMap _ (TateField t) a)
+    (hF : ∀ (u : Kˣ) (hu : OffOrbit t u), OffOrbit t (u ^ (2 * N)) →
+      HasTateValue t h12 F hu (thetaLevel t N hN (u ^ N)))
+    (u' : K'ˣ) (hu' : OffOrbit (t.bc K') u')
+    (hψ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hu' (psiN (t.bc K').tateCurve (2 * N)) ≠ 0) :
+    evalTate (t.bc K') (twelve_ne_zero_bc h12) hu' (mapRing t a) =
+      thetaLevel (t.bc K') N hN (u' ^ N) *
+        evalTate (t.bc K') (twelve_ne_zero_bc h12) hu' (psiN (t.bc K').tateCurve (2 * N)) ^ k := by
+  set t' := t.bc K'
+  have h12' := twelve_ne_zero_bc (K' := K') h12
+  have h2' := norm_two_bc (K' := K') h2
+  haveI : t.tateCurve.IsElliptic := t.tateCurve_isElliptic h12
+  haveI : t'.tateCurve.IsElliptic := t'.tateCurve_isElliptic h12'
+  haveI : NeZero (2 * N) := ⟨by omega⟩
+  have hs' : unitsBC (K' := K') s ^ 2 = t'.q := by rw [← map_pow, hs]; rfl
+  obtain ⟨gX', gY', F', hFad, hmul', hbb, hvalK⟩ := exists_levelData (t := t') h12' h2' hs' hN hev
+  obtain ⟨b₂, -, hb₂, -⟩ := hbb
+  obtain ⟨k₂, a₂, hb₂'⟩ := IsLocalization.Away.surj (psiN t'.tateCurve (2 * N)) b₂
+  set ψ' := psiN t'.tateCurve (2 * N)
+  have hF' : F' * algebraMap _ (TateField t') (ψ' ^ k₂) = algebraMap _ (TateField t') a₂ := by
+    rw [← hb₂, IsScalarTower.algebraMap_apply (TateRing t') (coverRingN t'.tateCurve (2 * N))
+      (TateField t') a₂, ← hb₂', map_mul, IsScalarTower.algebraMap_apply (TateRing t')
+      (coverRingN t'.tateCurve (2 * N)) (TateField t') (ψ' ^ k₂), map_pow]
+  -- the value of `a₂` at a `K'`-point with `ψ_{2N} ≠ 0`
+  have ha₂ : ∀ (w : K'ˣ) (hw : OffOrbit t' w), evalTate t' h12' hw ψ' ≠ 0 →
+      evalTate t' h12' hw a₂ = thetaLevel t' N hN (w ^ N) * evalTate t' h12' hw ψ' ^ k₂ := by
+    intro w hw hψw
+    obtain ⟨hwm, -⟩ := hasTateValue_mulByNHom (h12 := h12') (2 * N) h2' hw hψw
+    have := (hvalK w hw hwm).2.2.mul_eval hF' (by rw [map_pow]; exact pow_ne_zero _ hψw)
+    rw [← this, map_pow]
+  -- the comparison element vanishes
+  set G := mapRing t a * ψ' ^ k₂ - a₂ * ψ' ^ k
+  have hG : G * ψ' = 0 := by
+    refine eq_zero_of_evalTate_bc t h12 _ fun u hu => ?_
+    have hψu : evalTate t' h12' (offOrbit_bc t hu) ψ' =
+        algebraMap K K' (evalTate t h12 hu (psiN t.tateCurve (2 * N))) := by
+      rw [← evalTate_mapRing h12 hu, mapRing_psiN]
+    by_cases h0 : evalTate t h12 hu (psiN t.tateCurve (2 * N)) = 0
+    · rw [map_mul, hψu, h0, map_zero, mul_zero]
+    have h0' : evalTate t' h12' (offOrbit_bc t hu) ψ' ≠ 0 := by
+      rw [hψu]; exact (_root_.map_ne_zero _).2 h0
+    obtain ⟨hum, -⟩ := hasTateValue_mulByNHom (h12 := h12) (2 * N) h2 hu h0
+    have ha : thetaLevel t N hN (u ^ N) * evalTate t h12 hu (psiN t.tateCurve (2 * N)) ^ k =
+        evalTate t h12 hu a := by
+      have := (hF u hu hum).mul_eval hFa (by rw [map_pow]; exact pow_ne_zero _ h0)
+      rwa [map_pow] at this
+    rw [map_mul, map_sub, map_mul, map_mul, map_pow, map_pow, evalTate_mapRing h12 hu,
+      ha₂ _ _ h0', ← ha, map_mul, map_pow, thetaLevel_bc, ← hψu, map_pow]
+    ring
+  have hG0 : G = 0 := by
+    rcases mul_eq_zero.mp hG with h | h
+    · exact h
+    · exact absurd h (psiN_ne_zero_of_neZero _ _)
+  have hGu := congrArg (evalTate t' h12' hu') hG0
+  rw [map_zero, map_sub, map_mul, map_mul, map_pow, map_pow, ha₂ u' hu' hψ, sub_eq_zero] at hGu
+  have hk : evalTate t' h12' hu' ψ' ^ k₂ ≠ 0 := pow_ne_zero _ hψ
+  apply mul_right_cancel₀ hk
+  rw [hGu]
+  ring
+
 end Iut.EtaleTheta
