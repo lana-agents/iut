@@ -31,9 +31,8 @@ reduces it to MR14's proved domination `zM` and two Galois-theoretic statements:
   groups. It is a statement about the constructed objects; **not proved here**.
 * `CoverEtale`: the coordinate ring extension `R_X → R_X̲` of the genuine cover is étale and
   finite (an input of tfg's tempered Galois correspondence `mem_range_temperedPi1Map`).
-  Expected true (`X̲ = (E/M) ∖ (E[ℓ]/M) → E ∖ {O}` is finite étale); **not proved here**.
-  Finiteness holds by pi1's `module_finite_ringMap`, étaleness is equivalent to an inertia
-  condition (pi1's `etale_iff_inertia`); neither is connected to the `coverAlgebra` used here.
+  Not proved in this file; **proved** in `EtaleTheta/CoverEtaleProof.lean` (`coverEtale`, WP-CEV,
+  from pi1's inertia criterion `etale_iff_inertia` and MR14's étale `[m]`).
 * **`ThetaRootField hC j`**: every `σ ∈ Gal(Ω(E)/K(x))` fixing the generic point (`H_L` of `X`)
   whose transport `φσφ⁻¹` along `omegaEquiv` fixes MR14's level `K(E_{q^{N_j}}) = levelQN j`
   (`N_j = 2(j+1)`) lies in `Gal(Ω(E)/L_X̲)`, i.e. `σ(Q_ℓ) − Q_ℓ ∈ M` (`Hgp`). A statement about
@@ -81,8 +80,8 @@ variable {K : Type u} [Field K] [CharZero K] (E : WeierstrassCurve K) [E.IsEllip
   (O : ValuationSubring K) {V : ValuationSubring (Ω E)} (hV : V.comap (algebraMap K (Ω E)) = O)
 
 /-- **The genuine cover `X̲ → X` is finite étale** on coordinate rings (`R_X → R_X̲`, the
-algebra `coverAlgebra`). A statement about the constructed rings; expected true, **not proved**
-(see the module docstring). -/
+algebra `coverAlgebra`). A statement about the constructed rings; **proved** in
+`EtaleTheta/CoverEtaleProof.lean` (`coverEtale`). -/
 def CoverEtale : Prop :=
   letI := coverAlgebra E hgp
   Algebra.Etale (dataXG E).R (galoisData E ℓ M false).R ∧

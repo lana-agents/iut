@@ -11,6 +11,37 @@ import EllipticCurves.Torsion.DivisionPolynomialEval
 
 /-!
 # The genuine cover `X̲ → X` is finite étale (WP-CEV)
+
+Setting (generic): an elliptic curve `E` over a field `K` of characteristic `0`, the genuine model
+curve `X̲ = (E, ℓ, M, false)` and `X = E ∖ {O}` of `Anabelian/Genuine` (`galoisData E ℓ M false`,
+`dataXG E = galoisData E 1 ⊥ false`), with `hgp : Hgp E ℓ M false ≤ Hgp E 1 ⊥ false` (the cover
+`X̲ → X`). This file **proves** `CoverEtale E hgp` (`EtaleTheta/ThetaRootTemp.lean`): the map of
+coordinate rings `R_X → R_X̲` (`coverAlgebra`, the integral closures of `K[x]` in
+`L_X = Ω^{H_L(X)}` and in `L_X̲`) is étale and finite. No named hypothesis is used.
+
+## The proof
+
+* **Finite**: pi1's `AffOrbicurve.module_finite_of_charZero`.
+* **Étale**: by pi1's inertia criterion `AffOrbicurve.etale_iff_inertia` it suffices that every
+  `σ` in the inertia group `I_W` of a valuation subring `W ⊆ Ω(E)` centered on the `x`-line
+  (`K ⊆ W`, `x ∈ W`) that fixes `L_X` (i.e. the generic point `G`) satisfies
+  `σ(Q_ℓ) − Q_ℓ ∈ M` (`mem_HL_cover_of_inertia`). We show `σ(Q_ℓ) = Q_ℓ`:
+  1. transport `σ` along `φ = omegaEquiv` (trivial change of variables `C = 1`) to
+     `K(Ē)^alg`: `φσφ⁻¹` lies in the inertia group of `φ(W)` (`mem_inertia_conj`), which is
+     centered (`isCentered_valW`), and fixes MR14's `L_X = K(E)` (`mem_HL_iff`);
+  2. MR14's **proved** `etale_mulByNField` (the finite étale `[m]^* : K[E] → K[E][1/ψ_m]` of
+     curves-jacobian, `m = effLevel ℓ`) and pi1's criterion (forward direction) give that
+     `φσφ⁻¹` fixes the source `L_m` of `[m]`, so `σ` fixes the point `P = φ⁻¹(ptM)` of `E(Ω(E))`,
+     and `m P = G` (MR14's `nsmul_ptM`);
+  3. `m Q_ℓ = G` (`Genuine.divSys` is a compatible system), so `Q_ℓ − P` is `m`-torsion; its
+     coordinates are algebraic over `K` (`isIntegral_of_nsmul_eq_zero`), and an inertia element
+     fixes every element algebraic over `K ⊆ W` (`inertia_fix_of_isIntegral`). Hence `σ` fixes
+     `Q_ℓ = P + (Q_ℓ − P)`.
+
+Nothing about `M` beyond `hgp` is used (the argument shows the stronger `σ(Q_ℓ) = Q_ℓ`), so the
+statement holds for every model curve `(E, ℓ, M, false)` over `X`. `thetaRootTemp_of_field`:
+the reduction `thetaRootTemp_of` with its input `CoverEtale` discharged, so `ThetaRootTemp`
+follows from `ThetaRootField` alone. `ThetaRootField` is **not** proved here.
 -/
 
 universe u
@@ -23,7 +54,7 @@ namespace Iut.EtaleTheta.CoordChange
 
 attribute [local instance low] Classical.propDecidable
 
-/-! ### Inertia fixes the elements algebraic over the constants -/
+/-! ### Inertia fixes the elements algebraic over the base field -/
 
 section Inertia
 
@@ -39,7 +70,7 @@ lemma mem_of_isIntegral {W : ValuationSubring Ω} (hk : ∀ c : k, algebraMap k 
   rw [← hb]
   exact b.2
 
-/-- **An inertia element fixes every element algebraic over the constants**: if `k ⊆ W`,
+/-- **An inertia element fixes every element algebraic over a field `k ⊆ W`**: if
 `σ ∈ I_W` and `a`, `σ a` are integral over `k`, then `σ a = a` (`σ a - a` is integral over `k`,
 so it is `0` or a unit of `W`, and it lies in the maximal ideal of `W`). -/
 lemma inertia_fix_of_isIntegral {W : ValuationSubring Ω} (hk : ∀ c : k, algebraMap k Ω c ∈ W)
@@ -57,7 +88,7 @@ lemma inertia_fix_of_isIntegral {W : ValuationSubring Ω} (hk : ∀ c : k, algeb
 
 end Inertia
 
-/-! ### Torsion points have coordinates algebraic over the constants -/
+/-! ### Torsion points have coordinates algebraic over the base field -/
 
 section Torsion
 

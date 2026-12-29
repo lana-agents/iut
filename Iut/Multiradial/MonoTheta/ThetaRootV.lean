@@ -21,15 +21,17 @@ This file states the first clause of [EtTh] Def. 2.5(i) on the genuine tempered 
 * **`ThetaRootTempV hv`**: `Π^tp_Y ≤ ι(Π^tp_X̲_v)`, i.e. the quotient of `Π^tp_{X_v}` defining
   `X̲_v → X_v` factors through the graph character `Π^tp_{X_v} ↠ ℤ` of the Tate model. A
   statement about the constructed groups; **not proved**.
-* `CoverEtaleV D v`: `R_{X_v} → R_{X̲_v}` is finite étale. Expected true, **not proved**, no
-  published source needed (a property of the constructed rings).
+* `CoverEtaleV D v`: `R_{X_v} → R_{X̲_v}` is finite étale. **Proved** (`coverEtaleV`, WP-CEV:
+  the generic `CoordChange.coverEtale` of `EtaleTheta/CoverEtaleProof.lean`).
 * `ThetaRootFieldV hv`: the field-theoretic input at level `j = ℓ − 1` (`N_j = 2ℓ`, so `ℓ ∣ N_j`).
   **No published source in this form, not proved.** Expected true because `bad_theta_model` holds:
   it gives `E_v[ℓ] ⊆ E_v(K_v)` and `M = μ_ℓ`, the two conditions the expected proof uses
   (`ThetaRootTemp.lean`); that argument is on paper only, so it is possibly false as formalised.
 
 **Proved**: `thetaRootTempV_of` (`CoverEtaleV ∧ ThetaRootFieldV ⇒ ThetaRootTempV`, an instance of
-`CoordChange.thetaRootTemp_of`, which uses MR14's proved `zM`). `isThetaRootModel_Xv` is the
+`CoordChange.thetaRootTemp_of`, which uses MR14's proved `zM`), `coverEtaleV`, and hence
+`thetaRootTempV_of_field` (`ThetaRootFieldV ⇒ ThetaRootTempV`). `ThetaRootTempV` itself is **not**
+proved: its remaining input `ThetaRootFieldV` is open. `isThetaRootModel_Xv` is the
 record-model condition at `v`, by definition (a projection of the field `bad_theta_model` of `D`).
 
 None of these statements is used by `Iut.Multiradial.thm311`. The second clause of [EtTh]
