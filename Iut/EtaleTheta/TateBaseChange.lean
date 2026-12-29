@@ -35,6 +35,8 @@ open CurvesJacobian.Cusp
 
 noncomputable section
 
+universe u
+
 namespace Iut.EtaleTheta
 
 variable {K K' : Type*} [NormedField K] [NormedField K'] [NormedAlgebra K K']
@@ -326,5 +328,44 @@ theorem evalTate_mapRing_thetaLevel (h2 : ‖(2 : K)‖ = 1) {s : Kˣ} (hs : s ^
   apply mul_right_cancel₀ hk
   rw [hGu]
   ring
+
+/-! ### Finite extensions containing prescribed roots -/
+
+omit [NormedField K'] [NormedAlgebra K K'] in
+/-- **A complete finite extension of `K` containing `n`-th roots of `c₁`, `c₂`** (proved,
+elementary: adjoin roots in an algebraic closure and take the spectral norm,
+`spectralNorm.normedField`, complete by `spectralNorm.completeSpace`). `K` is made nontrivially
+normed by the Tate parameter (`‖q‖ ∉ {0, 1}`). This discharges the inputs `u, u₀` of WP-PSI4 over
+a finite extension. -/
+theorem exists_finiteExt_roots {K : Type u} [NormedField K] [CompleteSpace K]
+    [IsUltrametricDist K] (t : TateParameter K) (n : ℕ) (hn : 0 < n) (c₁ c₂ : Kˣ) :
+    ∃ (K' : Type u) (_ : NormedField K') (_ : NormedAlgebra K K') (_ : CompleteSpace K')
+      (_ : IsUltrametricDist K') (_ : FiniteDimensional K K') (u₁ u₂ : K'ˣ),
+      u₁ ^ n = unitsBC c₁ ∧ u₂ ^ n = unitsBC c₂ := by
+  letI : NontriviallyNormedField K := NontriviallyNormedField.ofNormNeOne
+    ⟨t.q, t.q.ne_zero, t.norm_lt_one.ne⟩
+  obtain ⟨r₁, hr₁⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K (AlgebraicClosure K) c₁) hn
+  obtain ⟨r₂, hr₂⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K (AlgebraicClosure K) c₂) hn
+  set L : IntermediateField K (AlgebraicClosure K) := IntermediateField.adjoin K {r₁, r₂}
+  haveI : FiniteDimensional K L := IntermediateField.finiteDimensional_adjoin fun x _ =>
+    Algebra.IsIntegral.isIntegral x
+  letI := spectralNorm.normedField K L
+  letI := spectralNorm.normedAlgebra K L
+  have h₁ : r₁ ∈ L := IntermediateField.subset_adjoin K _ (Set.mem_insert _ _)
+  have h₂ : r₂ ∈ L := IntermediateField.subset_adjoin K _ (Set.mem_insert_of_mem _ rfl)
+  have hne : ∀ (r : AlgebraicClosure K) (c : Kˣ), r ^ n = algebraMap K _ c → r ≠ 0 :=
+    fun r c h h0 => by
+      rw [h0, zero_pow hn.ne', eq_comm, map_eq_zero_iff _ (algebraMap K _).injective] at h
+      exact c.ne_zero h
+  refine ⟨L, _, _, spectralNorm.completeSpace K L,
+    IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm isNonarchimedean_spectralNorm,
+    inferInstance, Units.mk0 ⟨r₁, h₁⟩ fun h => hne r₁ c₁ hr₁ (congrArg Subtype.val h),
+    Units.mk0 ⟨r₂, h₂⟩ fun h => hne r₂ c₂ hr₂ (congrArg Subtype.val h), ?_, ?_⟩
+  · ext
+    apply Subtype.ext
+    simpa using hr₁
+  · ext
+    apply Subtype.ext
+    simpa using hr₂
 
 end Iut.EtaleTheta

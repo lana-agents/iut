@@ -495,6 +495,72 @@ theorem thetaGaussRecoveredPl_holds [IsDiscreteValuationRing O]
   rw [thetaClassPull_movedEvalPl_div h2 h12 hs hO hgp hC hV j A A₀ g b₀ hb₀ hA hA₀ γ γ₀ hγ hγ₀ P h1
     hγP hγ₀P (hγσ.trans hγ₀σ.symm) β hβ hβ0, hγσ]
 
+variable {i : Kˣ} (hi : i ^ 2 = -1)
+
+include hi in
+/-- **"The Kummer character of `g` on an open subgroup of `G_K` is computed from the theta
+class at moved evaluation elements over points of a finite extension"** (a definition, a
+statement; WP-PSI5's replacement of `ThetaGaussRecoveredG`, which needs `u, u₀ ∈ K`). There are a
+complete finite extension `K'/K` (`NormedAlgebra K K'`), Tate points `u, u₀ ∈ K'^×` over the
+evaluation points labelled `a` and `0` at level `j` (`u^{2(j+1)} = s^a·i`, `u₀^{2(j+1)} = i`),
+places `A`, `A₀` of `Ω` lying over `u`, `u₀` (`LiesOverExt`), and `ThetaGaussRecoveredPl` for
+`A`, `A₀` and `g`. -/
+def ThetaGaussRecoveredExtG (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : ℤ) (j : ℕ) (g : K) : Prop :=
+  ∃ (K' : Type u) (_ : NormedField K') (_ : NormedAlgebra K K') (_ : CompleteSpace K')
+    (_ : IsUltrametricDist K') (_ : FiniteDimensional K K') (u u₀ : K'ˣ)
+    (_ : u ^ (2 * (j + 1)) = unitsBC (evalPoint s i a)) (_ : u₀ ^ (2 * (j + 1)) = unitsBC i)
+    (A A₀ : ValuationSubring Ωq) (hoff : OffOrbit (t.bc K') u) (hoff₀ : OffOrbit (t.bc K') u₀)
+    (hψ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hoff
+      (psiN (t.bc K').tateCurve (2 * (2 * (j + 1)))) ≠ 0)
+    (hψ₀ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hoff₀
+      (psiN (t.bc K').tateCurve (2 * (2 * (j + 1)))) ≠ 0),
+    haveI : NeZero (2 * (2 * (j + 1))) := ⟨by omega⟩
+    LiesOverExt h12 hoff hψ A ∧ LiesOverExt h12 hoff₀ hψ₀ A₀ ∧
+      ThetaGaussRecoveredPl h2 h12 hs hO hgp hC hV P h1 j A A₀ g
+
+set_option maxHeartbeats 4000000 in
+-- the chosen system at the concrete Tate-curve levels, at two places
+include hi in
+/-- **`ThetaGaussRecoveredExtG` holds for `g = s^{−a²}`** (proved from `hiso`, `hd`, `hP`;
+generic). The extension `K'` with the roots `u, u₀` exists (`exists_finiteExt_roots`), the places
+over them carry the class values `s^{−a²}·Θ̈(i)` and `Θ̈(i)` (`thetaSys_evalPlaces`, `Θ̈(i) ≠ 0`),
+and `thetaGaussRecoveredPl_holds` concludes. No rationality condition on `K`. -/
+theorem thetaGaussRecoveredExtG_holds [IsDiscreteValuationRing O]
+    [IsAdicComplete (maximalIdeal O) O]
+    (hiso : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      Nonempty (tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV'))
+    (hd : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      TempDenseAt (galoisData E ℓ M false) O hV')
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) (TE : Finset (Ω E))
+    (hP : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+      (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+      (τ : decompositionGroup (galoisData E ℓ M false).R V'),
+      (∀ y ∈ TE, (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y) →
+      (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P)
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : ℤ) (j : ℕ) (g : K)
+    (hg : (s : K) ^ (-a ^ 2) = g) :
+    ThetaGaussRecoveredExtG h2 h12 hs hO hgp hC hV hi P h1 a j g := by
+  haveI : NeZero (2 * (2 * (j + 1))) := ⟨by omega⟩
+  obtain ⟨K', _, _, _, _, _, u, u₀, hu, hu₀⟩ :=
+    exists_finiteExt_roots t (2 * (j + 1)) (by omega) (evalPoint s i a) i
+  have hu₀' : u₀ ^ (2 * (j + 1)) = unitsBC (evalPoint s i 0) := by
+    rw [hu₀]; congr 1; simp [evalPoint]
+  obtain ⟨A, hk, hoff, hψ, hlie, hfin, -, hA⟩ :=
+    thetaSys_evalPlaces h2 h12 hs O hO hi a j u hu
+  obtain ⟨A₀, hk₀, hoff₀, hψ₀, hlie₀, hfin₀, -, hA₀⟩ :=
+    thetaSys_evalPlaces h2 h12 hs O hO hi 0 j u₀ hu₀'
+  have hθ : etaleTheta t i ≠ 0 := by
+    simpa [evalPoint] using etaleTheta_evalPoint_ne_zero (t := t) two_ne_zero hs hi 0
+  refine ⟨K', _, _, _, _, _, u, u₀, hu, hu₀, A, A₀, hoff, hoff₀, hψ, hψ₀, hlie, hlie₀,
+    thetaGaussRecoveredPl_holds h2 h12 hs hO hgp hC hV hiso hd P TE hP h1 j A A₀ hk hk₀ hfin hfin₀
+      g (etaleTheta t i) hθ (by rw [← hg]; exact hA) ?_⟩
+  intro W hW hWA n _ hn
+  have h := hA₀ W hW hWA n hn
+  simpa using h
+
 end Pl
 
 end Iut.Multiradial.MonoTheta
