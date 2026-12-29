@@ -33,7 +33,7 @@ WP-F2 removes both:
 
 ## Results
 
-* **`thetaGeomNontriv`** (**proved**, from `ThetaYddCompatV hv` (flagged, needed for
+* **`thetaGeomNontriv`** (**proved**, from `ThetaYddCompatV hv` (proved, WP-YDD; needed for
   `thetaClassV` to exist), `PivCountable D v` and `PivGalSurj D v`): `ThetaGeomNontriv hv h`. For
   every `k > 0` the witness is `N = 2m(k+1)` and `g = x²`, where `x ∈ Π_v` is a cusp inertia
   element at a base point `V'` under a cusp place, moved to `Vv D v`. The value of the theta
@@ -104,8 +104,9 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 set_option maxHeartbeats 4000000 in
 -- instantiating the generic theorem at the data of `D` at `v` is slow to unify
-/-- **`ThetaGeomNontriv` for the genuine theta class** (**proved**, WP-F2), from the flagged
-`ThetaYddCompatV hv` (needed for `thetaClassV` to exist) and the named debts `PivCountable D v`,
+/-- **`ThetaGeomNontriv` for the genuine theta class** (**proved**, WP-F2), from
+`ThetaYddCompatV hv` (proved, WP-YDD; needed for `thetaClassV` to exist) and the
+named debts `PivCountable D v`,
 `PivGalSurj D v` (through `nonempty_fibreIso_V`, the change of base point). See the module
 docstring for the witness. -/
 theorem thetaGeomNontriv (h : ThetaYddCompatV hv) (hc : PivCountable D v)

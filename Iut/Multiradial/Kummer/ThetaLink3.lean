@@ -34,7 +34,7 @@ definitions and the references quoted in the statements of these assertions."
 ## What is constructed, and from which inputs (honesty requirement (1))
 
 All objects below are at `v ∈ V^bad` and take `h : ThetaYddCompatV hv` as an
-**explicit hypothesis** (no published source, possibly false as formalised; `thetaClassV` needs it
+**explicit hypothesis** (proved by `thetaYddCompatV hv`, WP-YDD; `thetaClassV` needs it
 to exist). Apart from it they depend on `D` and `v` only through the objects `thetaMonoidTheta`
 (WP-B1/WP-B0c) is built from: `Π_v` with its canonical Galois presentation (`pivEquivTemp`,
 `augV`, `Π_Ÿ̲ = piYddV`), `K_v ⊆ Ω` (unit Kummer cocycles), and the theta classes `thetaClassV`

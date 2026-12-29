@@ -60,9 +60,8 @@ of `Π_v` only `Ker(χ_v, ε_v) ⊆ Ker χ_v` and that `Ker ε_v` fixes `γ_v`.
 
 * The downstream statements (≈ 80 hypotheses `h : ThetaYddCompatV hv`, e.g. `thetaClassV`,
   `envDTheta`, the (iii)(c) conjunct of `Thm311iii`) were **not rewritten**; `h` can be supplied by
-  `thetaYddCompatV hv`. The docstrings of `ThetaYddCompat` (`ThetaClassPull.lean`) and
-  `ThetaYddCompatV` (`ThetaClassV.lean`) still say "not proved"; they were not edited because those
-  modules are upstream of most of `Multiradial` (CI time). This file and plan §3.2 are authoritative.
+  `thetaYddCompatV hv`. The docstrings of `ThetaYddCompat`, `ThetaYddCompatV` and `ThetaYCompat` were updated in a
+  follow-up commit (they now say "proved"). This file and plan §3.2 are authoritative.
 * `ThetaYCompat(V)` (WP-B0d): **proved** as well (`thetaYCompatV`): the reverse inclusion
   `ι⁻¹(Π^tp_Ÿ) ⊆ Π^tp_Ÿ̲` uses that `L 0 = K(τ)(φ₂ x, φ₂ y)` contains `φ₂(sqrtTT)`
   (`sqrtTT_mem_L0`, from `thetaSys_explicit`). The docstrings of `ThetaYCompat`

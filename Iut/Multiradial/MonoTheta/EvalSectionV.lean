@@ -188,8 +188,9 @@ set_option maxHeartbeats 2000000 in
 -- as for `CoordChange.thetaClassPull_evalPoint`
 include hi in
 /-- **`thetaClassV` at the evaluation points, at the fixed base point `Vv`**
-(`CoordChange.thetaClassPull_evalPoint` at `V = Vv D v`, `P = piYddTemp hv`). Takes the flagged
-`ThetaYddCompatV hv` as an explicit hypothesis (needed for `thetaClassV` to exist). The form is
+(`CoordChange.thetaClassPull_evalPoint` at `V = Vv D v`, `P = piYddTemp hv`). Takes
+`ThetaYddCompatV hv` (proved, WP-YDD) as an explicit hypothesis (needed for `thetaClassV` to
+exist). The form is
 `∃ x, LiesOverEval … hu x ∧ (φ(Vv D v) ≤ x.A → …)`: `x` is a rational point of the level `L j`
 over `u` (hence over the evaluation point labelled `a`), and the value is computed only **if** the
 fixed base point `Vv D v` of `Π_v` lies over `x`. This is **not** proved for any such `x`

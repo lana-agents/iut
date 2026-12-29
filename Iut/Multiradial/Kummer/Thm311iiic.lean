@@ -41,8 +41,8 @@ WP-iii3's `lim_N` theta monoids (`Kummer/ThetaLink3.lean`) at the level `J = Π_
 ## What is constructed, and from which inputs (honesty requirement (1))
 
 All objects are at `v ∈ V^bad` and take `h : ThetaYddCompatV hv` as an **explicit
-hypothesis** (debts.txt line `ThetaYddCompatV`: no published source, expected true, **possibly
-false as formalised**; `thetaClassV` needs it to exist). Apart from `h` they depend on `D` and `v`
+hypothesis** (proved by `thetaYddCompatV hv`, WP-YDD; `thetaClassV` needs it to
+exist). Apart from `h` they depend on `D` and `v`
 only through the inputs of WP-iii3's `infPsiEnv` (`Π_v` with its canonical Galois presentation,
 `Π_Ÿ̲`, `K_v ⊆ Ω`, chosen `N`-th roots for the Kummer classes, MR14's chosen theta system pulled
 back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lattice or on an
@@ -222,8 +222,8 @@ theorem infPsiPerp_inf_infPsiUnits (h : ThetaYddCompatV hv) (hc : PivCountable D
   perpOf_inf_unitsOf (infTheta_pow_notMem hv h (thetaGeomNontriv hv h hc hs))
 
 /-- **IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`, the part that is stated** (for the data
-`R^bad` = WP-iii3's `lim_N` theta monoids at the level `J = Π_v`, under the flagged
-`h : ThetaYddCompatV hv`). Conjuncts, and how each holds:
+`R^bad` = WP-iii3's `lim_N` theta monoids at the level `J = Π_v`, under
+`h : ThetaYddCompatV hv` (proved, WP-YDD)). Conjuncts, and how each holds:
 
 1. (av) of Thm. 2.2 (ii): `∞θ_env ∈ ∞Ψ⊥_env ⊆ ∞Ψ_env` and `∞Ψ^μ_env ⊆ ∞Ψ⊥_env` (WP-iii3,
    `thm22_ii_V`; `∞θ_env ∈ ∞Ψ⊥_env` and `∞Ψ^μ_env ⊆ ∞Ψ⊥_env` hold **by definition** of `∞Ψ⊥_env`).
