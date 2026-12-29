@@ -44,7 +44,7 @@ at `Vv`), `PivCountable D v`, `PivGalSurj D v` (only through `augTemp_surjective
 model** `temperedPi1`/`tempToPi`; whether that model is André's group is not addressed here.
 -/
 
-open CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer Pi1.Orbifold
+open AffOrbicurve CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer Pi1.Orbifold
   KummerTheory KummerTheory.Curve
 
 noncomputable section
@@ -87,13 +87,15 @@ theorem denseRange_of_denseRange_ker (f : G →* P) (π : P →* Q)
 `c · f y · c⁻¹` is a value of `f'`, then `f'` has dense range. -/
 theorem denseRange_of_conj (f : G →* P) (f' : G' →* P) (c : P) (hd : DenseRange f)
     (h : ∀ y : G, ∃ x : G', f' x = c * f y * c⁻¹) : DenseRange f' := by
-  have hc : DenseRange ((fun p : P => c * p * c⁻¹) ∘ f) :=
-    (Homeomorph.mulRight c⁻¹ |>.trans (Homeomorph.mulLeft c)).surjective.denseRange.comp hd
-      (by fun_prop)
+  let φ : P ≃ₜ P := (Homeomorph.mulRight c⁻¹).trans (Homeomorph.mulLeft c)
+  have hc : DenseRange (φ ∘ f) := φ.surjective.denseRange.comp hd φ.continuous
   refine hc.mono ?_
   rintro _ ⟨y, rfl⟩
   obtain ⟨x, hx⟩ := h y
-  exact ⟨x, hx⟩
+  refine ⟨x, ?_⟩
+  rw [hx]
+  change c * f y * c⁻¹ = c * (f y * c⁻¹)
+  rw [mul_assoc]
 
 end Abstract
 
@@ -136,6 +138,31 @@ theorem tempDenseAt_of_denseRange {V' : ValuationSubring Ω}
   · change (h : Pi DG) = tempToPi DG O V' hV' α * e⁻¹ at hhα
     rw [hhα, inv_mul_cancel_right]
 
+set_option synthInstance.maxHeartbeats 400000 in
+-- the topology of `Π_U` (a quotient of a subgroup of a Galois group) is slow to synthesize
+/-- **Arithmetic density at every base point from geometric density at one** (proved; generic
+Galois data). If the image of `Δ^tp` in `Δ` is dense at `V` (`hd`), `augT` is surjective at `V`
+(`hsurj`) and `η : F_V ≅ F_{V'}`, then `TempDenseAt` holds at `V'`:
+`denseRange_of_denseRange_ker` gives dense range of `tempToPi` at `V`; the image at `V'`
+contains its conjugate by `transportPi η` (`tempToPi_conjEquiv_symm`; `denseRange_of_conj`);
+`tempDenseAt_of_denseRange`. -/
+theorem tempDenseAt_of_denseRange_delta [IsAlgClosed Ω] {V : ValuationSubring Ω}
+    (hV : V.comap (algebraMap k Ω) = O) {V' : ValuationSubring Ω}
+    (hV' : V'.comap (algebraMap k Ω) = O)
+    (hd : DenseRange (tempToDelta (D₁ := DG) O V hV))
+    (hsurj : Function.Surjective (augT DG O V hV))
+    (η : tempFibre O DG.R DG.A V hV ≅ tempFibre O DG.R DG.A V' hV') :
+    TempDenseAt DG O hV' := by
+  have hdV : DenseRange (tempToPi DG O V hV) :=
+    denseRange_of_denseRange_ker _ (piToGk DG) (fun e => hsurj (piToGk DG e)) _
+      (fun _ => rfl) hd
+  refine tempDenseAt_of_denseRange _ _ hV' (denseRange_of_conj _ _
+    (transportPi DG O V hV V' hV' η) hdV fun y => ⟨FibreIso.conjEquiv η y, ?_⟩)
+  have h := tempToPi_conjEquiv_symm DG O V hV V' hV' η (FibreIso.conjEquiv η y)
+  rw [ContinuousMulEquiv.symm_apply_apply] at h
+  rw [h]
+  group
+
 end Generic
 
 /-! ### At the genuine `Π_v` -/
@@ -146,34 +173,15 @@ open NumberField Anabelian
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
-/-- **Arithmetic density of the image of `Π^tp` at `Vv`** (proved from the named debts
-`TempDenseV`, `PivCountable`, `PivGalSurj`): `tempToPi` at `Vv D v` has dense range in `Π_X̲_v`
-(`denseRange_of_denseRange_ker` with `augTemp_surjective`). -/
-theorem denseRange_tempToPi_Vv (hd : TempDenseV D v) (hc : PivCountable D v)
-    (hs : PivGalSurj D v) :
-    DenseRange (tempToPi (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
-      (Vv_comap D v)) :=
-  denseRange_of_denseRange_ker _ (piToGk (DGv D v))
-    (fun e => augTemp_surjective hc hs (piToGk (DGv D v) e)) _ (fun _ => rfl) hd
-
 /-- **`PivTempDense` from `TempDenseV`** (proved from the named debts `TempDenseV`,
-`PivCountable`, `PivGalSurj`; this removes `PivTempDense` from the named debts). At a base point
-`V'`, `η : F_{Vv} ≅ F_{V'}` exists (`nonempty_fibreIso_V`); the image of `tempToPi` at `V'`
-contains the conjugate by `transportPi η` of the image at `Vv` (`tempToPi_conjEquiv_symm`), which
-is dense (`denseRange_tempToPi_Vv`); dense range is `TempDenseAt` (`tempDenseAt_of_denseRange`).
+`PivCountable`, `PivGalSurj`; this removes `PivTempDense` from the named debts):
+`tempDenseAt_of_denseRange_delta` at `V = Vv D v`, with `augTemp_surjective` and a change of base
+point `η : F_{Vv} ≅ F_{V'}` from `nonempty_fibreIso_V` (both from `PivCountable`, `PivGalSurj`).
 A statement about tfg's model; not a proof of [André] §4 or of [SemiAnbd] §6. -/
 theorem pivTempDense_of_tempDenseV (hd : TempDenseV D v) (hc : PivCountable D v)
-    (hs : PivGalSurj D v) : PivTempDense D v := by
-  intro V' hV'
-  obtain ⟨η⟩ := nonempty_fibreIso_V V' hV' hc hs
-  refine tempDenseAt_of_denseRange _ _ hV' (denseRange_of_conj _ _
-    (transportPi (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) V' hV' η)
-    (denseRange_tempToPi_Vv hd hc hs) fun y => ⟨FibreIso.conjEquiv η y, ?_⟩)
-  have h := tempToPi_conjEquiv_symm (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
-    (Vv_comap D v) V' hV' η (FibreIso.conjEquiv η y)
-  rw [ContinuousMulEquiv.symm_apply_apply] at h
-  rw [h]
-  group
+    (hs : PivGalSurj D v) : PivTempDense D v := fun V' hV' =>
+  (nonempty_fibreIso_V V' hV' hc hs).elim fun η =>
+    tempDenseAt_of_denseRange_delta (DGv D v) _ (Vv_comap D v) hV' hd (augTemp_surjective hc hs) η
 
 variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
 
