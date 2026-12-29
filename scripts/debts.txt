@@ -150,11 +150,11 @@ TempRecon	6	MR18	[SemiAnbd] Prop 3.2 hypotheses
 # PivModelsCountable: NOT PUBLISHED IN THIS FORM (expected true). Consequence of Liu Thm 9.2.7, Thm 9.2.2 (factorization),
 # Thm 9.3.8 (Castelnuovo: contractions, finitely many per model) and countably many closed points of the special fibres
 # (finite residue field); not formalised.
-# Phase1StripHyp 23 -> 25 (Phase1StripHyp.pivLevelCofinal and its docstring).
-PivEtaleCountable	9	WP-PLC	countably many connected finite etale covers of X_v up to isomorphism; not published in this form (SGA1 V, IX 6.1, XIII 2.12, Krasner)
+# Phase1StripHyp 23 -> 26 (Phase1StripHyp.pivLevelCofinal, its docstring and the WP-PLC module docstring).
+PivEtaleCountable	11	WP-PLC	countably many connected finite etale covers of X_v up to isomorphism; not published in this form (SGA1 V, IX 6.1, XIII 2.12, Krasner)
 PivRegularModel	8	WP-PLC	a good (regular, projective, connected special fibre) model of each connected finite etale cover of X_v (Lipman, Lichtenbaum, Zariski)
 PivResolveIndet	8	WP-PLC	every model of a cover of X_v is dominated by a good model (Liu AGAC Thm 9.2.7, resolution of indeterminacy)
-PivModelsCountable	9	WP-PLC	countably many good models of each cover of X_v up to isomorphism; not published in this form (Liu 9.2.2, 9.2.7, 9.3.8)
+PivModelsCountable	10	WP-PLC	countably many good models of each cover of X_v up to isomorphism; not published in this form (Liu 9.2.2, 9.2.7, 9.3.8)
 PFixedLift	21	MR21	F -> F^vdash lifts (IUT I Ex 3.3 (iii))
 # P-TauLiftBad (2026-12-24): PrimeStrip/TauLiftBad.lean proves that TauLift at v in V^bad is
 # EQUIVALENT to FieldLiftFixesJ (every continuous field automorphism of Qbar_p compatible with an
@@ -367,7 +367,7 @@ GkHomRankPadic	6	MR13/MR2	local class field theory: for k finite over Q_p, an al
 # StepAll/PathAll/biCoricAll, restrictAll_etalePicture), used, as in BiCoric.lean, for the mono-analyticisation in
 # the vertical arrows at V^non (vertVdash) and for vert_nonempty; it is the third conjunct of thm311_i.
 # WP-CTBL (PR #118): Phase1StripHyp 20 -> 23 after merging main (WP-FROB 19 -> 20) (Phase1StripHyp.pivCountable and its docstring, Input.lean).
-Phase1StripHyp	25	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved; PivCountable proved from PivLevelCofinal, PivLevelCofinal proved from the four WP-PLC statements), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
+Phase1StripHyp	26	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) and PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivGalSurj (v in V^bad; PivRatPoint removed, proved; PivCountable proved from PivLevelCofinal, PivLevelCofinal proved from the four WP-PLC statements), the Phase I hypothesis of Cor 5.3 (ii) in Input.lean
 # WP-30 (2026-12-25, PR #89, Multiradial/Thm311.lean): `Phase1Hyp D` = Phase1StripHyp D and hEl and hDGC and
 # CanLift27ArithNonCM, the hypothesis of `thm311` (IUT III Thm 3.11 (i)-(iii) as currently formalised). hDGC +8,
 # hEl +5, DeltaCharacteristic +2, PivCountable +2, PivGalSurj +2, CanLift27ArithNonCM +4, Phase1StripHyp +3:
