@@ -6,6 +6,7 @@ Authors: LANA Project
 import TemperedFundamentalGroups.Andre.TateNatural
 import TemperedFundamentalGroups.Andre.TateObject
 import TemperedFundamentalGroups.Tempered.BaseChange
+import Iut.EtaleTheta.TemperedTransport
 
 /-!
 # Naturality of the graph character `χ : Π^tp → ℤ` of Tate data (WP-YDD)
@@ -27,7 +28,7 @@ the characters of different rings. This file proves the comparison along a map o
 Generic and proved (no hypotheses beyond the stated ones).
 -/
 
-universe u
+universe u w
 
 open CategoryTheory AlgebraicGeometry Pi1.Orbifold
 
@@ -36,7 +37,7 @@ namespace Pi1.Orbifold.FibreAut
 
 open TemperedFundamentalGroups.FibreAut
 
-variable {C : Type*} [Category C] {C' : Type*} [Category C'] {F : C ⥤ Type*} {F' : C' ⥤ Type*}
+variable {C : Type*} [Category C] {C' : Type*} [Category C'] {F : C ⥤ Type w} {F' : C' ⥤ Type w}
   {D : Type*} [CommGroup D]
 
 omit [CommGroup D] in
@@ -59,7 +60,9 @@ lemma injective_map_of_deck [CommGroup D] (G : C' ⥤ C) (e : G ⋙ F ≅ F') {c
     rw [← Functor.map_comp_apply, ← hm, Functor.map_comp_apply, ← hy₂, hy]
   have hd1 : d = 1 := (h (F.map m y₁) (F.map m y₁)).unique h1 (deckAct_one _ _ _)
   rw [hy₂, hd1, map_one]
-  exact Functor.map_id_apply _ _ _
+  change y₁ = F.map (G.map (𝟙 c')) y₁
+  rw [G.map_id, F.map_id]
+  rfl
 
 /-- **Deck characters along a restriction of fibre functors**: if `m : G(c') ⟶ c` is compatible
 with the deck actions of two deck torsors, the deck character of `c'` (for the restricted
@@ -74,14 +77,17 @@ theorem deckCharacter_restrict (G : C' ⥤ C) (e : G ⋙ F ≅ F') {c' : C'} {c 
   have hall : ∀ x : F.obj c, γ.app c x = deckAct c δ d x := fun x => by
     obtain ⟨d', rfl, -⟩ := h x₀ x
     rw [app_deckAct, ← deckAct_deckCharacter c δ x₀ h γ, ← deckAct_mul, ← deckAct_mul, mul_comm]
-  apply deckCharacterFun_eq
-  set y := e.inv.app c' x₀'
+  show deckCharacterFun c' δ' x₀' h' _ = _
+  refine deckCharacterFun_eq c' δ' x₀' h' ?_
+  let y : F.obj (G.obj c') := e.inv.app c' x₀'
   have key : γ.app (G.obj c') y = F.map (G.map (δ' d).hom) y := by
     apply injective_map_of_deck G e h' h m hm
-    rw [app_naturality, hall, ← Functor.map_comp_apply, hm, Functor.map_comp_apply]
-    rfl
-  rw [restrict_app, key,
-    show F.map (G.map (δ' d).hom) y = (G ⋙ F).map (δ' d).hom y from rfl,
+    rw [← app_naturality, hall]
+    change F.map (δ d).hom (F.map m y) = _
+    rw [← Functor.map_comp_apply, ← hm, Functor.map_comp_apply]
+  rw [restrict_app]
+  change _ = e.hom.app c' (γ.app (G.obj c') y)
+  rw [key, show F.map (G.map (δ' d).hom) y = (G ⋙ F).map (δ' d).hom y from rfl,
     NatTrans.naturality_apply e.hom, Iso.inv_hom_id_app_apply]
   rfl
 
@@ -109,8 +115,7 @@ def Data.map (D : Data O R) : Data O R' where
   y := algebraMap R R' D.y
   equation := by
     have h := congrArg (algebraMap R R') D.equation
-    simp only [map_add, map_mul, map_pow] at h
-    rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at h
+    simp only [map_add, map_mul, map_pow, ← IsScalarTower.algebraMap_apply K R R'] at h ⊢
     exact h
 
 variable (μ : OrbMap R A R' A') [IsReduced R] [IsReduced R'] (D : Data O R)
@@ -121,9 +126,9 @@ def bcLevelHom : (unitLevel R A).baseChange μ ⟶ unitLevel R' A' where
   r := 1
   r_a g := Subsingleton.elim _ _
   f_σ g y := by
-    rw [unitLevel_H_eq_one (A := A') ((1 : (unitLevel R A).baseChange μ |>.H →* _) g)]
-    change _ = (g : SemilinearAut R' A' _).σ (algebraMap R' _ ((unitEquiv R') y))
-    rw [(g : SemilinearAut R' A' _).map_algebraMap, Subsingleton.elim (g : SemilinearAut R' A' _).a 1,
+    change (Algebra.ofId R' _) ((unitEquiv R') y) =
+      g.1.σ (algebraMap R' _ ((unitEquiv R') y))
+    rw [g.1.map_algebraMap, Subsingleton.elim g.1.a 1,
       one_smul]
     rfl
 
@@ -139,6 +144,36 @@ instance isReduced_bcUnit : IsReduced ((unitLevel R A).baseChange μ).B :=
         (unitEquiv R)).toRingEquiv.injective).comp
       ((unitLevel R A).bcE' μ).toRingEquiv.injective)
 
+omit [IsScalarTower K R R'] in
+/-- `Spec g₁ ≫ j(x₁, y₁) = Spec g₂ ≫ j(x₂, y₂)` when the points agree after `g₁`, `g₂`
+(`TateModel.SpecMap_toModel` on both sides). -/
+lemma specMap_toModel_eq {T T₁ T₂ : Type u} [CommRing T] [CommRing T₁] [CommRing T₂]
+    [IsReduced T] [IsReduced T₁] [IsReduced T₂] (π b₄ b₆ : O) (g₁ : T₁ →+* T) (g₂ : T₂ →+* T)
+    (φ₁ : O →+* T₁) (φ₂ : O →+* T₂) {x₁ y₁ : T₁} {x₂ y₂ : T₂}
+    (heq₁ : y₁ ^ 2 + x₁ * y₁ = x₁ ^ 3 + φ₁ (π ^ 2 * b₄) * x₁ + φ₁ (π ^ 2 * b₆))
+    (hπ₁ : IsUnit (φ₁ π))
+    (heq₂ : y₂ ^ 2 + x₂ * y₂ = x₂ ^ 3 + φ₂ (π ^ 2 * b₄) * x₂ + φ₂ (π ^ 2 * b₆))
+    (hπ₂ : IsUnit (φ₂ π)) (hφ : g₁.comp φ₁ = g₂.comp φ₂) (hx : g₁ x₁ = g₂ x₂)
+    (hy : g₁ y₁ = g₂ y₂) :
+    Spec.map (CommRingCat.ofHom g₁) ≫ TateModel.toModel π b₄ b₆ φ₁ heq₁ hπ₁ =
+      Spec.map (CommRingCat.ofHom g₂) ≫ TateModel.toModel π b₄ b₆ φ₂ heq₂ hπ₂ := by
+  have e₁ : g₁ y₁ ^ 2 + g₁ x₁ * g₁ y₁ = g₁ x₁ ^ 3 + (g₁.comp φ₁) (π ^ 2 * b₄) * g₁ x₁ +
+      (g₁.comp φ₁) (π ^ 2 * b₆) := by
+    simpa only [map_add, map_mul, map_pow, RingHom.comp_apply] using congrArg g₁ heq₁
+  have e₂ : g₂ y₂ ^ 2 + g₂ x₂ * g₂ y₂ = g₂ x₂ ^ 3 + (g₂.comp φ₂) (π ^ 2 * b₄) * g₂ x₂ +
+      (g₂.comp φ₂) (π ^ 2 * b₆) := by
+    simpa only [map_add, map_mul, map_pow, RingHom.comp_apply] using congrArg g₂ heq₂
+  rw [TateModel.SpecMap_toModel π b₄ b₆ φ₁ x₁ y₁ g₁ heq₁ hπ₁ e₁ (hπ₁.map g₁),
+    TateModel.SpecMap_toModel π b₄ b₆ φ₂ x₂ y₂ g₂ heq₂ hπ₂ e₂ (hπ₂.map g₂)]
+  generalize g₁.comp φ₁ = ψ₁ at *
+  generalize g₂.comp φ₂ = ψ₂ at *
+  generalize g₁ x₁ = u₁ at *
+  generalize g₂ x₂ = u₂ at *
+  generalize g₁ y₁ = v₁ at *
+  generalize g₂ y₂ = v₂ at *
+  subst hφ hx hy
+  rfl
+
 /-- **`(X₀ D) ×_R R' ⟶ X₀ (D.map R')`**: on levels `bcLevelHom`, the identity on the model and
 on the covering space of its special fibre. -/
 def bcToX₀ : (X₀ (A := A) D).baseChange μ ⟶ X₀ (A := A') (D.map R') where
@@ -146,23 +181,69 @@ def bcToX₀ : (X₀ (A := A) D).baseChange μ ⟶ X₀ (A := A') (D.map R') whe
   ψ := 𝟙 _
   ψ_toSpec := Category.id_comp _
   j_ψ := by
-    rw [Category.comp_id]
-    change Spec.map (CommRingCat.ofHom ((unitLevel R A).bcι μ)) ≫ (level (A := A) D).j = _
-    change _ = _ ≫ (level (A := A') (D.map R')).j
-    simp only [level]
-    rw [TateModel.SpecMap_toModel, TateModel.SpecMap_toModel]
-    · apply TateModel.toModel_congr
-      · ext o
-        exact FiniteLevel.bcι_levelStructureMap μ _ o
-      · sorry
-      · sorry
-    all_goals sorry
+    erw [Category.comp_id]
+    exact specMap_toModel_eq D.π D.b₄ D.b₆ ((unitLevel R A).bcι μ)
+      ((bcLevelHom μ).f : (unitLevel R' A').B →+* _) _ _ D.equation_B D.isUnit_π
+      (D.map R').equation_B (D.map R').isUnit_π
+      (RingHom.ext fun o => (FiniteLevel.bcι_levelStructureMap μ _ o).trans
+        ((bcLevelHom μ).f.commutes _).symm)
+      ((FiniteLevel.bcι_algebraMap μ _ _).trans ((bcLevelHom μ).f.commutes _).symm)
+      ((FiniteLevel.bcι_algebraMap μ _ _).trans ((bcLevelHom μ).f.commutes _).symm)
   h := id
   continuous_h := continuous_id
   fst_h _ := rfl
   h_act g x := by
-    sorry
+    change (X₀ (A := A) D).P.act ((unitLevel R A).bcPr μ g) x =
+      (X₀ (A := A') (D.map R')).P.act ((1 : _ →* _) g) x
+    rw [unitLevel_H_eq_one (A := A) ((unitLevel R A).bcPr μ g), MonoidHom.one_apply, map_one,
+      map_one]
+    rfl
+
+/-- **`bcToX₀` is compatible with the deck actions** (both are the deck transformations of the
+same covering space of the same special fibre). -/
+lemma bcToX₀_deck (d : Multiplicative ℤ) :
+    (TempObj.bcFunctor μ).map (deck (A := A) D d).hom ≫ bcToX₀ μ D =
+      bcToX₀ μ D ≫ (deck (A := A') (D.map R') d).hom := by
+  refine TempObj.Hom.ext ?_ rfl rfl
+  change FiniteLevel.bcMap μ (𝟙 _) ≫ bcLevelHom μ = bcLevelHom μ ≫ 𝟙 _
+  rw [show FiniteLevel.bcMap μ (𝟙 (unitLevel R A)) = 𝟙 _ from
+    (FiniteLevel.bcFunctor μ).map_id _]
+  rfl
+
+variable {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+  [Algebra R' Ω] [IsScalarTower K R' Ω] [IsScalarTower R R' Ω]
+  (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
+
+/-- **Naturality of the graph character**: for a map of curves `μ : Spec R' → Spec R` (trivial
+groups) and Tate data `D` on `R`, `χ_D ∘ temperedPi1Map μ = χ_{D.map R'}`. -/
+theorem character_temperedPi1Map (γ : temperedPi1 O R' A' V hV) :
+    character (A := A) D V hV (temperedPi1Map μ V hV γ) =
+      character (A := A') (D.map R') V hV γ :=
+  Pi1.Orbifold.FibreAut.deckCharacter_restrict (TempObj.bcFunctor μ)
+    (TempObj.bcFibreIso μ V hV) _ _ _ _ (bcToX₀ μ D) (bcToX₀_deck μ D) γ
+
 
 end
+
+section Point
+
+variable {K : Type u} [Field K] {O : ValuationSubring K}
+  {R : Type u} [CommRing R] [Algebra K R] [IsReduced R] {A : Type u} [Group A]
+  [MulSemiringAction A R] [Subsingleton A]
+  {Ω Ω' : Type u} [Field Ω] [Field Ω'] [Algebra K Ω] [Algebra K Ω'] [Algebra R Ω] [Algebra R Ω']
+  [IsScalarTower K R Ω] [IsScalarTower K R Ω']
+  (σ : Ω ≃ₐ[R] Ω') {V : ValuationSubring Ω} {V' : ValuationSubring Ω'}
+  (hσ : ∀ x, σ x ∈ V' ↔ x ∈ V) (hV : V.comap (algebraMap K Ω) = O) (D : Data O R)
+
+/-- **The graph character does not see the change of geometric point**:
+`χ_D ∘ temperedPi1PointEquiv σ = χ_D`. -/
+theorem character_temperedPi1PointEquiv (γ : temperedPi1 O R A V hV) :
+    character (A := A) D V' (comap_eq_point σ hσ hV)
+        (temperedPi1PointEquiv O R A σ hσ hV γ) = character (A := A) D V hV γ :=
+  Pi1.Orbifold.FibreAut.deckCharacter_restrict (𝟭 _)
+    (Functor.leftUnitor _ ≪≫ pointFibreIso O R A σ hσ hV) _ _ _ _ (𝟙 _)
+    (fun d => by simp only [Functor.id_map, Category.comp_id, Category.id_comp]) γ
+
+end Point
 
 end TemperedFundamentalGroups.TateObject
