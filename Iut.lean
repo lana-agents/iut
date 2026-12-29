@@ -591,6 +591,7 @@ import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
+import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
@@ -632,6 +633,7 @@ import Iut.Multiradial.PrimeStrip.Cor53
 import Iut.Multiradial.PrimeStrip.Cor53Bij
 import Iut.Multiradial.PrimeStrip.Cor53Vdash
 import Iut.Multiradial.PrimeStrip.DeltaCharEt
+import Iut.Multiradial.PrimeStrip.EtaleCountableTFG
 import Iut.Multiradial.PrimeStrip.FRlf
 import Iut.Multiradial.PrimeStrip.FRlfBlack
 import Iut.Multiradial.PrimeStrip.FaithfulTempFrob
@@ -675,6 +677,7 @@ import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBad
 import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivBadTransfer
+import Iut.Multiradial.PrimeStrip.PivEtaleCountable
 import Iut.Multiradial.PrimeStrip.PivGalSurjFalse
 import Iut.Multiradial.PrimeStrip.PivLevelCofinal
 import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels

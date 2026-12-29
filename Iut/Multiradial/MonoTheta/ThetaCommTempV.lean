@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.EtaleTheta.Env.ThetaCommTop
+import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Util.SkipPremiseIndex
 
@@ -24,17 +25,19 @@ theta class, besides `TempSlimPiX`, `PivCountable` and `PivGalSurj` (`ThetaYddCo
   lower central series is closed"; the paper is not in references/, checked against the abstract
   only). A statement about all profinite groups (universe `0`), not about the Θ-data; used for
   `γ_3(Δ_X) = [[Δ_X, Δ_X], Δ_X]`.
-* `DeltaXFinGenV D v` (**published for the étale fundamental group**): the geometric group
-  `Δ_X` of `X_v = E_v ∖ {O}` (`deltaPi (DGXv D v)`) is topologically finitely generated. Source:
-  SGA 1, Exp. XIII, Cor. 2.12 (the prime-to-`p` fundamental group of a smooth curve of genus `g`
-  minus `n` points over an algebraically closed field of characteristic `p` is the prime-to-`p`
-  completion of the group with `2g + n` generators and one relation; in characteristic `0`, here
-  `K̄_v`, this is the full `π₁`, so `Δ_X` is free profinite of rank `2`); SGA 1 is not in
-  references/, the statement is quoted from memory. **Model caveat**: `deltaPi (DGXv D v)` is the
-  Galois-theoretic model `Ker(Gal(Ω/L_X)/⟨⟨inertia⟩⟩ ↠ G_{K_v})` of continuous-kummer-theory;
-  that it is the étale `π₁(X_{K̄_v})` is not proved in the stack (it is the Galois theory of the
-  maximal extension of the function field unramified over `X_v`). Possibly false as formalised
-  only through that model gap.
+* `SmoothCurvePi1TFG` (**published**, not verbatim; WP-ETC, `PrimeStrip/PivEtaleCountable.lean`:
+  `π₁ᵉᵗ` of a smooth affine curve over an algebraically closed field of characteristic `0` is
+  topologically finitely generated, [SGA1] Exp. XIII, Cor. 2.12 with the smooth compactification
+  and tameness in characteristic `0`). Until WP-DXF this input was the named debt
+  `DeltaXFinGenV D v` (the geometric group `Δ_X = deltaPi (DGXv D v)` of `X_v = E_v ∖ {O}` is
+  topologically finitely generated), with the model caveat that continuous-kummer-theory's
+  Galois model of `Δ_X` was not compared with the étale `π₁`. **WP-DXF**
+  (`MonoTheta/DeltaXFinGen.lean`) proves `DeltaXFinGenV D v` from `SmoothCurvePi1TFG`
+  (`deltaXFinGenV_of_published`): `Δ_X` is a continuous image of the Galois model of the base
+  change `D_{K̄_v}` of `DGXv D v`, which pi1's proved SGA 1 V.8.2 comparison
+  (`GaloisData.equivPi1Spec`) identifies with `π₁ᵉᵗ(Spec R_{K̄_v})`, `R_{K̄_v}` the coordinate ring
+  of `D_{K̄_v}` (a smooth affine curve over `K̄_v`). The former model caveat is not needed any
+  more: the statement is proved for the model group `deltaPi (DGXv D v)` itself.
 * `TempDenseV D v` (**published for André's tempered group**): the image of the geometric
   tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profinite `Δ_X̲` is dense. Source:
   [SemiAnbd] §6, references/semianbd.txt l.3440–3446: "we shall write `Π_{X_K} = (Π^temp_{X_K})^∧`;
@@ -91,16 +94,6 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 /-! ### Named statements (see `scripts/debts.txt`) -/
 
 variable (D v) in
-/-- **Named debt `DeltaXFinGenV`** (published for the étale `π₁`: SGA 1, Exp. XIII, Cor. 2.12,
-characteristic `0`; quoted from memory, not in references/): the geometric fundamental group
-`Δ_X = deltaPi (DGXv D v)` of `X_v = E_v ∖ {O}` is topologically finitely generated (it is free
-profinite of rank `2`). Model caveat: `deltaPi` is continuous-kummer-theory's Galois-theoretic
-model, not proved to be the étale `π₁(X_{K̄_v})`. -/
-def DeltaXFinGenV : Prop :=
-  ∃ s : Finset (deltaPi (DGXv D v)),
-    Dense (Subgroup.closure (s : Set (deltaPi (DGXv D v))) : Set (deltaPi (DGXv D v)))
-
-variable (D v) in
 /-- **Named debt `TempDenseV`** (published for André's tempered group: [SemiAnbd] §6,
 references/semianbd.txt l.3440–3446, "`Δ_X = (Δ^temp_X)^∧`", citing [André] §4): the image of
 the geometric tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profinite `Δ_X̲` is dense.
@@ -131,19 +124,19 @@ def TempVertexLineV (hv : v ∈ D.VBad) : Prop :=
 variable {hv : v ∈ D.VBad}
 
 /-- **`[[Δ_X, Δ_X], Δ_X]` is closed in `Δ_X`** (proved from `NikolovSegalLCSClosed` and
-`DeltaXFinGenV`; `isClosed_thetaKernel_deltaPi`). -/
-theorem isClosed_thetaKernel_Xv (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFinGenV D v) :
+`SmoothCurvePi1TFG`, through `deltaXFinGenV_of_published`; `isClosed_thetaKernel_deltaPi`). -/
+theorem isClosed_thetaKernel_Xv (hNS : NikolovSegalLCSClosed.{0}) (hC : SmoothCurvePi1TFG.{0}) :
     IsClosed (thetaKernel (deltaPi (DGXv D v)) : Set (deltaPi (DGXv D v))) :=
-  isClosed_thetaKernel_deltaPi _ hNS hfg
+  isClosed_thetaKernel_deltaPi _ hNS (deltaXFinGenV_of_published D v hC)
 
 /-- **`ThetaCommTempV` from the topological inputs** (proved; a reduction, not a proof of [EtTh]
-Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXFinGenV` (published for the
-étale `π₁`, model caveat), `TempDenseV` (published for André's tempered group, model caveat),
-`TempVertexLineV` (no published source, possibly false as formalised), `PivCountable`,
-`PivGalSurj` (Phase I debts of `Π_v`). The geometric `δ` of normalised graph character `1` is
-`exists_normChar_geom` (tfg's Theorem B and `hsurj_of_piv`); the rest is
+Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `SmoothCurvePi1TFG` (published, not
+verbatim; gives `DeltaXFinGenV`, WP-DXF), `TempDenseV` (published for André's tempered group,
+model caveat), `TempVertexLineV` (no published source, possibly false as formalised),
+`PivCountable`, `PivGalSurj` (Phase I debts of `Π_v`). The geometric `δ` of normalised graph
+character `1` is `exists_normChar_geom` (tfg's Theorem B and `hsurj_of_piv`); the rest is
 `coverCommTemp_of_top`. -/
-theorem thetaCommTempV_of_top (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFinGenV D v)
+theorem thetaCommTempV_of_top (hNS : NikolovSegalLCSClosed.{0}) (hC : SmoothCurvePi1TFG.{0})
     (hd : TempDenseV D v) (hP : TempVertexLineV hv) (hc : PivCountable D v)
     (hs : PivGalSurj D v) : ThetaCommTempV D v := by
   obtain ⟨χ', hker, δ, hδ, hχ⟩ :=
@@ -152,21 +145,21 @@ theorem thetaCommTempV_of_top (hNS : NikolovSegalLCSClosed.{0}) (hfg : DeltaXFin
       (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) χ'.ker := by
     rw [hker]
     exact hP
-  exact coverCommTemp_of_top _ _ _ _ _ hd (isClosed_thetaKernel_Xv hNS hfg) χ' hδ hχ hP'
+  exact coverCommTemp_of_top _ _ _ _ _ hd (isClosed_thetaKernel_Xv hNS hC) χ' hδ hχ hP'
 
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` reduced** (a reduction, not a
 proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with `thetaCommTempV_of_top`.
 Remaining inputs: `ThetaYddCompatV` (proved by `thetaYddCompatV`), `TempSlimPiX` (published),
 `PivCountable`,
-`PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalLCSClosed` (published), `DeltaXFinGenV`,
-`TempDenseV` (published for the étale / André's groups; model caveats), `TempVertexLineV` (no
-published source, possibly false as formalised). -/
+`PivGalSurj` (Phase I debts of `Π_v`), `NikolovSegalLCSClosed` (published),
+`SmoothCurvePi1TFG` (published, not verbatim), `TempDenseV` (published for André's group; model
+caveat), `TempVertexLineV` (no published source, possibly false as formalised). -/
 theorem etThCor219Cyc_thetaClassV_of_top {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
-    (hfg : DeltaXFinGenV D v) (hd : TempDenseV D v) (hP : TempVertexLineV hv) :
+    (hC : SmoothCurvePi1TFG.{0}) (hd : TempDenseV D v) (hP : TempVertexLineV hv) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
-  etThCor219Cyc_thetaClassV_of h hPX hc hs (thetaCommTempV_of_top hNS hfg hd hP hc hs)
+  etThCor219Cyc_thetaClassV_of h hPX hc hs (thetaCommTempV_of_top hNS hC hd hP hc hs)
 
 end Iut.Multiradial.MonoTheta
 
