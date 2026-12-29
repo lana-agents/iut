@@ -46,8 +46,10 @@ sense), `j` an open immersion that is scheme-theoretically dominant, and connect
 dimension `≤ 1`. Given `(𝒯₁, j₁)` and `s₁`, choose `C` with `σ : B₁ ≃ C.B`, a good model of
 `C.B` (`RegularModelExists`), a good model dominating `(𝒯₁, Spec σ ≫ j₁)` (`ResolveIndeterminacy`)
 and its representative in the countable set (`GoodModelsCountable`). Nonemptiness uses `B₁ = R`
-with the trivial model `Spec O`. The maps `j` of the levels built here are open immersions, so the
-construction stays compatible with a restriction of `galO` to open-immersion models.
+with the trivial model `Spec O`. Unlike the sketch of WP-CTBL, no Galois closure is needed: the
+levels of `LevelCofinal` need not be Galois, so all connected covers are used. The maps `j` of
+the levels built here are open immersions, so the construction stays compatible with a
+restriction of `galO` to open-immersion models.
 
 ## The named statements (generic Props; only claimed for `R` = the ring of `X̲_v`)
 
@@ -519,13 +521,15 @@ variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 `EtaleCountable` for the ring of `X̲_v` (its Galois presentation `DGv D v`). -/
 def PivEtaleCountable : Prop := EtaleCountable (DGv D v).R
 
-/-- **Named debt `PivRegularModel`** (WP-PLC; Lipman, Lichtenbaum, Zariski; module docstring):
-`RegularModelExists` over `O_{K_v}` for the ring of `X̲_v`. -/
+/-- **Named debt `PivRegularModel`** (WP-PLC; assembled from published theorems of Lipman,
+Lichtenbaum and Zariski, not verbatim; module docstring): `RegularModelExists` over `O_{K_v}` for
+the ring of `X̲_v`. -/
 def PivRegularModel : Prop :=
   RegularModelExists (canonicalValuationSubring (Kv D v)) (DGv D v).R
 
-/-- **Named debt `PivResolveIndet`** (WP-PLC; [Liu] Cor. 4.1.17, Thm. 9.2.7, Thm. 8.1.19; module
-docstring): `ResolveIndeterminacy` over `O_{K_v}` for the ring of `X̲_v`. -/
+/-- **Named debt `PivResolveIndet`** (WP-PLC; assembled from [Liu] Cor. 4.1.17, Thm. 9.2.7,
+Thm. 8.1.19, not verbatim; module docstring): `ResolveIndeterminacy` over `O_{K_v}` for the ring
+of `X̲_v`. -/
 def PivResolveIndet : Prop :=
   ResolveIndeterminacy (canonicalValuationSubring (Kv D v)) (DGv D v).R
 
