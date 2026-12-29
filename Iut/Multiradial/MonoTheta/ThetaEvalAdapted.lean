@@ -642,7 +642,8 @@ class of `Π_v` on an open subgroup of `G_{K_v}`** (proved from the named debts 
 flagged `ThetaYddCompatV hv` (only because `thetaClassV` needs it)): `ThetaGaussRecovered`
 holds. `thetaGaussRecoveredG_holds` with `T_E = {√(x − e)}` (`moved_mem_piYddTemp`: moved Galois
 elements fixing it lie in `Π^tp_Ÿ̲`) and `PsiLGPTheta.sv_zpow_neg_sq`. This makes WP-PSI3's
-`thetaGaussRatio_holds` on `Fix(T)`. **Non-vacuous only when the inputs `i`, `u`, `u₀`
+`thetaGaussRatio_holds` effective on `Fix(T)` (where the inputs exist).
+**Non-vacuous only when the inputs `i`, `u`, `u₀`
 exist**, which needs `ζ₈ ∈ K_v` (`(u₀^{m+1})² = i`) and the power condition on `s_v^{j+1}·i`:
 WP-PSI3 gap (3) (rational points) is not closed. -/
 theorem thetaGaussRecovered_holds (hc : PivCountable D v) (hsurj : PivGalSurj D v)

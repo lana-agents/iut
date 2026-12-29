@@ -8,11 +8,13 @@ import Iut.EtaleTheta.Env.ThetaCoverGen
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.ThetaClassBasePoint
 import Iut.Multiradial.MonoTheta.ThetaClassV
+import Iut.Multiradial.PrimeStrip.PivTateB
+import Iut.Multiradial.PrimeStrip.PivTateLoop
 import Iut.Util.SkipPremiseIndex
 
 /-!
 # The debt `EtThCor219Cyc` ([EtTh] Cor. 2.19(i)) at the theta class: `hG` proved, `hsurj` proved
-from the debts of `Π_v`, `hLgen` reduced (MR30 Phase I, WP-CYC, WP-CYC2)
+from the debts of `Π_v`, `hLgen` reduced (MR30 Phase I, WP-CYC, WP-CYC2, WP-CYC3)
 
 `etThCor219Cyc_thetaClassV` (`MonoTheta/ThetaClassV.lean`) reduces the cyclotomic rigidity of
 `envD hv N (thetaClassV hv N h)` ([EtTh] Cor. 2.19(i), the named debt `EtThCor219Cyc`) to
@@ -34,8 +36,9 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   a fixed element and does not change `χ` (`tempToPi_conjEquiv_symm`, `character_conjEquiv_symm`).
   Generic statements: `augT_surjective_of_iso`, `exists_mem_ker_character_augT_eq_of_iso`. WP-CYC's
   named statement `TempAugSurjV` (now `augTemp_surjective`) is deleted; `TempChiGeomV` (a geometric
-  `δ` with `χ_v(δ) = 1`; **not proved**) is no longer used for `hsurj` (it is now used for
-  `hLgen`, see below). The surjectivity is that of the exact sequence
+  `δ` with `χ_v(δ) = 1`) is no longer used for `hsurj`; since WP-CYC3 it is proved from
+  `PivCountable`, `PivGalSurj`, `TateLoopV` (`tempChiGeomV_of`) and has no consumer
+  (see below). The surjectivity is that of the exact sequence
   `1 → π₁^temp(X_{K̄}) → π₁^temp(X_K) → G_K → 1` ([SemiAnbd] §6, references/semianbd.txt
   l.3412–3425, citing [André] §4) **for tfg's model** `temperedPi1`/`augT`; that tfg's group is
   André's is not claimed.
@@ -55,7 +58,19 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
     group; **adapted, not verbatim; possibly false as formalised** (abstract commutator subgroups,
     [EtTh]'s curves vs the repository's `X̲_v`, the tfg model; see its docstring).
   - `TempChiGeomV hv`: some `δ ∈ Δ^tp_X̲_v` has `χ_v(δ) = 1 ∈ ℤ` ([EtTh] l.480–494, not verbatim;
-    expected true). WP-CYC introduced it for `hsurj`, where it is no longer needed.
+    expected true). WP-CYC introduced it for `hsurj`, where it is no longer needed. **WP-CYC3:
+    no longer a named debt**; `tempChiGeomV_of` proves it from `PivCountable`, `PivGalSurj` and
+    the named statement `TateLoopV hv` (`PrimeStrip/PivTateLoop.lean`: one orbifold Galois object
+    over tfg's Tate object `X₀` whose fibre meets the base point and its deck translate by `1`;
+    given the two debts, equivalent to `∃ α, χ_v(α) = 1`). The fibre automorphism is built by the
+    change-of-base-point construction started at a chosen point
+    (`GaloisLimit.exists_fibreAut_app_eq`), and made geometric with `hsurj_of_piv`.
+  **WP-CYC3: `TempChiGeomV` is not needed for `hLgen` either.** `thetaCommGenV_of_piv` proves
+  `ThetaCommGenV` from `ThetaCommTempV`, `PivCountable` and `PivGalSurj` alone: tfg's Theorem B
+  gives `χ_v ≠ 1` with no named hypothesis (`PrimeStrip.exists_chiTemp_ne_one`,
+  `PrimeStrip/PivTateB.lean`), and the normalised character `χ_v/n` (same kernel `Π^tp_Y̲`)
+  takes the value `1` on a geometric element (`exists_normChar_geom`), which is all that
+  `coverCommGen_of_coverCommTemp` needs. So `TempChiGeomV` and `TateLoopV` have no consumer.
   Why `ThetaCommGenV` was expected true (WP-CYC's argument): `Δ_X` (`X = E_v ∖ {O}`) is free
   profinite of rank 2, so `Δ_X^Θ` is a central extension of `Δ_X^{ab} ≅ Ẑ(1)²` by
   `Δ_Θ ≅ Ẑ(1)` whose commutator is the Weil pairing `ω`; the image of `Δ_X̲` in `Δ_X^{ab}` is an
@@ -70,7 +85,7 @@ hypotheses of MR15's `cyclotomicRigidity_env`: `hG`, `hsurj`, `hLgen`. This file
   `ThetaYddCompatV hv` (flagged, no published source), `TempSlimPiX` (published), `PivCountable`,
   `PivGalSurj` (the change of base point of `Π_v`; Phase I debts, see `scripts/debts.txt`),
   `ThetaCommTempV` (adapted from [EtTh] Prop. 2.12(i), possibly false as
-  formalised) and `TempChiGeomV` (expected true, not verbatim published). This is a
+  formalised). This is a
   **reduction**, not a proof of [EtTh] Cor. 2.19(i): the debt `EtThCor219Cyc` stays, with these
   inputs listed. `etThCor219Cyc_of_debts` is the same for an arbitrary class `x` with the hypothesis
   `hx13` (vanishing on `thetaKV`; proved only for the theta class, `hx13_thetaClassV`).
@@ -243,16 +258,18 @@ theorem hsurj_of_piv {hv : v ∈ D.VBad} (hc : PivCountable D v) (hs : PivGalSur
 
 /-! ### Named statements (Phase I debts; see `scripts/debts.txt`) -/
 
-/-- **Named debt `TempChiGeomV`** (expected true; not a verbatim published statement): the graph
+/-- **`TempChiGeomV`** (since WP-CYC3 no longer a named debt: it is **proved from the named
+statements** `PivCountable`, `PivGalSurj` and `TateLoopV`, `tempChiGeomV_of`): the graph
 character `χ_v : Π_v → ℤ` of the Tate data of `v` takes the value `1` on the geometric tempered
 group `Δ^tp_X̲_v = Ker(Π_v ↠ G_{K_v})`, i.e. `χ_v|_{Δ^tp}` is surjective (the `ℤ`-covering
 `Y̲ → X̲_v` is geometrically connected). Source: [EtTh] l.480–494 (the surjection `Π^tp_X ↠ ℤ`
 "determined by the universal graph-covering of the dual graph" of the split special fibre; the
-dual graph is unchanged over `K̄`). For tfg's `TateObject.character`. Used (since WP-CYC2) only for
-`hLgen` (`thetaCommGenV_of`), no longer for `hsurj` (`hsurj_of_piv`). Not proved: it needs a
-fibre automorphism moving the base point of tfg's `ℤ`-torsor `X₀` by the deck generator, which the
-model does not provide (tfg constructs elements of `Π^tp` only as Galois elements of a base point,
-on which `χ` is trivial, or through the change of base point). -/
+dual graph is unchanged over `K̄`); not verbatim. For tfg's `TateObject.character`. Used only for
+`hLgen` (`thetaCommGenV_of`). WP-CYC2 noted that tfg constructs elements of `Π^tp` only as Galois
+elements of a base point or through a change of base point; WP-CYC3 constructs the needed fibre
+automorphism by the change-of-base-point machinery itself, started at a chosen point
+(`GaloisLimit.exists_fibreAut_app_eq`), which leaves only `TateLoopV` (a Galois object over
+tfg's Tate object `X₀` reaching the sheets `0` and `1` above the base point). -/
 def TempChiGeomV (hv : v ∈ D.VBad) : Prop :=
   ∃ δ : TempPiv D v, augTemp D v δ = 1 ∧ chiTemp hv δ = Multiplicative.ofAdd 1
 
@@ -271,14 +288,31 @@ file does not preserve; Rem. 2.12.1, l.2393–2406, says it fails for some of th
 `2` and at the primes dividing `l`), not verified to be the repository's `X̲_v`; the commutator
 subgroups here are abstract (not closed) subgroups, and `Δ_X^Θ = Δ_X/[[Δ_X, Δ_X], Δ_X]` is an
 abstract quotient; tfg's `Π^tp_X̲` is not checked to be André's (model caveat of
-`MonoTheta/GenuineRigidity.lean`). -/
+`MonoTheta/GenuineRigidity.lean`).
+
+WP-CYC3 analysis (nothing of this is formalised; a sketch, not a proof): write `Q = Δ_X^Θ`,
+`L ⊆ Q` the image of the profinite `Δ_X̲` and `T ⊆ L` that of the tempered `Δ^tp_X̲`. Since `Q`
+has class `2` (`thetaQuot_isClassTwo`, proved), `⁅a, b⁆` is bimultiplicative and only depends on
+`a, b` modulo the center, so `ThetaCommTempV` asks that the values of the commutator pairing on
+`L × L` lie in the subgroup generated by its values on `T × T`. Missing inputs: (a) `Δ_X`
+(`X = E_v ∖ {O}`) is free profinite of rank `2` (the comparison with the topological
+fundamental group; no package of the stack provides it), so that `Q/Z(Q) ≅ Ẑ(1)²` and the pairing
+is the Weil pairing `ω` with values in `[Δ_X, Δ_X]/[[Δ_X, Δ_X], Δ_X] ≅ Ẑ(1)`; (b) the image of
+`T` in Tate coordinates: it contains the full profinite `Ẑ(1)`-line (the vertex groups of `Δ^tp`
+are profinite) and an element of graph coordinate `1` (the analogue of `TempChiGeomV` for the
+image of `Δ^tp_X̲`), while `L` is an index-`ℓ` lattice; then `ω(L, L) = ℓ·Ẑ(1) = ω(T, T)` by a
+direct computation in coordinates; (c) `ω` evaluated on `Ẑ`-multiples, i.e. continuity of
+`x ↦ ⁅g, x⁆` on the abstract quotient `Q`, which needs `[[Δ_X, Δ_X], Δ_X]` closed (true for
+topologically finitely generated profinite groups by Nikolov–Segal, Ann. of Math. 165 (2007); not
+in references/, not checked). (a) is the main obstacle. -/
 def ThetaCommTempV : Prop :=
   CoverCommTemp (DGv_H_le (D := D) (v := v)) DGv_HL_le (canonicalValuationSubring (Kv D v))
     (Vv D v) (Vv_comap D v)
 
 /-- **`ThetaCommGenV`** (since WP-CYC2 an intermediate statement, no longer a hypothesis of the
-consumers: it follows from the named debts `ThetaCommTempV` and `TempChiGeomV`,
-`thetaCommGenV_of`; NO published source in this form; expected true, POSSIBLY FALSE as
+consumers: it follows from the named debt `ThetaCommTempV` and the proved `TempChiGeomV`,
+`thetaCommGenV_of`, and since WP-CYC3 from `ThetaCommTempV`, `PivCountable`, `PivGalSurj`,
+`thetaCommGenV_of_piv`; NO published source in this form; expected true, POSSIBLY FALSE as
 formalised): `CoverCommGen` for the cover `X̲_v → X_v` and `PY = Π^tp_Y̲`, i.e.
 `l·Δ_Θ = [Δ_X̲^Θ, Δ_X̲^Θ] ⊆ Δ_X^Θ` is contained in the subgroup generated by the commutators of the
 images in `Δ_X^Θ` of `a ∈ Δ^tp_X̲` and `b ∈ Δ^tp_X̲ ∩ Π^tp_Y̲`. The argument why it is expected
@@ -305,6 +339,61 @@ theorem thetaCommGenV_of (hT : ThetaCommTempV D v) (hB : TempChiGeomV hv) : Thet
 theorem thetaCommTempV_of_thetaCommGenV (hC : ThetaCommGenV hv) : ThetaCommTempV D v :=
   coverCommTemp_of_coverCommGen hC
 
+/-- **A geometric element with the same character** (elementary; stated for abstract groups, as
+the concrete instance is slow to elaborate): if `χ(α) = c` and `b ∈ Ker χ` has `aug b = aug α`,
+then `δ = b⁻¹ α` has `aug δ = 1` and `χ(δ) = c`. -/
+theorem exists_geom_of_ker {P G Z : Type*} [Group P] [Group G] [Group Z] (aug : P →* G)
+    (χ : P →* Z) {α b : P} {c : Z} (hα : χ α = c) (hb : b ∈ χ.ker) (hbα : aug b = aug α) :
+    ∃ δ : P, aug δ = 1 ∧ χ δ = c :=
+  ⟨b⁻¹ * α, by rw [map_mul, map_inv, hbα, inv_mul_cancel], by
+    rw [map_mul, map_inv, MonoidHom.mem_ker.1 hb, inv_one, one_mul, hα]⟩
+
+set_option maxHeartbeats 1000000 in
+-- as for `hsurj_of_piv`: unifying `chiTemp hv` with the generic Tate character is slow
+/-- **`TempChiGeomV` from `PivCountable`, `PivGalSurj` and `TateLoopV`** (proved from these
+three named statements; WP-CYC3). `exists_chiTemp_eq_one` gives `α ∈ Π_v` with `χ_v(α) = 1`
+(transitivity of `Π_v` on the fibres of the orbifold Galois objects, from `PivCountable`,
+`PivGalSurj`, applied to the loop `TateLoopV` over tfg's Tate object `X₀`); `hsurj_of_piv`
+gives `b ∈ Ker χ_v` with the same image in `G_{K_v}` (from `PivCountable`, `PivGalSurj`), and
+`δ = b⁻¹ α` is geometric with `χ_v(δ) = 1`. This is a reduction, not a proof of [EtTh]
+l.480–494: the content of `TempChiGeomV` beyond the two debts of `Π_v` is now `TateLoopV`, which
+is equivalent (given those debts) to `∃ α, χ_v(α) = 1` (`tateLoopV_of_chiTemp_eq_one`). -/
+theorem tempChiGeomV_of (hc : PivCountable D v) (hs : PivGalSurj D v) (hL : TateLoopV hv) :
+    TempChiGeomV hv := by
+  obtain ⟨α, hα⟩ := exists_chiTemp_eq_one hv hc hs hL
+  obtain ⟨b, hb, hbα⟩ := hsurj_of_piv hc hs (augTemp D v α)
+  exact exists_geom_of_ker (augTemp D v) (chiTemp hv) hα hb hbα
+
+/-- **A character with the same kernel taking the value `1` on a geometric element** (elementary;
+abstract groups). If `χ : P → ℤ` is nontrivial and `Ker χ ↠ G` along `aug`, then the normalised
+character `χ' = normChar χ = χ/n` (`n` the generator of the image;
+`EtaleTheta/TemperedCovering.lean`)
+has `Ker χ' = Ker χ` and takes the value `1` on some `δ ∈ Ker aug`. -/
+theorem exists_normChar_geom {P G : Type*} [Group P] [Group G] (aug : P →* G)
+    (χ : P →* Multiplicative ℤ) (hne : ∃ g, χ g ≠ 1) (hs : ∀ σ, ∃ b ∈ χ.ker, aug b = σ) :
+    ∃ χ' : P →* Multiplicative ℤ, χ'.ker = χ.ker ∧
+      ∃ δ : P, aug δ = 1 ∧ χ' δ = Multiplicative.ofAdd 1 := by
+  have hker : (normChar χ).ker = χ.ker := by
+    ext x
+    exact normChar_eq_one_iff χ x
+  obtain ⟨α, hα⟩ := exists_normChar_eq_ofAdd_one χ hne
+  obtain ⟨b, hb, hbα⟩ := hs (aug α)
+  exact ⟨normChar χ, hker, exists_geom_of_ker aug (normChar χ) hα (hker ▸ hb) hbα⟩
+
+/-- **`ThetaCommGenV` from `ThetaCommTempV` and the debts `PivCountable`, `PivGalSurj`** (proved;
+WP-CYC3; no `TempChiGeomV`, no `TateLoopV`). `χ_v` is nontrivial (`exists_chiTemp_ne_one`,
+tfg's Theorem B, no named hypothesis) and `Ker χ_v ↠ G_{K_v}` (`hsurj_of_piv`), so the normalised
+character `χ_v/n` has kernel `Π^tp_Y̲` and takes the value `1` on a geometric element
+(`exists_normChar_geom`); `coverCommGen_of_coverCommTemp` (group theory, `Δ_X^Θ` of class `2`)
+applies to it. -/
+theorem thetaCommGenV_of_piv (hT : ThetaCommTempV D v) (hc : PivCountable D v)
+    (hs : PivGalSurj D v) : ThetaCommGenV hv := by
+  obtain ⟨χ', hker, δ, hδ, hχ⟩ :=
+    exists_normChar_geom (augTemp D v) (chiTemp hv) (exists_chiTemp_ne_one hv) (hsurj_of_piv hc hs)
+  have h := coverCommGen_of_coverCommTemp χ' hδ hχ hT
+  rw [hker] at h
+  exact h
+
 /-- **`hLgen` from `ThetaCommGenV`** (proved; `closure_comm_sup_eq_of_coverCommGen`, with
 `Π^tp_Ÿ̲ = Ker(χ_v, ε_v)` containing all commutators since `ℤ × ℤ/2` is abelian). -/
 theorem hLgen_of (hC : ThetaCommGenV hv) :
@@ -319,31 +408,30 @@ variable {N : ℕ} [NeZero N]
 
 /-- **`EtThCor219Cyc` for a class `x`, from the named statements** (a reduction, not a proof of
 [EtTh] Cor. 2.19(i)): `etThCor219Cyc_of_tempSlimPiX` with `hG` proved (`gkv_center_free`), `hsurj`
-from `PivCountable`, `PivGalSurj` (`hsurj_of_piv`) and `hLgen` from `ThetaCommTempV`, `TempChiGeomV`
-(`thetaCommGenV_of`, `hLgen_of`).
+from `PivCountable`, `PivGalSurj` (`hsurj_of_piv`) and `hLgen` from `ThetaCommTempV`,
+`PivCountable`, `PivGalSurj` (`thetaCommGenV_of_piv`, `hLgen_of`; WP-CYC3).
 The hypothesis `hx13` (the class vanishes on `thetaKV`) holds only for the theta class. -/
 theorem etThCor219Cyc_of_debts {x : ContH1 (piYddTemp hv) (Mu N (OmV D v))}
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
-    (hc : PivCountable D v) (hs : PivGalSurj D v) (hT : ThetaCommTempV D v) (hB : TempChiGeomV hv)
+    (hc : PivCountable D v) (hs : PivGalSurj D v) (hT : ThetaCommTempV D v)
     (hx13 : ∀ k (hk : k ∈ piYddTemp hv), k ∈ thetaKV hv → repCocycle x ⟨k, hk⟩ = 1) :
     EtThCor219Cyc hv N x :=
   etThCor219Cyc_of_tempSlimPiX hPX gkv_center_free (hsurj_of_piv hc hs)
-    (hLgen_of (thetaCommGenV_of hT hB)) hx13
+    (hLgen_of (thetaCommGenV_of_piv hT hc hs)) hx13
 
 /-- **`EtThCor219Cyc` at the theta class, from the named statements** (a reduction, not a proof
 of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV` with `hG` proved, `hsurj` and `hLgen` reduced.
 Remaining inputs: `ThetaYddCompatV hv` (flagged; needed for the class to exist), `TempSlimPiX`
 ([SemiAnbd] Ex. 3.10, published), `PivCountable`, `PivGalSurj` (the change of base point of
 `Π_v`, used for `hsurj`; already Phase I debts of `Π_v`), `ThetaCommTempV` (adapted from [EtTh]
-Prop. 2.12(i), possibly false as formalised) and `TempChiGeomV` (expected true, not verbatim
-published), used for `hLgen`. -/
+Prop. 2.12(i), possibly false as formalised), used with `PivCountable`, `PivGalSurj` for `hLgen`
+(`thetaCommGenV_of_piv`; since WP-CYC3 neither `TempChiGeomV` nor `TateLoopV` is needed). -/
 theorem etThCor219Cyc_thetaClassV_of (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
-    (hc : PivCountable D v) (hs : PivGalSurj D v) (hT : ThetaCommTempV D v)
-    (hB : TempChiGeomV hv) :
+    (hc : PivCountable D v) (hs : PivGalSurj D v) (hT : ThetaCommTempV D v) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
   etThCor219Cyc_thetaClassV hv N h hPX gkv_center_free (hsurj_of_piv hc hs)
-    (hLgen_of (thetaCommGenV_of hT hB))
+    (hLgen_of (thetaCommGenV_of_piv hT hc hs))
 
 end Iut.Multiradial.MonoTheta
 
