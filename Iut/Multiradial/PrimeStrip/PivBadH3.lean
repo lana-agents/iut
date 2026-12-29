@@ -51,7 +51,7 @@ reduces H3 at `v ∈ V^bad` to `PivCountable D v` and one further input (tempere
 
 What remains for H3 at `V^bad`: `PivCountable D v` (MR18, `PrimeStrip/PivTemp.lean`) and
 `PivGalSurj D v` (tempered Galois theory, `GalFibreSurj` in `PrimeStrip/BasePoint.lean`;
-possibly false as formalised, see WP-GFS's `PrimeStrip/GalFibreSurjEquiv.lean`).
+false as formalised unless a named input fails, WP-GFS2's `PrimeStrip/PivGalSurjFalse.lean`).
 -/
 
 noncomputable section
@@ -217,9 +217,11 @@ lemma DGv_HL : (DGv D v).HL = (DGv D v).H := rfl
 
 /-- **Input: surjectivity on fibres** of morphisms between orbifold Galois objects of the
 presentation of `X̲_v`, at every base point (`GalFibreSurj`). This is a named unproved input and
-a conjunct of `Phase1StripHyp`. It is **possibly false as formalised**, for the reason recorded
-at `GalFibreSurj` (WP-GFS, `PrimeStrip/GalFibreSurjEquiv.lean`; not checked for `DGv D v`
-itself). If it is false, `Phase1StripHyp D` is false and the Phase I theorem is vacuous. -/
+a conjunct of `Phase1StripHyp`. It is **false as formalised** unless one of two named inputs
+at `X̲_v` fails (WP-GFS2, proved: `not_pivGalSurj`, `PrimeStrip/PivGalSurjFalse.lean`): the
+side conditions `TateLevelGalV` of the Tate level and a topological double cover
+`FourGonCoverV` (both expected true, not proved). Then `Phase1StripHyp D` is false
+(`not_phase1StripHyp`) and the Phase I theorem is vacuous. -/
 def PivGalSurj : Prop :=
   GalFibreSurj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
     (Genuine.Ω (Xv D v).E)
