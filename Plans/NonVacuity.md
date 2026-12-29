@@ -33,13 +33,16 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
 * **No field of `InitialThetaData` is contradictory.** This is proved, not just argued:
   `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`, with only the
   standard three axioms (`propext`, `Classical.choice`, `Quot.sound`).
-* **`Phase1Hyp D` is not known to be satisfiable, but no conjunct is unsatisfiable as formalised
-  as far as we can tell.** Its four conjuncts are unproved inputs (§3). Two of them do not mention
+* **`Phase1Hyp D` is false for every `D` as formalised, modulo `TateLevelGalV` and `FourGonCoverV`
+  (both expected true, not proved).** Its four conjuncts are unproved inputs (§3), and the
+  `PivGalSurj` clause of `Phase1StripHyp D` is refuted (§3.4, WP-GFS2). Two of them do not mention
   `D` at all (`hDGC`, `CanLift27ArithNonCM`), and `hEl` mentions only `F_mod` and `F̄`. So
-  `thm311` is non-vacuous iff some `D` satisfies `Phase1StripHyp D` and `hEl`, and the two global
-  statements hold. For each conjunct the definitions were traced down to the packages. No
-  formal pathology was found (no conjunct is false for every `D`, none is trivially true), and
-  each is a published theorem, or a form of one, when read as intended (§3).
+  `thm311` would be non-vacuous iff some `D` satisfies `Phase1StripHyp D` and `hEl`, and the two
+  global statements hold. For each conjunct the definitions were traced down to the packages. One
+  formal pathology was found: `PivGalSurj` is refuted for `DGv D v` (`not_pivGalSurj`), so
+  `Phase1StripHyp D` is false for every `D` (`V^bad ≠ ∅` by `bad_nonempty`) unless one of the two
+  inputs fails, and `thm311` is vacuous as currently formalised (§3.4). The other conjuncts are
+  each a published theorem, or a form of one, when read as intended (§3).
 
 ## 2. `InitialThetaData`, field by field
 
@@ -126,7 +129,8 @@ Built by `AdmissiblePrimeData.localThetaData` (`Iut/Anabelian/Existence.lean:606
 ∧ CanLift27ArithNonCM.{0}` (PR #89).
 
 Verdicts: "likely true" means the definitions were traced and match the published statement. No
-proof of the conjunct and no proof of its negation is known.
+proof of the conjunct and no proof of its negation is known, except for `PivGalSurj` (§3.4), whose
+negation is proved modulo `TateLevelGalV`, `FourGonCoverV`.
 
 ### 3.1 `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (`hEl`): likely true
 
@@ -185,7 +189,7 @@ proof of the conjunct and no proof of its negation is known.
   derive `j ∉ excJ`, it is not needed for the `D` of §5 (`j_C₃_notMem_excJ` is proved directly).
   A `Phase1Hyp'` with this conjunct replaced by `D.E.j ∉ excJ` would be strictly weaker.
 
-### 3.4 `Phase1StripHyp D`: each clause likely true
+### 3.4 `Phase1StripHyp D`: false as formalised (modulo `TateLevelGalV`, `FourGonCoverV`)
 
 `Phase1StripHyp D` (`Iut/Multiradial/Input.lean:101`) is
 `(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, PivCountable D v ∧ PivGalSurj D v`.
@@ -220,7 +224,7 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
     the image is open and closed.
   * This is the most fragile clause. The form "at every `V`" is not verbatim in the literature
     (already flagged in `Plans/MR30Phase1.md` §3.1 row 7).
-  * **WP-GFS2 (PR #128): refuted as formalised.** The bullet above assumed that every `galO`
+  * **WP-GFS2 (PR #128): refuted as formalised, modulo `TateLevelGalV`, `FourGonCoverV`.** The bullet above assumed that every `galO`
     object is a universal topological covering over `B^an`. tfg's `galClassO` does not force this:
     it only asks the model map `j : Spec B → 𝒯` to be scheme-theoretically dominant, not
     birational. Obstruction (scheme case `A = 1`):
@@ -243,10 +247,11 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
 
 ### 3.5 Unsatisfiability: conclusion
 
-No field of `InitialThetaData` and no conjunct of `Phase1Hyp` was found to be unsatisfiable as
-formalised. For `InitialThetaData` this is a theorem (§5). For `Phase1Hyp` it is the outcome of
-tracing the definitions, with the residual risks named above (the Takeuchi/Sijsling matching in
-3.3; the form of `PivGalSurj` in 3.4). **Update (WP-GFS2, PR #128):** `PivGalSurj` is refuted for
+No field of `InitialThetaData` is unsatisfiable (a theorem, §5). `Phase1Hyp` is unsatisfiable as
+formalised, modulo `TateLevelGalV`, `FourGonCoverV`: the `PivGalSurj` clause is refuted. For the
+other conjuncts nothing was found, by tracing the definitions, with the residual risk named above
+(the Takeuchi/Sijsling matching in 3.3). In detail (WP-GFS2, PR #128): `PivGalSurj` is refuted,
+modulo `TateLevelGalV`, `FourGonCoverV`, for
 `DGv D v` (§3.4): `Phase1StripHyp D` is false for every `D` with `V^bad ≠ ∅` unless `TateLevelGalV` or
 `FourGonCoverV` fails (both expected true, not proved). So `thm311` is vacuous as currently formalised.
 
@@ -293,9 +298,11 @@ The construction does not give an explicit `ℓ`: the bound `T_K` of `cyclicBoun
 * Done: `Nonempty InitialThetaData.{0}` (`Iut/NonVacuity/ThetaData.lean`; axioms `propext`,
   `Classical.choice`, `Quot.sound`; no new debt, no `debts.txt` line).
 * Done: the audit of every field of `InitialThetaData` (§2) and every conjunct of `Phase1Hyp`
-  (§3). Nothing was found to be unsatisfiable as formalised.
-* Not done: any conjunct of `Phase1Hyp`. `thm311` stays possibly vacuous through `Phase1Hyp`
-  only, no longer through `InitialThetaData`. The docstrings of `Thm311.lean` and
+  (§3). `PivGalSurj` is refuted as formalised, modulo `TateLevelGalV`, `FourGonCoverV` (§3.4),
+  so `Phase1Hyp D` is false for every `D` unless one of those fails. Nothing else was found
+  to be unsatisfiable.
+* Not done: any conjunct of `Phase1Hyp`, and the `galO` repair (§3.4). `thm311` is vacuous as
+  formalised through `Phase1Hyp`, no longer through `InitialThetaData`. The docstrings of `Thm311.lean` and
   `Plans/Phase1Status.md` (PR #89) still say "the library does not construct any
   `InitialThetaData`". They are not edited here (other packages' files). After both PRs merge,
   they should point to `Iut.NonVacuity.nonempty_initialThetaData`.
