@@ -129,6 +129,197 @@ def TateLevelGal (T : TateObject.Data O R) : Prop :=
     T0Space (tateLevel₁ T).Z ∧ QuasiSober (tateLevel₁ T).Z ∧ ConnectedSpace (tateLevel₁ T).Z ∧
     topologicalKrullDim (tateLevel₁ T).Z ≤ 1 ∧ IsSchemeTheoreticallyDominant (tateLevel₁ T).j
 
+/-! ### The level `(R', 𝒯_T, Spec(R → R') ≫ j_T)` -/
+
+section Cover
+
+variable (T : TateObject.Data O R) (R' : Type u) [CommRing R'] [Algebra R R'] [Algebra.Etale R R']
+  [Module.Finite R R']
+
+variable (R) in
+/-- The cover `R'` as a level of the scheme `Spec R` (trivial group). -/
+noncomputable abbrev coverLevel₁ : FiniteLevel R OrbGal.Unit₁ := (coverEt R OrbGal.Unit₁ R').level
+
+instance : Subsingleton (coverLevel₁ R R').H := ⟨fun g h => by
+  obtain ⟨_, hg⟩ := g.2
+  obtain ⟨_, hh⟩ := h.2
+  exact Subtype.ext (hg.symm.trans hh)⟩
+
+/-- The `R`-algebra map `(R, 1) → R'` of levels (`R[∅] ⧸ 0 ≅ R → R'`). -/
+noncomputable def m₁ : (tateLevel₁ T).L.B →ₐ[R] (coverLevel₁ R R').B :=
+  (Algebra.ofId R _).comp (TateObject.unitEquiv R).toAlgHom
+
+lemma m₁_comp_levelStructureMap :
+    (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B).comp
+        (levelStructureMap O R OrbGal.Unit₁ (tateLevel₁ T).L) =
+      levelStructureMap O R OrbGal.Unit₁ (coverLevel₁ R R') := by
+  ext x
+  simp only [levelStructureMap, RingHom.coe_comp, Function.comp_apply]
+  exact (m₁ T R').commutes _
+
+/-- **The level of `H`**: the double cover `R'` with the Tate model of the base and
+`j = Spec(R → R') ≫ j_T` (not birational onto its image). -/
+noncomputable def coverTateLevel : Level O R OrbGal.Unit₁ where
+  L := coverLevel₁ R R'
+  c := (tateLevel₁ T).c
+  j := Spec.map (CommRingCat.ofHom (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B)) ≫
+    (tateLevel₁ T).j
+  j_toSpec := by
+    rw [Category.assoc, (tateLevel₁ T).j_toSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      m₁_comp_levelStructureMap]
+  ρ := 1
+  ρ_toSpec _ := Category.id_comp _
+  ρ_j g := by
+    rw [Subsingleton.elim g 1, map_one]
+    change _ = _ ≫ 𝟙 _
+    rw [Category.comp_id]
+    convert Category.id_comp _
+    rw [← Spec.map_id]
+    rfl
+
+lemma coverE_m₁ (z : (tateLevel₁ T).L.B) :
+    coverE R OrbGal.Unit₁ R' (m₁ T R' z) = algebraMap R R' (TateObject.unitEquiv R z) :=
+  (coverE R OrbGal.Unit₁ R').commutes _
+
+lemma injective_m₁ (hinjR : Function.Injective (algebraMap R R')) :
+    Function.Injective (m₁ T R') := by
+  intro x y h
+  apply (TateObject.unitEquiv R).injective
+  apply hinjR
+  rw [← coverE_m₁, ← coverE_m₁, h]
+
+lemma isIntegral_m₁ : (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B).IsIntegral := by
+  intro x
+  haveI := (coverLevel₁ R R').finite
+  have hx : IsIntegral R x := Algebra.IsIntegral.isIntegral x
+  obtain ⟨p, hpm, hp⟩ := hx
+  refine ⟨p.map (TateObject.unitEquiv R).symm.toRingEquiv.toRingHom, hpm.map _, ?_⟩
+  rw [Polynomial.eval₂_map]
+  convert hp using 2
+  ext r
+  change algebraMap R _ (TateObject.unitEquiv R ((TateObject.unitEquiv R).symm r)) = _
+  rw [AlgEquiv.apply_symm_apply]
+
+lemma isSchemeTheoreticallyDominant_specMap_m₁ (hinjR : Function.Injective (algebraMap R R')) :
+    IsSchemeTheoreticallyDominant
+      (Spec.map (CommRingCat.ofHom (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B))) := by
+  haveI : Surjective
+      (Spec.map (CommRingCat.ofHom (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B))) :=
+    ⟨(isIntegral_m₁ T R').comap_surjective (injective_m₁ T R' hinjR)⟩
+  haveI : _root_.IsReduced (tateLevel₁ T).L.B :=
+    inferInstanceAs (_root_.IsReduced (TateObject.unitLevel R OrbGal.Unit₁).B)
+  exact IsSchemeTheoreticallyDominant.of_isDominant _
+
+end Cover
+
+/-! ### The counterexample -/
+
+section Main
+
+variable (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
+
+include V hV in
+/-- **`GalFibreSurj` is false in the presence of a topological double cover** (WP-GFS2). Given
+Tate data `T` on `R` whose Tate level satisfies the side conditions of `galClassO`
+(`TateLevelGal T`, a hypothesis), a finite étale domain `R'` over `R` with an involution `σ`
+(every geometric point of `R'` is `t` or `t ∘ σ`; `σ` moves the base point of `R'`), and an
+object `Z` with `a : Z ⟶ X₀` injective on fibres and `b : Z ⟶ coverObj R'` through the base
+points (the output of tfg's `FourGon.exists_object`), `GalFibreSurj O R A Ω` fails.
+
+Proof: the object `H ∈ galO` over the level `coverTateLevel T R'` (the Tate model of the base,
+`j = Spec(R → R') ≫ j_T`), its maps to `X₀` and `coverObj R'`, its twisted automorphism by `σ`,
+an object `G ∈ galO` dominating `H` and `Z` (tfg's (dom)), tfg's (rig), and
+`not_surjective_of_shadow`. Uses only the displayed hypotheses. -/
+theorem not_galFibreSurj_of_cover
+    (hp : ∃ p : ℕ, p.Prime ∧ (p : O) ∈ IsLocalRing.maximalIdeal O) (hR : ringKrullDim R = 1)
+    (T : TateObject.Data O R) (hT : TateLevelGal T)
+    (R' : Type u) [CommRing R'] [Algebra R R'] [Algebra.Etale R R'] [Module.Finite R R']
+    [IsDomain R'] [Algebra R' Ω] [IsScalarTower R R' Ω]
+    (hinjR : Function.Injective (algebraMap R R'))
+    (σ : R' ≃ₐ[R] R') (hσ : ∀ t t' : R' →ₐ[R] Ω, t' = t ∨ t' = t.comp σ.toAlgHom)
+    (hne : ∃ b : R', algebraMap R' Ω (σ b) ≠ algebraMap R' Ω b)
+    (Z : TempObj O R A) (a : Z ⟶ TateObject.X₀ (A := A) T) (b : Z ⟶ coverObj O R A R')
+    (z₀ : (tempFibre O R A V hV).obj Z)
+    (ha : (tempFibre O R A V hV).map a z₀ = TateObject.basePoint (A := A) T V hV)
+    (hb : (tempFibre O R A V hV).map b z₀ = coverFibrePt V hV)
+    (hinj : Function.Injective ((tempFibre O R A V hV).map a)) :
+    ¬ GalFibreSurj O R A Ω := by
+  classical
+  intro hs
+  obtain ⟨hss, hN, hT0, hQS, hC, hdim, hdomT⟩ := hT
+  let Lv₁ : Level O R OrbGal.Unit₁ := coverTateLevel T R'
+  haveI : TopologicalSpace.NoetherianSpace Lv₁.Z := hN
+  haveI : T0Space Lv₁.Z := hT0
+  haveI : QuasiSober Lv₁.Z := hQS
+  haveI : ConnectedSpace Lv₁.Z := hC
+  haveI : Subsingleton Lv₁.L.H := inferInstanceAs (Subsingleton (coverLevel₁ R R').H)
+  have hdim₁ : topologicalKrullDim Lv₁.Z ≤ 1 := hdim
+  let z₁ : Lv₁.Z := Classical.arbitrary _
+  -- the coded double cover
+  let eB : Lv₁.L.B ≃ₐ[R] R' := coverE R OrbGal.Unit₁ R'
+  let σB : Lv₁.L.B ≃ₐ[R] Lv₁.L.B := (eB.trans σ).trans eB.symm
+  -- the base point of `H`
+  let qc := Quotient.out (coverFibrePt (O := O) (R := R) (A := A) (R' := R') V hV)
+  let t₀ : Lv₁.L.B →ₐ[R] Ω := qc.1.1
+  haveI : Nontrivial Lv₁.L.B := t₀.domain_nontrivial
+  -- the conditions of `galClassO` for `Lv₁`
+  have hgal : ∀ t t' : Lv₁.L.B →ₐ[R] Ω, ∃ δ : Lv₁.L.B ≃ₐ[R] Lv₁.L.B,
+      t.comp (δ : Lv₁.L.B →ₐ[R] Lv₁.L.B) = t' := by
+    intro t t'
+    rcases hσ (t.comp eB.symm.toAlgHom) (t'.comp eB.symm.toAlgHom) with h | h
+    · refine ⟨AlgEquiv.refl, AlgHom.ext fun x => ?_⟩
+      have := DFunLike.congr_fun h (eB x)
+      simpa using this.symm
+    · refine ⟨σB, AlgHom.ext fun x => ?_⟩
+      have := DFunLike.congr_fun h (eB x)
+      simp only [AlgHom.comp_apply] at this
+      simpa [σB] using this.symm
+  have hidem : ∀ e : Lv₁.L.B, IsIdempotentElem e → e = 0 ∨ e = 1 := by
+    intro e he
+    rcases (IsIdempotentElem.iff_eq_zero_or_one.1 (he.map eB)) with h | h
+    · exact Or.inl (eB.injective (h.trans (map_zero eB).symm))
+    · exact Or.inr (eB.injective (h.trans (map_one eB).symm))
+  have hsym : ∀ a : A, ∃ γ : SemilinearAut R A Lv₁.L.B, γ.a = a :=
+    fun a => ⟨1, Subsingleton.elim _ _⟩
+  have hjσ : ∀ γ : SemilinearAut R A Lv₁.L.B, Lv₁.j ≫ 𝟙 _ =
+      Spec.map (CommRingCat.ofHom (γ.σ : Lv₁.L.B →+* Lv₁.L.B)) ≫ Lv₁.j := by
+    intro γ
+    rw [Category.comp_id]
+    change Spec.map (CommRingCat.ofHom (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B)) ≫
+        (tateLevel₁ T).j = Spec.map (CommRingCat.ofHom (γ.σ : Lv₁.L.B →+* Lv₁.L.B)) ≫
+      Spec.map (CommRingCat.ofHom (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B)) ≫
+        (tateLevel₁ T).j
+    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    congr 3
+    refine RingHom.ext fun x => ?_
+    exact (SemilinearAut.σ_algebraMap_of_a_eq_one (g := γ) (Subsingleton.elim _ _)
+      (TateObject.unitEquiv R x)).symm
+  have hact : ∀ γ : SemilinearAut R A Lv₁.L.B, ∃ ψ : Lv₁.c.scheme ⟶ Lv₁.c.scheme,
+      ψ ≫ Lv₁.c.toSpec = Lv₁.c.toSpec ∧
+      Lv₁.j ≫ ψ = Spec.map (CommRingCat.ofHom (γ.σ : Lv₁.L.B →+* Lv₁.L.B)) ≫ Lv₁.j :=
+    fun γ => ⟨𝟙 _, Category.id_comp _, hjσ γ⟩
+  haveI hdom : IsSchemeTheoreticallyDominant Lv₁.j := by
+    haveI := hdomT
+    haveI := isSchemeTheoreticallyDominant_specMap_m₁ T R' hinjR
+    change IsSchemeTheoreticallyDominant (Spec.map (CommRingCat.ofHom
+      (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B)) ≫ (tateLevel₁ T).j)
+    infer_instance
+  -- the object `H`
+  let hpU := universalCovering.isUniversalCovering.{u, u, u} hdim₁ z₁
+  let hcU := hpU.countable_fibre
+  let X₁ : TempObj O R OrbGal.Unit₁ := GaloisObject.universalObj Lv₁ hdim₁ z₁
+  haveI : Subsingleton X₁.Lv.L.H := inferInstanceAs (Subsingleton Lv₁.L.H)
+  haveI : Nontrivial X₁.Lv.L.B := inferInstanceAs (Nontrivial Lv₁.L.B)
+  let D : IndData (OrbGal.μ₁ A OrbGal.Unit₁) X₁ :=
+    OrbGal.data X₁ PUnit.{u + 1} 1 (fun a => ⟨1, Subsingleton.elim _ _⟩)
+  have hX : IndFaithful X₁ := OrbGal.indFaithful
+  let H : TempObj O R A := OrbGal.obj D hX hpU hcU
+  have hH : galO O R A Ω H := ⟨Lv₁, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, hdim₁, z₁, D, hX, ⟨t₀⟩, hgal, hidem, hsym, hact, hss, hdom, ⟨Iso.refl _⟩⟩
+  sorry
+
+end Main
+
 end Tfg
 
 end PrimeStrip
