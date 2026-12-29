@@ -131,22 +131,21 @@ def coverTatePt (σ : R' ≃ₐ[R] R') : (coverTateLevel T R').L.B →ₐ[R] Ω 
 /-- **The model map of `coverTateLevel T R'` identifies the geometric points `t` and `t ∘ σ`**
 (proved: both restrict to the unique `R`-point of the Tate level). -/
 theorem specMap_comp_coverTateLevel_j (σ : R' ≃ₐ[R] R') :
-    Spec.map (CommRingCat.ofHom (coverTatePt T R' (AlgEquiv.refl) :
+    Spec.map (CommRingCat.ofHom (coverTatePt (Ω := Ω) T R' (AlgEquiv.refl) :
         (coverTateLevel T R').L.B →+* Ω)) ≫ (coverTateLevel T R').j =
-      Spec.map (CommRingCat.ofHom (coverTatePt T R' σ :
+      Spec.map (CommRingCat.ofHom (coverTatePt (Ω := Ω) T R' σ :
         (coverTateLevel T R').L.B →+* Ω)) ≫ (coverTateLevel T R').j := by
-  change _ ≫ Spec.map (CommRingCat.ofHom
-      (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B)) ≫ (tateLevel₁ T).j =
-    _ ≫ Spec.map (CommRingCat.ofHom
-      (m₁ T R' : (tateLevel₁ T).L.B →+* (coverLevel₁ R R').B)) ≫ (tateLevel₁ T).j
-  rw [← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
-    ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+  have e : ∀ τ : R' ≃ₐ[R] R', Spec.map (CommRingCat.ofHom (coverTatePt (Ω := Ω) T R' τ :
+        (coverTateLevel T R').L.B →+* Ω)) ≫ (coverTateLevel T R').j =
+      Spec.map (CommRingCat.ofHom (((coverTatePt (Ω := Ω) T R' τ).comp (m₁ T R')) :
+        (tateLevel₁ T).L.B →+* Ω)) ≫ (tateLevel₁ T).j := fun τ => by
+    rw [AlgHom.comp_toRingHom, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+    rfl
+  rw [e, e]
   haveI hsub : Subsingleton ((tateLevel₁ T).L.B →ₐ[R] Ω) :=
     inferInstanceAs (Subsingleton ((TateObject.unitLevel R OrbGal.Unit₁).B →ₐ[R] Ω))
-  have h := Subsingleton.elim ((coverTatePt T R' AlgEquiv.refl).comp (m₁ T R'))
-    ((coverTatePt T R' σ).comp (m₁ T R'))
-  exact congrArg (fun f : (tateLevel₁ T).L.B →ₐ[R] Ω =>
-    Spec.map (CommRingCat.ofHom (f : (tateLevel₁ T).L.B →+* Ω))) h
+  rw [Subsingleton.elim ((coverTatePt (Ω := Ω) T R' AlgEquiv.refl).comp (m₁ T R'))
+    ((coverTatePt (Ω := Ω) T R' σ).comp (m₁ T R'))]
 
 /-- **WP-GFS2's counterexample is not in `galOI`** (proved). Let `σ` be an `R`-automorphism of
 `R'` moving a geometric point (`hne`, as in `not_galFibreSurj_of_cover`). Then no object
@@ -165,12 +164,18 @@ theorem not_galOI_coverTateObj (σ : R' ≃ₐ[R] R')
   haveI : Subsingleton
       (GaloisObject.universalObj (coverTateLevel T R') hdim z₀).Lv.L.H :=
     inferInstanceAs (Subsingleton (coverTateLevel T R').L.H)
-  refine not_galClassOI_obj D hX _ _ (coverTatePt T R' AlgEquiv.refl) (coverTatePt T R' σ)
+  refine not_galClassOI_obj D hX _ _ (coverTatePt (Ω := Ω) T R' AlgEquiv.refl)
+    (coverTatePt (Ω := Ω) T R' σ)
     (fun h => ?_) (specMap_comp_coverTateLevel_j T R' σ)
   obtain ⟨b, hb⟩ := hne
   apply hb
   have := DFunLike.congr_fun h ((coverE R OrbGal.Unit₁ R').symm b)
-  simpa [coverTatePt] using this.symm
+  have h1 : IsScalarTower.toAlgHom R R' Ω
+      (σ (coverE R OrbGal.Unit₁ R' ((coverE R OrbGal.Unit₁ R').symm b))) =
+      IsScalarTower.toAlgHom R R' Ω
+        (coverE R OrbGal.Unit₁ R' ((coverE R OrbGal.Unit₁ R').symm b)) := this.symm
+  rw [AlgEquiv.apply_symm_apply] at h1
+  exact h1
 
 end Cover
 
