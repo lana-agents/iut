@@ -188,7 +188,7 @@ proof of the conjunct and no proof of its negation is known.
 ### 3.4 `Phase1StripHyp D`: each clause likely true
 
 `Phase1StripHyp D` (`Iut/Multiradial/Input.lean:101`) is
-`(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, PivCountable D v ∧ PivGalSurj D v`.
+`(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, PivLevelCofinal D v ∧ PivGalSurj D v`.
 `Π_v` (`Iut/Multiradial/PrimeStrip/Local.lean:248`) is the tempered `π₁` of `X̲_v` at `V^bad`
 and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the constants.
 
@@ -205,11 +205,16 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
     (`PrimeStrip/Phase1Switch.lean:150`), `deltaCharacteristicEt_of_homRank`
     (`PrimeStrip/DeltaCharEt.lean:325`; the remaining inputs are the local class field theory
     ranks `GkHomRankAt`, `DeltaHomRankEt`).
-* `PivCountable` (`PrimeStrip/PivTemp.lean:176`): a sequence of pointed Galois objects that
-  dominates every pointed Galois object. This is only cofinality, not countability of all
-  subgroups. It is true because there are countably many finite étale Galois covers of `X̲_v`
-  (topological finite generation) and countably many relevant semistable models over a finite
-  residue field. Lean status: open (TODO at `PivTemp.lean:162–167`).
+* `PivLevelCofinal` (`PrimeStrip/PivLevelCofinal.lean`): cofinal levels with models (trivial `H`)
+  of the Galois presentation of `X̲_v`. **No published source in this form**; expected true, not
+  shown false (WP-CTBL, PR #118). Sketch: there are countably many connected Galois finite étale
+  covers (finitely many of each degree, by topological finite generation); models are taken up to
+  domination via regular proper models plus finite sequences of blow-ups at closed points
+  (countably many, as the residue field is finite), and indeterminacy is resolved by such
+  blow-ups (Liu, Algebraic Geometry and Arithmetic Curves §9.2).
+  * `PivCountable` (`PrimeStrip/PivTemp.lean:176`) is now **proved** from it
+    (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); it is no longer a
+    conjunct. It is cofinality, not countability of all subgroups.
 * `PivGalSurj` (`PrimeStrip/BasePoint.lean:186`): morphisms between Galois objects are surjective
   on fibres, at every valuation ring `V` over `O`.
   * Empty fibres cannot refute it: `nonempty_fibre_galClassO` (`BasePoint.lean`) proves the fibres
@@ -253,12 +258,12 @@ holds there, `Phase1StripHyp D` is false for every `D` with `V^bad ≠ ∅`, and
    Lean projects;
 2. `hEl` for `F_mod` (for the `D` of §5: `G_ℚ` very elastic): published, big project;
 3. `Phase1StripHyp D` for one `D` (e.g. the `D` of §5): `DeltaCharacteristic` (reduced to two
-   local class field theory statements), `PivCountable`, `PivGalSurj` at the places of `V^bad`
+   local class field theory statements), `PivLevelCofinal`, `PivGalSurj` at the places of `V^bad`
    (for the `D` of §5, the places of `F_mod = ℚ` where `E₃` is multiplicative, of residue
    characteristic `≠ 2, ℓ`). `PivGalSurj` is possibly false as formalised (§3.4, WP-GFS). If so,
    it must first be restricted to `galO` objects with `j` an open immersion, with its consumers.
 
-Easiest next steps: `PivCountable` and `PivGalSurj` are statements about one explicit tempered
+Easiest next steps: `PivLevelCofinal` and `PivGalSurj` are statements about one explicit tempered
 `π₁` over a `p`-adic field; `GkHomRankAt` is local class field theory, partly in
 `local-class-field-theory`.
 

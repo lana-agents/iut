@@ -119,8 +119,9 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 
 `Phase1StripHyp D` (defined in `Multiradial/Input.lean` since WP-Λ2, so that `Lattice/` can be
 imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
-`DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivCountable` (countability in [SemiAnbd]
-Prop 3.2) and `PivGalSurj` (tempered Galois theory, [André]). It has a line of its own in
+`DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), `PivLevelCofinal` (cofinal levels with models;
+no published source in this form, WP-CTBL; `PivCountable` is proved from it) and `PivGalSurj`
+(tempered Galois theory, [André]). It has a line of its own in
 `scripts/debts.txt`. (The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`,
 is proved: `PrimeStrip.pivRatPoint`, see `Plans/MR30Phase1.md` §3.2.)
 -/
@@ -372,7 +373,7 @@ Theorem 3.11 (ii) to relate the Frobenius-like data to the étale-like data): fo
 `F`-prime-strips, `Isom(F, F') → Isom(D, D')` is bijective. Conditional on `Phase1StripHyp`. -/
 theorem kummer_isoClassToD_bijective (h : Phase1StripHyp D) (P Q : FStrip D) :
     Function.Bijective (FStrip.isoClassToD : P.IsoClass Q → P.toD.IsoClass Q.toD) :=
-  FStrip.isoClassToD_bijective h.1 h.piToGQuotient (fun v hv => (h.2 v hv).1) P Q
+  FStrip.isoClassToD_bijective h.1 h.piToGQuotient h.pivCountable P Q
 
 end Iut.Multiradial
 
