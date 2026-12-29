@@ -128,7 +128,7 @@ theorem thetaSys_evalPlaces (a : ℤ) (j : ℕ) (u' : K'ˣ)
   haveI : t'.tateCurve.IsElliptic := t'.tateCurve_isElliptic h12'
   have hN : 0 < 2 * (j + 1) := by omega
   have hs' : unitsBC (K' := K') s ^ 2 = t'.q := by rw [← map_pow, hs]; rfl
-  have hi' : unitsBC (K' := K') i ^ 2 = -1 := by rw [← map_pow, hi, map_neg, map_one]
+  have hi' : unitsBC (K' := K') i ^ 2 = -1 := by rw [← map_pow, hi]; ext; simp
   have hu₂ : u' ^ (2 * (j + 1)) = evalPoint (unitsBC s) (unitsBC i) a := by
     rw [hu', evalPoint_bc]
   have hoff := offOrbit_of_pow_eq_evalPoint two_ne_zero hs' hi' hu₂

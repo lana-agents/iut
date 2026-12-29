@@ -167,6 +167,7 @@ theorem evalLevelExt_algebraMap (c : K) :
 def evalLevelExtₐ : coordRing K τ (mulByNField t.tateCurve m) →ₐ[K] K' :=
   { evalLevelExt m h12 hu' hψ with commutes' := evalLevelExt_algebraMap m h12 hu' hψ }
 
+omit [IsUltrametricDist K] in
 /-- The kernel of the evaluation at a point over an algebraic extension is maximal. -/
 theorem ker_evalLevelExt_isMaximal [Algebra.IsAlgebraic K K'] :
     (RingHom.ker (evalLevelExt m h12 hu' hψ)).IsMaximal := by
@@ -196,6 +197,7 @@ set_option maxHeartbeats 1000000 in
 -- the quotient of the coordinate ring and the residue maps are slow to elaborate
 set_option synthInstance.maxHeartbeats 400000 in
 -- the quotient of the coordinate ring of `L_m` and its `K`-module structure are slow to find
+omit [IsUltrametricDist K] in
 /-- **The place over `u'` has a finite residue field on `L_m`** (proved; `K'/K` finite): the
 residues of the coordinate ring are the image of `k[L_m]/ker ev ↪ K'` (finite over `K`) under
 the residue map, and residues of `L_m ∩ A` are quotients of those (`exists_eq_div`). -/

@@ -361,11 +361,11 @@ theorem exists_finiteExt_roots {K : Type u} [NormedField K] [CompleteSpace K]
     IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm isNonarchimedean_spectralNorm,
     inferInstance, Units.mk0 ⟨r₁, h₁⟩ fun h => hne r₁ c₁ hr₁ (congrArg Subtype.val h),
     Units.mk0 ⟨r₂, h₂⟩ fun h => hne r₂ c₂ hr₂ (congrArg Subtype.val h), ?_, ?_⟩
-  · ext
-    apply Subtype.ext
-    simpa using hr₁
-  · ext
-    apply Subtype.ext
-    simpa using hr₂
+  · apply Units.ext
+    change (⟨r₁, h₁⟩ : L) ^ n = algebraMap K L c₁
+    exact Subtype.ext (by simpa using hr₁)
+  · apply Units.ext
+    change (⟨r₂, h₂⟩ : L) ^ n = algebraMap K L c₂
+    exact Subtype.ext (by simpa using hr₂)
 
 end Iut.EtaleTheta
