@@ -175,6 +175,7 @@ theorem ker_evalLevelExt_isMaximal [Algebra.IsAlgebraic K K'] :
   have e := (evalLevelExtₐ m h12 hu' hψ).quotientKerEquivRange
   exact Ideal.Quotient.maximal_of_isField _ (MulEquiv.isField hF e.toMulEquiv)
 
+omit [IsUltrametricDist K] in
 /-- **A place of `Ω` over the `K'`-Tate point `u'`**: a valuation subring centred on the
 `τ`-line whose centre on `L_m` is the kernel of the evaluation at `u'`. -/
 theorem exists_place_ext [Algebra.IsAlgebraic K K'] :

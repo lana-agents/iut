@@ -296,8 +296,9 @@ theorem exists_decomp_tauPl [IsDiscreteValuationRing O] [IsAdicComplete (maximal
     rw [hL]
     exact adjoin_image_le_mulByNField _ _ _
   obtain ⟨Tq, hTq⟩ := DecompLift.exists_decomp_lift_of_span A hk (fun _ => rfl) F₂
-    (DecompLift.finite_span_residues_of_fin A k₁ (F₁ := F₁) (fun a ha => hk₁ _
-      (hLm (mem_of_mem_F_fieldData (transcendental_tau t.tateCurve) _ _ a)) ha) F₂)
+    (DecompLift.finite_span_residues_of_fin (A := A) (F₁ := F₁) (F₂ := F₂) (k₁ := k₁)
+      (hres := fun a ha => hk₁ _
+        (hLm (mem_of_mem_F_fieldData (transcendental_tau t.tateCurve) _ _ a)) ha))
   set φk : kbar K (Ω E) ≃ₐ[K] kbar K Ωq := AlgEquiv.algebraicClosure (omegaEquiv hC)
   refine ⟨Tq.image φk.symm, fun g hg => ?_⟩
   set gq : Gk K Ωq := (φk.symm.trans g).trans φk
@@ -497,7 +498,6 @@ theorem thetaGaussRecoveredPl_holds [IsDiscreteValuationRing O]
 
 variable {i : Kˣ} (hi : i ^ 2 = -1)
 
-include hi in
 /-- **"The Kummer character of `g` on an open subgroup of `G_K` is computed from the theta
 class at moved evaluation elements over points of a finite extension"** (a definition, a
 statement; WP-PSI5's replacement of `ThetaGaussRecoveredG`, which needs `u, u₀ ∈ K`). There are a
@@ -505,7 +505,8 @@ complete finite extension `K'/K` (`NormedAlgebra K K'`), Tate points `u, u₀ �
 evaluation points labelled `a` and `0` at level `j` (`u^{2(j+1)} = s^a·i`, `u₀^{2(j+1)} = i`),
 places `A`, `A₀` of `Ω` lying over `u`, `u₀` (`LiesOverExt`), and `ThetaGaussRecoveredPl` for
 `A`, `A₀` and `g`. -/
-def ThetaGaussRecoveredExtG (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+def ThetaGaussRecoveredExtG (_hi : i ^ 2 = -1)
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
     (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (a : ℤ) (j : ℕ) (g : K) : Prop :=
   ∃ (K' : Type u) (_ : NormedField K') (_ : NormedAlgebra K K') (_ : CompleteSpace K')
     (_ : IsUltrametricDist K') (_ : FiniteDimensional K K') (u u₀ : K'ˣ)
