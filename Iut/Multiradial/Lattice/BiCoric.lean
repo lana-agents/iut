@@ -257,7 +257,7 @@ of the `D`-prime-strip `†D_>` of the vertex (`dVdash h a`, WP-Λ) is identifie
 of `D_v = B^temp(Π_v)⁰`, then `vdashModelEquiv`, the pull-back along `Π_v ↠ G_v`). No choice.
 Uses the inputs at `v` of `h` (Lemma 1.3.8 for `Π_v`, `Π_v ↠ G_v`), as `dVdash` does. -/
 def vdashTaut (a : ℤ × ℤ) (v : Vnon D) : ((dVdash h a).non.comp v).C ≌ DVdash D v :=
-  (transportModelEquiv (isVdashObj_autoInvariant D v ⟨h.1 v, fun hv => (h.2 v hv).1⟩)
+  (transportModelEquiv (isVdashObj_autoInvariant D v ⟨h.1 v, h.pivCountable v⟩)
     CategoryTheory.Equivalence.refl).trans (vdashModelEquiv D v (h.piToGQuotient v))
 
 /-- **The isomorphism of `D⊢`-prime-strips induced by an element `L` of a vertical arrow**

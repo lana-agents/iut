@@ -143,7 +143,7 @@ Corollary 5.3 (ii) for genuine `F`-prime-strips (`HTLogLink.toD_bijective`), und
 hypotheses `h` (the conjunction of `Input.lean`). -/
 theorem vert_toD_bijective (a : ℤ × ℤ) :
     Function.Bijective (HTLogLink.toD : HTLogLink (ht D a) (ht D (a.1, a.2 + 1)) → _) :=
-  HTLogLink.toD_bijective h.1 h.piToGQuotient fun v hv => (h.2 v hv).1
+  HTLogLink.toD_bijective h.1 h.piToGQuotient h.pivCountable
 
 include h in
 /-- **IUT III, Theorem 1.5 (i), vertical coricity**: the vertical arrows induce the full
@@ -153,7 +153,7 @@ theorem vertCoric (a : ℤ × ℤ) :
     HTLogLink.toD '' vert D a = Set.univ ∧
       (fun L => (HTLogLink.toD L).2) '' vert D a = Set.univ := by
   have h1 : HTLogLink.toD '' vert D a = Set.univ :=
-    fullLogLink_toD_image h.1 h.piToGQuotient (fun v hv => (h.2 v hv).1) _ _
+    fullLogLink_toD_image h.1 h.piToGQuotient h.pivCountable _ _
   refine ⟨h1, Set.eq_univ_of_forall fun Ξ => ?_⟩
   obtain ⟨d⟩ := nonempty_toD (ht D a) (ht D (a.1, a.2 + 1))
   obtain ⟨L, hL, hLΞ⟩ := h1.symm ▸ Set.mem_univ (d.1, Ξ)
@@ -162,7 +162,7 @@ theorem vertCoric (a : ℤ × ℤ) :
 include h in
 /-- **The vertical arrows are nonempty** (under `h`). -/
 theorem vert_nonempty (a : ℤ × ℤ) : (vert D a).Nonempty :=
-  fullLogLink_nonempty h.1 h.piToGQuotient (fun v hv => (h.2 v hv).1) _ _
+  fullLogLink_nonempty h.1 h.piToGQuotient h.pivCountable _ _
 
 /-! ### Theorem 1.5 (ii): horizontal coricity -/
 
@@ -185,7 +185,7 @@ theorem horiz_nonempty (a : ℤ × ℤ) : (horiz D a).Nonempty :=
 of the `D`-prime-strip `†D_>` of the Θ-Hodge theater of `ht D a`, with the inputs at `V^non` from
 `h`. -/
 def dVdash (a : ℤ × ℤ) : DVdashStrip D :=
-  DStrip.toVdash D (ht D a).theta.toD (fun v => ⟨h.1 v, fun hv => (h.2 v hv).1⟩)
+  DStrip.toVdash D (ht D a).theta.toD (fun v => ⟨h.1 v, h.pivCountable v⟩)
     h.piToGQuotient
 
 /-- **The mono-analytic log-shell of the vertex `a`** (IUT III, Thm. 1.5 (iv), `I_{n,mD⊢_△}`, with
