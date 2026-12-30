@@ -5,6 +5,8 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.GalFibreOI
 import TemperedFundamentalGroups.Andre.PointLift
+import TemperedFundamentalGroups.SemistableReduction.P1ThreeCuspCyclic
+import TemperedFundamentalGroups.Setup.SmoothNormal
 
 /-!
 # Copies of induced levels and the lifting condition for `galOI` (WP-GFSOI)
@@ -452,6 +454,75 @@ theorem fibreLiftCond_orbGal
     exact ⟨⟨v, hvZ⟩, Subtype.ext ((coe_specialFibreMap _ _ _).trans (hv.trans hw))⟩
 
 end OrbGal
+
+section GalOI
+
+variable [IsDiscreteValuationRing O] [Algebra.Smooth K R] [IsDomain R]
+  {Ω : Type u} [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+
+/-- **Surjectivity on fibres for `galOI` from `ModelFibreTrans`** (proved): a morphism `f : G ⟶ H`
+of objects of `galOI` is surjective on `tempFibre`-fibres at `V` as soon as `ModelFibreTrans`
+holds for the morphism `e_G⁻¹ ≫ f ≫ e_H` between the `OrbGal` normal forms of `G` and `H`
+(here obtained from `ModelFibreTransOI`). Proof: `surjective_fibreMap_of_trans` with
+`fibreLiftCond_orbGal` (`B'_H` is a domain by tfg's `isDomain_of_connected`, `R` being
+integrally closed by `isIntegrallyClosed_of_smooth`) and `locallyConnectedSpace_Z`, transported
+along the isomorphisms `e_G`, `e_H`. -/
+theorem surjective_fibreMap_galOI (htr : ModelFibreTransOI O R A Ω)
+    (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) {G H : TempObj O R A}
+    (hG : galOI O R A Ω G) (hH : galOI O R A Ω H) (f : G ⟶ H) :
+    Function.Surjective ((tempFibre O R A V hV).map f) := by
+  haveI : IsIntegrallyClosed R := SmoothNormal.isIntegrallyClosed_of_smooth K R
+  obtain ⟨Lv₁, i1, i2, i3, i4, i5, hdim₁, z₁, D₁, hX₁, hne₁, hgal₁, hidem₁, hsym₁, hact₁, hss₁,
+    hdom₁, hoi₁, ⟨eG⟩⟩ := hG
+  obtain ⟨Lv₂, j1, j2, j3, j4, j5, hdim₂, z₂, D₂, hX₂, hne₂, hgal₂, hidem₂, hsym₂, hact₂, hss₂,
+    hdom₂, hoi₂, ⟨eH⟩⟩ := hH
+  set G₀ := OrbGal.obj D₁ hX₁ (universalCovering.isUniversalCovering.{u, u, u} hdim₁ z₁)
+    (universalCovering.isUniversalCovering.{u, u, u} hdim₁ z₁).countable_fibre
+  set H₀ := OrbGal.obj D₂ hX₂ (universalCovering.isUniversalCovering.{u, u, u} hdim₂ z₂)
+    (universalCovering.isUniversalCovering.{u, u, u} hdim₂ z₂).countable_fibre
+  have hG₀ : galOI O R A Ω G₀ := ⟨Lv₁, i1, i2, i3, i4, i5, hdim₁, z₁, D₁, hX₁, hne₁, hgal₁,
+    hidem₁, hsym₁, hact₁, hss₁, hdom₁, hoi₁, ⟨Iso.refl _⟩⟩
+  have hH₀ : galOI O R A Ω H₀ := ⟨Lv₂, j1, j2, j3, j4, j5, hdim₂, z₂, D₂, hX₂, hne₂, hgal₂,
+    hidem₂, hsym₂, hact₂, hss₂, hdom₂, hoi₂, ⟨Iso.refl _⟩⟩
+  set f' : G₀ ⟶ H₀ := eG.inv ≫ f ≫ eH.hom
+  haveI : Algebra.Etale R Lv₂.L.B := Lv₂.L.etale
+  haveI : Nontrivial Lv₂.L.B := hX₂.nontrivial
+  haveI : IsDomain Lv₂.L.B :=
+    SemistableReduction.EtaleConnectedDomain.isDomain_of_connected (A := R) hidem₂
+  haveI : IsSchemeTheoreticallyDominant Lv₁.j := hdom₁
+  haveI : IsSchemeTheoreticallyDominant Lv₂.j := hdom₂
+  haveI : QuasiCompact (Lv₁.j ≫ Lv₁.c.toSpec) := by rw [Lv₁.j_toSpec]; infer_instance
+  haveI : QuasiCompact Lv₁.j := QuasiCompact.of_comp Lv₁.j Lv₁.c.toSpec
+  haveI : QuasiCompact (Lv₂.j ≫ Lv₂.c.toSpec) := by rw [Lv₂.j_toSpec]; infer_instance
+  haveI : QuasiCompact Lv₂.j := QuasiCompact.of_comp Lv₂.j Lv₂.c.toSpec
+  haveI : IsDominant Lv₁.j := inferInstance
+  haveI : IsDominant Lv₂.j := inferInstance
+  haveI : IsDomain (GaloisObject.universalObj Lv₂ hdim₂ z₂).Lv.L.B :=
+    inferInstanceAs (IsDomain Lv₂.L.B)
+  haveI : IsDominant (GaloisObject.universalObj Lv₁ hdim₁ z₁).Lv.j :=
+    inferInstanceAs (IsDominant Lv₁.j)
+  haveI : IsDominant (GaloisObject.universalObj Lv₂ hdim₂ z₂).Lv.j :=
+    inferInstanceAs (IsDominant Lv₂.j)
+  haveI := locallyConnectedSpace_Z G₀
+  have hsurj : Function.Surjective ((tempFibre O R A V hV).map f') :=
+    surjective_fibreMap_of_trans V hV f' (htr G₀ H₀ hG₀ hH₀ f')
+      (fibreLiftCond_orbGal V hV hidem₁ f')
+  intro y
+  obtain ⟨x', hx'⟩ := hsurj ((tempFibre O R A V hV).map eH.hom y)
+  refine ⟨(tempFibre O R A V hV).map eG.inv x', ?_⟩
+  have hcomp : eG.inv ≫ f = f' ≫ eH.inv := by
+    simp only [f', Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [← Functor.map_comp_apply, hcomp, Functor.map_comp_apply, hx']
+  exact Iso.hom_inv_id_apply ((tempFibre O R A V hV).mapIso eH) y
+
+/-- **`GalFibreSurjOI` from `ModelFibreTransOI`** (proved; `surjective_fibreMap_galOI`). This is
+the WP-GFSOI reduction: the only remaining input is the geometric statement
+`ModelFibreTransOI`. -/
+theorem galFibreSurjOI_of_modelFibreTransOI (htr : ModelFibreTransOI O R A Ω) :
+    GalFibreSurjOI O R A Ω := fun V hV _ _ hG hH f =>
+  surjective_fibreMap_galOI htr V hV hG hH f
+
+end GalOI
 
 end
 
