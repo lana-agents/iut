@@ -372,10 +372,11 @@ def TempCommRelClosedV (_hv : v ∈ D.VBad) : Prop :=
 POSSIBLY FALSE as formalised; a sufficient condition for `TempCommRelClosedV`, no direct
 consumer in the Phase I chain): for some base point `V'` of `Ω_v` over `O_v`, some
 `η : F_{Vv} ≅ F_{V'}` and some `δ ∈ Δ^tp_X̲`, `CoverVertexOpen η δ` at `X̲_v → X_v`: every
-element of `[Δ_X^Θ, Δ_X^Θ]` near `1` is `⁅p, δ̄⁆` with `p` in the moved geometric decomposition group of `V'`. Why expected true (for
-`V'` over the Gauss point of the Tate coordinate and `δ` of nonzero graph coordinate), and what is
-missing: module docstring. WP-TVO: implied by `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and
-`VertexAbOpenV` (`tempVertexOpenV_of_abOpen`, `MonoTheta/TempVertexOpen.lean`); not proved. -/
+element of `[Δ_X^Θ, Δ_X^Θ]` near `1` is `⁅p, δ̄⁆` with `p` in the moved geometric
+decomposition group of `V'`. Why expected true (for `V'` over the Gauss point of the Tate
+coordinate and `δ` of nonzero graph coordinate), and what is missing: module docstring.
+WP-TVO: implied by `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `VertexAbOpenV`
+(`tempVertexOpenV_of_abOpen`, `MonoTheta/TempVertexOpen.lean`); not proved. -/
 def TempVertexOpenV (_hv : v ∈ D.VBad) : Prop :=
   ∃ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
