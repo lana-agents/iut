@@ -89,18 +89,19 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   Lemma 1.3.8; published), and at `V^bad` the four WP-PLC statements `PivEtaleCountable`,
   `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (debts.txt; `PivEtaleCountable` and
   `PivModelsCountable` not published in this form; `PivLevelCofinal` is proved from them, WP-PLC,
-  and `PivCountable` from `PivLevelCofinal`, WP-CTBL) and, since WP-GFSOI, `PivModelFibreTrans`
-  (debts.txt `PivModelFibreTrans`, an instance of `ModelFibreTransOI`: the automorphisms of the
-  models over `B_H` act transitively on the connected components of the fibres of the special
-  fibre maps of morphisms in tfg's class `galOI`; a statement about models only, expected true
-  from Zariski's connectedness theorem and quotients by finite groups, **not a verbatim
-  published statement**, `PrimeStrip/PivModelFibreTrans.lean`). The former conjunct `PivGalSurj`
-  (an instance of `GalFibreSurjOI`, tempered Galois theory for `galOI`; WP-GALOI) is **proved**
-  from it (`pivGalSurj_of_pivModelFibreTrans`, by `galFibreSurjOI_of_modelFibreTransOI`,
-  `PrimeStrip/GalFibreOIInd.lean`). The `galO` form `PivGalSurjO` is **false as formalised**
-  unless one of two named inputs at `X̲_v` fails (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`,
-  `not_pivGalSurjO`, proved); that counterexample is not in `galOI` (`not_galOI_coverTateObj`,
-  proved). No refutation of `PivModelFibreTrans` is known; it is not proved.
+  and `PivCountable` from `PivLevelCofinal`, WP-CTBL) and, since WP-MFT, the two named
+  classical statements `SteinGaloisFibreTrans` (Stein factorisation and Zariski's connectedness
+  theorem [EGA III₁] (4.3.1), (4.3.3) with transitivity on primes over invariants, for proper
+  maps onto normal schemes) and `SemistableNormal` (semistable models are normal), both **not
+  verbatim published statements** (debts.txt; `PrimeStrip/ModelFibreStein.lean`). They replace
+  the former conjunct `PivModelFibreTrans` (WP-GFSOI), now **proved** from them
+  (`pivModelFibreTrans_of_classical`, `PrimeStrip/ModelFibreTransProof.lean`), which in turn
+  replaced `PivGalSurj` (an instance of `GalFibreSurjOI`, tempered Galois theory for `galOI`;
+  WP-GALOI), **proved** from it (`pivGalSurj_of_pivModelFibreTrans`, by
+  `galFibreSurjOI_of_modelFibreTransOI`, `PrimeStrip/GalFibreOIInd.lean`). The `galO` form
+  `PivGalSurjO` is **false as formalised** unless one of two named inputs at `X̲_v` fails
+  (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`, proved); that counterexample
+  is not in `galOI` (`not_galOI_coverTateObj`, proved).
 * `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (debts.txt `hEl`; [AbsTopI] Thm. 1.7
   (iii); published), used by `kumMOD` in (ii)(c).
 * `hDGC` (debts.txt `hDGC`), the existence half of the relative isomorphism version of the

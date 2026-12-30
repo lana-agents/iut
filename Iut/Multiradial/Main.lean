@@ -121,11 +121,13 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
 `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), the four WP-PLC statements on finite étale covers
 and regular models of `X̲_v` (`PivLevelCofinal` and `PivCountable` are proved from them) and,
-since WP-GFSOI, `PivModelFibreTrans` (transitivity of model automorphisms on the connected
-components of the fibres of special fibre maps in tfg's open-immersion class `galOI`; not a
-verbatim published statement), from which the former conjunct `PivGalSurj` (tempered Galois
-theory for `galOI`, WP-GALOI) is proved (`pivGalSurj_of_pivModelFibreTrans`). It has a line of
-its own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
+since WP-MFT, the two named statements `SteinGaloisFibreTrans` (Stein factorisation, Zariski's
+connectedness theorem and transitivity on primes over invariants, for proper maps onto normal
+schemes) and `SemistableNormal` (semistable models are normal), both not verbatim published
+statements, from which `PivModelFibreTrans` (WP-GFSOI) is proved
+(`pivModelFibreTrans_of_classical`), and from it the former conjunct `PivGalSurj` (tempered
+Galois theory for `galOI`, WP-GALOI, `pivGalSurj_of_pivModelFibreTrans`). It has a line of its
+own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
 class `galO`) is false as formalised unless one of two named inputs fails (WP-GFS2,
 `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`); its counterexample is not in `galOI`
 (`PrimeStrip/GalOICounter.lean`), and no refutation of the current `Phase1StripHyp D` is known.

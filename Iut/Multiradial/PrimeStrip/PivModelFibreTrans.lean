@@ -8,13 +8,20 @@ import Iut.Multiradial.PrimeStrip.ModelFibreTransProof
 import Iut.Multiradial.PrimeStrip.PivBadH3
 
 /-!
-# `PivGalSurj` from the transitivity on the fibres of model maps (WP-GFSOI)
+# `PivGalSurj` from the transitivity on the fibres of model maps (WP-GFSOI, WP-MFT)
 
 `PivModelFibreTrans D v` is `ModelFibreTransOI` (`PrimeStrip/GalFibreOI.lean`) for the
 presentation `DGv D v` of `X̲_v`. **`pivGalSurj_of_pivModelFibreTrans`** (proved): it implies
 `PivGalSurj D v` (`GalFibreSurjOI` at `DGv D v`), by `galFibreSurjOI_of_modelFibreTransOI`
-(`PrimeStrip/GalFibreOIInd.lean`). Since WP-GFSOI, `PivModelFibreTrans D v` replaces
-`PivGalSurj D v` as a conjunct of `Phase1StripHyp` (`Input.lean`).
+(`PrimeStrip/GalFibreOIInd.lean`).
+
+**`pivModelFibreTrans_of_classical`** (proved, WP-MFT): `PivModelFibreTrans D v` follows from
+the two named classical statements `SteinGaloisFibreTrans` and `SemistableNormal`
+(`PrimeStrip/ModelFibreStein.lean`; both **not verbatim published statements**), by
+`modelFibreTransOI_of_classical` (`PrimeStrip/ModelFibreTransProof.lean`), using that the
+orbifold group `A = H/H_L` of `DGv D v` is trivial (`H_L = H`, `DGv_HL`) and that `R ⊆ Ω`. Since
+WP-MFT the two statements replace `PivModelFibreTrans D v` as conjuncts of `Phase1StripHyp`
+(`Input.lean`); `PivModelFibreTrans D v` is no longer a hypothesis of `thm311`.
 
 **Uses**: of `D` only through `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`.
 -/
@@ -29,27 +36,15 @@ noncomputable section
 
 variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 
-/-- **Input: transitivity on the fibres of model maps** for tfg's class `galOI` of the
-presentation of `X̲_v` (`ModelFibreTransOI`, `PrimeStrip/GalFibreOI.lean`). Named unproved
-input and, since WP-GFSOI, a conjunct of `Phase1StripHyp` (it implies `PivGalSurj`,
-`pivGalSurj_of_pivModelFibreTrans`). Expected true; it is a statement about models and special
-fibres only. Argument on paper (not formalised): for `f : G ⟶ H` in `galOI` the model map
-factors through the quotient of the model of `G` by the automorphisms over `B_H`, the map from
-that quotient to the (normal, semistable) model of `H` is proper and birational on each copy,
-hence has connected fibres (Zariski's connectedness theorem, EGA III₁ 4.3.1 / Hartshorne III
-Cor. 11.4, not in `references/`, numbering to verify), and a finite group acts transitively on
-the connected components of the preimage of a connected set under the quotient map. **Not a
-verbatim published statement** (a combination of these results for tfg's models). **Possibly
-false as formalised**: the argument is on paper only and is not checked against tfg's definitions
-line by line. It needs: tfg's models are projective over `O` (`ModelCode`, proper in tfg) and
-normal (semistable after a finite extension, `IsSemistableLevel`); `R`-automorphisms of `B_G`
-over `B_H` extend to the model (the condition of `galClassO`/`galClassOI` that every semilinear
-automorphism of `B₁` extends to the model) compatibly with `f.ψ` (both sides agree on the dense
-open `Spec B_G`); and, the level of a `galOI` object being induced (a product
-of copies of a connected level indexed by a finite group, tfg's `IndData`; untwisted here, the
-orbifold group `A = H/H_L` of `DGv D v` being trivial since `H_L = H`, `DGv_HL`), that these
-automorphisms permute the copies over a given copy of `B_H` transitively (any two `R`-embeddings
-of a subextension into the connected Galois algebra `B₁` differ by an automorphism of `B₁`). -/
+/-- **Transitivity on the fibres of model maps** for tfg's class `galOI` of the presentation of
+`X̲_v` (`ModelFibreTransOI`, `PrimeStrip/GalFibreOI.lean`; a statement about models and special
+fibres only; not a verbatim published statement). It implies `PivGalSurj`
+(`pivGalSurj_of_pivModelFibreTrans`). Since WP-MFT **proved** from the named statements
+`SteinGaloisFibreTrans`, `SemistableNormal` (`pivModelFibreTrans_of_classical`); the paper
+argument recorded here before WP-MFT (quotient of the model of `G` by the automorphisms over
+`B_H`) is replaced by the Stein factorisation of `f.ψ` itself (`PrimeStrip/ModelFibreStein.lean`),
+and the automorphisms over `f` are tfg's twisted automorphisms of the `OrbGal` normal forms
+(`ModelFibreProof.exists_autOver`). -/
 def PivModelFibreTrans : Prop :=
   ModelFibreTransOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
     (Genuine.Ω (Xv D v).E)
