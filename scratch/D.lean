@@ -11,7 +11,7 @@ universe u
 namespace Iut.EtaleTheta.CoordChange
 
 open Anabelian Anabelian.Genuine CategoryTheory AlgebraicGeometry CurvesJacobian CurvesJacobian.Cusp
-  Belyi Belyi.Anabelian Iut.Reconstruction.HemiGenuine
+  Belyi Belyi.P1 Belyi.Anabelian Iut.Reconstruction.HemiGenuine AffOrbicurve Pi1.Orbifold
 
 attribute [local instance low] Classical.propDecidable
 
@@ -28,6 +28,7 @@ variable {K : Type u} [Field K] [CharZero K] {E E' : WeierstrassCurve K} [E.IsEl
 local notation "Ω'" => FFClosure (curveE E')
 local notation "Pt'" => Affine.Point (E'.toAffine.baseChange Ω')
 
+include hC in
 omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 lemma vc_map_eq : (C.map (algebraMap K (Ω E))) • (E⁄(Ω E)) = E'.map (algebraMap K (Ω E)) := by
   rw [← hC]
@@ -51,12 +52,15 @@ lemma transPt_some {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y) :
       (omegaEquiv hC ((y - algebraMap K (Ω E) C.t - algebraMap K (Ω E) C.s *
         (x - algebraMap K (Ω E) C.r)) / algebraMap K (Ω E) (C.u : K) ^ 3)) h' := by
   obtain ⟨h₁, e₁⟩ := pointCongr_some' (vc_map_eq hC) ((nonsingular_vc _ _ x y).mp h)
-  refine ⟨?_, ?_⟩
-  · exact (E'.toAffine.map_nonsingular (omegaEquiv hC).injective _ _).mpr h₁
-  · change Affine.Point.map (W' := E'.toAffine) (omegaEquiv hC).toAlgHom
+  have e : transPt hC (Affine.Point.some x y h) =
+      Affine.Point.map (W' := E'.toAffine) (omegaEquiv hC).toAlgHom
+        (Affine.Point.some _ _ h₁) := by
+    change Affine.Point.map (W' := E'.toAffine) (omegaEquiv hC).toAlgHom
       (pointCongr (vc_map_eq hC) (vcPoint _ _ (Affine.Point.some x y h))) = _
     rw [vcPoint_some, e₁]
     rfl
+  rw [e]
+  exact ⟨_, rfl⟩
 
 /-- **Equivariance of the transport**: `σ` on `E(Ω(E))` corresponds to `φσφ⁻¹` on `E'(Ω')`. -/
 lemma transPt_act (σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E) (P : (E⁄(Ω E)).toAffine.Point) :
@@ -64,43 +68,55 @@ lemma transPt_act (σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E) (P : (E⁄(Ω E)).toAff
       CurvesJacobian.Cusp.act E' (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ)
         (transPt hC P) := by
   rcases P with _ | ⟨x, y, h⟩
-  · rfl
+  · change transPt hC (Genuine.act E _ 0) = CurvesJacobian.Cusp.act E' _ (transPt hC 0)
+    simp only [map_zero] <;> rfl
   · have hg : ∀ z : Ω E, galHom E σ z = σ z := fun z => galEquiv_symm_apply E σ z
-    have hσ : Genuine.act E (galHom E σ) (Affine.Point.some x y h) =
-        Affine.Point.some (σ x) (σ y)
-          ((hg x) ▸ (hg y) ▸ (E⁄(Ω E)).toAffine.map_nonsingular
-            (galHom E σ).injective x y |>.mpr h) := by
-      rw [Genuine.act_some]
-      congr 1 <;> simp [hg]
+    obtain ⟨h₃, e₃⟩ : ∃ h', Genuine.act E (galHom E σ) (Affine.Point.some x y h) =
+        Affine.Point.some (galHom E σ x) (galHom E σ y) h' := ⟨_, rfl⟩
     obtain ⟨h₁, e₁⟩ := transPt_some hC h
-    obtain ⟨h₂, e₂⟩ := transPt_some hC
-      ((hg x) ▸ (hg y) ▸ (E⁄(Ω E)).toAffine.map_nonsingular (galHom E σ).injective x y |>.mpr h)
-    rw [hσ, e₂, e₁]
-    change _ = Affine.Point.map (W' := E'.toAffine) (resK E' _) _
-    rw [Affine.Point.map_some, Affine.Point.some.injEq]
-    simp only [AlgHom.restrictScalars_apply, AlgEquiv.coe_algHom, galConjMul_apply]
-    constructor
-    · simp only [AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv, AlgEquiv.symm_toRingEquiv,
-        AlgEquiv.symm_apply_apply]
-      rw [map_div₀, map_sub, map_pow, fix_algebraMap, fix_algebraMap]
-    · simp only [AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv, AlgEquiv.symm_toRingEquiv,
-        AlgEquiv.symm_apply_apply]
-      rw [map_div₀, map_sub, map_sub, map_mul, map_sub, map_pow, fix_algebraMap, fix_algebraMap,
-        fix_algebraMap, fix_algebraMap]
+    obtain ⟨h₂, e₂⟩ := transPt_some hC h₃
+    rw [e₃, e₂, e₁]
+    obtain ⟨h₄, e₄⟩ : ∃ h', CurvesJacobian.Cusp.act E'
+        (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ) (Affine.Point.some _ _ h₁) =
+        Affine.Point.some (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ
+          (omegaEquiv hC ((x - algebraMap K (Ω E) C.r) / algebraMap K (Ω E) (C.u : K) ^ 2)))
+          (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ
+          (omegaEquiv hC ((y - algebraMap K (Ω E) C.t - algebraMap K (Ω E) C.s *
+            (x - algebraMap K (Ω E) C.r)) / algebraMap K (Ω E) (C.u : K) ^ 3))) h' := ⟨_, rfl⟩
+    rw [e₄]
+    refine some_ext ?_ ?_
+    · rw [galConjMul_apply]
+      try simp only [hg]
+      change _ = omegaEquiv hC (σ ((omegaEquiv hC).symm (omegaEquiv hC _)))
+      have hx : σ ((x - algebraMap K (Ω E) C.r) / algebraMap K (Ω E) (C.u : K) ^ 2) =
+          (σ x - algebraMap K (Ω E) C.r) / algebraMap K (Ω E) (C.u : K) ^ 2 := by
+        rw [map_div₀, map_sub, map_pow, fix_algebraMap, fix_algebraMap]
+      rw [AlgEquiv.symm_apply_apply, hx]
+    · rw [galConjMul_apply]
+      try simp only [hg]
+      change _ = omegaEquiv hC (σ ((omegaEquiv hC).symm (omegaEquiv hC _)))
+      have hy : σ ((y - algebraMap K (Ω E) C.t - algebraMap K (Ω E) C.s *
+          (x - algebraMap K (Ω E) C.r)) / algebraMap K (Ω E) (C.u : K) ^ 3) =
+          (σ y - algebraMap K (Ω E) C.t - algebraMap K (Ω E) C.s *
+          (σ x - algebraMap K (Ω E) C.r)) / algebraMap K (Ω E) (C.u : K) ^ 3 := by
+        rw [map_div₀, map_sub, map_sub, map_mul, map_sub, map_pow, fix_algebraMap, fix_algebraMap,
+          fix_algebraMap, fix_algebraMap]
+      rw [AlgEquiv.symm_apply_apply, hy]
 
 /-- **The transport of the generic point** is MR14's generic point `P_X` of `E'`. -/
-lemma transPt_genericPoint : transPt hC (Genuine.genericPoint E) = ptX E' := by
+lemma transPt_genericPoint :
+    transPt hC (Genuine.genericPoint E) = CurvesJacobian.Cusp.ptX E' := by
   obtain ⟨h₁, e₁⟩ := transPt_some hC (nonsingular_generic E)
-  rw [Genuine.genericPoint, e₁, ptX]
-  change _ = Affine.Point.some _ _ _
-  rw [Affine.Point.some.injEq]
-  refine ⟨?_, ?_⟩
+  obtain ⟨h₂, e₂⟩ : ∃ h', CurvesJacobian.Cusp.ptX E' = Affine.Point.some
+      (embE E' (WeierstrassCurve.Affine.CoordinateRing.genX E'.toAffine))
+      (embE E' (WeierstrassCurve.Affine.CoordinateRing.genY E'.toAffine)) h' := ⟨_, rfl⟩
+  rw [Genuine.genericPoint, e₁, e₂]
+  refine some_ext ?_ ?_
   · change omegaEquiv hC (xMod E C) = _
     rw [omegaEquiv_xMod]
     exact (embE_genX E').symm
   · change omegaEquiv hC (yMod E C) = _
-    rw [omegaEquiv_yMod]
-    rw [yG, hemiOmegaEquiv_algebraMap]
+    rw [omegaEquiv_yMod, yG, hemiOmegaEquiv_algebraMap]
     rfl
 
 /-- **The transport of a rational point** is the rational point of `C • E = E'`. -/
@@ -108,15 +124,25 @@ lemma transPt_base (P : E.toAffine.Point) :
     transPt hC (Genuine.base E P) =
       Iut.Anabelian.pointMap E' (algebraMap K Ω') (pointCongr hC (vcEquiv C E P)) := by
   rcases P with _ | ⟨x, y, h⟩
-  · rfl
-  · obtain ⟨h₁, e₁⟩ := transPt_some hC ((E.toAffine.map_nonsingular
-      (algebraMap K (Ω E)).injective x y).mpr h)
+  · change transPt hC (Genuine.base E 0) =
+      Iut.Anabelian.pointMap E' (algebraMap K Ω') (pointCongr hC (vcEquiv C E 0))
+    simp only [map_zero] <;> rfl
+  · obtain ⟨h₅, e₅⟩ : ∃ h', Genuine.base E (Affine.Point.some x y h) =
+        Affine.Point.some (algebraMap K (Ω E) x) (algebraMap K (Ω E) y) h' := ⟨_, rfl⟩
+    obtain ⟨h₁, e₁⟩ := transPt_some hC h₅
     obtain ⟨h₂, e₂⟩ := pointCongr_some' hC ((nonsingular_vc C E x y).mp h)
-    change transPt hC (Affine.Point.some _ _ _) = _
-    rw [e₁, vcEquiv_apply, vcPoint_some, e₂, Iut.Anabelian.pointMap_some,
-      Affine.Point.some.injEq]
-    simp only [← map_sub, ← map_pow, ← map_div₀, ← map_mul, AlgEquiv.commutes]
-    exact ⟨rfl, rfl⟩
+    obtain ⟨h₆, e₆⟩ : ∃ h', Iut.Anabelian.pointMap E' (algebraMap K Ω')
+        (Affine.Point.some (vcX C x) (vcY C x y) h₂) =
+        Affine.Point.some (algebraMap K Ω' (vcX C x)) (algebraMap K Ω' (vcY C x y)) h' :=
+      ⟨_, rfl⟩
+    rw [e₅, e₁, vcEquiv_apply, vcPoint_some, e₂, e₆]
+    refine some_ext ?_ ?_
+    · rw [vcX, map_div₀, map_sub, map_pow, AlgEquiv.commutes, AlgEquiv.commutes, AlgEquiv.commutes]
+      simp [map_div₀, map_sub, map_pow]
+    · rw [vcY, map_div₀, map_sub, map_sub, map_mul, map_sub, map_pow, AlgEquiv.commutes,
+        AlgEquiv.commutes, AlgEquiv.commutes, AlgEquiv.commutes, AlgEquiv.commutes,
+        AlgEquiv.commutes]
+      simp [map_div₀, map_sub, map_pow, map_mul]
 
 /-- `φσφ⁻¹` fixes the rational points of `E'(Ω')`. -/
 lemma act_pointMap (τ : Ω' ≃ₐ[K₀ K (coordT (xN E'))] Ω') (P : E'.toAffine.Point) :
@@ -124,9 +150,13 @@ lemma act_pointMap (τ : Ω' ≃ₐ[K₀ K (coordT (xN E'))] Ω') (P : E'.toAffi
       Iut.Anabelian.pointMap E' (algebraMap K Ω') P := by
   rcases P with _ | ⟨x, y, h⟩
   · rfl
-  · change Affine.Point.map (W' := E'.toAffine) (resK E' τ) (Affine.Point.some _ _ _) = _
-    rw [Affine.Point.map_some, Iut.Anabelian.pointMap_some, Affine.Point.some.injEq]
-    exact ⟨(resK E' τ).commutes x, (resK E' τ).commutes y⟩
+  · obtain ⟨h₆, e₆⟩ : ∃ h', Iut.Anabelian.pointMap E' (algebraMap K Ω')
+        (Affine.Point.some x y h) =
+        Affine.Point.some (algebraMap K Ω' x) (algebraMap K Ω' y) h' := ⟨_, rfl⟩
+    obtain ⟨h₇, e₇⟩ : ∃ h', CurvesJacobian.Cusp.act E' τ (Affine.Point.some _ _ h₆) =
+        Affine.Point.some (τ (algebraMap K Ω' x)) (τ (algebraMap K Ω' y)) h' := ⟨_, rfl⟩
+    rw [e₆]
+    exact e₇.trans (some_ext ((resK E' τ).commutes x) ((resK E' τ).commutes y))
 
 /-- **The transport step**: if `φσφ⁻¹` moves MR14's division point `ptM ℓ` by the rational point
 of `P₀ ∈ E(K)` and the `ℓ`-torsion of `E'(Ω')` is rational, then `σ` moves `Q_ℓ` (`divSys`) by

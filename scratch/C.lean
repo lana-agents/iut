@@ -182,6 +182,26 @@ theorem card_torsion_two_ge {s : Kˣ} (hs : s ^ 2 = t.q) :
     _ = Nat.card (t.tateCurve.toAffine.torsion 2) := Nat.card_coe_set_eq _ |>.symm
 
 
+/-- **A point of `E_q(K)` with the coordinates of `P(ζ)` is `P(ζ)`** (and `0` if `ζ ∈ q^ℤ`). -/
+theorem eq_tP_of {P : t.tateCurve.toAffine.Point} {ζ : Kˣ}
+    (h0 : (∃ n : ℤ, (ζ : K) = (t.q : K) ^ n) → P = 0)
+    (h1 : OffOrbit t ζ → Iut.Anabelian.ptX P = t.X ζ ∧ Iut.Anabelian.ptY P = t.Y ζ ∧ P ≠ 0) :
+    P = tP t h2 h12 ζ := by
+  by_cases hζ : OffOrbit t ζ
+  · obtain ⟨hx, hy, hP⟩ := h1 hζ
+    have hnot : ζ ∉ t.qpowers := fun hq =>
+      (t.mem_qpowers_iff _).mp hq |>.elim fun n hn => hζ n hn
+    rcases P with _ | ⟨x, y, h⟩
+    · exact absurd rfl hP
+    · rw [tP, t.tatePoint_of_notMem _ _ hnot]
+      exact Iut.Anabelian.some_ext hx hy
+  · simp only [OffOrbit, not_forall, not_not] at hζ
+    obtain ⟨n, hn⟩ := hζ
+    have hq : ∃ m : ℤ, (ζ : K) = (t.q : K) ^ m :=
+      ⟨-n, by rw [zpow_neg]; exact eq_inv_of_mul_eq_one_right hn⟩
+    rw [h0 hq, eq_comm, tP_eq_zero_iff]
+    exact hq
+
 variable [t.tateCurve.IsElliptic]
 
 /-- **`E_q[2] ⊆ E_q(K)`**: the `2`-torsion of `E_q(Ω)` is `{P(±1), P(±s)}` (at most `4` points,
@@ -244,14 +264,13 @@ theorem comp_mulByNEmb_eq (m : ℕ) [NeZero m]
     (t.mem_qpowers_iff _).mp hq |>.elim fun n hn => hw n hn
   have hg : WeierstrassCurve.Affine.Point.map (W' := t.tateCurve.toAffine)
       (transT h12 hw : TateField t →ₐ[K] TateField t) (genPt t.tateCurve) =
-      genPt t.tateCurve + (WeierstrassCurve.Affine.CoordinateRing.translatePoint
-        (tateEquation h12 hw) : (t.tateCurve.toAffine.baseChange (TateField t)).Point) := by
-    change _ = WeierstrassCurve.Affine.CoordinateRing.genericPoint + _
-    rw [WeierstrassCurve.Affine.CoordinateRing.genericPoint_add_translatePoint]
-    rfl
+      genPt t.tateCurve + (show (t.tateCurve.toAffine.baseChange (TateField t)).Point from
+        WeierstrassCurve.Affine.CoordinateRing.translatePoint (tateEquation h12 hw)) :=
+    (WeierstrassCurve.Affine.CoordinateRing.genericPoint_add_translatePoint
+      (tateEquation h12 hw)).symm
   have hb : WeierstrassCurve.Affine.Point.map (W' := t.tateCurve.toAffine) f
-      (WeierstrassCurve.Affine.CoordinateRing.translatePoint (tateEquation h12 hw) :
-        (t.tateCurve.toAffine.baseChange (TateField t)).Point) =
+      (show (t.tateCurve.toAffine.baseChange (TateField t)).Point from
+        WeierstrassCurve.Affine.CoordinateRing.translatePoint (tateEquation h12 hw)) =
       baseK t (tP t h2 h12 w) := by
     rw [tP, t.tatePoint_of_notMem _ _ hnot]
     change WeierstrassCurve.Affine.Point.some _ _ _ = WeierstrassCurve.Affine.Point.some _ _ _
@@ -267,7 +286,7 @@ theorem comp_mulByNEmb_eq (m : ℕ) [NeZero m]
   obtain ⟨h₂, e₂⟩ := map_genPt t.tateCurve
     (f.comp (transT h12 hw : TateField t →ₐ[K] TateField t))
   rw [e₁, e₂, WeierstrassCurve.Affine.Point.some.injEq] at hpt
-  exact algHom_ext_genXY t.tateCurve hpt.1.symm hpt.2.symm
+  exact CurvesJacobian.Cusp.algHom_ext_genXY t.tateCurve hpt.1.symm hpt.2.symm
 
 end Points
 
