@@ -175,7 +175,7 @@ open NumberField Anabelian
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 /-- **`PivTempDense` from `TempDenseV`** (proved from the statement `TempDenseV`, itself proved
-from the named debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`
+from the statement `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`
 (`tempDenseV_of_tempEtaleDenseV`), and `PivCountable`, `PivGalSurj`; this removes
 `PivTempDense` from the named debts):
 `tempDenseAt_of_denseRange_delta` at `V = Vv D v`, with `augTemp_surjective` and a change of base
@@ -190,7 +190,7 @@ variable (hv : v ∈ D.VBad) {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
 
 include hi in
 /-- **`thetaGaussRecovered_holds` with `TempDenseV` in place of `PivTempDense`** (proved from
-`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the named debt
+`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the statement
 `TempEtaleDenseV`, `tempDenseV_of_tempEtaleDenseV`) and the `ThetaYddCompatV hv`;
 `pivTempDense_of_tempDenseV`). Same statement and same caveats (gap (3) of WP-PSI3) as
 `thetaGaussRecovered_holds`. -/

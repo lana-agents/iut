@@ -58,7 +58,15 @@ same source as `TempDenseV` ([SemiAnbd] §6) and is no closer to a published sta
 
 ## What remains (precise)
 
-`TempEtaleDenseV D v` (**named debt**, replaces `TempDenseV` in `scripts/debts.txt`):
+**WP-TED (`MonoTheta/TempEtaleDense.lean`): `TempEtaleDenseV D v` is proved** from transitivity of
+`Π_v` on the fibres of a dominating subclass of `galO` at `Vv D v` (`tempEtaleDenseV_of_trans`),
+hence from `PivCountable`, `PivGalSurj` (`tempEtaleDenseV_of_piv`); it is no longer a named debt.
+The joint lift through a Galois object whose fibre map onto the étale fibre is surjective, said
+below to be unavailable, is available: the coverings of the objects of `galClassO` are surjective
+(`coverSurj_galClassO`), and every element of `π₁ᵉᵗ` acts by a Galois element (`equivPi1`). The
+text below is WP-TDV's analysis.
+
+`TempEtaleDenseV D v` (named debt until WP-TED, replaced `TempDenseV` in `scripts/debts.txt`):
 `DenseRange (temperedToEtale O_v R A (Vv D v) _)` for the Galois data `DGv D v` of `X̲_v`, i.e.
 for every finite étale cover `Y → X̲_v` (an object of `EquivEtale`), every geometric point `y` and
 every `g ∈ π₁ᵉᵗ`, some `γ ∈ Π^tp` acts on the fibre of `etaleToTemp Y` as `g` does at `y` (the
@@ -295,12 +303,15 @@ open NumberField Anabelian
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 variable (D v) in
-/-- **Named debt `TempEtaleDenseV`** (published for André's tempered group: [SemiAnbd] §6,
+/-- **Statement `TempEtaleDenseV`** (named debt until WP-TED, which proves it from `PivCountable`,
+`PivGalSurj`: `tempEtaleDenseV_of_piv`, `MonoTheta/TempEtaleDense.lean`; published for André's
+tempered group: [SemiAnbd] §6,
 references/semianbd.txt l.3440–3446, "`Π_{X_K} = (Π^temp_{X_K})^∧`", citing [André] §4.5; model
 caveat): tfg's comparison homomorphism `temperedToEtale : Π_v = Π^tp_X̲_v → π₁ᵉᵗ(X̲_v)` at the
 base point `Vv D v` has dense range. For tfg's model `temperedPi1`/`temperedToEtale`, not checked
-to be André's group and the completion map. Status: expected true for tfg's model, not verified;
-**possibly false as formalised**. With `PivCountable`, `PivGalSurj` it is equivalent to
+to be André's group and the completion map. Status (WP-TDV): expected true for tfg's model;
+since WP-TED proved from `PivCountable`, `PivGalSurj` (vacuous on main if `PivGalSurj`, in its
+`galO` form, is false: WP-GFS2). With `PivCountable`, `PivGalSurj` it is equivalent to
 `TempDenseV D v` (`tempDenseV_of_tempEtaleDenseV`, `tempEtaleDenseV_of_tempDenseV`). -/
 def TempEtaleDenseV : Prop :=
   DenseRange (temperedToEtale (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A

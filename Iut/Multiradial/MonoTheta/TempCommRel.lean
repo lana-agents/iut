@@ -382,8 +382,8 @@ variable {hv : v ∈ D.VBad}
 
 /-- **`ThetaCommTempV` from density and relative closedness** (proved; a reduction, not a proof of
 [EtTh] Prop. 2.12(i)): `coverCommTemp_of_relClosed` at `X̲_v → X_v`. Inputs: the statement
-`TempDenseV` (proved from the named debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`,
-`tempDenseV_of_tempEtaleDenseV`) and the named debt `TempCommRelClosedV` (no published source,
+`TempDenseV` (proved from `PivCountable`, `PivGalSurj` alone, `tempDenseV_of_piv`, WP-TED)
+and the named debt `TempCommRelClosedV` (no published source,
 possibly false as formalised). Neither `NikolovSegalLCSClosed` nor `SmoothCurvePi1TFG` nor
 `TempVertexLineV` is used, but only because the closedness they would give is now assumed
 (`tempCommRelClosedV_iff`). -/
