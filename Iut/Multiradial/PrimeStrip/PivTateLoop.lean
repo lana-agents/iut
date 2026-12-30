@@ -113,7 +113,8 @@ abbrev X₀V : TempObj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v
 (WP-ITR: `χ_v(Π_v) ⊆ ℓℤ` with `M` the graph line; premise `ThetaRootTempV` proved by WP-TRF,
 the remaining steps are on paper);
 see `scripts/debts.txt`): some orbifold Galois object `G` with an open-immersion model map
-(tfg's `galOI`; tfg's `galO` before WP-GALOI) of `X̲_v` with a morphism `f : G ⟶ X₀` has, at the base point `Vv D v`, fibre points
+(tfg's `galOI`; tfg's `galO` before WP-GALOI) of `X̲_v` with a morphism `f : G ⟶ X₀` has,
+at the base point `Vv D v`, fibre points
 `g, g'` with `f(g) = x₀`
 (tfg's `TateObject.basePoint`) and `f(g') = deck(1) · x₀`. Geometrically: the connected
 `ℤ`-covering `X₀` of the special fibre is "connected for the fibre functor", in the sense that
