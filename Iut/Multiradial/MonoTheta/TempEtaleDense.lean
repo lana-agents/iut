@@ -65,7 +65,8 @@ named debts `PivCountable`, `PivGalSurj` enter `tempEtaleDenseV_of_piv` only thr
   of [SemiAnbd] §6 (`references/semianbd.txt` l.3436–3446) or of [André] §4.5, which concern
   André's tempered group and its profinite completion.
 * **Vacuity.** `PivGalSurj` is `GalFibreSurjOI` (PR #130); since WP-GFSOI it is proved from
-  `PivModelFibreTrans` (open, expected true, not shown false).
+  `PivModelFibreTrans` (itself proved, WP-MFT, from `SteinGaloisFibreTrans`,
+  `SemistableNormal`).
   Its `galO` form `PivGalSurjO` is refuted (WP-GFS2, unless `TateLevelGalV` or `FourGonCoverV`
   fails) and has no consumer here; transitivity on the fibres of `galO` at `Vv D v` would imply
   surjectivity of the fibre maps (`surjective_map_of_transitive`), so the `galO` instance of
@@ -292,7 +293,7 @@ theorem tempEtaleDenseV_of_trans
 `PivCountable`, `PivGalSurj`): `tempEtaleDenseV_of_trans` for `𝒢 = galOI` (`galClassOI_le`), with
 (dom) from `galoisLimitData_galOI_V` (unconditional) and transitivity from
 `exists_fibreAut_app_eq_V` (the only place where the debts enter). **Caveat:** `PivGalSurj` is
-`GalFibreSurjOI`, proved (WP-GFSOI) from `PivModelFibreTrans` (open, expected true); its
+`GalFibreSurjOI`, proved (WP-GFSOI) from `PivModelFibreTrans` (proved, WP-MFT); its
 `galO` form is refuted (WP-GFS2) and not used here. -/
 theorem tempEtaleDenseV_of_piv (hc : PivCountable D v) (hs : PivGalSurj D v) :
     TempEtaleDenseV D v :=

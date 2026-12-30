@@ -44,12 +44,17 @@ conditions), the invariants of `f_* 𝒪_X` lie in the function field of `Y` and
 `Aut_{B'} B`) are transitive on the points of `X'` over each point of `Y`, and the connected
 components of a fibre of `f` are the fibres of `X → X'` over these points. **Possibly false as
 formalised** only through a slip in the transcription of the hypotheses (the argument is on paper
-only); the conditions on `φ` exclude the counterexample of the normalisation of a nodal curve in
-`𝔸²` (where the image of `X` is not a union of components of `Y`).
+only); the idempotent-kernel condition on `φ` is needed: take `Y = 𝔸²`, `X = 𝔸¹` with the
+normalisation `t ↦ (t² − 1, t³ − t)` onto the nodal cubic (trivial group), `B' = ℂ[x, y, 1/x]`,
+`B = ℂ[t, 1/(t² − 1)]` (`Spec B'` avoids the node, `φ` is surjective, hence integral, and
+`Spec B → Spec B'` is bijective on geometric points, so the transitivity hypothesis holds); the
+kernel of `φ` is the nonzero non-idempotent ideal of the cubic, and the fibre over the node
+has two components `t = ±1` which the trivial group does not permute.
 
 `SemistableNormal` is **not a verbatim published statement** either: `O[u,v]/(uv − ϖⁿ)` and
-`O[u]` are normal (Liu, *Algebraic Geometry and Arithmetic Curves*, OUP 2002, Ex. 4.1.? / §10.3,
-**numbering to verify**), normality ascends along étale maps ([Stacks, Tag 033C]) and descends
+`O[u]` are normal (Liu, *Algebraic Geometry and Arithmetic Curves*, OUP 2002, Ch. 4 §1 (normal
+schemes) and Ch. 10 (semistable curves and models); statement numbers not cited), normality
+ascends along étale maps ([Stacks, Tag 033C]) and descends
 along faithfully flat local maps (Matsumura, *Commutative Ring Theory*, Cor. to Thm. 23.9,
 **numbering to verify**). Not in `references/`. Expected true.
 -/
