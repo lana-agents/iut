@@ -294,7 +294,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-29 (`main` at 57c6804) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-30 (`main` at 5481a02) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -304,7 +304,7 @@ Re-confirmed on 2026-12-29 (`main` at 57c6804) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 57c6804 (after WP-DXF, #134). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at 5481a02 (after WP-TVL, #141). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -396,18 +396,18 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 57c6804 (regenerated after #110, #111, #112, #114 and the merges up to WP-DXF, #134). The reached set of `thm311` changed against the previous report only in that the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127), so they are no longer rows of §3.1. `PivLevelCofinal` (which replaced `PivCountable`) is now proved (#129) and is no longer a line of `scripts/debts.txt`; the four statements `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` replace it as rows of §3.1. `DeltaXFinGenV` is proved (#134) and no longer a line of `scripts/debts.txt`; the new lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) are not reached. §6.1's statement (comparator challenge) is unchanged:
+Result on `main` at 5481a02 (regenerated after #110, #111, #112, #114 and the merges up to WP-TVL, #141). **Changes since the report at 57c6804:** `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans`, `ModelFibreTrans`, `ModelFibreTransOI` (new rows of §3.1, statements of `Phase1StripHyp`). `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. The reached set of `thm311` changed against the previous report only in that the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127), so they are no longer rows of §3.1. `PivLevelCofinal` (which replaced `PivCountable`) is now proved (#129) and is no longer a line of `scripts/debts.txt`; the four statements `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` replace it as rows of §3.1. `DeltaXFinGenV` is proved (#134) and no longer a line of `scripts/debts.txt`; the new lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) are not reached. §6.1's statement (comparator challenge) is unchanged:
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 10008 declarations in the statement closure, 93444 in the full closure. Of the full
-  closure, 15153 are in `Iut` and 24482 in Mathlib. The rest are in the lana-agents dependencies; the
-  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10922.
+- **Size:** 10020 declarations in the statement closure, 93623 in the full closure. Of the full
+  closure, 15250 are in `Iut` and 24501 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10985.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
   - **assumed, through `Phase1Hyp`:** `Phase1Hyp`, `Phase1StripHyp`, `DeltaCharacteristic`,
     `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (WP-PLC; before
-    PR #129 `PivLevelCofinal`), `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
+    PR #129 `PivLevelCofinal`), `PivModelFibreTrans`, `ModelFibreTrans`, `ModelFibreTransOI` (WP-GFSOI, #139; `PivGalSurj` itself is proved), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCM`;
   - **an antecedent inside the statement, not a debt:** `ThetaYddCompatV` in (iii).4 (unfolding to
@@ -430,7 +430,7 @@ Result on `main` at 57c6804 (regenerated after #110, #111, #112, #114 and the me
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 57c6804, the remaining 71 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` 5481a02, the remaining 75 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
