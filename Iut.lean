@@ -652,6 +652,8 @@ import Iut.Multiradial.PrimeStrip.GalFibreSurjEquiv
 import Iut.Multiradial.PrimeStrip.GalModelLift
 import Iut.Multiradial.PrimeStrip.GalModelLiftComap
 import Iut.Multiradial.PrimeStrip.GalModelRigid
+import Iut.Multiradial.PrimeStrip.GalOI
+import Iut.Multiradial.PrimeStrip.GalOICounter
 import Iut.Multiradial.PrimeStrip.GenuineRep
 import Iut.Multiradial.PrimeStrip.IsoClass
 import Iut.Multiradial.PrimeStrip.Kummer

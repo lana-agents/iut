@@ -12,12 +12,14 @@ import Iut.Multiradial.PrimeStrip.FibreIso
 `GalFibreSurj O R A Ω` (`PrimeStrip/BasePoint.lean`) says: at every base point `V`, every
 morphism `f : G ⟶ H` between objects of tfg's class `galO = galClassO O R A Ω Unit₁` of orbifold
 Galois objects is surjective on the fibres of `tempFibre O R A V hV`. Its instance
-`PivGalSurj D v` (`PrimeStrip/PivBadH3.lean`) is a conjunct of `Phase1StripHyp`.
+`PivGalSurjO D v` (`PrimeStrip/PivBadH3.lean`) was the conjunct `PivGalSurj` of `Phase1StripHyp`
+until WP-GALOI, which replaced it by `GalFibreSurjOI` for tfg's open-immersion class `galOI`
+(`PrimeStrip/GalOI.lean`; the equivalent forms below are restated there for `galOI`).
 
 WP-GFS was asked to prove it. **It was not proved.** WP-GFS2 then proved it **false** in the
 presence of a topological double cover (`not_galFibreSurj_of_cover`,
-`PrimeStrip/GalFibreCounter.lean`) and `PivGalSurj D v` false given two named inputs at `X̲_v`
-(`not_pivGalSurj`, `PrimeStrip/PivGalSurjFalse.lean`); see the end of this docstring.
+`PrimeStrip/GalFibreCounter.lean`) and `PivGalSurjO D v` false given two named inputs at `X̲_v`
+(`not_pivGalSurjO`, `PrimeStrip/PivGalSurjFalse.lean`); see the end of this docstring.
 This file contains what WP-GFS proved:
 
 * `surjective_map_iff_lift` (**formal**, abstract): for a class `𝒢` with (gal) and (rig) and a
@@ -79,23 +81,25 @@ a topological double cover (the `4`-gon input of tfg's `FourGon`, i.e. the `2`-i
 hypothesis `TateLevelGal T` (side conditions of `galClassO` for the Tate model: semistable,
 noetherian special fibre of dimension `≤ 1`, `j` dominant; expected true, not proved) and the
 cover data;
-`not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`) instantiate it at
+`not_pivGalSurjO` (`PrimeStrip/PivGalSurjFalse.lean`; before WP-GALOI `not_pivGalSurj`,
+`not_phase1StripHyp`) instantiates it at
 `DGv D v` with the two named inputs `TateLevelGalV`, `FourGonCoverV` (expected true, not
-proved). So `GalFibreSurj` and `PivGalSurj` are marked **false as formalised (modulo these
-inputs)** in `scripts/debts.txt`, and `Phase1StripHyp D` is false unless an input fails.
+proved). So `GalFibreSurj` and `PivGalSurjO` are marked **false as formalised (modulo these
+inputs)** in `scripts/debts.txt`; before WP-GALOI this made `Phase1StripHyp D` false unless an
+input fails.
 
-A corrected form would restrict `galO` to the objects whose `j` is an open immersion (tfg's (dom)
-construction: `dom_midO` uses the proved `StrongComponentAS` (tfg `SemistableReduction/
-StrongComponentAS.lean`), whose `j₁` is only scheme-theoretically dominant (`IsOpenImmersion j₁`
-is dropped there as unused, `StrongComponentA.lean`); only the unproved `Statement.StrongComponent`
-states it. So (dom) for the open-immersion class needs tfg's W10 proof (`W10MainComponent.lean`)
-strengthened to output `IsOpenImmersion j₁` (and an open-immersion top-level `j`), or another
-route; not checked that the dominating objects keep this property). The corrected
-surjectivity is then
-tempered Galois theory for **connected** tempered coverings ([Andre] = Y. André, *Period
-mappings and differential equations. From ℂ to ℂ_p*, MSJ Memoirs 12 (2003), Ch. III, for André's
-category; not in `references/`, not checked line by line), and it still needs tfg's category to
-be compared with André's. Not done here.
+**The corrected form (WP-GALOI).** tfg PR #4 (commit `1f3ea1c`) restricts `galO` to the class
+`galOI = galClassOI O R A Ω Unit₁` of the objects whose `j` is an open immersion and proves (dom)
+for it (`isDominating_galClassOI`, from the proved `Statement.StrongComponentASOI`: W10 with an
+open-immersion `j₁`), so `galoisLimitData_galOI` holds unconditionally. iut's
+`PrimeStrip/GalOI.lean` states `GalFibreSurjOI` (a named debt, not proved), the change of base
+point from it, and its equivalent forms; `PivGalSurj D v` is now `GalFibreSurjOI` at `DGv D v`.
+The counterexample above is not in `galOI` (`not_galOI_coverTateObj`,
+`PrimeStrip/GalOICounter.lean`). The corrected surjectivity is tempered Galois theory for
+**connected** tempered coverings ([Andre] = Y. André, *Period mappings and differential
+equations. From ℂ to ℂ_p*, MSJ Memoirs 12 (2003), Ch. III, for André's category; not in
+`references/`, not checked line by line), and it still needs tfg's category to be compared with
+André's. Not done.
 -/
 
 universe u v w

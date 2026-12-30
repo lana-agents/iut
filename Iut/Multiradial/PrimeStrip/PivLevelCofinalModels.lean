@@ -26,16 +26,17 @@ connected special fibre of dimension `≤ 1` and a geometric point (`GoodLevel`)
 finite étale `R`-algebra `B₁` and every geometric point `s₁` of `B₁` there are `Lv ∈ T`, an
 `R`-algebra map `f : B₁ → B_Lv`, a morphism `ψ : 𝒯_Lv → 𝒯₁` over `O` with
 `j_Lv ≫ ψ = Spec f ≫ j₁` and a geometric point `t` of `B_Lv` with `t ∘ f = s₁`. Then
-`LevelCofinal O R A Ω` holds. The proof unfolds tfg's `galClassO`: an orbifold Galois object `X`
+`LevelCofinal O R A Ω` holds. The proof unfolds tfg's `galClassOI` (`galClassO` before WP-GALOI;
+`LevelCofinal` quantifies over `galOI` since WP-GALOI): an orbifold Galois object `X`
 is isomorphic to `OrbGal.obj D hX hp hc`, whose level is the induced level `D.lv hX` with algebra
 `Π_{x : S} B₁^{(α x)}` and model `∐_{x : S} 𝒯₁` (tfg's `IndData.lv`). A ring map from a finite
 product of rings to a field factors through one factor (`exists_comp_evalRingHom`), so a geometric
 point of `X.Lv` is a point `s₁` of `B₁` on some factor `x`; the morphism `Lv ⟶ D.lv hX` is
 `(f ∘ ev_x, ψ ≫ inc_x)` (`levelHomInd`), composed with the inverse of `X ≅ OrbGal.obj ..`.
-Of the conditions in `galClassO` only these are used: `B₁` has no nontrivial idempotents, `j₁`
+Of the conditions in `galClassOI` only these are used: `B₁` has no nontrivial idempotents, `j₁`
 lies over `O` (a field of the level), and `X ≅ OrbGal.obj D hX hp hc`. The Galois conditions,
-semistability, scheme-theoretic dominance of `j₁` and the extension of automorphisms to the model
-are not used.
+semistability, scheme-theoretic dominance and the open-immersion property of `j₁` and the
+extension of automorphisms to the model are not used (so the same proof works for `galClassO`).
 
 **Step 2 (proved; `exists_dominated_of_classical`).** The set `T = classicalLevels` consists of
 the levels `mkLevel C c j`: an étale code `C` from the countable set of `EtaleCountable`, the
@@ -48,8 +49,8 @@ dimension `≤ 1`. Given `(𝒯₁, j₁)` and `s₁`, choose `C` with `σ : B�
 and its representative in the countable set (`GoodModelsCountable`). Nonemptiness uses `B₁ = R`
 with the trivial model `Spec O`. Unlike the sketch of WP-CTBL, no Galois closure is needed: the
 levels of `LevelCofinal` need not be Galois, so all connected covers are used. The maps `j` of
-the levels built here are open immersions, so the construction stays compatible with a
-restriction of `galO` to open-immersion models.
+the levels built here are open immersions, so the construction is compatible with the restriction
+of `galO` to open-immersion models (`galOI`, WP-GALOI).
 
 ## The named statements (generic Props; only claimed for `R` = the ring of `X̲_v`)
 
@@ -299,7 +300,7 @@ theorem levelCofinal_of_dominated (T : Set (Level O R A)) (hT : T.Countable) (hn
     LevelCofinal O R A Ω := by
   obtain ⟨Lv, hLv⟩ := hT.exists_eq_range hne
   refine ⟨Lv, fun n => hgood _ (hLv ▸ Set.mem_range_self n), ?_⟩
-  rintro X ⟨Lv₁, _, _, _, _, _, hdim, z₀, D, hX, -, -, hidem, -, -, -, -, ⟨e⟩⟩ s
+  rintro X ⟨Lv₁, _, _, _, _, _, hdim, z₀, D, hX, -, -, hidem, -, -, -, -, -, ⟨e⟩⟩ s
   -- the point of the induced level
   obtain ⟨x, s₁, hs₁⟩ := exists_evAlg_comp D (s.comp e.hom.φ.f)
   obtain ⟨L, hL, f, ψ, hψ, hj, t, ht⟩ := hdom Lv₁.L.B hidem Lv₁.c Lv₁.j Lv₁.j_toSpec s₁
