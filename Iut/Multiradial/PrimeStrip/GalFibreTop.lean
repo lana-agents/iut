@@ -230,7 +230,10 @@ lemma isClopen_range_fib [LocallyConnectedSpace X] (hg : Continuous g) (hq : IsC
     rintro ⟨⟨x', e'⟩, hz'⟩ ⟨hx'V, he'S⟩
     obtain ⟨he', he'c⟩ := mem_sheet.1 he'S
     refine ⟨sec ⟨x', hx'V⟩, Subtype.ext (Prod.ext (hsec_π _) ?_)⟩
-    have hl : lab ⟨x', hx'V⟩ = c := (PreconnectedSpace.constant inferInstance hlab_c).trans hlab₁
+    have hl : lab ⟨x', hx'V⟩ = c :=
+      ((isPreconnected_univ.image lab hlab_c.continuousOn).subsingleton
+        (Set.mem_image_of_mem lab (Set.mem_univ _))
+        (Set.mem_image_of_mem lab (Set.mem_univ _))).trans hlab₁
     have := eq_of_label hHq (e := ⟨h (sec ⟨x', hx'V⟩), hsecU _⟩) (e' := ⟨e', he'⟩)
       (by change q (h _) = q e'; rw [hqh, hsec_π]; exact hz') (hl.trans he'c.symm)
     exact congrArg Subtype.val this
