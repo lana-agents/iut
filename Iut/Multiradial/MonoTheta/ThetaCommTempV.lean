@@ -81,6 +81,13 @@ Inputs actually used: `thetaCommTempV_of_top` uses `Π_v` only through tfg's `te
 `DGv D v` at `Vv D v`, its augmentation, `chiTemp hv` (the Tate data of `v`), the Galois data
 `DGXv D v` of `X_v` and the cover maps `DGv_H_le`, `DGv_HL_le`. **This is a reduction, not a
 proof of [EtTh] Prop. 2.12(i)**; `ThetaCommTempV` keeps its debt line, now with these inputs.
+
+**WP-TVL** (`MonoTheta/TempCommRel.lean`): `TempVertexLineV` is **not proved**. The chain now uses
+the **weaker** named debt `TempCommRelClosedV` (the image of `[Δ^tp_X̲, Δ^tp_X̲]` is closed in
+`[Δ_X^Θ, Δ_X^Θ]`, no published source, possibly false as formalised) instead:
+`thetaCommTempV_of_relClosed` (`TempDenseV` + `TempCommRelClosedV ⇒ ThetaCommTempV`, without
+`NikolovSegalLCSClosed`, `SmoothCurvePi1TFG`), and `tempCommRelClosedV_of_vertexLine` (the inputs of
+`thetaCommTempV_of_top` imply `TempCommRelClosedV`). `thetaCommTempV_of_top` is kept.
 -/
 
 open scoped commutatorElement
@@ -123,7 +130,9 @@ image of `Δ^tp_Y̲`. Why expected true (the image of a vertex group of `Δ^tp_Y
 tempered group of the Tate curve ([André] §4, [SemiAnbd] Ex. 3.10); not formalised (tfg has no
 vertex groups). WP-VLINE: implied by `TempVertexGalV` (`tempVertexLineV_of_gal`,
 `MonoTheta/TempVertexGal.lean`; there `P` is a moved geometric decomposition group, proved
-compact and inside the image of `Δ^tp_X̲`), not proved. -/
+compact and inside the image of `Δ^tp_X̲`), not proved. WP-TVL: not proved; no longer needed by
+the chain, which takes the weaker `TempCommRelClosedV` (`tempCommRelClosedV_of_vertexLine`,
+`MonoTheta/TempCommRel.lean`). -/
 def TempVertexLineV (hv : v ∈ D.VBad) : Prop :=
   CoverVertexLine (DGv_H_le (D := D) (v := v)) DGv_HL_le (canonicalValuationSubring (Kv D v))
     (Vv D v) (Vv_comap D v) (piYTemp hv)

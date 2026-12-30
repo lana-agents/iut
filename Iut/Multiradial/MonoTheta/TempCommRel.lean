@@ -112,8 +112,8 @@ theorem closure_inter_subset_of_nhds {W Z : Subgroup Q} (hWZ : W ≤ Z) {U : Set
     closure (W : Set Q) ∩ Z ⊆ W := by
   rintro x ⟨hx, hxZ⟩
   have hn : (fun y => x⁻¹ * y) ⁻¹' U ∈ nhds x := by
-    refine (continuous_const.mul continuous_id).continuousAt.preimage_mem_nhds ?_
-    simpa only [id, inv_mul_cancel] using hU
+    refine (continuous_const_mul x⁻¹).continuousAt.preimage_mem_nhds ?_
+    rwa [inv_mul_cancel]
   obtain ⟨w, hwU, hwW⟩ := mem_closure_iff_nhds.1 hx _ hn
   have h1 : x⁻¹ * w ∈ W := hUW _ hwU (Z.mul_mem (Z.inv_mem hxZ) (hWZ hwW))
   have hx' : x = w * (x⁻¹ * w)⁻¹ := by group

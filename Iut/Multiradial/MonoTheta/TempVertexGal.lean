@@ -52,6 +52,11 @@ base point `V` of `Π^tp` along a change of base point `η : F_V ≅ F_{V'}`
 `Δ^tp_X̲ ∩ Ker χ_T` lies in `vertexGal η · Z(Δ_X^Θ)`. At `v ∈ V^bad`: `TempVertexGalV hv` (some
 `V'`, `η` with `CoverVertexGal`) implies `TempVertexLineV hv` (`tempVertexLineV_of_gal`).
 
+**WP-TVL** (`MonoTheta/TempCommRel.lean`): neither `TempVertexGalV` nor `TempVertexLineV` is
+proved. A further sufficient condition on the same compact candidate, `CoverVertexOpen η δ`
+(`TempVertexOpenV` at `v`: elements of `[Δ_X^Θ, Δ_X^Θ]` near `1` are `⁅p, δ̄⁆`, `p ∈ vertexGal η`),
+implies the weaker chain input `TempCommRelClosedV`; it needs neither (i) nor (ii) below.
+
 ## What is not proved, and the status of `TempVertexGalV`
 
 (i) and (ii) are the whole coordinate content; nothing here proves them. `TempVertexGalV` is a
