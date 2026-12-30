@@ -89,7 +89,7 @@ theorem thetaGaussRecoveredExt_holds (hc : PivCountable D v) (hsurj : PivGalSurj
 
 include hi in
 /-- **`thetaGaussRecoveredExt_holds` with `TempDenseV` in place of `PivTempDense`** (proved from
-`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the named debt
+`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the statement
 `TempEtaleDenseV`, `tempDenseV_of_tempEtaleDenseV`) and the `ThetaYddCompatV hv`;
 `pivTempDense_of_tempDenseV`). -/
 theorem thetaGaussRecoveredExt_holds_of_tempDenseV (hc : PivCountable D v)
@@ -125,7 +125,7 @@ theorem exists_thetaGaussRecoveredExt (hc : PivCountable D v) (hsurj : PivGalSur
   exact ⟨i, hi, thetaGaussRecoveredExt_holds hv hi hc hsurj hd h j m⟩
 
 /-- **`exists_thetaGaussRecoveredExt` with `TempDenseV` in place of `PivTempDense`** (proved from
-`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the named debt
+`PivCountable`, `PivGalSurj`, the statement `TempDenseV` (proved from the statement
 `TempEtaleDenseV`) and the `ThetaYddCompatV`). -/
 theorem exists_thetaGaussRecoveredExt_of_tempDenseV (hc : PivCountable D v)
     (hsurj : PivGalSurj D v) (hd : TempDenseV D v) (h : ThetaYddCompatV hv)
