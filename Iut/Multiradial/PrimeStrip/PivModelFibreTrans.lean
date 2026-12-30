@@ -42,8 +42,9 @@ verbatim published statement** (a combination of these results for tfg's models)
 false as formalised**: the argument is on paper only and is not checked against tfg's definitions
 line by line. It needs: tfg's models are projective over `O` (`ModelCode`, proper in tfg) and
 normal (semistable after a finite extension, `IsSemistableLevel`); `R`-automorphisms of `B_G`
-over `B_H` extend to the model (condition (rig) of `galClassO`) compatibly with `f.ψ` (both sides
-agree on the dense open `Spec B_G`); and, the level of a `galOI` object being induced (a product
+over `B_H` extend to the model (the condition of `galClassO`/`galClassOI` that every semilinear
+automorphism of `B₁` extends to the model) compatibly with `f.ψ` (both sides agree on the dense
+open `Spec B_G`); and, the level of a `galOI` object being induced (a product
 of copies of a connected level indexed by a finite group, tfg's `IndData`; untwisted here, the
 orbifold group `A = H/H_L` of `DGv D v` being trivial since `H_L = H`, `DGv_HL`), that these
 automorphisms permute the copies over a given copy of `B_H` transitively (any two `R`-embeddings

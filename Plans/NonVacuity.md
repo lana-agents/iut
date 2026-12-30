@@ -279,13 +279,15 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
 
 ### 3.5 Unsatisfiability: conclusion
 
-No field of `InitialThetaData` is unsatisfiable (a theorem, §5). `Phase1Hyp` is unsatisfiable as
+(Before WP-GALOI.) No field of `InitialThetaData` is unsatisfiable (a theorem, §5). `Phase1Hyp` is unsatisfiable as
 formalised, modulo `TateLevelGalV`, `FourGonCoverV`: the `PivGalSurj` clause is refuted. For the
 other conjuncts nothing was found, by tracing the definitions, with the residual risk named above
 (the Takeuchi/Sijsling matching in 3.3). In detail (WP-GFS2, PR #128): `PivGalSurj` is refuted,
 modulo `TateLevelGalV`, `FourGonCoverV`, for
 `DGv D v` (§3.4): `Phase1StripHyp D` is false for every `D` with `V^bad ≠ ∅` unless `TateLevelGalV` or
-`FourGonCoverV` fails (both expected true, not proved). So `thm311` is vacuous as currently formalised.
+`FourGonCoverV` fails (both expected true, not proved). So `thm311` is vacuous as currently formalised. (before WP-GALOI).
+
+Current status: since WP-GALOI `PivGalSurj` is `GalFibreSurjOI` (galOI repair), whose galO form alone is refuted; non-vacuity of `thm311` now depends on `GalFibreSurjOI` (not proved, no refutation known) and the other open debts.
 
 ## 4. What remains for non-vacuity of `thm311`
 
