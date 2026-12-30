@@ -61,12 +61,17 @@ theorem pivGalSurj_of_pivModelFibreTrans (h : PivModelFibreTrans D v) : PivGalSu
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   exact galFibreSurjOI_of_modelFibreTransOI h
 
+omit D v in
+/-- `H ⧸ (H_L ∩ H)` is trivial when `H_L = H` (abstract groups). -/
+lemma subsingleton_quotient_subgroupOf {G : Type*} [Group G] {H HL : Subgroup G} (h : HL = H) :
+    Subsingleton (H ⧸ HL.subgroupOf H) := by
+  subst h
+  rw [Subgroup.subgroupOf_self]
+  exact QuotientGroup.subsingleton_quotient_top
+
 /-- The orbifold group `A = H/H_L` of `DGv D v` is trivial (`H_L = H`, `DGv_HL`). -/
-instance subsingleton_DGv_A : Subsingleton (DGv D v).A := ⟨fun a b => by
-  induction a using QuotientGroup.induction_on with | H a => ?_
-  induction b using QuotientGroup.induction_on with | H b => ?_
-  rw [QuotientGroup.eq, Subgroup.mem_subgroupOf, DGv_HL]
-  exact (a⁻¹ * b).2⟩
+instance subsingleton_DGv_A : Subsingleton (DGv D v).A :=
+  subsingleton_quotient_subgroupOf (DGv_HL D v)
 
 /-- `R → Ω` is injective for `DGv D v` (`R` is a subring of `Ω`). -/
 lemma injective_algebraMap_DGv :
