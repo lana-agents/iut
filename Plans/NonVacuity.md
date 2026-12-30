@@ -39,6 +39,12 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
   verbatim published statement, possibly false as formalised: the paper argument is not checked against tfg's models), from which `PivGalSurj` is proved
   (`pivGalSurj_of_pivModelFibreTrans`). So the non-vacuity of `thm311` now depends on `ModelFibreTransOI` instead of
   `GalFibreSurjOI`; no refutation of either is known.
+* **Update (WP-MFT, PR #142):** `PivModelFibreTrans D v` is **proved** from two named classical statements for
+  schemes, `SteinGaloisFibreTrans` (Stein factorisation + Zariski's connectedness theorem + transitivity on primes over
+  invariants, for proper maps onto normal schemes) and `SemistableNormal` (semistable models are normal), both not
+  verbatim published (`pivModelFibreTrans_of_classical`); they replace it as conjuncts of `Phase1StripHyp`. So the
+  non-vacuity of `thm311` now depends on these two statements (expected true; see `Plans/MR30Phase1.md` §3.2 row WP-MFT)
+  instead of `ModelFibreTransOI`.
 * **Update (WP-GALOI, PR #130): `Phase1Hyp D` is no longer known to be false.** `PivGalSurj` is now
   stated for tfg's open-immersion class `galOI` (`GalFibreSurjOI`, not proved, no refutation known), and
   WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). The refutation below

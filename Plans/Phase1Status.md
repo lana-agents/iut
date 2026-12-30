@@ -226,7 +226,7 @@ in the library. The bundle itself has the line
 | `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivModelFibreTrans` (since WP-GFSOI) | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the rows below | an alias; its status is that of its parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivEtaleCountable D v`, `PivRegularModel D v`, `PivResolveIndet D v`, `PivModelsCountable D v`, `v ∈ V^bad` (WP-PLC, PR #129) | one line each (`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`) | via `Phase1StripHyp` | [SGA1] V, IX Thm 6.1, XIII Cor 2.12, Krasner; Lipman 1978, Liu AGAC Thm 8.3.44, 8.3.16, Cor 4.1.17, Thm 9.2.7, 8.1.19, 9.2.2, 9.3.8 (Liu numbering **(verify)**) | `PivEtaleCountable` and `PivModelsCountable` are **not published in this form** (consequences of the cited theorems; combination not formalised); `PivRegularModel`, `PivResolveIndet` assemble published theorems. All expected true, none shown false. `PivLevelCofinal` (WP-CTBL; no published source in this form) is **proved** from them (`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`), and `PivCountable` from `PivLevelCofinal` (`pivCountable_of_levelCofinal`) **WP-ETC (PR #132): `PivEtaleCountable D v` is proved** from `PivAbsGaloisTFG D v` (Jannsen–Wingberg 1982, Diekert 1984) and `SmoothCurvePi1TFG` ([SGA1] XIII Cor 2.12, not verbatim), `pivEtaleCountable_of_published`; it stays a conjunct of `Phase1StripHyp` (WP-GALOI did not change this). `PivModelsCountable` is not reduced (no blow-ups in the stack). |
-| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurjOI for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André Ch. III, connected coverings; [SemiAnbd] §3) | **Since WP-GALOI (PR #130): `GalFibreSurjOI`, for tfg's open-immersion class `galOI`; not proved, no refutation known, expected true; not a verbatim published statement for tfg's category (not compared with André's).** WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). Exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all objects of `galOI`. *History (before WP-GALOI, now the form `PivGalSurjO`, no consumer):* **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So the former `thm311` was vacuous unless an input fails (`not_phase1StripHyp`, removed with that form). Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal), and for `galOI` `galFibreSurjOI_iff_lift`, `galFibreSurjOI_iff_trans` (`PrimeStrip/GalOI.lean`) |
+| … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurjOI for the presentation of X_v` | derived from `PivModelFibreTrans` in `Phase1StripHyp` | tempered Galois theory (André Ch. III, connected coverings; [SemiAnbd] §3) | **Proved since WP-GFSOI (#139) from `PivModelFibreTrans` (`Phase1StripHyp.pivGalSurj`, `pivGalSurj_of_pivModelFibreTrans`); no longer a conjunct of `Phase1StripHyp`. Statement since WP-GALOI (PR #130): `GalFibreSurjOI`, for tfg's open-immersion class `galOI`; expected true; not a verbatim published statement for tfg's category (not compared with André's).** WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). Exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all objects of `galOI`. *History (before WP-GALOI, now the form `PivGalSurjO`, no consumer):* **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So the former `thm311` was vacuous unless an input fails (`not_phase1StripHyp`, removed with that form). Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal), and for `galOI` `galFibreSurjOI_iff_lift`, `galFibreSurjOI_iff_trans` (`PrimeStrip/GalOI.lean`) |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
 | `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
@@ -294,7 +294,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-29 (`main` at 57c6804) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-30 (`main` at 5481a02) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -304,7 +304,7 @@ Re-confirmed on 2026-12-29 (`main` at 57c6804) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 57c6804 (after WP-DXF, #134). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at 5481a02 (after WP-TVL, #141). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -313,8 +313,10 @@ Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classi
 
 **Hypothesis.** `Phase1Hyp D` is the conjunction of
 (1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; the four WP-PLC statements
-`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` and
-`PivGalSurj D v` at every `v ∈ V^bad`),
+`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` and, as the last
+conjunct, `PivModelFibreTrans D v` (since #139, WP-GFSOI), all at every `v ∈ V^bad`;
+`PivGalSurj D v` is no longer a conjunct but is derived from it via `Phase1StripHyp.pivGalSurj`
+/ `pivGalSurj_of_pivModelFibreTrans`),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
 (4) `AffOrbicurve.CanLift27ArithNonCM.{0}`.
@@ -396,18 +398,18 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 57c6804 (regenerated after #110, #111, #112, #114 and the merges up to WP-DXF, #134). The reached set of `thm311` changed against the previous report only in that the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127), so they are no longer rows of §3.1. `PivLevelCofinal` (which replaced `PivCountable`) is now proved (#129) and is no longer a line of `scripts/debts.txt`; the four statements `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` replace it as rows of §3.1. `DeltaXFinGenV` is proved (#134) and no longer a line of `scripts/debts.txt`; the new lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) are not reached. §6.1's statement (comparator challenge) is unchanged:
+Result on `main` at 5481a02 (regenerated after #110, #111, #112, #114 and the merges up to WP-TVL, #141). **Changes since the report at 57c6804:** `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans` (#139). `PivModelFibreTrans` is the only new conjunct of `Phase1StripHyp`; `ModelFibreTrans` and `ModelFibreTransOI` are new rows of §3.1, reached through it. `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. *History, from the earlier regeneration:* the reached set of `thm311` changed against the report before that only in that the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127), so they are no longer rows of §3.1. `PivLevelCofinal` (which replaced `PivCountable`) is now proved (#129) and is no longer a line of `scripts/debts.txt`; the four statements `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` replace it as rows of §3.1. `DeltaXFinGenV` is proved (#134) and no longer a line of `scripts/debts.txt`; the new lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) are not reached. §6.1's statement (comparator challenge): the hypothesis `Phase1StripHyp` changed in #139 (last conjunct `PivModelFibreTrans` instead of `PivGalSurj`; see the Hypothesis paragraph):
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 10008 declarations in the statement closure, 93444 in the full closure. Of the full
-  closure, 15153 are in `Iut` and 24482 in Mathlib. The rest are in the lana-agents dependencies; the
-  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10922.
+- **Size:** 10020 declarations in the statement closure, 93623 in the full closure. Of the full
+  closure, 15250 are in `Iut` and 24501 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10985.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
   - **assumed, through `Phase1Hyp`:** `Phase1Hyp`, `Phase1StripHyp`, `DeltaCharacteristic`,
     `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (WP-PLC; before
-    PR #129 `PivLevelCofinal`), `PivGalSurj` (an instance of `GalFibreSurj`, hence also that line), `hEl`,
+    PR #129 `PivLevelCofinal`), `PivModelFibreTrans`, `ModelFibreTrans`, `ModelFibreTransOI` (WP-GFSOI, #139; `PivGalSurj` itself is proved), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCM`;
   - **an antecedent inside the statement, not a debt:** `ThetaYddCompatV` in (iii).4 (unfolding to
@@ -430,7 +432,7 @@ Result on `main` at 57c6804 (regenerated after #110, #111, #112, #114 and the me
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 57c6804, the remaining 71 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` 5481a02, the remaining 75 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
@@ -752,6 +754,10 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
 * **Phase1StripHyp.** Its last conjunct is now `PivModelFibreTrans D v` (`PrimeStrip/PivModelFibreTrans.lean`) instead of
   `PivGalSurj D v`; `Phase1StripHyp.pivGalSurj` derives the latter. debts.txt: lines `GalFibreSurjOI`, `PivGalSurj`
   deleted; new lines `ModelFibreTrans`, `ModelFibreTransOI`, `PivModelFibreTrans`.
+* **WP-MFT (PR #142).** `PivModelFibreTrans D v` is **proved** (`pivModelFibreTrans_of_classical`, standard axioms) from
+  the two new named statements `SteinGaloisFibreTrans` and `SemistableNormal` (`PrimeStrip/ModelFibreStein.lean`; not
+  verbatim published); they replace it in `Phase1StripHyp`; debts.txt line `PivModelFibreTrans` deleted
+  (`Plans/MR30Phase1.md` §3.2 row WP-MFT).
 * **Proved.** General topology (`GalFibreTop.lean`: lifting through a closed map with fibre-transitive group, clopen
   argument; noetherian spaces are locally connected), the `TempObj` reduction (`GalFibreOI.lean`), and the induced-level
   algebra/geometry (`GalFibreOIInd.lean`: copy maps, lifting of geometric points, surjectivity of the model map onto a
