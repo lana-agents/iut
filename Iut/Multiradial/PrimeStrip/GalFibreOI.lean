@@ -154,13 +154,13 @@ lemma mem_liftSpGroup (f : G ⟶ H) (t' : H.Lv.L.B →ₐ[R] Ω) {γ : G.Lv.L.B 
 /-- **Lifting pairs of the pre-fibre** (proved): given `ModelFibreTrans f` and the topological
 conditions below, a pair `q' = (t', p')` of the pre-fibre of `H` is the image under `preMap f` of a
 pair of the pre-fibre of `G`. Inputs: `ModelFibreTrans f`; `Z_G` locally connected; a lift `t₀`
-of `t'`; a point `p₀` of `P_G` with `p'` in the connected component of `f.h p₀`;
-the special fibre map hits the image in `Z_H` of the connected component of `p'`. -/
+of `t'`; a preconnected set `E₀` of the covering space of `H` containing `p'` and some `f.h p₀`,
+whose image in `Z_H` lies in the range of the special fibre map of `f`. -/
 theorem exists_preMap_eq_of_trans (f : G ⟶ H) [LocallyConnectedSpace G.Lv.Z]
     (htr : ModelFibreTrans f) (q' : TempObj.PreFibre Ω V hV H)
-    (t₀ : G.Lv.L.B →ₐ[R] Ω) (ht₀ : t₀.comp f.φ.f = q'.1.1) (p₀ : G.P.carrier)
-    (hp' : q'.1.2 ∈ connectedComponent (f.h p₀))
-    (hrange : ∀ e ∈ connectedComponent q'.1.2, e.1.1 ∈ range (psiS f)) :
+    (t₀ : G.Lv.L.B →ₐ[R] Ω) (ht₀ : t₀.comp f.φ.f = q'.1.1) {E₀ : Set H.P.carrier}
+    (hE₀ : _root_.IsPreconnected E₀) (p₀ : G.P.carrier) (hp₀ : f.h p₀ ∈ E₀) (hq' : q'.1.2 ∈ E₀)
+    (hrange : ∀ e ∈ E₀, e.1.1 ∈ range (psiS f)) :
     ∃ q : TempObj.PreFibre Ω V hV G, TempObj.preMap V hV f q = q' := by
   have hqh : ∀ p : G.P.carrier, (f.h p).1.1 = psiS f p.1.1 := fun p =>
     Subtype.ext (f.fst_h p)
@@ -168,8 +168,6 @@ theorem exists_preMap_eq_of_trans (f : G ⟶ H) [LocallyConnectedSpace G.Lv.Z]
     refine Subtype.ext ?_
     change f.ψ (G.Lv.sp V hV t₀ : G.Lv.c.scheme) = _
     rw [TempObj.ψ_sp, ht₀, q'.2]
-  have hcomp : connectedComponent q'.1.2 = connectedComponent (f.h p₀) :=
-    (connectedComponent_eq hp').symm
   obtain ⟨σ, hσ, p, hσp, hp⟩ := GalFibreTop.exists_eq_of_trans
     (continuous_specialFibreMap f.ψ f.ψ_toSpec) (isClosedMap_specialFibreMap' f.ψ f.ψ_toSpec)
     H.P.isCoveringMap G.P.isCoveringMap f.continuous_h hqh (liftSpGroup V hV f q'.1.1)
@@ -177,7 +175,7 @@ theorem exists_preMap_eq_of_trans (f : G ⟶ H) [LocallyConnectedSpace G.Lv.Z]
     (fun x x' hxx' => by
       obtain ⟨γ, e, he, hmem⟩ := htr x x' hxx'
       exact ⟨_, mem_liftSpGroup V hV f q'.1.1 he, hmem⟩)
-    p₀ (by rw [← hcomp]; exact hrange) hp' hx
+    hE₀ p₀ hp₀ hrange hq' hx
   have hmem : p.1.1 ∈ liftSp V hV f q'.1.1 := by
     refine (hσ.2 p.1.1).1 ?_
     rw [hσp]
@@ -186,6 +184,32 @@ theorem exists_preMap_eq_of_trans (f : G ⟶ H) [LocallyConnectedSpace G.Lv.Z]
   refine ⟨⟨(t₁, p), congrArg Subtype.val hpt₁⟩, Subtype.ext ?_⟩
   change (t₁.comp f.φ.f, f.h p) = q'.1
   rw [ht₁, hp]
+
+/-- **The lifting condition** for `f : G ⟶ H` at the base point `V` (a statement): every pair
+`q'` of the pre-fibre of `H` has an `H⁰`-translate `k • q' = (t', p')` such that `t'` lifts to a
+geometric point `t₀` of `B_G` and `p'` lies in a preconnected set `E₀` of the covering space of
+`H` which contains some `f.h p₀` and lies over the range of the special fibre map of `f`.
+These are the inputs of `exists_preMap_eq_of_trans` other than `ModelFibreTrans`. -/
+def FibreLiftCond (f : G ⟶ H) : Prop :=
+  ∀ q' : TempObj.PreFibre Ω V hV H, ∃ (k : H.Lv.L.H0) (t₀ : G.Lv.L.B →ₐ[R] Ω),
+    t₀.comp f.φ.f = (k • q').1.1 ∧ ∃ (E₀ : Set H.P.carrier) (p₀ : G.P.carrier),
+      _root_.IsPreconnected E₀ ∧ f.h p₀ ∈ E₀ ∧ (k • q').1.2 ∈ E₀ ∧ ∀ e ∈ E₀, e.1.1 ∈ range (psiS f)
+
+/-- **Surjectivity on fibres from transitivity on the fibres of the model map** (proved):
+`ModelFibreTrans f`, `FibreLiftCond f` at `V` and `Z_G` locally connected imply that `f` is
+surjective on `tempFibre`-fibres at `V`. -/
+theorem surjective_fibreMap_of_trans (f : G ⟶ H) [LocallyConnectedSpace G.Lv.Z]
+    (htr : ModelFibreTrans f) (hlift : FibreLiftCond V hV f) :
+    Function.Surjective ((tempFibre O R A V hV).map f) := by
+  intro y
+  induction y using Quotient.inductionOn with
+  | h q' =>
+    obtain ⟨k, t₀, ht₀, E₀, p₀, hE₀, hp₀, hq', hrange⟩ := hlift q'
+    obtain ⟨q, hq⟩ := exists_preMap_eq_of_trans V hV f htr (k • q') t₀ ht₀ hE₀ p₀ hp₀ hq' hrange
+    refine ⟨Quotient.mk _ q, ?_⟩
+    change Quotient.mk _ (TempObj.preMap V hV f q) = Quotient.mk _ q'
+    rw [hq]
+    exact Quotient.sound ⟨k, rfl⟩
 
 end ModelAut
 

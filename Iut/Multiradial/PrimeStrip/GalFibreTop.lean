@@ -7,6 +7,7 @@ import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Algebra.Group.Subgroup.Defs
 import Mathlib.Topology.LocalAtTarget
+import Mathlib.Topology.NoetherianSpace
 
 /-!
 # Lifting points through a closed map of bases with transitive fibres (WP-GFSOI, topology)
@@ -40,7 +41,7 @@ Proof. In the fibre product `F = X ×_Y E`:
 Everything here is proved (no hypotheses beyond those stated).
 -/
 
-open Topology Set
+open Topology Set TopologicalSpace
 
 namespace Iut
 
@@ -305,16 +306,16 @@ end Sheets
 /-- **Lifting through a closed map with transitive fibres** (formal topology). Let `g : X → Y` be
 continuous and closed, `q : E → Y` and `π : P → X` covering maps, `h : P → E` continuous with
 `q ∘ h = g ∘ π`, `X` locally connected, and `S` a group of homeomorphisms of `X` over `Y` acting
-transitively on the connected components of every fibre of `g`. If `q` maps the connected
-component of `h p₀` into the range of `g`, then for `e` in that component and `x` with
+transitively on the connected components of every fibre of `g`. Let `E₀ ⊆ E` be preconnected,
+containing some `h p₀`, with `q(E₀)` in the range of `g`. Then for `e ∈ E₀` and `x` with
 `g x = q e` there are `σ ∈ S` and `p` with `σ (π p) = x` and `h p = e`. -/
 theorem exists_eq_of_trans [LocallyConnectedSpace X] {g : X → Y} (hg : Continuous g)
     (hgc : IsClosedMap g) {q : E → Y} (hq : IsCoveringMap q) {π : P → X} (hπ : IsCoveringMap π)
     {h : P → E} (hh : Continuous h) (hqh : ∀ p, q (h p) = g (π p)) (S : Subgroup (X ≃ₜ X))
     (hS : ∀ σ ∈ S, ∀ x, g (σ x) = g x)
     (htrans : ∀ x x', g x = g x' → ∃ σ ∈ S, σ x ∈ connectedComponentIn (g ⁻¹' {g x'}) x')
-    (p₀ : P) (hrange : ∀ e ∈ connectedComponent (h p₀), q e ∈ range g) {e : E}
-    (he : e ∈ connectedComponent (h p₀)) {x : X} (hx : g x = q e) :
+    {E₀ : Set E} (hE₀ : IsPreconnected E₀) (p₀ : P) (hp₀ : h p₀ ∈ E₀)
+    (hrange : ∀ e ∈ E₀, q e ∈ range g) {e : E} (he : e ∈ E₀) {x : X} (hx : g x = q e) :
     ∃ σ ∈ S, ∃ p, σ (π p) = x ∧ h p = e := by
   -- the images of `p ↦ (σ (π p), h p)`
   let A : S → Set (Fib g q) := fun σ =>
@@ -352,13 +353,13 @@ theorem exists_eq_of_trans [LocallyConnectedSpace X] {g : X → Y} (hg : Continu
   set D' := (fun w : Fib g q => w.1.2) '' Cᶜ
   have hD : IsClosed D := hpr _ hC.isClosed
   have hD' : IsClosed D' := hpr _ hC.isOpen.isClosed_compl
-  have hsub : connectedComponent (h p₀) ⊆ D ∪ D' := by
+  have hsub : E₀ ⊆ D ∪ D' := by
     intro e' he'
     obtain ⟨x₁, hx₁⟩ := hrange e' he'
     by_cases hw : (⟨(x₁, e'), hx₁⟩ : Fib g q) ∈ C
     · exact Or.inl ⟨_, hw, rfl⟩
     · exact Or.inr ⟨_, hw, rfl⟩
-  have hdisj : connectedComponent (h p₀) ∩ (D ∩ D') = ∅ := by
+  have hdisj : E₀ ∩ (D ∩ D') = ∅ := by
     refine Set.eq_empty_of_forall_notMem fun e' he' => ?_
     obtain ⟨_, ⟨w, hw, hwe⟩, ⟨w', hw', hwe'⟩⟩ := he'
     simp only at hwe hwe'
@@ -371,13 +372,11 @@ theorem exists_eq_of_trans [LocallyConnectedSpace X] {g : X → Y} (hg : Continu
     exact h1
   have hp₀D : h p₀ ∈ D :=
     ⟨⟨(π p₀, h p₀), (hqh p₀).symm⟩, hmemC 1 S.one_mem p₀ _ rfl, rfl⟩
-  have hED : connectedComponent (h p₀) ⊆ D := by
-    rcases isPreconnected_iff_subset_of_disjoint_closed.1 isPreconnected_connectedComponent
-        D D' hD hD' hsub hdisj with h' | h'
+  have hED : E₀ ⊆ D := by
+    rcases isPreconnected_iff_subset_of_disjoint_closed.1 hE₀ D D' hD hD' hsub hdisj with h' | h'
     · exact h'
     · exfalso
-      have hm : h p₀ ∈ connectedComponent (h p₀) ∩ (D ∩ D') :=
-        ⟨mem_connectedComponent, hp₀D, h' mem_connectedComponent⟩
+      have hm : h p₀ ∈ E₀ ∩ (D ∩ D') := ⟨hp₀, hp₀D, h' hp₀⟩
       rw [hdisj] at hm
       exact hm
   obtain ⟨w, hw, rfl⟩ := hED he
@@ -385,6 +384,30 @@ theorem exists_eq_of_trans [LocallyConnectedSpace X] {g : X → Y} (hg : Continu
   obtain ⟨⟨σ, hσ⟩, p, hp⟩ := mem_iUnion.1 hxC
   have hp' := congrArg Subtype.val hp
   exact ⟨σ, hσ, p, congrArg Prod.fst hp', congrArg Prod.snd hp'⟩
+
+/-- **A noetherian space is locally connected**: the connected components of an open subset
+(a noetherian space, a finite union of irreducible closed subsets) are open in it. -/
+theorem locallyConnectedSpace_of_noetherianSpace (Z : Type*) [TopologicalSpace Z]
+    [NoetherianSpace Z] : LocallyConnectedSpace Z := by
+  refine locallyConnectedSpace_iff_connectedComponentIn_open.2 fun F hF x hx => ?_
+  rw [connectedComponentIn_eq_image hx]
+  refine hF.isOpenMap_subtype_val _ ?_
+  obtain ⟨T, hTf, hTc, hTi, hTU⟩ :=
+    NoetherianSpace.exists_finite_set_isClosed_irreducible (α := F) isClosed_univ
+  set C := connectedComponent (⟨x, hx⟩ : F)
+  have hcompl : Cᶜ = ⋃₀ {t ∈ T | ¬ t ⊆ C} := by
+    ext w
+    constructor
+    · intro hw
+      have hw' : w ∈ ⋃₀ T := by rw [← hTU]; trivial
+      obtain ⟨t, ht, hwt⟩ := hw'
+      refine ⟨t, ⟨ht, fun htC => hw (htC hwt)⟩, hwt⟩
+    · rintro ⟨t, ⟨ht, htC⟩, hwt⟩ hwC
+      exact htC (((hTi t ht).2.isPreconnected.subset_connectedComponent hwt).trans
+        (connectedComponent_eq hwC).symm.subset)
+  rw [← isClosed_compl_iff, hcompl]
+  rw [Set.sUnion_eq_biUnion]
+  exact (hTf.subset fun t ht => ht.1).isClosed_biUnion fun t ht => hTc t ht.1
 
 end GalFibreTop
 
