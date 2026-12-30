@@ -16,7 +16,57 @@ import Iut.Util.SkipPremiseIndex
 /-!
 # `ThetaRootField` for the graph line (WP-TRF)
 
-DOCSTRING_PLACEHOLDER
+WP-ITR's function-field statement `CoordChange.ThetaRootField` (`EtaleTheta/ThetaRootTemp.lean`)
+is **proved** here for the graph line: `CoordChange.thetaRootField_of`. It is a theorem about the
+constructed objects (Genuine's `divSys`, `Hgp`, `galoisData`, MR14's `mulByNEmb`, `levelQN`,
+`omegaEquiv`), not true by definition, and it uses no named hypothesis and no published theorem
+beyond what is in the imported libraries (elliptic-curves' `card_torsion_eq_sq_of_odd` and
+`card_torsion_two_le`, tate-curves-theta's Tate uniformisation, MR14's level coordinates).
+
+**Statement** (`thetaRootField_of`). Let `K` be a complete nonarchimedean field of characteristic
+`0` with `‖2‖ = 1`, `E_q` a Tate curve over `K` with `s² = q`, `E / K` an elliptic curve with
+`C • E = E_q`, `ℓ` odd, and `j = ℓ − 1` (`N_j = 2ℓ`). Assume
+
+* `hcard`: `|E_q(K)[ℓ]| = ℓ²` (all `ℓ`-torsion is rational), and
+* `hM`: `M` contains every point of `E(K)` whose image under `C` is the Tate point `P(ζ)` of an
+  `ℓ`-th root of unity `ζ ∈ K^×` (i.e. `M ⊇ μ_ℓ`, the graph line).
+
+Then every `σ ∈ Aut(Ω(E)/K(x))` fixing the generic point whose transport `φσφ⁻¹` along
+`omegaEquiv` fixes MR14's level `levelQN j = K(E_{q^{2ℓ}})` satisfies `σ(Q_ℓ) − Q_ℓ ∈ M`
+(`σ ∈ Hgp E ℓ M false`), where `Q_ℓ` is Genuine's division point. In fact `σ(Q_ℓ) − Q_ℓ` is the
+point of an `ℓ`-th root of unity. Of `M` only `μ_ℓ ⊆ M` is used. As WP-ITR noted, the statement is
+false for a line `M ≠ μ_ℓ`.
+
+**Proof.**
+
+1. *Rational torsion* (`exists_base_two`, `exists_base_odd`, `exists_base_two_odd`): every
+   `2ℓ`-torsion point of `E_q(Ω')` (`Ω' = K(Ē_q)^alg`) is the image of a Tate point `P(w)`,
+   `w ∈ K^×`. Two facts give this: `E_q(Ω')[2]` has at most `4` points and contains the four
+   distinct points `P(±1), P(±s)`; and `E_q(Ω')[ℓ]` has `ℓ²` points, as many as `E_q(K)[ℓ]`.
+2. *Translation* (`comp_mulByNEmb_eq`): if `φσφ⁻¹` moves MR14's division point `P_{2ℓ} = ptM (2ℓ)`
+   by the rational point `P(w)`, then `φσφ⁻¹ ∘ φ_{2ℓ} = φ_{2ℓ} ∘ t_w` (`φ_{2ℓ} = mulByNEmb (2ℓ)`,
+   `t_w = transT`).
+3. *An element of the level* (`mulByNEmb_mem_levelQuot`): for the level coordinate
+   `g = x_Q ∘ ψ` (values `X_Q(u^{2ℓ})`, `Q = s^{2ℓ} = q^ℓ`), `φ_{2ℓ}(g) = φ_{4ℓ}(ψ^*([2]^* x_Q))`
+   lies in `levelQN j`, since `t_{-1}` fixes `[2]^* x_Q`. This uses `pullbackT_pb_two` (identity
+   principle on Tate values) and `transT_negOne_pb_two`.
+4. *The analytic step* (`pow_mem_of_transT_eq`): `t_w g = g` forces `w^{2ℓ} ∈ Q^ℤ`. Take a Tate
+   point `u ∈ {2, 4, 8}` of norm `1` outside `w^{±1} q^ℤ` (`exists_twoPow_avoid`). Then
+   `X_Q((uw)^{2ℓ}) = X_Q(u^{2ℓ})` gives `(uw)^{2ℓ} ≡ u^{±2ℓ}` modulo `Q^ℤ` (`exists_zpow_of_X_eq`),
+   and norms exclude the sign `−`.
+5. *Core* (`act_ptM_sub_eq_tP`): hence `φσφ⁻¹(P_ℓ) − P_ℓ = 2 P(w) = P(w² q^{−m})`, and
+   `(w² q^{−m})^ℓ = 1`.
+6. *Transport* (`transPt`, `act_Qpt_sub_of`): the change of variables `C` followed by `omegaEquiv`
+   maps `E(Ω(E))` additively and equivariantly to `E_q(Ω')`. It sends the generic point to `P_X`
+   and rational points to rational points. `Q_ℓ` and `ptM ℓ` are both `ℓ`-division points of the
+   generic point, so they differ by a rational `ℓ`-torsion point, which `φσφ⁻¹` fixes. So the
+   choice of division points in `divSys` (the reason WP-ITR marked the statement "possibly false
+   as formalised") does not matter.
+
+The instance at `v ∈ V^bad` (`MonoTheta.thetaRootFieldV`, `MonoTheta/ThetaRootV.lean`) takes
+`hcard` and `hM` from the record-model condition `isThetaRootModel_Xv` (`E_v[ℓ]` rational,
+`M = μ_ℓ`). With WP-ITR's reduction and WP-CEV, this makes `ThetaRootTempV` a theorem
+(`MonoTheta.thetaRootTempV`).
 -/
 
 open CategoryTheory AlgebraicGeometry Polynomial Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold
@@ -34,6 +84,7 @@ section Analytic
 
 variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [CharZero K]
 
+omit [CharZero K] in
 /-- Two Tate points with the same `X`-coordinate: `U ≡ W^{±1}` modulo `q^ℤ`. -/
 theorem exists_zpow_of_X_eq (h12 : (12 : K) ≠ 0) (h2 : ‖(2 : K)‖ = 1) (T : TateParameter K)
     [T.tateCurve.IsElliptic] {u w : Kˣ} (hu : OffOrbit T u) (hw : OffOrbit T w)
@@ -78,13 +129,14 @@ omit [CompleteSpace K] [IsUltrametricDist K] [CharZero K] in
 theorem norm_twoPow (h2 : ‖(2 : K)‖ = 1) (a : ℕ) : ‖((twoPow h2 a : Kˣ) : K)‖ = 1 := by
   simp [twoPow, norm_pow, h2]
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 /-- **A unit of norm one avoiding the two classes `w^{±1} q^ℤ`**: one of `2, 4, 8`. -/
 theorem exists_twoPow_avoid (h2 : ‖(2 : K)‖ = 1) (T : TateParameter K) (w : Kˣ) :
     ∃ a ∈ ({1, 2, 3} : Finset ℕ), ∀ m : ℤ,
       ((twoPow h2 a : Kˣ) : K) ≠ (T.q : K) ^ m * (w : K) ∧
       ((twoPow h2 a : Kˣ) : K) ≠ (T.q : K) ^ m * ((w⁻¹ : Kˣ) : K) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   -- each of `2, 4, 8` is congruent to `w` or `w⁻¹`
   have key : ∀ a ∈ ({1, 2, 3} : Finset ℕ), ∃ m : ℤ, ∃ e : Bool,
       ((twoPow h2 a : Kˣ) : K) = (T.q : K) ^ m * (((if e then w else w⁻¹) : Kˣ) : K) := by
@@ -110,11 +162,13 @@ theorem exists_twoPow_avoid (h2 : ‖(2 : K)‖ = 1) (T : TateParameter K) (w : 
     rcases hab' with h | h
     · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt h
       rw [pow_add, pow_add, eq_comm, mul_assoc] at e1
-      have := mul_left_cancel₀ (pow_ne_zero a (two_ne_zero : (2 : K) ≠ 0)) (e1.trans (mul_one _).symm)
+      have := mul_left_cancel₀ (pow_ne_zero a (two_ne_zero : (2 : K) ≠ 0))
+        (e1.trans (mul_one _).symm)
       exact two_pow_ne_one (b := c + 1) c.succ_pos (by simpa [pow_succ] using this)
     · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_lt h
       rw [pow_add, pow_add, mul_assoc] at e1
-      have := mul_left_cancel₀ (pow_ne_zero b (two_ne_zero : (2 : K) ≠ 0)) (e1.trans (mul_one _).symm)
+      have := mul_left_cancel₀ (pow_ne_zero b (two_ne_zero : (2 : K) ≠ 0))
+        (e1.trans (mul_one _).symm)
       exact two_pow_ne_one (b := c + 1) c.succ_pos (by simpa [pow_succ] using this)
   obtain ⟨m₁, e₁, h₁⟩ := key 1 (by simp)
   obtain ⟨m₂, e₂, h₂⟩ := key 2 (by simp)
@@ -317,17 +371,20 @@ abbrev tP (u : Kˣ) : t.tateCurve.toAffine.Point :=
 abbrev baseK : t.tateCurve.toAffine.Point →+ Pt :=
   Iut.Anabelian.pointMap t.tateCurve (algebraMap K Ω)
 
+omit [CompleteSpace K] [IsUltrametricDist K] in
 theorem baseK_injective : Function.Injective (baseK t) :=
   Iut.Anabelian.pointMap_injective _ _
 
+omit [CharZero K] in
 theorem tP_mul (u v : Kˣ) : tP t h2 h12 (u * v) = tP t h2 h12 u + tP t h2 h12 v :=
   t.tatePoint_mul _ _ u v
 
+omit [CharZero K] in
 theorem tP_one : tP t h2 h12 (1 : Kˣ) = 0 := t.tatePoint_one _ _
 
 theorem tP_pow (u : Kˣ) (n : ℕ) : tP t h2 h12 (u ^ n) = n • tP t h2 h12 u := by
   induction n with
-  | zero => simp [tP_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, tP_mul, ih, succ_nsmul]
 
 theorem tP_inv (u : Kˣ) : tP t h2 h12 u⁻¹ = -tP t h2 h12 u := by
@@ -337,6 +394,7 @@ omit [CharZero K] in
 theorem tP_eq_zero_iff (u : Kˣ) : tP t h2 h12 u = 0 ↔ ∃ n : ℤ, (u : K) = (t.q : K) ^ n := by
   rw [tP, t.tatePoint_eq_zero_iff, t.mem_qpowers_iff_val_eq]
 
+omit [CharZero K] in
 theorem tP_surjective : Function.Surjective (tP t h2 h12) :=
   t.tatePoint_surjective _ _
 
@@ -464,6 +522,7 @@ theorem card_torsion_two_ge {s : Kˣ} (hs : s ^ 2 = t.q) :
     _ = Nat.card (t.tateCurve.toAffine.torsion 2) := Nat.card_coe_set_eq _ |>.symm
 
 
+omit [CharZero K] in
 /-- **A point of `E_q(K)` with the coordinates of `P(ζ)` is `P(ζ)`** (and `0` if `ζ ∈ q^ℤ`). -/
 theorem eq_tP_of {P : t.tateCurve.toAffine.Point} {ζ : Kˣ}
     (h0 : (∃ n : ℤ, (ζ : K) = (t.q : K) ^ n) → P = 0)
@@ -644,8 +703,9 @@ theorem act_ptM_sub_eq_tP {j : ℕ} (hℓ : Odd (j + 1))
     have hq : ((t.q : K)) = (s : K) ^ 2 := by rw [← Units.val_pow_eq_pow_val, hs]
     refine ⟨t.q ^ (-m) * w ^ 2, ?_, ?_⟩
     · apply Units.ext
-      rw [Units.val_pow_eq_pow_val, Units.val_mul, Units.val_one, mul_pow, Units.val_zpow_eq_zpow_val,
-        Units.val_pow_eq_pow_val, ← pow_mul, mul_comm 2 (j + 1), pow_mul, ← pow_mul, mul_comm (j + 1) 2, hm,
+      rw [Units.val_pow_eq_pow_val, Units.val_mul, Units.val_one, mul_pow,
+        Units.val_zpow_eq_zpow_val, Units.val_pow_eq_pow_val, ← pow_mul, mul_comm 2 (j + 1),
+        pow_mul, ← pow_mul, mul_comm (j + 1) 2, hm,
         hq, ← zpow_natCast, ← zpow_mul, ← zpow_natCast, ← zpow_mul, ← zpow_natCast, ← zpow_mul,
         ← zpow_add₀ s.ne_zero]
       convert zpow_zero (s : K) using 2
@@ -781,7 +841,8 @@ lemma transPt_base (P : E.toAffine.Point) :
   rcases P with _ | ⟨x, y, h⟩
   · change transPt hC (Genuine.base E 0) =
       Iut.Anabelian.pointMap E' (algebraMap K Ω') (pointCongr hC (vcEquiv C E 0))
-    simp only [map_zero] <;> rfl
+    simp only [map_zero]
+    rfl
   · obtain ⟨h₅, e₅⟩ : ∃ h', Genuine.base E (Affine.Point.some x y h) =
         Affine.Point.some (algebraMap K (Ω E) x) (algebraMap K (Ω E) y) h' := ⟨_, rfl⟩
     obtain ⟨h₁, e₁⟩ := transPt_some hC h₅
@@ -863,6 +924,7 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
   {ℓ : ℕ} {M : AddSubgroup E.toAffine.Point}
   {C : VariableChange K} (hC : C • E = t.tateCurve)
 
+include hC in
 omit [CompleteSpace K] [IsUltrametricDist K] [CharZero K] [t.tateCurve.IsElliptic]
   [E.IsElliptic] in
 /-- The change of variables `C` identifies the `n`-torsion of `E(K)` with that of `E_q(K)`. -/
@@ -904,6 +966,7 @@ theorem thetaRootField_of (hℓ : Odd ℓ) {j : ℕ} (hj : j + 1 = ℓ)
   have hcore' : CurvesJacobian.Cusp.act t.tateCurve σ' (ptM t.tateCurve (j + 1)) -
       ptM t.tateCurve (j + 1) = transPt hC (Genuine.base E P₀) := by
     rw [transPt_base, hP₀, hcore]
+    rfl
   have hrat : ∀ T : WeierstrassCurve.Affine.Point
       (t.tateCurve.toAffine.baseChange (FFClosure (curveE t.tateCurve))), (j + 1) • T = 0 →
       ∃ P : t.tateCurve.toAffine.Point, T = Iut.Anabelian.pointMap t.tateCurve

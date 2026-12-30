@@ -9,7 +9,7 @@ import Iut.Cor312.ThetaData.TateStructureOfIso
 import Iut.Multiradial.MonoTheta.ThetaClassV
 
 /-!
-# [EtTh] Def. 2.5(i) for the genuine `Π_v`, `v ∈ V^bad` (WP-ITR)
+# [EtTh] Def. 2.5(i) for the genuine `Π_v`, `v ∈ V^bad` (WP-ITR, WP-TRF)
 
 The Θ-data require at `v ∈ V^bad` that `X̲_v` be a theta-root model (the field
 `bad_theta_model` of `LocalThetaData`, `isThetaRootModel_Xv`): `X̲_v` is of type
@@ -22,22 +22,25 @@ This file states the first clause of [EtTh] Def. 2.5(i) on the genuine tempered 
 
 * **`ThetaRootTempV hv`**: `Π^tp_Y ≤ ι(Π^tp_X̲_v)`, i.e. the quotient of `Π^tp_{X_v}` defining
   `X̲_v → X_v` factors through the graph character `Π^tp_{X_v} ↠ ℤ` of the Tate model. A
-  statement about the constructed groups; **not proved**.
+  statement about the constructed groups. **Proved** (`thetaRootTempV`, WP-TRF).
 * `CoverEtaleV D v`: `R_{X_v} → R_{X̲_v}` is finite étale. **Proved** (`coverEtaleV`, WP-CEV:
   the generic `CoordChange.coverEtale` of `EtaleTheta/CoverEtaleProof.lean`).
 * `ThetaRootFieldV hv`: the field-theoretic input at level `j = ℓ − 1` (`N_j = 2ℓ`, so `ℓ ∣ N_j`).
-  **No published source in this form, not proved.** Expected true because `bad_theta_model` holds:
-  it gives `E_v[ℓ] ⊆ E_v(K_v)` and `M = μ_ℓ`, the two conditions the expected proof uses
-  (`ThetaRootTemp.lean`); that argument is on paper only, so it is possibly false as formalised.
+  No published source in this form. **Proved** (`thetaRootFieldV`, WP-TRF): an instance of
+  `CoordChange.thetaRootField_of` (`EtaleTheta/ThetaRootFieldProof.lean`). Its two hypotheses,
+  `E_v[ℓ] ⊆ E_v(K_v)` and `M ⊇ μ_ℓ`, come from the record-model condition `bad_theta_model`.
 
 **Proved**: `thetaRootTempV_of` (`CoverEtaleV ∧ ThetaRootFieldV ⇒ ThetaRootTempV`, an instance of
-`CoordChange.thetaRootTemp_of`, which uses MR14's proved `zM`), `coverEtaleV`, and hence
-`thetaRootTempV_of_field` (`ThetaRootFieldV ⇒ ThetaRootTempV`). `ThetaRootTempV` itself is **not**
-proved: its remaining input `ThetaRootFieldV` is open. `isThetaRootModel_Xv` is the
-record-model condition at `v`, by definition (a projection of the field `bad_theta_model` of `D`).
+`CoordChange.thetaRootTemp_of`, which uses MR14's proved `zM`), `coverEtaleV`,
+`thetaRootTempV_of_field` (`ThetaRootFieldV ⇒ ThetaRootTempV`), `thetaRootFieldV` and hence
+**`thetaRootTempV`**. That is, the record-model condition `bad_theta_model` implies the genuine
+first clause of [EtTh] Def. 2.5(i) at `v`. The converse (genuine clause ⇒ `M = μ_ℓ`) is not
+proved. `isThetaRootModel_Xv` is the record-model condition at `v`, by definition (a projection of
+the field `bad_theta_model` of `D`).
 
-None of these statements is used by `Iut.Multiradial.thm311`. The second clause of [EtTh]
-Def. 2.5(i) (the `{±1}`-structure of [EtTh] Thm. 1.10(iii)) is not formalised.
+None of these statements is used by `Iut.Multiradial.thm311`. The record-model condition stays
+a defining condition of `D`: it is part of the data and cannot be derived. The second clause of
+[EtTh] Def. 2.5(i) (the `{±1}`-structure of [EtTh] Thm. 1.10(iii)) is not formalised.
 -/
 
 open TemperedFundamentalGroups
