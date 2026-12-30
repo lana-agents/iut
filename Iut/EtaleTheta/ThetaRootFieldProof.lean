@@ -382,11 +382,13 @@ theorem tP_mul (u v : Kˣ) : tP t h2 h12 (u * v) = tP t h2 h12 u + tP t h2 h12 v
 omit [CharZero K] in
 theorem tP_one : tP t h2 h12 (1 : Kˣ) = 0 := t.tatePoint_one _ _
 
+omit [CharZero K] in
 theorem tP_pow (u : Kˣ) (n : ℕ) : tP t h2 h12 (u ^ n) = n • tP t h2 h12 u := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, tP_mul, ih, succ_nsmul]
 
+omit [CharZero K] in
 theorem tP_inv (u : Kˣ) : tP t h2 h12 u⁻¹ = -tP t h2 h12 u := by
   rw [eq_neg_iff_add_eq_zero, ← tP_mul, inv_mul_cancel, tP_one]
 
@@ -784,7 +786,7 @@ lemma transPt_act (σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E) (P : (E⁄(Ω E)).toAff
         (transPt hC P) := by
   rcases P with _ | ⟨x, y, h⟩
   · change transPt hC (Genuine.act E _ 0) = CurvesJacobian.Cusp.act E' _ (transPt hC 0)
-    simp only [map_zero] <;> rfl
+    simp only [map_zero]
   · have hg : ∀ z : Ω E, galHom E σ z = σ z := fun z => galEquiv_symm_apply E σ z
     obtain ⟨h₃, e₃⟩ : ∃ h', Genuine.act E (galHom E σ) (Affine.Point.some x y h) =
         Affine.Point.some (galHom E σ x) (galHom E σ y) h' := ⟨_, rfl⟩
