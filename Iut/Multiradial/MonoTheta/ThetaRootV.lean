@@ -75,8 +75,8 @@ theorem coverEtaleV : CoverEtaleV D v :=
 variable (hv : v ∈ D.VBad)
 
 /-- **The field-theoretic input at `v`** (`CoordChange.ThetaRootField` at the data of `X̲_v`, level
-`j = ℓ − 1`, `N_j = 2ℓ`). No published source in this form; **not proved**; expected true by
-`isThetaRootModel_Xv` (see the module docstring), possibly false as formalised. -/
+`j = ℓ − 1`, `N_j = 2ℓ`). No published source in this form; **proved** (`thetaRootFieldV`, from
+`isThetaRootModel_Xv`; see the module docstring). -/
 def ThetaRootFieldV : Prop :=
   CoordChange.ThetaRootField (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) (Xv D v).level
     (Xv D v).M (tateS hv).hC ((Xv D v).level - 1)
@@ -84,7 +84,8 @@ def ThetaRootFieldV : Prop :=
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **[EtTh] Def. 2.5(i), first clause, for the genuine `Π_v`**: `Π^tp_Y ≤ ι(Π^tp_X̲_v)`
-(`CoordChange.ThetaRootTemp` at the data of `X̲_v`). **Not proved**; see `thetaRootTempV_of`. -/
+(`CoordChange.ThetaRootTemp` at the data of `X̲_v`). **Proved** (`thetaRootTempV`;
+see `thetaRootTempV_of`). -/
 def ThetaRootTempV : Prop :=
   CoordChange.ThetaRootTemp twelve_ne_zero_Kv (sv_sq hv) mem_canonical_iff hgp_Xv_le
     (tateS hv).hC (Vv_comap D v)
