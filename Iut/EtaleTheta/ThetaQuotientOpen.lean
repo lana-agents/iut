@@ -94,7 +94,8 @@ theorem commutatorElement_mem_zpowers_of_mem_sup (hQ : IsClassTwo Q) {p d x y : 
   · rcases hg with rfl | rfl <;> rcases hh with rfl | rfl
     · rw [commutatorElement_self]; exact Subgroup.one_mem _
     · exact Subgroup.mem_zpowers _
-    · rw [← commutatorElement_inv h g]; exact (Subgroup.zpowers ⁅h, g⁆).inv_mem (Subgroup.mem_zpowers _)
+    · rw [← commutatorElement_inv h g]
+      exact (Subgroup.zpowers ⁅h, g⁆).inv_mem (Subgroup.mem_zpowers _)
     · rw [commutatorElement_self]; exact Subgroup.one_mem _
   · rw [hc' g h hh]; exact Subgroup.one_mem _
   · rw [hc g h hg]; exact Subgroup.one_mem _
@@ -235,7 +236,8 @@ theorem exists_nhds_commutator_eq_of_isOpen [CompactSpace Q] [T2Space Q] (hQ : I
       rcases hg with rfl | rfl <;> rcases hh with rfl | rfl
       · rw [commutatorElement_self]; exact Subgroup.one_mem _
       · exact Subgroup.mem_zpowers _
-      · rw [← commutatorElement_inv h g]; exact (Subgroup.zpowers ⁅h, g⁆).inv_mem (Subgroup.mem_zpowers _)
+      · rw [← commutatorElement_inv h g]
+      exact (Subgroup.zpowers ⁅h, g⁆).inv_mem (Subgroup.mem_zpowers _)
       · rw [commutatorElement_self]; exact Subgroup.one_mem _
     exact hle hz
   obtain ⟨U, hU, hUc⟩ := exists_nhds_mem_closure_zpowers_pow ⁅a, b⁆ (Nat.mul_pos he he)

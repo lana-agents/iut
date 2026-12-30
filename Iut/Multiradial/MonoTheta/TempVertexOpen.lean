@@ -118,6 +118,17 @@ theorem twoGen_deltaPi_of_etale (D : GaloisData k t) (hH : D.H ≤ D.HL)
   exact twoGen_of_surjective (piBcToDelta D) (continuous_piBcToDelta D) (piBcToDelta_surjective D)
     (twoGen_of_surjective f e.continuous e.surjective h)
 
+/-- **`[[Δ_U, Δ_U], Δ_U]` is closed if `Δ_U` has two topological generators** (proved from
+`NikolovSegalLCSClosed`; `isClosed_thetaKernel_deltaPi` with the finite set `{a, b}`). -/
+theorem isClosed_thetaKernel_deltaPi_of_twoGen (D : GaloisData k t)
+    (hNS : NikolovSegalLCSClosed.{u})
+    (h : ∃ a b : deltaPi D, Dense (Subgroup.closure {a, b} : Set (deltaPi D))) :
+    IsClosed (thetaKernel (deltaPi D) : Set (deltaPi D)) := by
+  classical
+  obtain ⟨a, b, hab⟩ := h
+  have hs : (({a, b} : Finset (deltaPi D)) : Set (deltaPi D)) = {a, b} := by simp
+  exact isClosed_thetaKernel_deltaPi D hNS ⟨{a, b}, hs ▸ hab⟩
+
 variable {D₁ D₂ : GaloisData k t} (hH : D₁.H ≤ D₂.H) (hHL : D₁.HL ≤ D₂.HL)
   (O : ValuationSubring k) {V : ValuationSubring Ω} (hV : V.comap (algebraMap k Ω) = O)
   {V' : ValuationSubring Ω} (hV' : V'.comap (algebraMap k Ω) = O)
@@ -195,11 +206,8 @@ theorem twoGen_deltaX_of_etale (h : DeltaXTwoGenEtV D v) :
 needed here (two generators are a finite generating set). -/
 theorem isClosed_thetaKernel_Xv_of_twoGen (hNS : NikolovSegalLCSClosed.{0})
     (h2 : DeltaXTwoGenEtV D v) :
-    IsClosed (thetaKernel (deltaPi (DGXv D v)) : Set (deltaPi (DGXv D v))) := by
-  classical
-  obtain ⟨a, b, hab⟩ := twoGen_deltaX_of_etale D v h2
-  refine isClosed_thetaKernel_deltaPi _ hNS ⟨{a, b}, ?_⟩
-  simpa using hab
+    IsClosed (thetaKernel (deltaPi (DGXv D v)) : Set (deltaPi (DGXv D v))) :=
+  isClosed_thetaKernel_deltaPi_of_twoGen (DGXv D v) hNS (twoGen_deltaX_of_etale D v h2)
 
 variable {D v}
 
