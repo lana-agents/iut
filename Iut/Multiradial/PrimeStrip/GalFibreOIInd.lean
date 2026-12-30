@@ -11,7 +11,29 @@ import TemperedFundamentalGroups.Setup.SmoothNormal
 /-!
 # Copies of induced levels and the lifting condition for `galOI` (WP-GFSOI)
 
-WIP.
+Objects of tfg's class `galOI` are isomorphic to `OrbGal.obj D hX …`: the Galois object over the
+induced level `(Π_{x : S} B'^{(α x)}, S)` with model `∐_{x : S} 𝒯'` of a scheme level `B'`. This
+file proves the inputs of `surjective_fibreMap_of_trans` (`PrimeStrip/GalFibreOI.lean`) other than
+`ModelFibreTrans` for morphisms between such objects; everything here is **proved**.
+
+* `cmap`, `φcopy` (generic `IndData`): a morphism `φ` of induced levels with `B'_G` connected sends
+  the copy `s` of `G` to a unique copy `cmap s` of `H`, and `ev_s ∘ φ` factors through the copy
+  `cmap s` (`φcopy_ev`); `exists_lift_of_copy`: geometric points of `B_H` lying on `cmap s` lift
+  along `φ` (tfg's `exists_comp_eq_of_etale`; `B'_H` a domain).
+* `copy_ψ_inc`: a model map over `φ` sends the copy `s` into the copy `cmap s` (`j_G` dominant);
+  `inc_mem_range_ψ`: it hits the whole copy `cmap s` (`ψ` closed, `j_H` dominant, `φcopy`
+  injective since `B'_G` is flat over the domain `B'_H`).
+* `copy_sp`, `copy_ρ_inc`, `copy_Θ`: copies of specializations and of points of the covering space.
+* **`fibreLiftCond_orbGal`**: every morphism of `OrbGal` objects satisfies `FibreLiftCond`.
+* **`surjective_fibreMap_galOI`**, **`galFibreSurjOI_of_modelFibreTransOI`**: `GalFibreSurjOI` from
+  `ModelFibreTransOI` (transport along the isomorphisms to the `OrbGal` normal forms; `B'_H` is a
+  domain by tfg's `isDomain_of_connected`, `R` being integrally closed, tfg's
+  `isIntegrallyClosed_of_smooth`).
+
+**Uses** (for `galFibreSurjOI_of_modelFibreTransOI`): of the `galOI` conditions only dominance
+of `j`, connectedness and nontriviality of `B'`, the universal coverings of the special fibres and
+the isomorphism to the normal form; `O` a discrete valuation ring, `R` smooth over `K` and a domain,
+`Ω` algebraically closed; and the hypothesis `ModelFibreTransOI`.
 -/
 
 universe u
