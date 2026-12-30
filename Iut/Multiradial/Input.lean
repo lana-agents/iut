@@ -9,6 +9,7 @@ import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels
+import Iut.Multiradial.PrimeStrip.PivModelFibreTrans
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.Spec
@@ -102,16 +103,20 @@ the four statements on finite étale covers and regular models of `X̲_v` of WP-
 (`PrimeStrip/PivLevelCofinalModels.lean`): `PivEtaleCountable` and `PivModelsCountable` (**not
 published in this form**; consequences of [SGA1] and Krasner's lemma, resp. of [Liu] §9.2–9.3),
 `PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7), and
-`PivGalSurj` (tempered Galois theory; since WP-GALOI for tfg's open-immersion class `galOI`,
-`PrimeStrip/GalOI.lean`: not proved, no refutation known; its former `galO` form `PivGalSurjO` is
-refuted modulo `TateLevelGalV`, `FourGonCoverV`, `PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL
+`PivModelFibreTrans` (since WP-GFSOI; transitivity of the model automorphisms on the connected
+components of the fibres of the special fibre maps of morphisms in tfg's class `galOI`,
+`PrimeStrip/PivModelFibreTrans.lean`; expected true, not a verbatim published statement). It
+replaces the former conjunct `PivGalSurj` (tempered Galois theory for `galOI`, WP-GALOI), which is
+now **proved** from it (`pivGalSurj_of_pivModelFibreTrans`, `Phase1StripHyp.pivGalSurj`); the
+`galO` form `PivGalSurjO` is refuted modulo `TateLevelGalV`, `FourGonCoverV`
+(`PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL
 the countability input `PivCountable` is proved from `PivLevelCofinal`; since WP-PLC
 `PivLevelCofinal` is proved from the four statements (`pivLevelCofinal_of_classical`,
 `Phase1StripHyp.pivLevelCofinal`) and is no longer a conjunct. -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
     ∀ v : Vnon D, v ∈ D.VBad → (PivEtaleCountable D v ∧ PivRegularModel D v ∧
-      PivResolveIndet D v ∧ PivModelsCountable D v) ∧ PivGalSurj D v
+      PivResolveIndet D v ∧ PivModelsCountable D v) ∧ PivModelFibreTrans D v
 
 variable {D} in
 /-- `PivLevelCofinal D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved,
@@ -120,6 +125,13 @@ theorem Phase1StripHyp.pivLevelCofinal (h : Phase1StripHyp D) (v : Vnon D) (hv :
     PivLevelCofinal D v :=
   pivLevelCofinal_of_classical D v (h.2 v hv).1.1 (h.2 v hv).1.2.1 (h.2 v hv).1.2.2.1
     (h.2 v hv).1.2.2.2
+
+variable {D} in
+/-- `PivGalSurj D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from `PivModelFibreTrans`,
+`pivGalSurj_of_pivModelFibreTrans`; WP-GFSOI). -/
+theorem Phase1StripHyp.pivGalSurj (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
+    PivGalSurj D v :=
+  pivGalSurj_of_pivModelFibreTrans D v (h.2 v hv).2
 
 variable {D} in
 /-- `PivCountable D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from `PivLevelCofinal`,
@@ -133,7 +145,7 @@ variable {D} in
 theorem Phase1StripHyp.piToGQuotient (h : Phase1StripHyp D) (v : Vnon D) :
     PiToGQuotient D v := by
   by_cases hv : v ∈ D.VBad
-  · exact piToGQuotient_of_pivCountable D v hv (h.pivCountable v hv) (h.2 v hv).2
+  · exact piToGQuotient_of_pivCountable D v hv (h.pivCountable v hv) (h.pivGalSurj v hv)
   · exact piToGQuotient_of_not_mem_VBad D v hv
 
 end Iut.Multiradial
