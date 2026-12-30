@@ -173,6 +173,158 @@ theorem exists_lift_of_copy [IsDomain X₂.Lv.L.B] (s : D₁.S) (t : D₂.level.
 
 end CopyMap
 
+section Geom
+
+variable {X₁ X₂ : TempObj O R A'} {D₁ : IndData μ X₁} {D₂ : IndData μ X₂}
+  (hconn : ∀ e : X₁.Lv.L.B, IsIdempotentElem e → e = 0 ∨ e = 1) [Nontrivial X₁.Lv.L.B]
+  (φ : D₁.level ⟶ D₂.level)
+
+/-- The map of copies as a ring map `B'_H → B'_G`. -/
+def φring (s : D₁.S) : X₂.Lv.L.B →+* X₁.Lv.L.B :=
+  ((φcopy hconn φ s : TwAlg X₂.Lv.L.B (D₂.α (cmap hconn φ s)) →ₐ[R] TwAlg X₁.Lv.L.B (D₁.α s)) :
+    TwAlg X₂.Lv.L.B (D₂.α (cmap hconn φ s)) →+* TwAlg X₁.Lv.L.B (D₁.α s))
+
+lemma φring_comp (s : D₁.S) :
+    (φring hconn φ s).comp (D₂.ev (cmap hconn φ s)) =
+      (D₁.ev s).comp (φ.f : D₂.level.B →+* D₁.level.B) :=
+  RingHom.ext fun y => φcopy_ev hconn φ s y
+
+lemma φring_injective [IsDomain X₂.Lv.L.B] (s : D₁.S) : Function.Injective (φring hconn φ s) := by
+  haveI := X₁.Lv.L.etale
+  haveI := X₂.Lv.L.etale
+  set a := D₂.α (cmap hconn φ s)
+  set b := D₁.α s
+  haveI : IsDomain (TwAlg X₂.Lv.L.B a) := inferInstanceAs (IsDomain X₂.Lv.L.B)
+  haveI : Nontrivial (TwAlg X₁.Lv.L.B b) := inferInstanceAs (Nontrivial X₁.Lv.L.B)
+  letI : Algebra (TwAlg X₂.Lv.L.B a) (TwAlg X₁.Lv.L.B b) := (φcopy hconn φ s).toRingHom.toAlgebra
+  haveI : IsScalarTower R (TwAlg X₂.Lv.L.B a) (TwAlg X₁.Lv.L.B b) :=
+    IsScalarTower.of_algebraMap_eq fun r => ((φcopy hconn φ s).commutes r).symm
+  haveI : Algebra.Etale (TwAlg X₂.Lv.L.B a) (TwAlg X₁.Lv.L.B b) :=
+    Algebra.Etale.of_restrictScalars R _ _
+  have hinj : Function.Injective (φcopy hconn φ s) := by
+    rw [injective_iff_map_eq_zero]
+    intro r hr
+    by_contra h0
+    have hreg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := TwAlg X₁.Lv.L.B b)
+      (mem_nonZeroDivisors_of_ne_zero (M₀ := TwAlg X₂.Lv.L.B a) h0)
+    have h1 : (1 : TwAlg X₁.Lv.L.B b) = 0 := hreg (show r • (1 : TwAlg X₁.Lv.L.B b) =
+        r • (0 : TwAlg X₁.Lv.L.B b) by
+      rw [smul_zero, Algebra.smul_def, mul_one]
+      exact hr)
+    exact one_ne_zero h1
+  exact hinj
+
+variable (ψ : D₁.c.scheme ⟶ D₂.c.scheme)
+  (hjψ : D₁.j ≫ ψ = Spec.map (CommRingCat.ofHom (φ.f : D₂.level.B →+* D₁.level.B)) ≫ D₂.j)
+
+include hjψ in
+lemma inc_j_ψ (s : D₁.S) :
+    X₁.Lv.j ≫ D₁.inc s ≫ ψ =
+      Spec.map (CommRingCat.ofHom (φring hconn φ s)) ≫ X₂.Lv.j ≫ D₂.inc (cmap hconn φ s) := by
+  rw [← Category.assoc, ← D₁.specMap_ev_j s, Category.assoc, hjψ, ← Category.assoc,
+    ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← φring_comp hconn φ s, CommRingCat.ofHom_comp,
+    Spec.map_comp, Category.assoc, D₂.specMap_ev_j]
+
+include hjψ in
+/-- **The model map sends the copy `s` into the copy `cmap s`** (`j_G` dominant on the copies). -/
+lemma copy_ψ_inc [IsDominant X₁.Lv.j] (s : D₁.S) (w : X₁.Lv.c.scheme) :
+    D₂.copy (ψ (D₁.inc s w)) = cmap hconn φ s := by
+  set c := cmap hconn φ s
+  have hC : IsClosed (range (D₂.inc c)) := by
+    have : (range (D₂.inc c))ᶜ = ⋃ x ∈ ({c}ᶜ : Set D₂.S), {z | D₂.copy z = x} := by
+      ext z
+      simp only [mem_compl_iff, mem_iUnion, mem_setOf_eq, mem_singleton_iff, exists_prop,
+        ← D₂.copy_eq_iff]
+      exact ⟨fun h => ⟨_, h, rfl⟩, fun ⟨x, hx, hz⟩ => hz ▸ hx⟩
+    rw [← isOpen_compl_iff, this]
+    exact isOpen_biUnion fun x _ => D₂.isOpen_copy x
+  have hF : IsClosed ((fun w => ψ (D₁.inc s w)) ⁻¹' range (D₂.inc c)) :=
+    hC.preimage (ψ.continuous.comp (D₁.inc s).continuous)
+  have hsub : range X₁.Lv.j ⊆ (fun w => ψ (D₁.inc s w)) ⁻¹' range (D₂.inc c) := by
+    rintro _ ⟨u, rfl⟩
+    have h2 := congrArg (fun m : Spec (CommRingCat.of X₁.Lv.L.B) ⟶ D₂.c.scheme => m u)
+      (inc_j_ψ hconn φ ψ hjψ s)
+    simp only [Scheme.Hom.comp_apply] at h2
+    change ψ (D₁.inc s (X₁.Lv.j u)) ∈ range (D₂.inc c)
+    rw [h2]
+    exact ⟨_, rfl⟩
+  have hw : w ∈ (fun w => ψ (D₁.inc s w)) ⁻¹' range (D₂.inc c) :=
+    hF.closure_subset_iff.2 hsub (X₁.Lv.j.denseRange.closure_eq ▸ mem_univ w)
+  exact (D₂.copy_eq_iff _ c).2 hw
+
+include hjψ in
+/-- **The model map hits the whole copy `cmap s`** (`ψ` closed, `j_H` dominant, `φ` injective on
+the copies, so the image of `j_H ∘ Spec φ_s` is dense in the copy). -/
+lemma inc_mem_range_ψ [IsDominant X₂.Lv.j] [IsDomain X₂.Lv.L.B] (hψc : IsClosedMap ψ)
+    (s : D₁.S) (w : X₂.Lv.c.scheme) : D₂.inc (cmap hconn φ s) w ∈ range ψ := by
+  set c := cmap hconn φ s
+  have hd : DenseRange (Spec.map (CommRingCat.ofHom (φring hconn φ s))) := by
+    have h := (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical (f := φring hconn φ s)).2
+      (by
+        rw [(RingHom.injective_iff_ker_eq_bot _).1 (φring_injective hconn φ s)]
+        exact bot_le)
+    exact h
+  have hd' : DenseRange (X₂.Lv.j ∘ Spec.map (CommRingCat.ofHom (φring hconn φ s))) :=
+    X₂.Lv.j.denseRange.comp hd X₂.Lv.j.continuous
+  have hsub : range (D₂.inc c ∘ X₂.Lv.j ∘ Spec.map (CommRingCat.ofHom (φring hconn φ s))) ⊆
+      range ψ := by
+    rintro _ ⟨u, rfl⟩
+    have h2 := congrArg (fun m : Spec (CommRingCat.of X₁.Lv.L.B) ⟶ D₂.c.scheme => m u)
+      (inc_j_ψ hconn φ ψ hjψ s)
+    simp only [Scheme.Hom.comp_apply] at h2
+    exact ⟨_, h2⟩
+  have hcl : D₂.inc c w ∈ closure (range (D₂.inc c ∘ X₂.Lv.j ∘
+      Spec.map (CommRingCat.ofHom (φring hconn φ s)))) := by
+    rw [range_comp]
+    refine image_closure_subset_closure_image (D₂.inc c).continuous ⟨w, ?_, rfl⟩
+    rw [hd'.closure_eq]
+    exact mem_univ w
+  exact (hψc.isClosed_range.closure_subset_iff.2 hsub) hcl
+
+end Geom
+
+section Sp
+
+variable {X' : TempObj O R A'} (D : IndData μ X') (hX : IndFaithful X')
+  {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+  (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
+
+/-- **The specialization of a geometric point on the copy `x` lies in the copy `x`.** -/
+lemma copy_sp (t : D.level.B →ₐ[R] Ω) (x : D.S) (hx : t (D.idem x) = 1) :
+    D.copy ((D.lv hX).sp V hV t).1 = x := by
+  set r := D.onCopy (t : D.level.B →+* Ω) x hx
+  have ht : (t : D.level.B →+* Ω) = r.comp (D.ev x) :=
+    RingHom.ext fun y => (D.onCopy_ev _ x hx y).symm
+  set y := Spec.map (CommRingCat.ofHom r) ≫ X'.Lv.j
+  have hpt : (D.lv hX).point t = y ≫ D.inc x := by
+    change Spec.map (CommRingCat.ofHom (t : D.level.B →+* Ω)) ≫ D.j = _
+    rw [ht, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, D.specMap_ev_j,
+      Category.assoc]
+  have hy : y ≫ X'.Lv.c.toSpec = Spec.map (CommRingCat.ofHom (valToField O)) := by
+    rw [← D.inc_toSpec x, ← Category.assoc, ← hpt]
+    exact (D.lv hX).point_toSpec t
+  have key : ∀ (z₁ z₂ : Spec (CommRingCat.of Ω) ⟶ D.c.scheme) (h : z₁ = z₂) h₁ h₂,
+      TemperedFundamentalGroups.sp D.c.toSpec V hV z₁ h₁ =
+        TemperedFundamentalGroups.sp D.c.toSpec V hV z₂ h₂ := by
+    rintro _ _ rfl _ _
+    rfl
+  have h1 : ((D.lv hX).sp V hV t).1 = D.inc x (TemperedFundamentalGroups.sp
+      X'.Lv.c.toSpec V hV y hy : X'.Lv.c.scheme) := by
+    have e1 := key ((D.lv hX).point t) (y ≫ D.inc x) hpt ((D.lv hX).point_toSpec t)
+      (by rw [Category.assoc, D.inc_toSpec x, hy])
+    exact (congrArg Subtype.val e1).trans (coe_sp_comp (D.inc x) (D.inc_toSpec x) y hy)
+  rw [h1, D.copy_inc]
+
+/-- **The level group moves the copies**: `g` maps the copy `x` to the copy `s * x * (β k)⁻¹`,
+`(s, k) = equivT⁻¹ g`. -/
+lemma copy_ρ_inc (g : (D.lv hX).L.H) (x : D.S) (w : X'.Lv.c.scheme) :
+    D.copy (((D.lv hX).ρ g).hom (D.inc x w)) =
+      ((D.equivT hX).symm g).1 * x * (D.β ((D.equivT hX).symm g).2)⁻¹ := by
+  change D.copy (D.actHom ((D.equivT hX).symm g) (D.inc x w)) = _
+  rw [← Scheme.Hom.comp_apply, D.inc_actHom, Scheme.Hom.comp_apply, D.copy_inc]
+
+end Sp
+
 end
 
 end GalFibreInd
