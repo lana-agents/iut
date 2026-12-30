@@ -310,7 +310,7 @@ theorem coverCommRelClosed_iff (hdense : DenseRange (tempToDelta (D₁ := D₁) 
   rw [tempCommImage_eq_of_coverCommTemp hH hHL O V hV hT] at h
   exact h
 
-variable {V}{V' : ValuationSubring Ω} (hV' : V'.comap (algebraMap k Ω) = O)
+variable {V} {V' : ValuationSubring Ω} (hV' : V'.comap (algebraMap k Ω) = O)
   (η : tempFibre O D₁.R D₁.A V hV ≅ tempFibre O D₁.R D₁.A V' hV')
 
 set_option synthInstance.maxHeartbeats 400000 in
