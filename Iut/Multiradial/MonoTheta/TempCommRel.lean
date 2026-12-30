@@ -262,9 +262,9 @@ theorem tempCommImage_le_coverThetaSub :
     tempCommImage hH hHL O V hV ≤ coverThetaSub hH hHL := by
   rw [Subgroup.map_le_iff_le_comap, commutator_def, Subgroup.commutator_le]
   intro a _ b _
-  rw [Subgroup.mem_comap, map_commutatorElement]
-  exact Subgroup.commutator_mem_commutator ⟨tempToDelta O V hV a, rfl⟩
-    ⟨tempToDelta O V hV b, rfl⟩
+  rw [Subgroup.mem_comap, map_commutatorElement, coverThetaSub]
+  exact Subgroup.commutator_mem_commutator (tempToDeltaTheta_mem (hH := hH) (hHL := hHL) a)
+    (tempToDeltaTheta_mem (hH := hH) (hHL := hHL) b)
 
 /-- Under `CoverCommTemp`, `W = l·Δ_Θ` (proved; `tempCommImage_le_coverThetaSub`). -/
 theorem tempCommImage_eq_of_coverCommTemp (h : CoverCommTemp hH hHL O V hV) :
