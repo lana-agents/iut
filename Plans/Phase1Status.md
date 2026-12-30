@@ -759,7 +759,9 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
 * **Not proved.** `ModelFibreTransOI`: expected true from Zariski's connectedness theorem (EGA III₁ 4.3.1, Hartshorne
   III Cor 11.4) applied to the quotient of the model of `G` by the automorphisms over `B_H`, and quotients by finite
   groups (SGA1 V 1.1); not a verbatim published statement; sources not in `references/`, numbering to verify. No
-  counterexample known.
+  counterexample known. **Possibly false as formalised**: the argument needs tfg's models projective and normal,
+  extension of the automorphisms over `B_H` to the model compatibly with `f.ψ`, and transitivity on the copies of
+  the induced level over a copy of `B_H`; none of this is checked against tfg's definitions.
 
 ## WP-GALOI (PR #130, 2026-12-29): `PivGalSurj` moved to tfg's open-immersion class `galOI`
 

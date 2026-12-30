@@ -231,7 +231,11 @@ variable [SMulCommClass A K R]
 
 variable (O R A) in
 /-- **`ModelFibreTransOI`** (named statement): `ModelFibreTrans f` for every morphism `f` between
-objects of tfg's class `galOI`. -/
+objects of tfg's class `galOI`. **Not proved; expected true; not a verbatim published statement;
+possibly false as formalised** (the paper argument, via Zariski's connectedness theorem for the
+quotient of the model of `G` by the automorphisms over `B_H` and quotients by finite groups, is
+not checked against tfg's definitions; see `PivModelFibreTrans`,
+`PrimeStrip/PivModelFibreTrans.lean`, for the steps it needs). -/
 def ModelFibreTransOI (Ω : Type u) [Field Ω] [Algebra R Ω] : Prop :=
   ∀ (G H : TempObj O R A), galOI O R A Ω G → galOI O R A Ω H → ∀ f : G ⟶ H, ModelFibreTrans f
 

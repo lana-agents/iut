@@ -38,7 +38,16 @@ that quotient to the (normal, semistable) model of `H` is proper and birational 
 hence has connected fibres (Zariski's connectedness theorem, EGA III₁ 4.3.1 / Hartshorne III
 Cor. 11.4, not in `references/`, numbering to verify), and a finite group acts transitively on
 the connected components of the preimage of a connected set under the quotient map. **Not a
-verbatim published statement** (a combination of these results for tfg's models). -/
+verbatim published statement** (a combination of these results for tfg's models). **Possibly
+false as formalised**: the argument is on paper only and is not checked against tfg's definitions
+line by line. It needs: tfg's models are projective over `O` (`ModelCode`, proper in tfg) and
+normal (semistable after a finite extension, `IsSemistableLevel`); `R`-automorphisms of `B_G`
+over `B_H` extend to the model (condition (rig) of `galClassO`) compatibly with `f.ψ` (both sides
+agree on the dense open `Spec B_G`); and, the level of a `galOI` object being induced (a product
+of copies of a connected level indexed by a finite group, tfg's `IndData`; untwisted here, the
+orbifold group `A = H/H_L` of `DGv D v` being trivial since `H_L = H`, `DGv_HL`), that these
+automorphisms permute the copies over a given copy of `B_H` transitively (any two `R`-embeddings
+of a subextension into the connected Galois algebra `B₁` differ by an automorphism of `B₁`). -/
 def PivModelFibreTrans : Prop :=
   ModelFibreTransOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
     (Genuine.Ω (Xv D v).E)
