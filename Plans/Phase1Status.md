@@ -223,7 +223,7 @@ in the library. The bundle itself has the line
 
 | Conjunct | debts.txt line (name, owner, source as recorded) | Used by | Source | Status; possibly false / vacuous? |
 |---|---|---|---|---|
-| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivGalSurj` | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the rows below | an alias; its status is that of its parts |
+| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, PivModelFibreTrans` (since WP-GFSOI) | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the rows below | an alias; its status is that of its parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivEtaleCountable D v`, `PivRegularModel D v`, `PivResolveIndet D v`, `PivModelsCountable D v`, `v ∈ V^bad` (WP-PLC, PR #129) | one line each (`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`) | via `Phase1StripHyp` | [SGA1] V, IX Thm 6.1, XIII Cor 2.12, Krasner; Lipman 1978, Liu AGAC Thm 8.3.44, 8.3.16, Cor 4.1.17, Thm 9.2.7, 8.1.19, 9.2.2, 9.3.8 (Liu numbering **(verify)**) | `PivEtaleCountable` and `PivModelsCountable` are **not published in this form** (consequences of the cited theorems; combination not formalised); `PivRegularModel`, `PivResolveIndet` assemble published theorems. All expected true, none shown false. `PivLevelCofinal` (WP-CTBL; no published source in this form) is **proved** from them (`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`), and `PivCountable` from `PivLevelCofinal` (`pivCountable_of_levelCofinal`) **WP-ETC (PR #132): `PivEtaleCountable D v` is proved** from `PivAbsGaloisTFG D v` (Jannsen–Wingberg 1982, Diekert 1984) and `SmoothCurvePi1TFG` ([SGA1] XIII Cor 2.12, not verbatim), `pivEtaleCountable_of_published`; it stays a conjunct of `Phase1StripHyp` (WP-GALOI did not change this). `PivModelsCountable` is not reduced (no blow-ups in the stack). |
 | … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurjOI for the presentation of X_v` | via `Phase1StripHyp` | tempered Galois theory (André Ch. III, connected coverings; [SemiAnbd] §3) | **Since WP-GALOI (PR #130): `GalFibreSurjOI`, for tfg's open-immersion class `galOI`; not proved, no refutation known, expected true; not a verbatim published statement for tfg's category (not compared with André's).** WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). Exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all objects of `galOI`. *History (before WP-GALOI, now the form `PivGalSurjO`, no consumer):* **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So the former `thm311` was vacuous unless an input fails (`not_phase1StripHyp`, removed with that form). Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal), and for `galOI` `galFibreSurjOI_iff_lift`, `galFibreSurjOI_iff_trans` (`PrimeStrip/GalOI.lean`) |
@@ -742,6 +742,24 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   regarded as subsets of the packets; those subsets are (b'), (c'), (c'_∞), which are acted on.
 - **Not done:** the multiplicative action of `Ψ⊥_LGP`; naturality of `arcElem`; the universal property of
   `ArcPkt` as a tensor product.
+
+## WP-GFSOI (PR #139, 2026-12-30): `GalFibreSurjOI` reduced to the model statement `ModelFibreTransOI`
+
+* **Result.** `GalFibreSurjOI` (hence `PivGalSurj D v`) is **proved** from `ModelFibreTransOI`
+  (`galFibreSurjOI_of_modelFibreTransOI`, `PrimeStrip/GalFibreOIInd.lean`; standard axioms). `ModelFibreTransOI`: for
+  every morphism `f : G ⟶ H` in tfg's `galOI`, the model automorphisms of `G` over `f` act transitively on the
+  connected components of the fibres of the special fibre map `Z_G → Z_H` — a statement about models only.
+* **Phase1StripHyp.** Its last conjunct is now `PivModelFibreTrans D v` (`PrimeStrip/PivModelFibreTrans.lean`) instead of
+  `PivGalSurj D v`; `Phase1StripHyp.pivGalSurj` derives the latter. debts.txt: lines `GalFibreSurjOI`, `PivGalSurj`
+  deleted; new lines `ModelFibreTrans`, `ModelFibreTransOI`, `PivModelFibreTrans`.
+* **Proved.** General topology (`GalFibreTop.lean`: lifting through a closed map with fibre-transitive group, clopen
+  argument; noetherian spaces are locally connected), the `TempObj` reduction (`GalFibreOI.lean`), and the induced-level
+  algebra/geometry (`GalFibreOIInd.lean`: copy maps, lifting of geometric points, surjectivity of the model map onto a
+  copy, `fibreLiftCond_orbGal`).
+* **Not proved.** `ModelFibreTransOI`: expected true from Zariski's connectedness theorem (EGA III₁ 4.3.1, Hartshorne
+  III Cor 11.4) applied to the quotient of the model of `G` by the automorphisms over `B_H`, and quotients by finite
+  groups (SGA1 V 1.1); not a verbatim published statement; sources not in `references/`, numbering to verify. No
+  counterexample known.
 
 ## WP-GALOI (PR #130, 2026-12-29): `PivGalSurj` moved to tfg's open-immersion class `galOI`
 

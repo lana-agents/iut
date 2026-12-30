@@ -1,0 +1,55 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.PrimeStrip.GalFibreOIInd
+import Iut.Multiradial.PrimeStrip.PivBadH3
+
+/-!
+# `PivGalSurj` from the transitivity on the fibres of model maps (WP-GFSOI)
+
+`PivModelFibreTrans D v` is `ModelFibreTransOI` (`PrimeStrip/GalFibreOI.lean`) for the
+presentation `DGv D v` of `X̲_v`. **`pivGalSurj_of_pivModelFibreTrans`** (proved): it implies
+`PivGalSurj D v` (`GalFibreSurjOI` at `DGv D v`), by `galFibreSurjOI_of_modelFibreTransOI`
+(`PrimeStrip/GalFibreOIInd.lean`). Since WP-GFSOI, `PivModelFibreTrans D v` replaces
+`PivGalSurj D v` as a conjunct of `Phase1StripHyp` (`Input.lean`).
+
+**Uses**: of `D` only through `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`.
+-/
+
+universe u
+
+open TemperedFundamentalGroups Iut.Multiradial.PrimeStrip.GalFibreInd
+
+namespace Iut.Multiradial.PrimeStrip
+
+noncomputable section
+
+variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
+
+/-- **Input: transitivity on the fibres of model maps** for tfg's class `galOI` of the
+presentation of `X̲_v` (`ModelFibreTransOI`, `PrimeStrip/GalFibreOI.lean`). Named unproved
+input and, since WP-GFSOI, a conjunct of `Phase1StripHyp` (it implies `PivGalSurj`,
+`pivGalSurj_of_pivModelFibreTrans`). Expected true; it is a statement about models and special
+fibres only. Argument on paper (not formalised): for `f : G ⟶ H` in `galOI` the model map
+factors through the quotient of the model of `G` by the automorphisms over `B_H`, the map from
+that quotient to the (normal, semistable) model of `H` is proper and birational on each copy,
+hence has connected fibres (Zariski's connectedness theorem, EGA III₁ 4.3.1 / Hartshorne III
+Cor. 11.4, not in `references/`, numbering to verify), and a finite group acts transitively on
+the connected components of the preimage of a connected set under the quotient map. **Not a
+verbatim published statement** (a combination of these results for tfg's models). -/
+def PivModelFibreTrans : Prop :=
+  ModelFibreTransOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
+    (Genuine.Ω (Xv D v).E)
+
+/-- **`PivGalSurj` from `PivModelFibreTrans`** (proved, `galFibreSurjOI_of_modelFibreTransOI`
+at `DGv D v`). -/
+theorem pivGalSurj_of_pivModelFibreTrans (h : PivModelFibreTrans D v) : PivGalSurj D v := by
+  haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
+  haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
+  exact galFibreSurjOI_of_modelFibreTransOI h
+
+end
+
+end Iut.Multiradial.PrimeStrip

@@ -34,6 +34,10 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
 * **No field of `InitialThetaData` is contradictory.** This is proved, not just argued:
   `Iut.NonVacuity.nonempty_initialThetaData : Nonempty InitialThetaData.{0}`, with only the
   standard three axioms (`propext`, `Classical.choice`, `Quot.sound`).
+* **Update (WP-GFSOI, PR #139):** the conjunct `PivGalSurj` of `Phase1StripHyp` is replaced by `PivModelFibreTrans`
+  (a statement about models and special fibres only, expected true, not proved), from which `PivGalSurj` is proved
+  (`pivGalSurj_of_pivModelFibreTrans`). So the non-vacuity of `thm311` now depends on `ModelFibreTransOI` instead of
+  `GalFibreSurjOI`; no refutation of either is known.
 * **Update (WP-GALOI, PR #130): `Phase1Hyp D` is no longer known to be false.** `PivGalSurj` is now
   stated for tfg's open-immersion class `galOI` (`GalFibreSurjOI`, not proved, no refutation known), and
   WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). The refutation below

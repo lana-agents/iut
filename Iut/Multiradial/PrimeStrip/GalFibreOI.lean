@@ -233,23 +233,6 @@ objects of tfg's class `galOI`. -/
 def ModelFibreTransOI (Ω : Type u) [Field Ω] [Algebra R Ω] : Prop :=
   ∀ (G H : TempObj O R A), galOI O R A Ω G → galOI O R A Ω H → ∀ f : G ⟶ H, ModelFibreTrans f
 
-variable (O R A) in
-/-- **`FibreLiftCondOI`** (statement): `FibreLiftCond V hV f` at every base point `V` for every
-morphism `f` between objects of `galOI`. -/
-def FibreLiftCondOI (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω] :
-    Prop :=
-  ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (G H : TempObj O R A),
-    galOI O R A Ω G → galOI O R A Ω H → ∀ f : G ⟶ H, FibreLiftCond V hV f
-
-/-- **`GalFibreSurjOI` from `ModelFibreTransOI` and `FibreLiftCondOI`** (proved, by
-`surjective_fibreMap_of_trans`; `Z_G` is locally connected by `locallyConnectedSpace_Z`). -/
-theorem galFibreSurjOI_of_modelFibreTrans [IsDiscreteValuationRing O]
-    {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
-    (htr : ModelFibreTransOI O R A Ω) (hlift : FibreLiftCondOI O R A Ω) :
-    GalFibreSurjOI O R A Ω := fun V hV G H hG hH f => by
-  haveI := locallyConnectedSpace_Z G
-  exact surjective_fibreMap_of_trans V hV f (htr G H hG hH f) (hlift V hV G H hG hH f)
-
 end Reduction
 
 end
