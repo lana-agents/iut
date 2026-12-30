@@ -78,7 +78,8 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
 /-- **The local rings of a semistable level are normal domains** (from `SemistableNormal`). -/
 lemma stalk_normal_of_semistable (hN : SemistableNormal.{u}) {A' : Type u} [Group A']
     [MulSemiringAction A' R] (Lv : Level O R A') (h : IsSemistableLevel Lv) (x : Lv.c.scheme) :
-    IsDomain (Lv.c.scheme.presheaf.stalk x) ∧ IsIntegrallyClosed (Lv.c.scheme.presheaf.stalk x) := by
+    IsDomain (Lv.c.scheme.presheaf.stalk x) ∧
+      IsIntegrallyClosed (Lv.c.scheme.presheaf.stalk x) := by
   obtain ⟨K', _, _, _, O', _, _, ϖ', hϖ', c', e, hss, -⟩ := h
   have := stalk_normal_of_isOpenImmersion e.inv (e.hom x) (hN O' ϖ' hϖ' c' hss (e.hom x))
   have hx : e.inv (e.hom x) = x := by
@@ -111,15 +112,15 @@ lemma stalk_normal_ind (h : ∀ w : X'.Lv.c.scheme, IsDomain (X'.Lv.c.scheme.pre
 /-- `j` of the induced level is dominant if `j` of `X'` is. -/
 lemma denseRange_j [IsDominant X'.Lv.j] : DenseRange D.j := by
   intro z
-  obtain ⟨w, rfl⟩ := D.exists_inc_copy z
-  have hsub : D.inc (D.copy (D.inc (D.copy z) w)) '' range X'.Lv.j ⊆ range D.j := by
+  obtain ⟨w, hw⟩ := D.exists_inc_copy z
+  generalize D.copy z = x at hw
+  have hsub : D.inc x '' range X'.Lv.j ⊆ range D.j := by
     rintro _ ⟨_, ⟨u, rfl⟩, rfl⟩
-    refine ⟨Spec.map (CommRingCat.ofHom (D.ev (D.copy (D.inc (D.copy z) w)))) u, ?_⟩
+    refine ⟨Spec.map (CommRingCat.ofHom (D.ev x)) u, ?_⟩
     rw [← Scheme.Hom.comp_apply, IndData.specMap_ev_j, Scheme.Hom.comp_apply]
-  rw [IndData.copy_inc]
-  refine closure_mono (hsub.trans' (image_mono (subset_refl _))) ?_
-  rw [IndData.copy_inc]
-  refine image_closure_subset_closure_image (D.inc (D.copy z)).continuous ⟨w, ?_, rfl⟩
+  rw [← hw]
+  refine closure_mono hsub
+    (image_closure_subset_closure_image (D.inc x).continuous ⟨w, ?_, rfl⟩)
   rw [X'.Lv.j.denseRange.closure_eq]
   exact mem_univ w
 
@@ -147,8 +148,8 @@ variable [Subsingleton A] {X₁ X₂ : TempObj O R A₁}
 
 lemma ev_mul_eq [Subsingleton X₁.Lv.L.H] (hX₁ : IndFaithful X₁) (a s : D₁.S) (z : D₁.level.B) :
     D₁.ev (a * s) z =
-      D₁.ev s (((OrbGal.gS D₁ hX₁ a⁻¹ : (D₁.lv hX₁).L.H) : SemilinearAut R A D₁.level.B).σ z) := by
-  rw [OrbGal.gS, IndData.ev_equivT]
+      D₁.ev s (((D₁.equivT hX₁ (a⁻¹, 1) : D₁.level.H) : SemilinearAut R A D₁.level.B).σ z) := by
+  rw [IndData.ev_equivT]
   simp only [inv_inv, map_one, mul_one]
   rfl
 
@@ -173,7 +174,7 @@ lemma exists_ker_le (u₀ : X₁.Lv.L.B →ₐ[R] Ω) (hu : Function.Injective u
     (p : Ideal D₁.level.B) (hp : p.IsPrime) : ∃ t : D₁.level.B →ₐ[R] Ω, RingHom.ker t ≤ p := by
   obtain ⟨s, hs⟩ : ∃ s, D₁.idem s ∉ p := by
     by_contra h
-    push_neg at h
+    push Not at h
     refine hp.ne_top ((Ideal.eq_top_iff_one _).2 ?_)
     rw [← D₁.sum_idem]
     exact Ideal.sum_mem _ fun s _ => h s
@@ -215,7 +216,7 @@ lemma ker_eq_span_idem (hconn : ∀ e : X₁.Lv.L.B, IsIdempotentElem e → e = 
         have hx' : φ.f (D₂.idem x) ≠ 0 := fun h0 => hx (Finset.mem_filter.2 ⟨Finset.mem_univ _, h0⟩)
         obtain ⟨s, hs⟩ : ∃ s, D₁.ev s (φ.f (D₂.idem x)) ≠ 0 := by
           by_contra h
-          push_neg at h
+          push Not at h
           exact hx' (D₁.ext_ev fun s => by rw [h s, map_zero])
         have h1 : GalFibreInd.evφ φ s (D₂.idem x) = 1 :=
           (hconn _ ((GalFibreInd.isIdempotentElem_idem D₂ x).map
@@ -226,8 +227,9 @@ lemma ker_eq_span_idem (hconn : ∀ e : X₁.Lv.L.B, IsIdempotentElem e → e = 
         have := RingHom.congr_fun (GalFibreInd.φring_comp hconn φ s) y
         simp only [RingHom.comp_apply] at this
         rw [this, map_zero]
+        have hy0 : φ.f y = 0 := hy
         change D₁.ev s (φ.f y) = 0
-        rw [hy, map_zero]
+        rw [hy0, map_zero]
     rw [hy']
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)
   · rw [Ideal.span_le]
@@ -257,11 +259,13 @@ theorem exists_autOver [IsDomain R] [IsDomain X₁.Lv.L.B] [Algebra.IsIntegral R
       X₁.Lv.j ≫ ψ = Spec.map (CommRingCat.ofHom (γ.σ : X₁.Lv.L.B →+* X₁.Lv.L.B)) ≫ X₁.Lv.j)
     (hdom : IsSchemeTheoreticallyDominant X₁.Lv.j) [IsReduced D₁.c.scheme] [IsDominant D₁.j]
     (f : OrbGal.obj D₁ hX₁ hp₁ hc₁ ⟶ OrbGal.obj D₂ hX₂ hp₂ hc₂)
-    (t₁ t₂ : D₁.level.B →ₐ[R] Ω) (ht : t₁.comp f.φ.f = t₂.comp f.φ.f) :
-    ∃ (γ : D₁.level.B ≃ₐ[R] D₁.level.B) (e : D₁.c.scheme ≅ D₁.c.scheme),
-      IsAutOverMap f.ψ f.φ.f D₁.j γ e ∧ t₁.comp (γ : D₁.level.B →ₐ[R] D₁.level.B) = t₂ := by
-  obtain ⟨s₁, h₁⟩ := D₁.exists_idem (t₁ : D₁.level.B →+* Ω)
-  obtain ⟨s₂, h₂⟩ := D₁.exists_idem (t₂ : D₁.level.B →+* Ω)
+    (t₁ t₂ : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B →ₐ[R] Ω) (ht : t₁.comp f.φ.f = t₂.comp f.φ.f) :
+    ∃ (γ : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B ≃ₐ[R] (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B)
+      (e : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.c.scheme ≅ (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.c.scheme),
+      IsAutOverMap f.ψ f.φ.f (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j γ e ∧
+        t₁.comp (γ : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B →ₐ[R] _) = t₂ := by
+  obtain ⟨s₁, h₁⟩ := D₁.exists_idem (t₁.toRingHom : D₁.level.B →+* Ω)
+  obtain ⟨s₂, h₂⟩ := D₁.exists_idem (t₂.toRingHom : D₁.level.B →+* Ω)
   obtain ⟨σ, hσ⟩ := hgal (onCopyR D₁ t₁ s₁ h₁) (onCopyR D₁ t₂ s₂ h₂)
   let γ : SemilinearAut R A X₁.Lv.L.B :=
     ⟨1, σ.toRingEquiv, fun r => by
@@ -271,7 +275,7 @@ theorem exists_autOver [IsDomain R] [IsDomain X₁.Lv.L.B] [Algebra.IsIntegral R
   have hγ : γ.a = D₁.α c := Subsingleton.elim _ _
   haveI := hdom
   obtain ⟨eψ, heψ, hj, -⟩ := OrbGal.exists_modelIso hact γ
-  let e : D₁.c.scheme ≅ D₁.c.scheme :=
+  let e₀ : D₁.c.scheme ≅ D₁.c.scheme :=
     { hom := OrbGal.twψ D₁ c eψ.hom
       inv := OrbGal.twψ D₁ c⁻¹ eψ.inv
       hom_inv_id := D₁.c_hom_ext fun x => by
@@ -280,47 +284,57 @@ theorem exists_autOver [IsDomain R] [IsDomain X₁.Lv.L.B] [Algebra.IsIntegral R
       inv_hom_id := D₁.c_hom_ext fun x => by
         rw [OrbGal.inc_twψ_assoc, OrbGal.inc_twψ, eψ.inv_hom_id_assoc, inv_mul_cancel_right,
           Category.comp_id] }
-  let γG : D₁.level.B ≃ₐ[R] D₁.level.B := (D₁.E.trans (OrbGal.twAlg D₁ c γ hγ)).trans D₁.E.symm
+  let e : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.c.scheme ≅ (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.c.scheme := e₀
+  let γG : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B ≃ₐ[R] (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B :=
+    (D₁.E.trans (OrbGal.twAlg D₁ c γ hγ)).trans D₁.E.symm
   have hγG : ∀ x y, D₁.ev x (γG y) = σ (D₁.ev (x * c) y) := fun x y =>
     OrbGal.ev_twF D₁ c γ hγ x y
   have hu₁ : Function.Injective (onCopyR D₁ t₁ s₁ h₁) := injective_of_isDomain hΩ _
   have key : ∀ y', σ (D₁.ev s₂ (f.φ.f y')) = D₁.ev s₁ (f.φ.f y') := by
     intro y'
     apply hu₁
-    have e1 := congrArg (fun m => m (D₁.ev s₂ (f.φ.f y'))) hσ
-    simp only [AlgHom.comp_apply] at e1
+    have e1 : onCopyR D₁ t₁ s₁ h₁ (σ (D₁.ev s₂ (f.φ.f y'))) =
+        onCopyR D₁ t₂ s₂ h₂ (D₁.ev s₂ (f.φ.f y')) :=
+      congrArg (fun m => m (D₁.ev s₂ (f.φ.f y'))) hσ
     change onCopyR D₁ t₁ s₁ h₁ (σ (D₁.ev s₂ (f.φ.f y'))) = _
     rw [e1, onCopyR_ev, onCopyR_ev]
     exact congrArg (fun m => m y') ht.symm
-  have hover : (γG : D₁.level.B →ₐ[R] D₁.level.B).comp f.φ.f = f.φ.f := by
+  have hover : (γG : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B →ₐ[R] _).comp f.φ.f = f.φ.f := by
     refine AlgHom.ext fun y => D₁.ext_ev fun x => ?_
     change D₁.ev x (γG (f.φ.f y)) = D₁.ev x (f.φ.f y)
     rw [hγG]
-    have hx : x = (x * s₁⁻¹) * s₁ := by group
+    have hfσ := f.φ.f_σ (D₁.equivT hX₁ ((x * s₁⁻¹)⁻¹, 1)) y
     have hxc : x * c = (x * s₁⁻¹) * s₂ := by rw [hc]; group
-    rw [hxc]
-    conv_rhs => rw [hx]
-    rw [ev_mul_eq D₁ hX₁, ev_mul_eq D₁ hX₁, ← f.φ.f_σ, ← f.φ.f_σ]
-    exact key _
-  have hj' : D₁.j ≫ e.hom = Spec.map (CommRingCat.ofHom (γG : D₁.level.B →+* D₁.level.B)) ≫ D₁.j :=
+    have hx : x = (x * s₁⁻¹) * s₁ := by group
+    have h1 := (congrArg (fun w => D₁.ev w (f.φ.f y)) hxc).trans
+      ((ev_mul_eq D₁ hX₁ (x * s₁⁻¹) s₂ (f.φ.f y)).trans (congrArg (D₁.ev s₂) hfσ.symm))
+    have h2 := (congrArg (fun w => D₁.ev w (f.φ.f y)) hx).trans
+      ((ev_mul_eq D₁ hX₁ (x * s₁⁻¹) s₁ (f.φ.f y)).trans (congrArg (D₁.ev s₁) hfσ.symm))
+    exact (congrArg σ h1).trans ((key _).trans h2.symm)
+  have hj' : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j ≫ e.hom =
+      Spec.map (CommRingCat.ofHom (γG : (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B →+* _)) ≫
+        (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j :=
     OrbGal.j_twψ D₁ c γ hγ hj
   refine ⟨γG, e, ⟨hover, hj', ?_⟩, ?_⟩
-  · refine ext_of_isDominant_of_isSeparated (D₂.lv hX₂).c.toSpec ?_ D₁.j ?_
-    · change (OrbGal.twψ D₁ c eψ.hom ≫ f.ψ) ≫ _ = _
-      rw [Category.assoc, f.ψ_toSpec]
+  · haveI : IsReduced (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.c.scheme :=
+      inferInstanceAs (IsReduced D₁.c.scheme)
+    haveI : IsDominant (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j := inferInstanceAs (IsDominant D₁.j)
+    refine ext_of_isDominant_of_isSeparated (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.c.toSpec ?_
+      (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j ?_
+    · rw [Category.assoc, f.ψ_toSpec]
       exact OrbGal.twψ_toSpec D₁ c heψ
-    · rw [reassoc_of% hj']
-      change Spec.map _ ≫ (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j ≫ f.ψ =
-        (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j ≫ f.ψ
-      rw [f.j_ψ, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    · rw [reassoc_of% hj', f.j_ψ, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 3
       exact RingHom.ext fun y => congrArg (fun m => m y) hover
   · refine AlgHom.ext fun y => ?_
     change t₁ (γG y) = t₂ y
-    rw [← onCopyR_ev D₁ t₁ s₁ h₁, hγG, ← onCopyR_ev D₁ t₂ s₂ h₂]
     have hs : s₁ * c = s₂ := by rw [hc]; group
-    rw [hs]
-    exact congrArg (fun m => m (D₁.ev s₂ y)) hσ
+    have a1 := (onCopyR_ev D₁ t₁ s₁ h₁ (γG y)).symm
+    have a2 := onCopyR_ev D₁ t₂ s₂ h₂ y
+    have a3 : onCopyR D₁ t₁ s₁ h₁ (σ (D₁.ev s₂ y)) = onCopyR D₁ t₂ s₂ h₂ (D₁.ev s₂ y) :=
+      congrArg (fun m => m (D₁.ev s₂ y)) hσ
+    refine a1.trans (Eq.trans ?_ (a3.trans a2))
+    rw [hγG, hs]
 
 /-- **The scheme-level transitivity for morphisms of `OrbGal` objects** (proved from the two named
 statements): `SteinGaloisFibreTrans` applied to `f.ψ`, with its hypotheses verified as in the
@@ -357,20 +371,25 @@ theorem schemeFibreTrans_orbGal (hS : SteinGaloisFibreTrans.{u}) (hN : Semistabl
   haveI := hoi₂
   haveI : IsOpenImmersion D₁.j := IndData.isOpenImmersion_j D₁
   haveI : IsOpenImmersion D₂.j := IndData.isOpenImmersion_j D₂
-  haveI : IsProper (f.ψ ≫ (D₂.lv hX₂).c.toSpec) := by
+  haveI : IsProper (f.ψ ≫ (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.c.toSpec) := by
     rw [f.ψ_toSpec]
-    infer_instance
-  haveI : IsProper f.ψ := IsProper.of_comp f.ψ (D₂.lv hX₂).c.toSpec
+    exact (inferInstance : IsProper (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.c.toSpec)
+  haveI : IsProper f.ψ := IsProper.of_comp f.ψ (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.c.toSpec
   obtain ⟨u₀⟩ := hne
   have hu₀ : Function.Injective u₀ := injective_of_isDomain hΩ u₀
-  have hint : (f.φ.f : D₂.level.B →+* D₁.level.B).IsIntegral := by
-    letI : Algebra D₂.level.B D₁.level.B := (f.φ.f : D₂.level.B →+* D₁.level.B).toAlgebra
-    haveI : IsScalarTower R D₂.level.B D₁.level.B :=
+  have hint : (f.φ.f : (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.L.B →+*
+      (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B).IsIntegral := by
+    letI : Algebra (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.L.B (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B :=
+      (f.φ.f : (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.L.B →+*
+        (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B).toAlgebra
+    haveI : IsScalarTower R (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.L.B
+        (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.B :=
       IsScalarTower.of_algebraMap_eq fun r => (f.φ.f.commutes r).symm
-    haveI := D₁.level.finite
+    haveI := (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.L.finite
     intro x
     exact (Algebra.IsIntegral.isIntegral (R := R) x).tower_top
-  exact hS _ _ f.ψ R D₁.level.B D₂.level.B f.φ.f D₁.j D₂.j Ω ‹_› ‹_›
+  exact hS _ _ f.ψ R _ _ f.φ.f (OrbGal.obj D₁ hX₁ hp₁ hc₁).Lv.j
+    (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.j Ω ‹_› ‹_›
     (isLocallyNoetherian_model _) hstalk₂ ‹_› ‹_› ‹_› f.j_ψ hint
     (ker_eq_span_idem D₁ D₂ hconn f.φ) (fun p hp => exists_ker_le D₁ u₀ hu₀ p hp)
     (fun t₁ t₂ ht => exists_autOver D₁ D₂ hX₁ hX₂ hp₁ hc₁ hp₂ hc₂ hΩ hgal hact hdom f t₁ t₂ ht)

@@ -52,7 +52,7 @@ along faithfully flat local maps (Matsumura, *Commutative Ring Theory*, Cor. to 
 
 universe u
 
-open CategoryTheory AlgebraicGeometry Topology Set
+open CategoryTheory AlgebraicGeometry TemperedFundamentalGroups Topology Set
 
 set_option linter.unusedSectionVars false
 
@@ -100,7 +100,7 @@ closed domain. -/
 def SemistableNormal : Prop :=
   ∀ (O : Type u) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (ϖ : O), Irreducible ϖ →
     ∀ c : TemperedFundamentalGroups.ModelCode O,
-      TemperedFundamentalGroups.SemistableReduction.ModelCode.IsSemistable ϖ c →
+      SemistableReduction.ModelCode.IsSemistable ϖ c →
       ∀ x : c.scheme, IsDomain (c.scheme.presheaf.stalk x) ∧
         IsIntegrallyClosed (c.scheme.presheaf.stalk x)
 
@@ -147,7 +147,7 @@ theorem modelFibreTrans_of_schemeFibreTrans {G H : TempObj O R A} (f : G ⟶ H)
     rw [TemperedFundamentalGroups.mem_specialFibre] at hx'2 ⊢
     rw [← f.ψ_toSpec, Scheme.Hom.comp_apply, hz', ← Scheme.Hom.comp_apply, f.ψ_toSpec]
     exact hx'2
-  have hT : IsPreconnected ((Subtype.val : G.Lv.Z → G.Lv.c.scheme) ⁻¹' C) := by
+  have hT : _root_.IsPreconnected ((Subtype.val : G.Lv.Z → G.Lv.c.scheme) ⁻¹' C) := by
     rw [← Topology.IsInducing.subtypeVal.isPreconnected_image,
       image_preimage_eq_of_subset hCrange]
     exact isPreconnected_connectedComponentIn
@@ -183,7 +183,7 @@ theorem schemeFibreTrans_of_iso {G G' H H' : TempObj O R A} (iG : G ≅ G') (iH 
   have hf₀ : (iG.inv ≫ f ≫ iH.hom).ψ = a.inv ≫ f.ψ ≫ b.hom := rfl
   have key : ∀ z, (iG.inv ≫ f ≫ iH.hom).ψ (a.hom z) = b.hom (f.ψ z) := by
     intro z
-    rw [hf₀, ← Scheme.Hom.comp_apply, ← Category.assoc, a.hom_inv_id_assoc,
+    rw [hf₀, ← Scheme.Hom.comp_apply, ← Category.assoc, a.hom_inv_id, Category.id_comp,
       Scheme.Hom.comp_apply]
   intro x x' hxx'
   obtain ⟨γ₀, e₀, ⟨h1, h2, h3⟩, hmem⟩ := h (a.hom x) (a.hom x') (by rw [key, key, hxx'])
