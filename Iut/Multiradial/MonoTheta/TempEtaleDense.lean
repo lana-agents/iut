@@ -252,7 +252,7 @@ theorem exists_etale_lift (hHL : DG.HL = DG.H) (X : TempObj O DG.R DG.A)
       (galRAut DG (σ : Ω ≃ₐ[K₀ k t] Ω) hσ : Ω →ₐ[DG.R] Ω).comp q.1.1
     obtain ⟨p', hp'⟩ := hX (X.Lv.sp V hV s')
     refine ⟨Quotient.mk _ ⟨(s', p'), congrArg Subtype.val hp'⟩, fun Y f => ?_⟩
-    show _ = DG.fibreSmul σ Y (q.1.1.comp f.φ.f)
+    change _ = DG.fibreSmul σ Y (q.1.1.comp f.φ.f)
     exact AlgHom.ext fun b => (DG.fibreSmul_of_mem hσ Y (q.1.1.comp f.φ.f) b).symm
 
 end Lift
