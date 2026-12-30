@@ -418,10 +418,12 @@ Result on `main` at 57c6804 (regenerated after #110, #111, #112, #114 and the me
     is not a hypothesis of `thm311`; it is part of what `D` is. **WP-ITR (PR #136):** no proof uses it (the
     genuine `Π_v` needs only `M ≤ E[ℓ]`). Its genuine-π₁ content, the first clause of [EtTh] Def 2.5 (i), is
     now stated on the genuine tempered groups as `ThetaRootTempV` (`Π^tp_Y ≤ ι(Π^tp_X̲_v)`, `MonoTheta/ThetaRootV.lean`).
-    It is **not proved**: `thetaRootTempV_of` reduces it, via MR14's proved `zM`, to the named statements
-    `CoverEtaleV` and `ThetaRootFieldV` (debts.txt, no published source). **WP-CEV (PR #137):** `CoverEtaleV` is
-    proved (`coverEtaleV`), so `thetaRootTempV_of_field` reduces it to `ThetaRootFieldV` alone, which is still
-    unproved and possibly false as formalised. The second clause ({±1}-structure)
+    `thetaRootTempV_of` reduces it, via MR14's proved `zM`, to `CoverEtaleV` and `ThetaRootFieldV`.
+    **WP-CEV (PR #137):** `CoverEtaleV` is proved (`coverEtaleV`). **WP-TRF (PR #138):** `ThetaRootFieldV` is
+    proved (`thetaRootFieldV`, an instance of `CoordChange.thetaRootField_of`, from `isThetaRootModel_Xv`, no named
+    hypothesis), hence `ThetaRootTempV` is **proved** (`thetaRootTempV`): the record-model condition implies the
+    genuine first clause. It cannot replace `IsThetaRootModel` in `D`: the converse is not proved, and the field
+    sits below the tempered groups in the import graph. The second clause ({±1}-structure)
     is not formalised. None of these is in the statement or proof closure of `thm311`, and `IsThetaRootModel`
     stays reached;
   - **proved, in proofs only:** `KummerLift` (`kummerLift`, from `DeltaCharacteristic` and
