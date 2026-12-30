@@ -754,6 +754,10 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
 * **Phase1StripHyp.** Its last conjunct is now `PivModelFibreTrans D v` (`PrimeStrip/PivModelFibreTrans.lean`) instead of
   `PivGalSurj D v`; `Phase1StripHyp.pivGalSurj` derives the latter. debts.txt: lines `GalFibreSurjOI`, `PivGalSurj`
   deleted; new lines `ModelFibreTrans`, `ModelFibreTransOI`, `PivModelFibreTrans`.
+* **WP-MFT (PR #142).** `PivModelFibreTrans D v` is **proved** (`pivModelFibreTrans_of_classical`, standard axioms) from
+  the two new named statements `SteinGaloisFibreTrans` and `SemistableNormal` (`PrimeStrip/ModelFibreStein.lean`; not
+  verbatim published); they replace it in `Phase1StripHyp`; debts.txt line `PivModelFibreTrans` deleted
+  (`Plans/MR30Phase1.md` §3.2 row WP-MFT).
 * **Proved.** General topology (`GalFibreTop.lean`: lifting through a closed map with fibre-transitive group, clopen
   argument; noetherian spaces are locally connected), the `TempObj` reduction (`GalFibreOI.lean`), and the induced-level
   algebra/geometry (`GalFibreOIInd.lean`: copy maps, lifting of geometric points, surjectivity of the model map onto a

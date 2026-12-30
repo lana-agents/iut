@@ -231,11 +231,11 @@ variable [SMulCommClass A K R]
 
 variable (O R A) in
 /-- **`ModelFibreTransOI`** (named statement): `ModelFibreTrans f` for every morphism `f` between
-objects of tfg's class `galOI`. **Not proved; expected true; not a verbatim published statement;
-possibly false as formalised** (the paper argument, via Zariski's connectedness theorem for the
-quotient of the model of `G` by the automorphisms over `B_H` and quotients by finite groups, is
-not checked against tfg's definitions; see `PivModelFibreTrans`,
-`PrimeStrip/PivModelFibreTrans.lean`, for the steps it needs). -/
+objects of tfg's class `galOI`. **Not a verbatim published statement.** Since WP-MFT **proved for
+`A` trivial** (`O` a discrete valuation ring, `R` smooth over `K` and a domain, `Ω` algebraically
+closed of characteristic `0` with `R → Ω` injective) from the two named classical statements
+`SteinGaloisFibreTrans` and `SemistableNormal` (`modelFibreTransOI_of_classical`,
+`PrimeStrip/ModelFibreTransProof.lean`); for general `A` not proved (not attempted). -/
 def ModelFibreTransOI (Ω : Type u) [Field Ω] [Algebra R Ω] : Prop :=
   ∀ (G H : TempObj O R A), galOI O R A Ω G → galOI O R A Ω H → ∀ f : G ⟶ H, ModelFibreTrans f
 

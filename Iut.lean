@@ -678,6 +678,8 @@ import Iut.Multiradial.PrimeStrip.LocalOpenBridge
 import Iut.Multiradial.PrimeStrip.ModelAutKummer
 import Iut.Multiradial.PrimeStrip.ModelAutPsi
 import Iut.Multiradial.PrimeStrip.ModelAutRigid
+import Iut.Multiradial.PrimeStrip.ModelFibreStein
+import Iut.Multiradial.PrimeStrip.ModelFibreTransProof
 import Iut.Multiradial.PrimeStrip.MonoAn
 import Iut.Multiradial.PrimeStrip.Mu
 import Iut.Multiradial.PrimeStrip.MvStr
