@@ -294,6 +294,7 @@ import Iut.EtaleTheta.ThetaPullback
 import Iut.EtaleTheta.ThetaQuotIsogeny
 import Iut.EtaleTheta.ThetaQuotient
 import Iut.EtaleTheta.ThetaRigidity
+import Iut.EtaleTheta.ThetaRootFieldProof
 import Iut.EtaleTheta.ThetaRootTemp
 import Iut.EtaleTheta.ThetaSysUnique
 import Iut.EtaleTheta.ThetaTempered

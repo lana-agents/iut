@@ -28,7 +28,8 @@ reduces it to MR14's proved domination `zM` and two Galois-theoretic statements:
   tfg's graph character `χ : Π^tp_X ↠ ℤ` of the Tate model (`TateObject.piY` of MR14's
   `tateDataX`). Since `ι(Π^tp_X̲)` is the subgroup of `Π^tp_X` with quotient `Q`
   (`mem_range_temperedPi1Map`), this is "`Π_X ↠ Q` factors through `Π^tp_X ↠ ℤ`", on the tempered
-  groups. It is a statement about the constructed objects; **not proved here**.
+  groups. It is a statement about the constructed objects; not proved in this file (at
+  `v ∈ V^bad` it is proved: `MonoTheta.thetaRootTempV`, WP-TRF).
 * `CoverEtale`: the coordinate ring extension `R_X → R_X̲` of the genuine cover is étale and
   finite (an input of tfg's tempered Galois correspondence `mem_range_temperedPi1Map`).
   Not proved in this file; **proved** in `EtaleTheta/CoverEtaleProof.lean` (`coverEtale`, WP-CEV,
@@ -36,15 +37,12 @@ reduces it to MR14's proved domination `zM` and two Galois-theoretic statements:
 * **`ThetaRootField hC j`**: every `σ ∈ Gal(Ω(E)/K(x))` fixing the generic point (`H_L` of `X`)
   whose transport `φσφ⁻¹` along `omegaEquiv` fixes MR14's level `K(E_{q^{N_j}}) = levelQN j`
   (`N_j = 2(j+1)`) lies in `Gal(Ω(E)/L_X̲)`, i.e. `σ(Q_ℓ) − Q_ℓ ∈ M` (`Hgp`). A statement about
-  function fields only (no tempered group). **Not proved here; no published source in this form.**
-  Expected true when `M` is the graph line `μ_ℓ` (in the coordinates of `C`), `ℓ ∣ N_j`, and
-  `E[ℓ] ⊆ E(K)`: the stabiliser of `K(E_{q^N})` (embedded through `[2N]`) is the set of `σ` with
-  `σ(Q_{2N}) − Q_{2N} ∈ {ζ s^a}` (the kernel of `u ↦ u^{2N}`, `E_q → E_{q^N}`); multiplying by
-  `2N/ℓ` gives `σ(Q_ℓ) − Q_ℓ ∈ μ_ℓ` for the division point `Q_ℓ = (2N/ℓ)·Q_{2N}`, and another
-  choice of `Q_ℓ` changes it by a rational `ℓ`-torsion point. False for other `M` (for example
-  a line `M ≠ μ_ℓ`), so it is a condition on `M`, as the record-model condition is. This
-  argument is on paper only (it has to match `Genuine.divSys` with the embeddings `chainEmb` of
-  MR14's levels), so the statement is **possibly false as formalised**.
+  function fields only (no tempered group). No published source in this form. It is a
+  condition on `M`, as the record-model condition is: on paper (not formalised) it is false for
+  a line `M ≠ μ_ℓ`. **Proved** (WP-TRF, `EtaleTheta/ThetaRootFieldProof.lean`,
+  `thetaRootField_of`) when `M` contains the graph line `μ_ℓ` (in the coordinates of `C`), `ℓ` is
+  odd, `j = ℓ − 1` (`N_j = 2ℓ`) and `E[ℓ] ⊆ E(K)`. The choice of division points in
+  `Genuine.divSys` does not matter: another choice changes `Q_ℓ` by a rational `ℓ`-torsion point.
 
 **Proved (`thetaRootTemp_of`)**: `CoverEtale ∧ ThetaRootField hC j ⇒ ThetaRootTemp` for every
 `j`, from MR14's **proved** `zM` (`Π^tp_Y ≤ Π^tp_{K(E_{q^{N_j}})}`, TFGD run 8), the tempered
@@ -136,7 +134,8 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
 /-- **[EtTh] Def. 2.5(i), first clause, on the genuine tempered groups**: `Π^tp_Y ≤ ι(Π^tp_X̲)`,
 i.e. the quotient of `Π^tp_X` defining the cover `X̲ → X` factors through the graph character
 `χ : Π^tp_X ↠ ℤ` of the Tate model (`Π^tp_Y = Ker χ`, MR14's `tateDataX`). A statement about
-the constructed groups; **not proved** in general (reduction: `thetaRootTemp_of`). -/
+the constructed groups; not true for every `M`. Reduction: `thetaRootTemp_of`. Proved at
+`v ∈ V^bad` (`MonoTheta.thetaRootTempV`, WP-TRF). -/
 def ThetaRootTemp : Prop :=
   TateObject.piY (A := (dataX t.tateCurve).A) (tateDataX O hO hs h12) (valX hC (V := V))
       (comap_V₂ (omegaEquiv hC) O (mem_valX hC) hV) ≤ (iota hgp hC O hV).range
@@ -144,9 +143,9 @@ def ThetaRootTemp : Prop :=
 variable (ℓ M) in
 /-- **The field-theoretic input**: every `σ ∈ H_L` of `X` (fixing the generic point) whose
 transport `φσφ⁻¹` fixes MR14's level `K(E_{q^{N_j}}) = levelQN j` fixes `L_X̲`. A statement about
-function fields; **no published source in this form, not proved**; expected true only when `M` is
-the graph line `μ_ℓ` in the coordinates of `C`, `ℓ ∣ N_j` and `E[ℓ] ⊆ E(K)` (module docstring);
-possibly false as formalised. -/
+function fields; no published source in this form; a condition on `M` (on paper false for a line
+`M ≠ μ_ℓ`). **Proved** when `M ⊇ μ_ℓ` in the coordinates of `C`, `ℓ` odd, `j = ℓ − 1` and
+`E[ℓ] ⊆ E(K)` (`thetaRootField_of`, `EtaleTheta/ThetaRootFieldProof.lean`, WP-TRF). -/
 def ThetaRootField (j : ℕ) : Prop :=
   ∀ σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E, σ ∈ (dataXG E).HL →
     galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ ∈ (levelQN h2 h12 hs j).fixingSubgroup →
