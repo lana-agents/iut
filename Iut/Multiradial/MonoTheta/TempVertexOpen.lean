@@ -246,8 +246,9 @@ Prop. 2.12(i)): `tempVertexOpenV_of_abOpen`, `tempCommRelClosedV_of_vertexOpen`,
 `thetaCommTempV_of_relClosed` and `tempDenseV_of_piv`. Inputs: `NikolovSegalLCSClosed`
 (published), `DeltaXTwoGenEtV` (published modulo a non-formalised identification),
 `PivCountable` (Phase I debt of `Π_v`), `PivGalSurj` (proved from `PivModelFibreTrans`, which
-WP-MFT proves from `SteinGaloisFibreTrans`, `SemistableNormal`) and `VertexAbOpenV` (no published source, possibly false as formalised).
-Neither `SmoothCurvePi1TFG`, `TempVertexLineV` nor `TempCommRelClosedV` is used. -/
+WP-MFT proves from `SteinGaloisFibreTrans`, `SemistableNormal`) and `VertexAbOpenV` (no
+published source, possibly false as formalised). Neither `SmoothCurvePi1TFG`, `TempVertexLineV`
+nor `TempCommRelClosedV` is used. -/
 theorem thetaCommTempV_of_abOpen (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
     (hc : PivCountable D v) (hs : PivGalSurj D v) (h : VertexAbOpenV hv) :
     ThetaCommTempV D v :=
