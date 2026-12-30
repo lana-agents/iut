@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.GalFibreOIInd
+import Iut.Multiradial.PrimeStrip.ModelFibreTransProof
 import Iut.Multiradial.PrimeStrip.PivBadH3
 
 /-!
@@ -59,6 +60,29 @@ theorem pivGalSurj_of_pivModelFibreTrans (h : PivModelFibreTrans D v) : PivGalSu
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   exact galFibreSurjOI_of_modelFibreTransOI h
+
+/-- The orbifold group `A = H/H_L` of `DGv D v` is trivial (`H_L = H`, `DGv_HL`). -/
+instance subsingleton_DGv_A : Subsingleton (DGv D v).A := ⟨fun a b => by
+  induction a using QuotientGroup.induction_on with | H a => ?_
+  induction b using QuotientGroup.induction_on with | H b => ?_
+  rw [QuotientGroup.eq, Subgroup.mem_subgroupOf, DGv_HL]
+  exact (a⁻¹ * b).2⟩
+
+/-- `R → Ω` is injective for `DGv D v` (`R` is a subring of `Ω`). -/
+lemma injective_algebraMap_DGv :
+    Function.Injective (algebraMap (DGv D v).R (Genuine.Ω (Xv D v).E)) :=
+  fun _ _ h => Subtype.ext (Subtype.ext h)
+
+/-- **`PivModelFibreTrans` from the two named classical statements** (proved):
+`modelFibreTransOI_of_classical` at `DGv D v` (`A` trivial, `subsingleton_DGv_A`; `R ⊆ Ω`).
+**Uses** of `D`: only `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`. The inputs
+`SteinGaloisFibreTrans`, `SemistableNormal` are named classical statements (not verbatim
+published, see `PrimeStrip/ModelFibreStein.lean`). -/
+theorem pivModelFibreTrans_of_classical (hS : SteinGaloisFibreTrans.{0})
+    (hN : SemistableNormal.{0}) : PivModelFibreTrans D v := by
+  haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
+  haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
+  exact ModelFibreProof.modelFibreTransOI_of_classical hS hN (injective_algebraMap_DGv D v)
 
 end
 
