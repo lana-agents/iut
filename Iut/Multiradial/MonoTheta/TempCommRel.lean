@@ -158,8 +158,8 @@ set_option synthInstance.maxHeartbeats 400000 in
 -- the topology of `Δ_X^Θ` (a quotient of a subgroup of a quotient group) is slow to synthesize
 /-- **The statement `CoverCommRelClosed`** (a `Prop` definition, not proved here): the image `W`
 of `[Δ^tp_X̲, Δ^tp_X̲]` in `Δ_X^Θ` is closed in the subspace `[Δ_X^Θ, Δ_X^Θ]`:
-`closure W ∩ [Δ_X^Θ, Δ_X^Θ] ⊆ W`. Implied by the closedness of `W` (`coverCommRelClosed_of_isClosed`,
-hence by `CoverVertexLine` with WP-TCT's inputs, `coverCommRelClosed_of_vertexLine`) and by
+`closure W ∩ [Δ_X^Θ, Δ_X^Θ] ⊆ W`. Implied by the closedness of `W`
+(`coverCommRelClosed_of_isClosed`, hence by `CoverVertexLine` with WP-TCT's inputs, `coverCommRelClosed_of_vertexLine`) and by
 `CoverVertexOpen` (`coverCommRelClosed_of_vertexOpen`). No published source in this form. -/
 def CoverCommRelClosed : Prop :=
   closure (tempCommImage hH hHL O V hV : Set (deltaTheta D₂)) ∩
