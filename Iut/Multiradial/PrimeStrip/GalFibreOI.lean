@@ -81,7 +81,8 @@ variable {Ω : Type u} [Field Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K
   (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
 
 /-- Specialization is equivariant for model automorphisms (as `TempObj.ψ_sp` for morphisms). -/
-lemma sp_modelAut (X : TempObj O R A) (γ : X.Lv.L.B ≃ₐ[R] X.Lv.L.B) (e : X.Lv.c.scheme ⟶ X.Lv.c.scheme)
+lemma sp_modelAut (X : TempObj O R A) (γ : X.Lv.L.B ≃ₐ[R] X.Lv.L.B)
+    (e : X.Lv.c.scheme ⟶ X.Lv.c.scheme)
     (he : e ≫ X.Lv.c.toSpec = X.Lv.c.toSpec)
     (hj : X.Lv.j ≫ e = Spec.map (CommRingCat.ofHom (γ : X.Lv.L.B →+* X.Lv.L.B)) ≫ X.Lv.j)
     (t : X.Lv.L.B →ₐ[R] Ω) :
@@ -111,7 +112,8 @@ def liftSp (f : G ⟶ H) (t' : H.Lv.L.B →ₐ[R] Ω) : Set G.Lv.Z :=
 
 /-- The group of homeomorphisms of `Z_G` over `Z_H` preserving `liftSp f t'`. -/
 def liftSpGroup (f : G ⟶ H) (t' : H.Lv.L.B →ₐ[R] Ω) : Subgroup (G.Lv.Z ≃ₜ G.Lv.Z) where
-  carrier := {σ | (∀ x, psiS f (σ x) = psiS f x) ∧ ∀ x, σ x ∈ liftSp V hV f t' ↔ x ∈ liftSp V hV f t'}
+  carrier := {σ | (∀ x, psiS f (σ x) = psiS f x) ∧
+    ∀ x, σ x ∈ liftSp V hV f t' ↔ x ∈ liftSp V hV f t'}
   one_mem' := ⟨fun _ => rfl, fun _ => Iff.rfl⟩
   mul_mem' := by
     rintro σ τ ⟨hσ₁, hσ₂⟩ ⟨hτ₁, hτ₂⟩

@@ -28,8 +28,9 @@ This file moves the change of base point to `galOI = galClassOI O R A Ω Unit₁
 * `isRigidTo_galClassOI`, `nonempty_fibre_galClassOI` (proved: restriction of the `galClassO`
   results of `PrimeStrip/BasePoint.lean` along `galClassOI_le`);
 * **`GalFibreSurjOI`** (a statement, see below; since WP-GFSOI proved from `ModelFibreTransOI`):
-  surjectivity on fibres of morphisms between objects of `galOI`; `galFibreSurjOI_of_galFibreSurj` (formal restriction; the hypothesis is
-  refuted by WP-GFS2, so this is only a comparison of statements);
+  surjectivity on fibres of morphisms between objects of `galOI`;
+  `galFibreSurjOI_of_galFibreSurj` (formal restriction; the hypothesis is refuted by WP-GFS2, so
+  this is only a comparison of statements);
 * **`exists_tempFibre_isoOI`**: the change of base point from `GalFibreSurjOI` and the
   countability input (stated with `galO`), by iut's `GaloisLimit.exists_natIso` with tfg's
   `galoisLimitData_galOI`;

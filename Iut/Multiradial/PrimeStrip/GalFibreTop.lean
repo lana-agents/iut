@@ -109,7 +109,8 @@ lemma isOpen_sheet {U : Set Y} {I : Type*} [TopologicalSpace I] [DiscreteTopolog
   hqU.isOpenMap_subtype_val _ ((isOpen_discrete {c}).preimage continuous_snd |>.preimage
     Hq.continuous)
 
-lemma mem_sheet {U : Set Y} {I : Type*} [TopologicalSpace I] {Hq : q ⁻¹' U ≃ₜ U × I} {c : I} {e : E} :
+lemma mem_sheet {U : Set Y} {I : Type*} [TopologicalSpace I] {Hq : q ⁻¹' U ≃ₜ U × I} {c : I}
+    {e : E} :
     e ∈ sheet Hq c ↔ ∃ he : q e ∈ U, (Hq ⟨e, he⟩).2 = c := by
   constructor
   · rintro ⟨⟨e', he'⟩, hc, rfl⟩
