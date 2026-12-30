@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.MonoTheta.TempDenseKer
+import Iut.Multiradial.PrimeStrip.PivTateLoop
 import Iut.Util.SkipPremiseIndex
 
 /-!
@@ -12,7 +13,7 @@ import Iut.Util.SkipPremiseIndex
 WIP.
 -/
 
-open CategoryTheory TemperedFundamentalGroups Pi1.Orbifold GaloisLimit
+open AffOrbicurve CategoryTheory TemperedFundamentalGroups Pi1.Orbifold GaloisLimit
 
 noncomputable section
 
@@ -45,6 +46,7 @@ theorem denseRange_restrict_of_lift (hdom : IsDominating Φ 𝒢)
   intro U hU
   have hU' : (fun σ => τ * σ) ⁻¹' U ∈ nhds (1 : FibreAut Ψ) := by
     refine (continuous_const.mul continuous_id).continuousAt.preimage_mem_nhds ?_
+    change U ∈ nhds (τ * 1)
     rwa [mul_one]
   obtain ⟨S, -, hS⟩ := (FibreAut.nhds_one_hasBasis Ψ).mem_iff.mp hU'
   set n := S.card
@@ -60,14 +62,89 @@ theorem denseRange_restrict_of_lift (hdom : IsDominating Φ 𝒢)
     obtain ⟨k, hk⟩ := s.surjective ⟨p, hp⟩
     have hk' : p = (s k).1 := congrArg Subtype.val hk.symm
     subst hk'
-    rw [FibreAut.mul_app, FibreAut.restrict_app]
     have h1 : e.inv.app _ (s k).1.2 = Φ.map (f k) g := (hf k).symm
-    rw [h1, ← FibreAut.app_naturality, hα, hy, ← h1, Iso.inv_hom_id_app_apply]
+    have h2 : α.app (G.obj (s k).1.1) (e.inv.app _ (s k).1.2) = Φ.map (f k) y := by
+      rw [h1, FibreAut.app_naturality, hα]
+    have h3 : e.hom.app (s k).1.1 (Φ.map (f k) y) = τ.app _ (s k).1.2 := by
+      rw [hy, ← h1]
+      exact congrArg (τ.app _) (Iso.inv_hom_id_app_apply e _ _)
+    have key : (FibreAut.restrict G e α).app (s k).1.1 (s k).1.2 = τ.app _ (s k).1.2 :=
+      (congrArg (fun z => e.hom.app (s k).1.1 z) h2).trans h3
+    rw [FibreAut.mul_app, key]
     simp
   have := hS hmem
   simpa using this
 
 end Generic
+
+
+/-! ### Surjectivity of the covering of the special fibre for tfg's Galois objects -/
+
+section Cover
+
+variable {K : Type u} [Field K] {O : ValuationSubring K}
+  {R : Type u} [CommRing R] [Algebra K R] {A : Type u} [Group A] [MulSemiringAction A R]
+  [SMulCommClass A K R]
+
+/-- **The covering of the special fibre is surjective** (a property of one tempered object `X`):
+every point of the special fibre `Z` of the model of `X` lies under a point of the covering space
+`X.P`. With it, every geometric point `t` of the level of `X` is the first coordinate of a pair
+`(t, p)` of the tempered fibre (`TempObj.PreFibre`), at every base point. -/
+def CoverSurj (X : TempObj O R A) : Prop :=
+  Function.Surjective fun q : X.P.carrier => q.1.1
+
+omit [SMulCommClass A K R] in
+/-- `CoverSurj` is invariant under isomorphism (proved): the special fibre maps of the model
+maps of an isomorphism are inverse, and the maps of covering spaces lie over them. -/
+theorem coverSurj_of_iso {X Y : TempObj O R A} (e : X ≅ Y) (h : CoverSurj Y) : CoverSurj X := by
+  intro z
+  obtain ⟨q, hq⟩ := h (specialFibreMap e.hom.ψ e.hom.ψ_toSpec z)
+  refine ⟨e.inv.h q, Subtype.ext ?_⟩
+  change ((e.inv.h q).1.1 : X.Lv.c.scheme) = z.1
+  rw [e.inv.fst_h, congrArg Subtype.val hq, coe_specialFibreMap]
+  change (e.hom ≫ e.inv).ψ z.1 = z.1
+  rw [e.hom_inv_id]
+  rfl
+
+variable {A₁ : Type u} [Group A₁] [Subsingleton A₁] [MulSemiringAction A₁ R]
+  {X' : TempObj O R A₁} [Subsingleton X'.Lv.L.H] [Finite X'.Lv.L.H]
+  (D : IndData (OrbGal.μ₁ A A₁) X') (hX : IndFaithful X') {E : Type u} [TopologicalSpace E]
+  {p : E → X'.Lv.Z} (hp : IsUniversalCovering.{u, u, u, u} p) (hc : ∀ z, (p ⁻¹' {z}).Countable)
+
+/-- **The covering of tfg's orbifold Galois object `OrbGal.obj` is surjective** (proved), if the
+special fibre `Z` of the scheme level is connected: the covering space is `Ind_1^H Z̃` over
+`∐_S Z`; a point `z` on the copy `x` is the image of `(k, e)` with `k ∈ H` the element `(x, 1)` of
+`S × H'` (which maps the copy `1` to the copy `x`) and `e ∈ Z̃` over the fold of `z` (the
+universal covering `Z̃ → Z` is surjective, `Z` being connected). -/
+theorem coverSurj_orbGal [ConnectedSpace X'.Lv.Z] : CoverSurj (OrbGal.obj D hX hp hc) := by
+  intro z
+  haveI := hp.connectedSpace
+  obtain ⟨e, he⟩ := hp.isCoveringMap.surjective_of_connectedSpace (D.foldS hX z)
+  obtain ⟨w, hw⟩ := D.exists_inc_copy z.1
+  have hfold : (D.foldS hX z).1 = w := by
+    rw [IndData.coe_foldS, ← hw, ← Scheme.Hom.comp_apply, D.inc_fold, Scheme.Hom.id_apply]
+  refine ⟨GaloisObject.Θ (D.lv hX) (OrbGal.isUniversalCovering_proj D hX hp)
+    (OrbGal.countable_proj D hX hc) ⟨D.equivT hX (D.copy z.1, 1), e⟩, Subtype.ext ?_⟩
+  change ((D.lv hX).ρs (D.equivT hX (D.copy z.1, 1)) (D.inc₁S hX (p e))).1 = z.1
+  rw [Level.ρs_apply, IndData.inc₁S_coe]
+  change D.actHom ((D.equivT hX).symm (D.equivT hX (D.copy z.1, 1))) (D.inc 1 (p e).1) = z.1
+  rw [MulEquiv.symm_apply_apply, ← Scheme.Hom.comp_apply, D.inc_actHom, Scheme.Hom.comp_apply,
+    he, hfold]
+  simpa using hw
+
+/-- **The orbifold Galois objects `galClassO` have surjective coverings** (proved): an object of
+`galClassO` is isomorphic to `OrbGal.obj D hX …` over the universal covering of the connected
+special fibre of a scheme level (`coverSurj_orbGal`, `coverSurj_of_iso`). Uses of the
+`galClassO` conditions only: connectedness of the special fibre, triviality of `H` of the scheme
+level, and the isomorphism to the normal form. -/
+theorem coverSurj_galClassO (Ω : Type u) [Field Ω] [Algebra R Ω] (X : TempObj O R A)
+    (hX : galClassO O R A Ω OrbGal.Unit₁.{u} X) : CoverSurj X := by
+  rintro z
+  obtain ⟨Lv₁, _, _, _, _, hconn, hdim, z₀, D, hX, -, -, -, -, -, -, -, ⟨e⟩⟩ := hX
+  haveI : ConnectedSpace (GaloisObject.universalObj Lv₁ hdim z₀).Lv.Z := hconn
+  exact coverSurj_of_iso e (coverSurj_orbGal D hX _ _) z
+
+end Cover
 
 /-! ### Generic Galois data: the joint lift from geometric points on the covering -/
 
@@ -76,14 +153,6 @@ section Lift
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   (DG : Pi1.Orbifold.GaloisData k t) [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
   (O : ValuationSubring k) {V : ValuationSubring Ω} (hV : V.comap (algebraMap k Ω) = O)
-
-/-- **Every geometric point of the level carries a point of the covering** (a property of one
-tempered object `X`, at the base point `V`): for every `R`-algebra map `t : B_X → Ω` there is a
-point of the covering space `X.P` over the specialization of `t` in the special fibre of the
-model. Then the pairs `(t, p)` of the tempered fibre (`TempObj.PreFibre`) have every geometric
-point of `B_X` as first coordinate. -/
-def CoverPointSurj (X : TempObj O DG.R DG.A) : Prop :=
-  ∀ s : X.Lv.L.B →ₐ[DG.R] Ω, ∃ p : X.P.carrier, (p.1.1 : X.Lv.c.scheme) = X.Lv.sp V hV s
 
 /-- An element of `H_L` as an `R`-algebra automorphism of `Ω` (it fixes `L ⊇ R`). -/
 def galRAut (σ : Ω ≃ₐ[K₀ k t] Ω) (hσ : σ ∈ DG.HL) : Ω ≃ₐ[DG.R] Ω :=
@@ -98,15 +167,15 @@ omit [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω] in
 
 include hV in
 /-- **The joint lift of an element of `π₁ᵉᵗ`** (proved; generic, scheme case `H_L = H`). If `X`
-satisfies `CoverPointSurj`, then for every `x` in the tempered fibre of `X` and every
+satisfies `CoverSurj`, then for every `x` in the tempered fibre of `X` and every
 `τ ∈ π₁ᵉᵗ` there is `y` in the tempered fibre of `X` whose image under every morphism
 `f : X ⟶ etaleToTemp Y` is the `τ`-translate of the image of `x` (under tfg's identification
 `etaleToTempFibreIso` of the fibres of `etaleToTemp Y` with the étale fibres). Proof: `τ` is the
 action `f ↦ σ ∘ f` of some `σ ∈ H = H_L` (pi1's comparison theorem `GaloisData.equivPi1`); if
 `x` is the class of `(s, p)`, then `y` is the class of `(σ ∘ s, p')` for a point `p'` of the
-covering over the specialization of `σ ∘ s` (`CoverPointSurj`). -/
+covering over the specialization of `σ ∘ s` (`CoverSurj`). -/
 theorem exists_etale_lift (hHL : DG.HL = DG.H) (X : TempObj O DG.R DG.A)
-    (hX : CoverPointSurj DG O hV X) (x : (tempFibre O DG.R DG.A V hV).obj X)
+    (hX : CoverSurj X) (x : (tempFibre O DG.R DG.A V hV).obj X)
     (τ : etalePi1 DG.R DG.A Ω) :
     ∃ y : (tempFibre O DG.R DG.A V hV).obj X, ∀ (Y : EquivEtale DG.R DG.A)
       (f : X ⟶ (etaleToTemp O DG.R DG.A).obj Y),
@@ -120,13 +189,38 @@ theorem exists_etale_lift (hHL : DG.HL = DG.H) (X : TempObj O DG.R DG.A)
   | h q =>
     set s' : X.Lv.L.B →ₐ[DG.R] Ω :=
       (galRAut DG (σ : Ω ≃ₐ[K₀ k t] Ω) hσ : Ω →ₐ[DG.R] Ω).comp q.1.1
-    obtain ⟨p', hp'⟩ := hX s'
-    refine ⟨Quotient.mk _ ⟨(s', p'), hp'⟩, fun Y f => ?_⟩
+    obtain ⟨p', hp'⟩ := hX (X.Lv.sp V hV s')
+    refine ⟨Quotient.mk _ ⟨(s', p'), congrArg Subtype.val hp'⟩, fun Y f => ?_⟩
     rw [DG.equivPi1_symm_mk_app]
     refine AlgHom.ext fun b => ?_
     rw [DG.fibreSmul_of_mem hσ]
     rfl
 
 end Lift
+
+/-! ### At the genuine `Π_v` -/
+
+section Genuine
+
+open NumberField Anabelian Iut.Multiradial.PrimeStrip
+
+variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
+
+/-- **`TempEtaleDenseV` from `PivCountable`, `PivGalSurj`** (proved from the named debts
+`PivCountable`, `PivGalSurj`): `denseRange_restrict_of_lift` for the class `galO` with (dom)
+(`galoisLimitData_galO_V`, unconditional), transitivity of `Π_v` on the fibres of the objects of
+`galO` (`exists_fibreAut_app_eq_V`, the only place where the debts enter) and the joint lift
+`exists_etale_lift` (scheme case `H_L = H`, `DGv_HL`; coverings surjective by
+`coverSurj_galClassO`). A statement about tfg's model; not a proof of [SemiAnbd] §6 or
+[André] §4. -/
+theorem tempEtaleDenseV_of_piv (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    TempEtaleDenseV D v :=
+  denseRange_restrict_of_lift (etaleToTemp _ _ _)
+    (etaleToTempFibreIso _ (DGv D v).R (DGv D v).A (Vv D v) (Vv_comap D v))
+    galoisLimitData_galO_V.2.1 (fun X hX x y => exists_fibreAut_app_eq_V hc hs ⟨X, hX, x⟩ y)
+    (fun X hX x τ => exists_etale_lift (DGv D v) _ (Vv_comap D v) (DGv_HL D v) X
+      (coverSurj_galClassO _ X hX) x τ)
+
+end Genuine
 
 end Iut.Multiradial.MonoTheta
