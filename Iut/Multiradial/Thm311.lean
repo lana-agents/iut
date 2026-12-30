@@ -89,16 +89,18 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   Lemma 1.3.8; published), and at `V^bad` the four WP-PLC statements `PivEtaleCountable`,
   `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (debts.txt; `PivEtaleCountable` and
   `PivModelsCountable` not published in this form; `PivLevelCofinal` is proved from them, WP-PLC,
-  and `PivCountable` from `PivLevelCofinal`, WP-CTBL) and `PivGalSurj`
-  (debts.txt `PivGalSurj`, an instance of `GalFibreSurjOI`; tempered Galois theory, André). For
-  `PivGalSurj` the exact form is marked **(verify)** in the plan (§3.1 row 7); `PivGalSurj`
-  quantifies over every place of `Ω` over `O_{K_v}`, a form that is not verbatim in the literature.
-  Since WP-GALOI `PivGalSurj` is stated for tfg's class `galOI` of orbifold Galois objects with an
-  **open-immersion** model map (`PrimeStrip/GalOI.lean`). Its former form `PivGalSurjO` (tfg's
-  `galO`) is **false as formalised** unless one of two named inputs at `X̲_v` fails (WP-GFS2,
-  `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`, proved), which made the former
-  `Phase1StripHyp D` false; that counterexample is not in `galOI` (`not_galOI_coverTateObj`,
-  proved). No refutation of the current `PivGalSurj` is known; it is not proved either.
+  and `PivCountable` from `PivLevelCofinal`, WP-CTBL) and, since WP-GFSOI, `PivModelFibreTrans`
+  (debts.txt `PivModelFibreTrans`, an instance of `ModelFibreTransOI`: the automorphisms of the
+  models over `B_H` act transitively on the connected components of the fibres of the special
+  fibre maps of morphisms in tfg's class `galOI`; a statement about models only, expected true
+  from Zariski's connectedness theorem and quotients by finite groups, **not a verbatim
+  published statement**, `PrimeStrip/PivModelFibreTrans.lean`). The former conjunct `PivGalSurj`
+  (an instance of `GalFibreSurjOI`, tempered Galois theory for `galOI`; WP-GALOI) is **proved**
+  from it (`pivGalSurj_of_pivModelFibreTrans`, by `galFibreSurjOI_of_modelFibreTransOI`,
+  `PrimeStrip/GalFibreOIInd.lean`). The `galO` form `PivGalSurjO` is **false as formalised**
+  unless one of two named inputs at `X̲_v` fails (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`,
+  `not_pivGalSurjO`, proved); that counterexample is not in `galOI` (`not_galOI_coverTateObj`,
+  proved). No refutation of `PivModelFibreTrans` is known; it is not proved.
 * `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` (debts.txt `hEl`; [AbsTopI] Thm. 1.7
   (iii); published), used by `kumMOD` in (ii)(c).
 * `hDGC` (debts.txt `hDGC`), the existence half of the relative isomorphism version of the
@@ -508,8 +510,8 @@ theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
       (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj),
-    fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2,
-      Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.2 v hv).2⟩⟩
+    fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named

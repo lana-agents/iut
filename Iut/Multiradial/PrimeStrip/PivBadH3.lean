@@ -51,10 +51,11 @@ reduces H3 at `v ∈ V^bad` to `PivCountable D v` and one further input (tempere
 
 What remains for H3 at `V^bad`: `PivCountable D v` (MR18, `PrimeStrip/PivTemp.lean`) and
 `PivGalSurj D v` (tempered Galois theory, `GalFibreSurjOI` in `PrimeStrip/GalOI.lean`, for tfg's
-open-immersion class `galOI`; since WP-GALOI). Its former form `PivGalSurjO D v` (`GalFibreSurj`,
-class `galO`) is false as formalised unless a named input fails (WP-GFS2,
-`PrimeStrip/PivGalSurjFalse.lean`); that counterexample is not in `galOI`
-(`PrimeStrip/GalOICounter.lean`).
+open-immersion class `galOI`; since WP-GALOI). Since WP-GFSOI `PivGalSurj D v` is proved from
+`PivModelFibreTrans D v` (`PrimeStrip/PivModelFibreTrans.lean`), a statement about models only.
+Its former form `PivGalSurjO D v` (`GalFibreSurj`, class `galO`) is false as formalised unless a
+named input fails (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`); that counterexample is not in
+`galOI` (`PrimeStrip/GalOICounter.lean`).
 -/
 
 noncomputable section
@@ -220,9 +221,11 @@ lemma DGv_HL : (DGv D v).HL = (DGv D v).H := rfl
 
 /-- **Input: surjectivity on fibres** of morphisms between orbifold Galois objects **with an
 open-immersion model map** (tfg's `galOI`) of the presentation of `X̲_v`, at every base point
-(`GalFibreSurjOI`, `PrimeStrip/GalOI.lean`). Named unproved input and a conjunct of
-`Phase1StripHyp`; expected true (connected tempered coverings, [Andre] Ch. III, not checked
-line by line, not a verbatim published statement for tfg's category). Since WP-GALOI; it
+(`GalFibreSurjOI`, `PrimeStrip/GalOI.lean`). Since WP-GFSOI **proved** from the named input
+`PivModelFibreTrans D v` (`pivGalSurj_of_pivModelFibreTrans`,
+`PrimeStrip/PivModelFibreTrans.lean`), which replaces it as a conjunct of `Phase1StripHyp`
+(classically: connected tempered coverings, [Andre] Ch. III, not checked line by line, not a
+verbatim published statement for tfg's category). Since WP-GALOI; it
 replaces `PivGalSurjO` (the same for tfg's `galO`), which is **false as formalised** unless one
 of two named inputs at `X̲_v` fails (WP-GFS2, `not_pivGalSurjO`,
 `PrimeStrip/PivGalSurjFalse.lean`). That counterexample is not in `galOI`

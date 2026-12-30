@@ -427,8 +427,8 @@ theorem tempCommRelClosedV_of_vertexOpen (h : TempVertexOpenV hv) : TempCommRelC
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` from relative closedness** (a
 reduction, not a proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with
 `thetaCommTempV_of_relClosed`. Remaining inputs: `ThetaYddCompatV` (proved by
-`thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable`, `PivGalSurj` (Phase I debts of
-`Π_v`), the statement `TempDenseV` (proved from the named debt `TempEtaleDenseV` + `PivCountable`,
+`thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable` (Phase I debt of `Π_v`), `PivGalSurj`
+(proved from `PivModelFibreTrans`, #139), the statement `TempDenseV` (proved from the named debt `TempEtaleDenseV` + `PivCountable`,
 `PivGalSurj`) and the named debt `TempCommRelClosedV` (no published source, possibly false as
 formalised). Compared with `etThCor219Cyc_thetaClassV_of_top`, `NikolovSegalLCSClosed`,
 `SmoothCurvePi1TFG` and `TempVertexLineV` are not used. -/

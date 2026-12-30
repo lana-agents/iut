@@ -27,9 +27,10 @@ This file moves the change of base point to `galOI = galClassOI O R A Ω Unit₁
   is **equivalent** to its `galOI` form (`hctblOI_iff`); it is kept with `galO`.
 * `isRigidTo_galClassOI`, `nonempty_fibre_galClassOI` (proved: restriction of the `galClassO`
   results of `PrimeStrip/BasePoint.lean` along `galClassOI_le`);
-* **`GalFibreSurjOI`** (named debt, see below): surjectivity on fibres of morphisms between
-  objects of `galOI`; `galFibreSurjOI_of_galFibreSurj` (formal restriction; the hypothesis is
-  refuted by WP-GFS2, so this is only a comparison of statements);
+* **`GalFibreSurjOI`** (a statement, see below; since WP-GFSOI proved from `ModelFibreTransOI`):
+  surjectivity on fibres of morphisms between objects of `galOI`;
+  `galFibreSurjOI_of_galFibreSurj` (formal restriction; the hypothesis is refuted by WP-GFS2, so
+  this is only a comparison of statements);
 * **`exists_tempFibre_isoOI`**: the change of base point from `GalFibreSurjOI` and the
   countability input (stated with `galO`), by iut's `GaloisLimit.exists_natIso` with tfg's
   `galoisLimitData_galOI`;
@@ -48,31 +49,30 @@ one; only the named hypothesis on fibre maps is restricted to `galOI`.
 
 ## Status of `GalFibreSurjOI`
 
-**Not proved.** Expected true: an object of `galOI` presents (in the intended reading) a
-**connected** tempered covering (its level `B` has no nontrivial idempotents, its model map `j` is
-an open immersion, its covering part is the universal covering of the special fibre), and
-morphisms between connected objects of a Galois category are surjective on fibres. Source for the
-classical statement: [Andre] = Y. André, *Period mappings and differential equations. From ℂ to
-ℂ_p*, MSJ Memoirs 12 (2003), Ch. III (tempered fundamental groups, Galois theory of tempered
-coverings); **not in `references/`, not checked line by line**, and tfg's category `TempObj` is
-not compared with André's, so this is **not a verbatim published statement** for tfg's objects.
-The WP-GFS2 counterexample does **not** apply to `galOI`: its object `H` is not in `galOI`
-(`not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`, proved). No counterexample for `galOI`
-is known; not shown false or ill-posed. Reductions (formal): `galFibreSurjOI_iff_lift`,
-`galFibreSurjOI_iff_trans` (transitivity of `temperedPi1` on the fibres of the objects of `galOI`).
+**Reduced (WP-GFSOI) to a statement about models only.** `galFibreSurjOI_of_modelFibreTransOI`
+(`PrimeStrip/GalFibreOIInd.lean`, proved, standard axioms) derives `GalFibreSurjOI` from
+`ModelFibreTransOI` (`PrimeStrip/GalFibreOI.lean`): for every morphism `f : G ⟶ H` of objects of
+`galOI`, the automorphisms `(γ, e)` of the level and model of `G` over `f` (`γ ∘ f.φ = f.φ`,
+`j ≫ e = Spec γ ≫ j`, `e ≫ f.ψ = f.ψ`) act transitively on the connected components of every
+fibre of the special fibre map `f.ψ_s : Z_G → Z_H`. The covering-space part is general topology
+(`PrimeStrip/GalFibreTop.lean`, a clopen argument in `Z_G ×_{Z_H} P_H`), the induced levels are
+handled in `PrimeStrip/GalFibreOIInd.lean` (copy maps, lifting geometric points, surjectivity of
+the model map onto a copy). `ModelFibreTransOI` is **not proved**: expected true (Zariski's
+connectedness theorem for the quotient of the model of `G` by the automorphisms over `B_H`,
+mapping birationally to the normal model of `H`; quotients by finite groups), **not a verbatim
+published statement**; see `PivModelFibreTrans` (`PrimeStrip/PivModelFibreTrans.lean`).
 
-**Proof route (not formalised).** For `f : G ⟶ H` in `galOI` and a class `[(t', p')]` in the
-fibre of `H`:
-1. the model map `f.ψ : 𝒯_G → 𝒯_H` is surjective (`𝒯_G` projective over `O`, so `f.ψ` is closed;
-   its image contains `j_H(Spec B_H)` once `Spec B_G → Spec B_H` is surjective, and `j_H` is
-   dominant). This step does not use the open-immersion condition.
-2. `t'` lifts to a geometric point `t` of `B_G` (tfg's `exists_comp_eq_of_etale`, componentwise
-   on the induced level).
-3. Some lift `t` and some `p` over `sp t` with `f.h p` in the `H⁰`-orbit of `p'` exist. This step
-   is the content of André's theory: it compares the Galois action on the lifts of `t'` with the
-   deck action on the universal coverings of the special fibres. It is the step that fails for
-   WP-GFS2's object, whose model map has degree `2` onto its image. Neither tfg nor iut contains it.
-Steps 1 and 2 alone do not give `GalFibreSurjOI`. So it stays a named debt.
+The steps of the former proof route (recorded by WP-GALOI) are now formalised: (1) the model map
+hits the whole copy (`GalFibreInd.inc_mem_range_ψ`), (2) geometric points lift on copies in the
+image (`GalFibreInd.exists_lift_of_copy`), (3) the comparison of the Galois action on lifts with
+the deck action is `GalFibreTop.exists_eq_of_trans`, given `ModelFibreTrans`.
+
+Classical source for the statement itself: [Andre] = Y. André, *Period mappings and differential
+equations. From ℂ to ℂ_p*, MSJ Memoirs 12 (2003), Ch. III (Galois theory of tempered coverings);
+**not in `references/`, not checked line by line**, and tfg's category `TempObj` is not compared
+with André's. The WP-GFS2 counterexample does **not** apply to `galOI` (`not_galOI_coverTateObj`,
+`PrimeStrip/GalOICounter.lean`, proved). Equivalent forms (formal): `galFibreSurjOI_iff_lift`,
+`galFibreSurjOI_iff_trans`.
 -/
 
 universe u v w
@@ -192,12 +192,12 @@ theorem hctblOI_iff :
 
 variable (O R A Ω) in
 /-- **Surjectivity on fibres of morphisms between orbifold Galois objects with an open-immersion
-model map** (tfg's `galOI`), at every base point. **Named unproved input** (`scripts/debts.txt`),
-the corrected form of `GalFibreSurj` (which is about `galO` and is false given a topological
-double cover, WP-GFS2). Expected true (morphisms between connected tempered coverings are
-surjective on fibres: [Andre] Ch. III, not in `references/`, not checked line by line); **not a
-verbatim published statement** for tfg's category (not compared with André's). The WP-GFS2
-counterexample is not in `galOI` (`not_galOI_coverTateObj`); no counterexample is known. -/
+model map** (tfg's `galOI`), at every base point. The corrected form of `GalFibreSurj` (which is
+about `galO` and is false given a topological double cover, WP-GFS2). Since WP-GFSOI **proved
+from the named input `ModelFibreTransOI`** (`galFibreSurjOI_of_modelFibreTransOI`,
+`PrimeStrip/GalFibreOIInd.lean`), a statement about models only; no longer a named debt itself.
+Classically: morphisms between connected tempered coverings are surjective on fibres ([Andre]
+Ch. III, not in `references/`, not checked line by line; not verbatim for tfg's category). -/
 def GalFibreSurjOI : Prop :=
   ∀ (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O) (G H : TempObj O R A),
     galOI O R A Ω G → galOI O R A Ω H → ∀ f : G ⟶ H,
