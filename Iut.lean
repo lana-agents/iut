@@ -648,6 +648,7 @@ import Iut.Multiradial.PrimeStrip.FieldLiftNF
 import Iut.Multiradial.PrimeStrip.Full
 import Iut.Multiradial.PrimeStrip.GalFibreCounter
 import Iut.Multiradial.PrimeStrip.GalFibreSurjEquiv
+import Iut.Multiradial.PrimeStrip.GalFibreTop
 import Iut.Multiradial.PrimeStrip.GalModelLift
 import Iut.Multiradial.PrimeStrip.GalModelLiftComap
 import Iut.Multiradial.PrimeStrip.GalModelRigid
