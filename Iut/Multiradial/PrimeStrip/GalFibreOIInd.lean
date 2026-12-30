@@ -388,6 +388,7 @@ variable {X₁ X₂ : TempObj O R A₁} [Subsingleton X₁.Lv.L.H] [Finite X₁.
   (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
 
 set_option maxHeartbeats 800000 in
+-- the proof unfolds the induced levels of both `OrbGal` objects (about 16 s locally)
 /-- **The lifting condition for morphisms of `OrbGal` objects** (proved). For orbifold Galois
 objects `OrbGal.obj D₁ …`, `OrbGal.obj D₂ …` (induced from scheme levels with trivial `H`, `B'_G`
 connected, `B'_H` a domain, dominant model maps `j`), every morphism satisfies
