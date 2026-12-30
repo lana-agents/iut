@@ -76,7 +76,7 @@ of `Π^tp` in `Π̂`, then the étale Kummer class `κ_n(η_j)` at the level) is
 tfg has no density statement for `temperedToEtale`.
 
 **Fix (F2), done in WP-F2 by route (a):** iut already has a change of base point for tfg's
-tempered fibre functors (`PrimeStrip/BasePoint.lean`, `exists_tempFibre_iso`; at `Π_v`:
+tempered fibre functors (`PrimeStrip/GalOI.lean`, `exists_tempFibre_isoOI`; at `Π_v`:
 `MonoTheta.nonempty_fibreIso_V`, from the debts `PivCountable` and `PivGalSurj`). It conjugates the
 image in the étale group by an inner automorphism (`temperedToEtale_conjEquiv`). The value of the
 class at an element acting trivially on `μ_n` only depends on that image

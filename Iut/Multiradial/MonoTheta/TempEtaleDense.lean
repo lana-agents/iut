@@ -13,7 +13,8 @@ import Iut.Util.SkipPremiseIndex
 WP-TDV (PR #135, `MonoTheta/TempDenseKer.lean`) reduced `TempDenseV` to the named statement
 `TempEtaleDenseV D v`: tfg's comparison homomorphism `temperedToEtale : Π_v → π₁ᵉᵗ(X̲_v)` has dense
 range at the base point `Vv D v`. This file proves `TempEtaleDenseV D v` from **transitivity of
-`Π_v` on the fibres of a dominating subclass of tfg's orbifold Galois objects `galO`** at `Vv D v`
+`Π_v` on the fibres of a dominating subclass of tfg's orbifold Galois objects `galO`** (intended:
+`galOI`) at `Vv D v`
 (`tempEtaleDenseV_of_trans`), hence from the Phase I debts `PivCountable`, `PivGalSurj`
 (`tempEtaleDenseV_of_piv`, `tempDenseV_of_piv`). `TempEtaleDenseV` is therefore **no longer a
 named debt**.
@@ -46,7 +47,8 @@ named debt**.
 * At the genuine `Π_v`: **`tempEtaleDenseV_of_trans`** (no named debt): `TempEtaleDenseV D v` from
   transitivity of `Π_v` on the fibres at `Vv D v` of the objects of a class `𝒢 ⊆ galO` with
   (dom); **`tempEtaleDenseV_of_piv`**, `tempDenseV_of_piv`: from `PivCountable`, `PivGalSurj`
-  (`𝒢 = galO`, (dom) `galoisLimitData_galO_V`, transitivity `exists_fibreAut_app_eq_V`).
+  (`𝒢 = galOI`, `galClassOI_le`, (dom) `galoisLimitData_galOI_V`, transitivity
+  `exists_fibreAut_app_eq_V`).
 
 ## Inputs actually used
 
@@ -55,19 +57,18 @@ and on the tempered coverings `etaleToTemp Y`; of `π₁ᵉᵗ` only pi1's compa
 `equivPi1` (every element acts by a Galois element `σ ∈ H`); of the objects of `𝒢` only (dom),
 the transitivity hypothesis and their membership in `galO` (through `coverSurj_galClassO`). The
 named debts `PivCountable`, `PivGalSurj` enter `tempEtaleDenseV_of_piv` only through
-`exists_fibreAut_app_eq_V` (transitivity on the fibres of `galO`).
+`exists_fibreAut_app_eq_V` (transitivity on the fibres of `galOI`).
 
 ## Caveats
 
 * This is a statement about **tfg's model** (`temperedPi1`, `temperedToEtale`); it is not a proof
   of [SemiAnbd] §6 (`references/semianbd.txt` l.3436–3446) or of [André] §4.5, which concern
   André's tempered group and its profinite completion.
-* **Vacuity on main.** On main `PivGalSurj` is the `galO` form, FALSE as formalised unless
-  `TateLevelGalV` or `FourGonCoverV` fails (WP-GFS2); transitivity on the fibres of `galO` at
-  `Vv D v` implies surjectivity of the fibre maps at `Vv D v` (`surjective_map_of_transitive`), so
-  the `galO` instance of `tempEtaleDenseV_of_trans` may be vacuous as well. The intended instance
-  is tfg's open-immersion class `galOI` (PR #130: `PivGalSurj := GalFibreSurjOI`, a named debt,
-  expected true, no published source verbatim for tfg's category).
+* **Vacuity.** `PivGalSurj` is `GalFibreSurjOI` (PR #130): open, expected true, not shown false.
+  Its `galO` form `PivGalSurjO` is refuted (WP-GFS2, unless `TateLevelGalV` or `FourGonCoverV`
+  fails) and has no consumer here; transitivity on the fibres of `galO` at `Vv D v` would imply
+  surjectivity of the fibre maps (`surjective_map_of_transitive`), so the `galO` instance of
+  `tempEtaleDenseV_of_trans` is not used. No published source verbatim for tfg's category.
 -/
 
 open AffOrbicurve AlgebraicGeometry CategoryTheory TemperedFundamentalGroups Pi1.Orbifold
@@ -271,9 +272,9 @@ functor `PhiV D v` at `Vv D v`, and assume that `Π_v` acts transitively on the 
 objects of `𝒢` (at the base point `Vv D v` only). Then tfg's comparison map has dense range:
 `denseRange_restrict_of_lift` with the joint lift `exists_etale_lift` (scheme case `H_L = H`,
 `DGv_HL`; the coverings of the objects of `galO` are surjective, `coverSurj_galClassO`).
-Uses of `𝒢`: only (dom), transitivity and `𝒢 ⊆ galO`. Intended instances: `galO` (main) and
-tfg's open-immersion class `galOI ⊆ galO` (`galClassOI_le`, PR #130). A statement about tfg's
-model; not a proof of [SemiAnbd] §6 or [André] §4. -/
+Uses of `𝒢`: only (dom), transitivity and `𝒢 ⊆ galO`. Intended instance: tfg's
+open-immersion class `galOI ⊆ galO` (`galClassOI_le`, PR #130); the `galO` instance is refuted.
+A statement about tfg's model; not a proof of [SemiAnbd] §6 or [André] §4. -/
 theorem tempEtaleDenseV_of_trans
     (𝒢 : ObjectProperty (TempObj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A))
     (hle : ∀ X, 𝒢 X → galO (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
@@ -287,14 +288,13 @@ theorem tempEtaleDenseV_of_trans
       (coverSurj_galClassO _ X (hle X hX)) x τ)
 
 /-- **`TempEtaleDenseV` from `PivCountable`, `PivGalSurj`** (proved from the named debts
-`PivCountable`, `PivGalSurj`): `tempEtaleDenseV_of_trans` for `𝒢 = galO`, with (dom) from
-`galoisLimitData_galO_V` (unconditional) and transitivity from `exists_fibreAut_app_eq_V` (the
-only place where the debts enter). **Caveat (vacuity):** on main `PivGalSurj` is the `galO` form,
-FALSE as formalised unless `TateLevelGalV` or `FourGonCoverV` fails (WP-GFS2); PR #130 replaces it
-by the `galOI` form, for which `tempEtaleDenseV_of_trans` applies with `𝒢 = galOI`. -/
+`PivCountable`, `PivGalSurj`): `tempEtaleDenseV_of_trans` for `𝒢 = galOI` (`galClassOI_le`), with
+(dom) from `galoisLimitData_galOI_V` (unconditional) and transitivity from
+`exists_fibreAut_app_eq_V` (the only place where the debts enter). **Caveat:** `PivGalSurj` is
+`GalFibreSurjOI`: open, expected true; its `galO` form is refuted (WP-GFS2) and not used here. -/
 theorem tempEtaleDenseV_of_piv (hc : PivCountable D v) (hs : PivGalSurj D v) :
     TempEtaleDenseV D v :=
-  tempEtaleDenseV_of_trans _ (fun _ h => h) galoisLimitData_galO_V.2.1
+  tempEtaleDenseV_of_trans _ (fun _ h => galClassOI_le _ _ _ _ _ h) galoisLimitData_galOI_V.2.1
     (fun X hX x y => exists_fibreAut_app_eq_V hc hs ⟨X, hX, x⟩ y)
 
 /-- **`TempDenseV` from `PivCountable`, `PivGalSurj`** (proved from the named debts

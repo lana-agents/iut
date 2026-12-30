@@ -121,10 +121,11 @@ are conjoined, with (i), in `thm311`, `Multiradial/Thm311.lean`). Part by part:
 imported here) bundles classical inputs that are already named debts of `scripts/debts.txt`:
 `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8), the four WP-PLC statements on finite étale covers
 and regular models of `X̲_v` (`PivLevelCofinal` and `PivCountable` are proved from them) and
-`PivGalSurj` (tempered Galois theory, [André]). It has a line of its own in
-`scripts/debts.txt`. **`PivGalSurj` is false as formalised** unless one of two named inputs
-fails (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`, `not_phase1StripHyp`), so
-`Phase1StripHyp D` is false and the Phase I theorem is vacuous modulo these inputs.
+`PivGalSurj` (tempered Galois theory, [André]; since WP-GALOI for tfg's open-immersion class
+`galOI`). It has a line of its own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
+class `galO`) is false as formalised unless one of two named inputs fails (WP-GFS2,
+`PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`); its counterexample is not in `galOI`
+(`PrimeStrip/GalOICounter.lean`), and no refutation of the current `Phase1StripHyp D` is known.
 (The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`, is proved:
 `PrimeStrip.pivRatPoint`, see `Plans/MR30Phase1.md` §3.2.)
 -/

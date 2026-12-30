@@ -26,10 +26,10 @@ reduces H3 at `v ∈ V^bad` to `PivCountable D v` and one further input (tempere
 * `quotient_of_conj`: the quotient property transfers along an isomorphism `T ≃ₜ* T'` which
   intertwines the two maps up to an inner automorphism of the target;
 * **`tempQuotient_of_ratPoint`** (any Galois data with `H_L = H`): given a rational point,
-  `GalFibreSurj` and a dominating sequence of pointed Galois objects at `V`, the map
+  `GalFibreSurjOI` and a dominating sequence of pointed Galois objects at `V`, the map
   `Π^tp_V → G_k` is surjective with open images of open subgroups: choose `V' ≤ A`
   (`ValuationSubring.exists_le_comap_eq`), compare `tempFibre V ≅ tempFibre V'`
-  (`exists_tempFibre_iso`), use the compact lift `D_A → Π^tp_{V'}` (`Kummer.galA`,
+  (`exists_tempFibre_isoOI`), use the compact lift `D_A → Π^tp_{V'}` (`Kummer.galA`,
   `Kummer.piToGk_galA_surjective`) at `V'`, and transport by conjugation
   (`temperedToEtale_conjEquiv`);
 * `quotient_of_ker`: the quotient property transfers from `a ∘ t` to `b ∘ j ∘ t` when
@@ -50,8 +50,11 @@ reduces H3 at `v ∈ V^bad` to `PivCountable D v` and one further input (tempere
   elliptic); `tempPiv_quotient` is `tempPiv_quotient_of_ratPoint` applied to it.
 
 What remains for H3 at `V^bad`: `PivCountable D v` (MR18, `PrimeStrip/PivTemp.lean`) and
-`PivGalSurj D v` (tempered Galois theory, `GalFibreSurj` in `PrimeStrip/BasePoint.lean`;
-false as formalised unless a named input fails, WP-GFS2's `PrimeStrip/PivGalSurjFalse.lean`).
+`PivGalSurj D v` (tempered Galois theory, `GalFibreSurjOI` in `PrimeStrip/GalOI.lean`, for tfg's
+open-immersion class `galOI`; since WP-GALOI). Its former form `PivGalSurjO D v` (`GalFibreSurj`,
+class `galO`) is false as formalised unless a named input fails (WP-GFS2,
+`PrimeStrip/PivGalSurjFalse.lean`); that counterexample is not in `galOI`
+(`PrimeStrip/GalOICounter.lean`).
 -/
 
 noncomputable section
@@ -215,16 +218,33 @@ attribute [local instance low] Classical.propDecidable
 `Xv_pm`; both groups are `Hgp … false`). -/
 lemma DGv_HL : (DGv D v).HL = (DGv D v).H := rfl
 
-/-- **Input: surjectivity on fibres** of morphisms between orbifold Galois objects of the
-presentation of `X̲_v`, at every base point (`GalFibreSurj`). This is a named unproved input and
-a conjunct of `Phase1StripHyp`. It is **false as formalised** unless one of two named inputs
-at `X̲_v` fails (WP-GFS2, proved: `not_pivGalSurj`, `PrimeStrip/PivGalSurjFalse.lean`): the
-side conditions `TateLevelGalV` of the Tate level and a topological double cover
-`FourGonCoverV` (both expected true, not proved). Then `Phase1StripHyp D` is false
-(`not_phase1StripHyp`) and the Phase I theorem is vacuous. -/
+/-- **Input: surjectivity on fibres** of morphisms between orbifold Galois objects **with an
+open-immersion model map** (tfg's `galOI`) of the presentation of `X̲_v`, at every base point
+(`GalFibreSurjOI`, `PrimeStrip/GalOI.lean`). Named unproved input and a conjunct of
+`Phase1StripHyp`; expected true (connected tempered coverings, [Andre] Ch. III, not checked
+line by line, not a verbatim published statement for tfg's category). Since WP-GALOI; it
+replaces `PivGalSurjO` (the same for tfg's `galO`), which is **false as formalised** unless one
+of two named inputs at `X̲_v` fails (WP-GFS2, `not_pivGalSurjO`,
+`PrimeStrip/PivGalSurjFalse.lean`). That counterexample is not in `galOI`
+(`not_galOI_coverTateObj`, `PrimeStrip/GalOICounter.lean`); no counterexample to `PivGalSurj` is
+known. -/
 def PivGalSurj : Prop :=
+  GalFibreSurjOI (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
+    (Genuine.Ω (Xv D v).E)
+
+/-- **The former input `PivGalSurj` (before WP-GALOI)**: `GalFibreSurj` for tfg's class `galO` at
+the presentation of `X̲_v`. Kept only for the refutation of WP-GFS2: it is **false as formalised**
+unless `TateLevelGalV` or `FourGonCoverV` fails (`not_pivGalSurjO`,
+`PrimeStrip/PivGalSurjFalse.lean`). No consumer. It implies `PivGalSurj`
+(`pivGalSurj_of_pivGalSurjO`, formal restriction). -/
+def PivGalSurjO : Prop :=
   GalFibreSurj (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A
     (Genuine.Ω (Xv D v).E)
+
+/-- `PivGalSurjO` implies `PivGalSurj` (formal restriction along tfg's `galClassOI_le`; only a
+comparison: the hypothesis is refuted modulo two named inputs). -/
+theorem pivGalSurj_of_pivGalSurjO (h : PivGalSurjO D v) : PivGalSurj D v :=
+  galFibreSurjOI_of_galFibreSurj h
 
 /-- **`X̲_v` has a rational point** (a `RatPoint` of its Galois data: a place of `Ω` containing
 `K_v` whose residues on the function field of `X̲_v` lie in `K_v`). Proved

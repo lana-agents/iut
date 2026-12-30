@@ -102,11 +102,12 @@ the four statements on finite étale covers and regular models of `X̲_v` of WP-
 (`PrimeStrip/PivLevelCofinalModels.lean`): `PivEtaleCountable` and `PivModelsCountable` (**not
 published in this form**; consequences of [SGA1] and Krasner's lemma, resp. of [Liu] §9.2–9.3),
 `PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7), and
-`PivGalSurj` (tempered Galois theory; **false as formalised** unless `TateLevelGalV` or
-`FourGonCoverV` fails, WP-GFS2, `not_phase1StripHyp`). Since WP-CTBL the countability input
-`PivCountable` is proved from `PivLevelCofinal`; since WP-PLC `PivLevelCofinal` is proved from
-the four statements (`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`) and is no
-longer a conjunct. -/
+`PivGalSurj` (tempered Galois theory; since WP-GALOI for tfg's open-immersion class `galOI`,
+`PrimeStrip/GalOI.lean`: not proved, no refutation known; its former `galO` form `PivGalSurjO` is
+refuted modulo `TateLevelGalV`, `FourGonCoverV`, `PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL
+the countability input `PivCountable` is proved from `PivLevelCofinal`; since WP-PLC
+`PivLevelCofinal` is proved from the four statements (`pivLevelCofinal_of_classical`,
+`Phase1StripHyp.pivLevelCofinal`) and is no longer a conjunct. -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
     ∀ v : Vnon D, v ∈ D.VBad → (PivEtaleCountable D v ∧ PivRegularModel D v ∧
