@@ -104,9 +104,10 @@ set_option maxHeartbeats 1000000 in
 theorem thetaRootTempV_of_field (hF : ThetaRootFieldV hv) : ThetaRootTempV hv :=
   thetaRootTempV_of hv (coverEtaleV D v) hF
 
-open Iut.Anabelian in
 set_option maxHeartbeats 1000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
+open Iut.Anabelian in
+open scoped Classical in
 /-- **`ThetaRootFieldV` holds** (WP-TRF): an instance of `CoordChange.thetaRootField_of`, whose
 two hypotheses come from the record-model condition `isThetaRootModel_Xv` (the field
 `bad_theta_model` of `D`): `|E_v(K_v)[ℓ]| = ℓ²` (transported to the Tate model by `C`,
@@ -121,9 +122,10 @@ theorem thetaRootFieldV : ThetaRootFieldV hv := by
     Nat.sub_add_cancel (by rw [hlev]; exact hp.one_le)
   have hcard' : Nat.card ((tateS hv).t.tateCurve.toAffine.torsion (Xv D v).level) =
       (Xv D v).level ^ 2 := by
-    rw [← CoordChange.card_torsionBy_vc (tateS hv).hC, hlev]
-    rw [← hlev]
-    exact hcard
+    rw [← CoordChange.card_torsionBy_vc (tateS hv).hC]
+    have h := hcard
+    rw [← hlev] at h
+    exact h
   refine CoordChange.thetaRootField_of (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
     (tateS hv).hC hodd hj hcard' ?_
   rintro P ⟨ζ, hζ, hPζ⟩
