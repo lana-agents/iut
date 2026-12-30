@@ -18,9 +18,9 @@ presentation `DGv D v` of `X̲_v`. **`pivGalSurj_of_pivModelFibreTrans`** (prove
 **Uses**: of `D` only through `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`.
 -/
 
-universe u
 
-open TemperedFundamentalGroups Iut.Multiradial.PrimeStrip.GalFibreInd
+open CategoryTheory NumberField TemperedFundamentalGroups Iut.Anabelian Iut.Frobenioid
+  Iut.Multiradial.PrimeStrip.GalFibreInd
 
 namespace Iut.Multiradial.PrimeStrip
 
