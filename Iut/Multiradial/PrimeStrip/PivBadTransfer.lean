@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.PivBad
-import Iut.Multiradial.PrimeStrip.BasePoint
+import Iut.Multiradial.PrimeStrip.GalOI
 import TemperedFundamentalGroups.Tempered.GaloisQuotient
 import CurvesJacobian.Kummer.JacobianPi1
 
@@ -15,9 +15,10 @@ import CurvesJacobian.Kummer.JacobianPi1
   transfers along an isomorphism intertwining two maps up to an inner automorphism;
 * `quotient_of_ker`: it transfers from `a ∘ t` to `b ∘ j ∘ t` when `ker a ⊆ ker (b ∘ j)`;
 * **`tempQuotient_of_ratPoint`**: for Galois data with `H_L = H`, a rational point,
-  `GalFibreSurj` and a dominating sequence of pointed Galois objects at `V`, the map
+  `GalFibreSurjOI` (for tfg's open-immersion class `galOI`, since WP-GALOI; before, the refuted
+  `GalFibreSurj` for `galO`) and a dominating sequence of pointed Galois objects at `V`, the map
   `Π^tp_V → G_k` is surjective with open images of open subgroups (compact lift `Kummer.galA` at a
-  base point `V' ≤ A`, moved to `V` by `exists_tempFibre_iso`).
+  base point `V' ≤ A`, moved to `V` by `exists_tempFibre_isoOI`).
 -/
 
 noncomputable section
@@ -123,19 +124,19 @@ set_option synthInstance.maxHeartbeats 200000 in
 -- `DivisionMonoid (Pi D)` (a quotient of a subgroup of a Galois group) is slow to find
 include hp hR in
 /-- **`Π^tp_V → G_k` is a quotient map, from a rational point and the countability input**
-(scheme case `H_L = H`): given a `k`-rational point `x`, `GalFibreSurj` and a sequence of
+(scheme case `H_L = H`): given a `k`-rational point `x`, `GalFibreSurjOI` and a sequence of
 pointed orbifold Galois objects at `V` dominating all of them, `Π^tp_V → G_k` is surjective and
 maps open subgroups to open subgroups. -/
 theorem tempQuotient_of_ratPoint (hHL : D.HL = D.H) (x : RatPoint D)
     (hctbl : ∃ s : ℕ → PtGal (tempFibre O D.R D.A V hV) (galO O D.R D.A Ω),
       ∀ q, ∃ n, Nonempty (s n ⟶ q))
-    (hsurj : GalFibreSurj O D.R D.A Ω) :
+    (hsurj : GalFibreSurjOI O D.R D.A Ω) :
     Function.Surjective ((piToGk D).comp (tempToPi D O V hV)) ∧
       ∀ U : Subgroup (TempPi D O V hV), IsOpen (U : Set (TempPi D O V hV)) →
         IsOpen (U.map ((piToGk D).comp (tempToPi D O V hV)) : Set (Gk k Ω)) := by
   obtain ⟨V', hV'A, hV'⟩ := ValuationSubring.exists_le_comap_eq (A := x.A) (O := O)
     (hk := x.hk) (hkres := fun _ => rfl)
-  obtain ⟨η⟩ := exists_tempFibre_iso V hV V' hV' hp hR hctbl hsurj
+  obtain ⟨η⟩ := exists_tempFibre_isoOI V hV V' hV' hp hR hctbl hsurj
   have hlift := quotient_of_compact_lift ((piToGk D).comp (tempToPi D O V' hV'))
     ((continuous_piToGk D).comp (continuous_tempToPi D O V' hV'))
     (galA D O V' hV' x.A x.hk x.hkres hHL hV'A)

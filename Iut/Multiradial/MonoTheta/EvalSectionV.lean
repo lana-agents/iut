@@ -353,7 +353,7 @@ theorem augTemp_evalSecV (σ : GKV D v) : augTemp D v (evalSecV x ht V' hV' hV'A
     (augT_evalSecAt x ht V' hV' hV'A) σ
 
 /-- **The change of base point exists from the two debts** `PivCountable`, `PivGalSurj`
-(`PrimeStrip.exists_tempFibre_iso`; pass-through of both). -/
+(`PrimeStrip.exists_tempFibre_isoOI`; pass-through of both). -/
 theorem nonempty_fibreIso_V (hc : PivCountable D v) (hs : PivGalSurj D v) :
     Nonempty (tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Vv D v)
       (Vv_comap D v) ≅
@@ -361,7 +361,7 @@ theorem nonempty_fibreIso_V (hc : PivCountable D v) (hs : PivGalSurj D v) :
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   haveI : Finite (DGv D v).A := inferInstanceAs (Finite (Genuine.galoisData _ _ _ false).A)
-  exact exists_tempFibre_iso (Vv D v) (Vv_comap D v) V' hV'
+  exact exists_tempFibre_isoOI (Vv D v) (Vv_comap D v) V' hV'
     (AdicCompletion.exists_prime_canonical (D.V.sectFin v).maximalIdeal)
     (Pi1.Orbifold.GaloisData.ringKrullDim_R _) (hctbl_of_pivCountable D v hc) hs
 
