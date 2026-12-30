@@ -325,6 +325,134 @@ lemma copy_ρ_inc (g : (D.lv hX).L.H) (x : D.S) (w : X'.Lv.c.scheme) :
 
 end Sp
 
+section OrbGal
+
+variable {A₁ : Type u} [Group A₁] [Subsingleton A₁] [MulSemiringAction A₁ R]
+
+section Theta
+
+variable {X' : TempObj O R A₁} [Subsingleton X'.Lv.L.H] [Finite X'.Lv.L.H]
+  (D : IndData (OrbGal.μ₁ A A₁) X') (hX : IndFaithful X') {E : Type u} [TopologicalSpace E]
+  {p : E → X'.Lv.Z} (hp : IsUniversalCovering.{u, u, u, u} p) (hc : ∀ z, (p ⁻¹' {z}).Countable)
+
+/-- The points of the covering space of `OrbGal.obj` over the model. -/
+lemma coe_Θ_fst (k : (D.lv hX).L.H) (e : E) :
+    ((GaloisObject.Θ (D.lv hX) (OrbGal.isUniversalCovering_proj D hX hp)
+        (OrbGal.countable_proj D hX hc) ⟨k, e⟩).1.1.1 : D.c.scheme) =
+      ((D.lv hX).ρ k).hom (D.inc 1 (p e).1) := by
+  rw [GaloisObject.Θ_fst]
+  change ((D.lv hX).ρs k (D.inc₁S hX (p e))).1 = _
+  rw [Level.ρs_apply, IndData.inc₁S_coe]
+
+/-- The copy of a point `(k, e)` of the covering space of `OrbGal.obj` is the `S`-part of `k`. -/
+lemma copy_Θ (k : (D.lv hX).L.H) (e : E) :
+    D.copy ((GaloisObject.Θ (D.lv hX) (OrbGal.isUniversalCovering_proj D hX hp)
+        (OrbGal.countable_proj D hX hc) ⟨k, e⟩).1.1.1 : D.c.scheme) =
+      ((D.equivT hX).symm k).1 := by
+  rw [coe_Θ_fst D hX hp hc, copy_ρ_inc, OrbGal.β_eq_one, inv_one, mul_one, mul_one]
+
+end Theta
+
+variable {X₁ X₂ : TempObj O R A₁} [Subsingleton X₁.Lv.L.H] [Finite X₁.Lv.L.H]
+  [Subsingleton X₂.Lv.L.H] [Finite X₂.Lv.L.H]
+  {D₁ : IndData (OrbGal.μ₁ A A₁) X₁} {D₂ : IndData (OrbGal.μ₁ A A₁) X₂}
+  {hX₁ : IndFaithful X₁} {hX₂ : IndFaithful X₂} {E₁ E₂ : Type u} [TopologicalSpace E₁]
+  [TopologicalSpace E₂] {p₁ : E₁ → X₁.Lv.Z} {p₂ : E₂ → X₂.Lv.Z}
+  {hp₁ : IsUniversalCovering.{u, u, u, u} p₁} {hp₂ : IsUniversalCovering.{u, u, u, u} p₂}
+  {hc₁ : ∀ z, (p₁ ⁻¹' {z}).Countable} {hc₂ : ∀ z, (p₂ ⁻¹' {z}).Countable}
+  {Ω : Type u} [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] [Algebra R Ω] [IsScalarTower K R Ω]
+  (V : ValuationSubring Ω) (hV : V.comap (algebraMap K Ω) = O)
+
+set_option maxHeartbeats 800000 in
+/-- **The lifting condition for morphisms of `OrbGal` objects** (proved). For orbifold Galois
+objects `OrbGal.obj D₁ …`, `OrbGal.obj D₂ …` (induced from scheme levels with trivial `H`, `B'_G`
+connected, `B'_H` a domain, dominant model maps `j`), every morphism satisfies
+`FibreLiftCond`. -/
+theorem fibreLiftCond_orbGal
+    (hconn : ∀ e : X₁.Lv.L.B, IsIdempotentElem e → e = 0 ∨ e = 1) [IsDomain X₂.Lv.L.B]
+    [IsDominant X₁.Lv.j] [IsDominant X₂.Lv.j]
+    (f : OrbGal.obj D₁ hX₁ hp₁ hc₁ ⟶ OrbGal.obj D₂ hX₂ hp₂ hc₂) : FibreLiftCond V hV f := by
+  haveI : Nontrivial X₁.Lv.L.B := hX₁.nontrivial
+  haveI := hp₁.connectedSpace
+  haveI := hp₂.connectedSpace
+  set Θ₁ := GaloisObject.Θ (D₁.lv hX₁) (OrbGal.isUniversalCovering_proj D₁ hX₁ hp₁)
+    (OrbGal.countable_proj D₁ hX₁ hc₁)
+  set Θ₂ := GaloisObject.Θ (D₂.lv hX₂) (OrbGal.isUniversalCovering_proj D₂ hX₂ hp₂)
+    (OrbGal.countable_proj D₂ hX₂ hc₂)
+  rintro ⟨⟨t', p'⟩, hq'⟩
+  set k' := (Θ₂.symm p').1
+  set e' := (Θ₂.symm p').2
+  have hp' : p' = Θ₂ ⟨k', e'⟩ := (Θ₂.apply_symm_apply p').symm
+  obtain ⟨e₁⟩ := (inferInstance : Nonempty E₁)
+  set P₁ := Θ₁ ⟨1, e₁⟩
+  set k₁ := (Θ₂.symm (f.h P₁)).1
+  set e₁' := (Θ₂.symm (f.h P₁)).2
+  have hP₁ : f.h P₁ = Θ₂ ⟨k₁, e₁'⟩ := (Θ₂.apply_symm_apply _).symm
+  obtain ⟨g, hgH, hga⟩ := (D₁.lv hX₁).L.surjective
+    (k'.1.a * k₁.1.a⁻¹)
+  set gH : (D₁.lv hX₁).L.H := ⟨g, hgH⟩
+  let r : (D₁.lv hX₁).L.H →* (D₂.lv hX₂).L.H := f.φ.r
+  have hra : ∀ g, (r g).1.a = g.1.a := f.φ.r_a
+  set c : (D₂.lv hX₂).L.H := r gH * k₁
+  set k : (D₂.lv hX₂).L.H := c * k'⁻¹
+  have hk : k ∈ (D₂.lv hX₂).L.H0 := by
+    rw [FiniteLevel.mem_H0]
+    change ((r gH).1 * k₁.1 * k'.1⁻¹).a = 1
+    rw [SemilinearAut.mul_a, SemilinearAut.mul_a, SemilinearAut.inv_a, hra]
+    change g.a * _ * _ = 1
+    rw [hga]
+    group
+  -- the points `p₀ = g • P₁` and `k • p'` and their images
+  set p₀ := (OrbGal.obj D₁ hX₁ hp₁ hc₁).P.act gH P₁
+  have hp₀ : f.h p₀ = Θ₂ ⟨c, e₁'⟩ := by
+    rw [f.h_act, hP₁]
+    exact (GaloisObject.act_Θ (r gH) ⟨k₁, e₁'⟩).trans rfl
+  have hkp' : (OrbGal.obj D₂ hX₂ hp₂ hc₂).P.act k p' = Θ₂ ⟨c, e'⟩ := by
+    rw [hp']
+    refine (GaloisObject.act_Θ k ⟨k', e'⟩).trans ?_
+    exact congrArg Θ₂ (Sigma.ext (inv_mul_cancel_right c k') HEq.rfl)
+  -- copies
+  set sG := ((D₁.equivT hX₁).symm gH).1
+  have hcopy : ((D₂.equivT hX₂).symm c).1 = cmap hconn f.φ sG := by
+    have h1 := copy_Θ D₂ hX₂ hp₂ hc₂ c e₁'
+    rw [← hp₀] at h1
+    have h2 : ((f.h p₀).1.1.1 : D₂.c.scheme) = f.ψ (p₀.1.1.1 : D₁.c.scheme) := f.fst_h p₀
+    have h3 : p₀ = Θ₁ ⟨gH * 1, e₁⟩ := GaloisObject.act_Θ _ _
+    have h4 : D₁.copy (p₀.1.1.1 : D₁.c.scheme) = sG := by
+      rw [h3, copy_Θ D₁ hX₁ hp₁ hc₁, mul_one]
+    obtain ⟨w, hw⟩ := (D₁.copy_eq_iff _ sG).1 h4
+    rw [← h1, h2, ← hw]
+    exact copy_ψ_inc hconn f.φ f.ψ f.j_ψ sG w
+  -- the lift of `k • t'`
+  set t'' := FiniteLevel.fibreAct Ω (D₂.lv hX₂).L ⟨k, hk⟩ t'
+  have hsp : ((D₂.lv hX₂).sp V hV t'').1 = ((Θ₂ ⟨c, e'⟩).1.1.1 : D₂.c.scheme) := by
+    rw [← hkp', (OrbGal.obj D₂ hX₂ hp₂ hc₂).P.act_fst, Level.ρs_apply]
+    exact (Level.sp_fibreAct V hV (D₂.lv hX₂) ⟨k, hk⟩ t').trans (congrArg _ hq'.symm)
+  obtain ⟨x, hx⟩ := D₂.exists_idem (show D₂.level.B →+* Ω from t''.toRingHom)
+  have hxc : x = cmap hconn f.φ sG := by
+    rw [← hcopy, ← copy_Θ D₂ hX₂ hp₂ hc₂ c e', ← hsp]
+    exact (copy_sp D₂ hX₂ V hV t'' x hx).symm
+  subst hxc
+  obtain ⟨t₀, ht₀⟩ := exists_lift_of_copy hconn f.φ sG t'' hx
+  refine ⟨⟨k, hk⟩, t₀, ht₀, range fun e => Θ₂ ⟨c, e⟩, p₀, ?_, ⟨e₁', hp₀.symm⟩,
+    ⟨e', hkp'.symm⟩, ?_⟩
+  · exact isPreconnected_range (Θ₂.continuous.comp continuous_sigmaMk)
+  · rintro _ ⟨e₂, rfl⟩
+    have hz : D₂.copy ((Θ₂ ⟨c, e₂⟩).1.1.1 : D₂.c.scheme) = cmap hconn f.φ sG := by
+      rw [copy_Θ D₂ hX₂ hp₂ hc₂, hcopy]
+    obtain ⟨w, hw⟩ := (D₂.copy_eq_iff _ _).1 hz
+    obtain ⟨v, hv⟩ := inc_mem_range_ψ hconn f.φ f.ψ f.j_ψ
+      (SemistableReduction.ModelCode.isClosedMap_of_comp_eq f.ψ f.ψ_toSpec) sG w
+    have hvZ : v ∈ specialFibre (D₁.lv hX₁).c.toSpec := by
+      have hmem := ((Θ₂ ⟨c, e₂⟩).1.1).2
+      rw [← hw, ← hv] at hmem
+      have h := Scheme.Hom.comp_apply f.ψ (OrbGal.obj D₂ hX₂ hp₂ hc₂).Lv.c.toSpec v
+      rw [f.ψ_toSpec] at h
+      exact h.trans hmem
+    exact ⟨⟨v, hvZ⟩, Subtype.ext ((coe_specialFibreMap _ _ _).trans (hv.trans hw))⟩
+
+end OrbGal
+
 end
 
 end GalFibreInd
