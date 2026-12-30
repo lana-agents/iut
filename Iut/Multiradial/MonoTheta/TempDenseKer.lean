@@ -18,8 +18,8 @@ of the geometric tempered group `Δ^tp_X̲ = Ker(Π_v ↠ G_{K_v})` in the profi
 with the Phase I debts `PivCountable`, `PivGalSurj` (pass-through, for a change of base point).
 The geometric part (the kernel of the augmentation) is the content proved here.
 
-**Caveat.** The reduction uses `PivGalSurj`, which since WP-GALOI is `GalFibreSurjOI` (not proved,
-no refutation known; the `galO` form is refuted, see WP-GFS2). `TempEtaleDenseV` is from the same source as `TempDenseV` ([SemiAnbd] §6) and is no closer
+**Caveat.** The reduction uses `PivGalSurj`, which since WP-GALOI is `GalFibreSurjOI` (not
+proved, no refutation known; the `galO` form is refuted, see WP-GFS2). `TempEtaleDenseV` is from the same source as `TempDenseV` ([SemiAnbd] §6) and is no closer
 to a published statement.
 
 ## Proved
