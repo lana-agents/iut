@@ -314,7 +314,8 @@ Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classi
 **Hypothesis.** `Phase1Hyp D` is the conjunction of
 (1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; the four WP-PLC statements
 `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` and, as the last
-conjunct, `PivModelFibreTrans D v` (since #139, WP-GFSOI), all at every `v ∈ V^bad`;
+conjunct, `SteinGaloisFibreTrans.{0} ∧ SemistableNormal.{0}` (since #142, WP-MFT; `PivModelFibreTrans D v`
+is derived from them via `Phase1StripHyp.pivModelFibreTrans`), all at every `v ∈ V^bad`;
 `PivGalSurj D v` is no longer a conjunct but is derived from it via `Phase1StripHyp.pivGalSurj`
 / `pivGalSurj_of_pivModelFibreTrans`),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
