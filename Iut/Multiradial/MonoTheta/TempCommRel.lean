@@ -29,7 +29,8 @@ given density (`TempDenseV`),
 structural statement. The extra clause is expected from Nikolov–Segal and finite generation;
 `NikolovSegalLCSClosed` and `SmoothCurvePi1TFG` drop out of `thetaCommTempV_of_relClosed` only
 because this closedness is now **assumed**. The genuinely new content of this file is
-`TempVertexOpenV` (a sufficient condition for `TempCommRelClosedV`), which has **no consumer**.
+`TempVertexOpenV` (a sufficient condition for `TempCommRelClosedV`); since WP-TVO it is an
+intermediate step of `thetaCommTempV_of_abOpen` (`MonoTheta/TempVertexOpen.lean`).
 
 Write `W ⊆ Δ_X^Θ` for the image of the commutator subgroup `[Δ^tp_X̲, Δ^tp_X̲]` and
 `Z' = [Δ_X^Θ, Δ_X^Θ]` (abstract commutator subgroups).
@@ -62,9 +63,9 @@ compact group `geomDecomp` of `V'` (Galois theory of `Ω`), the change of base p
 element `δ` and the group `Δ_X^Θ`.
 
 At `v ∈ V^bad`: the named statements `TempCommRelClosedV hv` (the chain's input) and
-`TempVertexOpenV hv` (a sufficient condition, no consumer); `thetaCommTempV_of_relClosed`
-(`TempDenseV` + `TempCommRelClosedV ⇒ ThetaCommTempV`), `tempCommRelClosedV_of_vertexLine`,
-`tempCommRelClosedV_of_vertexOpen`, `tempCommRelClosedV_iff` and
+`TempVertexOpenV hv` (a sufficient condition; intermediate step of WP-TVO's reduction);
+`thetaCommTempV_of_relClosed` (`TempDenseV` + `TempCommRelClosedV ⇒ ThetaCommTempV`),
+`tempCommRelClosedV_of_vertexLine`, `tempCommRelClosedV_of_vertexOpen`, `tempCommRelClosedV_iff` and
 `etThCor219Cyc_thetaClassV_of_relClosed`.
 
 ## Status of the new named statements
@@ -86,6 +87,12 @@ abstract commutator subgroups and abstract quotient `Δ_X^Θ`).
   coordinate the image of `geomDecomp` fills the line modulo the centre (the residue extensions
   `k(ū^{1/n}) / k(ū)` have degree `n`), and for `δ` of nonzero graph coordinate the commutator
   pairing `p ↦ ⁅p, δ̄⁆` maps the line onto an open subgroup of `Z'`. None of this is formalised.
+  **WP-TVO** (`MonoTheta/TempVertexOpen.lean`): `TempVertexOpenV` is not proved, but its
+  commutator-level content is: it follows (`tempVertexOpenV_of_abOpen`, proved) from
+  `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV` (two topological generators of `π₁ᵉᵗ`;
+  published modulo an identification that is not formalised) and the abelian, unpublished,
+  possibly false `VertexAbOpenV` (`p ∈ vertexGal η` and `δ̄` generate an open subgroup of
+  `Δ_X^Θ` modulo `[Δ_X^Θ, Δ_X^Θ]`).
 
 ## Why `TempVertexLineV` is not proved
 
@@ -362,12 +369,14 @@ def TempCommRelClosedV (_hv : v ∈ D.VBad) : Prop :=
     (Vv D v) (Vv_comap D v)
 
 /-- **Named statement `TempVertexOpenV`** (NO published source; expected true, unverified,
-POSSIBLY FALSE as formalised; a sufficient condition for `TempCommRelClosedV`, no consumer in the
-Phase I chain): for some base point `V'` of `Ω_v` over `O_v`, some `η : F_{Vv} ≅ F_{V'}` and some
-`δ ∈ Δ^tp_X̲`, `CoverVertexOpen η δ` at `X̲_v → X_v`: every element of `[Δ_X^Θ, Δ_X^Θ]` near `1`
-is `⁅p, δ̄⁆` with `p` in the moved geometric decomposition group of `V'`. Why expected true (for
-`V'` over the Gauss point of the Tate coordinate and `δ` of nonzero graph coordinate), and what is
-missing: module docstring. -/
+POSSIBLY FALSE as formalised; a sufficient condition for `TempCommRelClosedV`, no direct
+consumer in the Phase I chain): for some base point `V'` of `Ω_v` over `O_v`, some
+`η : F_{Vv} ≅ F_{V'}` and some `δ ∈ Δ^tp_X̲`, `CoverVertexOpen η δ` at `X̲_v → X_v`: every
+element of `[Δ_X^Θ, Δ_X^Θ]` near `1` is `⁅p, δ̄⁆` with `p` in the moved geometric
+decomposition group of `V'`. Why expected true (for `V'` over the Gauss point of the Tate
+coordinate and `δ` of nonzero graph coordinate), and what is missing: module docstring.
+WP-TVO: implied by `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `VertexAbOpenV`
+(`tempVertexOpenV_of_abOpen`, `MonoTheta/TempVertexOpen.lean`); not proved. -/
 def TempVertexOpenV (_hv : v ∈ D.VBad) : Prop :=
   ∃ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
@@ -428,8 +437,10 @@ theorem tempCommRelClosedV_of_vertexOpen (h : TempVertexOpenV hv) : TempCommRelC
 reduction, not a proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` with
 `thetaCommTempV_of_relClosed`. Remaining inputs: `ThetaYddCompatV` (proved by
 `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable` (Phase I debt of `Π_v`),
-`PivGalSurj` (proved from the model statement of #139), the statement `TempDenseV` (proved from
-the named debt `TempEtaleDenseV` + `PivCountable`, `PivGalSurj`) and the named debt
+`PivGalSurj` (proved from `PivModelFibreTrans`, WP-GFSOI; that from `SteinGaloisFibreTrans`,
+`SemistableNormal`, WP-MFT), the statement
+`TempDenseV` (proved from `PivCountable`, `PivGalSurj` alone, `tempDenseV_of_piv`, WP-TED; the
+hypothesis `hd` could be dropped) and the named debt
 `TempCommRelClosedV` (no published source, possibly false as formalised). Compared with
 `etThCor219Cyc_thetaClassV_of_top`, `NikolovSegalLCSClosed`,
 `SmoothCurvePi1TFG` and `TempVertexLineV` are not used. -/
