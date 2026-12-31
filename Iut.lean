@@ -707,6 +707,7 @@ import Iut.Multiradial.PrimeStrip.QbarContinuity
 import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.Rebase
 import Iut.Multiradial.PrimeStrip.RlfClass
+import Iut.Multiradial.PrimeStrip.SemistableNormalProof
 import Iut.Multiradial.PrimeStrip.Strip
 import Iut.Multiradial.PrimeStrip.TauLiftBad
 import Iut.Multiradial.PrimeStrip.TempDeckAut

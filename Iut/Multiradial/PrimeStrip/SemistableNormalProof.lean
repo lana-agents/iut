@@ -112,6 +112,7 @@ theorem semistableNormal : SemistableNormal.{u} := by
   obtain ⟨U, hU, hx, hsx⟩ := hc x
   letI := TemperedFundamentalGroups.SemistableReduction.ModelCode.sectionsAlgebra c U
   obtain ⟨hD, hI⟩ := localization_normal_of_isSemistableAt hϖ.ne_zero _ hsx
+  letI := TopCat.Presheaf.algebra_section_stalk c.scheme.presheaf ⟨x, hx⟩
   haveI := hU.isLocalization_stalk ⟨x, hx⟩
   let e : Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal ≃+*
       c.scheme.presheaf.stalk x :=
