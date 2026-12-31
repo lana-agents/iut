@@ -72,7 +72,7 @@ lemma includeRight_props (A : Type) [CommRing A] [Algebra k A] :
     simp
   rw [heq]
   refine ⟨?_, ?_⟩
-  · exact (RingHom.FormallyUnramified.formallyUnramified_algebraMap.mpr inferInstance).comp
+  · exact (RingHom.formallyUnramified_algebraMap.mpr inferInstance).comp
       (RingHom.FormallyUnramified.of_surjective (Algebra.TensorProduct.comm k A k').surjective)
   · exact (RingHom.Finite.of_surjective _ (Algebra.TensorProduct.comm k A k').surjective).comp
       (RingHom.finite_algebraMap.mpr inferInstance)
@@ -80,8 +80,10 @@ lemma includeRight_props (A : Type) [CommRing A] [Algebra k A] :
 variable (k') in
 /-- `a ↦ [1 ⊗ a]`, `A_Y → (k' ⊗_k A_Y)/𝔭`, for a minimal prime `𝔭`. -/
 def rhoC (Y : AffOrbicurve k) (𝔭 : Ideal (k' ⊗[k] Y.A)) : Y.A →+* (k' ⊗[k] Y.A) ⧸ 𝔭 :=
-  (Ideal.Quotient.mk 𝔭).comp (Algebra.TensorProduct.includeRight : Y.A →ₐ[k] k' ⊗[k] Y.A).toRingHom
+  (Ideal.Quotient.mk 𝔭).comp
+    (Algebra.TensorProduct.includeRight : Y.A →ₐ[k] k' ⊗[k] Y.A).toRingHom
 
+omit [CharZero k] [CharZero k'] [FiniteDimensional k k'] in
 lemma rhoC_injective (Y : AffOrbicurve k) {𝔭 : Ideal (k' ⊗[k] Y.A)}
     (h𝔭 : 𝔭 ∈ minimalPrimes (k' ⊗[k] Y.A)) : Function.Injective (rhoC k' Y 𝔭) := by
   rw [injective_iff_map_eq_zero]
@@ -111,8 +113,8 @@ section X
 
 variable {E} {𝔭 : Ideal (k' ⊗[k] (punctured E).A)} (h𝔭 : 𝔭 ∈ minimalPrimes (k' ⊗[k] (punctured E).A))
 
-/-- The comparison isomorphism `P ≅ k'[E_{k'} ∖ 0]` (`iotaX`), as an algebra equivalence. -/
-def eX : (bcComp k' (punctured E) 𝔭 h𝔭).A ≃ₐ[k'] (punctured (E.baseChange k')).A :=
+/-- The comparison isomorphism `k'[E_{k'} ∖ 0] ≅ P` (`iotaX`), as an algebra equivalence. -/
+def eX : (punctured (E.baseChange k')).A ≃ₐ[k'] (bcComp k' (punctured E) 𝔭 h𝔭).A :=
   AlgEquiv.ofBijective (iotaX E 𝔭 h𝔭).f (alphaXK_bijective E 𝔭 h𝔭)
 
 /-- The ring map `k[E ∖ 0] → k'[E_{k'} ∖ 0]`, `a ↦ eX⁻¹ [1 ⊗ a]`. -/
@@ -132,6 +134,7 @@ lemma rhoC_algebraMap (Y : AffOrbicurve k) (𝔮 : Ideal (k' ⊗[k] Y.A)) (c : k
   congr 1
   rw [Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one,
     Algebra.algebraMap_eq_smul_one c, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
+  rfl
 
 /-- `fX` as a `k`-algebra map into the restriction of scalars. -/
 def fXAlg : (punctured E).A →ₐ[k] (res (k := k) (punctured (E.baseChange k'))).A :=
@@ -161,13 +164,21 @@ end X
 
 section H
 
+omit [CharZero k] [CharZero k'] [FiniteDimensional k k'] [E.IsElliptic] in
+/-- The multiplicity of a base-change component is `compMult` (by definition). -/
+lemma bcComp_mult (Y : AffOrbicurve k) (𝔮 : Ideal (k' ⊗[k] Y.A))
+    (h𝔮 : 𝔮 ∈ minimalPrimes (k' ⊗[k] Y.A)) (w : Ideal (bcComp k' Y 𝔮 h𝔮).A) :
+    (bcComp k' Y 𝔮 h𝔮).mult w = compMult k' Y 𝔮 w := rfl
+
+omit [CharZero k'] [FiniteDimensional k k'] [E.IsElliptic] in
+variable (k') in
 /-- `⊥` is the minimal prime of `k' ⊗ k[x]`. -/
 lemma hBot : (⊥ : Ideal (k' ⊗[k] (hemi E).A)) ∈ minimalPrimes (k' ⊗[k] (hemi E).A) :=
   bot_mem_minimalPrimes_hemi (k := k') E
 
 /-- The comparison isomorphism `Q ≅ k'[x]` (`iotaH`), as an algebra equivalence. -/
-def eH : (bcComp k' (hemi E) ⊥ (hBot E)).A ≃ₐ[k'] (hemi (E.baseChange k')).A :=
-  (AlgEquiv.ofBijective (iotaH E ⊥ (hBot E)).f (alphaH_bijective E ⊥ (hBot E))).symm
+def eH : (bcComp k' (hemi E) ⊥ (hBot k' E)).A ≃ₐ[k'] (hemi (E.baseChange k')).A :=
+  (AlgEquiv.ofBijective (iotaH E ⊥ (hBot k' E)).f (alphaH_bijective E ⊥ (hBot k' E))).symm
 
 /-- The ring map `k[x] → k'[x]`, `a ↦ [1 ⊗ a]`. -/
 def fH : (hemi E).A →+* (hemi (E.baseChange k')).A :=
@@ -189,7 +200,7 @@ def fHAlg : (hemi E).A →ₐ[k] (res (k := k) (hemi (E.baseChange k'))).A :=
 /-- **`res ((E_{k'} ∖ 0)/±1) → (E ∖ 0)/±1`**: the base change map, finite étale over `k`. -/
 def piH : Hom (res (k := k) (hemi (E.baseChange k'))) (hemi E) where
   f := fHAlg E
-  injective := (eH E).injective.comp (rhoC_injective (hemi E) (hBot E))
+  injective := (eH E).injective.comp (rhoC_injective (hemi E) (hBot k' E))
   isIntegral := (fH_props E).2.to_isIntegral
   etale w hw := by
     haveI := hw.isPrime
@@ -198,23 +209,19 @@ def piH : Hom (res (k := k) (hemi (E.baseChange k'))) (hemi E) where
     refine (congrArg (· * (hemi (E.baseChange k')).mult w) h).trans ?_
     rw [one_mul]
     -- the étale condition of `iotaH` at `v = eH⁻¹(w)`
-    set v : Ideal (bcComp k' (hemi E) ⊥ (hBot E)).A := w.comap (eH E).toRingHom with hv
+    set v : Ideal (bcComp k' (hemi E) ⊥ (hBot k' E)).A := w.comap (eH E).toRingHom with hv
     have hvmax : v.IsMaximal := Ideal.comap_isMaximal_of_surjective _ (eH E).surjective
-    have hiota := (iotaH E ⊥ (hBot E)).etale v hvmax
-    have he := ramificationIdx_eq_one_of_bijective (alphaH E ⊥ (hBot E)).toRingHom
-      (alphaH_bijective E ⊥ (hBot E)) v
-    have hc : v.comap (iotaH E ⊥ (hBot E)).f = w := by
+    have hiota := (iotaH E ⊥ (hBot k' E)).etale v hvmax
+    have he := ramificationIdx_eq_one_of_bijective (alphaH E ⊥ (hBot k' E)).toRingHom
+      (alphaH_bijective E ⊥ (hBot k' E)) v
+    have hc : v.comap (iotaH E ⊥ (hBot k' E)).f = w := by
       ext x
-      change (eH E) ((iotaH E ⊥ (hBot E)).f x) ∈ w ↔ x ∈ w
-      have : (eH E) ((iotaH E ⊥ (hBot E)).f x) = x :=
-        (AlgEquiv.ofBijective (iotaH E ⊥ (hBot E)).f (alphaH_bijective E ⊥ (hBot E))).symm_apply_apply x
+      change (eH E) ((iotaH E ⊥ (hBot k' E)).f x) ∈ w ↔ x ∈ w
+      have : (eH E) ((iotaH E ⊥ (hBot k' E)).f x) = x :=
+        (AlgEquiv.ofBijective (iotaH E ⊥ (hBot k' E)).f (alphaH_bijective E ⊥ (hBot k' E))).symm_apply_apply x
       rw [this]
-    rw [hc] at hiota
-    change _ = (hemi E).mult (w.comap (fH E))
-    rw [← hiota]
-    change _ * compMult k' (hemi E) ⊥ v = _
-    rw [show (letI := (iotaH E ⊥ (hBot E)).f.toRingHom.toAlgebra;
-      v.ramificationIdx (hemi (E.baseChange k')).A) = 1 from he, one_mul]
+    rw [hc, he, one_mul] at hiota
+    rw [← hiota, bcComp_mult]
     -- the contraction is a maximal ideal of `k[x]`, hence nonzero
     have hmax : (w.comap (fH E)).IsMaximal := by
       letI := (fH E).toAlgebra
@@ -223,14 +230,15 @@ def piH : Hom (res (k := k) (hemi (E.baseChange k'))) (hemi E) where
       exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal w
     have hne : w.comap (fH E) ≠ ⊥ :=
       Ring.ne_bot_of_isMaximal_of_not_isField hmax (hemi E).not_isField
-    unfold compMult
-    rw [if_neg hne]
-    rfl
+    simp only [compMult]
+    split_ifs with h0
+    · exact absurd h0 hne
+    · rfl
 
 lemma piH_X : (piH E).f X = (X : k'[X]) := by
   change (eH E) (Ideal.Quotient.mk ⊥ ((1 : k') ⊗ₜ[k] (X : k[X]))) = _
   rw [eH, AlgEquiv.symm_apply_eq]
-  exact (iotaH_f_x E ⊥ (hBot E)).symm
+  exact (iotaH_f_x E ⊥ (hBot k' E)).symm
 
 end H
 
@@ -380,14 +388,14 @@ end Spread
 
 section Ascent
 
-variable {k L : Type} [Field k] [CharZero k] [Field L] [Algebra k L] [Algebra.IsAlgebraic k L]
+variable {k L : Type} [Field k] [CharZero k] [Field L] [CharZero L] [Algebra k L]
+  [Algebra.IsAlgebraic k L]
   (E : WeierstrassCurve k) [E.IsElliptic]
 
 /-- Over an algebraic extension, `SpreadHyp` holds for `E_L` if `(E ∖ 0)/±1` is the `k`-core of
 `E ∖ 0`: the subfields are the finite subextensions `k(S) ⊆ L`. -/
 theorem spreadHyp_baseChange (h : IsCoreOf (punctured E) (hemi E)) :
     SpreadHyp (E.baseChange L) := by
-  haveI : CharZero L := charZero_of_injective_algebraMap (algebraMap k L).injective
   intro S hS
   let k₀ := IntermediateField.adjoin k S
   haveI : Finite S := hS.to_subtype
@@ -398,7 +406,7 @@ theorem spreadHyp_baseChange (h : IsCoreOf (punctured E) (hemi E)) :
   have key : ∀ (a : k₀) (b : k), (a : L) = algebraMap k L b → a = algebraMap k k₀ b :=
     fun a b hab => Subtype.ext hab
   have hE : E₀ = E.baseChange k₀ := by
-    ext
+    refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
     · exact key _ _ (congrArg WeierstrassCurve.a₁ hE₀)
     · exact key _ _ (congrArg WeierstrassCurve.a₂ hE₀)
     · exact key _ _ (congrArg WeierstrassCurve.a₃ hE₀)
@@ -413,7 +421,6 @@ the direction "`k`-core ⇒ `k^sep`-core", for `E ∖ 0` and its core `(E ∖ 0)
 every algebraic extension `L/k`. -/
 theorem isCoreOf_hemi_baseChange (h : IsCoreOf (punctured E) (hemi E)) :
     IsCoreOf (punctured (E.baseChange L)) (hemi (E.baseChange L)) := by
-  haveI : CharZero L := charZero_of_injective_algebraMap (algebraMap k L).injective
   haveI : (E.baseChange L).IsElliptic := inferInstanceAs (E.map (algebraMap k L)).IsElliptic
   exact isCoreOf_hemi_of _ (hemiDescends_of_spread _ (spreadHyp_baseChange E h))
     (hemiRigid_of_spread _ (spreadHyp_baseChange E h))
