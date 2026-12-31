@@ -79,7 +79,7 @@ theorem mem_zpowers_of_encard_le {G A : Type*} [Group G] [Group A] (ρ : G →* 
   have hfin : (ρ '' (S : Set G)).Finite := Set.finite_of_encard_le_coe hS
   have hpos : 0 < orderOf (ρ x) := lt_of_lt_of_le hN hord
   have hcard : ((Subgroup.zpowers (ρ x) : Subgroup A) : Set A).encard = orderOf (ρ x) := by
-    rw [← (hfin.subset hZ).cast_ncard_eq, ← Set.Nat.card_coe_set_eq]
+    rw [← (hfin.subset hZ).cast_ncard_eq, ← Nat.card_coe_set_eq]
     exact_mod_cast Nat.card_zpowers (ρ x)
   have heq := hfin.eq_of_subset_of_encard_le' hZ
     (by rw [hcard]; exact hS.trans (by exact_mod_cast hord))
@@ -87,6 +87,29 @@ theorem mem_zpowers_of_encard_le {G A : Type*} [Group G] [Group A] (ρ : G →* 
   have : ρ δ ∈ ρ '' (S : Set G) := ⟨δ, hδ, rfl⟩
   rw [← heq] at this
   exact this
+
+section Generic
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
+  [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
+  {D₁ D₂ : GaloisData k t} (hH : D₁.H ≤ D₂.H) (hHL : D₁.HL ≤ D₂.HL)
+  (O : ValuationSubring k) {V : ValuationSubring Ω} (hV : V.comap (algebraMap k Ω) = O)
+  {V' : ValuationSubring Ω} (hV' : V'.comap (algebraMap k Ω) = O)
+  (η : tempFibre O D₁.R D₁.A V hV ≅ tempFibre O D₁.R D₁.A V' hV')
+
+/-- **`p̃` lies in every set containing the image of `Δ^tp_X̲ ∩ Ker χ_T`** (proved;
+`exists_tempToDelta_eq`). -/
+theorem coverDeltaMap_vertexDelta_mem [IsReduced D₁.R] [Subsingleton D₁.A]
+    (h : geomDecomp D₁ V') (T : TateObject.Data O D₁.R) (S : Set (deltaPi D₂))
+    (hS : ∀ b : (augT D₁ O V hV).ker,
+      (b : TempPi D₁ O V hV) ∈ (TateObject.character (A := D₁.A) T V hV).ker →
+        coverDeltaMap hH hHL (tempToDelta O V hV b) ∈ S) :
+    coverDeltaMap hH hHL (vertexDelta O hV hV' η h) ∈ S := by
+  obtain ⟨b, hb, hbe⟩ := exists_tempToDelta_eq O hV hV' η h
+  rw [← hbe]
+  exact hS b (hb T)
+
+end Generic
 
 section Genuine
 
@@ -104,12 +127,8 @@ set_option maxHeartbeats 2000000 in
 /-- **(1): `ρ_{N_j}(lineGroupV hv j)` has at most `N_j` elements** (proved;
 `CoordChange.encard_divCocHom_liftFixSet_le` at the Θ-data). -/
 theorem encard_lineGroupV_le (j : ℕ) :
-    (divHomV D v (2 * (j + 1)) '' lineGroupV hv j).encard ≤ 2 * (j + 1) := by
-  have e : divHomV D v (2 * (j + 1)) =
-      Iut.EtaleTheta.DivCocycle.divCocHom (Xv D v).E (2 * (j + 1)) :=
-    dif_neg (by omega)
-  rw [e]
-  exact CoordChange.encard_divCocHom_liftFixSet_le (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    (divHomV D v (2 * (j + 1)) '' lineGroupV hv j).encard ≤ 2 * (j + 1) :=
+  CoordChange.encard_divFam_liftFixSet_le (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
     (tateS hv).hC j
 
 set_option maxHeartbeats 2000000 in
@@ -127,17 +146,15 @@ theorem vertexDelta_mem_lineGroupV {V' : ValuationSubring (OmV D v)}
   haveI : IsDomain (DGv D v).R :=
     inferInstanceAs (IsDomain (Iut.Anabelian.Genuine.galoisData _ _ _ false).R)
   haveI : Subsingleton (DGv D v).A := Iut.EtaleTheta.subsingleton_A_of_le _ (DGv_HL D v).ge
-  obtain ⟨b, hb, hbe⟩ := exists_tempToDelta_eq (canonicalValuationSubring (Kv D v))
-    (Vv_comap D v) hV' η h
-  rw [← hbe]
-  exact ybar_subset_lineGroupV hv j b ((piYTemp_iff hv b.1).2 (hb (tateDataCoverV hv)))
+  exact coverDeltaMap_vertexDelta_mem _ _ _ _ _ η h (tateDataCoverV hv) (lineGroupV hv j)
+    fun b hb => ybar_subset_lineGroupV hv j b ((piYTemp_iff hv b.1).2 hb)
 
 /-- **Named statement `DivLineOrdV`** ((2) of the module docstring; NO published source;
 expected true for `V'` over a Gauss point, unverified, POSSIBLY FALSE as formalised): for some
 base point `V'` of `Ω_v` over `O_v` and some `η : F_{Vv} ≅ F_{V'}`, for every `j` some `h` in the
 geometric decomposition group of `V'` such that the value of the `[N_j]`-division homomorphism
 (`N_j = 2(j+1)`) at `h` moved along `η` has order at least `N_j`. -/
-def DivLineOrdV : Prop :=
+def DivLineOrdV (_hv : v ∈ D.VBad) : Prop :=
   ∃ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
     (η : tempFibre (canonicalValuationSubring (Kv D v)) (DGv D v).R (DGv D v).A (Vv D v)

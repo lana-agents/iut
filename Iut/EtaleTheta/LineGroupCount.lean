@@ -272,6 +272,13 @@ theorem encard_divCocHom_liftFixSet_le (j : ℕ) :
     _ ≤ (cocycle t.tateCurve (2 * (j + 1)) '' S').encard := Set.encard_image_le _ _
     _ ≤ 2 * (j + 1) := LineDegree.encard_cocycle_le h2 h12 hs j S' fun _ h => h
 
+/-- `encard_divCocHom_liftFixSet_le` for the family `divFam E` (proved). -/
+theorem encard_divFam_liftFixSet_le (j : ℕ) :
+    (divFam E (2 * (j + 1)) '' liftFixSet h2 h12 hs hC j).encard ≤ 2 * (j + 1) := by
+  have e : divFam E (2 * (j + 1)) = divCocHom E (2 * (j + 1)) := dif_neg (by omega)
+  rw [e]
+  exact encard_divCocHom_liftFixSet_le h2 h12 hs hC j
+
 end Count
 
 end Iut.EtaleTheta.CoordChange
