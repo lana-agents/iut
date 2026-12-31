@@ -1043,6 +1043,8 @@ import Iut.Tripod.TpdTorsionRep
 import Iut.Tripod.TwoAdic
 import Iut.Tripod.Unramified
 import Iut.Tripod.WildRamIdx
+import Iut.Util.GaussField
+import Iut.Util.GaussGroupAlgebra
 import Iut.Util.PadicPowInter
 import Iut.Util.SkipPremiseIndex
 import Iut.Wall.BPS
