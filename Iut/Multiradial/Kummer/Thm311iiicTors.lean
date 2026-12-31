@@ -149,7 +149,8 @@ abbrev muKv : Subgroup (Kv D v)ˣ := CommGroup.torsion (Kv D v)ˣ
 `mem_units_of_pow_eq_one`). -/
 lemma torsionOf_unitsKv : torsionOf (unitsKv D v).toSubmonoid = muKv D v := by
   ext a
-  refine ⟨fun ha => (CommGroup.mem_torsion _).2 ha.2, fun ha => ⟨?_, (CommGroup.mem_torsion _).1 ha⟩⟩
+  refine ⟨fun ha => (CommGroup.mem_torsion _).2 ha.2,
+    fun ha => ⟨?_, (CommGroup.mem_torsion _).1 ha⟩⟩
   obtain ⟨n, hn, han⟩ := isOfFinOrder_iff_pow_eq_one.1 ((CommGroup.mem_torsion _).1 ha)
   exact mem_units_of_pow_eq_one hn han
 

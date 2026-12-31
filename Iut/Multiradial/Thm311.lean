@@ -488,10 +488,10 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   shadow of (bv), **not** (bv): the paper's torsion is `Πμ ⊗ Q/Z`, all roots of unity, over the
   direct limit over `J`, which is not formed), and `kumXmuV a = 1 ↔ a ∈ μ(K_v)`, so
   `O^×_{K_v}/μ(K_v) ≃* ∞Ψ^{×μ}_env` via `kumXmuV` (the source is field-theoretic, not the
-  Frobenius-like monoid of a Hodge theater; no comparison with `Ψ^ss_cns(†F⊢_△)^{×μ}_v`). Not stated:
-  the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments,
-  (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex
-  argument).
+  Frobenius-like monoid of a Hodge theater; no comparison with `Ψ^ss_cns(†F⊢_△)^{×μ}_v`).
+  Not stated: the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the
+  environments, (bv) over the direct limit over `J`, (dv), the poly-isomorphisms
+  `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
 conjugated by the by-construction `natEnv`), but it is **not** included in `Thm311iii` or
