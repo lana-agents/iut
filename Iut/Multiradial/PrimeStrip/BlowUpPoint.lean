@@ -286,7 +286,163 @@ theorem countable_primes_over {A B : Type u} [CommRing A] [CommRing B] (φ : A �
     rw [← hc P, ← hc P', h]
   exact Set.countable_coe_iff.mp hf.countable
 
+/-- **The points over the closed point are countable** for a morphism locally of finite type from
+a quasi-compact scheme to the spectrum of a local ring with countable residue field (finitely
+many affine opens; on each, the points are primes of a finite type algebra over the maximal
+ideal, `countable_primes_over`). -/
+theorem countable_preimage_closedPoint {O : Type u} [CommRing O] [IsLocalRing O]
+    [Countable (ResidueField O)] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of O))
+    [LocallyOfFiniteType f] [CompactSpace X] :
+    (f ⁻¹' {(closedPoint O : PrimeSpectrum O)}).Countable := by
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
+    (fun U : X.affineOpens => ((U : X.Opens) : Set X)) (fun U => U.1.isOpen) (fun x _ => by
+      obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+        X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
+      exact Set.mem_iUnion.2 ⟨⟨U, hU⟩, hxU⟩)
+  refine Set.Countable.mono
+    (s₂ := ⋃ U ∈ t, (f ⁻¹' {(closedPoint O : PrimeSpectrum O)} ∩ ((U : X.Opens) : Set X)))
+    (fun x hx => ?_) ((t.countable_toSet).biUnion fun U _ => ?_)
+  · obtain ⟨U, hUt, hxU⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
+    exact Set.mem_biUnion hUt ⟨hx, hxU⟩
+  -- one affine open
+  have hTop : IsAffineOpen (⊤ : (Spec (CommRingCat.of O)).Opens) := isAffineOpen_top _
+  have hVU : (U : X.Opens) ≤ f ⁻¹ᵁ ⊤ := fun _ _ => trivial
+  have hφ := f.finiteType_appLE hTop U.2 hVU
+  let P₀ := hTop.primeIdealOf ⟨(closedPoint O : PrimeSpectrum O), trivial⟩
+  haveI : P₀.asIdeal.IsMaximal :=
+    hTop.primeIdealOf_isMaximal_of_isClosed _ (isClosed_singleton_closedPoint O)
+  haveI : Countable (Γ(Spec (CommRingCat.of O), ⊤) ⧸ P₀.asIdeal) := by
+    let e := (Scheme.ΓSpecIso (CommRingCat.of O)).commRingCatIsoToRingEquiv
+    haveI : (P₀.asIdeal.map e).IsMaximal := Ideal.map_isMaximal_of_equiv e
+    have hm : maximalIdeal O = P₀.asIdeal.map e := (IsLocalRing.eq_maximalIdeal this).symm
+    haveI : Countable (O ⧸ maximalIdeal O) := ‹Countable (ResidueField O)›
+    exact (Ideal.quotientEquiv _ _ e hm).injective.countable
+  have hS := countable_primes_over (f.appLE ⊤ U.1 hVU).hom hφ P₀.asIdeal
+  let F : Set X := f ⁻¹' {(closedPoint O : PrimeSpectrum O)} ∩ ((U : X.Opens) : Set X)
+  have hmem : ∀ x : F,
+      (U.2.primeIdealOf ⟨x.1, x.2.2⟩).asIdeal.comap (f.appLE ⊤ U.1 hVU).hom = P₀.asIdeal := by
+    rintro ⟨x, hx⟩
+    have h := IsAffineOpen.comap_primeIdealOf_appLE ⊤ hTop U.1 U.2 hVU hx.2
+    have hfx : f x = (closedPoint O : PrimeSpectrum O) := hx.1
+    have h' : hTop.primeIdealOf ⟨f x, hVU hx.2⟩ = P₀ := by
+      congr 1
+      exact Subtype.ext hfx
+    rw [← h', ← h]
+    rfl
+  haveI := hS.to_subtype
+  let g : F → {P : PrimeSpectrum Γ(X, U) | P.asIdeal.comap (f.appLE ⊤ U.1 hVU).hom = P₀.asIdeal} :=
+    fun x => ⟨U.2.primeIdealOf ⟨x.1, x.2.2⟩, hmem x⟩
+  have hg : Function.Injective g := fun x y hxy => by
+    have h : U.2.primeIdealOf ⟨x.1, x.2.2⟩ = U.2.primeIdealOf ⟨y.1, y.2.2⟩ :=
+      congrArg Subtype.val hxy
+    apply Subtype.ext
+    rw [← U.2.fromSpec_primeIdealOf ⟨x.1, x.2.2⟩, ← U.2.fromSpec_primeIdealOf ⟨y.1, y.2.2⟩, h]
+  exact (Set.countable_coe_iff (s := F)).mp hg.countable
+
+/-- **A closed point of a scheme proper over a local ring lies over the closed point.** -/
+lemma toSpec_eq_closedPoint_of_isClosed {O : Type u} [CommRing O] [IsLocalRing O]
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of O)) [UniversallyClosed f] {x : X}
+    (hx : IsClosed ({x} : Set X)) : f x = (closedPoint O : PrimeSpectrum O) := by
+  have h := f.isClosedMap _ hx
+  rw [Set.image_singleton] at h
+  exact PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal
+    ((PrimeSpectrum.isClosed_singleton_iff_isMaximal _).1 h))
+
+/-- **The closed points of a `ModelCode` scheme over a local ring with countable residue field are
+countable.** -/
+theorem ModelCode.countable_closedPoints {O : Type u} [CommRing O] [IsLocalRing O]
+    [Countable (ResidueField O)] (c : ModelCode O) :
+    {x : c.scheme | IsClosed ({x} : Set c.scheme)}.Countable := by
+  haveI : CompactSpace c.scheme := QuasiCompact.compactSpace_of_compactSpace c.toSpec
+  exact (countable_preimage_closedPoint c.toSpec).mono fun x hx =>
+    toSpec_eq_closedPoint_of_isClosed c.toSpec hx
+
 end Countable
+
+/-! ### The named published statements -/
+
+/-- **Named statement `ElimIndetBlowUp`** (published: [Stacks, Tag 0C5H], Lemma 54.4.3, quoted in
+the module docstring; "agree" read as equality on `b⁻¹(U)`, see there). For a Noetherian regular
+scheme `X` of dimension `2` over `S`, a proper `S`-scheme `Y` and an `S`-morphism `f` from a dense
+open `U ⊆ X` to `Y`, there are a sequence `b : X_n → ⋯ → X_0 = X` of blow-ups at closed points
+not lying over `U` and an `S`-morphism `f_n : X_n → Y` with `f_n = f ∘ b` on `b⁻¹(U)`. -/
+def ElimIndetBlowUp : Prop :=
+  ∀ (S X Y : Scheme.{u}) (sX : X ⟶ S) (sY : Y ⟶ S) [IsNoetherian X] [IsProper sY],
+    (∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) → topologicalKrullDim X = 2 →
+    ∀ f : X.PartialMap Y, f.hom ≫ sY = f.domain.ι ≫ sX →
+      ∃ (X' : Scheme.{u}) (b : X' ⟶ X), IsPtBlowUpSeq f.domain b ∧
+        ∃ fn : X' ⟶ Y, fn ≫ sY = b ≫ sX ∧ (b ⁻¹ᵁ f.domain).ι ≫ fn = (b ∣_ f.domain) ≫ f.hom
+
+/-- **Named statement `PointBlowUpModel`** (published, **not verbatim**: assembled from
+[Stacks, Tags 01OG, 0806], Lemma 31.33.13 of [Stacks, Tag 01OF], [Stacks, Tags 0C4P, 087S,
+01W8], module docstring). Over a Noetherian ring `O`, the blowing up of a `ModelCode` scheme at a
+closed point is (isomorphic over it to) a `ModelCode` scheme, compatibly with the maps to
+`Spec O`. -/
+def PointBlowUpModel : Prop :=
+  ∀ (O : Type u) [CommRing O] [IsNoetherianRing O] (c : ModelCode O) (x : c.scheme),
+    IsClosed ({x} : Set c.scheme) →
+      ∃ (c' : ModelCode O) (b : c'.scheme ⟶ c.scheme), IsBlowUpAt b x ∧ b ≫ c.toSpec = c'.toSpec
+
+/-! ### The tree of iterated blow-ups of a model -/
+
+section Tree
+
+variable {O : Type u} [CommRing O]
+
+/-- **The tree of iterated blow-ups at closed points** of the model `c₀` (by construction), for a
+choice `bl c x` of a model mapping to `c` (in the application, a blow-up at `x`): level `n + 1`
+consists of the `bl c x → c → c₀` for `(c → c₀)` at level `n` and `x` a closed point of `c`. -/
+def blowUpTree (c₀ : ModelCode O)
+    (bl : ∀ c : ModelCode O, c.scheme → Σ c' : ModelCode O, c'.scheme ⟶ c.scheme) :
+    ℕ → Set (Σ c : ModelCode O, c.scheme ⟶ c₀.scheme)
+  | 0 => {⟨c₀, 𝟙 _⟩}
+  | n + 1 => ⋃ p ∈ blowUpTree c₀ bl n, ⋃ x ∈ {x : p.1.scheme | IsClosed ({x} : Set p.1.scheme)},
+      {⟨(bl p.1 x).1, (bl p.1 x).2 ≫ p.2⟩}
+
+variable {c₀ : ModelCode O}
+  {bl : ∀ c : ModelCode O, c.scheme → Σ c' : ModelCode O, c'.scheme ⟶ c.scheme}
+
+lemma countable_blowUpTree
+    (hcl : ∀ c : ModelCode O, {x : c.scheme | IsClosed ({x} : Set c.scheme)}.Countable) (n : ℕ) :
+    (blowUpTree c₀ bl n).Countable := by
+  induction n with
+  | zero => exact Set.countable_singleton _
+  | succ n ih => exact ih.biUnion fun p _ => (hcl p.1).biUnion fun x _ => Set.countable_singleton _
+
+lemma blowUpTree_toSpec
+    (hbl : ∀ c x, IsClosed ({x} : Set c.scheme) → (bl c x).2 ≫ c.toSpec = (bl c x).1.toSpec) :
+    ∀ n, ∀ p ∈ blowUpTree c₀ bl n, p.2 ≫ c₀.toSpec = p.1.toSpec := by
+  intro n
+  induction n with
+  | zero =>
+    rintro p rfl
+    exact Category.id_comp _
+  | succ n ih =>
+    intro p hp
+    obtain ⟨q, hq, hp⟩ := Set.mem_iUnion₂.1 hp
+    obtain ⟨x, hx, rfl⟩ := Set.mem_iUnion₂.1 hp
+    change (bl q.1 x).2 ≫ q.2 ≫ c₀.toSpec = _
+    rw [ih q hq, hbl q.1 x hx]
+
+/-- **Every sequence of blow-ups at closed points is, up to isomorphism, in the tree** (induction
+on the sequence; uniqueness of blow-ups, `IsBlowUpAlong.exists_iso`). -/
+lemma exists_mem_blowUpTree (hbl : ∀ c x, IsClosed ({x} : Set c.scheme) → IsBlowUpAt (bl c x).2 x)
+    {U : c₀.scheme.Opens} {X' : Scheme.{u}} {b : X' ⟶ c₀.scheme} (hb : IsPtBlowUpSeq U b) :
+    ∃ n, ∃ p ∈ blowUpTree c₀ bl n, ∃ e : X' ≅ p.1.scheme, e.hom ≫ p.2 = b := by
+  induction hb with
+  | refl => exact ⟨0, ⟨c₀, 𝟙 _⟩, rfl, Iso.refl _, Category.id_comp _⟩
+  | step b σ x _ hx _ hσ ih =>
+    obtain ⟨n, p, hp, e, he⟩ := ih
+    have hy : IsClosed ({e.hom x} : Set p.1.scheme) := by
+      rw [← Set.image_singleton]
+      exact (Scheme.homeoOfIso e).isClosedMap _ hx
+    obtain ⟨e', he'⟩ := IsBlowUpAlong.exists_iso (hbl p.1 (e.hom x) hy) (hσ.comp_iso e)
+    refine ⟨n + 1, ⟨(bl p.1 (e.hom x)).1, (bl p.1 (e.hom x)).2 ≫ p.2⟩,
+      Set.mem_biUnion hp (Set.mem_biUnion hy rfl), e', ?_⟩
+    change e'.hom ≫ (bl p.1 (e.hom x)).2 ≫ p.2 = σ ≫ b
+    rw [← Category.assoc, he', Category.assoc, he]
+
+end Tree
 
 end BlowUp
 
@@ -295,3 +451,5 @@ end PrimeStrip
 end Multiradial
 
 end Iut
+
+skip_premise_index
