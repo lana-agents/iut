@@ -86,10 +86,14 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
 
 * `Phase1StripHyp D` (`Multiradial/Input.lean`; debts.txt `Phase1StripHyp`), used by the last
   clause of (i). It bundles `DeltaCharacteristic` (debts.txt `DeltaCharacteristic`; [AbsAnab]
-  Lemma 1.3.8; published), and at `V^bad` the four WP-PLC statements `PivEtaleCountable`,
-  `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (debts.txt; `PivEtaleCountable` and
-  `PivModelsCountable` not published in this form; `PivLevelCofinal` is proved from them, WP-PLC,
-  and `PivCountable` from `PivLevelCofinal`, WP-CTBL) and, since WP-MFT, the two named
+  Lemma 1.3.8; published), and at `V^bad` the WP-PLC statements `PivRegularModel`,
+  `PivResolveIndet`, `PivModelsCountable` (debts.txt; `PivModelsCountable` not published in this
+  form) and, in place of the fourth WP-PLC statement `PivEtaleCountable` (not published in this
+  form; **proved** from them, WP-ETC, `Phase1StripHyp.pivEtaleCountable`), since WP-PMC the
+  inputs `PivAbsGaloisTFG` (Jannsen–Wingberg 1982, Diekert 1984; published) and
+  `SmoothCurvePi1TFG` ([SGA1] Exp. XIII Cor. 2.12; not verbatim) (`PivLevelCofinal` is proved
+  from the four WP-PLC statements, WP-PLC, and `PivCountable` from `PivLevelCofinal`, WP-CTBL)
+  and, since WP-MFT, the two named
   classical statements `SteinGaloisFibreTrans` (Stein factorisation and Zariski's connectedness
   theorem [EGA III₁] (4.3.1), (4.3.3) with transitivity on primes over invariants, for proper
   maps onto normal schemes) and `SemistableNormal` (semistable models are normal), both **not
@@ -172,10 +176,12 @@ formalised. All four are stated about genuine objects, are **not proved**, and h
 `scripts/debts.txt` (named in brackets; the bundle has the line `Phase1Hyp`).
 
 1. `Phase1StripHyp D` [`Phase1StripHyp`]: `DeltaCharacteristic` [`DeltaCharacteristic`;
-   [AbsAnab] Lemma 1.3.8; published], `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`,
-   `PivModelsCountable` [each its own line; the first and the last **not published in this
-   form**, WP-PLC], `PivGalSurj` [`PivGalSurj`] (tempered Galois theory, André;
-   exact form **(verify)**).
+   [AbsAnab] Lemma 1.3.8; published], `PivAbsGaloisTFG`, `SmoothCurvePi1TFG` [each its own
+   line; since WP-PMC, replacing `PivEtaleCountable`, which is proved from them, WP-ETC],
+   `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` [each its own line; the last
+   **not published in this form**, WP-PLC], `SteinFactorisationAffine`
+   [`SteinFactorisationAffine`; [Stacks, Tag 03H0]; WP-SGF]. (`PivGalSurj` is proved from these,
+   WP-GFSOI, WP-MFT, WP-SGF.)
 2. `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` [`hEl`; [AbsTopI] Thm. 1.7 (iii)]. Published.
 3. `∀ k, RelIsomDGC.Exists k` [`hDGC`; existence half of [LocAn] Thm. A over number fields].
    Published.

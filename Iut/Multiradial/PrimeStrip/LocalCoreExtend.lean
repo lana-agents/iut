@@ -530,7 +530,9 @@ variable (D : InitialThetaData.{0}) (v : NumberField.FinitePlace ↥(fieldOfModu
 `PrimeStrip/LocalCoreSelfComm.lean`, `pivCoreSelfComm_of_hDGCp`) from the rel-isom-DGC over
 finite extensions of `ℚ_p` (`hDGCp`, [LocAn] Thm A) and `j(E_F) ∉ excJ`. **It holds because
 `j(E_v) = j(E_F) ∉ excJ`** (so that `C_v` is a `K_v`-core; for initial Θ-data
-`DStarCore.j_notMem_excJ`, from `CanLift27ArithNonCM`); for an arbitrary elliptic curve `E` with
+`DStarCore.j_notMem_excJ`, from `CanLift27ArithNonCMAlgClosed`, IUT I Def 3.1 (d) (`CKu_core`)
+and the proved ascent
+`CoreAscent.isCoreOf_hemi_baseChange`); for an arbitrary elliptic curve `E` with
 exceptional `j` the statement can fail, so it must not be assumed for arbitrary `E`. -/
 def PivCoreSelfComm : Prop := HodgeTheater.ExtendAut.SelfComm (prCore (Xv D v).E)
 
