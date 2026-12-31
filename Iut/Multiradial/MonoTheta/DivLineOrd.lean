@@ -50,6 +50,11 @@ formalised.** It does not come from a published statement in this form.
 (`divLineAtV_of_ord`, `divLineV_of_ord`, `vertexLineOpenV_of_ord`, `thetaCommTempV_of_ord`,
 `etThCor219Cyc_thetaClassV_of_ord`); `DivLineOrdV` replaces `DivLineGenV` as the only
 unpublished input of this chain. A reduction: `DivLineOrdV` is not proved.
+
+**WP-DLO** (`MonoTheta/DivLineDecomp.lean`): the order of `ρ_N(p̃)` does not depend on `η`
+(`orderOf_divFam_vertexDelta`), and `DivLineOrdV` follows from `PivCountable`, `PivGalSurj` and
+the named `DecompOrdV` (no tempered group, no `η`; no published source, possibly false as
+formalised) by `divLineOrdV_of_decomp`.
 -/
 
 open CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer Pi1.Orbifold
