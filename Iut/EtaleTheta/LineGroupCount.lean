@@ -50,7 +50,8 @@ universe u
 namespace Iut.EtaleTheta.CoordChange
 
 open Anabelian Anabelian.Genuine CurvesJacobian.Cusp Iut.Anabelian Iut.EtaleTheta.DivCocycle
-  CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian
+  CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian Iut.Reconstruction.HemiGenuine
+  TateCurvesTheta
 
 attribute [local instance low] Classical.propDecidable
 
@@ -81,6 +82,7 @@ variable {K : Type u} [Field K] [CharZero K] {E E' : WeierstrassCurve K} [E.IsEl
 local notation "Ω'" => FFClosure (curveE E')
 local notation "Pt'" => WeierstrassCurve.Affine.Point (E'.toAffine.baseChange Ω')
 
+include hC in
 lemma vc_baseChange : C.map (algebraMap K (Ω E)) • (E⁄(Ω E)) = E'⁄(Ω E) := by
   rw [← hC]
   exact map_variableChange _ _ _
@@ -97,7 +99,7 @@ def Ψ₁ : Pt' →+ (E'⁄(Ω E)).toAffine.Point :=
 def Θ : Pt' →+ (E⁄(Ω E)).toAffine.Point :=
   ((Ψ₀ hC).symm : (E'⁄(Ω E)).toAffine.Point →+ (E⁄(Ω E)).toAffine.Point).comp (Ψ₁ hC)
 
-omit [E.IsElliptic] [E'.IsElliptic] in
+omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 lemma ptX_map {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B] (f : A →ₐ[K] B)
     (P : (E'⁄A).toAffine.Point) :
     ptX (Affine.Point.map (W' := E'.toAffine) f P) = f (ptX P) := by
@@ -105,7 +107,7 @@ lemma ptX_map {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B] (f :
   · exact (map_zero f).symm
   · rfl
 
-omit [E.IsElliptic] [E'.IsElliptic] in
+omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 lemma ptY_map {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B] (f : A →ₐ[K] B)
     (P : (E'⁄A).toAffine.Point) :
     ptY (Affine.Point.map (W' := E'.toAffine) f P) = f (ptY P) := by
@@ -113,24 +115,24 @@ lemma ptY_map {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B] (f :
   · exact (map_zero f).symm
   · rfl
 
-omit [E.IsElliptic] [E'.IsElliptic] in
+omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 lemma map_eq_zero_iff {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B]
     (f : A →ₐ[K] B) (P : (E'⁄A).toAffine.Point) :
     Affine.Point.map (W' := E'.toAffine) f P = 0 ↔ P = 0 := by
   rcases P with _ | ⟨x, y, h⟩
-  · simp
+  · exact ⟨fun _ => rfl, fun _ => map_zero _⟩
   · exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
       fun h' => absurd h' (Affine.Point.some_ne_zero _)⟩
 
-omit [E.IsElliptic] [E'.IsElliptic] in
 /-- **`Ψ₀` commutes with `K`-algebra maps of `Ω`**. -/
 lemma Ψ₀_map (f : Ω E →ₐ[K] Ω E) (X : (E⁄(Ω E)).toAffine.Point) :
     Ψ₀ hC (Affine.Point.map (W' := E) f X) = Affine.Point.map (W' := E') f (Ψ₀ hC X) := by
   rcases X with _ | ⟨x, y, h⟩
-  · simp [Ψ₀]
+  · change Ψ₀ hC (Affine.Point.map (W' := E) f 0) = Affine.Point.map (W' := E') f (Ψ₀ hC 0)
+    simp only [map_zero]
   · refine eq_of_ptXY ?_ ?_ ?_
     · simp only [Ψ₀, AddEquiv.trans_apply, AddEquiv.map_eq_zero_iff, map_eq_zero_iff]
-      exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
+      all_goals exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
         fun h' => absurd h' (Affine.Point.some_ne_zero _)⟩
     · rw [ptX_map]
       simp only [Ψ₀, AddEquiv.trans_apply, ptX_pointCongr, vcEquiv_apply]
@@ -144,7 +146,6 @@ lemma Ψ₀_map (f : Ω E →ₐ[K] Ω E) (X : (E⁄(Ω E)).toAffine.Point) :
         VariableChange.map_s, VariableChange.map_t, VariableChange.map_u, Units.coe_map,
         MonoidHom.coe_coe, AlgHom.commutes]
 
-omit [E.IsElliptic] [E'.IsElliptic] in
 lemma Ψ₀_symm_map (f : Ω E →ₐ[K] Ω E) (Y : (E'⁄(Ω E)).toAffine.Point) :
     Affine.Point.map (W' := E) f ((Ψ₀ hC).symm Y) =
       (Ψ₀ hC).symm (Affine.Point.map (W' := E') f Y) := by
@@ -152,23 +153,24 @@ lemma Ψ₀_symm_map (f : Ω E →ₐ[K] Ω E) (Y : (E'⁄(Ω E)).toAffine.Point
   rw [Ψ₀_map, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply]
 
 /-- **`Θ` sends MR14's `P_X` to the generic point** `G` of `E(Ω)`. -/
-lemma Θ_ptX : Θ hC (ptX E') = genericPoint E := by
+lemma Θ_ptX : Θ hC (CurvesJacobian.Cusp.ptX E') = genericPoint E := by
   apply (Ψ₀ hC).injective
-  rw [Θ, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, AddEquiv.apply_symm_apply]
+  change Ψ₀ hC ((Ψ₀ hC).symm (Ψ₁ hC (CurvesJacobian.Cusp.ptX E'))) = _
+  rw [AddEquiv.apply_symm_apply]
+  have hG : Ψ₀ hC (genericPoint E) = pointCongr (vc_baseChange hC)
+      (vcPoint (C.map (algebraMap K (Ω E))) (E⁄(Ω E)) (genericPoint E)) := rfl
   refine eq_of_ptXY ?_ ?_ ?_
-  · simp only [Ψ₀, Ψ₁, ptX, AddEquiv.trans_apply, AddEquiv.map_eq_zero_iff,
-      Affine.Point.map_map]
-    rw [map_eq_zero_iff]
+  · rw [hG]
     exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
-      fun h' => absurd h' (Affine.Point.some_ne_zero _)⟩
-  · rw [Ψ₁, CurvesJacobian.Cusp.ptX, ptX_map, ptX_map]
-    simp only [Ψ₀, AddEquiv.trans_apply, ptX_pointCongr, vcEquiv_apply]
-    change (omegaEquiv hC).symm (embE E' _) = vcX _ (xG E)
+      fun h' => absurd h' (by rw [AddEquiv.map_eq_zero_iff]; exact Affine.Point.some_ne_zero _)⟩
+  · rw [hG, ptX_pointCongr]
+    change (omegaEquiv hC).symm (embE E' (WeierstrassCurve.Affine.CoordinateRing.genX
+      E'.toAffine)) = vcX _ (xG E)
     rw [embE_genX, omegaEquiv_symm_coordT]
     rfl
-  · rw [Ψ₁, CurvesJacobian.Cusp.ptX, ptY_map, ptY_map]
-    simp only [Ψ₀, AddEquiv.trans_apply, ptY_pointCongr, vcEquiv_apply]
-    change (omegaEquiv hC).symm (embE E' _) = vcY _ (xG E) (yG E)
+  · rw [hG, ptY_pointCongr]
+    change (omegaEquiv hC).symm (embE E' (WeierstrassCurve.Affine.CoordinateRing.genY
+      E'.toAffine)) = vcY _ (xG E) (yG E)
     have h : embE E' (WeierstrassCurve.Affine.CoordinateRing.genY E'.toAffine) =
         hemiOmegaEquiv E' (yG E') := by
       rw [yG, hemiOmegaEquiv_algebraMap]
@@ -187,11 +189,15 @@ lemma act_Θ (σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E) (Y : Pt') :
     AlgHom.ext fun z => by
       change (galHom E σ) ((omegaEquiv hC).symm z) =
         (omegaEquiv hC).symm ((omegaEquiv hC) (σ ((omegaEquiv hC).symm z)))
-      rw [AlgEquiv.symm_apply_apply, galEquiv_symm_apply]
+      rw [AlgEquiv.symm_apply_apply]
+      exact galEquiv_symm_apply E σ _
   change Affine.Point.map (W' := E) (S := K) (σk E (galHom E σ)) ((Ψ₀ hC).symm (Ψ₁ hC Y)) =
     (Ψ₀ hC).symm (Ψ₁ hC (Affine.Point.map (W' := E'.toAffine)
       (resK E' (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ)) Y))
-  rw [Ψ₀_symm_map, Ψ₁, Ψ₁, Affine.Point.map_map, Affine.Point.map_map, key]
+  rw [Ψ₀_symm_map]
+  congr 1
+  unfold Ψ₁
+  rw [Affine.Point.map_map, Affine.Point.map_map, key]
 
 /-- **The division cocycle through `Θ`** (proved): for a geometric `σ ∈ H_X` (fixing every
 element integral over `K`), `ρ_N(σ) = σ(Q_N) − Q_N = Θ(c(φσφ⁻¹))`, `c` MR14's cocycle
@@ -205,7 +211,7 @@ theorem divCoc_eq_Θ_cocycle {N : ℕ} [NeZero N] {σ : Ω E ≃ₐ[K₀ K (xG E
   have hP : N • P = genericPoint E := by
     rw [hPdef, ← map_nsmul, nsmul_ptM, Θ_ptX]
   have hT : N • (Qpt E N - P) = 0 := by
-    rw [smul_sub, nsmul_Qpt E hN, hP, sub_self]
+    rw [nsmul_sub, nsmul_Qpt E hN, hP, sub_self]
   have hfixT : Genuine.act E (galHom E σ) (Qpt E N - P) = Qpt E N - P :=
     act_torsion_of_fix E hN hσa hT
   have e : Qpt E N = P + (Qpt E N - P) := by abel
@@ -249,7 +255,7 @@ theorem encard_divCocHom_liftFixSet_le (j : ℕ) :
     (divCocHom E (2 * (j + 1)) '' liftFixSet h2 h12 hs hC j).encard ≤ 2 * (j + 1) := by
   have hN : 0 < 2 * (j + 1) := Nat.mul_pos two_pos j.succ_pos
   set S' : Set (FFClosure (curveE t.tateCurve) ≃ₐ[K₀ K (coordT (xN t.tateCurve))]
-    FFClosure (curveE t.tateCurve)) := ((levelQN h2 h12 hs j).fixingSubgroup : Set _) with hS'
+    FFClosure (curveE t.tateCurve)) := {σ | σ ∈ (levelQN h2 h12 hs j).fixingSubgroup} with hS'
   have hsub : divCocHom E (2 * (j + 1)) '' liftFixSet h2 h12 hs hC j ⊆
       (fun Y => Multiplicative.ofAdd (Θ hC Y)) '' (cocycle t.tateCurve (2 * (j + 1)) '' S') := by
     rintro _ ⟨δ, ⟨σ, hσδ, hσfix⟩, rfl⟩
