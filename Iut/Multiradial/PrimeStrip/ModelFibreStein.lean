@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.GalFibreOI
+import Iut.Multiradial.PrimeStrip.SteinGalois
 
 /-!
 # Galois transitivity on the fibres of proper maps onto normal schemes (WP-MFT)
@@ -70,35 +71,6 @@ namespace Multiradial
 namespace PrimeStrip
 
 noncomputable section
-
-/-- A pair `(γ, e)` of an `R₀`-algebra automorphism `γ` of `B` and an automorphism `e` of `X` is
-an **automorphism over `f` and `φ`**: `γ ∘ φ = φ`, `j_X ≫ e = Spec γ ≫ j_X` and `e ≫ f = f`. -/
-def IsAutOverMap {X Y : Scheme.{u}} (f : X ⟶ Y) {R₀ B B' : Type u} [CommRing R₀] [CommRing B]
-    [CommRing B'] [Algebra R₀ B] [Algebra R₀ B'] (φ : B' →ₐ[R₀] B)
-    (jX : Spec (CommRingCat.of B) ⟶ X) (γ : B ≃ₐ[R₀] B) (e : X ≅ X) : Prop :=
-  (γ : B →ₐ[R₀] B).comp φ = φ ∧
-    jX ≫ e.hom = Spec.map (CommRingCat.ofHom (γ : B →+* B)) ≫ jX ∧ e.hom ≫ f = f
-
-/-- **Galois transitivity on the fibres of proper maps onto normal schemes** (named statement;
-see the module docstring for the sources, **not a verbatim published statement**, not proved
-here). The geometric points are `R₀`-algebra maps to a fixed `R₀`-algebra `Ω`. -/
-def SteinGaloisFibreTrans : Prop :=
-  ∀ (X Y : Scheme.{u}) (f : X ⟶ Y) (R₀ B B' : Type u) [CommRing R₀] [CommRing B] [CommRing B']
-    [Algebra R₀ B] [Algebra R₀ B'] (φ : B' →ₐ[R₀] B)
-    (jX : Spec (CommRingCat.of B) ⟶ X) (jY : Spec (CommRingCat.of B') ⟶ Y)
-    (Ω : Type u) [Field Ω] [IsAlgClosed Ω] [CharZero Ω] [Algebra R₀ Ω],
-    IsProper f → IsReduced X → IsLocallyNoetherian Y →
-    (∀ y : Y, IsDomain (Y.presheaf.stalk y) ∧ IsIntegrallyClosed (Y.presheaf.stalk y)) →
-    IsOpenImmersion jX → IsDominant jX → IsOpenImmersion jY →
-    jX ≫ f = Spec.map (CommRingCat.ofHom (φ : B' →+* B)) ≫ jY → (φ : B' →+* B).IsIntegral →
-    (∃ e₀ : B', IsIdempotentElem e₀ ∧ RingHom.ker (φ : B' →+* B) = Ideal.span {e₀}) →
-    (∀ p : Ideal B, p.IsPrime → ∃ t : B →ₐ[R₀] Ω, RingHom.ker t ≤ p) →
-    (∀ t₁ t₂ : B →ₐ[R₀] Ω, t₁.comp φ = t₂.comp φ →
-      ∃ (γ : B ≃ₐ[R₀] B) (e : X ≅ X), IsAutOverMap f φ jX γ e ∧
-        t₁.comp (γ : B →ₐ[R₀] B) = t₂) →
-    ∀ x x' : X, f x = f x' →
-      ∃ (γ : B ≃ₐ[R₀] B) (e : X ≅ X), IsAutOverMap f φ jX γ e ∧
-        e.hom x ∈ connectedComponentIn (f ⁻¹' {f x'}) x'
 
 /-- **Semistable models are normal** (named statement; see the module docstring for the sources,
 **not a verbatim published statement**; **proved** in `PrimeStrip/SemistableNormalProof.lean`,
