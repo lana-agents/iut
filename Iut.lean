@@ -1047,6 +1047,7 @@ import Iut.Util.GaussField
 import Iut.Util.GaussGroupAlgebra
 import Iut.Util.PadicPowInter
 import Iut.Util.SkipPremiseIndex
+import Iut.Util.SpectralClosure
 import Iut.Wall.BPS
 import Iut.Wall.Checks
 import Iut.Wall.Constraints
