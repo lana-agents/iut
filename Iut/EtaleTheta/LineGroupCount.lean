@@ -50,6 +50,7 @@ universe u
 namespace Iut.EtaleTheta.CoordChange
 
 open Anabelian Anabelian.Genuine CurvesJacobian.Cusp Iut.Anabelian Iut.EtaleTheta.DivCocycle
+  CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian
 
 attribute [local instance low] Classical.propDecidable
 

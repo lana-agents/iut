@@ -30,7 +30,8 @@ by `v ↦ v^{N/2}`, `E_q → E_{q^{N/2}}`.
 All statements are proved; no named hypothesis.
 -/
 
-open IntermediateField Polynomial
+open IntermediateField Polynomial CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian
+  Pi1.Orbifold AffOrbicurve
 
 noncomputable section
 

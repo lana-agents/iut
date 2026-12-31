@@ -106,8 +106,8 @@ def autEmb {K X : Type*} [Field K] [Field X] [Algebra K X] [Algebra K Ω] (κ : 
     {A C : IntermediateField B Ω} (h : A ≤ C) (hC : ∀ c ∈ C, ∃ x, κ x = c)
     (β : X ≃ₐ[K] X) (hfix : ∀ x, κ x ∈ A → κ (β x) = κ x) : extendScalars h →ₐ[A] Ω :=
   let inv : extendScalars h → X := fun c => (hC c.1 c.2).choose
-  have hinv : ∀ c, κ (inv c) = c := fun c => (hC c.1 c.2).choose_spec
-  have hu : ∀ c x, κ x = (c : Ω) → inv c = x := fun c x hx =>
+  have hinv : ∀ c : extendScalars h, κ (inv c) = c := fun c => (hC c.1 c.2).choose_spec
+  have hu : ∀ (c : extendScalars h) (x : X), κ x = (c : Ω) → inv c = x := fun c x hx =>
     κ.toRingHom.injective ((hinv c).trans hx.symm)
   { toFun := fun c => κ (β (inv c))
     map_one' := by
@@ -205,7 +205,8 @@ end Count
 
 section Degree
 
-open CurvesJacobian.Cusp
+open CategoryTheory AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian Pi1.Orbifold AffOrbicurve
+  CurvesJacobian.Cusp
 
 variable {K : Type u} [Field K] [CharZero K] (E : WeierstrassCurve K) [E.IsElliptic]
 
@@ -266,7 +267,9 @@ lemma liftEmb_of_mem {A C : IntermediateField (K₀ K τ) Ω} (h : A ≤ C) (φ 
 lemma mulByNField_le_mul (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r * m)] :
     mulByNField E m ≤ mulByNField E (r * m) := by
   rintro _ ⟨f, rfl⟩
-  exact ⟨pb E r f, by rw [← AlgHom.comp_apply, mulByNEmb_comp_pb_mul]⟩
+  refine ⟨pb E r f, ?_⟩
+  change mulByNEmb E (r * m) (pb E r f) = mulByNEmb E m f
+  rw [← AlgHom.comp_apply, mulByNEmb_comp_pb_mul]
 
 lemma mem_mulByNField (m : ℕ) [NeZero m] (f : FF) : mulByNEmb E m f ∈ mulByNField E m :=
   ⟨f, rfl⟩
