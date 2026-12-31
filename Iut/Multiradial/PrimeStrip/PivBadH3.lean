@@ -224,7 +224,8 @@ open-immersion model map** (tfg's `galOI`) of the presentation of `X̲_v`, at ev
 (`GalFibreSurjOI`, `PrimeStrip/GalOI.lean`). Since WP-GFSOI **proved** from the named input
 `PivModelFibreTrans D v` (`pivGalSurj_of_pivModelFibreTrans`,
 `PrimeStrip/PivModelFibreTrans.lean`), which is itself **proved** (WP-MFT) from the named
-input `SteinGaloisFibreTrans`, the only such conjunct of `Phase1StripHyp` at `v ∈ V^bad`
+input `SteinGaloisFibreTrans`, which replaces it as a conjunct of `Phase1StripHyp` at
+`v ∈ V^bad` (alongside the four WP-PLC statements)
 (`SemistableNormal` is proved, #146)
 (classically: connected tempered coverings, [Andre] Ch. III, not checked line by line, not a
 verbatim published statement for tfg's category). Since WP-GALOI; it

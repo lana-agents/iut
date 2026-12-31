@@ -293,7 +293,8 @@ theorem tempEtaleDenseV_of_trans
 `PivCountable`, `PivGalSurj`): `tempEtaleDenseV_of_trans` for `𝒢 = galOI` (`galClassOI_le`), with
 (dom) from `galoisLimitData_galOI_V` (unconditional) and transitivity from
 `exists_fibreAut_app_eq_V` (the only place where the debts enter). **Caveat:** `PivGalSurj` is
-`GalFibreSurjOI`, proved (WP-GFSOI) from `PivModelFibreTrans` (proved, WP-MFT); its
+`GalFibreSurjOI`, proved (WP-GFSOI) from `PivModelFibreTrans` (proved, WP-MFT, from
+`SteinGaloisFibreTrans`); its
 `galO` form is refuted (WP-GFS2) and not used here. -/
 theorem tempEtaleDenseV_of_piv (hc : PivCountable D v) (hs : PivGalSurj D v) :
     TempEtaleDenseV D v :=
