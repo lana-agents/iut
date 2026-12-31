@@ -10,6 +10,7 @@ import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
+import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
 import Iut.Multiradial.MonoTheta.PsiGaussPiV
@@ -480,7 +481,14 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   Kummer map of `K_v` through the augmentation (proved), `κ(Ψ_F) = ∞Ψ_env` (proved), `Θ_F` not a
   unit, `κ` respects `⊥`, units, torsion (proved), and (WP-KUMINJ) the Kummer map of `K_v` on `Π_Ÿ̲`
   is injective on `K_v^×`, hence `Ψ_F → ∞Ψ_env` is injective (proved; so `κ` is an isomorphism
-  `Ψ_F ≃* ∞Ψ_env`, `Kummer.kumPsiVEquiv`; for this `Ψ_F`, not the Hodge theater's). Not stated:
+  `Ψ_F ≃* ∞Ψ_env`, `Kummer.kumPsiVEquiv`; for this `Ψ_F`, not the Hodge theater's). The torsion
+  and `×μ` parts (WP-GAP2, `Kummer.Thm311iiicTorsV`, proved by `Kummer.thm311iiicTorsV` from the
+  same inputs, via WP-F2's `infPsiTors_eq'` and WP-KUMINJ's `kumV_injective`):
+  `∞Ψ^μ_env = kumV(μ(K_v))` with the Kummer isomorphism `μ(K_v) ≃* ∞Ψ^μ_env` (the level-`J = Π_v`
+  shadow of (bv), **not** (bv): the paper's torsion is `Πμ ⊗ Q/Z`, all roots of unity, over the
+  direct limit over `J`, which is not formed), and `kumXmuV a = 1 ↔ a ∈ μ(K_v)`, so
+  `O^×_{K_v}/μ(K_v) ≃* ∞Ψ^{×μ}_env` via `kumXmuV` (the source is field-theoretic, not the
+  Frobenius-like monoid of a Hodge theater; no comparison with `Ψ^ss_cns(†F⊢_△)^{×μ}_v`). Not stated:
   the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the environments,
   (bv), (dv), the poly-isomorphisms `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex
   argument).
@@ -515,7 +523,7 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
             QuotientGroup.mk (ι (Global.kumFmod A s))) ∧
     Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
-      Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY
+      Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY ∧ Kummer.Thm311iiicTorsV hv hY
 
 /-! ### The theorem -/
 
@@ -548,14 +556,15 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV` (both from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in
-`Phase1StripHyp`), conjoined. -/
+`Kummer.frobRowV` and WP-GAP2's `Kummer.thm311iiicTorsV` (all three from the WP-PLC conjuncts
+(via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
       (Mmod.allRelated h.hEl h.belyiCuspSpec h.hDGC h.hj),
     fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
-      Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
+      Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.thm311iiicTorsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
