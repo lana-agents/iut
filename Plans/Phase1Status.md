@@ -108,6 +108,21 @@ these assertions."
    choice, not derived from WP-T's `horiz`, and its fullness holds **by construction**
    (`horizArcVdash_surjective`); the vertical arrows enter only through the existence of paths. Uses
    only `Phase1StripHyp`; `LatticeUniformization` and `WeierstrassAnalyticIso` are **not** used.
+4. (WP-GAP, #158) Datum (b): for every `v ∈ V^bad`, label `j` and level `m`,
+   `MonoTheta.PsiGaussFromPiV hv j m` (`MonoTheta/PsiGaussPiV.lean`; proved by
+   `MonoTheta.psiGaussFromPiV` from `Phase1StripHyp.pivCountable`, `Phase1StripHyp.pivGalSurj`; WP-PSI5's
+   `exists_thetaGaussRecoveredExt_of_tempDenseV` with `tempDenseV_of_piv`, `thetaYddCompatV`, and WP-PSI4's
+   `gaussKummer_eval`). There are points over the evaluation points labelled `j+1`, `0` over a finite
+   `K'/K_v`, places over them and a finite `T ⊆ k̄` such that every `σ ∈ G_{K_v}` fixing `T` is
+   `augTemp` of moved evaluation elements `γ, γ₀ ∈ Π^tp_Ÿ̲ ⊆ Π_v`, and if `σ` fixes `μ_{m+1}`, then for
+   every `K_v`-embedding `ψ : \bar{ℚ}_p → k̄`, `θ(γ) = ψ(y(σ|_{\bar{ℚ}_p}))·θ(γ₀)`, with
+   `θ = thetaClassV hv (m+1)` and `y` the mod-`(m+1)` reduction of `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`.
+   **Proved**; a comparison of the theta class of the genuine `Π_v` with the Gaussian element
+   `gaussEt` of WP-PSI's `Ψ⊥_LGP`, linked by the proved `s_v² = q_v^{2ℓ}` (`qv_eq_qroot_pow`;
+   `svSign = s_v·q_v^{-ℓ}` is theta-side data, `kum_sv_zpow_neg_sq`), so not fully independent. **Not** a computation of `Ψ⊥_LGP` from
+   `Π_v`: `gaussEt` is still defined from `D.qroot`; only `gaussEt^ℓ`, the sign `svSign = ±1`
+   undetermined; only on an open subgroup and modulo `m+1`, which does not determine `gaussEt`;
+   `gaussValPiV` (the right-hand side) is a definition.
 
 ### 1.2 `Thm311ii D h`: pieces of Theorem 3.11 (ii) (`Kummer/Lattice.lean`, `Kummer/Thm311ii.lean`)
 
@@ -165,7 +180,7 @@ only through its unit portion.
 | input procession `Prc(n,∘D⊢_T)` | `coricProc D n` | constant procession of the tautological `∘D⊢`; does not depend on `n`. **Caveat H5:** the input sees only `TM^⊢`-objects at `V^arc`; since WP-ARC (#91) the archimedean `D_v` is `E_{Λ_v}` (`PrimeStrip.lamV`, the lattice of `E_v` under the named debt `LatticeUniformization`, which `thm311` does not use), not the fixed `E_{Λ₀}`; its comparison with the Aut-holomorphic orbispace of `E_v` is not formalised |
 | étale-picture symmetries | `etalePicture D n n' := Set.univ` | the full poly-isomorphism (**by definition**) |
 | raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; since WP-RAW4 (#114) on the genuine packets `LogShell.ArcPacket P j`, naturality **proved**). Since WP-ARC2 (#98) the procession-normalised log-volumes of the archimedean packets (`Raw.arcNvolF`, `LogShell.arcProcVol`; packet-normalisation and invariance under the readings proved; `μ^log(I) = 0` and naturality **by construction**; normalised by the mono-analytic `I`, not the holomorphic `O`). Since WP-RAW3 (#93) the copies of `Ism` act on the packets at `V^non` (`LogShell.ismPacket`, through the comparison `unitsQToTilde`, `LogShell/IsmField.lean`; depends on the (Ind2)-element only through its copies at `P_{j,t,v}`, `v ∣ p`, read through chosen identifications) and fix `I(P_j)_p`, the packet log-volumes and the procession-normalised log-volumes (`raw_ind2_fixed`, **proved**; the paper does not state this separately, it is implicit in Thm 3.11 (i)(a) and Prop 3.9 (ii)). Since WP-RAW4 (#114) the `ℤ/2`-copies act on the genuine archimedean packets (complex conjugation on the summands; equivariance and the compatibility with the action on the log-shells proved) and fix `I(S_j; P_∞)` and the archimedean log-volumes (`raw_ind2_fixed`, **proved**). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
-| (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. Since WP-RAW3 (#93) also (b') `Raw.splitPosF` (`RawSplit.lean`): positions in the packets of the splitting monoids at `V^bad`, at every label `t ≤ j`; naturality proved, independence of the identifications **by construction**; `Ism` acts by images; no multiplicative action. Since WP-PSI (#109) the datum is the étale-like `Ψ^⊥_LGP = PsiLGP.psiLGP` (Kummer classes in `∏_j H¹(G_w, Ẑ(1))`) read through the inverse Kummer isomorphism; equal as a set to the positions of the field-side `Ψ⊥ = μ_{2l}·(q_w^{j²})^ℕ` (`Raw.splitPosRun_eq_perpAt`, proved from the injectivity of the Kummer map). Its Gaussian element is **defined** from `D.qroot`, not computed from the theta class of `Π_w`. The theta class `thetaClassV` (WP-B0c) exists, conditional on `ThetaYddCompatV` (flagged until WP-YDD; proved since, `thetaYddCompatV`), but is **not used** |
+| (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. Since WP-RAW3 (#93) also (b') `Raw.splitPosF` (`RawSplit.lean`): positions in the packets of the splitting monoids at `V^bad`, at every label `t ≤ j`; naturality proved, independence of the identifications **by construction**; `Ism` acts by images; no multiplicative action. Since WP-PSI (#109) the datum is the étale-like `Ψ^⊥_LGP = PsiLGP.psiLGP` (Kummer classes in `∏_j H¹(G_w, Ẑ(1))`) read through the inverse Kummer isomorphism; equal as a set to the positions of the field-side `Ψ⊥ = μ_{2l}·(q_w^{j²})^ℕ` (`Raw.splitPosRun_eq_perpAt`, proved from the injectivity of the Kummer map). Its Gaussian element is **defined** from `D.qroot`, not computed from the theta class of `Π_w`. The theta class `thetaClassV` (WP-B0c) exists, conditional on `ThetaYddCompatV` (flagged until WP-YDD; proved since, `thetaYddCompatV`); it is not used in the raw output, but since WP-GAP (#158) the fourth conjunct of `Thm311i` compares it with the Gaussian element (`gaussEt^ℓ` up to sign, on open subgroups, `MonoTheta.PsiGaussFromPiV`) |
 | (c) | `Raw.modF`, `modPosF` | `M^⊛_MOD(∘D^⊚) ⊆ ∏_v K_v`, one copy, **the same for every input** (**by construction**); positions in the packets read through all identifications (union over them, **by construction**); since WP-RAW4 (#114) also at `v_ℚ = ∞` (`Raw.arcModPosF`, positions in the archimedean packets through all identifications and continuous embeddings `K_v → ℂ`; independence of the identifications and `ℤ/2`-invariance **by construction**, only the relabelling is proved). **Missing:** the Frobenioids `F^⊛_MOD ≅ F^⊛_mod`, the per-label copies |
 | (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images; since WP-RAW3 (#93) on the packet components (a'), (a''), (a'''), (b'), (c') through `LogShell.ismPacket`; since WP-RAW4 (#114) on the archimedean components (a_∞), (a'''_∞), (c'_∞) through the `ℤ/2`-copies (only the angular inversion = complex conjugation; the radial-sign and `−1` copies of the paper's poly-automorphism, Prop 1.2 (vii), do not act, as in WP-A2's deviation note); **trivially on (b) `gaussF` and (c) `modF`**: they are not subsets of the packets, and the paper's (b), (c) are acted on only as subsets of the packets ((b'), (c'), (c'_∞) here, which are acted on). Not constructed: the multiplicative action of `Ψ⊥_LGP` |
 | lattice vertices `n,mHT` | `ht D a := HT.ofThetaData D` | the same Hodge theater (copies) at every vertex |
@@ -177,7 +192,9 @@ only through its unit portion.
 
 ### 2.2 Clauses of the paper that are not stated
 
-- (i): `Ψ^⊥_LGP` computed from `Π_v` (WP-PSI has only its Kummer image, in the packets as (b')) and
+- (i): `Ψ^⊥_LGP` computed from `Π_v` (WP-PSI has only its Kummer image, in the packets as (b'); WP-GAP's
+  fourth conjunct of `Thm311i` compares its Gaussian element with the theta class of `Π_v`, for
+  `gaussEt^ℓ` up to sign on open subgroups, which does not determine it) and
   its multiplicative action on the packets; (b) `Ψ^ss_gau` inside the packets; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); at `V^arc`, `F^⊚|_v ≅ C_v` at the level of the orbispace `C_v` (WP-ARC2 has
   the `X_v`-level `F^⊚|_v ≅ F_v`, WP-ARC3 the `D-NF` arrow at that level, without `β ∈ Aut_ε(D^⊚)`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets
@@ -334,7 +351,7 @@ flagged possibly false as formalised over non-closed fields).
 None is proved in the library. None is flagged possibly false, but no `D` is shown to
 satisfy `Phase1Hyp D`, so `thm311` may be vacuous.
 
-**Conclusion, (i)** (`Thm311i D h`, three conjuncts):
+**Conclusion, (i)** (`Thm311i D h`, four conjuncts since WP-GAP, #158):
 1. `Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)`: `alg` is functorial in isomorphisms
    of inputs (`IsFunctorialAlg`), and for all `n n' : ℤ` and every `f ∈ etalePicture D n n'`,
    `MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')`. Here `alg D P` is the class of
@@ -345,8 +362,21 @@ satisfy `Phase1Hyp D`, so `thm311` may be vacuous.
    `MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')`. This is the `V^non`-part of the
    `D⊢`-prime-strips.
 3. The same as 2 with `restrictAll` and `biCoricAll` (whole strips, `V^non` and `V^arc`).
+4. (WP-GAP) For every `v : Vnon D` with `hv : v ∈ D.VBad`, `j : Fin (Iut.Wall.nC D)`, `m : ℕ`:
+   `MonoTheta.PsiGaussFromPiV hv j m`, i.e. `∃ i (hi : i ^ 2 = -1)`, `MonoTheta.ThetaGaussValuedExtG …
+   hi (piYddTemp hv) (thetaYddCompatV hv) (j+1) m (gaussValPiV hv j m)`: a complete finite `K'/K_v`,
+   `u, u₀ ∈ K'^×` with `u^{2(m+1)} = s_v^{j+1}·i`, `u₀^{2(m+1)} = i`, places `A`, `A₀` of `Ω_v` lying
+   over them (`LiesOverExt`) and a finite `T ⊆ k̄`, such that for every `σ ∈ G_{K_v}` fixing `T` there
+   are `γ, γ₀ ∈ piYddTemp hv` with `MovedEvalAtPl` over `A`, `A₀`, `augT γ = augT γ₀ = σ`, and for every
+   proof that `σ` fixes `μ_{m+1}(k̄)` and every `ψ : PadicAlgCl p →ₐ[K_v] k̄`:
+   `θ(γ) = gaussValPiV hv j m ψ σ _ · θ(γ₀)` (`θ` = `thetaClassPull` at level `m+1` of `thetaClassV`'s
+   system; `gaussValPiV` = `ψ` of the value at `resOf ψ σ` of the `h1Proj` mod `m+1` of
+   `(kum v (svSign hv) ^ (j+1) * gaussEt v j ^ l)⁻¹`).
 
-Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll_eq_univ`).
+Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll_eq_univ`). 4 is
+proved content (WP-PSI3–5 chain); its right-hand side `gaussValPiV` is a definition and `gaussEt` is
+defined from `D.qroot`, so 4 compares the theta class of `Π_v` with that defined element; it does not
+construct `Ψ⊥_LGP` from `Π_v`.
 
 **Conclusion, (ii)** (`Thm311ii D h`): for every column `n : ℤ`, sixteen conjuncts:
 1. `UpperSemiCompatible (fun m => kumRegion D (n, m)) (MRRep.possibleRegion (reg D (coricProc D n))
@@ -401,6 +431,11 @@ construction); in (iii).4, (av) partly by definition, `κ(Θ_F) = ∞θ_env` (WP
 Frobenius-like sides of (ii), (iii) are the same for every vertex. §1, §2 and the docstrings of
 `Thm311.lean` say which is which. A checker should read `thm311` as "these definitions and their
 stated properties exist and are consistent under `Phase1Hyp D`", **not** as IUT III, Theorem 3.11.
+(WP-GAP, #158: (i).4 is proved content — the theta class of the genuine `Π_v` against the Gaussian
+element of `Ψ⊥_LGP` — but its right-hand side `gaussValPiV` is a definition built from `D.qroot`.
+`Phase1Hyp` is unchanged; the remaining gaps of the conclusion are ranked in `Plans/MR30Phase1.md` §6.x.
+`Plans/Phase1Closure.md` regenerated on the WP-GAP branch: still 19 debts reached, 86 not reached (the
+new `DivLineGenV` of WP-DLA, #155, and `DivLineOrdV` of WP-DLG, #157, are not reached); axioms unchanged.)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 
