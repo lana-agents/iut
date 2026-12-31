@@ -186,6 +186,57 @@ lemma appLE_injective {X Y : Scheme.{u}} (f : X ⟶ Y) {B B' : Type u} [CommRing
   rw [ha, Scheme.basicOpen_zero] at hmem
   exact hmem
 
+/-- **The ring of `D(b') ⊆ Spec B'` is the localisation `Γ(Y, V)_c`** (proved): when
+`j_Y⁻¹(D(c)) = D(b')`, restriction along `j_Y` identifies `Γ(Y, D(c))` with `Γ(Spec B', D(b'))`. -/
+lemma isLocalization_appLE {Y : Scheme.{u}} {B' : Type u} [CommRing B']
+    (jY : Spec (CommRingCat.of B') ⟶ Y) [IsOpenImmersion jY] {V : Y.Opens} (hV : IsAffineOpen V)
+    (c : Γ(Y, V)) (b' : B') (hD : jY ⁻¹ᵁ Y.basicOpen c = PrimeSpectrum.basicOpen b')
+    (hR : Y.basicOpen c ≤ jY.opensRange)
+    (hlam : (PrimeSpectrum.basicOpen b' : (Spec (CommRingCat.of B')).Opens) ≤ jY ⁻¹ᵁ V) :
+    letI := (jY.appLE V (PrimeSpectrum.basicOpen b') hlam).hom.toAlgebra
+    IsLocalization.Away c Γ(Spec (CommRingCat.of B'), PrimeSpectrum.basicOpen b') := by
+  letI := (jY.appLE V (PrimeSpectrum.basicOpen b') hlam).hom.toAlgebra
+  haveI := hV.isLocalization_basicOpen c
+  have hι : (PrimeSpectrum.basicOpen b' : (Spec (CommRingCat.of B')).Opens) ≤
+      jY ⁻¹ᵁ Y.basicOpen c := hD.ge
+  set ι := jY.appLE (Y.basicOpen c) (PrimeSpectrum.basicOpen b') hι
+  have hbij : Function.Bijective ι.hom := by
+    have himg : jY ''ᵁ (PrimeSpectrum.basicOpen b' : (Spec (CommRingCat.of B')).Opens) =
+        Y.basicOpen c := by
+      rw [← hD, Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hR]
+    have := ConcreteCategory.bijective_of_isIso (jY.appIso
+      (PrimeSpectrum.basicOpen b' : (Spec (CommRingCat.of B')).Opens)).hom
+    rw [Scheme.Hom.appIso_hom'] at this
+    exact (Scheme.Hom.appLE_congr _ _ himg rfl (fun φ => Function.Bijective φ.hom)).mp this
+  let e : Γ(Y, Y.basicOpen c) ≃ₐ[Γ(Y, V)]
+      Γ(Spec (CommRingCat.of B'), PrimeSpectrum.basicOpen b') :=
+    AlgEquiv.ofBijective
+      { ι.hom with
+        commutes' := fun x => by
+          change ι (Y.presheaf.map (homOfLE (Y.basicOpen_le c)).op x) =
+            jY.appLE V (PrimeSpectrum.basicOpen b') hlam x
+          rw [← CommRingCat.comp_apply, Scheme.Hom.map_appLE] } hbij
+  exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers c) e
+
+/-- **Integral elements of a localisation of a normal domain** (proved): an element of a
+localisation of an integrally closed domain (at non-zero-divisors) which is integral over it comes
+from it. -/
+lemma exists_eq_of_isIntegral_of_isLocalization {C C₁ : Type*} [CommRing C] [CommRing C₁]
+    [IsDomain C] [IsIntegrallyClosed C] [Algebra C C₁] (M : Submonoid C)
+    (hM : M ≤ nonZeroDivisors C) [IsLocalization M C₁] (x : C₁) (hx : IsIntegral C x) :
+    ∃ y, algebraMap C C₁ y = x := by
+  let K := FractionRing C
+  let g : C₁ →+* K := IsLocalization.map _ (T := nonZeroDivisors C) (RingHom.id C) hM
+  letI := g.toAlgebra
+  have : IsScalarTower C C₁ K := IsScalarTower.of_algebraMap_eq'
+    (by rw [RingHom.algebraMap_toAlgebra, IsLocalization.map_comp, RingHomCompTriple.comp_eq])
+  have := IsFractionRing.isFractionRing_of_isDomain_of_isLocalization M C₁ K
+  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp
+    (hx.map (IsScalarTower.toAlgHom C C₁ K))
+  refine ⟨y, IsFractionRing.injective C₁ K ?_⟩
+  rw [← IsScalarTower.algebraMap_apply, hy]
+  rfl
+
 end SteinGaloisProof
 
 end PrimeStrip
