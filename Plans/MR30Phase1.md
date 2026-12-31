@@ -2479,3 +2479,57 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
    The repair plan of WP-GFS2 was: restrict tfg's `galO` to objects whose model map `j` is an open immersion, show
    (dom) for that class, and move `PivCountable`, `PivGalSurj` and their consumers (`nonempty_fibreIso_V`,
    `hsurj_of_piv`, `exists_fibreAut_app_eq` users) to it.
+
+### 6.x Remaining gaps of the conclusion after WP-PMC2 (WP-GAP, 2026-12-31)
+
+Since #150/#154/#156 the hypothesis `Phase1Hyp` of `thm311` consists only of published statements
+(`Plans/Phase1Closure.md` at 467fa4a: 19 debts reached). The distance to IUT III Thm. 3.11
+(`references/iut3.txt` l.8925–9322) is now in the **conclusion** `Thm311i ∧ Thm311ii ∧ Thm311iii`
+(`Plans/Phase1Status.md` §6.1). Ranked by (importance for faithfulness) × (feasibility now); "feasible"
+means: from results already proved, or reducible to verbatim published statements.
+
+1. **(i)(b), (ii)(b): the Gaussian element of `Ψ^⊥_LGP` is defined from `D.qroot`, not computed from
+   `Π_v`** (l.8964–8990: "`Ψ⊥_LGP(n,◦HT D-Θ±ellNF)_v` of Proposition 3.5, (ii), (c)"; l.9095–9100
+   "isomorphisms of splitting monoids `Ψ⊥_FLGP(n,mHT)_v ⥲ Ψ⊥_LGP(n,◦HT)_v`"; Prop. 3.5 (i), (ii)(c),
+   l.5832–6000). Importance: high (datum (b) is the only place where theta values enter the
+   multiradial representation; today (ii)(b) compares a monoid with its own Kummer image).
+   Feasibility: high. WP-PSI5's `exists_thetaGaussRecoveredExt` (the Kummer character of
+   `(svSign^{j+1}·(q_v^{(j+1)²})^ℓ)^{−1}` on an open subgroup of `G_{K_v}` is computed from the theta
+   class of `Π_v`) and WP-PSI4's `gaussKummer_eval` (that scalar is the value of
+   `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`, `gaussEt` = the generator of `psiLGP`) are proved, but were
+   never conjuncts of `thm311`; their inputs `PivCountable`, `PivGalSurj` (derived from
+   `Phase1StripHyp`), `TempDenseV` (derived from these, `tempDenseV_of_piv`) and `ThetaYddCompatV`
+   (proved, `thetaYddCompatV`) are now all available under `Phase1Hyp`. **Done by WP-GAP** (step 2,
+   below). What stays open after it: only `gaussEt^ℓ` (`X̲_v`, not `X̿_v`), the sign `svSign`
+   undetermined, only on `Fix(T) ∩ Fix(μ_{m+1})` at finite level `m` (no uniqueness: `gaussEt` is not
+   *determined* by these values), points over a finite extension of `K_v` rather than `(μ−)_Ÿ̈`.
+2. **(iii)(c): cyclotomic rigidity `EtThCor219Cyc`, (bv) the limit `lim_N`, (dv) the evaluation
+   sections** (l.9206–9222: "the projective system of mono-theta environments … Kummer isomorphisms
+   and poly-isomorphisms … Proposition 2.1, (ii), (iii) … the second display of Theorem 2.2, (ii)").
+   Importance: high (the core of the multiradiality of the theta monoids). Feasibility: low now:
+   `EtThCor219Cyc` reduces to the unpublished `DivLineGenV` (WP-DLA), possibly false as formalised;
+   (bv) needs the direct limit over `J ⊆ Π_v` (WP-iii3 has only `J = Π_v`).
+3. **(iii)(c): injectivity of the `×μ`-Kummer map `kumXmuV`** (so that the Kummer poly-isomorphism
+   `∞Ψ^{×μ}_env ⥲ Ψ^ss_cns(F⊢_△)^{×μ}_v` exists; Prop. 2.1 (iii), IUT II Prop. 3.4). Importance: medium.
+   Feasibility: medium (WP-KUMINJ proved `kumV` injective on `K_v^×`; modulo torsion needs the
+   kernel of `kumV` on `O^×` modulo `μ`).
+4. **(ii)(c): the Frobenioids `F^⊛_MOD ≅ F^⊛_mod` per label `j` and the non-compatibility of the
+   "mod" isomorphisms with the log-links** (l.9101–9133, l.9141–9147, Rem. 3.10.1). Importance: medium
+   (the "mod" side is how the theta-pilot degree is computed). Feasibility: medium-low (WP-MOD has the
+   unlabelled Frobenioids; no labels, no log-link comparison).
+5. **(ii)(a), (Ind3): `V^arc` (the surjections "↠") and Prop. 3.9 (iv) beyond product regions**
+   (l.9150–9165). Importance: medium. Feasibility: medium (needs `R^ss` and non-product regions).
+6. **(i)(b): the multiplicative action of `Ψ⊥_LGP` on `⊗ I^ℚ`** (l.8984–8988, "equipped with a(n)
+   [multiplicative] action"). Importance: medium. Feasibility: medium, but easily "by definition";
+   needs the packet embedding of the Kummer classes through the inverse Kummer map.
+7. **(iii)(b): `F⊩_env`** (l.9174–9196). `Kummer.envConj_image` exists (both sides full, `natEnv` by
+   construction) but is not a conjunct; adding it would add little content. Low × high.
+8. **(iii)(d): `M^⊛_{∞κ}` reconstructed from an abstract `π₁(†D^⊚)`, labels `j`, Kummer classes in
+   `lim→_H H¹(H, μ_Ẑ)`** (l.9258–9300). Importance: medium. Feasibility: low.
+9. **Structural: all vertices carry the same Hodge theater; the Frobenius-like sides are the
+   model's** (§2.1 of `Plans/Phase1Status.md`). Importance: high, feasibility: very low in Phase I.
+
+**Step 2 (WP-GAP): item 1.** New conjunct of `Thm311i` (datum (b)):
+`Kummer.PsiGaussFromPiV hv j m` for every `v ∈ V^bad`, `j`, `m` (`Kummer/PsiGaussPiV.lean`), proved by
+`Kummer.psiGaussFromPiV` from `h.1.pivCountable`, `h.1.pivGalSurj` (so `Phase1Hyp` is **unchanged**).
+See §3.2 row WP-GAP.
