@@ -20,7 +20,8 @@ The geometric part (the kernel of the augmentation) is the content proved here.
 
 **Caveat.** The reduction uses `PivGalSurj`, which since WP-GALOI is `GalFibreSurjOI` (proved
 from `PivModelFibreTrans`, WP-GFSOI, itself proved (WP-MFT) from the named statements
-`SteinGaloisFibreTrans`, `SemistableNormal`; the `galO` form is refuted, see WP-GFS2).
+`SteinGaloisFibreTrans`, `SemistableNormal` (`SemistableNormal` proved, #146); the `galO` form is
+refuted, see WP-GFS2).
 `TempEtaleDenseV` is from the same source as `TempDenseV` ([SemiAnbd] §6) and is no closer to a
 published statement.
 

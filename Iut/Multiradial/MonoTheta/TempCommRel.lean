@@ -438,7 +438,7 @@ reduction, not a proof of [EtTh] Cor. 2.19(i)): `etThCor219Cyc_thetaClassV_of` w
 `thetaCommTempV_of_relClosed`. Remaining inputs: `ThetaYddCompatV` (proved by
 `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable` (Phase I debt of `Π_v`),
 `PivGalSurj` (proved from `PivModelFibreTrans`, WP-GFSOI; that from `SteinGaloisFibreTrans`,
-`SemistableNormal`, WP-MFT), the statement
+`SemistableNormal` (proved, #146), WP-MFT), the statement
 `TempDenseV` (proved from `PivCountable`, `PivGalSurj` alone, `tempDenseV_of_piv`, WP-TED; the
 hypothesis `hd` could be dropped) and the named debt
 `TempCommRelClosedV` (no published source, possibly false as formalised). Compared with

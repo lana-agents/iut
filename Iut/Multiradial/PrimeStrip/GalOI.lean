@@ -59,7 +59,8 @@ fibre of the special fibre map `f.ψ_s : Z_G → Z_H`. The covering-space part i
 handled in `PrimeStrip/GalFibreOIInd.lean` (copy maps, lifting geometric points, surjectivity of
 the model map onto a copy). `ModelFibreTransOI` is **proved for trivial `A`** (WP-MFT,
 `modelFibreTransOI_of_classical`) from the two named statements `SteinGaloisFibreTrans`,
-`SemistableNormal`; for general `A` it is only a hypothesis. Expected true (Zariski's
+`SemistableNormal` (`SemistableNormal` proved, #146); for general `A` it is only a hypothesis.
+Expected true (Zariski's
 connectedness theorem for the quotient of the model of `G` by the automorphisms over `B_H`,
 mapping birationally to the normal model of `H`; quotients by finite groups), **not a verbatim
 published statement**; see `PivModelFibreTrans` (`PrimeStrip/PivModelFibreTrans.lean`).
