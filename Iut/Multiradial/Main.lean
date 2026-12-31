@@ -126,9 +126,9 @@ connectedness theorem and transitivity on primes over invariants, for proper map
 schemes) and `SemistableNormal` (semistable models are normal), both not verbatim published
 statements, from which `PivModelFibreTrans` (WP-GFSOI) is proved
 (`pivModelFibreTrans_of_classical`); since WP-SSN `SemistableNormal` is **proved**
-(`semistableNormal`) and no longer a conjunct (`pivModelFibreTrans_of_stein`); and from it the former conjunct `PivGalSurj` (tempered
-Galois theory for `galOI`, WP-GALOI, `pivGalSurj_of_pivModelFibreTrans`). It has a line of its
-own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
+(`semistableNormal`) and no longer a conjunct (`pivModelFibreTrans_of_stein`); and from it the
+former conjunct `PivGalSurj` (tempered Galois theory for `galOI`, WP-GALOI,
+`pivGalSurj_of_pivModelFibreTrans`). It has a line of its own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
 class `galO`) is false as formalised unless one of two named inputs fails (WP-GFS2,
 `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`); its counterexample is not in `galOI`
 (`PrimeStrip/GalOICounter.lean`), and no refutation of the current `Phase1StripHyp D` is known.
