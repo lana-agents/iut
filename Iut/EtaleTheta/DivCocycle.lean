@@ -191,7 +191,7 @@ lemma ambientKernel_le_fixDiv {ℓ : ℕ} (hℓ : 0 < ℓ) :
   rintro _ ⟨h, hh, s, hs, rfl⟩
   exact conj_mem_fixDiv E hℓ hh (mem_fixDiv_of_mem_S E hℓ hs)
 
-/-- `c_ℓ` is constant on the cosets of `⟨⟨S⟩⟩`. -/
+/-- `c_ℓ` takes the same value on each coset of `⟨⟨S⟩⟩`. -/
 lemma divCoc_mul_kernel {ℓ : ℕ} (hℓ : 0 < ℓ) (σ : Gx) {κ : Gx}
     (hκ : κ ∈ GaloisPi1.ambientKernel (dataXG E).H (dataXG E).S) :
     divCoc E ℓ (σ * κ) = divCoc E ℓ σ := by
