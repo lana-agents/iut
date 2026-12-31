@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.HodgeTheater.DStar
-import Pi1.Orbicurve.EllipticArith
+import Iut.Anabelian.CanLiftArithClosed
 import Iut.Reconstruction.Cusp.HemiCoreBaseChange
 
 /-!
@@ -42,8 +42,9 @@ Grothendieck conjecture (`RelIsomDGC.Exists`, MR7) as the named input `hDGC` and
   natural morphism `†D^⊚ → †D^⊛` (`dCircToStar`) is unique up to natural isomorphism.
 
 * `j_notMem_excJ`: the condition `hj` from IUT I, Definition 3.1, for `j ∈ {0, 1728}` outright and
-  for the two other exceptional values modulo the converse of [CanLift], Proposition 2.7 (named
-  debt `h27a`).
+  for the two other exceptional values modulo the non-CM arithmetic case of [CanLift],
+  Proposition 2.7 over algebraically closed fields (named debt `h27a`,
+  `Iut.Anabelian.CanLift27ArithNonCMAlgClosed`).
 
 The descent from `K` to `F_mod` (`π₁(C_{F_mod}) ≅ Aut(π₁(C_K))`, modulo an absolute anabelian
 input) is in `DStarDescent.lean`; the `K`-step is `hemi_cor33i_terminal_baseChange`. Not formalised
@@ -109,16 +110,18 @@ lemma curveMod_j_notMem (hj : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F)) 
   exact h'
 
 /-- **The `j`-invariant condition `hj` from IUT I, Definition 3.1** (`Inter-universal Teichmuller
-Theory I.txt` l.3990–4000), modulo the converse of [CanLift], Proposition 2.7 for the two
-exceptional values without complex multiplication. `j(E_F) ∉ {0, 1728}` is proved: `E_F` has
+Theory I.txt` l.3990–4000), modulo the non-CM part of [CanLift], Proposition 2.7 over
+**algebraically closed** fields (`Iut.Anabelian.CanLift27ArithNonCMAlgClosed`, named debt `h27a`,
+debts.txt `CanLift27ArithNonCMAlgClosed`; the identification of the arithmetic classes with
+`excJNonCM` is Sijsling's, **(verify)**). `j(E_F) ∉ {0, 1728}` is proved: `E_F` has
 multiplicative reduction at the places of `V_mod^bad ≠ ∅` (Def. 3.1 (b)), so `j(E_F)` is not
-integral there (`jMod_ne`). For `j ∈ {2¹⁴·31³/5³, 2²·73³/3⁴}` the argument needs the named debt
-`h27a`, the converse of [CanLift], Proposition 2.7 for these two values (the named `pi1` statement
-`AffOrbicurve.CanLift27ArithNonCM`, the non-CM half of `AffOrbicurve.CanLift27Arith`,
-`AffOrbicurve.canLift27Arith_iff`: such `E ∖ {0}` are `k`-arithmetic; not proved, see MR8-plan,
-rounds 40–41): `C_K` is the `K`-core of `C̲_K` (`CKu_core`, Def. 3.1 (d)), hence, by the
-covers `X̲_K → C̲_K` and `X̲_K → X_K`, of `X_K = (E_F)_K ∖ {0}`; so `X_K` is not `K`-arithmetic. -/
-theorem j_notMem_excJ (h27a : AffOrbicurve.CanLift27ArithNonCM.{0}) :
+integral there (`jMod_ne`). For `j ∈ {2¹⁴·31³/5³, 2²·73³/3⁴}`: by Def. 3.1 (d) `C_K` is the
+`K`-core of `C̲_K` (`CKu_core`), hence, by the covers `X̲_K → C̲_K` and `X̲_K → X_K`, the
+`K`-core of `X_K = (E_F)_K ∖ {0}`, i.e. `(E_K ∖ 0)/±1` is the `K`-core of `E_K ∖ 0`
+(`isoPunctured`, `isoHemi`); `Iut.Anabelian.j_notMem_excJNonCM_of_isCoreOf` (proved, by the
+ascent of this core to `K̄`, `CoreAscent.isCoreOf_hemi_baseChange`) then excludes these `j`
+given `h27a`. The core property over `K` is used only through Def. 3.1 (d) of `D`. -/
+theorem j_notMem_excJ (h27a : Iut.Anabelian.CanLift27ArithNonCMAlgClosed) :
     ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F) := by
   intro c hc hjc
   obtain ⟨h0, h1728⟩ := jMod_ne D
@@ -134,11 +137,17 @@ theorem j_notMem_excJ (h27a : AffOrbicurve.CanLift27ArithNonCM.{0}) :
   have hXK : OrbicurveDataSection.XK D.F D.E D.Fbar D.VBad D.prime =
       Orbicurve.oncePunctured (D.E.map (algebraMap D.F D.Kt)) := by
     rw [OrbicurveDataSection.XK, Orbicurve.baseChange_oncePunctured]
-  rw [hXK] at h1
+  have hCK : OrbicurveDataSection.CK D.F D.E D.Fbar D.VBad D.prime =
+      Orbicurve.pmQuotient (Orbicurve.oncePunctured (D.E.map (algebraMap D.F D.Kt))) := by
+    rw [OrbicurveDataSection.CK, OrbicurveDataSection.CF, Orbicurve.baseChange_pmQuotient,
+      Orbicurve.baseChange_oncePunctured]
+  rw [hXK, hCK] at h1
   obtain ⟨_, hisCore⟩ := h1
-  refine h27a D.Kt (D.E.map (algebraMap D.F D.Kt)) ?_
-    ⟨_, hisCore.congr_left (Genuine.isoPunctured (D.E.map (algebraMap D.F D.Kt)))⟩
-  refine ⟨c, ?_, ?_⟩
+  have hcore := (hisCore.congr_left
+    (Genuine.isoPunctured (D.E.map (algebraMap D.F D.Kt)))).congr_right
+      (Genuine.isoHemi (D.E.map (algebraMap D.F D.Kt)))
+  refine Iut.Anabelian.j_notMem_excJNonCM_of_isCoreOf h27a (D.E.map (algebraMap D.F D.Kt)) hcore c
+    ?_ ?_
   · rcases hc' with rfl | rfl <;> simp [AffOrbicurve.excJNonCM]
   · rw [WeierstrassCurve.map_j, hjc, map_ratCast]
 
