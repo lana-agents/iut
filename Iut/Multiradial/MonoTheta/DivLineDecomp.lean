@@ -43,6 +43,20 @@ It mentions only `Ω_v`, a valuation ring of it, the Galois action and the divis
   unpublished input of this chain without adding a debt (`thetaCommTempV_of_decomp`,
   `etThCor219Cyc_thetaClassV_of_decomp`). A reduction: `DecompOrdV` is not proved.
 
+* **`decompOrdV_of_divLineOrdV`** (proved; converse, no `Π_v` input): the `V'`, `h` of
+  `DivLineOrdV` witness `DecompOrdV` (`exists_decomp_of_ord`, by `orderOf_divFam_vertexDelta`).
+  Hence **`decompOrdV_iff_divLineOrdV`**: given `PivCountable D v` and `PivGalSurj D v`,
+  `DecompOrdV hv ↔ DivLineOrdV hv`. The reduction of WP-DLO loses nothing.
+
+**A necessary condition that holds (WP-DOV check).** An `h ∈ geomDecomp V'` lies in `H` of
+`X̲_v = (E, ℓ, M, false)`, i.e. `h(Q_ℓ) − Q_ℓ ∈ M` (`Genuine.Hgp`). For `ℓ ∣ N` we have
+`(N/ℓ)•(h(Q_N) − Q_N) = h(Q_ℓ) − Q_ℓ`, so order `N` forces `h(Q_ℓ) − Q_ℓ` to be a generator of
+`M`. This is compatible with the Gauss-point picture below only because `M` is the graph line
+`μ_ℓ` of the Tate structure (`IsThetaRootModel`, a condition of the Θ-data at `v ∈ V^bad`,
+`MonoTheta/ThetaRootV.lean`): the expected `h` moves every `Q_N` by a point of `μ_N`. Had `M`
+been a line other than `μ_ℓ`, the Gauss-point route would fail at the levels `N_j` divisible by
+`ℓ` (not formalised).
+
 **Why `DecompOrdV` is expected true** (nothing of this is formalised): take `V'` over the Gauss
 (type-II) point `|u| = 1` of the skeleton circle of the Tate curve `E_v^{an} = 𝔾_m^{an}/q^ℤ`
 (`u` the Tate parameter). The `N²` points `[N]^{-1}` of it lie on the circle,
@@ -51,6 +65,19 @@ point `|u| = 1` is `μ_N` (`u ↦ ζu`), cyclic of order `N`; and the decomposit
 maps onto the stabiliser (transitivity of `Gal(L_N/L_X)` on the extensions of the valuation).
 For `p ∤ N` this is visible on residue fields (`k̃(ū^{1/N}) / k̃(ū)` has group `μ_N`); for `p | N`
 the residue extension is inseparable and the count needs the fundamental inequality.
+**The Gauss-point heuristic for `X̲_v`.** `Ω_v` is an algebraic closure of `K_v(E)` and the
+decomposition group in question is that of `Gal(Ω_v / K̄_v(E))`; for `σ` geometric,
+`σ ∈ H` of `X̲_v` iff `σ(Q_ℓ) − Q_ℓ ∈ μ_ℓ`. Over a type-II point of the skeleton circle every
+element of the decomposition group moves `Q_N` by a point of the stabiliser `μ_N`, so it lies in
+`H` of `X̲_v` as soon as it moves `Q_ℓ` into `μ_ℓ`, which it does; the image of the geometric
+decomposition group of `V'` in `E[N]` should be all of `μ_N` (`u^{1/N} ↦ ζ_N u^{1/N}`).
+A concrete route (planned in WP-DOV, see the plan §3.2): embed `K_v(E)` into the completion `C`
+of `Frac(K̄_v[w^ℚ])` with the Gauss norm, by the Tate parametrisation at the generic unit `w`
+(`x ↦ X(w)`, `y ↦ Y(w)` in the model `E_q`); extend to `ι : Ω_v → C̄`, put
+`V' = {z : ‖ι z‖ ≤ 1}` (spectral norm); the isometric automorphism `w^r ↦ χ(r) w^r` of `C`
+(`χ : ℚ → μ_∞`, `χ(1) = 1`, `χ(1/N)` primitive) fixes `X(w)`, `Y(w)`, hence pulls back to some
+`h ∈ geomDecomp V'` with `ι(h(Q_N) − Q_N) = X,Y-point of χ(1/N)`, of order `N`.
+
 **Possibly false as formalised** (model caveat: `geomDecomp` is the decomposition group inside
 continuous-kummer-theory's `H`, `Q_N` the chosen division points of `Genuine.divSys`); not
 claimed.
@@ -173,6 +200,22 @@ theorem exists_ord_of_decomp
   rw [orderOf_divFam_vertexDelta hH hHL O hV hV' η h (Nat.mul_pos two_pos j.succ_pos)]
   exact hh
 
+/-- **The decomposition statement from the order statement** (proved, generic; the converse of
+`exists_ord_of_decomp`, with no hypothesis on fibre functors): an `η` and `h ∈ geomDecomp V'`
+with `orderOf ρ_n(p̃) ≥ n` give `addOrderOf (h(Q_n) − Q_n) ≥ n` for the same `V'` and `h`
+(`orderOf_divFam_vertexDelta`). -/
+theorem exists_decomp_of_ord
+    (ho : ∃ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+      (η : tempFibre O D₁.R D₁.A V hV ≅ tempFibre O D₁.R D₁.A V' hV'),
+      ∀ j : ℕ, ∃ h : geomDecomp D₁ V', 2 * (j + 1) ≤
+        orderOf (divFam E (2 * (j + 1)) (coverDeltaMap hH hHL (vertexDelta O hV hV' η h)))) :
+    ∃ (V' : ValuationSubring (Ω E)) (_ : V'.comap (algebraMap K (Ω E)) = O),
+      ∀ j : ℕ, ∃ h : geomDecomp D₁ V',
+        2 * (j + 1) ≤ addOrderOf (divCoc E (2 * (j + 1)) ((h : D₁.H) : Gx)) := by
+  obtain ⟨V', hV', η, ho⟩ := ho
+  refine ⟨V', hV', fun j => (ho j).imp fun h hh => ?_⟩
+  rwa [orderOf_divFam_vertexDelta hH hHL O hV hV' η h (Nat.mul_pos two_pos j.succ_pos)] at hh
+
 end Generic
 
 section Genuine
@@ -202,6 +245,18 @@ theorem divLineOrdV_of_decomp (hc : PivCountable D v) (hs : PivGalSurj D v)
     (hd : DecompOrdV hv) : DivLineOrdV hv :=
   exists_ord_of_decomp (DGv_H_le (D := D) (v := v)) DGv_HL_le _ (Vv_comap D v)
     (fun V' hV' => nonempty_fibreIso_V V' hV' hc hs) hd
+
+/-- **`DecompOrdV` from `DivLineOrdV`** (proved; no `Π_v` input is needed in this direction:
+`exists_decomp_of_ord`). Together with `divLineOrdV_of_decomp`: given `PivCountable D v` and
+`PivGalSurj D v`, `DecompOrdV hv ↔ DivLineOrdV hv` (`decompOrdV_iff_divLineOrdV`). -/
+theorem decompOrdV_of_divLineOrdV (ho : DivLineOrdV hv) : DecompOrdV hv :=
+  exists_decomp_of_ord (DGv_H_le (D := D) (v := v)) DGv_HL_le _ (Vv_comap D v) ho
+
+/-- **`DecompOrdV ↔ DivLineOrdV` given the `Π_v` inputs** (proved: `divLineOrdV_of_decomp`,
+`decompOrdV_of_divLineOrdV`). So the reduction of WP-DLO loses nothing. -/
+theorem decompOrdV_iff_divLineOrdV (hc : PivCountable D v) (hs : PivGalSurj D v) :
+    DecompOrdV hv ↔ DivLineOrdV hv :=
+  ⟨divLineOrdV_of_decomp hc hs, decompOrdV_of_divLineOrdV⟩
 
 /-- **`ThetaCommTempV` from `DecompOrdV`** (proved; a reduction, not a proof of [EtTh]
 Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`, `PivCountable`,
