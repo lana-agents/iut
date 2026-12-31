@@ -211,4 +211,147 @@ theorem transcendental_X : Transcendental k ((t.baseChange (GC k)).X (wU k)) := 
 
 end Transcendence
 
+/-! ### Evaluation of the coordinate ring at a point -/
+
+section Eval
+
+variable {k A : Type*} [Field k] [Field A] [Algebra k A] (E : WeierstrassCurve k) {x y : A}
+  (h : (E⁄A).toAffine.Equation x y)
+
+include h in
+lemma eval₂_polynomial_eq_zero :
+    E.toAffine.polynomial.eval₂ (Polynomial.eval₂RingHom (algebraMap k A) x) y = 0 := by
+  have h' : (E⁄A).toAffine.polynomial.evalEval x y = 0 := h
+  rw [baseChange, Affine.map_polynomial, ← Polynomial.eval₂_evalRingHom, Polynomial.eval₂_map] at h'
+  convert h' using 2
+  ext p
+  · simp
+  · simp
+
+/-- **Evaluation of `k[E]` at a point `(x, y)` of `E(A)`.** -/
+def evalPt : E.toAffine.CoordinateRing →+* A :=
+  AdjoinRoot.lift (Polynomial.eval₂RingHom (algebraMap k A) x) y (eval₂_polynomial_eq_zero E h)
+
+lemma evalPt_mk (p : k[X][X]) :
+    evalPt E h (Affine.CoordinateRing.mk E.toAffine p) =
+      p.eval₂ (Polynomial.eval₂RingHom (algebraMap k A) x) y :=
+  AdjoinRoot.lift_mk _ _
+
+lemma evalPt_comp_algebraMap :
+    (evalPt E h).comp (algebraMap k[X] E.toAffine.CoordinateRing) =
+      Polynomial.eval₂RingHom (algebraMap k A) x := by
+  ext p
+  · change evalPt E h (Affine.CoordinateRing.mk E.toAffine (C (C p))) = _
+    rw [evalPt_mk]
+    simp
+  · change evalPt E h (Affine.CoordinateRing.mk E.toAffine (C X)) = _
+    rw [evalPt_mk]
+    simp
+
+/-- **The evaluation at a point with transcendental `x` is injective** (proved): its kernel meets
+`k[x]` trivially, and `k[E]` is integral over `k[x]`. -/
+theorem evalPt_injective (hx : Transcendental k x) : Function.Injective (evalPt E h) := by
+  haveI : Module.Finite k[X] E.toAffine.CoordinateRing :=
+    Module.Finite.of_basis (Affine.CoordinateRing.basis E.toAffine)
+  haveI : Algebra.IsIntegral k[X] E.toAffine.CoordinateRing := Algebra.IsIntegral.of_finite _ _
+  have hcomap : (RingHom.ker (evalPt E h)).comap (algebraMap k[X] E.toAffine.CoordinateRing) = ⊥ := by
+    rw [RingHom.comap_ker, evalPt_comp_algebraMap, ← RingHom.injective_iff_ker_eq_bot]
+    exact (transcendental_iff_injective).1 hx
+  exact (RingHom.injective_iff_ker_eq_bot _).2 (Ideal.eq_bot_of_comap_eq_bot hcomap)
+
+lemma evalPt_xF : evalPt E h (Affine.CoordinateRing.mk E.toAffine (C X)) = x := by
+  rw [evalPt_mk]; simp
+
+lemma evalPt_yF : evalPt E h (Affine.CoordinateRing.mk E.toAffine X) = y := by
+  rw [evalPt_mk]; simp
+
+end Eval
+
+/-! ### The point `P₀` and the embedding `k(E) → C` -/
+
+section Embedding
+
+variable {k : Type*} [NontriviallyNormedField k] [CompleteSpace k] [IsUltrametricDist k]
+  [CharZero k] (h2 : ‖(2 : k)‖ = 1) (t : TateParameter k) {E : WeierstrassCurve k}
+  {Cv : VariableChange k} (hC : Cv • E = t.tateCurve)
+
+/-- **`P₀ ∈ E(C)`**: the point of the Tate point `(X(w), Y(w))` in the coordinates of `E`. -/
+def P0 : (E⁄(GC k)).toAffine.Point := (PsiA hC (GC k)).symm (tpA t (tame_GC k h2) (wU k))
+
+lemma wU_notMem : wU k ∉ (t.baseChange (GC k)).qpowers := by
+  rw [mem_qpowers_of_norm_one t (norm_wU k)]
+  exact wU_ne_one k
+
+lemma PsiA_P0 : PsiA hC (GC k) (P0 h2 t hC) = tpA t (tame_GC k h2) (wU k) :=
+  AddEquiv.apply_symm_apply _ _
+
+lemma P0_ne_zero : P0 h2 t hC ≠ 0 := by
+  intro h
+  have := PsiA_P0 h2 t hC
+  rw [h, map_zero] at this
+  exact wU_notMem t ((tpA_eq_zero_iff t (tame_GC k h2) _).1 this.symm)
+
+/-- `x(P₀)`. -/
+def x0 : GC k := ptX (P0 h2 t hC)
+
+/-- `y(P₀)`. -/
+def y0 : GC k := ptY (P0 h2 t hC)
+
+lemma P0_spec : ∃ h : (E⁄(GC k)).toAffine.Nonsingular (x0 h2 t hC) (y0 h2 t hC),
+    P0 h2 t hC = .some _ _ h := by
+  unfold x0 y0
+  generalize hP : P0 h2 t hC = P
+  have hne : P ≠ 0 := hP ▸ P0_ne_zero h2 t hC
+  rcases P with _ | ⟨x, y, h⟩
+  · exact absurd rfl hne
+  · exact ⟨h, rfl⟩
+
+lemma nonsingular_P0 : (E⁄(GC k)).toAffine.Nonsingular (x0 h2 t hC) (y0 h2 t hC) :=
+  (P0_spec h2 t hC).1
+
+lemma vcX_x0 : vcX (Cv.map (algebraMap k (GC k))) (x0 h2 t hC) = (t.baseChange (GC k)).X (wU k) := by
+  obtain ⟨h, hP⟩ := P0_spec h2 t hC
+  have h1 := ptX_PsiA hC (P0 h2 t hC)
+  rw [PsiA_P0, ptX_tpA t _ (wU_notMem t), hP, vcPoint_some] at h1
+  exact h1.symm
+
+/-- **`x(P₀)` is transcendental over `k`** (proved, from `transcendental_X`). -/
+theorem transcendental_x0 : Transcendental k (x0 h2 t hC) := by
+  intro halg
+  apply transcendental_X k t
+  have hint : IsIntegral k (x0 h2 t hC) := halg.isIntegral
+  rw [← vcX_x0 h2 t hC, vcX, VariableChange.map_r, VariableChange.map_u, Units.coe_map,
+    MonoidHom.coe_coe, div_eq_mul_inv, ← map_pow, ← map_inv₀]
+  exact (hint.sub isIntegral_algebraMap).mul isIntegral_algebraMap |>.isAlgebraic
+
+/-- **`j : k[E] → C`**, evaluation at `P₀`. -/
+def jE : E.toAffine.CoordinateRing →+* GC k := evalPt E (nonsingular_P0 h2 t hC).1
+
+theorem jE_injective : Function.Injective (jE h2 t hC) :=
+  evalPt_injective E _ (transcendental_x0 h2 t hC)
+
+/-- **`ι₀ : k(E) → C`**, the extension of `j` to the function field. -/
+def iota0 : E.toAffine.FunctionField →+* GC k := IsFractionRing.lift (jE_injective h2 t hC)
+
+lemma iota0_algebraMap (a : E.toAffine.CoordinateRing) :
+    iota0 h2 t hC (algebraMap _ _ a) = jE h2 t hC a :=
+  IsFractionRing.lift_algebraMap _ _
+
+lemma iota0_xF : iota0 h2 t hC (Genuine.xF E) = x0 h2 t hC := by
+  rw [Genuine.xF, iota0_algebraMap]
+  exact evalPt_xF E _
+
+lemma iota0_yF : iota0 h2 t hC (Genuine.yF E) = y0 h2 t hC := by
+  rw [Genuine.yF, iota0_algebraMap]
+  exact evalPt_yF E _
+
+lemma iota0_algebraMap_k (a : k) :
+    iota0 h2 t hC (algebraMap k E.toAffine.FunctionField a) = algebraMap k (GC k) a := by
+  rw [IsScalarTower.algebraMap_apply k E.toAffine.CoordinateRing, iota0_algebraMap]
+  change evalPt E _ (Affine.CoordinateRing.mk E.toAffine (C (C a))) = _
+  rw [evalPt_mk]
+  simp
+
+end Embedding
+
 end Iut.EtaleTheta.GaussPoint
