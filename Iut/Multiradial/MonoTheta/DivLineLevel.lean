@@ -93,7 +93,7 @@ universe u
 
 namespace Iut.EtaleTheta.DivCocycle
 
-open Anabelian Anabelian.Genuine
+open Anabelian Anabelian.Genuine CoordChange
 
 variable {K : Type u} [Field K] [CharZero K] (E : WeierstrassCurve K) [E.IsElliptic]
 
@@ -135,7 +135,7 @@ theorem mem_zpowers_of_dvd (ρ : ℕ → Δ →* Multiplicative A)
   obtain ⟨j, hj⟩ := Subgroup.mem_zpowers_iff.1 h
   refine Subgroup.mem_zpowers_iff.2 ⟨j, ?_⟩
   rw [hcomp n m hn hm y, hcomp n m hn hm p, mul_comm m n, ← hj, ← zpow_natCast, ← zpow_natCast,
-    ← zpow_mul, ← zpow_mul, mul_comm]
+    ← zpow_mul, ← zpow_mul, mul_comm (m : ℤ) j]
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
@@ -175,7 +175,8 @@ theorem exists_forall_levels [CompactSpace G] [TopologicalSpace Δ] (ρ : ℕ �
   obtain ⟨g, hg⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed S hdec hne
     (hS 0).isCompact hS
   refine ⟨g, fun n hn y hy => ?_⟩
-  have hgn := Set.mem_iInter.1 hg (n - 1)
+  have hgn : ∀ y ∈ Y, ρ (n - 1 + 1).factorial y ∈
+      Subgroup.zpowers (ρ (n - 1 + 1).factorial (φ g)) := Set.mem_iInter.1 hg (n - 1)
   rw [Nat.sub_add_cancel hn] at hgn
   exact mem_zpowers_of_dvd ρ hcomp hn (Nat.factorial_pos _) (Nat.dvd_factorial hn le_rfl)
     (hgn y hy)
