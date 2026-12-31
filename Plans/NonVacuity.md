@@ -227,7 +227,9 @@ before WP-GALOI (the refuted statement is now `PivGalSurjO`, `not_pivGalSurjO`).
 `(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, (PivEtaleCountable D v ∧ PivRegularModel D v ∧
 PivResolveIndet D v ∧ PivModelsCountable D v) ∧ PivGalSurj D v` (since WP-PLC, PR #129; before:
 `PivLevelCofinal D v ∧ PivGalSurj D v`, and `PivLevelCofinal` is now proved from the four). *(Current form, WP-PMC: `PivEtaleCountable D v` is replaced by `PivAbsGaloisTFG D v` and
-`SmoothCurvePi1TFG.{0}`, and the last conjunct is `SteinFactorisationAffine.{0}` (WP-SGF); `Input.lean`.)*
+`SmoothCurvePi1TFG.{0}`, and the last conjunct is `SteinFactorisationAffine.{0}` (WP-SGF); WP-PMC2:
+`PivModelsCountable D v` is removed and `BlowUp.ElimIndetBlowUp.{0}` ([Stacks, Tag 0C5H]),
+`BlowUp.PointBlowUpModel.{0}` are added; `Input.lean`.)*
 `Π_v` (`Iut/Multiradial/PrimeStrip/Local.lean:248`) is the tempered `π₁` of `X̲_v` at `V^bad`
 and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the constants.
 
@@ -253,7 +255,10 @@ and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the
   blow-ups (Liu, Algebraic Geometry and Arithmetic Curves §9.2). Since WP-PLC (PR #129) it is
   **proved** from four named statements following this sketch (`PivEtaleCountable`,
   `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`; `PrimeStrip/PivLevelCofinalModels.lean`),
-  which replace it in `Phase1StripHyp`.
+  which replace it in `Phase1StripHyp`. Since WP-PMC2 `PivModelsCountable` (not published in this
+  form) is no longer used: the countable dominating family of good models is built from the tree of
+  point blow-ups of one good model, with [Stacks, Tag 0C5H] (`ElimIndetBlowUp`) and
+  `PointBlowUpModel` as named inputs (`exists_countable_dominating`).
   * `PivCountable` (`PrimeStrip/PivTemp.lean:176`) is now **proved** from it
     (`pivCountable_of_levelCofinal`, via `Phase1StripHyp.pivCountable`); it is no longer a
     conjunct. It is cofinality, not countability of all subgroups.
