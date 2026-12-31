@@ -16,6 +16,8 @@ import Iut.Abc.P24Table
 import Iut.Abc.Target
 import Iut.Anabelian.AdicCompletion
 import Iut.Anabelian.CanLift
+import Iut.Anabelian.CanLiftArithClosed
+import Iut.Anabelian.CoreAscent
 import Iut.Anabelian.CoreOfJ
 import Iut.Anabelian.Existence
 import Iut.Anabelian.Genuine.Basic
