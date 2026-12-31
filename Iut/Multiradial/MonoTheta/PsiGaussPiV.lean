@@ -44,14 +44,17 @@ terms of `gaussEt`:
   `μ_{m+1}`, for **every** `K_v`-embedding `ψ : \bar{ℚ}_p → k̄`:
   `θ(γ) = gaussValPiV hv j m ψ σ · θ(γ₀)`, where `θ = thetaClassV hv (m+1)`.
 
-**What this is.** A comparison between two independent constructions: the theta class of the
-genuine `Π_v` (MR14's chosen system pulled back to `Π^tp_Ÿ̲`, WP-B0c) on one side, and the
-Gaussian element `gaussEt` of WP-PSI's `Ψ⊥_LGP` (from `K_v ⊆ \bar{ℚ}_p`, `l`, `D.qroot`) on the
-other. It is a property of `gaussEt` that the paper's construction (Prop. 3.5 (i)) has; it is
-**not** a computation of `Ψ⊥_LGP` from `Π_v` alone. **Inputs actually used:** the theta class
-depends on `Π_v` through MR14's chosen theta system of `X̲_v` (`K_v`, the Tate structure, `s_v`,
-`O_v`, the base point `Vv D v`); `gaussValPiV` depends on `D.qroot`, `l`, `svSign` and the
-quantified `ψ`.
+**What this is.** A comparison of the theta class of the genuine `Π_v` (MR14's chosen system
+pulled back to `Π^tp_Ÿ̲`, WP-B0c) with the Gaussian element `gaussEt` of WP-PSI's `Ψ⊥_LGP` (from
+`K_v ⊆ \bar{ℚ}_p`, `l`, `D.qroot`). It is a property of `gaussEt` that the paper's construction
+(Prop. 3.5 (i)) has; it is **not** a computation of `Ψ⊥_LGP` from `Π_v` alone. **What `svSign`
+is:** `svSign = s_v·q_v^{-ℓ}`, built from the theta side's `s_v` and `D.qroot`; by the proved
+`kum_sv_zpow_neg_sq` the right-hand side is `κ(s_v^{-(j+1)²})` mod `m + 1`, and the link to
+`gaussEt` is the proved identity `s_v² = q_v^{2ℓ}` (`qv_eq_qroot_pow`). So the two sides are not
+fully independent constructions: `svSign` is a theta-side datum. **Inputs actually used:** the
+theta class depends on `Π_v` through MR14's chosen theta system of `X̲_v` (`K_v`, the Tate
+structure, `s_v`, `O_v`, the base point `Vv D v`); the Gaussian side `gaussValPiV` depends on
+`D.qroot`, `l` and the quantified `ψ`.
 
 **Gaps (precise).** Only `gaussEt_j^ℓ` (`Π_v` is `X̲_v`, not `X̿_v`), times the undetermined sign
 `κ(svSign)^{j+1}` (`svSign = ±1`); only on `Fix(T) ∩ Fix(μ_{m+1})` (`T` not explicit) and modulo

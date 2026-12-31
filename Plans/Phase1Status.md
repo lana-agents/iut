@@ -117,8 +117,9 @@ these assertions."
    `augTemp` of moved evaluation elements `γ, γ₀ ∈ Π^tp_Ÿ̲ ⊆ Π_v`, and if `σ` fixes `μ_{m+1}`, then for
    every `K_v`-embedding `ψ : \bar{ℚ}_p → k̄`, `θ(γ) = ψ(y(σ|_{\bar{ℚ}_p}))·θ(γ₀)`, with
    `θ = thetaClassV hv (m+1)` and `y` the mod-`(m+1)` reduction of `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`.
-   **Proved**; a comparison of two independent constructions (the theta class of the genuine `Π_v`,
-   the Gaussian element `gaussEt` of WP-PSI's `Ψ⊥_LGP`). **Not** a computation of `Ψ⊥_LGP` from
+   **Proved**; a comparison of the theta class of the genuine `Π_v` with the Gaussian element
+   `gaussEt` of WP-PSI's `Ψ⊥_LGP`, linked by the proved `s_v² = q_v^{2ℓ}` (`qv_eq_qroot_pow`;
+   `svSign = s_v·q_v^{-ℓ}` is theta-side data, `kum_sv_zpow_neg_sq`), so not fully independent. **Not** a computation of `Ψ⊥_LGP` from
    `Π_v`: `gaussEt` is still defined from `D.qroot`; only `gaussEt^ℓ`, the sign `svSign = ±1`
    undetermined; only on an open subgroup and modulo `m+1`, which does not determine `gaussEt`;
    `gaussValPiV` (the right-hand side) is a definition.
@@ -433,8 +434,8 @@ stated properties exist and are consistent under `Phase1Hyp D`", **not** as IUT 
 (WP-GAP, #158: (i).4 is proved content — the theta class of the genuine `Π_v` against the Gaussian
 element of `Ψ⊥_LGP` — but its right-hand side `gaussValPiV` is a definition built from `D.qroot`.
 `Phase1Hyp` is unchanged; the remaining gaps of the conclusion are ranked in `Plans/MR30Phase1.md` §6.x.
-`Plans/Phase1Closure.md` regenerated on the WP-GAP branch: still 19 debts reached, 85 not reached (the
-new `DivLineGenV` of WP-DLA, #155, is not reached); axioms unchanged.)
+`Plans/Phase1Closure.md` regenerated on the WP-GAP branch: still 19 debts reached, 86 not reached (the
+new `DivLineGenV` of WP-DLA, #155, and `DivLineOrdV` of WP-DLG, #157, are not reached); axioms unchanged.)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 

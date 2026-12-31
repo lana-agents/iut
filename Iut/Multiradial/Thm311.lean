@@ -261,8 +261,12 @@ open subgroup `Fix(T) ∩ Fix(μ_{m+1})` of `G_{K_v}`, the ratio of the theta cl
 the genuine `Π_v` at moved evaluation elements labelled `j + 1` and `0` is, for every
 `K_v`-embedding `ψ : \bar{ℚ}_p → k̄`, the value of the mod-`(m+1)` Kummer class
 `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`, where `gaussEt` is the Gaussian element of WP-PSI's
-`Ψ⊥_LGP`. This compares two independent constructions; it does **not** compute `Ψ⊥_LGP` from
-`Π_v`: `gaussEt` is still **defined** from `D.qroot`, only its `ℓ`-th power up to the undetermined
+`Ψ⊥_LGP`. Here `svSign = s_v·q_v^{-ℓ}` is built from the theta side's `s_v` and `D.qroot`; by the
+proved `kum_sv_zpow_neg_sq` the right-hand side is `κ(s_v^{-(j+1)²})` mod `m + 1`, and the link to
+`gaussEt` is the proved identity `s_v² = q_v^{2ℓ}` (`qv_eq_qroot_pow`). So this compares the theta
+class of `Π_v` with `gaussEt` only through that identity (the constructions are not fully
+independent); it does **not** compute `Ψ⊥_LGP` from `Π_v`: `gaussEt` is still **defined** from
+`D.qroot`, only its `ℓ`-th power up to the undetermined
 sign `svSign` enters, and only on an open subgroup, modulo `m + 1` (which does not determine
 `gaussEt`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
