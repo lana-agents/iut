@@ -604,6 +604,7 @@ import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
+import Iut.Multiradial.MonoTheta.DivLineDecomp
 import Iut.Multiradial.MonoTheta.DivLineLevel
 import Iut.Multiradial.MonoTheta.DivLineOrd
 import Iut.Multiradial.MonoTheta.DivLineSplit
