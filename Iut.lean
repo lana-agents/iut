@@ -310,6 +310,7 @@ import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
 import Iut.EtaleTheta.ThetaValues
 import Iut.EtaleTheta.ThetaYCompatProof
+import Iut.EtaleTheta.ThetaYLevelFix
 import Iut.EtaleTheta.ThetaYddChi
 import Iut.EtaleTheta.ThetaYddLevel
 import Iut.EtaleTheta.ThetaYddProof
@@ -601,6 +602,7 @@ import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.DivLineLevel
+import Iut.Multiradial.MonoTheta.DivLineSplit
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
