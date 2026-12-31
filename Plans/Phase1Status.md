@@ -299,7 +299,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-30 (`main` at 5481a02) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2026-12-31 (`main` at 467fa4a) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -309,7 +309,7 @@ Re-confirmed on 2026-12-30 (`main` at 5481a02) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 5481a02 (after WP-TVL, #141). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at 467fa4a (after WP-PMC2, #154). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -320,13 +320,13 @@ Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classi
 (1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; at every `v ∈ V^bad`:
 `PivAbsGaloisTFG D v`, `PivRegularModel D v`, `PivResolveIndet D v`, and the `D`-independent
 `SmoothCurvePi1TFG.{0}`, `SteinFactorisationAffine.{0}`, `BlowUp.ElimIndetBlowUp.{0}`,
-`BlowUp.PointBlowUpModel.{0}` (updated for WP-PMC2: the last two replace `PivModelsCountable D v`;
-`RegularModelExists`, hence `PivRegularModel`, also asks for a model of dimension `2`; updated for
-WP-PMC: `PivAbsGaloisTFG`, `SmoothCurvePi1TFG` replace the WP-PLC statement `PivEtaleCountable`,
-derived via `Phase1StripHyp.pivEtaleCountable` / `pivEtaleCountable_of_published`; WP-SGF:
-`SteinFactorisationAffine` replaced `SteinGaloisFibreTrans`, which had replaced
-`PivModelFibreTrans` (#139, WP-GFSOI; WP-MFT)); `PivGalSurj D v` is no longer a conjunct but is
-derived via `Phase1StripHyp.pivGalSurj` / `pivGalSurj_of_pivModelFibreTrans`),
+`BlowUp.PointBlowUpModel.{0}`). History: `PivAbsGaloisTFG`, `SmoothCurvePi1TFG` replaced `PivEtaleCountable`
+(WP-PMC, #151; it is derived via `Phase1StripHyp.pivEtaleCountable`); `ElimIndetBlowUp`, `PointBlowUpModel`
+replaced `PivModelsCountable D v` (WP-PMC2, #154); `SteinFactorisationAffine` replaced `SteinGaloisFibreTrans`
+(WP-SGF, #148), which had replaced `PivModelFibreTrans` (WP-MFT, #142; before, `PivGalSurj`, WP-GFSOI, #139).
+`PivGalSurj D v` and `PivModelFibreTrans D v` are derived (`Phase1StripHyp.pivGalSurj`,
+`Phase1StripHyp.pivModelFibreTrans`). `RegularModelExists`, hence `PivRegularModel`, also asks for a model of
+dimension `2`),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
 (4) `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `AffOrbicurve.CanLift27ArithNonCM.{0}`,
@@ -409,22 +409,24 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-**Note (WP-HJ):** the generated `Plans/Phase1Closure.md` (at 5481a02) predates WP-HJ and still shows `CanLift27ArithNonCM` as reached. After WP-HJ the reached debt is `CanLift27ArithNonCMAlgClosed`; a regeneration follows separately.
-
-Result on `main` at 5481a02 (regenerated after #110, #111, #112, #114 and the merges up to WP-TVL, #141). **Changes since the report at 57c6804:** `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans` (#139). `PivModelFibreTrans` is the only new conjunct of `Phase1StripHyp`; `ModelFibreTrans` and `ModelFibreTransOI` are new rows of §3.1, reached through it. `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. *History, from the earlier regeneration:* the reached set of `thm311` changed against the report before that only in that the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127), so they are no longer rows of §3.1. `PivLevelCofinal` (which replaced `PivCountable`) is now proved (#129) and is no longer a line of `scripts/debts.txt`; the four statements `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` replace it as rows of §3.1. `DeltaXFinGenV` is proved (#134) and no longer a line of `scripts/debts.txt`; the new lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) are not reached. §6.1's statement (comparator challenge): the hypothesis `Phase1StripHyp` changed in #139 (last conjunct `PivModelFibreTrans` instead of `PivGalSurj`; see the Hypothesis paragraph):
+Result on `main` at 467fa4a (regenerated 2026-12-31 after #142–#154). **Changes since the report at 5481a02:** the reached set of `thm311` changed. `Phase1StripHyp` and `Phase1Hyp` changed (WP-PMC, WP-PMC2, WP-SGF, WP-MFT, WP-SSN, WP-HJ): `PivEtaleCountable` is replaced as a reached row by `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#151); `PivModelsCountable` by `ElimIndetBlowUp`, `PointBlowUpModel` (#154); `SteinFactorisationAffine` is a new row (#148). `PivModelFibreTrans` is no longer a row (proved, no longer a line of `scripts/debts.txt`); `ModelFibreTrans`, `ModelFibreTransOI` are still reached, but only in proofs (not in the statement closure, not assumed). `CanLift27ArithNonCM` is no longer reached; `CanLift27ArithNonCMAlgClosed` replaces it (#150). The new lines `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV` are not reached. 19 identifiers of `scripts/debts.txt` are reached (§3.1 of the report). §6.1 was compared with `Input.lean` and `Thm311.lean` at 467fa4a and updated (see there). *History, from the regeneration at 5481a02 (against the report at 57c6804):* `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans` (#139). `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. *Earlier history:* the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127). `PivLevelCofinal` (which replaced `PivCountable`) is proved (#129) and no longer a line of `scripts/debts.txt`. `DeltaXFinGenV` is proved (#134) and no longer a line; the lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) were not reached until WP-PMC.
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 10020 declarations in the statement closure, 93623 in the full closure. Of the full
-  closure, 15250 are in `Iut` and 24501 in Mathlib. The rest are in the lana-agents dependencies; the
-  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10985.
+- **Size:** 10029 declarations in the statement closure, 94419 in the full closure. Of the full
+  closure, 15497 are in `Iut` and 24602 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10990.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
   - **assumed, through `Phase1Hyp`:** `Phase1Hyp`, `Phase1StripHyp`, `DeltaCharacteristic`,
-    `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (WP-PLC; before
-    PR #129 `PivLevelCofinal`), `PivModelFibreTrans`, `ModelFibreTrans`, `ModelFibreTransOI` (WP-GFSOI, #139; `PivGalSurj` itself is proved), `hEl`,
+    `PivAbsGaloisTFG`, `SmoothCurvePi1TFG` (WP-PMC; they replace `PivEtaleCountable`), `PivRegularModel`,
+    `PivResolveIndet`, `ElimIndetBlowUp`, `PointBlowUpModel` (WP-PMC2; they replace `PivModelsCountable`),
+    `SteinFactorisationAffine` (WP-SGF), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
     these names, all fed from `h`), `CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `CanLift27ArithNonCM`);
+  - **reached through `PivAbsGaloisTFG`, not assumed:** `AbsGaloisTFG` (`PivAbsGaloisTFG D v` is
+    `AbsGaloisTFG (Kv D v)`); it is not itself a conjunct of `Phase1Hyp`;
+  - **reached in proofs only, not assumed:** `ModelFibreTrans`, `ModelFibreTransOI` (WP-GFSOI, #139; reached through proofs of derived statements (`PivModelFibreTrans` from `SteinFactorisationAffine`); not in the statement closure);
   - **an antecedent inside the statement, not a debt:** `ThetaYddCompatV` in (iii).4 (unfolding to
     `CoordChange.ThetaYddCompat`). Proved (`thetaYddCompatV`, WP-YDD, #127), not assumed; it is no longer a
     line of `scripts/debts.txt`, hence no row of §3.1; the conjunct is not vacuous at `v`;
@@ -445,7 +447,7 @@ Result on `main` at 5481a02 (regenerated after #110, #111, #112, #114 and the me
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 5481a02, the remaining 75 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` 467fa4a, the remaining 84 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
@@ -794,7 +796,7 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
 * **Net effect on the hypothesis.** The one remaining conjunct "not published in this form" is replaced by one
   verbatim published statement and one assembly of published lemmas, and `PivRegularModel` is slightly strengthened.
   Accessors (`Phase1StripHyp.pivLevelCofinal`, `.steinGaloisFibreTrans`) are adapted; consumers are unchanged.
-* **Not regenerated:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`).
+* **Closure report:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`; regenerated at 467fa4a, #156).
 
 ## WP-PMC (PR #151, 2026-12-31): the unpublished WP-PLC conjuncts `PivEtaleCountable`, `PivModelsCountable`
 
@@ -814,9 +816,7 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   schemes at closed points (Mathlib has `ReesAlgebra` and `Proj` of a graded ring only), their universal property and
   projectivity over `O` (blow-ups of `ModelCode` schemes as `ModelCode` schemes), fibred surfaces, exceptional curves,
   contractions. [Liu] is not in `references/`: no verbatim quotes, numbering **(verify)**.
-* **Not regenerated:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`) still lists the
-  deleted debts.txt line `PivEtaleCountable` and not `PivAbsGaloisTFG`, `SmoothCurvePi1TFG` as reached; regenerate
-  it with the next closure run.
+* **Closure report:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`; regenerated at 467fa4a, #156).
 
 ## WP-GFSOI (PR #139, 2026-12-30): `GalFibreSurjOI` reduced to the model statement `ModelFibreTransOI`
 
