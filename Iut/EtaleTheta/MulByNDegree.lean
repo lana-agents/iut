@@ -217,7 +217,6 @@ local notation "Pt" => WeierstrassCurve.Affine.Point (E.toAffine.baseChange Ω)
 
 attribute [local instance] decEqΩ
 
-omit [CharZero K] [E.IsElliptic] in
 lemma algebraMap_mem_of_K₀ (A : IntermediateField (K₀ K τ) Ω) (c : K) :
     algebraMap K Ω c ∈ A := by
   have h : algebraMap K Ω c ∈ K₀ K τ := (K₀ K τ).algebraMap_mem c
@@ -249,12 +248,10 @@ def liftEmb {A C : IntermediateField (K₀ K τ) Ω} (h : A ≤ C) (φ : FF →�
     rw [this, e.commutes]
     rfl
 
-omit [CharZero K] [E.IsElliptic] in
 lemma liftEmb_apply {A C : IntermediateField (K₀ K τ) Ω} (h : A ≤ C) (φ : FF →ₐ[K] Ω)
     (hφ : ∀ f, φ f ∈ C) (e : extendScalars h →ₐ[A] Ω) (f : FF) :
     liftEmb E h φ hφ e f = e ⟨φ f, hφ f⟩ := rfl
 
-omit [CharZero K] [E.IsElliptic] in
 /-- `liftEmb e` agrees with `φ` where `φ` lands in `A`. -/
 lemma liftEmb_of_mem {A C : IntermediateField (K₀ K τ) Ω} (h : A ≤ C) (φ : FF →ₐ[K] Ω)
     (hφ : ∀ f, φ f ∈ C) (e : extendScalars h →ₐ[A] Ω) {f : FF} (hf : φ f ∈ A) :
@@ -284,8 +281,9 @@ lemma nsmul_ptM_mul (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r * m)] :
 instance isElliptic_baseChange_Ω : (E.baseChange Ω).IsElliptic := inferInstance
 
 theorem card_torsion_Pt (r : ℕ) (hr : r ≠ 0) :
-    Nat.card (AddSubgroup.torsionBy Pt (r : ℤ)) = r ^ 2 :=
-  Iut.card_torsionBy_eq_sq' (E.baseChange Ω) r hr
+    Nat.card (AddSubgroup.torsionBy Pt (r : ℤ)) = r ^ 2 := by
+  haveI : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
+  exact Iut.card_torsionBy_eq_sq' (E.baseChange Ω) r hr
 
 /-- **`[L_{rm} : L_m] ≤ r²`** (proved; see the module docstring). -/
 theorem relfinrank_mulByNField_le (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r * m)] :
@@ -309,7 +307,7 @@ theorem relfinrank_mulByNField_le (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r *
     rfl
   let g : (extendScalars h →ₐ[mulByNField E m] Ω) → AddSubgroup.torsionBy Pt (r : ℤ) :=
     fun e => ⟨P e - ptM E (r * m), by
-      rw [AddSubgroup.mem_torsionBy_iff, natCast_zsmul, smul_sub, hP, nsmul_ptM_mul, sub_self]⟩
+      rw [Iut.mem_torsionBy_iff', natCast_zsmul, nsmul_sub, hP, nsmul_ptM_mul, sub_self]⟩
   have hg : Function.Injective g := by
     intro e e' hee
     have hPP : P e = P e' := by
@@ -325,7 +323,7 @@ theorem relfinrank_mulByNField_le (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r *
     obtain ⟨f, rfl⟩ := hz
     exact DFunLike.congr_fun hext f
   have hfin : Finite (AddSubgroup.torsionBy Pt (r : ℤ)) :=
-    Nat.finite_of_card_ne_zero (by rw [card_torsion_Pt E r (NeZero.ne r)]; positivity)
+    Nat.finite_of_card_ne_zero (by rw [card_torsion_Pt E r (NeZero.ne r)]; exact pow_ne_zero _ (NeZero.ne r))
   haveI : FiniteDimensional (mulByNField E m) (extendScalars h) :=
     finiteDimensional_extendScalars h
   rw [relfinrank_eq_finrank_of_le h,
