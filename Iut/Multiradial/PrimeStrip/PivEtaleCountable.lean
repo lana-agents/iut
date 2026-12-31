@@ -54,10 +54,10 @@ The result covers all finite étale `R`-algebras, not only the connected ones re
 the data `(ℓ, M)` of `X̲_v`, and on `R` only through its construction as the coordinate ring of
 `(E_v, ℓ, M, false)` (`DGv D v` is `Genuine.galoisData E_v ℓ M false` by definition).
 
-**Status in `Phase1StripHyp`.** `PivEtaleCountable D v` is still a conjunct of `Phase1StripHyp`
-(`Input.lean`); that definition is not changed here (WP-GALOI is reworking it concurrently). The
-theorem shows that the conjunct can be replaced by `PivAbsGaloisTFG D v` and
-`SmoothCurvePi1TFG`.
+**Status in `Phase1StripHyp`.** Since WP-PMC `PivEtaleCountable D v` is no longer a conjunct of
+`Phase1StripHyp` (`Input.lean`): the conjuncts are `PivAbsGaloisTFG D v` (at every `v ∈ V^bad`)
+and `SmoothCurvePi1TFG.{0}`, and `Phase1StripHyp.pivEtaleCountable` derives `PivEtaleCountable D v`
+with `pivEtaleCountable_of_published`.
 -/
 
 noncomputable section
