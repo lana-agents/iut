@@ -226,7 +226,8 @@ before WP-GALOI (the refuted statement is now `PivGalSurjO`, `not_pivGalSurjO`).
 `Phase1StripHyp D` (`Iut/Multiradial/Input.lean:101`) is
 `(∀ v, DeltaCharacteristic D v) ∧ ∀ v ∈ V^bad, (PivEtaleCountable D v ∧ PivRegularModel D v ∧
 PivResolveIndet D v ∧ PivModelsCountable D v) ∧ PivGalSurj D v` (since WP-PLC, PR #129; before:
-`PivLevelCofinal D v ∧ PivGalSurj D v`, and `PivLevelCofinal` is now proved from the four).
+`PivLevelCofinal D v ∧ PivGalSurj D v`, and `PivLevelCofinal` is now proved from the four). *(Current form, WP-PMC: `PivEtaleCountable D v` is replaced by `PivAbsGaloisTFG D v` and
+`SmoothCurvePi1TFG.{0}`, and the last conjunct is `SteinFactorisationAffine.{0}` (WP-SGF); `Input.lean`.)*
 `Π_v` (`Iut/Multiradial/PrimeStrip/Local.lean:248`) is the tempered `π₁` of `X̲_v` at `V^bad`
 and the genuine étale `π₁` otherwise, with `Π_v → G_v` restriction to the constants.
 
