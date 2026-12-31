@@ -73,8 +73,10 @@ lemma subsingleton_quotient_subgroupOf {G : Type*} [Group G] {H HL : Subgroup G}
   rw [Subgroup.subgroupOf_self]
   exact QuotientGroup.subsingleton_quotient_top
 
-/-- The orbifold group `A = H/H_L` of `DGv D v` is trivial (`H_L = H`, `DGv_HL`). -/
-instance subsingleton_DGv_A : Subsingleton (DGv D v).A :=
+/-- The orbifold group `A = H/H_L` of `DGv D v` is trivial (`H_L = H`, `DGv_HL`); the instance
+form of `subsingleton_DGv_A` (`PrimeStrip/PivLevelCofinal.lean`), named apart from it so that the
+declaration name is unique. -/
+instance instSubsingletonDGvA : Subsingleton (DGv D v).A :=
   subsingleton_quotient_subgroupOf (DGv_HL D v)
 
 /-- `R → Ω` is injective for `DGv D v` (`R` is a subring of `Ω`). -/
@@ -83,7 +85,7 @@ lemma injective_algebraMap_DGv :
   fun _ _ h => Subtype.ext (Subtype.ext h)
 
 /-- **`PivModelFibreTrans` from the two named classical statements** (proved):
-`modelFibreTransOI_of_classical` at `DGv D v` (`A` trivial, `subsingleton_DGv_A`; `R ⊆ Ω`).
+`modelFibreTransOI_of_classical` at `DGv D v` (`A` trivial, `instSubsingletonDGvA`; `R ⊆ Ω`).
 **Uses** of `D`: only `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`. The inputs
 `SteinGaloisFibreTrans`, `SemistableNormal` are statements which are not verbatim published (see
 `PrimeStrip/ModelFibreStein.lean`); both are proved (WP-SSN; WP-SGF from the published
