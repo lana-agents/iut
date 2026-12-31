@@ -71,6 +71,8 @@ noncomputable section
 
 namespace Iut.Multiradial.MonoTheta
 
+attribute [local instance low] Classical.propDecidable
+
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.CoordChange
 
 /-- **An `n`-th root of a nonzero `g ∈ k` in `k̄ ⊆ Ω`** (proved; `Ω` algebraically closed). -/
@@ -121,6 +123,8 @@ def ThetaGaussValuedPl (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
               (MovedEvalAtPl.smul_mu h2 h12 hs hO hgp hC hV hγ₀)
               (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E)
 
+set_option maxHeartbeats 4000000 in
+-- the theta class values at moved evaluation elements are slow to unify
 /-- **`ThetaGaussRecoveredPl` gives `ThetaGaussValuedPl`** for values `c` that are `σ(β)/β` for
 the `(j+1)`-th roots `β` of `g` (proved, formal: one root exists by `hroot`, and both equations
 are rewritten with it). -/
@@ -137,8 +141,8 @@ theorem thetaGaussValuedPl_of_recovered (P : Subgroup (TempPi (galoisData E ℓ 
   obtain ⟨β, hβ, hβ0⟩ := hroot
   refine ⟨T, fun σ hσT => ?_⟩
   obtain ⟨γ, γ₀, hγ, hγ₀, hP, hP₀, hγσ, hγ₀σ, hθ⟩ := hT σ hσT
-  exact ⟨γ, γ₀, hγ, hγ₀, hP, hP₀, hγσ, hγ₀σ, fun hσ x => by
-    rw [hθ β hβ hβ0, hc x σ hσ β hβ hβ0]⟩
+  exact ⟨γ, γ₀, hγ, hγ₀, hP, hP₀, hγσ, hγ₀σ, fun hσ x =>
+    (hθ β hβ hβ0).trans (congrArg (· * _) (hc x σ hσ β hβ hβ0).symm)⟩
 
 variable {i : Kˣ} (hi : i ^ 2 = -1)
 
@@ -204,6 +208,8 @@ def gaussValPiV (j : Fin (Iut.Wall.nC D)) (m : ℕ)
       (kum v (svSign hv) ^ (j.1 + 1) * gaussEt v j ^ D.ℓ)⁻¹)) :
       (PadicAlgCl (pv D v))ˣ) : PadicAlgCl (pv D v)) : kbar (Kv D v) (OmV D v)) : OmV D v)
 
+set_option maxHeartbeats 4000000 in
+-- unifying the generic statement with the data of `D` is slow
 /-- **"The theta class of `Π_v` evaluates to the Gaussian element of `Ψ⊥_LGP`"** (a definition,
 a statement; see the module docstring): `ThetaGaussValuedExtG` at the data of `D` (as
 `ThetaGaussRecoveredExt`: `K_v`, `X̲_v`, its Tate structure, `s_v`, `O_v`, base point `Vv D v`,
@@ -226,7 +232,7 @@ and `thetaYddCompatV` (WP-YDD), and `gaussKummer_eval` (WP-PSI4), through
 theorem psiGaussFromPiV (hc : PivCountable D v) (hsurj : PivGalSurj D v)
     (j : Fin (Iut.Wall.nC D)) (m : ℕ) : PsiGaussFromPiV hv j m :=
   (exists_thetaGaussRecoveredExt_of_tempDenseV hv hc hsurj (tempDenseV_of_piv hc hsurj)
-    (thetaYddCompatV hv) j m).imp fun i => Exists.imp fun hi h =>
+    (thetaYddCompatV hv) j m).imp fun _ => Exists.imp fun hi h =>
       thetaGaussValuedExtG_of_recovered (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
         mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) hi (piYddTemp hv)
         (thetaYddCompatV hv) ((j.1 + 1 : ℕ) : ℤ) m _ (gaussValPiV hv j m)
