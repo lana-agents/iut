@@ -143,8 +143,9 @@ theorem j_notMem_excJ (h27a : Iut.Anabelian.CanLift27ArithNonCMAlgClosed) :
       Orbicurve.baseChange_oncePunctured]
   rw [hXK, hCK] at h1
   obtain ⟨_, hisCore⟩ := h1
-  have hcore := (hisCore.congr_left (Genuine.isoPunctured (D.E.map (algebraMap D.F D.Kt)))).congr_right
-    (Genuine.isoHemi (D.E.map (algebraMap D.F D.Kt)))
+  have hcore := (hisCore.congr_left
+    (Genuine.isoPunctured (D.E.map (algebraMap D.F D.Kt)))).congr_right
+      (Genuine.isoHemi (D.E.map (algebraMap D.F D.Kt)))
   refine Iut.Anabelian.j_notMem_excJNonCM_of_isCoreOf h27a (D.E.map (algebraMap D.F D.Kt)) hcore c
     ?_ ?_
   · rcases hc' with rfl | rfl <;> simp [AffOrbicurve.excJNonCM]

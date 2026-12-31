@@ -433,7 +433,20 @@ LocalNFStageConjAt	13	MR9	instance of the debt LocalNFStageConj at K_v, E_K (sam
 # CanLift27ArithNonCM: an UNPROVED, statement-only pi1 hypothesis ([CanLift] Prop 2.7 input for the two non-CM
 # exceptional j), pre-existing since MR8. Needed for the j-condition `hj` of wave 8 track A
 # (`DStarCore.j_notMem_excJ`), hence `hj` for initial Theta-data rests on it. Removed by: pi1 (dependency).
-CanLift27ArithNonCM	9	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), via hj
+# WP-HJ (PR #150, 2026-12-31): CanLift27ArithNonCM is NO LONGER USED by Phase1Hyp / hj. It is replaced by
+# CanLift27ArithNonCMAlgClosed (Anabelian/CanLiftArithClosed.lean), the same statement over ALGEBRAICALLY CLOSED k
+# of characteristic 0 only, as in [CanLift] Prop 2.7 (references/canlift.txt l.572-577). The passage to the
+# non-closed field K of the Theta-data is PROVED (Anabelian/CoreAscent.lean, isCoreOf_hemi_baseChange: the core
+# (E - 0)/+-1 ascends along algebraic extensions; [CanLift] Prop 2.3 (i) for this core), from IUT I Def 3.1 (d)
+# (D.orb.CKu_core). CanLift27ArithNonCM 9 -> 8: remaining mentions are docstrings and the (proved) implication
+# canLift27ArithNonCMAlgClosed_of_canLift27ArithNonCM. Expected TRUE ([CanLift] Prop 2.3 (i)); no longer flagged
+# possibly false for Phase1Hyp, since it is not a conjunct any more.
+CanLift27ArithNonCM	8	pi1	[CanLift] Prop 2.7 (two non-CM exceptional j), over every field of char 0; no longer used (WP-HJ)
+# CanLift27ArithNonCMAlgClosed (WP-HJ): published as a count over an algebraically closed k ([CanLift] Prop 2.7,
+# third assertion: "precisely 4 isomorphism classes of k-arithmetic X ... [Take2], Theorem 4.1, (i)"); the
+# identification of the two non-CM classes with excJNonCM = {2^14 31^3/5^3, 2^2 73^3/3^4} is from Sijsling,
+# arXiv:1707.01158, Table 4, NOT in [CanLift]/[Take2]: (verify). Conjunct 4 of Phase1Hyp; used only for hj.
+CanLift27ArithNonCMAlgClosed	17	published ([CanLift] Prop 2.7 + Sijsling Table 4)	[CanLift] Prop 2.7 non-CM arithmetic case over algebraically closed k of char 0 (j-identification (verify)), via hj
 # Wave 8 track B (2026-12-21): LocalNFStageConj reduced to LocalNFConstKummer (PrimeStrip/LocalNFConstKummer.lean,
 # localNFStageConj_of_localNFConstKummer, from the generic Thm19/NFConjAssembly.lean: the Galois equivariance on
 # Qbar and the restriction to the constants, i.e. the global nfConst_galois / kbarRestrict steps, over any torally
@@ -527,7 +540,7 @@ Phase1StripHyp	49	MR13/MR18/MR20	bundle of DeltaCharacteristic (all v in V^non) 
 # WP-B2c merge of main after #95/#96 (2026-12-26): Phase1Hyp 23 -> 22, recounted on main's tree (WP-NV, #96,
 # rewrote a line of Thm311.lean; main still records 23); no change from WP-B2c.
 # PR #90 merge with main (2026-12-26): recount, Phase1Hyp 23 -> 22 lines (no docstring of this PR mentions it).
-Phase1Hyp	28	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCM ([CanLift] Prop 2.7 + [Take2] Thm 4.1 (i); identification with excJ and form over non-closed fields (verify)), the hypothesis of thm311 (Multiradial/Thm311.lean)
+Phase1Hyp	28	MR30 Phase II	bundle Phase1StripHyp and hEl ([AbsTopI] Thm 1.7 (iii)) and hDGC ([LocAn] Thm A) and CanLift27ArithNonCMAlgClosed ([CanLift] Prop 2.7 over algebraically closed k + [Take2] Thm 4.1 (i); identification with excJNonCM (verify); since WP-HJ replacing CanLift27ArithNonCM), the hypothesis of thm311 (Multiradial/Thm311.lean)
 # MR30 WP-C (PR #47, Iut/Multiradial/Global/Mod.lean): hDGC 348 -> 356 (+8), hEl 37 -> 44 (+7). Pass-through
 # hypotheses of Mmod.allRelated / Mmod.projEquiv / projEquiv_apply (M^⊛_mod(†D^⊚) ≅ F_mod^×, via
 # Theater.exists_normCK_eq) and docstring mentions; no new consumer of a new theorem. The compatibilities

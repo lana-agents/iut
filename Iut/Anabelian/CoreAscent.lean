@@ -8,7 +8,37 @@ import OrbicurveCores.Genuine.Transfer.SpreadDescent
 /-!
 # Ascent of the hemi-elliptic core along algebraic extensions
 
-WIP.
+[CanLift], Proposition 2.3 (i) (`references/canlift.txt` l.315–320): "`X` is a `k`-core
+(respectively, `k`-arithmetic) if and only if `X_{k^sep}` is a `k^sep`-core (respectively,
+`k^sep`-arithmetic)". This file proves, for pi1's affine orbicurves (`AffOrbicurve`), the
+direction "`k`-core ⇒ `k^sep`-core" **for the once-punctured elliptic curve `E ∖ 0` and the
+core `(E ∖ 0)/±1`**, along every algebraic extension (not for an arbitrary `k`-core):
+
+* **`isCoreOf_hemi_baseChange`**: if `(E ∖ 0)/±1` is the `k`-core of `E ∖ 0` (`k` of
+  characteristic `0`, in `Type`), then `(E_L ∖ 0)/±1` is the `L`-core of `E_L ∖ 0` for every
+  algebraic extension `L/k`.
+
+Proof, in two steps.
+
+1. *Finite extensions* (`hemiRigid_baseChange_of_finite`, `hemiDescends_baseChange_of_finite`).
+   An orbicurve over a finite extension `k'/k` is an orbicurve over `k` by restriction of
+   scalars (`res`), and finite étale morphisms over `k'` are finite étale over `k` (`resHom`).
+   The comparison morphisms `piX : res (E_{k'} ∖ 0) → E ∖ 0` and
+   `piH : res ((E_{k'} ∖ 0)/±1) → (E ∖ 0)/±1` have ring maps `a ↦ [1 ⊗ a]` into a component of
+   `k' ⊗_k A`, composed with orbicurve-cores' comparison isomorphisms `iotaX`, `iotaH`. They are
+   finite étale: they are finite and formally unramified (base change of the separable `k → k'`,
+   then a quotient and an isomorphism), so every ramification index is `1` (Mathlib
+   `Ideal.ramificationIdx_eq_one`). The multiplicities of `(E ∖ 0)/±1` agree via `iotaH` and
+   orbicurve-cores' `compMult`. The uniqueness and existence of morphisms to the `k`-core then
+   give orbicurve-cores' rigidity `HemiRigid` and descent `HemiDescends` for `E_{k'}`.
+2. *Spreading out* (`hemiRigid_of_spread`, `hemiDescends_of_spread`). Rigidity and descent over
+   `L` follow from rigidity and descent over subfields containing a given finite set
+   (`SpreadHyp`). This is orbicurve-cores' argument of `hemiRigid_of_complex` /
+   `hemiDescends_of_complex`, copied with the subfield supplied by the hypothesis instead of a
+   subfield of `ℂ`. For algebraic `L/k` the subfields are the finite extensions `k(S) ⊆ L`
+   (`spreadHyp_baseChange`).
+
+The consumer is `Iut.Anabelian.j_notMem_excJNonCM_of_isCoreOf` (`CanLiftArithClosed.lean`).
 -/
 
 noncomputable section
@@ -225,7 +255,8 @@ def piH : Hom (res (k := k) (hemi (E.baseChange k'))) (hemi E) where
       ext x
       change (eH k' E) ((iotaH E ⊥ (hBot k' E)).f x) ∈ w ↔ x ∈ w
       have : (eH k' E) ((iotaH E ⊥ (hBot k' E)).f x) = x :=
-        (AlgEquiv.ofBijective (iotaH E ⊥ (hBot k' E)).f (alphaH_bijective E ⊥ (hBot k' E))).symm_apply_apply x
+        (AlgEquiv.ofBijective (iotaH E ⊥ (hBot k' E)).f
+          (alphaH_bijective E ⊥ (hBot k' E))).symm_apply_apply x
       rw [this]
     rw [hc, he, one_mul] at hiota
     rw [← hiota, bcComp_mult]
