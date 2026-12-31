@@ -82,6 +82,7 @@ variable {K : Type u} [Field K] [CharZero K] {E E' : WeierstrassCurve K} [E.IsEl
 local notation "Ω'" => FFClosure (curveE E')
 local notation "Pt'" => WeierstrassCurve.Affine.Point (E'.toAffine.baseChange Ω')
 
+omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 include hC in
 lemma vc_baseChange : C.map (algebraMap K (Ω E)) • (E⁄(Ω E)) = E'⁄(Ω E) := by
   rw [← hC]
@@ -124,6 +125,7 @@ lemma map_eq_zero_iff {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K
   · exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
       fun h' => absurd h' (Affine.Point.some_ne_zero _)⟩
 
+omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 /-- **`Ψ₀` commutes with `K`-algebra maps of `Ω`**. -/
 lemma Ψ₀_map (f : Ω E →ₐ[K] Ω E) (X : (E⁄(Ω E)).toAffine.Point) :
     Ψ₀ hC (Affine.Point.map (W' := E) f X) = Affine.Point.map (W' := E') f (Ψ₀ hC X) := by
@@ -132,8 +134,6 @@ lemma Ψ₀_map (f : Ω E →ₐ[K] Ω E) (X : (E⁄(Ω E)).toAffine.Point) :
     simp only [map_zero]
   · refine eq_of_ptXY ?_ ?_ ?_
     · simp only [Ψ₀, AddEquiv.trans_apply, AddEquiv.map_eq_zero_iff, map_eq_zero_iff]
-      all_goals exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
-        fun h' => absurd h' (Affine.Point.some_ne_zero _)⟩
     · rw [ptX_map]
       simp only [Ψ₀, AddEquiv.trans_apply, ptX_pointCongr, vcEquiv_apply]
       change vcX _ (f x) = f (vcX _ x)
@@ -146,6 +146,7 @@ lemma Ψ₀_map (f : Ω E →ₐ[K] Ω E) (X : (E⁄(Ω E)).toAffine.Point) :
         VariableChange.map_s, VariableChange.map_t, VariableChange.map_u, Units.coe_map,
         MonoidHom.coe_coe, AlgHom.commutes]
 
+omit [CharZero K] [E.IsElliptic] [E'.IsElliptic] in
 lemma Ψ₀_symm_map (f : Ω E →ₐ[K] Ω E) (Y : (E'⁄(Ω E)).toAffine.Point) :
     Affine.Point.map (W' := E) f ((Ψ₀ hC).symm Y) =
       (Ψ₀ hC).symm (Affine.Point.map (W' := E') f Y) := by
