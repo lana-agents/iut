@@ -62,6 +62,7 @@ variable {k k' : Type} [Field k] [CharZero k] [Field k'] [CharZero k'] [Algebra 
 
 /-- `a ↦ 1 ⊗ a`, `A → k' ⊗_k A`, is formally unramified and finite (base change of the finite
 separable `k → k'`). -/
+omit [CharZero k'] in
 lemma includeRight_props (A : Type) [CommRing A] [Algebra k A] :
     (Algebra.TensorProduct.includeRight : A →ₐ[k] k' ⊗[k] A).toRingHom.FormallyUnramified ∧
       (Algebra.TensorProduct.includeRight : A →ₐ[k] k' ⊗[k] A).toRingHom.Finite := by
@@ -101,6 +102,12 @@ lemma rhoC_props (Y : AffOrbicurve k) (𝔭 : Ideal (k' ⊗[k] Y.A)) :
 
 end Compare
 
+/-- `⊥` is the minimal prime of `k' ⊗ k[x]`. -/
+lemma hBot {k : Type} [Field k] [CharZero k] (k' : Type) [Field k'] [Algebra k k']
+    (E : WeierstrassCurve k) [E.IsElliptic] :
+    (⊥ : Ideal (k' ⊗[k] (hemi E).A)) ∈ minimalPrimes (k' ⊗[k] (hemi E).A) :=
+  bot_mem_minimalPrimes_hemi (k := k') E
+
 section Compare2
 
 variable {k k' : Type} [Field k] [CharZero k] [Field k'] [CharZero k'] [Algebra k k']
@@ -111,7 +118,8 @@ instance isElliptic_baseChange : (E.baseChange k').IsElliptic :=
 
 section X
 
-variable {E} {𝔭 : Ideal (k' ⊗[k] (punctured E).A)} (h𝔭 : 𝔭 ∈ minimalPrimes (k' ⊗[k] (punctured E).A))
+variable {E} {𝔭 : Ideal (k' ⊗[k] (punctured E).A)}
+  (h𝔭 : 𝔭 ∈ minimalPrimes (k' ⊗[k] (punctured E).A))
 
 /-- The comparison isomorphism `k'[E_{k'} ∖ 0] ≅ P` (`iotaX`), as an algebra equivalence. -/
 def eX : (punctured (E.baseChange k')).A ≃ₐ[k'] (bcComp k' (punctured E) 𝔭 h𝔭).A :=
@@ -126,6 +134,7 @@ lemma fX_props : (fX h𝔭).FormallyUnramified ∧ (fX h𝔭).Finite := by
   exact ⟨h1.comp (RingHom.FormallyUnramified.of_surjective (eX h𝔭).symm.surjective),
     (RingHom.Finite.of_surjective _ (eX h𝔭).symm.surjective).comp h2⟩
 
+omit [CharZero k] [CharZero k'] [FiniteDimensional k k'] in
 lemma rhoC_algebraMap (Y : AffOrbicurve k) (𝔮 : Ideal (k' ⊗[k] Y.A)) (c : k) :
     rhoC k' Y 𝔮 (algebraMap k Y.A c) =
       algebraMap k' ((k' ⊗[k] Y.A) ⧸ 𝔮) (algebraMap k k' c) := by
@@ -170,11 +179,7 @@ lemma bcComp_mult (Y : AffOrbicurve k) (𝔮 : Ideal (k' ⊗[k] Y.A))
     (h𝔮 : 𝔮 ∈ minimalPrimes (k' ⊗[k] Y.A)) (w : Ideal (bcComp k' Y 𝔮 h𝔮).A) :
     (bcComp k' Y 𝔮 h𝔮).mult w = compMult k' Y 𝔮 w := rfl
 
-omit [CharZero k'] [FiniteDimensional k k'] [E.IsElliptic] in
-variable (k') in
-/-- `⊥` is the minimal prime of `k' ⊗ k[x]`. -/
-lemma hBot : (⊥ : Ideal (k' ⊗[k] (hemi E).A)) ∈ minimalPrimes (k' ⊗[k] (hemi E).A) :=
-  bot_mem_minimalPrimes_hemi (k := k') E
+variable (k')
 
 /-- The comparison isomorphism `Q ≅ k'[x]` (`iotaH`), as an algebra equivalence. -/
 def eH : (bcComp k' (hemi E) ⊥ (hBot k' E)).A ≃ₐ[k'] (hemi (E.baseChange k')).A :=
@@ -182,61 +187,62 @@ def eH : (bcComp k' (hemi E) ⊥ (hBot k' E)).A ≃ₐ[k'] (hemi (E.baseChange k
 
 /-- The ring map `k[x] → k'[x]`, `a ↦ [1 ⊗ a]`. -/
 def fH : (hemi E).A →+* (hemi (E.baseChange k')).A :=
-  (eH E).toRingHom.comp (rhoC k' (hemi E) ⊥)
+  (eH k' E).toRingHom.comp (rhoC k' (hemi E) ⊥)
 
-lemma fH_props : (fH E).FormallyUnramified ∧ (fH E).Finite := by
+lemma fH_props : (fH k' E).FormallyUnramified ∧ (fH k' E).Finite := by
   obtain ⟨h1, h2⟩ := rhoC_props (k' := k') (hemi E) ⊥
-  exact ⟨h1.comp (RingHom.FormallyUnramified.of_surjective (eH E).surjective),
-    (RingHom.Finite.of_surjective _ (eH E).surjective).comp h2⟩
+  exact ⟨h1.comp (RingHom.FormallyUnramified.of_surjective (eH k' E).surjective),
+    (RingHom.Finite.of_surjective _ (eH k' E).surjective).comp h2⟩
 
 /-- `fH` as a `k`-algebra map into the restriction of scalars. -/
 def fHAlg : (hemi E).A →ₐ[k] (res (k := k) (hemi (E.baseChange k'))).A :=
-  { fH E with
+  { fH k' E with
     commutes' := fun c => by
-      change (eH E) (rhoC k' (hemi E) ⊥ (algebraMap k _ c)) = _
+      change (eH k' E) (rhoC k' (hemi E) ⊥ (algebraMap k _ c)) = _
       rw [rhoC_algebraMap]
-      exact (eH E).commutes (algebraMap k k' c) }
+      exact (eH k' E).commutes (algebraMap k k' c) }
 
 /-- **`res ((E_{k'} ∖ 0)/±1) → (E ∖ 0)/±1`**: the base change map, finite étale over `k`. -/
 def piH : Hom (res (k := k) (hemi (E.baseChange k'))) (hemi E) where
   f := fHAlg E
-  injective := (eH E).injective.comp (rhoC_injective (hemi E) (hBot k' E))
-  isIntegral := (fH_props E).2.to_isIntegral
+  injective := (eH k' E).injective.comp (rhoC_injective (hemi E) (hBot k' E))
+  isIntegral := (fH_props k' E).2.to_isIntegral
   etale w hw := by
     haveI := hw.isPrime
-    have h := ramificationIdx_eq_one_of_formallyUnramified (fH E) (fH_props E).1
-      (fH_props E).2.finiteType w
+    have h := ramificationIdx_eq_one_of_formallyUnramified (fH k' E) (fH_props k' E).1
+      (fH_props k' E).2.finiteType w
     refine (congrArg (· * (hemi (E.baseChange k')).mult w) h).trans ?_
     rw [one_mul]
     -- the étale condition of `iotaH` at `v = eH⁻¹(w)`
-    set v : Ideal (bcComp k' (hemi E) ⊥ (hBot k' E)).A := w.comap (eH E).toRingHom with hv
-    have hvmax : v.IsMaximal := Ideal.comap_isMaximal_of_surjective _ (eH E).surjective
-    have hiota := (iotaH E ⊥ (hBot k' E)).etale v hvmax
-    have he := ramificationIdx_eq_one_of_bijective (alphaH E ⊥ (hBot k' E)).toRingHom
-      (alphaH_bijective E ⊥ (hBot k' E)) v
+    set v : Ideal (bcComp k' (hemi E) ⊥ (hBot k' E)).A := w.comap (eH k' E).toRingHom with hv
+    have hvmax : v.IsMaximal := Ideal.comap_isMaximal_of_surjective _ (eH k' E).surjective
+    have hiota := (iotaH E ⊥ (hBot k' E)).ramIdx_mul_mult v hvmax
+    have he : (iotaH E ⊥ (hBot k' E)).ramIdx v = 1 :=
+      ramificationIdx_eq_one_of_bijective (alphaH E ⊥ (hBot k' E)).toRingHom
+        (alphaH_bijective E ⊥ (hBot k' E)) v
     have hc : v.comap (iotaH E ⊥ (hBot k' E)).f = w := by
       ext x
-      change (eH E) ((iotaH E ⊥ (hBot k' E)).f x) ∈ w ↔ x ∈ w
-      have : (eH E) ((iotaH E ⊥ (hBot k' E)).f x) = x :=
+      change (eH k' E) ((iotaH E ⊥ (hBot k' E)).f x) ∈ w ↔ x ∈ w
+      have : (eH k' E) ((iotaH E ⊥ (hBot k' E)).f x) = x :=
         (AlgEquiv.ofBijective (iotaH E ⊥ (hBot k' E)).f (alphaH_bijective E ⊥ (hBot k' E))).symm_apply_apply x
       rw [this]
     rw [hc, he, one_mul] at hiota
     rw [← hiota, bcComp_mult]
     -- the contraction is a maximal ideal of `k[x]`, hence nonzero
-    have hmax : (w.comap (fH E)).IsMaximal := by
-      letI := (fH E).toAlgebra
+    have hmax : (w.comap (fH k' E)).IsMaximal := by
+      letI := (fH k' E).toAlgebra
       haveI : Algebra.IsIntegral (hemi E).A (hemi (E.baseChange k')).A :=
-        ⟨(fH_props E).2.to_isIntegral⟩
+        ⟨(fH_props k' E).2.to_isIntegral⟩
       exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal w
-    have hne : w.comap (fH E) ≠ ⊥ :=
+    have hne : w.comap (fH k' E) ≠ ⊥ :=
       Ring.ne_bot_of_isMaximal_of_not_isField hmax (hemi E).not_isField
     simp only [compMult]
     split_ifs with h0
     · exact absurd h0 hne
     · rfl
 
-lemma piH_X : (piH E).f X = (X : k'[X]) := by
-  change (eH E) (Ideal.Quotient.mk ⊥ ((1 : k') ⊗ₜ[k] (X : k[X]))) = _
+lemma piH_X : (piH k' E).f X = (X : k'[X]) := by
+  change (eH k' E) (Ideal.Quotient.mk ⊥ ((1 : k') ⊗ₜ[k] (X : k[X]))) = _
   rw [eH, AlgEquiv.symm_apply_eq]
   exact (iotaH_f_x E ⊥ (hBot k' E)).symm
 
@@ -249,7 +255,7 @@ theorem hemiRigid_baseChange_of_finite (h : IsCoreOf (punctured E) (hemi E)) :
   obtain ⟨𝔭, h𝔭, -⟩ := Ideal.exists_minimalPrimes_le (bot_le : ⊥ ≤ M)
   intro Z p φ
   let pK : Hom (res (k := k) Z) (punctured E) := (resHom p).comp (piX h𝔭)
-  let φK : Hom (res (k := k) Z) (hemi E) := (resHom φ).comp (piH E)
+  let φK : Hom (res (k := k) Z) (hemi E) := (resHom φ).comp (piH k' E)
   have hZ : LocBar (punctured E) (res (k := k) Z) := ⟨res Z, ⟨pK⟩, ⟨Hom.id _⟩⟩
   haveI := (h.2 _ hZ).2
   have heq : φK = pK.comp (hemiHom E) := Subsingleton.elim _ _
@@ -394,6 +400,7 @@ variable {k L : Type} [Field k] [CharZero k] [Field L] [CharZero L] [Algebra k L
 
 /-- Over an algebraic extension, `SpreadHyp` holds for `E_L` if `(E ∖ 0)/±1` is the `k`-core of
 `E ∖ 0`: the subfields are the finite subextensions `k(S) ⊆ L`. -/
+omit [CharZero L] in
 theorem spreadHyp_baseChange (h : IsCoreOf (punctured E) (hemi E)) :
     SpreadHyp (E.baseChange L) := by
   intro S hS
