@@ -10,7 +10,8 @@ import Iut.Util.SkipPremiseIndex
 # `DivLineV`: the quantifier order and what exactly is claimed (MR30 Phase I, WP-DLV)
 
 WP-VLO (`MonoTheta/VertexLineLevels.lean`) reduced `VertexLineOpenV` to `DeltaXTwoGenEtV`,
-`DivFullV` (proved by WP-DFV, `divFullV`) and the named statement `DivLineV` (generic `CoverDivLine η ρ PY`): **one** `h` in the
+`DivFullV` (proved by WP-DFV, `divFullV`) and the named statement `DivLineV` (generic
+`CoverDivLine η ρ PY`): **one** `h` in the
 geometric decomposition group `geomDecomp O V'` of a base point `V'` such that at cofinal levels
 `n` the `[n]`-division homomorphism `ρ_n = divHomV D v n` (`σ ↦ σ(Q_n) − Q_n`) maps the image
 `Ȳ ⊆ Δ_X` of `Δ^tp_Y̲` into `⟨ρ_n(p̃)⟩`, `p̃ = c⁻¹ h c`, `c = transportPi η`.
