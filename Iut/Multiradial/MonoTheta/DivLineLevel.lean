@@ -38,7 +38,8 @@ formalised and replaces it by an equivalent per-level statement:
 At `v ∈ V^bad`: `DivLineAtV hv` (some `V'`, `η` with `CoverDivLineAt` at every level `n > 0`) is
 **equivalent** to `DivLineV hv` (`divLineV_iff_at`, proved) and replaces it as the input of the
 chain (`lineLevelsV_of_divAt`, `vertexLineOpenV_of_divAt`, `thetaCommTempV_of_divAt`,
-`etThCor219Cyc_thetaClassV_of_divAt`).
+`etThCor219Cyc_thetaClassV_of_divAt`). These still take `DivFullV` (classical; PR #152, WP-DFV,
+proves it, after which the `hF` arguments are to be dropped when merging).
 
 ## Is `DivLineV` true as formalised? (analysis; nothing below is formalised)
 
