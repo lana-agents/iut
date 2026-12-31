@@ -443,8 +443,9 @@ new `DivLineGenV` of WP-DLA, #155, and `DivLineOrdV` of WP-DLG, #157, are not re
 is `μ(K_v)`, both from WP-F2's `infPsiTors_eq'` and WP-KUMINJ's `kumV_injective`. The two isomorphisms
 `μ(K_v) ≃* ∞Ψ^μ_env`, `O^×_{K_v}/μ(K_v) ≃* ∞Ψ^{×μ}_env` are formal given these. This is (bv) of Thm. 2.2 (ii)
 **only at the level `J = Π_v`**: the paper's `Πμ ⊗ Q/Z ⥲ ∞Ψ^μ_env` lives on the direct limit over `J`
-(all roots of unity), which is not formed. No new debt; `Phase1Hyp` unchanged; the reached debts are the
-same, since the new proof uses only `h.1.pivCountable`, `h.1.pivGalSurj`, already used by (iii).4.)
+(all roots of unity), which is not formed. No new debt; `Phase1Hyp` unchanged. `Plans/Phase1Closure.md` was **not** regenerated (the local run was
+OOM-killed); the reached debts are expected to be the same, since the new proof uses only
+`h.1.pivCountable`, `h.1.pivGalSurj`, already used by (iii).4.)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 
