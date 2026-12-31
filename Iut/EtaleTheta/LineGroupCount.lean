@@ -197,7 +197,8 @@ element integral over `K`), `ρ_N(σ) = σ(Q_N) − Q_N = Θ(c(φσφ⁻¹))`, `
 `σ' ↦ σ'(P_N) − P_N`. -/
 theorem divCoc_eq_Θ_cocycle {N : ℕ} [NeZero N] {σ : Ω E ≃ₐ[K₀ K (xG E)] Ω E}
     (hσa : ∀ z : Ω E, IsIntegral K z → σ z = z) :
-    divCoc E N σ = Θ hC (cocycle E' N (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ)) := by
+    divCoc E N σ =
+      Θ hC (cocycle E' N (galConjMul (omegaEquiv hC).toRingEquiv (rangeIff hC) σ)) := by
   have hN : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
   set P := Θ hC (ptM E' N) with hPdef
   have hP : N • P = genericPoint E := by

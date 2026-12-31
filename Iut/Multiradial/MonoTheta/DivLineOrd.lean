@@ -105,7 +105,8 @@ set_option maxHeartbeats 2000000 in
 `CoordChange.encard_divCocHom_liftFixSet_le` at the Θ-data). -/
 theorem encard_lineGroupV_le (j : ℕ) :
     (divHomV D v (2 * (j + 1)) '' lineGroupV hv j).encard ≤ 2 * (j + 1) := by
-  have e : divHomV D v (2 * (j + 1)) = Iut.EtaleTheta.DivCocycle.divCocHom (Xv D v).E (2 * (j + 1)) :=
+  have e : divHomV D v (2 * (j + 1)) =
+      Iut.EtaleTheta.DivCocycle.divCocHom (Xv D v).E (2 * (j + 1)) :=
     dif_neg (by omega)
   rw [e]
   exact CoordChange.encard_divCocHom_liftFixSet_le (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)

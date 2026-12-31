@@ -406,7 +406,8 @@ lemma K₀_le_levelEmbJ : K₀ K τ ≤ (levelEmbJ h2 h12 hs j).fieldRange := by
   have hle : IntermediateField.adjoin K ({(levelCoords h2 h12 hs j).1,
       (levelCoords h2 h12 hs j).2} : Set (TateField t)) ≤
       (pullbackT (levelCoords h2 h12 hs j).1 (levelCoords h2 h12 hs j).2
-        (isTPoint_levelCoords h2 h12 hs j) (transcendental_levelCoords h2 h12 hs j)).fieldRange := by
+        (isTPoint_levelCoords h2 h12 hs j)
+          (transcendental_levelCoords h2 h12 hs j)).fieldRange := by
     rw [IntermediateField.adjoin_le_iff]
     rintro _ (rfl | rfl)
     · exact ⟨_, pullbackT_genX _ _ _ _⟩
