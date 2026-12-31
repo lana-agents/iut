@@ -53,8 +53,8 @@ is:** `svSign = s_v·q_v^{-ℓ}`, built from the theta side's `s_v` and `D.qroot
 `gaussEt` is the proved identity `s_v² = q_v^{2ℓ}` (`qv_eq_qroot_pow`). So the two sides are not
 fully independent constructions: `svSign` is a theta-side datum. **Inputs actually used:** the
 theta class depends on `Π_v` through MR14's chosen theta system of `X̲_v` (`K_v`, the Tate
-structure, `s_v`, `O_v`, the base point `Vv D v`); the Gaussian side `gaussValPiV` depends on
-`D.qroot`, `l` and the quantified `ψ`.
+structure, `s_v`, `O_v`, the base point `Vv D v`); `gaussEt` depends on `D.qroot` and `l`;
+`gaussValPiV` depends on `gaussEt`, the theta-side `svSign` and the quantified `ψ`.
 
 **Gaps (precise).** Only `gaussEt_j^ℓ` (`Π_v` is `X̲_v`, not `X̿_v`), times the undetermined sign
 `κ(svSign)^{j+1}` (`svSign = ±1`); only on `Fix(T) ∩ Fix(μ_{m+1})` (`T` not explicit) and modulo

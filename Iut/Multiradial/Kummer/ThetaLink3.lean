@@ -118,7 +118,8 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
 * **(bv)**: the natural isomorphism `Πμ ⊗ Q/Z ≅ ∞Ψ^μ_env` of IUT II Rem. 1.5.2 needs the direct
   limit over the open subgroups `J` (Kummer theory over all finite extensions of `K_v`), which is
   not formed (`Env/LimN.lean`, "Deviations"). At the level `J = Π_v` used here, `∞Ψ^μ_env` can
-  contain at most Kummer classes of roots of unity of `K_v`; this is not computed.
+  contain at most Kummer classes of roots of unity of `K_v`; computed (partial (bv) at
+  `J = Π_v`) in `Kummer/Thm311iiicTors.lean`: `∞Ψ^μ_env = kumV(μ(K_v))`.
 * **(cv)**: the transition morphisms `envTrans` (below) are isomorphisms from the induced
   environment **formed in the model** (`envDTempRed`: reduce the theta cocycle) to the next
   environment, on the Galois-presentation side `envDTemp` (`envD = envDTheta` is its transport to

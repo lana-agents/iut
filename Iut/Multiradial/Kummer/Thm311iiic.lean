@@ -84,7 +84,8 @@ back along `ι`). Nothing here depends on a vertex `(n, m)` of the log-theta-lat
   theta function (WP-iii3, `Kummer/ThetaLink3.lean`). The only Frobenius-like theta data are
   MR14's theta units (`EtaleTheta/ThetaClassFrob.lean`), whose Kummer classes are the theta
   classes **by definition**. So the Kummer isomorphisms of Prop. 2.1 (ii), (iii) for the theta
-  part are not stated; only the unit part `kumXmuV` (not shown injective) is.
+  part are not stated; only the unit part `kumXmuV` is (its kernel is `μ(K_v)` at `J = Π_v`,
+  `Kummer.Thm311iiicTorsV`; the Kummer poly-isomorphism to `Ψ^ss_cns` is still not constructed).
 * **Cyclotomic rigidity** of the environments (the "algorithmic construction" of the Kummer
   isomorphisms, [EtTh] Cor. 2.19 (i)) is the named debt `EtThCor219Cyc` (reduced, not discharged;
   `MonoTheta/GenuineRigidity.lean`, `etThCor219Cyc_thetaClassV`). It is not used here.
@@ -197,8 +198,9 @@ lemma map_kumV_le (h : ThetaYddCompatV hv) : (unitsKv D v).map (kumV hv) ≤ inf
   le_unitsOf_envOf
 
 /-- **The `×μ`-Kummer map `O^×_{K_v} → ∞Ψ^{×μ}_env`** at `v ∈ V^bad` (level `J = Π_v`):
-`a ↦ [kumV a]`. Under the `ThetaYddCompatV hv` (needed for `∞Ψ_env`). Not shown to be
-injective modulo `μ(K_v)` (module docstring). -/
+`a ↦ [kumV a]`. Under the `ThetaYddCompatV hv` (needed for `∞Ψ_env`). Its kernel is `μ(K_v)`
+(`Kummer.kumXmuV_eq_one_iff`, `Thm311iiicTors.lean`; the Kummer poly-isomorphism to `Ψ^ss_cns`
+is still not constructed). -/
 def kumXmuV (h : ThetaYddCompatV hv) : unitsKv D v →* infPsiXmu hv h :=
   xmuOfHom (kumV hv) (unitsKv D v) (map_kumV_le hv h)
 
@@ -232,7 +234,8 @@ theorem infPsiPerp_inf_infPsiUnits (h : ThetaYddCompatV hv) (hc : PivCountable D
    `PivCountable`, `PivGalSurj`), and `∞Ψ⊥_env ∩ ∞Ψ^×_env = ∞Ψ^μ_env` (**proved** here; the
    algebraic shape of the splitting of (av)/(dv), not the splitting by evaluation).
 3. The unit part of the Kummer relation: the `×μ`-Kummer map `kumXmuV : O^×_{K_v} → ∞Ψ^{×μ}_env`
-   is surjective and kills the torsion (**proved**; not shown injective modulo torsion).
+   is surjective and kills the torsion (**proved**; its kernel is exactly `μ(K_v)` at `J = Π_v`,
+   `Kummer.Thm311iiicTorsV`; the Kummer poly-isomorphism to `Ψ^ss_cns` is still not constructed).
 4. (cv): the transition morphisms `M^Θ_n → M^Θ_m` (`m ∣ n`) of the projective system of
    mono-theta environments at the genuine theta classes exist, as isomorphisms from the induced
    environment formed in the model (`envTrans`, WP-iii3; **proved** content: compatibility of the

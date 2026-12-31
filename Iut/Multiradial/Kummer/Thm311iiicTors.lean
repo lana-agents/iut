@@ -37,9 +37,10 @@ All objects are those of WP-iii3/WP-IIIC (`infPsiEnv`, `infPsiTors`, `infPsiXmu`
 `kumXmuV`): they depend on `D` and `v` only through `Π_v` with its canonical Galois presentation,
 `Π_Ÿ̲`, `K_v ⊆ Ω`, chosen `N`-th roots (the classes do not depend on them), and MR14's chosen theta
 system pulled back along `ι` (for `∞θ_env`), under the explicit hypothesis
-`h : ThetaYddCompatV hv` (proved, `thetaYddCompatV`). The proofs use exactly two proved results,
+`h : ThetaYddCompatV hv` (proved, `thetaYddCompatV`). The proofs use two new proved results,
 both under the debts `PivCountable D v` and `PivGalSurj D v` (available under `Phase1Hyp` as
-`h.1.pivCountable`, `h.1.pivGalSurj`):
+`h.1.pivCountable`, `h.1.pivGalSurj`), besides WP-IIIC's `kumXmuV_surjective` (which comes from
+WP-F2's `infPsiUnits_eq'`, also under these debts):
 
 * WP-F2's `infPsiTors_eq'`: `∞Ψ^μ_env = (M^×_TM)^μ` (from the geometric nontriviality of the
   theta classes, `thetaGeomNontriv`);
@@ -47,6 +48,11 @@ both under the debts `PivCountable D v` and `PivGalSurj D v` (available under `P
   (`aug(Π_Ÿ̲)` of finite index in `G_{K_v}`, and `⋂_N (L^×)^N = 1` for `L/ℚ_p` finite).
 
 No new debt; `Phase1Hyp` is unchanged.
+
+**What is by construction.** `∞Ψ_env` is generated **by construction** by `kumV(O^×_{K_v})` and
+`∞θ`. So `kumV(μ(K_v)) ⊆ ∞Ψ^μ_env` and `μ(K_v) ⊆ ker kumXmuV` hold by construction. The content is
+that the θ-part adds no torsion or units (WP-F2) and that `kumV` is injective (WP-KUMINJ); the
+steps added here are elementary group theory.
 
 ## Results, and how they hold (honesty requirement (2))
 
