@@ -133,8 +133,9 @@ from `PivLevelCofinal`; since WP-PLC `PivLevelCofinal` is proved from the four s
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
     ∀ v : Vnon D, v ∈ D.VBad → (PivAbsGaloisTFG D v ∧ PivRegularModel D v ∧
-      PivResolveIndet D v ∧ PivModelsCountable D v) ∧
-        SmoothCurvePi1TFG.{0} ∧ SteinFactorisationAffine.{0}
+      PivResolveIndet D v) ∧
+        SmoothCurvePi1TFG.{0} ∧ SteinFactorisationAffine.{0} ∧ BlowUp.ElimIndetBlowUp.{0} ∧
+          BlowUp.PointBlowUpModel.{0}
 
 variable {D} in
 /-- `PivEtaleCountable D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from the conjuncts
@@ -150,7 +151,7 @@ variable {D} in
 theorem Phase1StripHyp.pivLevelCofinal (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
     PivLevelCofinal D v :=
   pivLevelCofinal_of_classical D v (h.pivEtaleCountable v hv) (h.2 v hv).1.2.1
-    (h.2 v hv).1.2.2.1 (h.2 v hv).1.2.2.2
+    (h.2 v hv).1.2.2 (h.2 v hv).2.2.2.1 (h.2 v hv).2.2.2.2
 
 variable {D} in
 /-- `SteinGaloisFibreTrans.{0}` from `Phase1StripHyp` at any `v ∈ V^bad` (proved from the
@@ -159,7 +160,7 @@ WP-SGF). The statement does not depend on `D` or `v`; `v ∈ V^bad` is only need
 conjunct. -/
 theorem Phase1StripHyp.steinGaloisFibreTrans (h : Phase1StripHyp D) (v : Vnon D)
     (hv : v ∈ D.VBad) : SteinGaloisFibreTrans.{0} :=
-  SteinGaloisProof.steinGaloisFibreTrans_of_stein (h.2 v hv).2.2
+  SteinGaloisProof.steinGaloisFibreTrans_of_stein (h.2 v hv).2.2.1
 
 variable {D} in
 /-- `PivModelFibreTrans D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from

@@ -3,22 +3,41 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
-import Iut.Multiradial.PrimeStrip.PivLevelCofinal
+import Iut.Multiradial.PrimeStrip.BlowUpPoint
 import Iut.Util.SkipPremiseIndex
 
 /-!
-# `PivLevelCofinal` from finiteness of covers and regular models (WP-PLC)
+# `PivLevelCofinal` from finiteness of covers and regular models (WP-PLC, WP-PMC2)
 
 `PivLevelCofinal D v` (`PrimeStrip/PivLevelCofinal.lean`, WP-CTBL) is `LevelCofinal` for the
-Galois presentation of `X̲_v`. This file **proves** it from four named statements about connected
-finite étale covers of `X̲_v` and their regular projective models (`pivLevelCofinal_of_classical`).
-Two of them (`PivEtaleCountable`, `PivModelsCountable`) are **not published in this form**; all
-four are consequences of published theorems (sources below), but each assembles several of them,
-and none of these combination steps is formalised here. `Phase1StripHyp` (`Input.lean`) contains
-`PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` instead of `PivLevelCofinal`; the fourth
-statement `PivEtaleCountable` is **proved** (WP-ETC, `PrimeStrip/PivEtaleCountable.lean`,
-`pivEtaleCountable_of_published`) from `PivAbsGaloisTFG` and `SmoothCurvePi1TFG`, which replace it
-in `Phase1StripHyp` since WP-PMC (accessor `Phase1StripHyp.pivEtaleCountable`).
+Galois presentation of `X̲_v`. This file **proves** it (`pivLevelCofinal_of_classical`) from:
+
+* `PivEtaleCountable` (countably many connected finite étale covers; **not published in this
+  form**, but **proved**, WP-ETC, `PrimeStrip/PivEtaleCountable.lean`,
+  `pivEtaleCountable_of_published`, from `PivAbsGaloisTFG` and `SmoothCurvePi1TFG`, which are the
+  conjuncts of `Phase1StripHyp` since WP-PMC; accessor `Phase1StripHyp.pivEtaleCountable`);
+* `PivRegularModel`, `PivResolveIndet` (assembled from published theorems, not verbatim; below);
+* since WP-PMC2, the two named statements of `PrimeStrip/BlowUpPoint.lean`:
+  `BlowUp.ElimIndetBlowUp` (= [Stacks, Tag 0C5H], Lemma 54.4.3, quoted verbatim there; elimination
+  of indeterminacy by blowing up closed points) and `BlowUp.PointBlowUpModel` (blow-ups of
+  `ModelCode` schemes at closed points are `ModelCode` schemes; assembled from verbatim-quoted
+  Stacks lemmas, not itself verbatim), both independent of `D` and `v`.
+
+**WP-PMC2.** The former fourth statement `PivModelsCountable` (`GoodModelsCountable`: countably
+many good models of each cover up to isomorphism; **not published in this form**, not reduced by
+WP-PLC, WP-ETC, WP-PMC) is **removed**: it is no longer used, and its definition is deleted. The
+proof never counts models up to isomorphism. It only needs a countable family of good models
+dominating every model (`exists_countable_dominating`, proved). That family is constructed
+directly: fix a good model `(c₀, j₀)` of dimension `2`; take the tree of its iterated blow-ups at
+closed points (`BlowUp.blowUpTree`; countable because the special fibres have countably many
+closed points, the residue field of `O_{K_v}` being finite, `BlowUp.ModelCode.countable_closedPoints`,
+proved); dominate each node by a good model (`ResolveIndeterminacy`, chosen). [Stacks, Tag 0C5H]
+says that every model `(c₁, j₁)` is dominated by a node. To apply it to `c₀`, `RegularModelExists`
+now also asks for `topologicalKrullDim c₀ = 2` (the hypothesis "has dimension `2`" of Tag 0C5H).
+So since WP-PMC2 `PivRegularModel` is a **stronger** statement than before: a regular fibred surface
+has dimension `2` by definition ([Liu] Def. 8.3.1 **(verify)**), and the sources of
+`RegularModelExists` produce regular fibred surfaces. [Liu] Thm. 9.2.2 (factorisation), the
+uniqueness of contractions and every count of models up to isomorphism are no longer needed.
 
 ## The proved reduction
 
@@ -41,19 +60,28 @@ lies over `O` (a field of the level), and `X ≅ OrbGal.obj D hX hp hc`. The Gal
 semistability, scheme-theoretic dominance and the open-immersion property of `j₁` and the
 extension of automorphisms to the model are not used (so the same proof works for `galClassO`).
 
-**Step 2 (proved; `exists_dominated_of_classical`).** The set `T = classicalLevels` consists of
-the levels `mkLevel C c j`: an étale code `C` from the countable set of `EtaleCountable`, the
-trivial group `H = ⊥`, and a *good model* `(c, j)` of `C.B` from the countable set of
-`GoodModelsCountable`, such that `C.B` has a geometric point. A **good model** (`IsGoodModel`) of
-`B` is a model `(c, j)` over `O` with `c` regular (every stalk is a regular local ring in Mathlib's
-sense), `j` an open immersion that is scheme-theoretically dominant, and connected special fibre of
-dimension `≤ 1`. Given `(𝒯₁, j₁)` and `s₁`, choose `C` with `σ : B₁ ≃ C.B`, a good model of
-`C.B` (`RegularModelExists`), a good model dominating `(𝒯₁, Spec σ ≫ j₁)` (`ResolveIndeterminacy`)
-and its representative in the countable set (`GoodModelsCountable`). Nonemptiness uses `B₁ = R`
-with the trivial model `Spec O`. Unlike the sketch of WP-CTBL, no Galois closure is needed: the
-levels of `LevelCofinal` need not be Galois, so all connected covers are used. The maps `j` of
-the levels built here are open immersions, so the construction is compatible with the restriction
-of `galO` to open-immersion models (`galOI`, WP-GALOI).
+**Step 2 (proved; `exists_dominated_of_classical`, `exists_countable_dominating`).** The set
+`T = classicalLevels` consists of the levels `mkLevel C c j`: an étale code `C` from the countable
+set of `EtaleCountable`, the trivial group `H = ⊥`, and a good model `(c, j)` of `C.B` from the
+countable set of `exists_countable_dominating` (WP-PMC2; before, from `GoodModelsCountable`),
+such that `C.B` has a geometric point. A **good model** (`IsGoodModel`) of `B` is a model `(c, j)`
+over `O` with `c` regular (every stalk is a regular local ring in Mathlib's sense), `j` an open
+immersion that is scheme-theoretically dominant, and connected special fibre of dimension `≤ 1`.
+Given `(𝒯₁, j₁)` and `s₁`, choose `C` with `σ : B₁ ≃ C.B`, a good model `(c₀, j₀)` of `C.B` with
+`dim c₀ = 2` (`RegularModelExists`), and a member of the countable family of
+`exists_countable_dominating` dominating `(𝒯₁, Spec σ ≫ j₁)`. `exists_countable_dominating` uses
+`ElimIndetBlowUp` (applied to `X = c₀`, `S = Spec O`, `Y = 𝒯₁`, `U` the image of `j₀`, and
+`f = j₁ ∘ j₀⁻¹` on `U`), `PointBlowUpModel` (to realise the blow-ups as `ModelCode` schemes),
+`ResolveIndeterminacy` (to replace each node of the blow-up tree by a good model) and the
+finiteness of the residue field (via `Countable (ResidueField O)`). The blow-up sequence given by
+Tag 0C5H is identified with a node of the tree up to isomorphism, because blow-ups are unique up to
+isomorphism (formal from the universal property). `j₀` lifts along it, because the centres do not
+lie over `U` (the inverse image of the centre is empty). The two maps then agree after `j₀`, by
+the reading "`f_n = f ∘ b` on `b⁻¹(U)`" of Tag 0C5H. Nonemptiness uses `B₁ = R` with the trivial
+model `Spec O`. Unlike the sketch of WP-CTBL, no Galois closure is needed: the levels of
+`LevelCofinal` need not be Galois, so all connected covers are used. The maps `j` of the levels
+built here are open immersions, so the construction is compatible with the restriction of `galO`
+to open-immersion models (`galOI`, WP-GALOI).
 
 ## The named statements (generic Props; only claimed for `R` = the ring of `X̲_v`)
 
@@ -70,7 +98,9 @@ Numbering of [Liu] (*Algebraic Geometry and Arithmetic Curves*, OUP 2002) and [L
   [Lang] Ch. II, §5, Prop. 14). Elementary combination: then `π₁(X̲)` has only
   finitely many open subgroups of each index. For the ring of `X̲_v` this is **proved** in
   `PrimeStrip/PivEtaleCountable.lean` (WP-ETC) from `PivAbsGaloisTFG` and `SmoothCurvePi1TFG`.
-* `RegularModelExists O R`: a nontrivial connected finite étale `R`-algebra `B` has a good model.
+* `RegularModelExists O R`: a nontrivial connected finite étale `R`-algebra `B` has a good model
+  `(c, j)` with `topologicalKrullDim c = 2` (the dimension clause since WP-PMC2; a fibred surface
+  has dimension `2`, [Liu] Def. 8.3.1 **(verify)**).
   Sources: Lipman's desingularization of excellent two-dimensional schemes (J. Lipman,
   *Desingularization of two-dimensional schemes*, Ann. Math. 107 (1978); [Liu] Thm. 8.3.44,
   Prop. 10.1.8) applied to a projective model of the smooth compactification `C_B` of `Spec B`;
@@ -83,37 +113,17 @@ Numbering of [Liu] (*Algebraic Geometry and Arithmetic Curves*, OUP 2002) and [L
   ([Liu] Cor. 4.1.17), elimination of indeterminacy of a rational map from a regular fibred
   surface to a projective `O`-scheme by blowing up closed points ([Liu] Thm. 9.2.7), regularity
   of such blow-ups ([Liu] Thm. 8.1.19).
-* `GoodModelsCountable O R` (**not published in this form**; expected true; **not reduced**,
-  WP-ETC and WP-PMC): the good models of `B` are countably many up to isomorphism over `O`
-  compatible with `j`. Published route (WP-PMC analysis; [Liu] statements quoted from memory,
-  **(verify)**): fix a good model `X₀` of `B`. (1) For a good model `(c, j)` the rational map
-  `X₀ ⇢ c` extending the identity of `Spec B` becomes a morphism after a finite sequence
-  `X_n → ⋯ → X₀` of blow-ups at closed points ([Liu] Thm. 9.2.7, elimination of indeterminacy:
-  for a regular fibred surface `X → S` and a rational map `X ⇢ Y` to a projective `S`-scheme).
-  (2) The birational morphism `X_n → c` of regular fibred surfaces is a composition of blow-ups
-  at closed points ([Liu] Thm. 9.2.2, factorization theorem), so `c` is obtained from `X_n` by
-  contracting a set of irreducible components of the special fibre of `X_n` (finitely many), and
-  is determined up to isomorphism by `X_n` and that set (uniqueness of contractions of normal
-  fibred surfaces; source not checked, [Liu] §8.3 **(verify)**; existence of contractions,
-  Castelnuovo's criterion [Liu] Thm. 9.3.8, is not needed). (3) The special fibre of each `X_i`
-  is of finite type over the **finite** residue field, hence has countably many closed points, and
-  a blow-up at a closed point is determined up to isomorphism by the point (universal property).
-  So the pairs `(c, j)` are indexed, up to isomorphism, by finite sequences of closed points and
-  finite sets of components: countably many. The countability comes only from (3): `O_{K_v}` is
-  uncountable, so counting finitely many defining equations of `c ⊆ ℙ^m_O` does not work.
-  **What a formal reduction needs** (none of it is in Mathlib or tfg): the blow-up of a scheme at a
-  closed point (Mathlib has `ReesAlgebra` and `Proj` of a graded ring, but neither blow-ups of
-  non-affine schemes nor their universal property), the fact that a blow-up of a `ModelCode` scheme
-  is again (isomorphic to) a `ModelCode` scheme, regular fibred surfaces, exceptional curves and
-  contractions; then (1), (2) and the uniqueness of contractions as named inputs, stated for those
-  objects (Mathlib has `Scheme.RationalMap`); (3) is elementary and provable. [Liu] is not in
-  `references/`, so the statements cannot be quoted verbatim here.
+* `GoodModelsCountable O R` (WP-PLC; **not published in this form**): **removed in WP-PMC2**, no
+  longer used (see above). Its WP-PMC analysis (a route via [Liu] Thm. 9.2.7, Thm. 9.2.2 and
+  uniqueness of contractions) is superseded: the countable dominating family is built from
+  [Stacks, Tag 0C5H] alone, and models are never counted up to isomorphism.
 
-All four are expected true for `R` the ring of `X̲_v`, a hyperbolic curve over the `p`-adic field
-`K_v` (for the countability statements the finiteness of the residue field and of the extensions
-of `K_v` of each degree are essential). None is shown false or ill-posed as formalised.
-`PivEtaleCountable D v` etc. depend on `D` only through the ring `(DGv D v).R` of the Galois
-presentation of `X̲_v = (E_v, ℓ, M, false)` over `K_v` and the valuation ring `O_{K_v}`.
+All of them are expected true for `R` the ring of `X̲_v`, a hyperbolic curve over the `p`-adic
+field `K_v`. None is shown false or ill-posed as formalised. The finiteness of the extensions of
+`K_v` of each degree is used for `EtaleCountable`, and the finiteness of the residue field for the
+blow-up tree. `PivEtaleCountable D v` etc. depend on `D` only through the ring `(DGv D v).R` of
+the Galois presentation of `X̲_v = (E_v, ℓ, M, false)` over `K_v` and the valuation ring
+`O_{K_v}`. `ElimIndetBlowUp.{0}` and `PointBlowUpModel.{0}` do not depend on `D` or `v`.
 -/
 
 noncomputable section
@@ -380,11 +390,14 @@ def EtaleCountable : Prop :=
 variable (O R) in
 /-- **Named statement: existence of a good model** (Lipman's desingularization, Lichtenbaum's
 projectivity, Zariski's connectedness; sources in the module docstring). Every nontrivial
-connected finite étale `R`-algebra has a good model. -/
+connected finite étale `R`-algebra has a good model `(c, j)` with `dim c = 2` (the dimension clause
+since WP-PMC2, for the hypothesis "dimension `2`" of [Stacks, Tag 0C5H]; a fibred surface has
+dimension `2`, [Liu] Def. 8.3.1 **(verify)**). -/
 def RegularModelExists : Prop :=
   ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B] [Nontrivial B],
     (∀ e : B, IsIdempotentElem e → e = 0 ∨ e = 1) →
-    ∃ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j
+    ∃ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j ∧
+      topologicalKrullDim c.scheme = 2
 
 variable (O R) in
 /-- **Named statement: resolution of indeterminacy** ([Liu] Cor. 4.1.17, Thm. 9.2.7,
@@ -398,18 +411,6 @@ def ResolveIndeterminacy : Prop :=
       j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B)) →
       ∃ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j ∧
         ∃ ψ : c.scheme ⟶ c₁.scheme, ψ ≫ c₁.toSpec = c.toSpec ∧ j ≫ ψ = j₁
-
-variable (O R) in
-/-- **Named statement (not published in this form): countably many good models.** For every
-finite étale `R`-algebra `B` there is a countable set of good models of `B` such that every good
-model is isomorphic to one of them, compatibly with the maps from `Spec B` and over `O`
-([Liu] Thm. 9.2.7, Thm. 9.2.2 and finiteness of the residue field; module docstring). -/
-def GoodModelsCountable : Prop :=
-  ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B],
-    ∃ M : Set (Σ c : ModelCode O, Spec (CommRingCat.of B) ⟶ c.scheme), M.Countable ∧
-      (∀ p ∈ M, IsGoodModel O R p.1 p.2) ∧
-      ∀ (c : ModelCode O) (j : Spec (CommRingCat.of B) ⟶ c.scheme), IsGoodModel O R c j →
-        ∃ p ∈ M, ∃ e : p.1.scheme ≅ c.scheme, e.hom ≫ c.toSpec = p.1.toSpec ∧ p.2 ≫ e.hom = j
 
 variable {A : Type u} [Group A] [MulSemiringAction A R] [Subsingleton A]
   {Ω : Type u} [Field Ω] [Algebra R Ω]
@@ -452,22 +453,127 @@ lemma countable_classicalLevels (S : Set (EtaleCode R)) (hS : S.Countable)
 
 variable [IsDomain R]
 
-/-- **Step 2: the four named statements give a countable nonempty set of good levels dominating
-every model of every connected finite étale cover** (proved). -/
-theorem exists_dominated_of_classical (hE : EtaleCountable R) (hL : RegularModelExists O R)
-    (hres : ResolveIndeterminacy O R) (hC : GoodModelsCountable O R) :
+/-- **Countably many good models dominating every model of `B`** (proved; WP-PMC2). Given a good
+model `(c₀, j₀)` of `B` with `dim c₀ = 2`: the tree of iterated blow-ups of `c₀` at closed points
+(`BlowUp.blowUpTree`, chosen by `PointBlowUpModel`) is countable (countably many closed points,
+`BlowUp.ModelCode.countable_closedPoints`); for each node to which `j₀` lifts, `ResolveIndeterminacy`
+chooses a good model dominating it. Every model `(c₁, j₁)` of `B` is dominated by such a node
+(`ElimIndetBlowUp` applied to the rational map `c₀ ⇢ c₁` given by `j₁ ∘ j₀⁻¹` on the image of
+`j₀`; the resulting blow-up sequence is a node up to isomorphism, `BlowUp.exists_mem_blowUpTree`;
+`j₀` lifts along it, `BlowUp.IsPtBlowUpSeq.exists_lift`), hence by the chosen good model. -/
+theorem exists_countable_dominating [Countable (ResidueField O)] (hres : ResolveIndeterminacy O R)
+    (hEI : BlowUp.ElimIndetBlowUp.{u}) (hBU : BlowUp.PointBlowUpModel.{u})
+    (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B]
+    (c₀ : ModelCode O) (j₀ : Spec (CommRingCat.of B) ⟶ c₀.scheme) (h₀ : IsGoodModel O R c₀ j₀)
+    (hdim : topologicalKrullDim c₀.scheme = 2) :
+    ∃ M : Set (Σ c : ModelCode O, Spec (CommRingCat.of B) ⟶ c.scheme), M.Countable ∧
+      (∀ p ∈ M, IsGoodModel O R p.1 p.2) ∧
+      ∀ (c₁ : ModelCode O) (j₁ : Spec (CommRingCat.of B) ⟶ c₁.scheme),
+        j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B)) →
+        ∃ p ∈ M, ∃ ψ : p.1.scheme ⟶ c₁.scheme, ψ ≫ c₁.toSpec = p.1.toSpec ∧ p.2 ≫ ψ = j₁ := by
+  classical
+  -- the chosen blow-ups at closed points
+  have hbl0 : ∀ (c : ModelCode O) (x : c.scheme), ∃ q : Σ c' : ModelCode O, c'.scheme ⟶ c.scheme,
+      IsClosed ({x} : Set c.scheme) → BlowUp.IsBlowUpAt q.2 x ∧ q.2 ≫ c.toSpec = q.1.toSpec := by
+    intro c x
+    by_cases hx : IsClosed ({x} : Set c.scheme)
+    · obtain ⟨c', b, hb, hb'⟩ := hBU O c x hx
+      exact ⟨⟨c', b⟩, fun _ => ⟨hb, hb'⟩⟩
+    · exact ⟨⟨c, 𝟙 _⟩, fun h => absurd h hx⟩
+  choose bl hbl using hbl0
+  have hTc : ∀ n, (BlowUp.blowUpTree c₀ bl n).Countable :=
+    BlowUp.countable_blowUpTree fun c => BlowUp.ModelCode.countable_closedPoints c
+  have hTs := BlowUp.blowUpTree_toSpec (c₀ := c₀) (bl := bl) fun c x hx => (hbl c x hx).2
+  -- the chosen good model over each node to which `j₀` lifts
+  have hG : ∀ p : {p : Σ c : ModelCode O, c.scheme ⟶ c₀.scheme //
+      ∃ j : Spec (CommRingCat.of B) ⟶ p.1.scheme, j ≫ p.2 = j₀ ∧ p.2 ≫ c₀.toSpec = p.1.toSpec},
+      ∃ q : Σ c : ModelCode O, Spec (CommRingCat.of B) ⟶ c.scheme, IsGoodModel O R q.1 q.2 ∧
+        ∃ ψ : q.1.scheme ⟶ p.1.1.scheme, ψ ≫ p.1.1.toSpec = q.1.toSpec ∧
+          ∃ j : Spec (CommRingCat.of B) ⟶ p.1.1.scheme, j ≫ p.1.2 = j₀ ∧ q.2 ≫ ψ = j := by
+    rintro ⟨p, j, hj, hp⟩
+    have hj' : j ≫ p.1.toSpec = Spec.map (CommRingCat.ofHom (strMap O R B)) := by
+      rw [← hp, ← Category.assoc, hj, h₀.1]
+    obtain ⟨c, jc, hg, ψ, hψ, hjψ⟩ := hres B ⟨c₀, j₀, h₀⟩ p.1 j hj'
+    exact ⟨⟨c, jc⟩, hg, ψ, hψ, j, hj, hjψ⟩
+  choose G hGg hG using hG
+  refine ⟨⋃ n, ⋃ p ∈ BlowUp.blowUpTree c₀ bl n,
+      ⋃ h : (∃ j : Spec (CommRingCat.of B) ⟶ p.1.scheme, j ≫ p.2 = j₀ ∧
+        p.2 ≫ c₀.toSpec = p.1.toSpec), {G ⟨p, h⟩},
+    Set.countable_iUnion fun n => (hTc n).biUnion fun p _ =>
+      Set.countable_iUnion fun _ => Set.countable_singleton _, ?_, ?_⟩
+  · intro q hq
+    simp only [Set.mem_iUnion, Set.mem_singleton_iff] at hq
+    obtain ⟨n, p, -, h, rfl⟩ := hq
+    exact hGg _
+  intro c₁ j₁ hj₁
+  haveI : IsOpenImmersion j₀ := h₀.2.2.1
+  haveI : IsSchemeTheoreticallyDominant j₀ := h₀.2.2.2.1
+  -- the rational map `c₀ ⇢ c₁`
+  let U := j₀.opensRange
+  let eU := j₀.isoOpensRange
+  have hι : eU.hom ≫ U.ι = j₀ := j₀.isoOpensRange_hom_ι
+  have hdense : Dense (U : Set c₀.scheme) := by
+    change Dense (Set.range j₀)
+    exact j₀.denseRange
+  let f : c₀.scheme.PartialMap c₁.scheme := ⟨U, hdense, eU.inv ≫ j₁⟩
+  have hf : f.hom ≫ c₁.toSpec = f.domain.ι ≫ c₀.toSpec := by
+    change (eU.inv ≫ j₁) ≫ c₁.toSpec = U.ι ≫ c₀.toSpec
+    rw [← cancel_epi eU.hom, Category.assoc, hj₁, ← h₀.1, Iso.hom_inv_id_assoc, ← Category.assoc,
+      hι]
+  obtain ⟨X', b, hseq, fn, hfn₁, hfn₂⟩ := hEI _ _ _ c₀.toSpec c₁.toSpec h₀.2.1 hdim f hf
+  have hfn₂' : (b ⁻¹ᵁ U).ι ≫ fn = (b ∣_ U) ≫ eU.inv ≫ j₁ := hfn₂
+  obtain ⟨h₀', hh₀⟩ := hseq.exists_lift j₀ (fun x hx => hx)
+  obtain ⟨n, p, hp, e, he⟩ := BlowUp.exists_mem_blowUpTree (fun c x hx => (hbl c x hx).1) hseq
+  have hex : ∃ j : Spec (CommRingCat.of B) ⟶ p.1.scheme, j ≫ p.2 = j₀ ∧
+      p.2 ≫ c₀.toSpec = p.1.toSpec := ⟨h₀' ≫ e.hom, by rw [Category.assoc, he, hh₀], hTs n p hp⟩
+  obtain ⟨ψ, hψ, jp, hjp, hqψ⟩ := hG ⟨p, hex⟩
+  have heb : e.inv ≫ b = p.2 := by rw [← he, Iso.inv_hom_id_assoc]
+  refine ⟨G ⟨p, hex⟩, Set.mem_iUnion.2 ⟨n, Set.mem_biUnion hp (Set.mem_iUnion.2 ⟨hex, rfl⟩)⟩,
+    ψ ≫ e.inv ≫ fn, ?_, ?_⟩
+  · rw [Category.assoc, Category.assoc, hfn₁, ← Category.assoc e.inv, heb, hTs n p hp, hψ]
+  · -- the lift of `j₀` to the node factors through `b⁻¹(U)`
+    have hhb : (jp ≫ e.inv) ≫ b = j₀ := by rw [Category.assoc, heb, hjp]
+    have hr : Set.range (jp ≫ e.inv) ⊆ Set.range (b ⁻¹ᵁ U).ι := by
+      rintro _ ⟨z, rfl⟩
+      rw [Scheme.Opens.range_ι]
+      change b ((jp ≫ e.inv) z) ∈ Set.range j₀
+      rw [← Scheme.Hom.comp_apply, hhb]
+      exact ⟨z, rfl⟩
+    have hh' := IsOpenImmersion.lift_fac (b ⁻¹ᵁ U).ι (jp ≫ e.inv) hr
+    have key : IsOpenImmersion.lift (b ⁻¹ᵁ U).ι (jp ≫ e.inv) hr ≫ (b ∣_ U) = eU.hom := by
+      rw [← cancel_mono U.ι, Category.assoc, morphismRestrict_ι, ← Category.assoc, hh', hhb, hι]
+    calc (G ⟨p, hex⟩).2 ≫ ψ ≫ e.inv ≫ fn = (jp ≫ e.inv) ≫ fn := by
+          rw [← Category.assoc, hqψ, Category.assoc]
+      _ = IsOpenImmersion.lift (b ⁻¹ᵁ U).ι (jp ≫ e.inv) hr ≫ (b ⁻¹ᵁ U).ι ≫ fn := by
+          rw [← Category.assoc, hh']
+      _ = j₁ := by rw [hfn₂', ← Category.assoc, key, Iso.hom_inv_id_assoc]
+
+/-- **Step 2: the named statements give a countable nonempty set of good levels dominating every
+model of every connected finite étale cover** (proved). -/
+theorem exists_dominated_of_classical [Countable (ResidueField O)] (hE : EtaleCountable R)
+    (hL : RegularModelExists O R) (hres : ResolveIndeterminacy O R)
+    (hEI : BlowUp.ElimIndetBlowUp.{u}) (hBU : BlowUp.PointBlowUpModel.{u}) :
     ∃ T : Set (Level O R A), T.Countable ∧ T.Nonempty ∧ (∀ Lv ∈ T, GoodLevel Ω Lv) ∧
       SchemeDominated Ω T := by
+  classical
   obtain ⟨S, hS, hSall⟩ := hE
   have hM : ∀ C : EtaleCode R, ∃ M : Set (Σ c : ModelCode O, Spec (CommRingCat.of C.B) ⟶ c.scheme),
       M.Countable ∧ (∀ p ∈ M, IsGoodModel O R p.1 p.2) ∧
-      ∀ (c : ModelCode O) (j : Spec (CommRingCat.of C.B) ⟶ c.scheme), IsGoodModel O R c j →
-        ∃ p ∈ M, ∃ e : p.1.scheme ≅ c.scheme, e.hom ≫ c.toSpec = p.1.toSpec ∧ p.2 ≫ e.hom = j :=
+      ((∃ (c₀ : ModelCode O) (j₀ : Spec (CommRingCat.of C.B) ⟶ c₀.scheme),
+          IsGoodModel O R c₀ j₀ ∧ topologicalKrullDim c₀.scheme = 2) →
+        ∀ (c₁ : ModelCode O) (j₁ : Spec (CommRingCat.of C.B) ⟶ c₁.scheme),
+          j₁ ≫ c₁.toSpec = Spec.map (CommRingCat.ofHom (strMap O R C.B)) →
+          ∃ p ∈ M, ∃ ψ : p.1.scheme ⟶ c₁.scheme, ψ ≫ c₁.toSpec = p.1.toSpec ∧ p.2 ≫ ψ = j₁) :=
     fun C => by
       haveI := C.etale
       haveI := C.finite
-      exact hC C.B
-  choose M hMc hMg hMall using hM
+      by_cases h : ∃ (c₀ : ModelCode O) (j₀ : Spec (CommRingCat.of C.B) ⟶ c₀.scheme),
+          IsGoodModel O R c₀ j₀ ∧ topologicalKrullDim c₀.scheme = 2
+      · obtain ⟨c₀, j₀, h₀, hd⟩ := h
+        obtain ⟨M, hMc, hMg, hMd⟩ := exists_countable_dominating hres hEI hBU C.B c₀ j₀ h₀ hd
+        exact ⟨M, hMc, hMg, fun _ => hMd⟩
+      · exact ⟨∅, Set.countable_empty, fun _ h => h.elim, fun h' => absurd h' h⟩
+  choose M hMc hMg hMdom using hM
   -- dominating a model of a connected cover `B₁` with a geometric point
   have key : ∀ (B₁ : Type u) [CommRing B₁] [Algebra R B₁] [Algebra.Etale R B₁]
       [Module.Finite R B₁], (∀ e : B₁, IsIdempotentElem e → e = 0 ∨ e = 1) →
@@ -483,22 +589,19 @@ theorem exists_dominated_of_classical (hE : EtaleCountable R) (hL : RegularModel
     haveI := C.etale
     haveI := C.finite
     haveI : Nontrivial C.B := (s₁.comp (σ.symm : C.B →ₐ[R] B₁)).toRingHom.domain_nontrivial
-    obtain ⟨c₀, j₀, h₀⟩ := hL C.B (isIdempotentElem_of_algEquiv σ hidem)
+    obtain ⟨c₀, j₀, h₀, hd⟩ := hL C.B (isIdempotentElem_of_algEquiv σ hidem)
     have hj₁' : (Spec.map (CommRingCat.ofHom (σ : B₁ →+* C.B)) ≫ j₁) ≫ c₁.toSpec =
         Spec.map (CommRingCat.ofHom (strMap O R C.B)) := by
       rw [Category.assoc, hj₁, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 2
       ext o
       exact σ.commutes _
-    obtain ⟨c, j, hg, ψ₀, hψ₀, hjψ₀⟩ := hres C.B ⟨c₀, j₀, h₀⟩ c₁ _ hj₁'
-    obtain ⟨p, hp, e, he, hpe⟩ := hMall C c j hg
+    obtain ⟨p, hp, ψ, hψ, hpψ⟩ := hMdom C ⟨c₀, j₀, h₀, hd⟩ c₁ _ hj₁'
     refine ⟨mkLevel A C p.1 p.2 (hMg C p hp).1,
       ⟨C, hCS, p, hp, hMg C p hp, rfl, ⟨s₁.comp (σ.symm : C.B →ₐ[R] B₁)⟩⟩,
-      (σ : B₁ →ₐ[R] C.B), e.hom ≫ ψ₀, ?_, ?_, s₁.comp (σ.symm : C.B →ₐ[R] B₁), ?_⟩
-    · change e.hom ≫ ψ₀ ≫ c₁.toSpec = p.1.toSpec
-      rw [hψ₀, he]
-    · change p.2 ≫ e.hom ≫ ψ₀ = _
-      rw [← Category.assoc, hpe, hjψ₀]
+      (σ : B₁ →ₐ[R] C.B), ψ, hψ, ?_, s₁.comp (σ.symm : C.B →ₐ[R] B₁), ?_⟩
+    · change p.2 ≫ ψ = _
+      rw [hpψ]
       rfl
     · ext b
       change s₁ (σ.symm (σ b)) = s₁ b
@@ -514,7 +617,7 @@ theorem exists_dominated_of_classical (hE : EtaleCountable R) (hL : RegularModel
 
 end Step2
 
-/-! ### `LevelCofinal` from the four named statements -/
+/-! ### `LevelCofinal` from the named statements -/
 
 section Generic
 
@@ -523,12 +626,13 @@ variable {K : Type u} [Field K] {O : ValuationSubring K} [IsDiscreteValuationRin
   {A : Type u} [Group A] [MulSemiringAction A R] [SMulCommClass A K R] [Subsingleton A]
   {Ω : Type u} [Field Ω] [Algebra R Ω]
 
-/-- **`LevelCofinal` from the four named statements** (proved; Steps 1 and 2). -/
-theorem levelCofinal_of_classical (hE : EtaleCountable R) (hL : RegularModelExists O R)
-    (hres : ResolveIndeterminacy O R) (hC : GoodModelsCountable O R) :
+/-- **`LevelCofinal` from the named statements** (proved; Steps 1 and 2). -/
+theorem levelCofinal_of_classical [Countable (ResidueField O)] (hE : EtaleCountable R)
+    (hL : RegularModelExists O R) (hres : ResolveIndeterminacy O R)
+    (hEI : BlowUp.ElimIndetBlowUp.{u}) (hBU : BlowUp.PointBlowUpModel.{u}) :
     LevelCofinal O R A Ω := by
   obtain ⟨T, hT, hne, hgood, hdom⟩ :=
-    exists_dominated_of_classical (A := A) (Ω := Ω) hE hL hres hC
+    exists_dominated_of_classical (A := A) (Ω := Ω) hE hL hres hEI hBU
   exact levelCofinal_of_dominated T hT hne hgood hdom
 
 end Generic
@@ -548,7 +652,8 @@ def PivEtaleCountable : Prop := EtaleCountable (DGv D v).R
 
 /-- **Named debt `PivRegularModel`** (WP-PLC; assembled from published theorems of Lipman,
 Lichtenbaum and Zariski, not verbatim; module docstring): `RegularModelExists` over `O_{K_v}` for
-the ring of `X̲_v`. -/
+the ring of `X̲_v`. Since WP-PMC2 it also asks for a good model of dimension `2`, so it is
+stronger than before. -/
 def PivRegularModel : Prop :=
   RegularModelExists (canonicalValuationSubring (Kv D v)) (DGv D v).R
 
@@ -558,21 +663,14 @@ of `X̲_v`. -/
 def PivResolveIndet : Prop :=
   ResolveIndeterminacy (canonicalValuationSubring (Kv D v)) (DGv D v).R
 
-/-- **Named debt `PivModelsCountable`** (WP-PLC; **not published in this form**; expected true, an
-expected consequence of [Liu] Thm. 9.2.7, Thm. 9.2.2, the uniqueness of contractions and the
-finiteness of the residue field, [Liu] numbering **(verify)**; not reduced (WP-ETC, WP-PMC): the
-reduction needs blow-ups of schemes, which are not in Mathlib or tfg; module docstring):
-`GoodModelsCountable` over `O_{K_v}` for the ring of `X̲_v`. A conjunct of `Phase1StripHyp`. -/
-def PivModelsCountable : Prop :=
-  GoodModelsCountable (canonicalValuationSubring (Kv D v)) (DGv D v).R
-
-/-- **`PivLevelCofinal D v` from the four named statements** (proved;
+/-- **`PivLevelCofinal D v` from the named statements** (proved; WP-PLC, WP-PMC2;
 `levelCofinal_of_classical` with `subsingleton_DGv_A`). -/
 theorem pivLevelCofinal_of_classical (hE : PivEtaleCountable D v) (hL : PivRegularModel D v)
-    (hres : PivResolveIndet D v) (hC : PivModelsCountable D v) : PivLevelCofinal D v := by
+    (hres : PivResolveIndet D v) (hEI : BlowUp.ElimIndetBlowUp.{0})
+    (hBU : BlowUp.PointBlowUpModel.{0}) : PivLevelCofinal D v := by
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   haveI := subsingleton_DGv_A D v
-  exact levelCofinal_of_classical hE hL hres hC
+  exact levelCofinal_of_classical hE hL hres hEI hBU
 
 end Theta
 
