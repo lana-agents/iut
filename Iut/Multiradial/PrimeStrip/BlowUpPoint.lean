@@ -171,7 +171,9 @@ lemma IsBlowUpAlong.comp_iso {W X X₂ X' : Scheme.{u}} {b : X' ⟶ X} {i : W �
   · rw [invImageEffCartier_comp_iso, Category.assoc, e.hom_inv_id, Category.comp_id]
     exact hb.1
   · obtain ⟨h, hh, huniq⟩ := hb.2 (g ≫ e.inv) ((invImageEffCartier_comp_iso i e g).1 hg)
-    refine ⟨h, by dsimp only; rw [← Category.assoc, hh, Category.assoc, e.inv_hom_id, Category.comp_id],
+    refine ⟨h, by
+        dsimp only
+        rw [← Category.assoc, hh, Category.assoc, e.inv_hom_id, Category.comp_id],
       fun h' hh' => huniq h' ?_⟩
     dsimp only at hh' ⊢
     rw [← hh', Category.assoc, Category.assoc, e.hom_inv_id, Category.comp_id]

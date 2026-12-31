@@ -643,6 +643,7 @@ import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
 import Iut.Multiradial.PrimeStrip.BasePoint
 import Iut.Multiradial.PrimeStrip.Black
+import Iut.Multiradial.PrimeStrip.BlowUpPoint
 import Iut.Multiradial.PrimeStrip.Components
 import Iut.Multiradial.PrimeStrip.Cor53
 import Iut.Multiradial.PrimeStrip.Cor53Bij

@@ -100,12 +100,17 @@ abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 /-! ### Named hypotheses of Phase I (moved from `Main.lean`, WP-Λ2) -/
 
 /-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
-`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad` three
+`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad` two
 of the four statements on finite étale covers and regular models of `X̲_v` of WP-PLC
-(`PrimeStrip/PivLevelCofinalModels.lean`): `PivModelsCountable` (**not published in this form**;
-expected consequence of [Liu] §9.2–9.3, reduction not formalised: no blow-ups in the stack),
-`PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7); in place of
-the fourth, `PivEtaleCountable` (**not published in this form**), since WP-PMC the two published
+(`PrimeStrip/PivLevelCofinalModels.lean`): `PivRegularModel` (Lipman, Lichtenbaum, Zariski; since
+WP-PMC2 with a model of dimension `2`), `PivResolveIndet` ([Liu] Thm. 9.2.7). In place of the
+third, `PivModelsCountable` (**not published in this form**; removed), since WP-PMC2 the two
+named **published** statements of `PrimeStrip/BlowUpPoint.lean`, independent of `D` and `v`:
+`ElimIndetBlowUp.{0}` ([Stacks, Tag 0C5H], Lemma 54.4.3, verbatim; "agree" read as equality on the
+inverse image of `U`) and `PointBlowUpModel.{0}` (blow-ups of `ModelCode` schemes at closed points
+are `ModelCode` schemes; **not verbatim**, assembled from [Stacks, Tags 01OG, 0806, 0C4P, 087S]
+and Lemma 31.33.13). In place of the fourth, `PivEtaleCountable` (**not published in this form**),
+since WP-PMC the two published
 inputs from which WP-ETC **proves** it (`pivEtaleCountable_of_published`,
 `PrimeStrip/PivEtaleCountable.lean`; accessor `Phase1StripHyp.pivEtaleCountable`): `PivAbsGaloisTFG
 D v` (`Gal(K̄_v/K_v)` topologically finitely generated; Jannsen–Wingberg 1982, Diekert 1984) and
@@ -128,8 +133,9 @@ replaced the conjunct `PivGalSurj` (tempered Galois theory for `galOI`, WP-GALOI
 **proved** from it (`pivGalSurj_of_pivModelFibreTrans`, `Phase1StripHyp.pivGalSurj`); the `galO`
 form `PivGalSurjO` is refuted modulo `TateLevelGalV`, `FourGonCoverV`
 (`PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL the countability input `PivCountable` is proved
-from `PivLevelCofinal`; since WP-PLC `PivLevelCofinal` is proved from the four statements
-(`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`) and is no longer a conjunct. -/
+from `PivLevelCofinal`; since WP-PLC `PivLevelCofinal` is proved from the statements above
+(`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`; WP-PMC2) and is no longer a
+conjunct. -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
     ∀ v : Vnon D, v ∈ D.VBad → (PivAbsGaloisTFG D v ∧ PivRegularModel D v ∧
@@ -147,7 +153,8 @@ theorem Phase1StripHyp.pivEtaleCountable (h : Phase1StripHyp D) (v : Vnon D) (hv
 
 variable {D} in
 /-- `PivLevelCofinal D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved,
-`pivLevelCofinal_of_classical`, with `Phase1StripHyp.pivEtaleCountable`). -/
+`pivLevelCofinal_of_classical`, with `Phase1StripHyp.pivEtaleCountable` and, since WP-PMC2, the
+conjuncts `ElimIndetBlowUp.{0}`, `PointBlowUpModel.{0}`). -/
 theorem Phase1StripHyp.pivLevelCofinal (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
     PivLevelCofinal D v :=
   pivLevelCofinal_of_classical D v (h.pivEtaleCountable v hv) (h.2 v hv).1.2.1

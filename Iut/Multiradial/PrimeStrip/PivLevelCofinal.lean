@@ -45,10 +45,12 @@ presentation of `X̲_v` over `K_v`; it depends on `D` only through `X̲_v = (E_v
 
 **Status of `PivLevelCofinal` (since WP-PLC no longer a named debt).** It has **no published
 source in this form**. WP-PLC (`PrimeStrip/PivLevelCofinalModels.lean`,
-`pivLevelCofinal_of_classical`) proves it from four named statements (`PivEtaleCountable`,
-`PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`) on connected finite étale covers of
-`X̲_v` and their regular projective models; see that file for their sources and status. The
-sketch of WP-CTBL follows. The proof needs two classical inputs, both outside the stack:
+`pivLevelCofinal_of_classical`) proves it from named statements on connected finite étale covers
+of `X̲_v` and their regular projective models: `PivEtaleCountable` (itself proved, WP-ETC),
+`PivRegularModel`, `PivResolveIndet` and, since WP-PMC2, `ElimIndetBlowUp` ([Stacks, Tag 0C5H])
+and `PointBlowUpModel` (`PrimeStrip/BlowUpPoint.lean`), which replace the WP-PLC statement
+`PivModelsCountable` (removed). See those files for their sources and status. The sketch of
+WP-CTBL follows. The proof needs two classical inputs, both outside the stack:
 
 1. *Finitely many connected finite étale covers of `X̲_v` of each degree.* The geometric étale
    fundamental group of a hyperbolic curve in characteristic `0` is topologically finitely
@@ -216,8 +218,8 @@ theorem subsingleton_DGv_A : Subsingleton (DGv D v).A := by
   rw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
   exact (a⁻¹ * b).2
 
-/-- **`PivLevelCofinal`** (WP-CTBL; **no published source in this form**; proved from the four
-WP-PLC statements by `pivLevelCofinal_of_classical`, see the module docstring): cofinal levels
+/-- **`PivLevelCofinal`** (WP-CTBL; **no published source in this form**; proved from the WP-PLC
+and WP-PMC2 statements by `pivLevelCofinal_of_classical`, see the module docstring): cofinal levels
 with models (`LevelCofinal`) for the Galois presentation of `X̲_v` over `K_v`. It depends on `D`
 only through `X̲_v = (E_v, ℓ, M, false)` over `K_v` (its Galois presentation `DGv D v`) and the
 field `Ω`; no tempered object, covering space or base point occurs. -/

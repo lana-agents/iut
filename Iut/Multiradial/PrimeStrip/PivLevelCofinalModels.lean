@@ -23,21 +23,21 @@ Galois presentation of `X̲_v`. This file **proves** it (`pivLevelCofinal_of_cla
   `ModelCode` schemes at closed points are `ModelCode` schemes; assembled from verbatim-quoted
   Stacks lemmas, not itself verbatim), both independent of `D` and `v`.
 
-**WP-PMC2.** The former fourth statement `PivModelsCountable` (`GoodModelsCountable`: countably
-many good models of each cover up to isomorphism; **not published in this form**, not reduced by
-WP-PLC, WP-ETC, WP-PMC) is **removed**: it is no longer used, and its definition is deleted. The
-proof never counts models up to isomorphism. It only needs a countable family of good models
-dominating every model (`exists_countable_dominating`, proved). That family is constructed
-directly: fix a good model `(c₀, j₀)` of dimension `2`; take the tree of its iterated blow-ups at
-closed points (`BlowUp.blowUpTree`; countable because the special fibres have countably many
-closed points, the residue field of `O_{K_v}` being finite, `BlowUp.ModelCode.countable_closedPoints`,
-proved); dominate each node by a good model (`ResolveIndeterminacy`, chosen). [Stacks, Tag 0C5H]
-says that every model `(c₁, j₁)` is dominated by a node. To apply it to `c₀`, `RegularModelExists`
-now also asks for `topologicalKrullDim c₀ = 2` (the hypothesis "has dimension `2`" of Tag 0C5H).
-So since WP-PMC2 `PivRegularModel` is a **stronger** statement than before: a regular fibred surface
-has dimension `2` by definition ([Liu] Def. 8.3.1 **(verify)**), and the sources of
-`RegularModelExists` produce regular fibred surfaces. [Liu] Thm. 9.2.2 (factorisation), the
-uniqueness of contractions and every count of models up to isomorphism are no longer needed.
+**WP-PMC2.** The former fourth statement `PivModelsCountable` (`GoodModelsCountable`: countably many
+good models of each cover up to isomorphism; **not published in this form**, not reduced by WP-PLC,
+WP-ETC, WP-PMC) is **removed**: it is no longer used, and its definition is deleted. The proof never
+counts models up to isomorphism. It only needs a countable family of good models dominating every
+model (`exists_countable_dominating`, proved). That family is constructed directly: fix a good model
+`(c₀, j₀)` of dimension `2`; take the tree of its iterated blow-ups at closed points
+(`BlowUp.blowUpTree`; countable because the special fibres have countably many closed points, the
+residue field of `O_{K_v}` being finite, `BlowUp.ModelCode.countable_closedPoints`, proved);
+dominate each node by a good model (`ResolveIndeterminacy`, chosen). [Stacks, Tag 0C5H] says that
+every model `(c₁, j₁)` is dominated by a node. To apply it to `c₀`, `RegularModelExists` now also
+asks for `topologicalKrullDim c₀ = 2` (the hypothesis "has dimension `2`" of Tag 0C5H). So since
+WP-PMC2 `PivRegularModel` is a **stronger** statement than before: a regular fibred surface has
+dimension `2` by definition ([Liu] Def. 8.3.1 **(verify)**), and the sources of `RegularModelExists`
+produce regular fibred surfaces. [Liu] Thm. 9.2.2 (factorisation), the uniqueness of contractions
+and every count of models up to isomorphism are no longer needed.
 
 ## The proved reduction
 
@@ -453,14 +453,16 @@ lemma countable_classicalLevels (S : Set (EtaleCode R)) (hS : S.Countable)
 
 variable [IsDomain R]
 
+omit [IsDomain R] in
 /-- **Countably many good models dominating every model of `B`** (proved; WP-PMC2). Given a good
 model `(c₀, j₀)` of `B` with `dim c₀ = 2`: the tree of iterated blow-ups of `c₀` at closed points
 (`BlowUp.blowUpTree`, chosen by `PointBlowUpModel`) is countable (countably many closed points,
-`BlowUp.ModelCode.countable_closedPoints`); for each node to which `j₀` lifts, `ResolveIndeterminacy`
-chooses a good model dominating it. Every model `(c₁, j₁)` of `B` is dominated by such a node
-(`ElimIndetBlowUp` applied to the rational map `c₀ ⇢ c₁` given by `j₁ ∘ j₀⁻¹` on the image of
-`j₀`; the resulting blow-up sequence is a node up to isomorphism, `BlowUp.exists_mem_blowUpTree`;
-`j₀` lifts along it, `BlowUp.IsPtBlowUpSeq.exists_lift`), hence by the chosen good model. -/
+`BlowUp.ModelCode.countable_closedPoints`); for each node to which `j₀` lifts,
+`ResolveIndeterminacy` chooses a good model dominating it. Every model `(c₁, j₁)` of `B` is
+dominated by such a node (`ElimIndetBlowUp` applied to the rational map `c₀ ⇢ c₁` given by `j₁ ∘
+j₀⁻¹` on the image of `j₀`; the resulting blow-up sequence is a node up to isomorphism,
+`BlowUp.exists_mem_blowUpTree`; `j₀` lifts along it, `BlowUp.IsPtBlowUpSeq.exists_lift`), hence by
+the chosen good model. -/
 theorem exists_countable_dominating [Countable (ResidueField O)] (hres : ResolveIndeterminacy O R)
     (hEI : BlowUp.ElimIndetBlowUp.{u}) (hBU : BlowUp.PointBlowUpModel.{u})
     (B : Type u) [CommRing B] [Algebra R B] [Algebra.Etale R B] [Module.Finite R B]
