@@ -255,7 +255,7 @@ from the theta class of `Π_v`, WP-PSI; the (Ind2)-action is trivial on (b) `gau
 
 Fourth conjunct (WP-GAP, datum (b); IUT III Thm. 3.11 (i)(b), Prop. 3.5 (i), (ii)(c)): at every
 `v ∈ V^bad`, for every label `j` and level `m`, `MonoTheta.PsiGaussFromPiV hv j m` (proved by
-`MonoTheta.psiGaussFromPiV` from `Phase1StripHyp.pivCountable`, `Phase1StripHyp.pivGalSurj`): on an
+`MonoTheta.psiGaussFromPiV` from `h.1.pivCountable`, `h.1.pivGalSurj`): on an
 open subgroup `Fix(T) ∩ Fix(μ_{m+1})` of `G_{K_v}`, the ratio of the theta class `thetaClassV` of the
 genuine `Π_v` at moved evaluation elements labelled `j + 1` and `0` is, for every `K_v`-embedding
 `ψ : \bar{ℚ}_p → k̄`, the value of the mod-`(m+1)` Kummer class `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`,

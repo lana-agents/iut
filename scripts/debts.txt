@@ -8,6 +8,7 @@
 #          debt spreads. When a debt shrinks, lower <max> (the script says so); when it is
 #          discharged, delete the line. Adding a new named debt needs a new line, reviewed.
 # Lines starting with `#` are comments.
+# WP-GAP (2026-12-31, PR #158, MonoTheta/PsiGaussPiV.lean): new 4th conjunct of Thm311i (theta class of Pi_v vs the Gaussian element of psiLGP, MonoTheta.PsiGaussFromPiV), proved from PivCountable/PivGalSurj (derived from Phase1StripHyp); no new debt, Phase1Hyp unchanged, no count changed. DivLineAtV line: "(tfg model caveat)" -> "(via DivLineGenV)" (WP-DLA removed the caveat on the Ybar side).
 # WP-DLA (2026-12-31, PR #155, MonoTheta/DivLineSplit.lean, EtaleTheta/ThetaYLevelFix.lean): new line DivLineGenV (half (B) of DivLineAtV; half (A) ybar_subset_lineGroupV PROVED from MR14's zM). Pass-through consumers *_of_gen: recounted EtThCor219Cyc 46 -> 48, ThetaCommTempV 72 -> 75, NikolovSegalLCSClosed 55 -> 59, DeltaXTwoGenEtV 45 -> 51, VertexLineOpenV 31 -> 34, DivLineV 25 -> 28, CoverDivLineAt 15 -> 19, DivLineAtV 16 -> 28, TempSlimPiX 64 -> 66, DivLineGenV 18.
 # Merge of main (#124 WP-VLINE) into PR #123 (WP-PSI5): PivTempDense stays removed; WP-PSI5 now takes TempDenseV (consumers *_of_tempDenseV); recounted: PivCountable 192, PivGalSurj 150, ThetaYddCompatV 164, TempDenseV 34 (docstring mentions only; no new debt).
 # WP-PSI5 (2026-12-29, PR #123; EtaleTheta/TateBaseChange, ThetaExtPoints, ThetaExtPointsSys, MonoTheta/ThetaEvalExt, ThetaEvalExtV;
