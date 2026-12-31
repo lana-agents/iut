@@ -223,10 +223,10 @@ lemma DGv_HL : (DGv D v).HL = (DGv D v).H := rfl
 open-immersion model map** (tfg's `galOI`) of the presentation of `X̲_v`, at every base point
 (`GalFibreSurjOI`, `PrimeStrip/GalOI.lean`). Since WP-GFSOI **proved** from the named input
 `PivModelFibreTrans D v` (`pivGalSurj_of_pivModelFibreTrans`,
-`PrimeStrip/PivModelFibreTrans.lean`), which is itself **proved** (WP-MFT) from the named
-input `SteinGaloisFibreTrans`, which replaces it as a conjunct of `Phase1StripHyp` at
-`v ∈ V^bad` (alongside the four WP-PLC statements)
-(`SemistableNormal` is proved, #146)
+`PrimeStrip/PivModelFibreTrans.lean`), which is itself **proved** (WP-MFT) from
+`SteinGaloisFibreTrans` and `SemistableNormal` (proved, #146); `SteinGaloisFibreTrans` is itself
+proved (WP-SGF, #148) from a published statement. That statement and the four WP-PLC statements
+are the conjuncts of `Phase1StripHyp` at `v ∈ V^bad`
 (classically: connected tempered coverings, [Andre] Ch. III, not checked line by line, not a
 verbatim published statement for tfg's category). Since WP-GALOI; it
 replaces `PivGalSurjO` (the same for tfg's `galO`), which is **false as formalised** unless one

@@ -223,7 +223,7 @@ in the library. The bundle itself has the line
 
 | Conjunct | debts.txt line (name, owner, source as recorded) | Used by | Source | Status; possibly false / vacuous? |
 |---|---|---|---|---|
-| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, SteinGaloisFibreTrans` (since WP-MFT, #142; `SemistableNormal` proved, #146) | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the rows below | an alias; its status is that of its parts |
+| `Phase1StripHyp D` (bundle) | `Phase1StripHyp MR13/MR18/MR20 bundle of DeltaCharacteristic … PivEtaleCountable, PivRegularModel, PivResolveIndet, PivModelsCountable, SteinFactorisationAffine` (the conjunct `SteinGaloisFibreTrans` of WP-MFT, #142, is proved from it, WP-SGF, #148; `SemistableNormal` proved, #146; `PivModelFibreTrans` is derived) | `Thm311i` (last clause: `biCoric`, `restrict0_etalePicture`, `restrict0Full_etalePicture`) | see the rows below | an alias; its status is that of its parts |
 | … `DeltaCharacteristic D v`, all `v ∈ V^non` | `DeltaCharacteristic MR13/MR2 [AbsAnab] Lemma 1.3.8 for Pi_v` | via `Phase1StripHyp` | [AbsAnab] Lemma 1.3.8 | published; not flagged |
 | … `PivEtaleCountable D v`, `PivRegularModel D v`, `PivResolveIndet D v`, `PivModelsCountable D v`, `v ∈ V^bad` (WP-PLC, PR #129) | one line each (`PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable`) | via `Phase1StripHyp` | [SGA1] V, IX Thm 6.1, XIII Cor 2.12, Krasner; Lipman 1978, Liu AGAC Thm 8.3.44, 8.3.16, Cor 4.1.17, Thm 9.2.7, 8.1.19, 9.2.2, 9.3.8 (Liu numbering **(verify)**) | `PivEtaleCountable` and `PivModelsCountable` are **not published in this form** (consequences of the cited theorems; combination not formalised); `PivRegularModel`, `PivResolveIndet` assemble published theorems. All expected true, none shown false. `PivLevelCofinal` (WP-CTBL; no published source in this form) is **proved** from them (`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`), and `PivCountable` from `PivLevelCofinal` (`pivCountable_of_levelCofinal`) **WP-ETC (PR #132): `PivEtaleCountable D v` is proved** from `PivAbsGaloisTFG D v` (Jannsen–Wingberg 1982, Diekert 1984) and `SmoothCurvePi1TFG` ([SGA1] XIII Cor 2.12, not verbatim), `pivEtaleCountable_of_published`; it stays a conjunct of `Phase1StripHyp` (WP-GALOI did not change this). `PivModelsCountable` is not reduced (no blow-ups in the stack). |
 | … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurjOI for the presentation of X_v` | derived from `PivModelFibreTrans` in `Phase1StripHyp` | tempered Galois theory (André Ch. III, connected coverings; [SemiAnbd] §3) | **Proved since WP-GFSOI (#139) from `PivModelFibreTrans` (`Phase1StripHyp.pivGalSurj`, `pivGalSurj_of_pivModelFibreTrans`); no longer a conjunct of `Phase1StripHyp`. Statement since WP-GALOI (PR #130): `GalFibreSurjOI`, for tfg's open-immersion class `galOI`; expected true; not a verbatim published statement for tfg's category (not compared with André's).** WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). Exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all objects of `galOI`. *History (before WP-GALOI, now the form `PivGalSurjO`, no consumer):* **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So the former `thm311` was vacuous unless an input fails (`not_phase1StripHyp`, removed with that form). Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal), and for `galOI` `galFibreSurjOI_iff_lift`, `galFibreSurjOI_iff_trans` (`PrimeStrip/GalOI.lean`) |
@@ -314,9 +314,10 @@ Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h`. Foundations: `propext`, `Classi
 **Hypothesis.** `Phase1Hyp D` is the conjunction of
 (1) `Phase1StripHyp D` (`DeltaCharacteristic` at every `v ∈ V^non`; the four WP-PLC statements
 `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` and, as the last
-conjunct, `SteinGaloisFibreTrans.{0}` (since #142, WP-MFT; `SemistableNormal` was the second
-conjunct there, now **proved**, `semistableNormal`, #146, WP-SSN; `PivModelFibreTrans D v` is
-derived from `SteinGaloisFibreTrans` via `pivModelFibreTrans_of_stein` /
+conjunct, `SteinFactorisationAffine.{0}` (the published Stein factorisation; since WP-SGF, #148,
+`SteinGaloisFibreTrans` is **proved** from it, `SteinGaloisProof.steinGaloisFibreTrans_of_stein`,
+and no longer a conjunct; `SemistableNormal` is **proved**, `semistableNormal`, #146, WP-SSN;
+`PivModelFibreTrans D v` is derived via `pivModelFibreTrans_of_stein` /
 `Phase1StripHyp.pivModelFibreTrans`), all at every `v ∈ V^bad`;
 `PivGalSurj D v` is no longer a conjunct but is derived from it via `Phase1StripHyp.pivGalSurj`
 / `pivGalSurj_of_pivModelFibreTrans`),
@@ -765,6 +766,12 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   axioms: tfg's normality of the node and of local rings of étale algebras over normal domains, faithfully flat
   descent); it is removed from `Phase1StripHyp`, which keeps `SteinGaloisFibreTrans` (`pivModelFibreTrans_of_stein`);
   debts.txt line `SemistableNormal` deleted (`Plans/MR30Phase1.md` §3.2 row WP-SSN).
+* **WP-SGF (PR #148).** `SteinGaloisFibreTrans` is **proved** (`SteinGaloisProof.steinGaloisFibreTrans_of_stein`,
+  `PrimeStrip/SteinGaloisProof.lean`, standard axioms) from the new named **published** statement
+  `SteinFactorisationAffine` ([Stacks, Tag 03H0] over an affine base, with Tag 01LY; `PrimeStrip/SteinGalois.lean`) and
+  Mathlib's `Algebra.IsInvariant.exists_smul_of_under_eq` (Bourbaki's transitivity, a Mathlib theorem); it is replaced
+  by `SteinFactorisationAffine.{0}` in `Phase1StripHyp` (accessor `Phase1StripHyp.steinGaloisFibreTrans`); debts.txt
+  line `SteinGaloisFibreTrans` deleted, new line `SteinFactorisationAffine` (`Plans/MR30Phase1.md` §3.2 row WP-SGF).
 * **Proved.** General topology (`GalFibreTop.lean`: lifting through a closed map with fibre-transitive group, clopen
   argument; noetherian spaces are locally connected), the `TempObj` reduction (`GalFibreOI.lean`), and the induced-level
   algebra/geometry (`GalFibreOIInd.lean`: copy maps, lifting of geometric points, surjectivity of the model map onto a
