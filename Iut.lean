@@ -600,6 +600,7 @@ import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
+import Iut.Multiradial.MonoTheta.DivLineLevel
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
