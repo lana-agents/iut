@@ -156,8 +156,6 @@ variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
   {D₁ D₂ : GaloisData k t} (hH : D₁.H ≤ D₂.H) (hHL : D₁.HL ≤ D₂.HL)
 
 omit [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω] in
-set_option synthInstance.maxHeartbeats 400000 in
--- the topology of `Π` (a quotient of a subgroup of a Galois group) is slow to synthesize
 /-- **The image of `Π_X̲` in `Π_X` is open** (proved): it is the image of the open
 `H_X̲ ⊆ H_X` (`GaloisData.isOpen_H`) under the open quotient map `H_X ↠ Π_X`. -/
 theorem isOpen_range_coverPiMap : IsOpen (Set.range (coverPiMap hH hHL)) := by
