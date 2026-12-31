@@ -60,9 +60,9 @@ section Compare
 variable {k k' : Type} [Field k] [CharZero k] [Field k'] [CharZero k'] [Algebra k k']
   [FiniteDimensional k k']
 
+omit [CharZero k'] in
 /-- `a ↦ 1 ⊗ a`, `A → k' ⊗_k A`, is formally unramified and finite (base change of the finite
 separable `k → k'`). -/
-omit [CharZero k'] in
 lemma includeRight_props (A : Type) [CommRing A] [Algebra k A] :
     (Algebra.TensorProduct.includeRight : A →ₐ[k] k' ⊗[k] A).toRingHom.FormallyUnramified ∧
       (Algebra.TensorProduct.includeRight : A →ₐ[k] k' ⊗[k] A).toRingHom.Finite := by
@@ -94,6 +94,7 @@ lemma rhoC_injective (Y : AffOrbicurve k) {𝔭 : Ideal (k' ⊗[k] Y.A)}
   exact (Ideal.disjoint_nonZeroDivisors_of_mem_minimalPrimes h𝔭).ne_of_mem h1
     (one_tmul_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero ha0)) rfl
 
+omit [CharZero k'] in
 lemma rhoC_props (Y : AffOrbicurve k) (𝔭 : Ideal (k' ⊗[k] Y.A)) :
     (rhoC k' Y 𝔭).FormallyUnramified ∧ (rhoC k' Y 𝔭).Finite := by
   obtain ⟨h1, h2⟩ := includeRight_props (k := k) (k' := k') Y.A
@@ -173,7 +174,7 @@ end X
 
 section H
 
-omit [CharZero k] [CharZero k'] [FiniteDimensional k k'] [E.IsElliptic] in
+omit [CharZero k'] [FiniteDimensional k k'] [E.IsElliptic] in
 /-- The multiplicity of a base-change component is `compMult` (by definition). -/
 lemma bcComp_mult (Y : AffOrbicurve k) (𝔮 : Ideal (k' ⊗[k] Y.A))
     (h𝔮 : 𝔮 ∈ minimalPrimes (k' ⊗[k] Y.A)) (w : Ideal (bcComp k' Y 𝔮 h𝔮).A) :
@@ -204,7 +205,7 @@ def fHAlg : (hemi E).A →ₐ[k] (res (k := k) (hemi (E.baseChange k'))).A :=
 
 /-- **`res ((E_{k'} ∖ 0)/±1) → (E ∖ 0)/±1`**: the base change map, finite étale over `k`. -/
 def piH : Hom (res (k := k) (hemi (E.baseChange k'))) (hemi E) where
-  f := fHAlg E
+  f := fHAlg k' E
   injective := (eH k' E).injective.comp (rhoC_injective (hemi E) (hBot k' E))
   isIntegral := (fH_props k' E).2.to_isIntegral
   etale w hw := by
@@ -398,9 +399,9 @@ variable {k L : Type} [Field k] [CharZero k] [Field L] [CharZero L] [Algebra k L
   [Algebra.IsAlgebraic k L]
   (E : WeierstrassCurve k) [E.IsElliptic]
 
+omit [CharZero L] in
 /-- Over an algebraic extension, `SpreadHyp` holds for `E_L` if `(E ∖ 0)/±1` is the `k`-core of
 `E ∖ 0`: the subfields are the finite subextensions `k(S) ⊆ L`. -/
-omit [CharZero L] in
 theorem spreadHyp_baseChange (h : IsCoreOf (punctured E) (hemi E)) :
     SpreadHyp (E.baseChange L) := by
   intro S hS
