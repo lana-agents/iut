@@ -23,8 +23,10 @@ explicitly in [Take2], Theorem 4.1, (i)."
   arithmetic classes of [Take2], Thm. 4.1 (i) identified by their `j`-invariants. That
   identification is **not** in [CanLift] or [Take2]: it is taken from J. Sijsling,
   *Canonical models of arithmetic (1; ∞)-curves* (arXiv:1707.01158), Table 4, as in pi1's
-  docstring of `AffOrbicurve.excJ`; **(verify)**. The arithmeticity of `E ∖ {0}` is that of
-  `(E ∖ {0})/±1` (same `Loc̄_k`). **Not proved.**
+  docstring of `AffOrbicurve.excJ`; **(verify)**. [CanLift] states it for the punctured
+  hemi-elliptic orbicurve `(E ∖ {0})/±1`; its proof uses that `Loc_k` of it and of its double
+  cover `E ∖ {0}` coincide ("the terminal object in `Lock(X) = Lock(Y)`"), so the two have the
+  same arithmeticity (not formalised). **Not proved.**
 * `canLift27ArithNonCMAlgClosed_of_canLift27ArithNonCM`: pi1's `CanLift27ArithNonCM.{0}`
   (all fields of characteristic `0`) implies it (restriction; proved).
 * **`j_notMem_excJNonCM_of_isCoreOf`** (proved): over **any** field `K` of characteristic `0` in
