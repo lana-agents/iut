@@ -17,6 +17,8 @@ open Polynomial WeierstrassCurve
 
 noncomputable section
 
+universe u
+
 namespace Iut.EtaleTheta.DivFull
 
 /-! ### Generic points: the function field over `k(X)` -/
@@ -133,11 +135,11 @@ end Core
 
 section Generic
 
-open Anabelian Anabelian.Genuine CoordChange KummerTheory KummerTheory.Curve
+open Anabelian Anabelian.Genuine CoordChange KummerTheory KummerTheory.Curve AffOrbicurve
 
 attribute [local instance low] Classical.propDecidable
 
-variable {K : Type*} [Field K] [CharZero K] (E : WeierstrassCurve K)
+variable {K : Type u} [Field K] [CharZero K] (E : WeierstrassCurve K)
 
 omit [CharZero K] in
 /-- **The coordinates of `n P` lie in every subfield containing those of `P`.** -/
@@ -178,6 +180,164 @@ lemma isIntegral_y {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y) (hx 
   exact (isIntegral_algebraMap.mul ((hw.sub (isIntegral_algebraMap.mul hx)).sub
     isIntegral_algebraMap))
 
+variable [E.IsElliptic]
+
+/-- **A division point of the generic point is generic**: if `n P = G` for `P = (u, v)`, then `u`
+is transcendental over `K` (else `u`, `v` and hence `x = x(G)` would be algebraic over `K`). -/
+lemma transcendental_of_nsmul_eq {u v : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular u v) {n : ℕ}
+    (hn : n • (Affine.Point.some u v h : Pt E) = genericPoint E) : Transcendental K u := by
+  intro hu
+  have hu' : _root_.IsIntegral K u := hu.isIntegral
+  have hv := isIntegral_y E h hu'
+  have hx := (mem_of_nsmul_some E (algebraicClosure K (Ω E)) h (mem_algebraicClosure_iff'.2 hu')
+    (mem_algebraicClosure_iff'.2 hv) n (nonsingular_generic E) hn).1
+  exact transcendental_xG E (mem_algebraicClosure_iff'.1 hx).isAlgebraic
+
+omit [CharZero K] in
+/-- If `n P = G` for `P = (u, v)`, then `Ω` is algebraic over every subfield containing `u, v`
+(it contains `x = x(G)`, and `Ω` is algebraic over `K(x)`). -/
+lemma isAlgebraic_of_nsmul_eq {u v : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular u v) {n : ℕ}
+    (hn : n • (Affine.Point.some u v h : Pt E) = genericPoint E)
+    (F : IntermediateField (kbar K (Ω E)) (Ω E)) (hu : u ∈ F) (hv : v ∈ F) :
+    Algebra.IsAlgebraic F (Ω E) := by
+  have hx := (mem_of_nsmul_some E (F.restrictScalars K) h hu hv n (nonsingular_generic E) hn).1
+  have hle : K₀ K (xG E) ≤ F.restrictScalars K := IntermediateField.adjoin_simple_le_iff.2 hx
+  refine ⟨fun z => ?_⟩
+  have hz : IsAlgebraic (K₀ K (xG E)) z := Algebra.IsAlgebraic.isAlgebraic z
+  exact IsAlgebraic.tower_top_of_subalgebra_le (A := (K₀ K (xG E)).toSubalgebra)
+    (B := (F.restrictScalars K).toSubalgebra) hle hz
+
+omit [CharZero K] [E.IsElliptic] in
+/-- `(E ⊗ k̄) ⊗ Ω = E ⊗ Ω`. -/
+lemma baseChange_kbar :
+    (E⁄(kbar K (Ω E)))⁄(Ω E) = E⁄(Ω E) :=
+  E.map_baseChange (IsScalarTower.toAlgHom K (kbar K (Ω E)) (Ω E))
+
+/-- **Translations of the division points** (the geometric Galois group of `[n]` contains all
+translations by `E[n]`): if `n P = G` and `n T = 0`, some automorphism of `Ω` over `k̄` maps `P` to
+`P + T`. -/
+theorem exists_map_eq_add {P : Pt E} {n : ℕ} (hn : n • P = genericPoint E) {T : Pt E}
+    (hT : n • T = 0) :
+    ∃ φ : Ω E ≃ₐ[kbar K (Ω E)] Ω E,
+      Affine.Point.map (W' := E) (S := K) (φ.restrictScalars K).toAlgHom
+        P = P + T := by
+  have hG0 : genericPoint E ≠ 0 := fun h0 => by cases h0
+  have hPT : n • (P + T) = genericPoint E := by rw [smul_add, hn, hT, add_zero]
+  rcases P with _ | ⟨u, v, h⟩
+  · exact absurd (hn.symm.trans (smul_zero n)) hG0
+  rcases hQ : Affine.Point.some u v h + T with _ | ⟨u', v', h'⟩
+  · rw [hQ] at hPT
+    exact absurd (hPT.symm.trans (smul_zero n)) hG0
+  rw [hQ] at hPT
+  have heq : ∀ {a b : Ω E}, (E⁄(Ω E)).toAffine.Equation a b →
+      ((E⁄(kbar K (Ω E)))⁄(Ω E)).toAffine.Equation a b := fun hab => by
+    rwa [baseChange_kbar]
+  obtain ⟨φ, hφu, hφv⟩ := exists_algEquiv_of_generic (E⁄(kbar K (Ω E)))
+    (transcendental_of_nsmul_eq E h hn).algebraicClosure
+    (transcendental_of_nsmul_eq E h' hPT).algebraicClosure (heq h.1) (heq h'.1)
+    (isAlgebraic_of_nsmul_eq E h hn) (isAlgebraic_of_nsmul_eq E h' hPT)
+  refine ⟨φ, ?_⟩
+  rw [Affine.Point.map_some]
+  congr 1
+
 end Generic
+
+/-! ### The division homomorphism on `Δ_X` is onto `E[n]` -/
+
+section Delta
+
+open Anabelian Anabelian.Genuine CoordChange KummerTheory KummerTheory.Curve AffOrbicurve
+  Pi1.Orbifold Iut.EtaleTheta.DivCocycle
+
+attribute [local instance low] Classical.propDecidable
+
+variable {K : Type u} [Field K] [CharZero K] (E : WeierstrassCurve K) [E.IsElliptic]
+
+local notation "Gx" => Ω E ≃ₐ[K₀ K (xG E)] Ω E
+
+/-- An automorphism of `Ω` over `k̄` fixing `x = x(G)` is an automorphism over `K(x)`. -/
+def toGx (φ : Ω E ≃ₐ[kbar K (Ω E)] Ω E) (hx : φ (xG E) = xG E) : Gx :=
+  AlgEquiv.ofRingEquiv (f := φ.toRingEquiv) fun c => by
+    have hext : ((φ.restrictScalars K).toAlgHom.comp (K₀ K (xG E)).val) = (K₀ K (xG E)).val :=
+      IntermediateField.adjoin_algHom_ext K fun y hy => by
+        rw [Set.mem_singleton_iff] at hy
+        subst hy
+        exact hx
+    exact DFunLike.congr_fun hext c
+
+omit [CharZero K] [E.IsElliptic] in
+lemma toGx_apply (φ : Ω E ≃ₐ[kbar K (Ω E)] Ω E) (hx : φ (xG E) = xG E) (z : Ω E) :
+    toGx E φ hx z = φ z := rfl
+
+omit [E.IsElliptic] in
+lemma act_toGx (φ : Ω E ≃ₐ[kbar K (Ω E)] Ω E) (hx : φ (xG E) = xG E) (R : Pt E) :
+    act E (galHom E (toGx E φ hx)) R =
+      Affine.Point.map (W' := E) (S := K) (φ.restrictScalars K).toAlgHom R := by
+  rcases R with _ | ⟨a, b, h⟩
+  · rfl
+  · change Affine.Point.some _ _ _ = Affine.Point.some _ _ _
+    congr 1
+    · exact galEquiv_symm_apply E _ a
+    · exact galEquiv_symm_apply E _ b
+
+/-- **Every `n`-torsion point is a value of the division cocycle on `Δ`**: for `n > 0` and
+`n T = 0` there is `σ ∈ H_X` with trivial image in `G_K` and `σ(Q_n) − Q_n = T`. -/
+theorem exists_divCoc_eq {n : ℕ} (hn : 0 < n) {T : Pt E} (hT : n • T = 0) :
+    ∃ σ : (dataXG E).H, σ ∈ deltaH (dataXG E) ∧ divCoc E n σ = T := by
+  obtain ⟨φ, hφ⟩ := exists_map_eq_add E (nsmul_Qpt E hn) hT
+  have hG : Affine.Point.map (W' := E) (S := K) (φ.restrictScalars K).toAlgHom (genericPoint E) =
+      genericPoint E := by
+    rw [← nsmul_Qpt E hn, map_nsmul, hφ, smul_add, hT, add_zero]
+  have hG' := hG
+  rw [Genuine.genericPoint, Affine.Point.map_some, Affine.Point.some.injEq] at hG'
+  have hx : φ (xG E) = xG E := hG'.1
+  have hH : toGx E φ hx ∈ (dataXG E).H := by
+    change galHom E (toGx E φ hx) ∈ Hgp E 1 ⊥ false
+    rw [mem_Hgp_false, act_toGx]
+    have h1 : Qpt E 1 = genericPoint E := (compatible_divSys_of_charZero E).1
+    rw [h1, hG, sub_self]
+    exact zero_mem _
+  refine ⟨⟨toGx E φ hx, hH⟩, ?_, ?_⟩
+  · rw [mem_deltaH_iff]
+    intro z hz
+    exact φ.commutes ⟨z, mem_algebraicClosure_iff.2 hz⟩
+  · change act E (galHom E (toGx E φ hx)) (Qpt E n) - Qpt E n = T
+    rw [act_toGx, hφ, add_sub_cancel_left]
+
+/-- **The range of the division homomorphism on `Δ_X` is all of `E[n]`.** -/
+theorem mem_range_divCocHom (n : ℕ) [NeZero n] {T : Pt E} (hT : n • T = 0) :
+    Multiplicative.ofAdd T ∈ (divCocHom E n).range := by
+  have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  obtain ⟨σ, hσ, he⟩ := exists_divCoc_eq E hn hT
+  refine ⟨⟨(σ : Pi (dataXG E)), mk_mem_deltaPi_iff.2 hσ⟩, ?_⟩
+  apply Multiplicative.toAdd.injective
+  rw [divCocHom_apply]
+  change divCocPi E n (σ : Pi (dataXG E)) = T
+  rw [divCocPi_mk E hn]
+  exact he
+
+/-- **`#Im(divCocHom E n) = n²`** (proved; `#E[n](Ω) = n²`, `Iut.card_torsionBy_eq_sq'`). -/
+theorem card_range_divCocHom (n : ℕ) [NeZero n] :
+    Nat.card (divCocHom E n).range = n ^ 2 := by
+  have e : (divCocHom E n).range ≃ AddSubgroup.torsionBy (Pt E) (n : ℤ) :=
+    { toFun := fun y => ⟨Multiplicative.toAdd (y : Multiplicative (Pt E)), by
+        obtain ⟨x, hx⟩ := y.2
+        rw [mem_torsionBy_iff', natCast_zsmul, ← hx]
+        exact nsmul_divCocHom E n x⟩
+      invFun := fun T => ⟨Multiplicative.ofAdd (T : Pt E), mem_range_divCocHom E n (by
+        have := (mem_torsionBy_iff' _ _).1 T.2
+        rwa [natCast_zsmul] at this)⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  rw [Nat.card_congr e]
+  exact card_torsionBy_eq_sq' (E⁄(Ω E)) n (NeZero.ne n)
+
+/-- **`#Im(divFam E n) = n²`** for `n > 0`. -/
+theorem card_range_divFam {n : ℕ} (hn : 0 < n) : Nat.card (divFam E n).range = n ^ 2 := by
+  haveI : NeZero n := ⟨hn.ne'⟩
+  rw [divFam, dif_neg hn.ne']
+  exact card_range_divCocHom E n
+
+end Delta
 
 end Iut.EtaleTheta.DivFull
