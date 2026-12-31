@@ -101,6 +101,91 @@ lemma exists_affine_domain {Y : Scheme.{u}} [IsLocallyNoetherian Y]
     exact IsIntegrallyClosed.of_equiv e'.symm
   · exact IsLocallyNoetherian.component_noetherian ⟨_, hV⟩
 
+/-- **A common basic open** (proved): around a point of `V ∩ j_Y(Spec B')` there is a basic open of
+`V` whose preimage in `Spec B'` is a basic open `D(b')`. -/
+lemma exists_common_basicOpen {Y : Scheme.{u}} {B' : Type u} [CommRing B']
+    (jY : Spec (CommRingCat.of B') ⟶ Y) [IsOpenImmersion jY] {V : Y.Opens} (hV : IsAffineOpen V)
+    (z : Y) (hzV : z ∈ V) (hz : z ∈ jY.opensRange) :
+    ∃ (c : Γ(Y, V)) (b' : B'), jY ⁻¹ᵁ Y.basicOpen c = PrimeSpectrum.basicOpen b' ∧
+      Y.basicOpen c ≤ jY.opensRange ∧ z ∈ Y.basicOpen c := by
+  obtain ⟨c, g, hcg, hzc⟩ :=
+    exists_basicOpen_le_affine_inter hV (isAffineOpen_opensRange jY) z ⟨hzV, hz⟩
+  have htop : (⊤ : (Spec (CommRingCat.of B')).Opens) ≤ jY ⁻¹ᵁ jY.opensRange := by
+    intro p _; exact ⟨p, rfl⟩
+  refine ⟨c, (Scheme.ΓSpecIso (CommRingCat.of B')).hom (jY.appLE jY.opensRange ⊤ htop g), ?_,
+    ?_, hzc⟩
+  · rw [← basicOpen_eq_of_affine', Scheme.basicOpen_appLE, hcg, top_inf_eq]
+  · rw [hcg]; exact Y.basicOpen_le g
+
+
+/-- **Restriction to the generic part is injective** (proved): a section `a` of `f⁻¹V` whose
+restriction to `D(φ b') ⊆ Spec B` vanishes is `0`. If `X.basicOpen a ≠ ∅`, it meets the dense
+`Spec B` in a point specialising from a minimal prime `ξ₀` of `B`; `ξ₀` lies over a minimal prime
+of `B'` (`hgen`), whose image in `V` has no proper generisation, hence is the generic point of the
+integral `V`, which lies in `D(c)` (`c ≠ 0`); so `ξ₀ ∈ D(φ b') ∩ j_X⁻¹(X.basicOpen a)`, the
+non-vanishing locus of the restriction of `a` (`X` reduced). -/
+lemma appLE_injective {X Y : Scheme.{u}} (f : X ⟶ Y) {B B' : Type u} [CommRing B] [CommRing B']
+    (φ : B' →+* B) (jX : Spec (CommRingCat.of B) ⟶ X) (jY : Spec (CommRingCat.of B') ⟶ Y)
+    [IsOpenImmersion jY] [IsReduced X] [IsDominant jX]
+    (hcomm : jX ≫ f = Spec.map (CommRingCat.ofHom φ) ≫ jY)
+    (hgen : ∀ P : Ideal B, IsMinimalPrime P → IsMinimalPrime (P.comap φ))
+    {V : Y.Opens} (hV : IsAffineOpen V) [IsDomain Γ(Y, V)] (c : Γ(Y, V)) (hc : c ≠ 0) (b' : B')
+    (hD : jY ⁻¹ᵁ Y.basicOpen c = PrimeSpectrum.basicOpen b')
+    (hle : (PrimeSpectrum.basicOpen (φ b') : (Spec (CommRingCat.of B)).Opens) ≤
+      jX ⁻¹ᵁ (f ⁻¹ᵁ V))
+    (a : Γ(X, f ⁻¹ᵁ V)) (ha : jX.appLE (f ⁻¹ᵁ V) (PrimeSpectrum.basicOpen (φ b')) hle a = 0) :
+    a = 0 := by
+  by_contra hne
+  have hO : (X.basicOpen a : Set X).Nonempty := by
+    rw [Set.nonempty_iff_ne_empty]
+    intro h
+    exact hne ((AlgebraicGeometry.basicOpen_eq_bot_iff a).mp (TopologicalSpace.Opens.ext (by simpa using h)))
+  obtain ⟨ξ, hξ⟩ := jX.denseRange.exists_mem_open (X.basicOpen a).isOpen hO
+  obtain ⟨P₀, hP₀, hle'⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal B))
+    (J := ξ.asIdeal) bot_le
+  haveI := hP₀.isPrime
+  let ξ₀ : Spec (CommRingCat.of B) := (⟨P₀, inferInstance⟩ : PrimeSpectrum B)
+  have hspec : ξ₀ ⤳ ξ := (PrimeSpectrum.le_iff_specializes (⟨P₀, inferInstance⟩ :
+    PrimeSpectrum B) ξ).mp hle'
+  have hξ₀ : jX ξ₀ ∈ X.basicOpen a :=
+    (hspec.map jX.continuous).mem_open (X.basicOpen a).isOpen hξ
+  set w := jY (Spec.map (CommRingCat.ofHom φ) ξ₀) with hw
+  have hfw : f (jX ξ₀) = w := by
+    rw [← Scheme.Hom.comp_apply, hcomm, Scheme.Hom.comp_apply]
+  have hwV : w ∈ V := by
+    rw [← hfw]; exact X.basicOpen_le a hξ₀
+  have hgen' := hgen P₀ hP₀
+  have hwc : w ∈ Y.basicOpen c := by
+    set pw := hV.primeIdealOf ⟨w, hwV⟩
+    have hpw : hV.fromSpec pw = w := hV.fromSpec_primeIdealOf ⟨w, hwV⟩
+    let η' : PrimeSpectrum Γ(Y, V) := ⟨⊥, Ideal.isPrime_bot⟩
+    have hη'w : η' ⤳ pw := (PrimeSpectrum.le_iff_specializes η' pw).mp bot_le
+    have hηw : hV.fromSpec η' ⤳ w := hpw ▸ hη'w.map hV.fromSpec.continuous
+    have hηc : hV.fromSpec η' ∈ Y.basicOpen c := by
+      change η' ∈ hV.fromSpec ⁻¹ᵁ Y.basicOpen c
+      rw [hV.fromSpec_preimage_basicOpen]
+      exact fun h => hc ((Submodule.mem_bot _).mp h)
+    have hηr : hV.fromSpec η' ∈ jY.opensRange :=
+      hηw.mem_open jY.opensRange.isOpen ⟨_, hw.symm⟩
+    obtain ⟨q, hq⟩ := hηr
+    have hqs : q ⤳ Spec.map (CommRingCat.ofHom φ) ξ₀ := by
+      rw [← jY.isOpenEmbedding.isInducing.specializes_iff, hq, ← hw]; exact hηw
+    have hqle : q.asIdeal ≤ P₀.comap φ :=
+      (PrimeSpectrum.le_iff_specializes q _).mpr hqs
+    have hqeq : q.asIdeal = P₀.comap φ := le_antisymm hqle (hgen'.2 ⟨q.2, bot_le⟩ hqle)
+    have : hV.fromSpec η' = w := by
+      rw [← hq, hw]; congr 1; exact PrimeSpectrum.ext hqeq
+    rw [← this]; exact hηc
+  have hmem : ξ₀ ∈ (Spec (CommRingCat.of B)).basicOpen
+      (jX.appLE (f ⁻¹ᵁ V) (PrimeSpectrum.basicOpen (φ b')) hle a) := by
+    rw [Scheme.basicOpen_appLE]
+    refine ⟨?_, hξ₀⟩
+    have : Spec.map (CommRingCat.ofHom φ) ξ₀ ∈ jY ⁻¹ᵁ Y.basicOpen c := hwc
+    rw [hD] at this
+    exact this
+  rw [ha, Scheme.basicOpen_zero] at hmem
+  exact hmem
+
 end SteinGaloisProof
 
 end PrimeStrip
