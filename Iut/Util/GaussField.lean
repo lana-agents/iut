@@ -150,6 +150,22 @@ lemma wpow_add (γ δ : Γ) : (wpow (γ + δ) : GaussField F Γ) = wpow γ * wpo
 lemma wpow_zero : (wpow 0 : GaussField F Γ) = 1 := by
   rw [wpow, ← AddMonoidAlgebra.one_def, map_one, UniformSpace.Completion.coe_one]
 
+/-- `F[Γ] → GaussField F Γ`. -/
+def emb : AddMonoidAlgebra F Γ →+* GaussField F Γ :=
+  (UniformSpace.Completion.coeRingHom).comp (algebraMap _ (GaussFrac F Γ))
+
+lemma emb_apply (x : AddMonoidAlgebra F Γ) :
+    emb x = ((algebraMap _ (GaussFrac F Γ) x : GaussFrac F Γ) : GaussField F Γ) := rfl
+
+lemma norm_emb (x : AddMonoidAlgebra F Γ) : ‖(emb x : GaussField F Γ)‖ = (gauss x : ℝ) := by
+  rw [emb_apply, UniformSpace.Completion.norm_coe, norm_algebraMap_gaussFrac]
+
+lemma emb_single (γ : Γ) (a : F) :
+    (emb (AddMonoidAlgebra.single γ a) : GaussField F Γ) = algebraMap F (GaussField F Γ) a * wpow γ := by
+  rw [emb_apply, wpow, UniformSpace.Completion.algebraMap_def, ← UniformSpace.Completion.coe_mul,
+    algebraMap_k_gaussFrac, ← map_mul, AddMonoidAlgebra.single_mul_single, zero_add, mul_one]
+  rfl
+
 /-! ### The twist -/
 
 section Twist
