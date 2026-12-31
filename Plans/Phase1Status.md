@@ -49,8 +49,10 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
 - **`thm311` may be vacuous.** `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
   as formalised: Def 3.1 (a)–(c) literal, (d)–(f) record model), but no `D` is shown to satisfy
-  `Phase1Hyp D`. And one conjunct of `Phase1Hyp` (`CanLift27ArithNonCM`) is possibly false as
-  formalised (§3.1).
+  `Phase1Hyp D`. (The former conjunct `CanLift27ArithNonCM`, flagged possibly false as
+  formalised because it is stated over every field of characteristic 0, is replaced since WP-HJ
+  by `CanLift27ArithNonCMAlgClosed`, stated over algebraically closed fields as in [CanLift]
+  Prop 2.7, §3.1; no other conjunct of `Phase1Hyp` is flagged possibly false here.)
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
 over" beyond what is stated and proved in Lean for the objects named below.
@@ -63,7 +65,7 @@ over" beyond what is stated and proved in Lean for the objects named below.
 def Phase1Hyp (D) : Prop :=
   Phase1StripHyp D ∧ Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar) ∧
     (∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k) ∧
-    AffOrbicurve.CanLift27ArithNonCM.{0}
+    Iut.Anabelian.CanLift27ArithNonCMAlgClosed
 
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h
 ```
@@ -229,10 +231,10 @@ in the library. The bundle itself has the line
 | … `PivGalSurj D v`, `v ∈ V^bad` | `PivGalSurj MR13 GalFibreSurjOI for the presentation of X_v` | derived from `PivModelFibreTrans` in `Phase1StripHyp` | tempered Galois theory (André Ch. III, connected coverings; [SemiAnbd] §3) | **Proved since WP-GFSOI (#139) from `PivModelFibreTrans` (`Phase1StripHyp.pivGalSurj`, `pivGalSurj_of_pivModelFibreTrans`); no longer a conjunct of `Phase1StripHyp`. Statement since WP-GALOI (PR #130): `GalFibreSurjOI`, for tfg's open-immersion class `galOI`; expected true; not a verbatim published statement for tfg's category (not compared with André's).** WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). Exact form **(verify)**: it quantifies over every place of `Ω` over `O_{K_v}` and all objects of `galOI`. *History (before WP-GALOI, now the form `PivGalSurjO`, no consumer):* **FALSE as formalised unless one of two named inputs fails (WP-GFS2, PR #128; WP-GFS, PR #126 found it possibly false).** tfg's `galClassO` only asks `j` to be scheme-theoretically dominant, so `galO` contains disconnected coverings. Proved: `not_galFibreSurj_of_cover` (`PrimeStrip/GalFibreCounter.lean`) and `not_pivGalSurj`, `not_phase1StripHyp` (`PrimeStrip/PivGalSurjFalse.lean`): `TateLevelGalV hv → FourGonCoverV hv → ¬ Phase1StripHyp D` (inputs expected true, not proved; see the WP-GFS2 section). So the former `thm311` was vacuous unless an input fails (`not_phase1StripHyp`, removed with that form). Proved: `galFibreSurj_iff_lift`, `galFibreSurj_iff_trans` (`PrimeStrip/GalFibreSurjEquiv.lean`, formal), and for `galOI` `galFibreSurjOI_iff_lift`, `galFibreSurjOI_iff_trans` (`PrimeStrip/GalOI.lean`) |
 | `hEl : Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` | `hEl MR9 [AbsTopI] Thm 1.7 (iii) for F_mod` | `Thm311ii` (`kumMOD`, pass-through) | [AbsTopI] Thm 1.7 (iii) | published; not flagged |
 | `hDGC : ∀ k number field, RelIsomDGC.Exists k` | `hDGC MR7 existence half of the rel-isom-DGC ([LocAn] Thm A)` | `Thm311ii` (`kumMOD`, pass-through); also gives `hS` | [LocAn] Thm A (existence half of the relative isomorphism version of the Grothendieck conjecture) | published; not flagged |
-| `AffOrbicurve.CanLift27ArithNonCM` | `CanLift27ArithNonCM pi1 [CanLift] Prop 2.7 (two non-CM exceptional j), via hj` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" (`k` algebraically closed of characteristic 0) | published as a count of classes; the identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (pi1's `excJNonCM`) and the form over an arbitrary field of characteristic 0 are **not verbatim** in [CanLift]: **(verify)**. **Possibly false as formalised**: it is stated for every field `k` of characteristic 0, and is false there if pi1's `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift] |
+| `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (WP-HJ; replaces pi1's `AffOrbicurve.CanLift27ArithNonCM.{0}`) | `CanLift27ArithNonCMAlgClosed [CanLift] Prop 2.7 (third assertion, non-CM part), k algebraically closed of char 0` | only to derive `hj` (`Phase1Hyp.hj`, `HodgeTheater.j_notMem_excJ`), used by `kumMOD` | [CanLift] Prop 2.7, `references/canlift.txt` l.572–577: "Let `k` be an algebraically closed field of characteristic 0; let `X` be a punctured hemi-elliptic orbicurve over `k`. [...] Finally, there exist precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" | published as a count of classes over an **algebraically closed** `k`, which is now the form of the conjunct. The identification of the two non-CM classes with the `j`-invariants `2¹⁴·31³/5³`, `2²·73³/3⁴` (`excJNonCM`) is Sijsling's (arXiv:1707.01158, Table 4), not in [CanLift] or [Take2]: **(verify)**. The passage to the non-closed field `K` of the Θ-data is **proved** in Lean (`CoreAscent.isCoreOf_hemi_baseChange`: if `(E ∖ 0)/±1` is the `k`-core of `E ∖ 0`, the same holds over every algebraic extension; this is [CanLift] Prop 2.3 (i) for this core). It uses the core condition IUT I Def 3.1 (d) of `D`. *History:* the former conjunct `AffOrbicurve.CanLift27ArithNonCM.{0}` (the same statement over every field of characteristic 0) was flagged **possibly false as formalised**. WP-HJ found it **expected true**: pi1's `Loc̄_k` objects are connected but not necessarily geometrically connected, as in [CanLift] Rem 2.1.1, and [CanLift] Prop 2.3 (i), l.315–320, gives "`X` is a `k`-core (respectively, `k`-arithmetic) if and only if `X_{k^sep}` is a `k^sep`-core (respectively, `k^sep`-arithmetic)" for any `k`. WP-HJ did not prove it: the ascent is proved only for the core `(E ∖ 0)/±1`, not for an arbitrary `k`-core. It implies the new conjunct (`canLift27ArithNonCMAlgClosed_of_canLift27ArithNonCM`) and is no longer used. |
 | ~~`Kappa.Genuine.AbsTopIIIThm19Rat D`~~ (WP-IIID; **no longer a conjunct**) | line removed (WP-SGA, PR #107) | — | IUT I Ex 5.1 (i), `references/iut1.txt` l.7445–7458 | **proved** as `Kappa.Genuine.absTopIIIThm19Rat` (§WP-SGA below). The surjection used by `Thm311iii` is `Kappa.Genuine.prRat D` |
 
-**Vacuity.** Apart from the possibly false conjunct above: `InitialThetaData` is nonempty
+**Vacuity.** No conjunct is flagged possibly false (since WP-HJ; before, `CanLift27ArithNonCM` was flagged possibly false as formalised). `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: IUT I Def 3.1 (a)–(c) literal, (d)–(f)
 record model), but `thm311` is not shown to apply to any `D`, since no `D` is shown to satisfy
 `Phase1Hyp D`. It is a statement `∀ D, Phase1Hyp D → …`.
@@ -243,7 +245,10 @@ record model), but `thm311` is not shown to apply to any `D`, since no `D` is sh
   `Phase1Hyp.belyiCuspSpec`, from `belyiCuspSpec_oncePunctured` (curves-jacobian's `belyiCusp_spec`, only
   input `hDGC`) and `E_K[2] ⊆ E(K)` (`splits_Ψ₂Sq_of_sixTorsionRational`, from the rational 6-torsion of IUT I Def 3.1 (b)).
 - `hj : j(E_F) ∉ excJ` (IUT I Def 3.1): `Phase1Hyp.hj`. `j ∉ {0, 1728}` is proved from the multiplicative
-  reduction at `V^bad`; the two non-CM values need `CanLift27ArithNonCM`.
+  reduction at `V^bad`; the two non-CM values are excluded by the core condition IUT I Def 3.1 (d) of `D`
+  (`C_K` is the `K`-core of `C̲_K`, hence `(E_K ∖ 0)/±1` the `K`-core of `E_K ∖ 0`), carried to `K̄` by the
+  proved ascent `CoreAscent.isCoreOf_hemi_baseChange`, and `CanLift27ArithNonCMAlgClosed` over `K̄`
+  (`Iut.Anabelian.j_notMem_excJNonCM_of_isCoreOf`, proved; WP-HJ).
 
 ### 3.3 Not used by `thm311`
 
@@ -319,8 +324,9 @@ conjunct, `PivModelFibreTrans D v` (since #139, WP-GFSOI), all at every `v ∈ V
 / `pivGalSurj_of_pivModelFibreTrans`),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
-(4) `AffOrbicurve.CanLift27ArithNonCM.{0}`.
-None is proved in the library. (4) is possibly false as formalised (§3.1), and no `D` is shown to
+(4) `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `AffOrbicurve.CanLift27ArithNonCM.{0}`,
+flagged possibly false as formalised over non-closed fields).
+None is proved in the library. None is flagged possibly false, but no `D` is shown to
 satisfy `Phase1Hyp D`, so `thm311` may be vacuous.
 
 **Conclusion, (i)** (`Thm311i D h`, three conjuncts):
@@ -411,7 +417,7 @@ Result on `main` at 5481a02 (regenerated after #110, #111, #112, #114 and the me
     `PivEtaleCountable`, `PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` (WP-PLC; before
     PR #129 `PivLevelCofinal`), `PivModelFibreTrans`, `ModelFibreTrans`, `ModelFibreTransOI` (WP-GFSOI, #139; `PivGalSurj` itself is proved), `hEl`,
     `hDGC` (the `Phase1Hyp.hEl`, `Phase1Hyp.hDGC` projections and 11 / 325 lemmas with binders of
-    these names, all fed from `h`), `CanLift27ArithNonCM`;
+    these names, all fed from `h`), `CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `CanLift27ArithNonCM`);
   - **an antecedent inside the statement, not a debt:** `ThetaYddCompatV` in (iii).4 (unfolding to
     `CoordChange.ThetaYddCompat`). Proved (`thetaYddCompatV`, WP-YDD, #127), not assumed; it is no longer a
     line of `scripts/debts.txt`, hence no row of §3.1; the conjunct is not vacuous at `v`;

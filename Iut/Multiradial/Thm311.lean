@@ -542,7 +542,7 @@ of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from
 stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous).
 `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
-(d)–(f) record model), but no `D` is shown to satisfy `Phase1Hyp D`, so `thm311` may be
+(d)–(f) record model), but no `D` is shown to satisfy the hypothesis, so `thm311` may be
 vacuous. (The former conjunct `CanLift27ArithNonCM`, flagged possibly false as formalised over
 non-closed fields, is replaced by `CanLift27ArithNonCMAlgClosed`, stated over algebraically closed
 fields as in [CanLift], WP-HJ.) -/
