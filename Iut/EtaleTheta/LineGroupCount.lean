@@ -221,6 +221,26 @@ variable {K : Type u} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [C
   {s : Kˣ} (hs : s ^ 2 = t.q) {E : WeierstrassCurve K} [E.IsElliptic]
   {C : VariableChange K} (hC : C • E = t.tateCurve)
 
+/-- **`liftFixSet hC j` is a subgroup of `Δ_X`** (proved: products and inverses of lifts are
+lifts, and `galConjMul` is multiplicative). -/
+def liftFixSubgroup (j : ℕ) : Subgroup (deltaPi (galoisData E 1 ⊥ false)) where
+  carrier := liftFixSet h2 h12 hs hC j
+  one_mem' := ⟨1, rfl, by rw [OneMemClass.coe_one, map_one]; exact one_mem _⟩
+  mul_mem' := by
+    rintro a b ⟨σ, hσ, hf⟩ ⟨τ, hτ, hg⟩
+    refine ⟨σ * τ, ?_, ?_⟩
+    · rw [QuotientGroup.mk_mul, hσ, hτ]
+      rfl
+    · rw [Subgroup.coe_mul, map_mul]
+      exact mul_mem hf hg
+  inv_mem' := by
+    rintro a ⟨σ, hσ, hf⟩
+    refine ⟨σ⁻¹, ?_, ?_⟩
+    · rw [QuotientGroup.mk_inv, hσ]
+      rfl
+    · rw [InvMemClass.coe_inv, map_inv]
+      exact inv_mem hf
+
 /-- **`ρ_{N_j}(liftFixSet hC j)` has at most `N_j` elements** (proved; see the module
 docstring). -/
 theorem encard_divCocHom_liftFixSet_le (j : ℕ) :
