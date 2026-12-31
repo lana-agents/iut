@@ -155,6 +155,50 @@ theorem card_le_relfinrank {K X : Type*} [Field K] [Field X] [Algebra K X] [Alge
   have := DFunLike.congr_fun hii ⟨κ x, hκC x⟩
   rwa [autEmb_apply, autEmb_apply] at this
 
+/-- **A quadratic element bounds the degree by `2`** (proved): if every element of `C` is
+`c₀ + c₁ α` with `c_i ∈ A`, `α ∈ C` and `α² ∈ A`, then `[C : A] ≤ 2` (an `A`-embedding sends `α`
+to `±α` and is determined by the image of `α`). -/
+theorem relfinrank_le_two {A C : IntermediateField B Ω} (h : A ≤ C)
+    [FiniteDimensional A (extendScalars h)] {α : Ω} (hα : α ∈ C) (hα2 : α ^ 2 ∈ A)
+    (hgen : ∀ c ∈ C, ∃ c₀ ∈ A, ∃ c₁ ∈ A, c = c₀ + c₁ * α) : relfinrank A C ≤ 2 := by
+  haveI : CharZero A := charZero_of_injective_algebraMap (algebraMap B A).injective
+  have hcard : Nat.card (extendScalars h →ₐ[A] Ω) = relfinrank A C := by
+    rw [relfinrank_eq_finrank_of_le h]
+    exact AlgHom.natCard_of_splits _ _ _ fun _ => IsAlgClosed.splits _
+  have hfixA : ∀ (e : extendScalars h →ₐ[A] Ω) (a : Ω) (ha : a ∈ A), e ⟨a, h ha⟩ = a :=
+    fun e a ha => e.commutes ⟨a, ha⟩
+  have hpm : ∀ e : extendScalars h →ₐ[A] Ω, e ⟨α, hα⟩ = α ∨ e ⟨α, hα⟩ = -α := fun e => by
+    have hsq : e ⟨α, hα⟩ ^ 2 = α ^ 2 := by
+      rw [← map_pow]
+      exact hfixA e _ hα2
+    exact sq_eq_sq_iff_eq_or_eq_neg.mp hsq
+  let g : (extendScalars h →ₐ[A] Ω) → Fin 2 := fun e => if e ⟨α, hα⟩ = α then 0 else 1
+  have hg : Function.Injective g := by
+    intro e e' hee
+    have hα' : e ⟨α, hα⟩ = e' ⟨α, hα⟩ := by
+      rcases hpm e with h1 | h1 <;> rcases hpm e' with h1' | h1'
+      · rw [h1, h1']
+      · simp only [g, h1, h1', if_true] at hee
+        by_cases h0 : -α = α
+        · rw [h1, h1', h0]
+        · simp only [h0, if_false] at hee
+          exact absurd hee (by decide)
+      · simp only [g, h1, h1', if_true] at hee
+        by_cases h0 : -α = α
+        · rw [h1, h1', h0]
+        · simp only [h0, if_false] at hee
+          exact absurd hee (by decide)
+      · rw [h1, h1']
+    refine AlgHom.ext fun ⟨c, hc⟩ => ?_
+    obtain ⟨c₀, hc₀, c₁, hc₁, rfl⟩ := hgen c hc
+    have e1 : (⟨c₀ + c₁ * α, hc⟩ : extendScalars h) =
+        ⟨c₀, h hc₀⟩ + ⟨c₁, h hc₁⟩ * ⟨α, hα⟩ := rfl
+    rw [e1, map_add, map_add, map_mul, map_mul, hfixA e _ hc₀, hfixA e _ hc₁, hfixA e' _ hc₀,
+      hfixA e' _ hc₁, hα']
+  rw [← hcard]
+  calc Nat.card (extendScalars h →ₐ[A] Ω) ≤ Nat.card (Fin 2) := Nat.card_le_card_of_injective g hg
+    _ = 2 := by simp
+
 end Count
 
 /-! ### `[L_{rm} : L_m] ≤ r²` -/
@@ -286,6 +330,31 @@ theorem relfinrank_mulByNField_le (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r *
     ← card_torsion_Pt E r (NeZero.ne r)]
   exact Nat.card_le_card_of_injective g hg
 
+lemma mulByNField_congr {a b : ℕ} [NeZero a] [NeZero b] (hab : a = b) :
+    mulByNField E a = mulByNField E b := by
+  subst hab
+  rfl
+
+/-- `L_1 = L_X`. -/
+lemma mulByNField_one : mulByNField E 1 = (hemiData E).L := by
+  refine le_antisymm ?_ (hemiL_le_mulByNField E 1)
+  rintro _ ⟨f, rfl⟩
+  have h : mulByNEmb E 1 = embE E := by
+    rw [← mulByNEmb_comp_pb E 1, pb_one, AlgHom.comp_id]
+  change mulByNEmb E 1 f ∈ _
+  rw [h]
+  exact (mem_hemiL_iff E _).mpr ⟨f, rfl⟩
+
+/-- **`[L_m : L_X] ≤ m²`** (proved; `relfinrank_mulByNField_le` with `L_1 = L_X`). -/
+theorem relfinrank_hemiL_mulByNField_le (m : ℕ) [NeZero m] :
+    relfinrank (hemiData E).L (mulByNField E m) ≤ m ^ 2 := by
+  have h := relfinrank_mulByNField_le E m 1
+  rwa [mulByNField_one, mulByNField_congr E (mul_one m)] at h
+
 end Degree
 
 end Iut.EtaleTheta.LineDegree
+
+-- the statements above are slow for Lean's premise-selection indexes; see
+-- `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index
