@@ -95,8 +95,12 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   maps onto normal schemes) and `SemistableNormal` (semistable models are normal), both **not
   verbatim published statements** (`PrimeStrip/ModelFibreStein.lean`); since WP-SSN
   `SemistableNormal` is **proved** (`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`)
-  and only `SteinGaloisFibreTrans` remains a conjunct (debts.txt). They replace
-  the former conjunct `PivModelFibreTrans` (WP-GFSOI), now **proved** from them
+  and only `SteinGaloisFibreTrans` remained a conjunct; since WP-SGF it is **proved**
+  (`SteinGaloisProof.steinGaloisFibreTrans_of_stein`, `PrimeStrip/SteinGaloisProof.lean`) from
+  the named **published** statement `SteinFactorisationAffine` ([Stacks, Tag 03H0] over an
+  affine base, `PrimeStrip/SteinGalois.lean`; debts.txt), which is now the conjunct, with
+  Mathlib's `Algebra.IsInvariant.exists_smul_of_under_eq` for [Bourbaki AC] V §2 no. 2 Thm. 2.
+  They replace the former conjunct `PivModelFibreTrans` (WP-GFSOI), now **proved** from them
   (`pivModelFibreTrans_of_classical`, `pivModelFibreTrans_of_stein`), which in turn
   replaced `PivGalSurj` (an instance of `GalFibreSurjOI`, tempered Galois theory for `galOI`;
   WP-GALOI), **proved** from it (`pivGalSurj_of_pivModelFibreTrans`, by

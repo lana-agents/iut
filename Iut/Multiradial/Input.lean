@@ -11,6 +11,7 @@ import Iut.Multiradial.PrimeStrip.PivBadH3
 import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels
 import Iut.Multiradial.PrimeStrip.PivModelFibreTrans
 import Iut.Multiradial.PrimeStrip.RlfClass
+import Iut.Multiradial.PrimeStrip.SteinGaloisProof
 import Iut.Multiradial.PrimeStrip.VdashGroupoid
 import Iut.Multiradial.Spec
 
@@ -103,13 +104,18 @@ the four statements on finite étale covers and regular models of `X̲_v` of WP-
 (`PrimeStrip/PivLevelCofinalModels.lean`): `PivEtaleCountable` and `PivModelsCountable` (**not
 published in this form**; consequences of [SGA1] and Krasner's lemma, resp. of [Liu] §9.2–9.3),
 `PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7), and
-(since WP-MFT) the named classical statement `SteinGaloisFibreTrans` (Stein factorisation
-and Zariski's connectedness theorem [EGA III₁] (4.3.1), (4.3.3) with transitivity on primes over
-invariants [Bourbaki AC] V §2 no. 2 Thm. 2, for proper maps onto normal schemes),
-`PrimeStrip/ModelFibreStein.lean`, **not a verbatim published statement**. With the second
-WP-MFT statement `SemistableNormal` (semistable models are normal; **proved** since WP-SSN,
-`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`, no longer a conjunct) it replaces
-the former conjunct `PivModelFibreTrans` (WP-GFSOI), which is now **proved** from it
+(since WP-SGF) the named **published** statement `SteinFactorisationAffine` (the Stein
+factorisation of a proper morphism to the spectrum of a noetherian ring: finiteness of
+`R → Γ(X, 𝒪_X)` and connectedness of the fibres of `X → Spec Γ(X, 𝒪_X)`; [Stacks, Tag 03H0] read
+over an affine base with [Stacks, Tag 01LY], [EGA III₁] (4.3.3), (4.3.1)),
+`PrimeStrip/SteinGalois.lean`. It replaces the conjunct `SteinGaloisFibreTrans` of WP-MFT (not a
+verbatim published statement), which is now **proved** from it
+(`SteinGaloisProof.steinGaloisFibreTrans_of_stein`, `PrimeStrip/SteinGaloisProof.lean`, with
+Mathlib's `Algebra.IsInvariant.exists_smul_of_under_eq` for [Bourbaki AC] V §2 no. 2 Thm. 2;
+accessor `Phase1StripHyp.steinGaloisFibreTrans`). With the second WP-MFT statement
+`SemistableNormal` (semistable models are normal; **proved** since WP-SSN,
+`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`) `SteinGaloisFibreTrans` gives
+the former conjunct `PivModelFibreTrans` (WP-GFSOI), which is therefore **proved**
 (`pivModelFibreTrans_of_stein`, `Phase1StripHyp.pivModelFibreTrans`); `PivModelFibreTrans` had
 replaced the conjunct `PivGalSurj`
 (tempered Galois theory for `galOI`, WP-GALOI), which is
@@ -123,7 +129,7 @@ def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
     ∀ v : Vnon D, v ∈ D.VBad → (PivEtaleCountable D v ∧ PivRegularModel D v ∧
       PivResolveIndet D v ∧ PivModelsCountable D v) ∧
-        SteinGaloisFibreTrans.{0}
+        SteinFactorisationAffine.{0}
 
 variable {D} in
 /-- `PivLevelCofinal D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved,
@@ -134,12 +140,21 @@ theorem Phase1StripHyp.pivLevelCofinal (h : Phase1StripHyp D) (v : Vnon D) (hv :
     (h.2 v hv).1.2.2.2
 
 variable {D} in
-/-- `PivModelFibreTrans D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from the named
-classical statement `SteinGaloisFibreTrans` and the proved `semistableNormal`,
-`pivModelFibreTrans_of_stein`; WP-MFT, WP-SSN). -/
+/-- `SteinGaloisFibreTrans.{0}` from `Phase1StripHyp` at any `v ∈ V^bad` (proved from the
+conjunct `SteinFactorisationAffine.{0}`, `SteinGaloisProof.steinGaloisFibreTrans_of_stein`;
+WP-SGF). The statement does not depend on `D` or `v`; `v ∈ V^bad` is only needed to read off the
+conjunct. -/
+theorem Phase1StripHyp.steinGaloisFibreTrans (h : Phase1StripHyp D) (v : Vnon D)
+    (hv : v ∈ D.VBad) : SteinGaloisFibreTrans.{0} :=
+  SteinGaloisProof.steinGaloisFibreTrans_of_stein (h.2 v hv).2
+
+variable {D} in
+/-- `PivModelFibreTrans D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from
+`SteinGaloisFibreTrans`, itself proved from the conjunct `SteinFactorisationAffine` (WP-SGF), and
+the proved `semistableNormal`, `pivModelFibreTrans_of_stein`; WP-MFT, WP-SSN). -/
 theorem Phase1StripHyp.pivModelFibreTrans (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
     PivModelFibreTrans D v :=
-  pivModelFibreTrans_of_stein D v (h.2 v hv).2
+  pivModelFibreTrans_of_stein D v (h.steinGaloisFibreTrans v hv)
 
 variable {D} in
 /-- `PivGalSurj D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from `PivModelFibreTrans`,
