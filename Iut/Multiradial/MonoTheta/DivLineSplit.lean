@@ -72,12 +72,57 @@ open CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer P
 
 noncomputable section
 
+universe u
+
 namespace Iut.Multiradial.MonoTheta
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.Multiradial.PrimeStrip NumberField
-  Iut.Reconstruction.HemiGenuine
+  Iut.Reconstruction.HemiGenuine AlgebraicGeometry Belyi Belyi.P1 Belyi.Anabelian
+  CurvesJacobian.Kummer TateCurvesTheta CurvesJacobian CurvesJacobian.Cusp
 
 attribute [local instance] Classical.propDecidable
+
+section Generic
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {t : Ω}
+  [CharZero k] [IsGalois (K₀ k t) Ω] [IsAlgClosed Ω]
+  {D₁ D₂ : GaloisData k t} (hH : D₁.H ≤ D₂.H) (hHL : D₁.HL ≤ D₂.HL)
+  (O : ValuationSubring k) {V : ValuationSubring Ω} (hV : V.comap (algebraMap k Ω) = O)
+  {V' : ValuationSubring Ω} (hV' : V'.comap (algebraMap k Ω) = O)
+  (η : tempFibre O D₁.R D₁.A V hV ≅ tempFibre O D₁.R D₁.A V' hV')
+
+/-- **`CoverDivLineAt` at level `n` from a level `2n` statement on a set containing `Ȳ`**
+(proved; descent `ρ_n = ρ_{2n}^2`, `mem_zpowers_of_dvd`). -/
+theorem coverDivLineAt_of_two_mul {A : Type*} [AddCommGroup A]
+    (ρ : ℕ → deltaPi D₂ →* Multiplicative A)
+    (hcomp : ∀ n m : ℕ, 0 < n → 0 < m → ∀ x, ρ n x = ρ (m * n) x ^ m)
+    (PY : Subgroup (TempPi D₁ O V hV)) (S : Set (deltaPi D₂))
+    (hS : ∀ b : (augT D₁ O V hV).ker, (b : TempPi D₁ O V hV) ∈ PY →
+      coverDeltaMap hH hHL (tempToDelta O V hV b) ∈ S) {n : ℕ} (hn : 0 < n)
+    (h : ∃ h : geomDecomp D₁ V', ∀ δ ∈ S, ρ (2 * n) δ ∈
+      Subgroup.zpowers (ρ (2 * n) (coverDeltaMap hH hHL (vertexDelta O hV hV' η h)))) :
+    CoverDivLineAt hH hHL O hV hV' η ρ PY n := by
+  obtain ⟨h, hh⟩ := h
+  exact ⟨h, fun b hb => mem_zpowers_of_dvd ρ hcomp hn (by omega) (Dvd.intro_left 2 rfl)
+    (hh _ (hS b hb))⟩
+
+/-- **`CoverDivLineAt` at every level from the even levels on sets containing `Ȳ`** (proved;
+`coverDivLineAt_of_two_mul` at `j = n − 1`, `2(j + 1) = 2n`). -/
+theorem forall_coverDivLineAt_of_two_mul {A : Type*} [AddCommGroup A]
+    (ρ : ℕ → deltaPi D₂ →* Multiplicative A)
+    (hcomp : ∀ n m : ℕ, 0 < n → 0 < m → ∀ x, ρ n x = ρ (m * n) x ^ m)
+    (PY : Subgroup (TempPi D₁ O V hV)) (S : ℕ → Set (deltaPi D₂))
+    (hS : ∀ j, ∀ b : (augT D₁ O V hV).ker, (b : TempPi D₁ O V hV) ∈ PY →
+      coverDeltaMap hH hHL (tempToDelta O V hV b) ∈ S j)
+    (h : ∀ j, ∃ h : geomDecomp D₁ V', ∀ δ ∈ S j, ρ (2 * (j + 1)) δ ∈
+      Subgroup.zpowers (ρ (2 * (j + 1)) (coverDeltaMap hH hHL (vertexDelta O hV hV' η h)))) :
+    ∀ n, 0 < n → CoverDivLineAt hH hHL O hV hV' η ρ PY n := fun n hn =>
+  coverDivLineAt_of_two_mul hH hHL O hV hV' η ρ hcomp PY (S (n - 1)) (hS (n - 1)) hn
+    (by rw [← Nat.sub_add_cancel hn]; exact h (n - 1))
+
+end Generic
+
+section Genuine
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)} (hv : v ∈ D.VBad)
 
@@ -85,34 +130,22 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 `δ ∈ Δ_X` with a lift `σ ∈ H_X` whose conjugate along `omegaEquiv` fixes
 `levelQN j = K_v(E_{q_v^{N_j}})`, `N_j = 2(j+1)`. -/
 def lineGroupV (j : ℕ) : Set (deltaPi (DGXv D v)) :=
-  {δ | ∃ σ : (DGXv D v).H, (σ : Pi (DGXv D v)) = (δ : Pi (DGXv D v)) ∧
-    galConjMul (CoordChange.omegaEquiv (tateS hv).hC).toRingEquiv
-      (CoordChange.rangeIff (tateS hv).hC)
-      (σ : Anabelian.Genuine.Ω (Xv D v).E ≃ₐ[K₀ (Kv D v) (Anabelian.Genuine.xG (Xv D v).E)]
-        Anabelian.Genuine.Ω (Xv D v).E) ∈
-      (levelQN (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) j).fixingSubgroup}
+  CoordChange.liftFixSet (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv) (tateS hv).hC j
 
 set_option maxHeartbeats 2000000 in
 -- unifying the generic `[NormedField K]` objects with those of `K_v` is slow (not a loop)
 /-- **(A): `Ȳ ⊆ lineGroupV hv j` for every `j`** (proved; MR14's `zM j` through
-`CoordChange.lift_fix_levelQN`, and `piYTemp_iff`): the image in `Δ_X` of every
+`CoordChange.coverDeltaMap_mem_liftFixSet`, and `piYTemp_iff`): the image in `Δ_X` of every
 `b ∈ Δ^tp_X̲ ∩ Π^tp_Y̲` has a lift fixing `K_v(E_{q_v^{N_j}})`. -/
 theorem ybar_subset_lineGroupV (j : ℕ)
     (b : (augT (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v)).ker)
     (hb : (b : TempPiv D v) ∈ piYTemp hv) :
-    coverDeltaMap DGv_H_le DGv_HL_le (tempToDelta (canonicalValuationSubring (Kv D v))
-      (Vv D v) (Vv_comap D v) b) ∈ lineGroupV hv j := by
-  obtain ⟨σ, hσ⟩ := QuotientGroup.mk_surjective
-    (tempToPi (DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) b)
-  refine ⟨Subgroup.inclusion DGv_H_le σ, ?_, ?_⟩
-  · change (Subgroup.inclusion DGv_H_le σ : Pi (DGXv D v)) =
-      coverPiMap DGv_H_le DGv_HL_le (tempToPi (DGv D v) (canonicalValuationSubring (Kv D v))
-        (Vv D v) (Vv_comap D v) b)
-    rw [← hσ]
-    rfl
-  · exact CoordChange.lift_fix_levelQN (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
-      mem_canonical_iff hgp_Xv_le (tateS hv).hC (Vv_comap D v) j b.1
-      ((piYTemp_iff hv b.1).1 hb) σ hσ
+    coverDeltaMap (DGv_H_le (D := D) (v := v)) DGv_HL_le
+      (tempToDelta (canonicalValuationSubring (Kv D v)) (Vv D v) (Vv_comap D v) b) ∈
+        lineGroupV hv j :=
+  CoordChange.coverDeltaMap_mem_liftFixSet (norm_two_Kv hv) twelve_ne_zero_Kv (sv_sq hv)
+    mem_canonical_iff (tateS hv).hC (Vv_comap D v) hgp_Xv_le DGv_H_le DGv_HL_le j b
+    ((piYTemp_iff hv b.1).1 hb)
 
 /-- **Named statement `DivLineGenV`** ((B) of the module docstring; NO published source; expected
 true for `V'` over a Gauss point, unverified, POSSIBLY FALSE as formalised): for some base point
@@ -127,25 +160,19 @@ def DivLineGenV : Prop :=
         hV'),
     ∀ j : ℕ, ∃ h : geomDecomp (DGv D v) V', ∀ δ ∈ lineGroupV hv j,
       divHomV D v (2 * (j + 1)) δ ∈ Subgroup.zpowers (divHomV D v (2 * (j + 1))
-        (coverDeltaMap DGv_H_le DGv_HL_le (vertexDelta (canonicalValuationSubring (Kv D v))
-          (Vv_comap D v) hV' η h)))
+        (coverDeltaMap (DGv_H_le (D := D) (v := v)) DGv_HL_le
+          (vertexDelta (canonicalValuationSubring (Kv D v)) (Vv_comap D v) hV' η h)))
 
 variable {hv}
 
 /-- **`DivLineAtV` from `DivLineGenV`** (proved; (A) `ybar_subset_lineGroupV` at level `2n` and
 descent to `n` by `divFam_compat`, `mem_zpowers_of_dvd`). A reduction, not a proof of
 `DivLineAtV`. -/
-theorem divLineAtV_of_gen (hB : DivLineGenV hv) : DivLineAtV hv := by
-  obtain ⟨V', hV', η, hB⟩ := hB
-  refine ⟨V', hV', η, fun n hn => ?_⟩
-  obtain ⟨h, hh⟩ := hB (n - 1)
-  have hN : 2 * (n - 1 + 1) = 2 * n := by rw [Nat.sub_add_cancel hn]
-  refine ⟨h, fun b hb => ?_⟩
-  have h2 := hh _ (ybar_subset_lineGroupV hv (n - 1) b hb)
-  rw [hN] at h2
-  exact mem_zpowers_of_dvd (divHomV D v)
-    (fun _ _ hn hm => Iut.EtaleTheta.DivCocycle.divFam_compat _ hn hm) hn (by omega)
-    (Dvd.intro_left 2 rfl) h2
+theorem divLineAtV_of_gen (hB : DivLineGenV hv) : DivLineAtV hv :=
+  hB.imp fun _ => Exists.imp fun _ => Exists.imp fun η hB =>
+    forall_coverDivLineAt_of_two_mul _ _ _ _ _ η (divHomV D v)
+      (fun _ _ hn hm => Iut.EtaleTheta.DivCocycle.divFam_compat _ hn hm) _ (lineGroupV hv)
+      (ybar_subset_lineGroupV hv) hB
 
 /-- **`DivLineV` from `DivLineGenV`** (proved; `divLineAtV_of_gen`, `divLineV_iff_at`). -/
 theorem divLineV_of_gen (hB : DivLineGenV hv) : DivLineV hv :=
@@ -177,6 +204,8 @@ theorem etThCor219Cyc_thetaClassV_of_gen {N : ℕ} [NeZero N] (h : ThetaYddCompa
     (h2 : DeltaXTwoGenEtV D v) (hB : DivLineGenV hv) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
   etThCor219Cyc_thetaClassV_of_divAt h hPX hc hs hNS h2 (divLineAtV_of_gen hB)
+
+end Genuine
 
 end Iut.Multiradial.MonoTheta
 
