@@ -218,7 +218,9 @@ POSSIBLY FALSE as formalised): for some base point `V'` of `Ω_v` over `O_v`, so
 abelian (Kummer-theoretic) statement; why expected true (for `V'` over the Gauss point of the
 Tate coordinate and `δ` of normalised graph character `1`) and what is missing: module docstring.
 With `NikolovSegalLCSClosed` and `DeltaXTwoGenEtV` it implies `TempVertexOpenV`
-(`tempVertexOpenV_of_abOpen`). -/
+(`tempVertexOpenV_of_abOpen`). WP-VAO (`MonoTheta/VertexAbOpen.lean`): not proved outright; its
+graph half is proved and it follows from `PivCountable`, `PivGalSurj` and the line half
+`VertexLineOpenV` (no published source, possibly false as formalised; `vertexAbOpenV_of_lineOpen`). -/
 def VertexAbOpenV (_hv : v ∈ D.VBad) : Prop :=
   ∃ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))
