@@ -30,17 +30,17 @@ morphism. There exists a factorization `f = π ∘ f'` with `f' : X → S'`, `π
 following properties: the morphism `f'` is proper with geometrically connected fibres, the
 morphism `π : S' → S` is finite, we have `f'_* 𝒪_X = 𝒪_{S'}`, we have
 `S' = Spec_S(f_* 𝒪_X)`, and `S'` is the normalization of `S` in `X`.* (quoted from the Stacks
-project, checked online 2026-12-31; the factorisation is the one of Lemma 37.53.1, Tag 03GX,
+project, checked online 2026-12-31; the factorisation is the one of Lemma 37.53.1, Tag 03GY,
 i.e. `f'` is the canonical morphism `can : X → Spec_S(f_* 𝒪_X)` of [Stacks, Tag 01LY]).
 
 For `S = Spec R` affine, [Stacks, Tag 01LY] (Lemma 27.4.7) identifies `can` with the canonical
 morphism `X → Spec Γ(X, 𝒪_X)` (Mathlib's `X.toSpecΓ`) and `π` with `Spec` of
-`R → Γ(X, 𝒪_X)`; `π` finite means that this ring map is finite ([Stacks, Tag 01WG],
+`R → Γ(X, 𝒪_X)`; `π` finite means that this ring map is finite ([Stacks, Tag 01WH],
 Definition 29.45.1, for affine schemes). `SteinFactorisationAffine` states exactly these two
 conclusions for affine `S`, with "geometrically connected" weakened to "preconnected"
 (Mathlib's `IsPreconnected`: the empty set is preconnected, so nonemptiness of the fibres is
 **not** claimed). It is the special case `S = Spec R` of Tag 03H0 modulo these identifications
-(the identifications are the definitions of `Spec_S` over an affine base, [Stacks, Tag 01LQ],
+(the identifications are the definitions of `Spec_S` over an affine base, [Stacks, Tag 01LT],
 Lemma 27.4.2), and the same statement is [EGA III₁] (4.3.3) with (4.3.1) (Grothendieck,
 *Éléments de géométrie algébrique III*, Publ. Math. IHÉS 11 (1961); not in `references/`, EGA
 numbering **to verify**). Not proved in Lean (Mathlib has neither coherence of higher direct
