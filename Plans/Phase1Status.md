@@ -758,6 +758,10 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   the two new named statements `SteinGaloisFibreTrans` and `SemistableNormal` (`PrimeStrip/ModelFibreStein.lean`; not
   verbatim published); they replace it in `Phase1StripHyp`; debts.txt line `PivModelFibreTrans` deleted
   (`Plans/MR30Phase1.md` §3.2 row WP-MFT).
+* **WP-SSN.** `SemistableNormal` is **proved** (`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`, standard
+  axioms: tfg's normality of the node and of local rings of étale algebras over normal domains, faithfully flat
+  descent); it is removed from `Phase1StripHyp`, which keeps `SteinGaloisFibreTrans` (`pivModelFibreTrans_of_stein`);
+  debts.txt line `SemistableNormal` deleted (`Plans/MR30Phase1.md` §3.2 row WP-SSN).
 * **Proved.** General topology (`GalFibreTop.lean`: lifting through a closed map with fibre-transitive group, clopen
   argument; noetherian spaces are locally connected), the `TempObj` reduction (`GalFibreOI.lean`), and the induced-level
   algebra/geometry (`GalFibreOIInd.lean`: copy maps, lifting of geometric points, surjectivity of the model map onto a

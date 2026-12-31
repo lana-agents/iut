@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Multiradial.PrimeStrip.GalFibreOIInd
 import Iut.Multiradial.PrimeStrip.ModelFibreTransProof
 import Iut.Multiradial.PrimeStrip.PivBadH3
+import Iut.Multiradial.PrimeStrip.SemistableNormalProof
 
 /-!
 # `PivGalSurj` from the transitivity on the fibres of model maps (WP-GFSOI, WP-MFT)
@@ -22,6 +23,11 @@ the two named classical statements `SteinGaloisFibreTrans` and `SemistableNormal
 orbifold group `A = H/H_L` of `DGv D v` is trivial (`H_L = H`, `DGv_HL`) and that `R ⊆ Ω`. Since
 WP-MFT the two statements replace `PivModelFibreTrans D v` as conjuncts of `Phase1StripHyp`
 (`Input.lean`); `PivModelFibreTrans D v` is no longer a hypothesis of `thm311`.
+
+**`pivModelFibreTrans_of_stein`** (proved, WP-SSN): since `SemistableNormal` is now **proved**
+(`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`), `PivModelFibreTrans D v` follows
+from `SteinGaloisFibreTrans` alone, which is the only one of the two left as a conjunct of
+`Phase1StripHyp`.
 
 **Uses**: of `D` only through `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`.
 -/
@@ -83,6 +89,13 @@ theorem pivModelFibreTrans_of_classical (hS : SteinGaloisFibreTrans.{0})
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
   haveI : IsDomain (DGv D v).R := inferInstanceAs (IsDomain (Genuine.galoisData _ _ _ false).R)
   exact ModelFibreProof.modelFibreTransOI_of_classical hS hN (injective_algebraMap_DGv D v)
+
+/-- **`PivModelFibreTrans` from `SteinGaloisFibreTrans` alone** (proved, WP-SSN):
+`pivModelFibreTrans_of_classical` with the proved `semistableNormal`
+(`PrimeStrip/SemistableNormalProof.lean`). `SteinGaloisFibreTrans` is a named classical statement
+(not verbatim published, see `PrimeStrip/ModelFibreStein.lean`). -/
+theorem pivModelFibreTrans_of_stein (hS : SteinGaloisFibreTrans.{0}) : PivModelFibreTrans D v :=
+  pivModelFibreTrans_of_classical D v hS semistableNormal
 
 end
 

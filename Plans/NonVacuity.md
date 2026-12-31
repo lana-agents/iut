@@ -45,6 +45,9 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
   verbatim published (`pivModelFibreTrans_of_classical`); they replace it as conjuncts of `Phase1StripHyp`. So the
   non-vacuity of `thm311` now depends on these two statements (expected true; see `Plans/MR30Phase1.md` §3.2 row WP-MFT)
   instead of `ModelFibreTransOI`.
+* **Update (WP-SSN):** `SemistableNormal` is **proved** (`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`,
+  standard axioms) and is no longer a conjunct of `Phase1StripHyp`; of the two WP-MFT statements only
+  `SteinGaloisFibreTrans` remains (`pivModelFibreTrans_of_stein`; `Plans/MR30Phase1.md` §3.2 row WP-SSN).
 * **Update (WP-GALOI, PR #130): `Phase1Hyp D` is no longer known to be false.** `PivGalSurj` is now
   stated for tfg's open-immersion class `galOI` (`GalFibreSurjOI`, not proved, no refutation known), and
   WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). The refutation below
