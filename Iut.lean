@@ -227,7 +227,10 @@ import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.IotaGalois
 import Iut.EtaleTheta.KummerClass
 import Iut.EtaleTheta.KummerConj
+import Iut.EtaleTheta.LevelQNDegree
+import Iut.EtaleTheta.LineGroupCount
 import Iut.EtaleTheta.MonoTheta
+import Iut.EtaleTheta.MulByNDegree
 import Iut.EtaleTheta.MulByNGalois
 import Iut.EtaleTheta.MulByNInversion
 import Iut.EtaleTheta.MulByNTorsion
@@ -602,6 +605,7 @@ import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.DivLineLevel
+import Iut.Multiradial.MonoTheta.DivLineOrd
 import Iut.Multiradial.MonoTheta.DivLineSplit
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
