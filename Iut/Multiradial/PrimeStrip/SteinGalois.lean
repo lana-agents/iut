@@ -32,8 +32,8 @@ i.e. `f'` is the canonical morphism `can : X → Spec_S(f_* 𝒪_X)` of [Stacks,
 For `S = Spec R` affine, [Stacks, Tag 01LY] (Lemma 27.4.7) identifies `can` with the canonical
 morphism `X → Spec Γ(X, 𝒪_X)` (Mathlib's `X.toSpecΓ`) and `π` with `Spec` of
 `R → Γ(X, 𝒪_X)`; `π` finite means that this ring map is finite ([Stacks, Tag 01WG],
-Definition 29.45.1, for affine schemes). `SteinFactorisationAffine` states exactly these two conclusions for affine `S`, with
-"geometrically connected" weakened to "preconnected" (Mathlib's `IsPreconnected`: the empty set
+Definition 29.45.1, for affine schemes). `SteinFactorisationAffine` states exactly these two
+conclusions for affine `S`, with "geometrically connected" weakened to "preconnected" (Mathlib's `IsPreconnected`: the empty set
 is preconnected, so nonemptiness of the fibres is **not** claimed). It is the special case
 `S = Spec R` of Tag 03H0 modulo these identifications (the identifications are the definitions
 of `Spec_S` over an affine base, [Stacks, Tag 01LQ], Lemma 27.4.2), and the same statement is

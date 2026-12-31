@@ -139,7 +139,8 @@ lemma appLE_injective {X Y : Scheme.{u}} (f : X ⟶ Y) {B B' : Type u} [CommRing
   have hO : (X.basicOpen a : Set X).Nonempty := by
     rw [Set.nonempty_iff_ne_empty]
     intro h
-    exact hne ((AlgebraicGeometry.basicOpen_eq_bot_iff a).mp (TopologicalSpace.Opens.ext (by simpa using h)))
+    exact hne ((AlgebraicGeometry.basicOpen_eq_bot_iff a).mp
+      (TopologicalSpace.Opens.ext (by simpa using h)))
   obtain ⟨ξ, hξ⟩ := jX.denseRange.exists_mem_open (X.basicOpen a).isOpen hO
   obtain ⟨P₀, hP₀, hle'⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal B))
     (J := ξ.asIdeal) bot_le
@@ -236,6 +237,286 @@ lemma exists_eq_of_isIntegral_of_isLocalization {C C₁ : Type*} [CommRing C] [C
   refine ⟨y, IsFractionRing.injective C₁ K ?_⟩
   rw [← IsScalarTower.algebraMap_apply, hy]
   rfl
+
+open SteinGaloisScheme
+
+section AutOver
+
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) {R₀ B B' : Type u} [CommRing R₀] [CommRing B]
+  [CommRing B'] [Algebra R₀ B] [Algebra R₀ B'] (φ : B' →ₐ[R₀] B)
+  (jX : Spec (CommRingCat.of B) ⟶ X)
+
+/-- The identity is an automorphism over `f` and `φ` (proved). -/
+lemma isAutOverMap_refl : IsAutOverMap f φ jX AlgEquiv.refl (Iso.refl X) := by
+  refine ⟨by ext; rfl, ?_, by simp⟩
+  have : CommRingCat.ofHom ((AlgEquiv.refl : B ≃ₐ[R₀] B) : B →+* B) = 𝟙 _ := rfl
+  rw [this, Spec.map_id]
+  simp
+
+/-- Automorphisms over `f` and `φ` compose (proved). -/
+lemma isAutOverMap_trans {γ₁ γ₂ : B ≃ₐ[R₀] B} {e₁ e₂ : X ≅ X}
+    (h₁ : IsAutOverMap f φ jX γ₁ e₁) (h₂ : IsAutOverMap f φ jX γ₂ e₂) :
+    IsAutOverMap f φ jX (γ₂.trans γ₁) (e₁ ≪≫ e₂) := by
+  obtain ⟨a₁, b₁, c₁⟩ := h₁
+  obtain ⟨a₂, b₂, c₂⟩ := h₂
+  refine ⟨?_, ?_, ?_⟩
+  · ext x
+    have h1 := congrArg (fun g : B' →ₐ[R₀] B => g x) a₁
+    have h2 := congrArg (fun g : B' →ₐ[R₀] B => g x) a₂
+    simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom] at h1 h2 ⊢
+    rw [AlgEquiv.trans_apply, h2, h1]
+  · have : CommRingCat.ofHom ((γ₂.trans γ₁ : B ≃ₐ[R₀] B) : B →+* B) =
+        CommRingCat.ofHom (γ₂ : B →+* B) ≫ CommRingCat.ofHom (γ₁ : B →+* B) := rfl
+    rw [this, Spec.map_comp, Iso.trans_hom, ← Category.assoc, b₁, Category.assoc, b₂,
+      Category.assoc]
+  · rw [Iso.trans_hom, Category.assoc, c₂, c₁]
+
+/-- The inverse of an automorphism over `f` and `φ` is one (proved). -/
+lemma isAutOverMap_symm {γ : B ≃ₐ[R₀] B} {e : X ≅ X} (h : IsAutOverMap f φ jX γ e) :
+    IsAutOverMap f φ jX γ.symm e.symm := by
+  obtain ⟨a, b, c⟩ := h
+  refine ⟨?_, ?_, ?_⟩
+  · ext x
+    have h1 := congrArg (fun g : B' →ₐ[R₀] B => g x) a
+    simp only [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom] at h1 ⊢
+    conv_lhs => rw [← h1]
+    exact γ.symm_apply_apply _
+  · have hS : Spec.map (CommRingCat.ofHom ((γ.symm : B ≃ₐ[R₀] B) : B →+* B)) ≫
+        Spec.map (CommRingCat.ofHom (γ : B →+* B)) = 𝟙 _ := by
+      rw [← Spec.map_comp]
+      have : CommRingCat.ofHom (γ : B →+* B) ≫ CommRingCat.ofHom ((γ.symm : B ≃ₐ[R₀] B) :
+          B →+* B) = 𝟙 _ := by
+        ext x; exact γ.symm_apply_apply x
+      rw [this, Spec.map_id]
+    calc jX ≫ e.symm.hom = (Spec.map (CommRingCat.ofHom ((γ.symm : B ≃ₐ[R₀] B) : B →+* B)) ≫
+          Spec.map (CommRingCat.ofHom (γ : B →+* B))) ≫ jX ≫ e.inv := by
+            rw [hS, Category.id_comp]; rfl
+      _ = Spec.map (CommRingCat.ofHom ((γ.symm : B ≃ₐ[R₀] B) : B →+* B)) ≫ jX := by
+            rw [Category.assoc, ← Category.assoc _ jX, ← b, Category.assoc, e.hom_inv_id,
+              Category.comp_id]
+  · change e.inv ≫ f = f
+    conv_lhs => rw [← c]
+    rw [← Category.assoc, e.inv_hom_id, Category.id_comp]
+
+end AutOver
+
+/-- `appLE` only depends on the morphism (transport along an equality of morphisms). -/
+lemma appLE_eq_of_eq {S T : Scheme.{u}} {g g' : S ⟶ T} (h : g = g') (U : T.Opens) (W : S.Opens)
+    (e : W ≤ g ⁻¹ᵁ U) (e' : W ≤ g' ⁻¹ᵁ U) : g.appLE U W e = g'.appLE U W e' := by
+  subst h; rfl
+
+/-- A localisation `B_b` is nonzero if `b` avoids some prime. -/
+lemma nontrivial_of_not_mem {B : Type u} [CommRing B] (b : B) (ξ : PrimeSpectrum B)
+    (hb : b ∉ ξ.asIdeal) (A : Type u) [CommRing A] [Algebra B A] [IsLocalization.Away b A] :
+    Nontrivial A := by
+  refine ⟨⟨0, 1, fun h => ?_⟩⟩
+  have h1 : algebraMap B A 1 = 0 := by rw [map_one]; exact h.symm
+  obtain ⟨⟨_, n, rfl⟩, hn⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers b) A 1).mp h1
+  simp only [mul_one] at hn
+  exact hb (ξ.2.mem_of_pow_mem n (hn ▸ ξ.asIdeal.zero_mem))
+
+/-- **`SteinGaloisFibreTrans` holds, given the Stein factorisation** (proved, standard axioms; the
+only hypothesis is the named published statement `SteinFactorisationAffine`, [Stacks, Tag 03H0]).
+
+Proof: for `x, x'` in one fibre over `y`, choose an affine `V ∋ y` with `C = Γ(Y, V)` a noetherian
+normal domain (`exists_affine_domain`), and a basic open `D(c) ⊆ V` meeting `f(Spec B)` with
+`j_Y⁻¹ D(c) = D(b')` (`exists_common_basicOpen`). Put `A = Γ(X, f⁻¹V)`, `C₁ = Γ(Spec B', D(b')) =
+C_c` and `A₁ = Γ(Spec B, D(φ b')) = B_{φ b'}`. The algebraic bridge (`SteinGaloisAlg.bridge`)
+gives on `C₁ → A₁`: injectivity, invariants and jointly injective geometric points; the
+restriction `ρ : A → A₁` is injective (`appLE_injective`), so `A` (finite over `C` by the Stein
+factorisation) has a finite group `G` of `C`-automorphisms induced by the automorphisms `(γ, e)`
+over `f`, with `A^G = C` (normality of `C`). Bourbaki's theorem (Mathlib's
+`Algebra.IsInvariant.exists_smul_of_under_eq`) moves the prime of `x` to that of `x'`, i.e. some
+`e` maps `x` to a point with the same image as `x'` in `Spec A`, and the Stein factorisation puts
+these in one connected component of the fibre (`stein_affine`). -/
+theorem steinGaloisFibreTrans_of_stein (hS : SteinFactorisationAffine.{u}) :
+    SteinGaloisFibreTrans.{u} := by
+  intro X Y f R₀ B B' _ _ _ _ _ φ jX jY Ω _ _ _ _ hprop hred hnoeth hnorm hjX hdom hjY hcomm
+    hint hker hcov htr x x' hxx'
+  -- Step 1: an affine neighbourhood `V` of `f x'` with normal noetherian domain ring
+  obtain ⟨V, hV, hyV, hCdom, hCnorm, hCnoeth⟩ := exists_affine_domain hnorm (f x')
+  set U := f ⁻¹ᵁ V with hU
+  have hxU : x ∈ U := show f x ∈ V from hxx' ▸ hyV
+  have hx'U : x' ∈ U := hyV
+  -- Step 2: a point of `Spec B` over `V`, and a common basic open
+  obtain ⟨ξ, hξ⟩ := jX.denseRange.exists_mem_open U.isOpen ⟨x', hx'U⟩
+  have hzR : f (jX ξ) ∈ jY.opensRange :=
+    ⟨Spec.map (CommRingCat.ofHom (φ : B' →+* B)) ξ, by
+      rw [← Scheme.Hom.comp_apply, ← hcomm, Scheme.Hom.comp_apply]⟩
+  obtain ⟨c, b', hD, hR, hzc⟩ := exists_common_basicOpen jY hV (f (jX ξ)) hξ hzR
+  have hc0 : c ≠ 0 := by
+    rintro rfl; simp at hzc
+  set O' : (Spec (CommRingCat.of B')).Opens := PrimeSpectrum.basicOpen b' with hO'
+  set O : (Spec (CommRingCat.of B)).Opens := PrimeSpectrum.basicOpen (φ b') with hO
+  have hlam : O' ≤ jY ⁻¹ᵁ V := by
+    intro p hp
+    have hp' : p ∈ jY ⁻¹ᵁ Y.basicOpen c := by rw [hD]; exact hp
+    exact Y.basicOpen_le c hp'
+  have hrho : O ≤ jX ⁻¹ᵁ U := by
+    intro p hp
+    change f (jX p) ∈ V
+    rw [← Scheme.Hom.comp_apply, hcomm, Scheme.Hom.comp_apply]
+    exact hlam hp
+  have hOO : O ≤ Spec.map (CommRingCat.ofHom (φ : B' →+* B)) ⁻¹ᵁ O' := le_rfl
+  -- the rings
+  set ψ : Γ(Spec (CommRingCat.of B'), O') →+* Γ(Spec (CommRingCat.of B), O) :=
+    ((Spec.map (CommRingCat.ofHom (φ : B' →+* B))).appLE O' O hOO).hom
+  set lam : Γ(Y, V) →+* Γ(Spec (CommRingCat.of B'), O') := (jY.appLE V O' hlam).hom
+  set ρ : Γ(X, U) →+* Γ(Spec (CommRingCat.of B), O) := (jX.appLE U O hrho).hom
+  have hψ : ψ.comp (algebraMap B' Γ(Spec (CommRingCat.of B'), O')) =
+      (algebraMap B Γ(Spec (CommRingCat.of B), O)).comp (φ : B' →+* B) :=
+    RingHom.ext fun r => specMap_appLE_algebraMap (φ : B' →+* B) O' O hOO r
+  have hsq : ρ.comp (f.app V).hom = ψ.comp lam := by
+    rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
+    congr 1
+    rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE]
+    exact appLE_eq_of_eq hcomm _ _ _ _
+  -- properties of `C₁ = Γ(Spec B', D(b')) = Γ(Y, V)_c`
+  letI : Algebra Γ(Y, V) Γ(Spec (CommRingCat.of B'), O') := lam.toAlgebra
+  haveI : IsLocalization.Away c Γ(Spec (CommRingCat.of B'), O') :=
+    isLocalization_appLE jY hV c b' hD hR hlam
+  have hpow : Submonoid.powers c ≤ nonZeroDivisors Γ(Y, V) :=
+    powers_le_nonZeroDivisors_of_noZeroDivisors hc0
+  haveI : IsDomain Γ(Spec (CommRingCat.of B'), O') :=
+    IsLocalization.isDomain_of_le_nonZeroDivisors Γ(Spec (CommRingCat.of B'), O') hpow
+  haveI : IsIntegrallyClosed Γ(Spec (CommRingCat.of B'), O') :=
+    isIntegrallyClosed_of_isLocalization Γ(Spec (CommRingCat.of B'), O') _ hpow
+  -- properties of `A₁ = Γ(Spec B, D(φ b')) = B_{φ b'}`
+  haveI : IsReduced (Spec (CommRingCat.of B)) := isReduced_of_isOpenImmersion jX
+  haveI : _root_.IsReduced Γ(Spec (CommRingCat.of B), O) := inferInstance
+  have hξO : ξ ∈ O := by
+    have : Spec.map (CommRingCat.ofHom (φ : B' →+* B)) ξ ∈ jY ⁻¹ᵁ Y.basicOpen c := by
+      change jY (Spec.map (CommRingCat.ofHom (φ : B' →+* B)) ξ) ∈ Y.basicOpen c
+      rw [← Scheme.Hom.comp_apply, ← hcomm, Scheme.Hom.comp_apply]; exact hzc
+    rw [hD] at this
+    exact this
+  haveI : Nontrivial Γ(Spec (CommRingCat.of B), O) :=
+    nontrivial_of_not_mem (φ b') ξ hξO Γ(Spec (CommRingCat.of B), O)
+  -- the bridge
+  set Γs : Set (B ≃ₐ[R₀] B) := {γ | ∃ e, IsAutOverMap f φ jX γ e}
+  have hΓ : ∀ γ ∈ Γs, (γ : B →ₐ[R₀] B).comp φ = φ := fun γ ⟨e, he⟩ => he.1
+  have htrB : ∀ t₁ t₂ : B →ₐ[R₀] Ω, t₁.comp φ = t₂.comp φ →
+      ∃ γ ∈ Γs, t₁.comp (γ : B →ₐ[R₀] B) = t₂ := by
+    intro t₁ t₂ h
+    obtain ⟨γ, e, he, ht⟩ := htr t₁ t₂ h
+    exact ⟨γ, ⟨e, he⟩, ht⟩
+  obtain ⟨hψinj, hinv₁, s₀, hs₀, hjk₁⟩ :=
+    SteinGaloisAlg.bridge φ b' ψ hψ Γs hΓ hint hker hcov htrB
+  -- generic points of `Spec B` lie over generic points of `Spec B'`
+  have hgen : ∀ P : Ideal B, IsMinimalPrime P → IsMinimalPrime (P.comap (φ : B' →+* B)) := by
+    letI : Algebra B' B := (φ : B' →+* B).toAlgebra
+    haveI : IsScalarTower R₀ B' B := IsScalarTower.of_algebraMap_eq fun r => (φ.commutes r).symm
+    intro P hP
+    refine SteinGaloisAlg.isMinimalPrime_comap (Ω := Ω)
+      {g : B →+* B | ∃ γ ∈ Γs, g = (γ : B →+* B)} ⟨fun b => hint b⟩ ?_ hcov ?_ hker P hP
+    · rintro g ⟨γ, hγ, rfl⟩
+      exact congrArg AlgHom.toRingHom (hΓ γ hγ)
+    · intro t₁ t₂ h
+      obtain ⟨γ, hγ, ht⟩ := htrB t₁ t₂ (AlgHom.ext fun b => congrArg (fun g => g b) h)
+      exact ⟨γ, ⟨γ, hγ, rfl⟩, congrArg AlgHom.toRingHom ht⟩
+  -- restriction to `D(φ b')` is injective
+  have hρinj : Function.Injective ρ := by
+    rw [injective_iff_map_eq_zero]
+    intro a ha
+    exact appLE_injective f (φ : B' →+* B) jX jY hcomm hgen hV c hc0 b' hD hrho a ha
+  -- the Stein factorisation: finiteness and connected fibres
+  haveI := hprop
+  obtain ⟨hfin, hstein⟩ := stein_affine f hS hV
+  letI : Algebra Γ(Y, V) Γ(X, U) := (f.app V).hom.toAlgebra
+  haveI : Module.Finite Γ(Y, V) Γ(X, U) := hfin
+  haveI : Finite (Γ(X, U) ≃ₐ[Γ(Y, V)] Γ(X, U)) := by
+    refine SteinGaloisAlg.finite_algEquiv_of_forall_eq_zero (s₀.comp lam) fun a ha => ?_
+    refine hρinj ?_
+    rw [map_zero]
+    refine hjk₁ (ρ a) fun t ht => ha (t.comp ρ) ?_
+    change t.comp (ρ.comp (f.app V).hom) = _
+    rw [hsq, ← RingHom.comp_assoc, ht]
+  -- the group of automorphisms over `f`
+  let secAlg : ∀ (e : X ≅ X) (he : e.hom ≫ f = f), Γ(X, U) ≃ₐ[Γ(Y, V)] Γ(X, U) :=
+    fun e he => { secAut f V e he with commutes' := secAut_app f V e he }
+  let G : Subgroup (Γ(X, U) ≃ₐ[Γ(Y, V)] Γ(X, U)) :=
+    { carrier := {σ | ∃ (γ : B ≃ₐ[R₀] B) (e : X ≅ X) (h : IsAutOverMap f φ jX γ e),
+        ∀ a, σ a = secAut f V e h.2.2 a}
+      one_mem' := ⟨AlgEquiv.refl, Iso.refl X, isAutOverMap_refl f φ jX, fun a => by
+        rw [secAut_apply, appLE_eq_id_of_eq (f ⁻¹ᵁ V) (Iso.refl X).hom rfl]; rfl⟩
+      mul_mem' := by
+        rintro σ₁ σ₂ ⟨γ₁, e₁, h₁, hσ₁⟩ ⟨γ₂, e₂, h₂, hσ₂⟩
+        refine ⟨γ₂.trans γ₁, e₁ ≪≫ e₂, isAutOverMap_trans f φ jX h₁ h₂, fun a => ?_⟩
+        rw [AlgEquiv.mul_apply, hσ₂, hσ₁, secAut_trans f V e₁ e₂ h₁.2.2 h₂.2.2]
+      inv_mem' := by
+        rintro σ ⟨γ, e, h, hσ⟩
+        refine ⟨γ.symm, e.symm, isAutOverMap_symm f φ jX h, fun a => ?_⟩
+        rw [secAut_symm f V e h.2.2]
+        change σ.symm a = _
+        rw [AlgEquiv.symm_apply_eq, hσ, RingEquiv.apply_symm_apply] }
+  -- invariants
+  have hfixρ : ∀ a : Γ(X, U), (∀ g : G, g • a = a) →
+      ∀ g ∈ SteinGaloisAlg.locAuts (A₁ := Γ(Spec (CommRingCat.of B), O)) Γs, g (ρ a) = ρ a := by
+    rintro a ha g ⟨γ, ⟨e, he⟩, hg⟩
+    have hγφ : (γ : B →+* B) (φ b') = φ b' := congrArg (fun h : B' →ₐ[R₀] B => h b') he.1
+    have hOγ : O ≤ Spec.map (CommRingCat.ofHom (γ : B →+* B)) ⁻¹ᵁ O := by
+      intro p hp
+      change p ∈ PrimeSpectrum.basicOpen ((γ : B →+* B) (φ b'))
+      rw [hγφ]; exact hp
+    have hg' : g = ((Spec.map (CommRingCat.ofHom (γ : B →+* B))).appLE O O hOγ).hom :=
+      IsLocalization.ringHom_ext (Submonoid.powers (φ b')) (hg.trans (RingHom.ext fun r =>
+        (specMap_appLE_algebraMap (γ : B →+* B) O O hOγ r).symm))
+    have hcompat : ρ (secAut f V e he.2.2 a) =
+        ((Spec.map (CommRingCat.ofHom (γ : B →+* B))).appLE O O hOγ).hom (ρ a) := by
+      rw [secAut_apply]
+      change (e.hom.appLE U U _ ≫ jX.appLE U O hrho) a =
+        (jX.appLE U O hrho ≫ (Spec.map (CommRingCat.ofHom (γ : B →+* B))).appLE O O hOγ) a
+      rw [Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE,
+        appLE_eq_of_eq he.2.1 _ _ _ _]
+    have hfix : secAut f V e he.2.2 a = a := by
+      have := ha ⟨secAlg e he.2.2, γ, e, he, fun _ => rfl⟩
+      exact this
+    rw [hg', ← hcompat, hfix]
+  haveI : Algebra.IsInvariant Γ(Y, V) Γ(X, U) G := ⟨fun a ha => by
+    obtain ⟨c₁, hc₁⟩ := hinv₁ (ρ a) (hfixρ a ha)
+    obtain ⟨p, hpm, hp⟩ := (Algebra.IsIntegral.isIntegral a : IsIntegral Γ(Y, V) a)
+    have hint₁ : IsIntegral Γ(Y, V) c₁ := by
+      refine ⟨p, hpm, hψinj ?_⟩
+      have h1 : ψ.comp (algebraMap Γ(Y, V) Γ(Spec (CommRingCat.of B'), O')) =
+          ρ.comp (f.app V).hom := hsq.symm
+      rw [map_zero, Polynomial.hom_eval₂, h1, hc₁, ← Polynomial.hom_eval₂]
+      exact (congrArg ρ hp).trans (map_zero ρ)
+    obtain ⟨y, hy⟩ := exists_eq_of_isIntegral_of_isLocalization (Submonoid.powers c) hpow c₁ hint₁
+    refine ⟨y, hρinj ?_⟩
+    change (ρ.comp (f.app V).hom) y = ρ a
+    rw [hsq, RingHom.comp_apply]
+    change ψ (algebraMap Γ(Y, V) _ y) = ρ a
+    rw [hy, hc₁]⟩
+  -- the primes of the two points lie over the same prime of `Γ(Y, V)`
+  have hres : (f ∣_ V) ⟨x, hxU⟩ = (f ∣_ V) ⟨x', hx'U⟩ :=
+    Subtype.ext (by rw [morphismRestrict_base_coe, morphismRestrict_base_coe]; exact hxx')
+  have hunder : (U.toSpecΓ ⟨x, hxU⟩).asIdeal.under Γ(Y, V) =
+      (U.toSpecΓ ⟨x', hx'U⟩).asIdeal.under Γ(Y, V) := by
+    have h1 := comap_toSpecΓ f V ⟨x, hxU⟩
+    have h2 := comap_toSpecΓ f V ⟨x', hx'U⟩
+    rw [hres, ← h2] at h1
+    exact congrArg PrimeSpectrum.asIdeal h1
+  -- Bourbaki: transitivity of the finite group `G` on the primes over a prime of the invariants
+  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq Γ(Y, V) Γ(X, U) G
+    (U.toSpecΓ ⟨x, hxU⟩).asIdeal (U.toSpecΓ ⟨x', hx'U⟩).asIdeal hunder
+  obtain ⟨γ, e, he, hσ⟩ := g.2
+  have he' := isAutOverMap_symm f φ jX he
+  have hpt : U.toSpecΓ (e.symm.hom.resLE U U (preimage_eq_of_comp_eq f V e.symm.hom he'.2.2).ge
+      ⟨x, hxU⟩) = U.toSpecΓ ⟨x', hx'U⟩ := by
+    rw [toSpecΓ_secAut f V e.symm he'.2.2]
+    refine PrimeSpectrum.ext (Ideal.ext fun r => ?_)
+    change secAut f V e.symm he'.2.2 r ∈ (U.toSpecΓ ⟨x, hxU⟩).asIdeal ↔ _
+    rw [hg, Ideal.mem_pointwise_smul_iff_inv_smul_mem]
+    change secAut f V e.symm he'.2.2 r ∈ _ ↔ (g⁻¹ : Γ(X, U) ≃ₐ[Γ(Y, V)] Γ(X, U)) r ∈ _
+    rw [secAut_symm f V e he.2.2]
+    have : (g⁻¹ : Γ(X, U) ≃ₐ[Γ(Y, V)] Γ(X, U)) r = (secAut f V e he.2.2).symm r := by
+      change (g : Γ(X, U) ≃ₐ[Γ(Y, V)] Γ(X, U)).symm r = _
+      rw [AlgEquiv.symm_apply_eq, hσ, RingEquiv.apply_symm_apply]
+    rw [this]
+  have hcc := hstein _ ⟨x', hx'U⟩ hpt
+  refine ⟨γ.symm, e.symm, he', ?_⟩
+  rw [Scheme.Hom.coe_resLE_apply] at hcc
+  exact hcc
 
 end SteinGaloisProof
 
