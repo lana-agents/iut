@@ -184,6 +184,7 @@ import Iut.EtaleTheta.CuspCount
 import Iut.EtaleTheta.CyclotomicEnvelope
 import Iut.EtaleTheta.DiscreteRigidity
 import Iut.EtaleTheta.DivCocycle
+import Iut.EtaleTheta.DivFull
 import Iut.EtaleTheta.Env.AutKernel
 import Iut.EtaleTheta.Env.BiTheta
 import Iut.EtaleTheta.Env.CocycleExtend
