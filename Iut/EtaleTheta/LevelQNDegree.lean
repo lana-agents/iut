@@ -62,13 +62,16 @@ include h2 in
 /-- The translation points of `tr2` are `2`-torsion. -/
 theorem two_nsmul_basePt₂ (p : Fin 2 × Fin 2) :
     (2 : ℕ) • basePt (hs.symm : t.q = s ^ 2) two_pos h12 p.1 p.2 = 0 := by
-  rw [basePt_eq_map _ _ h12 h2, ← map_nsmul]
   have h0 : (2 : ℕ) • tatePt (T := t) h12 h2 (cuspElt s p.1 p.2) = 0 := by
     obtain ⟨k, hk⟩ := cuspElt_sq (t := t) hs p.1 p.2
     rw [two_nsmul, tatePt_def, ← t.tatePoint_mul, t.tatePoint_eq_zero_iff]
     refine ⟨k, Units.ext ?_⟩
-    rw [Units.val_zpow_eq_zpow_val, Units.val_mul, hk, sq]
-  rw [h0, map_zero]
+    rw [Units.val_zpow_eq_zpow_val, Units.val_mul, ← sq, hk]
+    try rfl
+  rw [basePt_eq_map _ _ h12 h2]
+  have := congrArg (Point.map (W' := t.tateCurve) (Algebra.ofId K (TateField t))) h0
+  exact (map_nsmul (Point.map (W' := t.tateCurve) (Algebra.ofId K (TateField t)))
+    2 (tatePt (T := t) h12 h2 (cuspElt s p.1 p.2))).symm.trans (this.trans (map_zero _))
 
 include h2 in
 /-- **Translations by `2`-torsion commute with `[2]`**: `t_w ∘ [2]^* = [2]^*`. -/
@@ -144,7 +147,8 @@ theorem transT_fix_of_vals {N : ℕ} (hN : 0 < N) (hev : Even N) {T : TateParame
       AlgHom.commutes] at e
     rw [e]
     exact isAlgebraic_algebraMap _
-  refine eq_of_hasTateValue (h12 := h12) (mul_ne_zero (psiN_ne_zero_of_neZero _ _) hx0)
+  refine eq_of_hasTateValue (h12 := h12)
+    (mul_ne_zero (psiN_ne_zero_of_neZero t.tateCurve (2 * N)) hx0)
     (G := fun u => F (u ^ N)) (fun u hu h0 => ?_) (fun u hu h0 => ?_)
   · rw [map_mul] at h0
     obtain ⟨hψ, hX⟩ := mul_ne_zero_iff.mp h0
@@ -203,6 +207,7 @@ lemma mulByNField_le_fixField2 : mulByNField t.tateCurve N ≤ fixField2 h2 h12 
   refine ⟨pb t.tateCurve 2 f, pb_mem_fix2 h2 h12 hs f, ?_⟩
   change mulByNEmb t.tateCurve (2 * N) (pb t.tateCurve 2 f) = _
   rw [← AlgHom.comp_apply, mulByNEmb_comp_pb_mul]
+  rfl
 
 lemma fixField2_le : fixField2 h2 h12 hs N ≤ mulByNField t.tateCurve (2 * N) := by
   rintro _ ⟨f, -, rfl⟩
@@ -286,6 +291,7 @@ def fixAll : IntermediateField K (TateField (sqrtPow hs N hN)) where
   algebraMap_mem' c p := AlgEquiv.commutes _ c
   inv_mem' f hf p := by rw [map_inv₀, hf p]
 
+omit [t.tateCurve.IsElliptic] [NeZero (2 * N)] in
 include h2 in
 lemma trQ_injective : Function.Injective (trQ h12 hs hN) := by
   intro p p' hpp
@@ -296,6 +302,7 @@ lemma trQ_injective : Function.Injective (trQ h12 hs hN) := by
   obtain ⟨he, ha⟩ := basePt_injective _ _ h12 h2 (add_left_cancel h)
   exact Prod.ext he ha
 
+omit [(sqrtPow hs N hN).tateCurve.IsElliptic] in
 include h2 in
 /-- **`L_X ⊆ ι(K(E_Q)^{trQ})`** (proved, as MR14's `hemiL_le_levelQuot`: `[2N]^*x = j(R)`,
 `[2N]^*y = j(R_y)` with `R = X_q(U²)`, `R_y = Y_q(U²)` fixed by every translation by a kernel
@@ -305,22 +312,21 @@ theorem hemiL_le_map_fixAll (hev : Even N) {gX gY : TateField t}
     (htr : Transcendental K gX) {z : Ω} (hz : z ∈ (hemiData t.tateCurve).L) :
     ∃ x ∈ fixAll h12 hs hN,
       ((mulByNEmb t.tateCurve (2 * N)).comp (pullbackT gX gY hpt htr)) x = z := by
-  set T := sqrtPow hs N hN with hTdef
   have hψ0 := psiN_ne_zero_of_neZero t.tateCurve (2 * N)
   have hpts : ∀ (u : Kˣ) (hu : OffOrbit t u),
       evalTate t h12 hu (psiN t.tateCurve (2 * N)) ≠ 0 → OffOrbit t (u ^ (2 * N)) :=
     fun u hu hψ => (hasTateValue_mulByNHom (h12 := h12) (2 * N) h2 hu hψ).1
   set j := pullbackT gX gY hpt htr with hjdef
   have htrans : ∀ (u : Kˣ) (hu : OffOrbit t u) (hum : OffOrbit t (u ^ (2 * N)))
-      {g : TateField T} {c : K}, HasTateValue T h12 g (offOrbit_sqrt_pow hs T rfl hum) c →
+      {g : TateField (sqrtPow hs N hN)} {c : K}, HasTateValue (sqrtPow hs N hN) h12 g (offOrbit_sqrt_pow hs (sqrtPow hs N hN) rfl hum) c →
       HasTateValue t h12 (j g) hu c := fun u hu hum _ _ hg =>
     hasTateValue_pullbackT hpt htr _ (hval u hu hum).1 (hval u hu hum).2 hg
-  obtain ⟨A₁, B₁, A₂, B₂, -, -, -, -, hR⟩ := exists_poly_isogenyX_deg t h12 hs hN T rfl
-  obtain ⟨C₁, E₁, C₂, E₂, hRy⟩ := exists_poly_isogenyY t hs hN T rfl h12 hev
-  set R := algebraMap _ (TateField T) (polyXY T A₁ B₁) /
-    algebraMap _ (TateField T) (polyXY T A₂ B₂) with hRdef
-  set Ry := algebraMap _ (TateField T) (polyXY T C₁ E₁) /
-    algebraMap _ (TateField T) (polyXY T C₂ E₂) with hRydef
+  obtain ⟨A₁, B₁, A₂, B₂, -, -, -, -, hR⟩ := exists_poly_isogenyX_deg t h12 hs hN (sqrtPow hs N hN) rfl
+  obtain ⟨C₁, E₁, C₂, E₂, hRy⟩ := exists_poly_isogenyY t hs hN (sqrtPow hs N hN) rfl h12 hev
+  set R := algebraMap _ (TateField (sqrtPow hs N hN)) (polyXY (sqrtPow hs N hN) A₁ B₁) /
+    algebraMap _ (TateField (sqrtPow hs N hN)) (polyXY (sqrtPow hs N hN) A₂ B₂) with hRdef
+  set Ry := algebraMap _ (TateField (sqrtPow hs N hN)) (polyXY (sqrtPow hs N hN) C₁ E₁) /
+    algebraMap _ (TateField (sqrtPow hs N hN)) (polyXY (sqrtPow hs N hN) C₂ E₂) with hRydef
   have hjR : j R = algebraMap (coverRingN t.tateCurve (2 * N)) (TateField t)
       (mulByNHom t.tateCurve (2 * N) (xE t.tateCurve)) := by
     refine eq_of_hasTateValue (h12 := h12) hψ0 (G := fun u => t.X (u ^ (2 * N)))
@@ -345,10 +351,12 @@ theorem hemiL_le_map_fixAll (hev : Even N) {gX gY : TateField t}
         rw [show yE t.tateCurve = mkT t Polynomial.X from rfl, evalTate_mk_Y])
   have hRfix : R ∈ fixAll h12 hs hN := fun p => by
     have := cand_R rfl hN h12 hs hR h2 (p.1, p.2, false)
-    simpa [cand] using this
+    simp only [cand, Bool.false_eq_true, if_false, AlgHom.comp_id] at this
+    exact this
   have hRyfix : Ry ∈ fixAll h12 hs hN := fun p => by
     have := cand_Ry rfl hN h12 hs hR hRy h2 (p.1, p.2, false)
-    simpa [cand] using this
+    simp only [cand, Bool.false_eq_true, if_false, AlgHom.comp_id] at this
+    exact this
   set κ := (mulByNEmb t.tateCurve (2 * N)).comp j with hκ
   have hτ : κ R = τ := by
     rw [hκ, AlgHom.comp_apply, hjR, tau_eq]
@@ -414,7 +422,13 @@ lemma K₀_le_levelEmbJ : K₀ K τ ≤ (levelEmbJ h2 h12 hs j).fieldRange := by
     · exact ⟨_, pullbackT_genX _ _ _ _⟩
     · exact ⟨_, pullbackT_genY _ _ _ _⟩
   obtain ⟨g, hg⟩ := hle hx
-  exact ⟨g, by rw [AlgHom.comp_apply, hg, ← tau_eq t.tateCurve (2 * (2 * (j + 1)))]⟩
+  refine ⟨g, ?_⟩
+  change mulByNEmb t.tateCurve (2 * (2 * (j + 1))) (pullbackT (levelCoords h2 h12 hs j).1
+    (levelCoords h2 h12 hs j).2 (isTPoint_levelCoords h2 h12 hs j)
+      (transcendental_levelCoords h2 h12 hs j) g) = τ
+  rw [show pullbackT (levelCoords h2 h12 hs j).1 (levelCoords h2 h12 hs j).2
+    (isTPoint_levelCoords h2 h12 hs j) (transcendental_levelCoords h2 h12 hs j) g = _ from hg,
+    tau_eq]
 
 /-- **The level `L_j = ι(K(E_Q))`** as an intermediate field of `Ω / K(τ)` (a definition). -/
 def levelFieldJ : IntermediateField (K₀ K τ) Ω :=
@@ -427,9 +441,12 @@ lemma levelQN_le_levelFieldJ : levelQN h2 h12 hs j ≤ levelFieldJ h2 h12 hs j :
   rintro _ ⟨_, ⟨g, -, rfl⟩, rfl⟩
   exact ⟨g, rfl⟩
 
-lemma levelFieldJ_le : levelFieldJ h2 h12 hs j ≤ mulByNField t.tateCurve (2 * (2 * (j + 1))) := by
-  rintro _ ⟨g, rfl⟩
-  exact ⟨_, rfl⟩
+lemma levelFieldJ_le :
+    levelFieldJ h2 h12 hs j ≤ mulByNField t.tateCurve (2 * (2 * (j + 1))) := by
+  intro z hz
+  obtain ⟨g, hg⟩ := hz
+  exact ⟨pullbackT (levelCoords h2 h12 hs j).1 (levelCoords h2 h12 hs j).2
+    (isTPoint_levelCoords h2 h12 hs j) (transcendental_levelCoords h2 h12 hs j) g, hg⟩
 
 instance finiteDimensional_levelFieldJ : FiniteDimensional (K₀ K τ) (levelFieldJ h2 h12 hs j) :=
   FiniteDimensional.of_injective
@@ -500,12 +517,12 @@ theorem relfinrank_levelQN_le (j : ℕ) :
   have hF := relfinrank_hemiL_mulByNField_le t.tateCurve N
   have hlow : N ≤ relfinrank (hemiData t.tateCurve).L (levelQN h2 h12 hs j) := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have := Nat.mul_le_mul hlt.le hq
     nlinarith
   have hN0 : 0 < N := Nat.mul_pos two_pos j.succ_pos
   by_contra hgt
-  push_neg at hgt
+  push Not at hgt
   have := Nat.mul_le_mul hlow hgt
   nlinarith
 
