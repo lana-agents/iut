@@ -8,27 +8,27 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10020 declarations. Full closure (with proofs): 93623 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10029 declarations. Full closure (with proofs): 94419 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
 | `Batteries` | 2 | 13 |
-| `Belyi` | 215 | 1318 |
+| `Belyi` | 216 | 1341 |
 | `ContinuousKummerTheory` | 237 | 679 |
 | `CurvesJacobian` | 338 | 13670 |
 | `EllipticCurves` | 18 | 1060 |
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
-| `Init` | 226 | 1319 |
-| `Iut` | 5035 | 15250 |
+| `Init` | 226 | 1320 |
+| `Iut` | 5036 | 15497 |
 | `LocalClassFieldTheory` | 256 | 2138 |
-| `Mathlib` | 2320 | 24501 |
+| `Mathlib` | 2335 | 24602 |
 | `Oka` | 0 | 14875 |
-| `OrbicurveCores` | 0 | 1831 |
+| `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
-| `Pi1` | 429 | 3346 |
+| `Pi1` | 428 | 3348 |
 | `TateCurvesTheta` | 55 | 1097 |
-| `TemperedFundamentalGroups` | 883 | 10985 |
+| `TemperedFundamentalGroups` | 876 | 10990 |
 | `WeilCurves` | 2 | 848 |
 
 ## 3. Named debts (`scripts/debts.txt`)
@@ -44,21 +44,24 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `KummerLift` (max 19) | MR21 | `Iut.Multiradial.PrimeStrip.KummerLift` | — | no |
 | `DeltaCharacteristic` (max 55) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
 | `TempRecon` (max 6) | MR18 | `Iut.Multiradial.PrimeStrip.TempRecon` | — | no |
-| `PivEtaleCountable` (max 21) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivEtaleCountable` | — | yes |
-| `PivRegularModel` (max 8) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivRegularModel` | — | yes |
-| `PivResolveIndet` (max 8) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
-| `PivModelsCountable` (max 10) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivModelsCountable` | — | yes |
+| `PivAbsGaloisTFG` (max 14) | WP-ETC | `Iut.Multiradial.PrimeStrip.PivAbsGaloisTFG` | — | yes |
+| `AbsGaloisTFG` (max 6) | WP-ETC | `Iut.Multiradial.PrimeStrip.AbsGaloisTFG` | — | yes |
+| `SmoothCurvePi1TFG` (max 49) | WP-ETC | `Iut.Multiradial.PrimeStrip.SmoothCurvePi1TFG` | — | yes |
+| `PivRegularModel` (max 10) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivRegularModel` | — | yes |
+| `PivResolveIndet` (max 9) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
+| `ElimIndetBlowUp` (max 17) | WP-PMC2 (published) | `Iut.Multiradial.PrimeStrip.BlowUp.ElimIndetBlowUp` | — | yes |
+| `PointBlowUpModel` (max 17) | WP-PMC2 (published, not verbatim) | `Iut.Multiradial.PrimeStrip.BlowUp.PointBlowUpModel` | — | yes |
 | `IsThetaRootModel` (max 10) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
-| `ModelFibreTrans` (max 16) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.ModelFibreTrans` | — | yes |
-| `ModelFibreTransOI` (max 17) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` | — | yes |
-| `PivModelFibreTrans` (max 25) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.PivModelFibreTrans` | — | yes |
-| `CanLift27ArithNonCM` (max 9) | pi1 | `AffOrbicurve.CanLift27ArithNonCM` | — | yes |
-| `Phase1StripHyp` (max 40) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
+| `ModelFibreTrans` (max 21) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.ModelFibreTrans` | — | no |
+| `ModelFibreTransOI` (max 22) | WP-GFSOI (WP-MFT: proved for A trivial from SteinGaloisFibreTrans, SemistableNormal; WP-SSN: SemistableNormal proved) | `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` | — | no |
+| `SteinFactorisationAffine` (max 27) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
+| `CanLift27ArithNonCMAlgClosed` (max 19) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
+| `Phase1StripHyp` (max 57) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
 | `Phase1Hyp` (max 28) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
@@ -826,7 +829,7 @@ Entries not tagged `def` with their structure in the closure:
 
 ## 6. Model layer by name
 
-Definitions of `Iut` outside the prefixes of §4 with `model` in the name (110).
+Definitions of `Iut` outside the prefixes of §4 with `model` in the name (111).
 
 Listed for review only: most of them are the mathematical notion of a model (the model Frobenioids of [FrdI] §5, Galois-model Frobenioids, the record model of orbicurves), not the model layer.
 
@@ -897,6 +900,7 @@ Listed for review only: most of them are the mathematical notion of a model (the
 - `Iut.Multiradial.LogShell.Shell.ofModel` (`Iut.Multiradial.LogShell.Frame`) **S**
 - `Iut.Multiradial.LogShell.TensorPacket.modelEquiv` (`Iut.Multiradial.LogShell.TensorPacket`) **S**
 - `Iut.Multiradial.LogShell.modelLattice` (`Iut.Multiradial.LogShell.PacketIntegral`) **S**
+- `Iut.Multiradial.PrimeStrip.BlowUp.PointBlowUpModel` (`Iut.Multiradial.PrimeStrip.BlowUpPoint`) **S**
 - `Iut.Multiradial.PrimeStrip.FArcComp.model` (`Iut.Multiradial.PrimeStrip.ArcVdash`)
 - `Iut.Multiradial.PrimeStrip.FrobCat.ofModel` (`Iut.Multiradial.PrimeStrip.Strip`) **S**
 - `Iut.Multiradial.PrimeStrip.GaloisModel.bmk` (`Iut.Multiradial.PrimeStrip.Components`)
@@ -904,16 +908,15 @@ Listed for review only: most of them are the mathematical notion of a model (the
 - `Iut.Multiradial.PrimeStrip.GaloisModel.isoOf` (`Iut.Multiradial.PrimeStrip.Transport`)
 - `Iut.Multiradial.PrimeStrip.GaloisModel.orbitGen` (`Iut.Multiradial.PrimeStrip.Components`) **S**
 - `Iut.Multiradial.PrimeStrip.GaloisModel.piSplit` (`Iut.Multiradial.PrimeStrip.Components`) **S**
-- `Iut.Multiradial.PrimeStrip.GoodModelsCountable` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
 - `Iut.Multiradial.PrimeStrip.IsGoodModel` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
-- `Iut.Multiradial.PrimeStrip.IsModelAutOver` (`Iut.Multiradial.PrimeStrip.GalFibreOI`) **S**
+- `Iut.Multiradial.PrimeStrip.IsModelAutOver` (`Iut.Multiradial.PrimeStrip.GalFibreOI`)
 - `Iut.Multiradial.PrimeStrip.Model.orbitSplitEnd` (`Iut.Multiradial.PrimeStrip.Strip`) **S**
 - `Iut.Multiradial.PrimeStrip.Model.splitEnd` (`Iut.Multiradial.PrimeStrip.Strip`) **S**
 - `Iut.Multiradial.PrimeStrip.Model.transportEquiv'` (`Iut.Multiradial.PrimeStrip.Transport`)
-- `Iut.Multiradial.PrimeStrip.ModelFibreTrans` (`Iut.Multiradial.PrimeStrip.GalFibreOI`) **S**
-- `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` (`Iut.Multiradial.PrimeStrip.GalFibreOI`) **S**
-- `Iut.Multiradial.PrimeStrip.PivModelFibreTrans` (`Iut.Multiradial.PrimeStrip.PivModelFibreTrans`) **S**
-- `Iut.Multiradial.PrimeStrip.PivModelsCountable` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
+- `Iut.Multiradial.PrimeStrip.ModelFibreProof.onCopyR` (`Iut.Multiradial.PrimeStrip.ModelFibreTransProof`)
+- `Iut.Multiradial.PrimeStrip.ModelFibreTrans` (`Iut.Multiradial.PrimeStrip.GalFibreOI`)
+- `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` (`Iut.Multiradial.PrimeStrip.GalFibreOI`)
+- `Iut.Multiradial.PrimeStrip.PivModelFibreTrans` (`Iut.Multiradial.PrimeStrip.PivModelFibreTrans`)
 - `Iut.Multiradial.PrimeStrip.PivRegularModel` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
 - `Iut.Multiradial.PrimeStrip.RegularModelExists` (`Iut.Multiradial.PrimeStrip.PivLevelCofinalModels`) **S**
 - `Iut.Multiradial.PrimeStrip.ellModel` (`Iut.Multiradial.PrimeStrip.Arc`) **S**
@@ -924,6 +927,7 @@ Listed for review only: most of them are the mathematical notion of a model (the
 - `Iut.Multiradial.PrimeStrip.fVdashModel` (`Iut.Multiradial.PrimeStrip.Strip`) **S**
 - `Iut.Multiradial.PrimeStrip.fmuModel` (`Iut.Multiradial.PrimeStrip.Mu`) **S**
 - `Iut.Multiradial.PrimeStrip.modelFrob` (`Iut.Multiradial.PrimeStrip.ModelAutRigid`) **S**
+- `Iut.Multiradial.PrimeStrip.modelIso` (`Iut.Multiradial.PrimeStrip.ModelFibreStein`)
 - `Iut.Multiradial.PrimeStrip.rhoModelArc` (`Iut.Multiradial.PrimeStrip.FRlf`) **S**
 - `Iut.Multiradial.PrimeStrip.rhoModelNon` (`Iut.Multiradial.PrimeStrip.FRlf`) **S**
 - `Iut.Multiradial.PrimeStrip.tmModel` (`Iut.Multiradial.PrimeStrip.Arc`) **S**
