@@ -10,7 +10,7 @@ import Iut.Util.SkipPremiseIndex
 # `DivLineV`: the quantifier order and what exactly is claimed (MR30 Phase I, WP-DLV)
 
 WP-VLO (`MonoTheta/VertexLineLevels.lean`) reduced `VertexLineOpenV` to `DeltaXTwoGenEtV`,
-`DivFullV` and the named statement `DivLineV` (generic `CoverDivLine η ρ PY`): **one** `h` in the
+`DivFullV` (proved by WP-DFV, `divFullV`) and the named statement `DivLineV` (generic `CoverDivLine η ρ PY`): **one** `h` in the
 geometric decomposition group `geomDecomp O V'` of a base point `V'` such that at cofinal levels
 `n` the `[n]`-division homomorphism `ρ_n = divHomV D v n` (`σ ↦ σ(Q_n) − Q_n`) maps the image
 `Ȳ ⊆ Δ_X` of `Δ^tp_Y̲` into `⟨ρ_n(p̃)⟩`, `p̃ = c⁻¹ h c`, `c = transportPi η`.
@@ -38,8 +38,8 @@ formalised and replaces it by an equivalent per-level statement:
 At `v ∈ V^bad`: `DivLineAtV hv` (some `V'`, `η` with `CoverDivLineAt` at every level `n > 0`) is
 **equivalent** to `DivLineV hv` (`divLineV_iff_at`, proved) and replaces it as the input of the
 chain (`lineLevelsV_of_divAt`, `vertexLineOpenV_of_divAt`, `thetaCommTempV_of_divAt`,
-`etThCor219Cyc_thetaClassV_of_divAt`). These still take `DivFullV` (classical; PR #152, WP-DFV,
-proves it, after which the `hF` arguments are to be dropped when merging).
+`etThCor219Cyc_thetaClassV_of_divAt`); `DivFullV` is proved (WP-DFV, `divFullV`), so they
+take no `DivFullV` argument.
 
 ## Is `DivLineV` true as formalised? (analysis; nothing below is formalised)
 
@@ -377,37 +377,37 @@ theorem divLineV_iff_at : DivLineV hv ↔ DivLineAtV hv := by
       (fun _ hn => Iut.EtaleTheta.DivCocycle.isOpen_ker_divFam _ hn)
       (fun _ _ hn hm => Iut.EtaleTheta.DivCocycle.divFam_compat _ hn hm) _ h⟩
 
-/-- **`LineLevelsV` from `DivFullV` and `DivLineAtV`** (proved; `lineLevelsV_of_div` with
+/-- **`LineLevelsV` from `DivLineAtV`** (proved; `lineLevelsV_of_div` with
 `divLineV_iff_at`). -/
-theorem lineLevelsV_of_divAt (hF : DivFullV D v) (hL : DivLineAtV hv) : LineLevelsV hv :=
-  lineLevelsV_of_div hF (divLineV_iff_at.2 hL)
+theorem lineLevelsV_of_divAt (hL : DivLineAtV hv) : LineLevelsV hv :=
+  lineLevelsV_of_div (divLineV_iff_at.2 hL)
 
-/-- **`VertexLineOpenV` from `DeltaXTwoGenEtV`, `DivFullV` and `DivLineAtV`** (proved; a
+/-- **`VertexLineOpenV` from `DeltaXTwoGenEtV` and `DivLineAtV`** (proved; a
 reduction, not a proof of `VertexLineOpenV` outright). -/
-theorem vertexLineOpenV_of_divAt (h2 : DeltaXTwoGenEtV D v) (hF : DivFullV D v)
+theorem vertexLineOpenV_of_divAt (h2 : DeltaXTwoGenEtV D v)
     (hL : DivLineAtV hv) : VertexLineOpenV hv :=
-  vertexLineOpenV_of_div h2 hF (divLineV_iff_at.2 hL)
+  vertexLineOpenV_of_div h2 (divLineV_iff_at.2 hL)
 
-/-- **`ThetaCommTempV` from `DivFullV` and `DivLineAtV`** (proved; a reduction, not a proof of
+/-- **`ThetaCommTempV` from `DivLineAtV`** (proved; a reduction, not a proof of
 [EtTh] Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`,
-`DivFullV` (published modulo non-formalised identifications), `PivCountable`, `PivGalSurj`
+`PivCountable`, `PivGalSurj`
 (Phase I debts of `Π_v`) and `DivLineAtV` (no published source, possibly false as formalised). -/
 theorem thetaCommTempV_of_divAt (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
-    (hc : PivCountable D v) (hs : PivGalSurj D v) (hF : DivFullV D v) (hL : DivLineAtV hv) :
+    (hc : PivCountable D v) (hs : PivGalSurj D v) (hL : DivLineAtV hv) :
     ThetaCommTempV D v :=
-  thetaCommTempV_of_div hNS h2 hc hs hF (divLineV_iff_at.2 hL)
+  thetaCommTempV_of_div hNS h2 hc hs (divLineV_iff_at.2 hL)
 
-/-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` from `DivFullV` and
+/-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` from
 `DivLineAtV`** (a reduction, not a proof of [EtTh] Cor. 2.19(i)). Remaining inputs:
 `ThetaYddCompatV` (proved by `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable`,
-`PivGalSurj`, `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV`, `DivFullV` and `DivLineAtV` (no
+`PivGalSurj`, `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DivLineAtV` (no
 published source, possibly false as formalised). -/
 theorem etThCor219Cyc_thetaClassV_of_divAt {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
-    (h2 : DeltaXTwoGenEtV D v) (hF : DivFullV D v) (hL : DivLineAtV hv) :
+    (h2 : DeltaXTwoGenEtV D v) (hL : DivLineAtV hv) :
     EtThCor219Cyc hv N (thetaClassV hv N h) :=
-  etThCor219Cyc_thetaClassV_of_div h hPX hc hs hNS h2 hF (divLineV_iff_at.2 hL)
+  etThCor219Cyc_thetaClassV_of_div h hPX hc hs hNS h2 (divLineV_iff_at.2 hL)
 
 end Genuine
 

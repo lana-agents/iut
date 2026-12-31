@@ -30,9 +30,9 @@ and **proves**, with no named hypothesis:
 * its kernel is open (`isOpen_ker_divCocHom`: it contains the image of the stabiliser of the
   coordinates of `Q_ℓ`, an open subgroup of the Krull topology).
 
-What is **not** proved here: that it has `ℓ²` values (the geometric Galois group of `[ℓ]` is all
-of `E[ℓ]`; [Silverman, AEC] Thm. III.4.10(c) and Cor. III.6.4(b), not in `references/`), which is
-the named `DivFullV` at `v` (`MonoTheta/VertexLineLevels.lean`).
+That its range is all of `E[ℓ](Ω)`, so that it has `ℓ²` values, is proved in
+`EtaleTheta/DivFull.lean` (WP-DFV, `card_range_divCocHom`). This gives `DivFullV` at `v`
+(`MonoTheta/VertexLineLevels.lean`, `divFullV`), which WP-VLO had left as a named statement.
 -/
 
 open WeierstrassCurve Pi1.Orbifold KummerTheory KummerTheory.Curve AffOrbicurve
