@@ -613,6 +613,7 @@ import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerInj
 import Iut.Multiradial.MonoTheta.KummerLim
+import Iut.Multiradial.MonoTheta.PsiGaussPiV
 import Iut.Multiradial.MonoTheta.Rigidity
 import Iut.Multiradial.MonoTheta.TempCommRel
 import Iut.Multiradial.MonoTheta.TempDenseBasePoint

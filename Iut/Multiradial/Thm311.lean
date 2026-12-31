@@ -12,6 +12,7 @@ import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
+import Iut.Multiradial.MonoTheta.PsiGaussPiV
 
 /-!
 # IUT III, Theorem 3.11 as currently formalised, under the Phase I hypotheses (MR30 WP-30)
@@ -255,9 +256,11 @@ def Thm311i (h : Phase1Hyp D) : Prop :=
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoric h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrict0 f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
-    ∀ n n' : ℤ, restrictAll '' etalePicture D n n' = biCoricAll h.1 (n, 0) (n', 0) ∧
+    (∀ n n' : ℤ, restrictAll '' etalePicture D n n' = biCoricAll h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoricAll h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrictAll f = c ∧
-        MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')
+        MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
+    ∀ (v : Vnon D) (hv : v ∈ D.VBad) (j : Fin (Iut.Wall.nC D)) (m : ℕ),
+      MonoTheta.PsiGaussFromPiV hv j m
 
 /-- **IUT III, Theorem 3.11 (ii), the pieces that are currently formalised**, for the `n`-th
 column `m ↦ ht D (n, m)` of WP-Λ's log-theta-lattice and the raw output at `Prc(n,∘D⊢_T)`.
@@ -502,7 +505,8 @@ variable {D}
 
 /-- (i) of `thm311`: `thm311_i`. -/
 theorem thm311_i_of_phase1Hyp (h : Phase1Hyp D) : Thm311i D h :=
-  thm311_i h.1
+  ⟨(thm311_i h.1).1, (thm311_i h.1).2.1, (thm311_i h.1).2.2, fun v hv j m =>
+    MonoTheta.psiGaussFromPiV hv (h.1.pivCountable v hv) (h.1.pivGalSurj v hv) j m⟩
 
 /-- (ii) of `thm311`: the WP-K and WP-ii lemmas at the `n`-th column, conjoined (there is no
 single `thm311_ii`). -/
