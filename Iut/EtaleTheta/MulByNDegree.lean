@@ -323,7 +323,8 @@ theorem relfinrank_mulByNField_le (r m : ℕ) [NeZero r] [NeZero m] [NeZero (r *
     obtain ⟨f, rfl⟩ := hz
     exact DFunLike.congr_fun hext f
   have hfin : Finite (AddSubgroup.torsionBy Pt (r : ℤ)) :=
-    Nat.finite_of_card_ne_zero (by rw [card_torsion_Pt E r (NeZero.ne r)]; exact pow_ne_zero _ (NeZero.ne r))
+    Nat.finite_of_card_ne_zero (by
+      rw [card_torsion_Pt E r (NeZero.ne r)]; exact pow_ne_zero _ (NeZero.ne r))
   haveI : FiniteDimensional (mulByNField E m) (extendScalars h) :=
     finiteDimensional_extendScalars h
   rw [relfinrank_eq_finrank_of_le h,

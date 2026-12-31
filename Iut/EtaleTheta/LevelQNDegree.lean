@@ -318,10 +318,12 @@ theorem hemiL_le_map_fixAll (hev : Even N) {gX gY : TateField t}
     fun u hu hψ => (hasTateValue_mulByNHom (h12 := h12) (2 * N) h2 hu hψ).1
   set j := pullbackT gX gY hpt htr with hjdef
   have htrans : ∀ (u : Kˣ) (hu : OffOrbit t u) (hum : OffOrbit t (u ^ (2 * N)))
-      {g : TateField (sqrtPow hs N hN)} {c : K}, HasTateValue (sqrtPow hs N hN) h12 g (offOrbit_sqrt_pow hs (sqrtPow hs N hN) rfl hum) c →
+      {g : TateField (sqrtPow hs N hN)} {c : K},
+      HasTateValue (sqrtPow hs N hN) h12 g (offOrbit_sqrt_pow hs (sqrtPow hs N hN) rfl hum) c →
       HasTateValue t h12 (j g) hu c := fun u hu hum _ _ hg =>
     hasTateValue_pullbackT hpt htr _ (hval u hu hum).1 (hval u hu hum).2 hg
-  obtain ⟨A₁, B₁, A₂, B₂, -, -, -, -, hR⟩ := exists_poly_isogenyX_deg t h12 hs hN (sqrtPow hs N hN) rfl
+  obtain ⟨A₁, B₁, A₂, B₂, -, -, -, -, hR⟩ :=
+    exists_poly_isogenyX_deg t h12 hs hN (sqrtPow hs N hN) rfl
   obtain ⟨C₁, E₁, C₂, E₂, hRy⟩ := exists_poly_isogenyY t hs hN (sqrtPow hs N hN) rfl h12 hev
   set R := algebraMap _ (TateField (sqrtPow hs N hN)) (polyXY (sqrtPow hs N hN) A₁ B₁) /
     algebraMap _ (TateField (sqrtPow hs N hN)) (polyXY (sqrtPow hs N hN) A₂ B₂) with hRdef
