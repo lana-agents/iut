@@ -33,11 +33,15 @@ Results:
   `s₀ : C → Ω` are jointly injective).
 * `bridge`: the hypotheses on `φ : B' → B` pass to the localisations `B'_{b'} → B_{φ b'}`, which
   gives injectivity, invariants and joint injectivity there.
+* `exists_isDomain_away`: a noetherian ring with `R_𝔭` a domain has reduced localisations
+  `R_s`, `s ∉ 𝔭`, which are domains.
 * `finite_algEquiv_of_forall_eq_zero`: a finite `C`-algebra with a jointly injective finite
   family of points over `s : C → Ω` has finitely many `C`-algebra automorphisms.
 -/
 
 open Polynomial
+
+universe v
 
 namespace Iut
 
@@ -603,6 +607,83 @@ theorem bridge [IsDomain C₁] [IsIntegrallyClosed C₁] [IsReduced A₁] [Nontr
   exact ⟨_, hs₀, fun a ha => eq_zero_of_forall_eq_zero S₁ hint hinj hS hcov htr _ hs₀ a ha⟩
 
 end Bridge
+
+/-- **An affine neighbourhood with domain ring** (proved, commutative algebra): if `R` is noetherian
+and `R_𝔭` is a domain, then for some `s ∉ 𝔭` every reduced localisation `R_s` is a domain (take
+`s` in every minimal prime not contained in `𝔭`). -/
+theorem exists_isDomain_away {R : Type*} [CommRing R] [IsNoetherianRing R] (p : Ideal R)
+    [hp : p.IsPrime] [IsDomain (Localization.AtPrime p)] :
+    ∃ s ∉ p, ∀ (S : Type v) [CommRing S] [Algebra R S] [IsLocalization.Away s S] [IsReduced S],
+      IsDomain S := by
+  classical
+  set L := Localization.AtPrime p
+  set Q₀ := RingHom.ker (algebraMap R L)
+  have hQ₀ : ∀ q : Ideal R, q.IsPrime → q ≤ p → Q₀ ≤ q := by
+    intro q hq hqp x hx
+    obtain ⟨⟨u, hu⟩, hux⟩ := (IsLocalization.map_eq_zero_iff p.primeCompl L x).mp hx
+    exact (hq.mem_or_mem (hux ▸ q.zero_mem)).resolve_left fun h => hu (hqp h)
+  have hfin : {q : Ideal R | q ∈ minimalPrimes R ∧ ¬ q ≤ p}.Finite :=
+    (minimalPrimes.finite_of_isNoetherianRing R).subset fun q hq => hq.1
+  have hex : ∀ q ∈ hfin.toFinset, ∃ a, a ∈ q ∧ a ∉ p := by
+    intro q hq
+    rw [Set.Finite.mem_toFinset] at hq
+    exact SetLike.not_le_iff_exists.mp hq.2
+  choose a ha using hex
+  set s : R := ∏ q ∈ hfin.toFinset.attach, a q.1 q.2
+  have hs : s ∉ p := by
+    rw [hp.prod_mem_iff]
+    rintro ⟨q, -, hq⟩
+    exact (ha q.1 q.2).2 hq
+  have hsq : ∀ q ∈ minimalPrimes R, ¬ q ≤ p → s ∈ q := by
+    intro q hq hqp
+    have hq' : q ∈ hfin.toFinset := by rw [Set.Finite.mem_toFinset]; exact ⟨hq, hqp⟩
+    have : (∏ q ∈ hfin.toFinset.attach, a q.1 q.2) ∈ q := by
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_attach _ ⟨q, hq'⟩)]
+      exact q.mul_mem_right _ (ha q hq').1
+    exact this
+  refine ⟨s, hs, fun S _ _ _ _ => ?_⟩
+  have hkill : ∀ x ∈ Q₀, algebraMap R S x = 0 := by
+    intro x hx
+    apply IsReduced.eq_zero
+    rw [← mem_nilradical, nilradical_eq_sInf, Ideal.mem_sInf]
+    intro P hP
+    haveI : P.IsPrime := hP
+    have hP' : (P.comap (algebraMap R S)).IsPrime := Ideal.comap_isPrime _ _
+    have hsP : s ∉ P.comap (algebraMap R S) := fun h =>
+      hP.ne_top (Ideal.eq_top_of_isUnit_mem _ h (IsLocalization.Away.algebraMap_isUnit s))
+    obtain ⟨q, hq, hqP⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal R)) bot_le (J :=
+      P.comap (algebraMap R S))
+    have hqp : q ≤ p := by
+      by_contra h
+      exact hsP (hqP (hsq q hq h))
+    exact hqP (hQ₀ q hq.isPrime hqp hx)
+  haveI : Nontrivial S := by
+    refine ⟨⟨0, 1, fun h => ?_⟩⟩
+    have h1 : algebraMap R S 1 = 0 := by rw [map_one]; exact h.symm
+    obtain ⟨⟨_, n, rfl⟩, hn⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers s) S 1).mp h1
+    simp only [mul_one] at hn
+    exact hs (hp.mem_of_pow_mem n (hn ▸ p.zero_mem))
+  haveI : NoZeroDivisors S := by
+    refine ⟨fun {x y} hxy => ?_⟩
+    obtain ⟨⟨x', s₁⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers s) x
+    obtain ⟨⟨y', s₂⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers s) y
+    simp only at hxy ⊢
+    rw [← IsLocalization.mk'_mul, IsLocalization.mk'_eq_zero_iff] at hxy
+    obtain ⟨⟨_, n, rfl⟩, hn⟩ := hxy
+    have hL : algebraMap R L (x' * y') = 0 := by
+      have h0 : algebraMap R L (s ^ n * (x' * y')) = 0 := by rw [hn, map_zero]
+      rw [map_mul] at h0
+      have hu : IsUnit (algebraMap R L (s ^ n)) :=
+        IsLocalization.map_units L (⟨s ^ n, fun h => hs (hp.mem_of_pow_mem n h)⟩ :
+          p.primeCompl)
+      exact hu.mul_right_eq_zero.mp h0
+    rw [map_mul] at hL
+    rcases mul_eq_zero.mp hL with h | h
+    · left
+      rw [IsLocalization.mk'_eq_mul_mk'_one, hkill x' h, zero_mul]
+    · right
+      rw [IsLocalization.mk'_eq_mul_mk'_one, hkill y' h, zero_mul]
+  exact NoZeroDivisors.to_isDomain S
 
 end SteinGaloisAlg
 
