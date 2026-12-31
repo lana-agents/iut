@@ -124,8 +124,8 @@ model caveat) and `PivCountable`, `PivGalSurj` (`tempDenseV_of_tempEtaleDenseV`,
 `MonoTheta/TempDenseKer.lean`); also from `PivTempDense` (`tempDenseV_of_pivTempDense`).
 **WP-TED:** `TempEtaleDenseV` is proved from `PivCountable`, `PivGalSurj`, so `TempDenseV` is
 proved from them alone (`tempDenseV_of_piv`, `MonoTheta/TempEtaleDense.lean`); `PivGalSurj` is
-`GalFibreSurjOI` (proved from `PivModelFibreTrans`, WP-GFSOI; open, expected true; its `galO`
-form is refuted, WP-GFS2). -/
+`GalFibreSurjOI` (proved from `PivModelFibreTrans`, WP-GFSOI; itself proved, WP-MFT, from
+`SteinGaloisFibreTrans`; its `galO` form is refuted, WP-GFS2). -/
 def TempDenseV : Prop :=
   DenseRange (tempToDelta (D₁ := DGv D v) (canonicalValuationSubring (Kv D v)) (Vv D v)
     (Vv_comap D v))
