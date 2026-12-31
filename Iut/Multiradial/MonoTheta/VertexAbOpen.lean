@@ -309,7 +309,9 @@ POSSIBLY FALSE as formalised): for some base point `V'` of `Ω_v` over `O_v` and
 generates with `[Δ_X^Θ, Δ_X^Θ]` a closed subgroup relatively open in the line
 `lineSub Π^tp_Y̲` (the closure of the image of `Δ^tp_Y̲` modulo commutators). The line half of
 `VertexAbOpenV`; no `δ`. Why expected true (Tate line of `Δ_X^{ab}`, Kummer computation at a
-`V'` over the Gauss point of the Tate coordinate) and what is missing: module docstring. -/
+`V'` over the Gauss point of the Tate coordinate) and what is missing: module docstring.
+WP-VLO: not proved outright; implied by `DeltaXTwoGenEtV` and the finite-level `LineLevelsV`
+(`vertexLineOpenV_of_levels`, `MonoTheta/VertexLineLevels.lean`). -/
 def VertexLineOpenV (hv : v ∈ D.VBad) : Prop :=
   ∃ (V' : ValuationSubring (OmV D v))
     (hV' : V'.comap (algebraMap (Kv D v) (OmV D v)) = canonicalValuationSubring (Kv D v))

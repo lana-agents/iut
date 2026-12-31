@@ -183,6 +183,7 @@ import Iut.EtaleTheta.CurveDivisorAux
 import Iut.EtaleTheta.CuspCount
 import Iut.EtaleTheta.CyclotomicEnvelope
 import Iut.EtaleTheta.DiscreteRigidity
+import Iut.EtaleTheta.DivCocycle
 import Iut.EtaleTheta.Env.AutKernel
 import Iut.EtaleTheta.Env.BiTheta
 import Iut.EtaleTheta.Env.CocycleExtend
@@ -626,6 +627,7 @@ import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.MonoTheta.ThetaRootV
 import Iut.Multiradial.MonoTheta.ThetaYddV
 import Iut.Multiradial.MonoTheta.VertexAbOpen
+import Iut.Multiradial.MonoTheta.VertexLineLevels
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
 import Iut.Multiradial.PrimeStrip.ArcCor53
