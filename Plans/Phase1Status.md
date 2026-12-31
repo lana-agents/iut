@@ -432,7 +432,9 @@ Frobenius-like sides of (ii), (iii) are the same for every vertex. §1, §2 and 
 stated properties exist and are consistent under `Phase1Hyp D`", **not** as IUT III, Theorem 3.11.
 (WP-GAP, #158: (i).4 is proved content — the theta class of the genuine `Π_v` against the Gaussian
 element of `Ψ⊥_LGP` — but its right-hand side `gaussValPiV` is a definition built from `D.qroot`.
-`Phase1Hyp` is unchanged; the remaining gaps of the conclusion are ranked in `Plans/MR30Phase1.md` §6.x.)
+`Phase1Hyp` is unchanged; the remaining gaps of the conclusion are ranked in `Plans/MR30Phase1.md` §6.x.
+`Plans/Phase1Closure.md` regenerated on the WP-GAP branch: still 19 debts reached, 85 not reached (the
+new `DivLineGenV` of WP-DLA, #155, is not reached); axioms unchanged.)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 

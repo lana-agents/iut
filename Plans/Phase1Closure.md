@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10029 declarations. Full closure (with proofs): 94419 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10148 declarations. Full closure (with proofs): 94927 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -20,15 +20,15 @@ Statement closure (types and bodies of definitions, no proofs): 10029 declaratio
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
 | `Init` | 226 | 1320 |
-| `Iut` | 5036 | 15497 |
+| `Iut` | 5150 | 15976 |
 | `LocalClassFieldTheory` | 256 | 2138 |
-| `Mathlib` | 2335 | 24602 |
+| `Mathlib` | 2338 | 24621 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
 | `Pi1` | 428 | 3348 |
 | `TateCurvesTheta` | 55 | 1097 |
-| `TemperedFundamentalGroups` | 876 | 10990 |
+| `TemperedFundamentalGroups` | 878 | 11000 |
 | `WeilCurves` | 2 | 848 |
 
 ## 3. Named debts (`scripts/debts.txt`)
@@ -61,7 +61,7 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `DivLineGenV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
@@ -213,7 +213,7 @@ Reason: concrete local theory of the Corollary 3.12 variant (fields, tensor pack
 - `Iut.Concrete.TorsionFieldGalois`:
   - `Iut.conjAut` (def)
 
-### `Iut.Cor312`: tier pre-MR30 (129 definitions)
+### `Iut.Cor312`: tier pre-MR30 (130 definitions)
 
 Reason: Corollary 3.12 variant: `InitialThetaData` and its containers.
 
@@ -272,6 +272,7 @@ Reason: Corollary 3.12 variant: `InitialThetaData` and its containers.
   - `Iut.localize` (def) **S**
 - `Iut.Cor312.ThetaData.LocalTateOfExistence`:
   - `Iut.IsInitialThetaGlobalData.tateFamily` (def) **S**
+  - `Iut.TateStructure.ofEq` (def)
 - `Iut.Cor312.ThetaData.Orbicurve`:
   - `Iut.OrbicurveDataSection.CF` (def) **S**
   - `Iut.OrbicurveDataSection.CK` (def) **S**
@@ -485,7 +486,7 @@ The `Prop` fields of structures recorded in the shell-lint allowlist (tag `def`:
 
 | tag | entries in the allowlist | structure in the closure | field read |
 |---|---|---|---|
-| `def` | 1124 | 664 | 610 |
+| `def` | 1124 | 664 | 611 |
 | `shell` | 30 | 0 | 0 |
 | `statement` | 49 | 0 | 0 |
 | `baseline` | 689 | 333 | 326 |
