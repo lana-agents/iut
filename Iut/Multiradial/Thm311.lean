@@ -114,17 +114,20 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   Grothendieck conjecture over number fields ([LocAn] Thm. A; published), used by `kumMOD`, and
   through `Phase1Hyp.belyiCuspSpec` for the Belyi cuspidalisation `hS` ([AbsTopII] Cor. 3.7,
   proved from `hDGC` in curves-jacobian).
-* `AffOrbicurve.CanLift27ArithNonCM` (debts.txt `CanLift27ArithNonCM`), the converse direction
-  of [CanLift] Prop. 2.7 for the two exceptional `j`-invariants without complex multiplication.
-  It is used only to derive the `j`-condition `hj : j(E_F) ∉ excJ` of IUT I Def. 3.1
-  (`HodgeTheater.j_notMem_excJ`), which `kumMOD` needs. [CanLift] Prop. 2.7
-  (`references/canlift.txt` l.572–577) says "there exist precisely 4 isomorphism classes of
-  `k`-arithmetic `X`, which are described explicitly in [Take2], Theorem 4.1, (i)" over an
-  algebraically closed `k` of characteristic 0. The identification of these four classes with the
-  `j`-invariants `excJ`, and the form over an arbitrary field of characteristic 0, are not
-  verbatim in [CanLift]: **(verify)**. As
-  formalised (over every field `k` of characteristic 0) it is **possibly false** if pi1's
-  `IsArithmetic` over a non-closed `k` is not the geometric notion of [CanLift].
+* `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (debts.txt `CanLift27ArithNonCMAlgClosed`;
+  WP-HJ): over an **algebraically closed** field `k` of characteristic `0`, `E ∖ {0}` is
+  `k`-arithmetic when `j(E)` is one of the two non-CM exceptional values `excJNonCM`. This is the
+  non-CM part of the third assertion of [CanLift] Prop. 2.7 (`references/canlift.txt`
+  l.572–577: "Let `k` be an algebraically closed field of characteristic `0` [...] there exist
+  precisely 4 isomorphism classes of `k`-arithmetic `X`, which are described explicitly in
+  [Take2], Theorem 4.1, (i)"), with the four classes identified by their `j`-invariants
+  (Sijsling, arXiv:1707.01158, Table 4; not in [CanLift]: **(verify)**). Not proved. It is used
+  only to derive the `j`-condition `hj : j(E_F) ∉ excJ` of IUT I Def. 3.1
+  (`HodgeTheater.j_notMem_excJ`), which `kumMOD` needs: the core condition Def. 3.1 (d) of `D`
+  over `K` is carried to `K̄` by the **proved** ascent `CoreAscent.isCoreOf_hemi_baseChange`
+  ([CanLift] Prop. 2.3 (i) for `E_K ∖ 0` and the core `(E_K ∖ 0)/±1`). It replaces pi1's
+  `AffOrbicurve.CanLift27ArithNonCM.{0}` (the same statement over **every** field of
+  characteristic `0`, which implies it, `canLift27ArithNonCMAlgClosed_of_canLift27ArithNonCM`).
 The surjection `π₁^{rat}(C_{F_mod}) = Gal(\bar{L}_C/F_mod(x)) ↠ π₁(C_{F_mod})` used by the
 κ-coric part of (iii)(d) was a fifth conjunct (`Kappa.Genuine.AbsTopIIIThm19Rat D`, WP-IIID). It
 is now **proved** (WP-SGA, `Kappa.Genuine.absTopIIIThm19Rat`). The surjection is
@@ -176,15 +179,16 @@ formalised. All four are stated about genuine objects, are **not proved**, and h
 2. `Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)` [`hEl`; [AbsTopI] Thm. 1.7 (iii)]. Published.
 3. `∀ k, RelIsomDGC.Exists k` [`hDGC`; existence half of [LocAn] Thm. A over number fields].
    Published.
-4. `AffOrbicurve.CanLift27ArithNonCM` [`CanLift27ArithNonCM`] (the converse of [CanLift]
-   Prop. 2.7 for the two non-CM exceptional `j`; the published statement counts the arithmetic
-   classes via [Take2] Thm. 4.1 (i); the identification with `excJ` and the form over non-closed
-   fields are **(verify)**, so it is **possibly false as formalised**). Used only to derive the
-   `j`-condition of IUT I Def. 3.1. -/
+4. `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` [`CanLift27ArithNonCMAlgClosed`] (the non-CM
+   arithmetic case of [CanLift] Prop. 2.7 over **algebraically closed** fields of characteristic
+   `0`, as in [CanLift]; the published statement counts the arithmetic classes via [Take2]
+   Thm. 4.1 (i); their identification with `excJNonCM` is Sijsling's, **(verify)**). Used only to
+   derive the `j`-condition of IUT I Def. 3.1, through the proved ascent
+   `CoreAscent.isCoreOf_hemi_baseChange`. -/
 def Phase1Hyp : Prop :=
   Phase1StripHyp D ∧ Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar) ∧
     (∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k) ∧
-    AffOrbicurve.CanLift27ArithNonCM.{0}
+    Iut.Anabelian.CanLift27ArithNonCMAlgClosed
 
 variable {D}
 
@@ -198,7 +202,8 @@ theorem Phase1Hyp.hDGC (h : Phase1Hyp D) :
   h.2.2.1
 
 /-- **The `j`-condition of IUT I, Def. 3.1** (`j(E_F) ∉ excJ`), from `Phase1Hyp`: proved by
-`HodgeTheater.j_notMem_excJ` from the conjunct `CanLift27ArithNonCM` (the values `0`, `1728` are
+`HodgeTheater.j_notMem_excJ` from the conjunct `CanLift27ArithNonCMAlgClosed` and the core
+condition IUT I Def. 3.1 (d) of `D` (the values `0`, `1728` are
 excluded unconditionally by the multiplicative reduction at `V^bad`). -/
 theorem Phase1Hyp.hj (h : Phase1Hyp D) : ∀ c ∈ AffOrbicurve.excJ, D.E.j ≠ (c : D.F) :=
   j_notMem_excJ D h.2.2.2
@@ -537,9 +542,10 @@ of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from
 stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous).
 `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
-(d)–(f) record model), but no `D` is shown to satisfy it, and
-`CanLift27ArithNonCM` is possibly false as formalised, so `thm311`
-may be vacuous. -/
+(d)–(f) record model), but no `D` is shown to satisfy `Phase1Hyp D`, so `thm311` may be
+vacuous. (The former conjunct `CanLift27ArithNonCM`, flagged possibly false as formalised over
+non-closed fields, is replaced by `CanLift27ArithNonCMAlgClosed`, stated over algebraically closed
+fields as in [CanLift], WP-HJ.) -/
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h :=
   ⟨thm311_i_of_phase1Hyp h, thm311_ii_pieces h, thm311_iii_pieces h⟩
 
