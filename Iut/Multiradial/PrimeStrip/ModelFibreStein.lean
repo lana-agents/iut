@@ -25,9 +25,10 @@ language, no IUT and no tfg data), and proves the formal step that turns the fir
 * `SchemeFibreTrans`, `modelFibreTrans_of_schemeFibreTrans`, `schemeFibreTrans_of_iso`
   (**proved**, formal): the conclusion of `SteinGaloisFibreTrans` for `f.ψ` of a morphism of
   `TempObj` gives `ModelFibreTrans f`, and it is invariant under isomorphisms of `TempObj`.
-* `SemistableNormal` (**named statement, not proved here**): the local rings of a semistable
-  projective model over a discrete valuation ring (tfg's `ModelCode.IsSemistable`) are normal
-  domains.
+* `SemistableNormal` (named statement, **not proved in this file**; **proved** in
+  `PrimeStrip/SemistableNormalProof.lean`, `semistableNormal`, WP-SSN): the local rings of a
+  semistable projective model over a discrete valuation ring (tfg's `ModelCode.IsSemistable`)
+  are normal domains.
 
 ## Sources and status
 
@@ -58,7 +59,10 @@ has two components `t = ±1` which the trivial group does not permute.
 schemes) and Ch. 10 (semistable curves and models); statement numbers not cited), normality
 ascends along étale maps ([Stacks, Tag 033C]) and descends
 along faithfully flat local maps (Matsumura, *Commutative Ring Theory*, Cor. to Thm. 23.9,
-**numbering to verify**). Not in `references/`. Expected true.
+**numbering to verify**). Since WP-SSN it is **proved** in Lean
+(`PrimeStrip/SemistableNormalProof.lean`, `semistableNormal`, standard axioms) from tfg's
+normality of the node and of local rings of étale algebras over normal domains, and tfg's
+faithfully flat descent of normality; it is no longer a hypothesis of `Phase1StripHyp`.
 -/
 
 universe u
@@ -105,7 +109,8 @@ def SteinGaloisFibreTrans : Prop :=
         e.hom x ∈ connectedComponentIn (f ⁻¹' {f x'}) x'
 
 /-- **Semistable models are normal** (named statement; see the module docstring for the sources,
-**not a verbatim published statement**, not proved here): every local ring of a semistable
+**not a verbatim published statement**; **proved** in `PrimeStrip/SemistableNormalProof.lean`,
+`semistableNormal`): every local ring of a semistable
 projective model (tfg's `ModelCode.IsSemistable`) over a discrete valuation ring is an integrally
 closed domain. -/
 def SemistableNormal : Prop :=
