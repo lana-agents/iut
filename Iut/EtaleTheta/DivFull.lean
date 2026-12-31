@@ -8,9 +8,45 @@ import Iut.Cor312.ThetaData.TwoTorsion
 import Iut.Util.SkipPremiseIndex
 
 /-!
-# The `[n]`-division homomorphism takes all `n²` values (WP-DFV)
+# The `[n]`-division homomorphism on `Δ_X` is onto `E[n]` (WP-DFV)
 
-WIP.
+Setting (generic, as in `EtaleTheta/DivCocycle.lean`): an elliptic curve `E` over a field `K` of
+characteristic `0`, `Ω = Ω(E)` the algebraic closure of `K(E)`, `k̄ = kbar K Ω` the algebraic
+closure of `K` in `Ω`, `X = E ∖ {O}` with Galois data `dataXG E` and
+`Δ_X = Ker(Π_X → G_K)`, and `Q_n = Qpt E n` the chosen `n`-division point of the generic point
+`G = (x, y)`. WP-VLO constructed `divCocHom E n : Δ_X →* E(Ω)`, `σ ↦ σ(Q_n) − Q_n`.
+
+This file **proves**, with no named hypothesis:
+
+* `card_range_divCocHom`, `card_range_divFam`: for `n > 0` the range of the division homomorphism
+  is all of `E[n](Ω)`, so it has exactly `n²` elements. This gives `DivFullV`
+  (`MonoTheta/VertexLineLevels.lean`, `divFullV`).
+
+## The proof
+
+1. **Geometric irreducibility** (`irreducible_polynomial_ratFunc`): for any field `k` the
+   Weierstrass polynomial is irreducible over `k(X)` (Mathlib's `irreducible_polynomial` over the
+   domain `k[X]` and Gauss's lemma). So `FF W = k(X)[Y]/(W)` is a field. Since `u` is
+   transcendental over `k`, any solution `(u, v) ∈ Ω²` of the Weierstrass equation gives an
+   embedding `evalFF : FF W → Ω`, `X ↦ u`, `Y ↦ v`.
+2. **Extension** (`exists_algEquiv_of_generic`): for two such solutions `(u, v)`, `(u', v')` with
+   `Ω` algebraic over every subfield containing them, `evalFF' ∘ evalFF⁻¹` extends to a
+   `k`-automorphism of `Ω` (Mathlib's `IsAlgClosure.equivOfEquiv`).
+3. **Translations** (`exists_map_eq_add`): if `n P = G` and `n T = 0`, then `P = (u, v)` and
+   `P + T = (u', v')` with `u, u'` transcendental over `K` (otherwise `x(G)` would be algebraic,
+   contradicting `transcendental_xG`), hence over `k̄`. Every subfield containing `u, v` contains
+   `x(G)` (`mem_of_nsmul_some`), and `Ω` is algebraic over `K(x)`. Step 2 with `k = k̄` and
+   `W = E ⊗ k̄` gives `φ ∈ Aut(Ω / k̄)` with `φ(P) = P + T`.
+4. **In `Δ_X`** (`exists_divCoc_eq`): `φ(G) = φ(n Q_n) = n (Q_n + T) = G`, so `φ` fixes `K(x)`
+   (`toGx`), lies in `H_X = Stab(G)` and fixes `k̄`. So it lies in `Δ`, and
+   `divCoc(φ) = φ(Q_n) − Q_n = T`.
+5. **Count**: `#E[n](Ω) = n²` (the stack's `Iut.card_torsionBy_eq_sq'`, proved; `Ω` is
+   algebraically closed of characteristic `0`).
+
+This is the function-field form of the classical fact that the geometric Galois group of
+`[n] : E → E` is `E[n]`, acting by translations ([Silverman, AEC] Thm. III.4.10(c) with
+Cor. III.6.4(b); AEC is not in `references/`, and the numbering is not checked against the book).
+Nothing from AEC is assumed: every step above is proved here or in the stack.
 -/
 
 open Polynomial WeierstrassCurve
@@ -51,8 +87,9 @@ def evalRat {u : Ω} (hu : Transcendental k u) : RatFunc k →ₐ[k] Ω :=
 
 lemma evalRat_algebraMap {u : Ω} (hu : Transcendental k u) (p : k[X]) :
     evalRat hu (algebraMap k[X] (RatFunc k) p) = aeval u p := by
-  have h := RatFunc.liftAlgHom_apply_div (aeval u) (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _
-    (transcendental_iff_injective.1 hu)) p 1
+  have h := RatFunc.liftAlgHom_apply_div (aeval u)
+    (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (transcendental_iff_injective.1 hu))
+    p 1
   rw [map_one, div_one, map_one, div_one] at h
   exact h
 
@@ -159,7 +196,8 @@ lemma mem_of_nsmul_some (F : IntermediateField K (Ω E)) {u v : Ω E}
     exact ⟨he.1 ▸ a.2, he.2 ▸ b.2⟩
 
 /-- On a Weierstrass curve `y` is integral over `K` as soon as `x` is. -/
-lemma isIntegral_y {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y) (hx : _root_.IsIntegral K x) :
+lemma isIntegral_y {x y : Ω E} (h : (E⁄(Ω E)).toAffine.Nonsingular x y)
+    (hx : _root_.IsIntegral K x) :
     _root_.IsIntegral K y := by
   have h2 := WeierstrassCurve.Affine.ψ_sq_evalEval h.1 2
   rw [WeierstrassCurve.baseChange, WeierstrassCurve.map_ΨSq, eval_map_algebraMap,
@@ -341,3 +379,7 @@ theorem card_range_divFam {n : ℕ} (hn : 0 < n) : Nat.card (divFam E n).range =
 end Delta
 
 end Iut.EtaleTheta.DivFull
+
+-- the statements above are slow for Lean's premise-selection indexes; see
+-- `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index
