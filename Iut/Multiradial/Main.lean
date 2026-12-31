@@ -125,7 +125,8 @@ since WP-MFT, the two named statements `SteinGaloisFibreTrans` (Stein factorisat
 connectedness theorem and transitivity on primes over invariants, for proper maps onto normal
 schemes) and `SemistableNormal` (semistable models are normal), both not verbatim published
 statements, from which `PivModelFibreTrans` (WP-GFSOI) is proved
-(`pivModelFibreTrans_of_classical`), and from it the former conjunct `PivGalSurj` (tempered
+(`pivModelFibreTrans_of_classical`); since WP-SSN `SemistableNormal` is **proved**
+(`semistableNormal`) and no longer a conjunct (`pivModelFibreTrans_of_stein`); and from it the former conjunct `PivGalSurj` (tempered
 Galois theory for `galOI`, WP-GALOI, `pivGalSurj_of_pivModelFibreTrans`). It has a line of its
 own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
 class `galO`) is false as formalised unless one of two named inputs fails (WP-GFS2,

@@ -93,9 +93,11 @@ The conjunction of exactly the named inputs that `thm311` uses (each has a line 
   classical statements `SteinGaloisFibreTrans` (Stein factorisation and Zariski's connectedness
   theorem [EGA III₁] (4.3.1), (4.3.3) with transitivity on primes over invariants, for proper
   maps onto normal schemes) and `SemistableNormal` (semistable models are normal), both **not
-  verbatim published statements** (debts.txt; `PrimeStrip/ModelFibreStein.lean`). They replace
+  verbatim published statements** (`PrimeStrip/ModelFibreStein.lean`); since WP-SSN
+  `SemistableNormal` is **proved** (`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`)
+  and only `SteinGaloisFibreTrans` remains a conjunct (debts.txt). They replace
   the former conjunct `PivModelFibreTrans` (WP-GFSOI), now **proved** from them
-  (`pivModelFibreTrans_of_classical`, `PrimeStrip/ModelFibreTransProof.lean`), which in turn
+  (`pivModelFibreTrans_of_classical`, `pivModelFibreTrans_of_stein`), which in turn
   replaced `PivGalSurj` (an instance of `GalFibreSurjOI`, tempered Galois theory for `galOI`;
   WP-GALOI), **proved** from it (`pivGalSurj_of_pivModelFibreTrans`, by
   `galFibreSurjOI_of_modelFibreTransOI`, `PrimeStrip/GalFibreOIInd.lean`). The `galO` form
