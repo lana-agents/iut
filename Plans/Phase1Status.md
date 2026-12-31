@@ -762,6 +762,12 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   axioms: tfg's normality of the node and of local rings of étale algebras over normal domains, faithfully flat
   descent); it is removed from `Phase1StripHyp`, which keeps `SteinGaloisFibreTrans` (`pivModelFibreTrans_of_stein`);
   debts.txt line `SemistableNormal` deleted (`Plans/MR30Phase1.md` §3.2 row WP-SSN).
+* **WP-SGF (PR #148).** `SteinGaloisFibreTrans` is **proved** (`SteinGaloisProof.steinGaloisFibreTrans_of_stein`,
+  `PrimeStrip/SteinGaloisProof.lean`, standard axioms) from the new named **published** statement
+  `SteinFactorisationAffine` ([Stacks, Tag 03H0] over an affine base, with Tag 01LY; `PrimeStrip/SteinGalois.lean`) and
+  Mathlib's `Algebra.IsInvariant.exists_smul_of_under_eq` (Bourbaki's transitivity, a Mathlib theorem); it is replaced
+  by `SteinFactorisationAffine.{0}` in `Phase1StripHyp` (accessor `Phase1StripHyp.steinGaloisFibreTrans`); debts.txt
+  line `SteinGaloisFibreTrans` deleted, new line `SteinFactorisationAffine` (`Plans/MR30Phase1.md` §3.2 row WP-SGF).
 * **Proved.** General topology (`GalFibreTop.lean`: lifting through a closed map with fibre-transitive group, clopen
   argument; noetherian spaces are locally connected), the `TempObj` reduction (`GalFibreOI.lean`), and the induced-level
   algebra/geometry (`GalFibreOIInd.lean`: copy maps, lifting of geometric points, surjectivity of the model map onto a
