@@ -41,7 +41,8 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   inverse Kummer isomorphism). Its Gaussian element is **defined** as the Kummer class of the
   field-side values `q_v^{j²}`, not computed from the theta class of `Π_v` (gaps in
   `Multiradial/PsiLGP.lean`; WP-GAP's fourth conjunct of `Thm311i` only compares it with the theta
-  class of `Π_v`: `gaussEt^ℓ` up to sign, on open subgroups, `MonoTheta/PsiGaussPiV.lean`), so as a set (b') is the same as the positions of the field-side
+  class of `Π_v`: `gaussEt^ℓ` up to sign, on open subgroups, `MonoTheta/PsiGaussPiV.lean`), so
+  as a set (b') is the same as the positions of the field-side
   `Ψ⊥` (`Raw.splitPosRun_eq_perpAt`). Since WP-RAW3 the copies of `Ism` act on the
   non-archimedean packets, and since WP-RAW4 the `ℤ/2`-copies act on the genuine archimedean
   packets (`LogShell/ArcIsmPacket.lean`); both fix the integral structures and the log-volumes
@@ -256,13 +257,14 @@ from the theta class of `Π_v`, WP-PSI; the (Ind2)-action is trivial on (b) `gau
 Fourth conjunct (WP-GAP, datum (b); IUT III Thm. 3.11 (i)(b), Prop. 3.5 (i), (ii)(c)): at every
 `v ∈ V^bad`, for every label `j` and level `m`, `MonoTheta.PsiGaussFromPiV hv j m` (proved by
 `MonoTheta.psiGaussFromPiV` from `h.1.pivCountable`, `h.1.pivGalSurj`): on an
-open subgroup `Fix(T) ∩ Fix(μ_{m+1})` of `G_{K_v}`, the ratio of the theta class `thetaClassV` of the
-genuine `Π_v` at moved evaluation elements labelled `j + 1` and `0` is, for every `K_v`-embedding
-`ψ : \bar{ℚ}_p → k̄`, the value of the mod-`(m+1)` Kummer class `(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`,
-where `gaussEt` is the Gaussian element of WP-PSI's `Ψ⊥_LGP`. This compares two independent
-constructions; it does **not** compute `Ψ⊥_LGP` from `Π_v`: `gaussEt` is still **defined** from
-`D.qroot`, only its `ℓ`-th power up to the undetermined sign `svSign` enters, and only on an open
-subgroup, modulo `m + 1` (which does not determine `gaussEt`). -/
+open subgroup `Fix(T) ∩ Fix(μ_{m+1})` of `G_{K_v}`, the ratio of the theta class `thetaClassV` of
+the genuine `Π_v` at moved evaluation elements labelled `j + 1` and `0` is, for every
+`K_v`-embedding `ψ : \bar{ℚ}_p → k̄`, the value of the mod-`(m+1)` Kummer class
+`(κ(svSign)^{j+1}·gaussEt_j^ℓ)^{−1}`, where `gaussEt` is the Gaussian element of WP-PSI's
+`Ψ⊥_LGP`. This compares two independent constructions; it does **not** compute `Ψ⊥_LGP` from
+`Π_v`: `gaussEt` is still **defined** from `D.qroot`, only its `ℓ`-th power up to the undetermined
+sign `svSign` enters, and only on an open subgroup, modulo `m + 1` (which does not determine
+`gaussEt`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
