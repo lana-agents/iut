@@ -26,8 +26,10 @@ WP-MFT the two statements replace `PivModelFibreTrans D v` as conjuncts of `Phas
 
 **`pivModelFibreTrans_of_stein`** (proved, WP-SSN): since `SemistableNormal` is now **proved**
 (`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`), `PivModelFibreTrans D v` follows
-from `SteinGaloisFibreTrans` alone, which is the only one of the two left as a conjunct of
-`Phase1StripHyp`.
+from `SteinGaloisFibreTrans` alone. Since WP-SGF `SteinGaloisFibreTrans` is itself **proved**
+from the named published statement `SteinFactorisationAffine` ([Stacks, Tag 03H0];
+`SteinGaloisProof.steinGaloisFibreTrans_of_stein`, `PrimeStrip/SteinGaloisProof.lean`), which
+is the conjunct of `Phase1StripHyp` (`Input.lean`, accessor `Phase1StripHyp.pivModelFibreTrans`).
 
 **Uses**: of `D` only through `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`.
 -/
@@ -46,7 +48,8 @@ variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 `X̲_v` (`ModelFibreTransOI`, `PrimeStrip/GalFibreOI.lean`; a statement about models and special
 fibres only; not a verbatim published statement). It implies `PivGalSurj`
 (`pivGalSurj_of_pivModelFibreTrans`). Since WP-MFT **proved** from the named statements
-`SteinGaloisFibreTrans`, `SemistableNormal` (`pivModelFibreTrans_of_classical`); the paper
+`SteinGaloisFibreTrans`, `SemistableNormal` (`pivModelFibreTrans_of_classical`; both proved
+since WP-SSN, WP-SGF, the latter from `SteinFactorisationAffine`); the paper
 argument recorded here before WP-MFT (quotient of the model of `G` by the automorphisms over
 `B_H`) is replaced by the Stein factorisation of `f.ψ` itself (`PrimeStrip/ModelFibreStein.lean`),
 and the automorphisms over `f` are tfg's twisted automorphisms of the `OrbGal` normal forms
@@ -82,8 +85,9 @@ lemma injective_algebraMap_DGv :
 /-- **`PivModelFibreTrans` from the two named classical statements** (proved):
 `modelFibreTransOI_of_classical` at `DGv D v` (`A` trivial, `subsingleton_DGv_A_inst`; `R ⊆ Ω`).
 **Uses** of `D`: only `K_v`, the presentation `DGv D v` of `X̲_v` and the field `Ω`. The inputs
-`SteinGaloisFibreTrans`, `SemistableNormal` are named classical statements (not verbatim
-published, see `PrimeStrip/ModelFibreStein.lean`). -/
+`SteinGaloisFibreTrans`, `SemistableNormal` are statements which are not verbatim published (see
+`PrimeStrip/ModelFibreStein.lean`); both are proved (WP-SSN; WP-SGF from the published
+`SteinFactorisationAffine`). -/
 theorem pivModelFibreTrans_of_classical (hS : SteinGaloisFibreTrans.{0})
     (hN : SemistableNormal.{0}) : PivModelFibreTrans D v := by
   haveI : Algebra.Smooth (Kv D v) (DGv D v).R := Pi1.Orbifold.GaloisData.smooth_R _
@@ -92,8 +96,9 @@ theorem pivModelFibreTrans_of_classical (hS : SteinGaloisFibreTrans.{0})
 
 /-- **`PivModelFibreTrans` from `SteinGaloisFibreTrans` alone** (proved, WP-SSN):
 `pivModelFibreTrans_of_classical` with the proved `semistableNormal`
-(`PrimeStrip/SemistableNormalProof.lean`). `SteinGaloisFibreTrans` is a named classical statement
-(not verbatim published, see `PrimeStrip/ModelFibreStein.lean`). -/
+(`PrimeStrip/SemistableNormalProof.lean`). `SteinGaloisFibreTrans` is not a verbatim published
+statement (see `PrimeStrip/ModelFibreStein.lean`); it is proved from the published
+`SteinFactorisationAffine` in `PrimeStrip/SteinGaloisProof.lean` (WP-SGF). -/
 theorem pivModelFibreTrans_of_stein (hS : SteinGaloisFibreTrans.{0}) : PivModelFibreTrans D v :=
   pivModelFibreTrans_of_classical D v hS semistableNormal
 

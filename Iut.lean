@@ -709,6 +709,10 @@ import Iut.Multiradial.PrimeStrip.QbarExtension
 import Iut.Multiradial.PrimeStrip.Rebase
 import Iut.Multiradial.PrimeStrip.RlfClass
 import Iut.Multiradial.PrimeStrip.SemistableNormalProof
+import Iut.Multiradial.PrimeStrip.SteinGalois
+import Iut.Multiradial.PrimeStrip.SteinGaloisAlg
+import Iut.Multiradial.PrimeStrip.SteinGaloisProof
+import Iut.Multiradial.PrimeStrip.SteinGaloisScheme
 import Iut.Multiradial.PrimeStrip.Strip
 import Iut.Multiradial.PrimeStrip.TauLiftBad
 import Iut.Multiradial.PrimeStrip.TempDeckAut

@@ -48,6 +48,11 @@ Corollary 2.2 ((P1)–(P7)); [GenEll] Lemma 3.1, 3.5; [CanLift] Prop. 2.7.
 * **Update (WP-SSN):** `SemistableNormal` is **proved** (`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`,
   standard axioms) and is no longer a conjunct of `Phase1StripHyp`; of the two WP-MFT statements only
   `SteinGaloisFibreTrans` remains (`pivModelFibreTrans_of_stein`; `Plans/MR30Phase1.md` §3.2 row WP-SSN).
+* **Update (WP-SGF, PR #148):** `SteinGaloisFibreTrans` is **proved** from the named **published** statement
+  `SteinFactorisationAffine` ([Stacks, Tag 03H0], the Stein factorisation over an affine noetherian base;
+  `steinGaloisFibreTrans_of_stein`), which replaces it in `Phase1StripHyp`. So at `V^bad` the non-vacuity of `thm311`
+  depends, besides the four WP-PLC statements, only on this published theorem (no longer on a statement that was
+  "possibly false as formalised"); `Plans/MR30Phase1.md` §3.2 row WP-SGF.
 * **Update (WP-GALOI, PR #130): `Phase1Hyp D` is no longer known to be false.** `PivGalSurj` is now
   stated for tfg's open-immersion class `galOI` (`GalFibreSurjOI`, not proved, no refutation known), and
   WP-GFS2's counterexample is not in `galOI` (`not_galOI_coverTateObj`, proved). The refutation below
