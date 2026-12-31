@@ -625,6 +625,7 @@ import Iut.Multiradial.MonoTheta.ThetaEvalMove
 import Iut.Multiradial.MonoTheta.ThetaMonoid
 import Iut.Multiradial.MonoTheta.ThetaRootV
 import Iut.Multiradial.MonoTheta.ThetaYddV
+import Iut.Multiradial.MonoTheta.VertexAbOpen
 import Iut.Multiradial.PrimeStrip.Arc
 import Iut.Multiradial.PrimeStrip.ArcBlack
 import Iut.Multiradial.PrimeStrip.ArcCor53
