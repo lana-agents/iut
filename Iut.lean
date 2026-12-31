@@ -223,6 +223,7 @@ import Iut.EtaleTheta.Env.ThetaTower
 import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
+import Iut.EtaleTheta.GaussPoint
 import Iut.EtaleTheta.GaussTate
 import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.IotaGalois
