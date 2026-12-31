@@ -128,12 +128,12 @@ statements, from which `PivModelFibreTrans` (WP-GFSOI) is proved
 (`pivModelFibreTrans_of_classical`); since WP-SSN `SemistableNormal` is **proved**
 (`semistableNormal`) and no longer a conjunct (`pivModelFibreTrans_of_stein`); and from it the
 former conjunct `PivGalSurj` (tempered Galois theory for `galOI`, WP-GALOI,
-`pivGalSurj_of_pivModelFibreTrans`). It has a line of its own in `scripts/debts.txt`. The former form `PivGalSurjO` (tfg's
-class `galO`) is false as formalised unless one of two named inputs fails (WP-GFS2,
-`PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`); its counterexample is not in `galOI`
-(`PrimeStrip/GalOICounter.lean`), and no refutation of the current `Phase1StripHyp D` is known.
-(The former conjunct `PivRatPoint`, a place over a rational point of `X̲_v`, is proved:
-`PrimeStrip.pivRatPoint`, see `Plans/MR30Phase1.md` §3.2.)
+`pivGalSurj_of_pivModelFibreTrans`). It has a line of its own in `scripts/debts.txt`. The
+former form `PivGalSurjO` (tfg's class `galO`) is false as formalised unless one of two named
+inputs fails (WP-GFS2, `PrimeStrip/PivGalSurjFalse.lean`, `not_pivGalSurjO`); its counterexample
+is not in `galOI` (`PrimeStrip/GalOICounter.lean`), and no refutation of the current
+`Phase1StripHyp D` is known. (The former conjunct `PivRatPoint`, a place over a rational point of
+`X̲_v`, is proved: `PrimeStrip.pivRatPoint`, see `Plans/MR30Phase1.md` §3.2.)
 -/
 
 noncomputable section
