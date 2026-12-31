@@ -15,8 +15,9 @@ over `G_v`, `C_v = [(E_v ∖ {O}) / ±1]` the `K_v`-core of `X̲_v` ([AbsTopII] 
 number fields the same statement is MR8's `HemiCore.hemi_selfComm`. Here it is **proved** from
 MR7's `hDGCp` (the existence half of the rel-isom-DGC over the finite extensions of `ℚ_{p_v}`,
 [LocAn] Thm A) and the condition `j(E_F) ∉ excJ` of IUT I Def. 3.1 (`hj`, the same explicit
-hypothesis as in MR8's `DStarCore`/`AutCK`; `DStarCore.j_notMem_excJ` derives it from pi1's named
-statement `CanLift27ArithNonCM`):
+hypothesis as in MR8's `DStarCore`/`AutCK`; `DStarCore.j_notMem_excJ` derives it from
+`CanLift27ArithNonCMAlgClosed`, IUT I Def 3.1 (d) (`CKu_core`) and the proved ascent
+`CoreAscent.isCoreOf_hemi_baseChange`):
 
 * generic transport (any `K` of characteristic `0`): `kbarHemi_piConstX_core` (iut's `piConstX` of
   `C = [(E ∖ {O}) / ±1]` is curves-jacobian's `piConstC` under `genuinePi1HemiEquiv` and

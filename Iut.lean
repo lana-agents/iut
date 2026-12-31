@@ -16,6 +16,8 @@ import Iut.Abc.P24Table
 import Iut.Abc.Target
 import Iut.Anabelian.AdicCompletion
 import Iut.Anabelian.CanLift
+import Iut.Anabelian.CanLiftArithClosed
+import Iut.Anabelian.CoreAscent
 import Iut.Anabelian.CoreOfJ
 import Iut.Anabelian.Existence
 import Iut.Anabelian.Genuine.Basic
@@ -184,6 +186,7 @@ import Iut.EtaleTheta.CuspCount
 import Iut.EtaleTheta.CyclotomicEnvelope
 import Iut.EtaleTheta.DiscreteRigidity
 import Iut.EtaleTheta.DivCocycle
+import Iut.EtaleTheta.DivFull
 import Iut.EtaleTheta.Env.AutKernel
 import Iut.EtaleTheta.Env.BiTheta
 import Iut.EtaleTheta.Env.CocycleExtend
@@ -597,6 +600,7 @@ import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
+import Iut.Multiradial.MonoTheta.DivLineLevel
 import Iut.Multiradial.MonoTheta.Env
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid

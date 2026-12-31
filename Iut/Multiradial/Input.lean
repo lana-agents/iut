@@ -8,6 +8,7 @@ import Iut.Multiradial.PrimeStrip.ArcRigid
 import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.PiToGGood
 import Iut.Multiradial.PrimeStrip.PivBadH3
+import Iut.Multiradial.PrimeStrip.PivEtaleCountable
 import Iut.Multiradial.PrimeStrip.PivLevelCofinalModels
 import Iut.Multiradial.PrimeStrip.PivModelFibreTrans
 import Iut.Multiradial.PrimeStrip.RlfClass
@@ -99,45 +100,57 @@ abbrev Ind2 : Type := Ind2Group (lstar D) (Vall D) (IsmAll D)
 /-! ### Named hypotheses of Phase I (moved from `Main.lean`, WP-Λ2) -/
 
 /-- **Phase I hypotheses for the Kummer theory of prime-strips** (named debts of
-`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad`
-the four statements on finite étale covers and regular models of `X̲_v` of WP-PLC
-(`PrimeStrip/PivLevelCofinalModels.lean`): `PivEtaleCountable` and `PivModelsCountable` (**not
-published in this form**; consequences of [SGA1] and Krasner's lemma, resp. of [Liu] §9.2–9.3),
-`PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7), and
-(since WP-SGF) the named **published** statement `SteinFactorisationAffine` (the Stein
-factorisation of a proper morphism to the spectrum of a noetherian ring: finiteness of
-`R → Γ(X, 𝒪_X)` and connectedness of the fibres of `X → Spec Γ(X, 𝒪_X)`; [Stacks, Tag 03H0] read
-over an affine base with [Stacks, Tag 01LY], [EGA III₁] (4.3.3), (4.3.1)),
-`PrimeStrip/SteinGalois.lean`. It replaces the conjunct `SteinGaloisFibreTrans` of WP-MFT (not a
-verbatim published statement), which is now **proved** from it
-(`SteinGaloisProof.steinGaloisFibreTrans_of_stein`, `PrimeStrip/SteinGaloisProof.lean`, with
-Mathlib's `Algebra.IsInvariant.exists_smul_of_under_eq` for [Bourbaki AC] V §2 no. 2 Thm. 2;
-accessor `Phase1StripHyp.steinGaloisFibreTrans`). With the second WP-MFT statement
-`SemistableNormal` (semistable models are normal; **proved** since WP-SSN,
-`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`) `SteinGaloisFibreTrans` gives
-the former conjunct `PivModelFibreTrans` (WP-GFSOI), which is therefore **proved**
+`scripts/debts.txt`): `DeltaCharacteristic` ([AbsAnab] Lemma 1.3.8) at `V^non`, and at `V^bad` three
+of the four statements on finite étale covers and regular models of `X̲_v` of WP-PLC
+(`PrimeStrip/PivLevelCofinalModels.lean`): `PivModelsCountable` (**not published in this form**;
+expected consequence of [Liu] §9.2–9.3, reduction not formalised: no blow-ups in the stack),
+`PivRegularModel` (Lipman, Lichtenbaum, Zariski), `PivResolveIndet` ([Liu] Thm. 9.2.7); in place of
+the fourth, `PivEtaleCountable` (**not published in this form**), since WP-PMC the two published
+inputs from which WP-ETC **proves** it (`pivEtaleCountable_of_published`,
+`PrimeStrip/PivEtaleCountable.lean`; accessor `Phase1StripHyp.pivEtaleCountable`): `PivAbsGaloisTFG
+D v` (`Gal(K̄_v/K_v)` topologically finitely generated; Jannsen–Wingberg 1982, Diekert 1984) and
+`SmoothCurvePi1TFG.{0}` (`π₁ᵉᵗ` of a smooth affine curve over an algebraically closed field of
+characteristic `0` is topologically finitely generated; [SGA1] Exp. XIII Cor. 2.12, **not
+verbatim**: needs the smooth compactification and tameness in characteristic `0`; independent of `D`
+and `v`); and (since WP-SGF) the named **published** statement `SteinFactorisationAffine` (the Stein
+factorisation of a proper morphism to the spectrum of a noetherian ring: finiteness of `R → Γ(X,
+𝒪_X)` and connectedness of the fibres of `X → Spec Γ(X, 𝒪_X)`; [Stacks, Tag 03H0] read over an
+affine base with [Stacks, Tag 01LY], [EGA III₁] (4.3.3), (4.3.1)), `PrimeStrip/SteinGalois.lean`. It
+replaces the conjunct `SteinGaloisFibreTrans` of WP-MFT (not a verbatim published statement), which
+is now **proved** from it (`SteinGaloisProof.steinGaloisFibreTrans_of_stein`,
+`PrimeStrip/SteinGaloisProof.lean`, with Mathlib's `Algebra.IsInvariant.exists_smul_of_under_eq` for
+[Bourbaki AC] V §2 no. 2 Thm. 2; accessor `Phase1StripHyp.steinGaloisFibreTrans`). With the second
+WP-MFT statement `SemistableNormal` (semistable models are normal; **proved** since WP-SSN,
+`semistableNormal`, `PrimeStrip/SemistableNormalProof.lean`) `SteinGaloisFibreTrans` gives the
+former conjunct `PivModelFibreTrans` (WP-GFSOI), which is therefore **proved**
 (`pivModelFibreTrans_of_stein`, `Phase1StripHyp.pivModelFibreTrans`); `PivModelFibreTrans` had
-replaced the conjunct `PivGalSurj`
-(tempered Galois theory for `galOI`, WP-GALOI), which is
-**proved** from it (`pivGalSurj_of_pivModelFibreTrans`, `Phase1StripHyp.pivGalSurj`); the
-`galO` form `PivGalSurjO` is refuted modulo `TateLevelGalV`, `FourGonCoverV`
-(`PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL
-the countability input `PivCountable` is proved from `PivLevelCofinal`; since WP-PLC
-`PivLevelCofinal` is proved from the four statements (`pivLevelCofinal_of_classical`,
-`Phase1StripHyp.pivLevelCofinal`) and is no longer a conjunct. -/
+replaced the conjunct `PivGalSurj` (tempered Galois theory for `galOI`, WP-GALOI), which is
+**proved** from it (`pivGalSurj_of_pivModelFibreTrans`, `Phase1StripHyp.pivGalSurj`); the `galO`
+form `PivGalSurjO` is refuted modulo `TateLevelGalV`, `FourGonCoverV`
+(`PrimeStrip/PivGalSurjFalse.lean`). Since WP-CTBL the countability input `PivCountable` is proved
+from `PivLevelCofinal`; since WP-PLC `PivLevelCofinal` is proved from the four statements
+(`pivLevelCofinal_of_classical`, `Phase1StripHyp.pivLevelCofinal`) and is no longer a conjunct. -/
 def Phase1StripHyp : Prop :=
   (∀ v : Vnon D, DeltaCharacteristic D v) ∧
-    ∀ v : Vnon D, v ∈ D.VBad → (PivEtaleCountable D v ∧ PivRegularModel D v ∧
+    ∀ v : Vnon D, v ∈ D.VBad → (PivAbsGaloisTFG D v ∧ PivRegularModel D v ∧
       PivResolveIndet D v ∧ PivModelsCountable D v) ∧
-        SteinFactorisationAffine.{0}
+        SmoothCurvePi1TFG.{0} ∧ SteinFactorisationAffine.{0}
+
+variable {D} in
+/-- `PivEtaleCountable D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from the conjuncts
+`PivAbsGaloisTFG D v` and `SmoothCurvePi1TFG.{0}`, `pivEtaleCountable_of_published`; WP-ETC,
+WP-PMC). Since WP-PMC `PivEtaleCountable` is no longer a conjunct. -/
+theorem Phase1StripHyp.pivEtaleCountable (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
+    PivEtaleCountable D v :=
+  pivEtaleCountable_of_published D v (h.2 v hv).1.1 (h.2 v hv).2.1
 
 variable {D} in
 /-- `PivLevelCofinal D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved,
-`pivLevelCofinal_of_classical`). -/
+`pivLevelCofinal_of_classical`, with `Phase1StripHyp.pivEtaleCountable`). -/
 theorem Phase1StripHyp.pivLevelCofinal (h : Phase1StripHyp D) (v : Vnon D) (hv : v ∈ D.VBad) :
     PivLevelCofinal D v :=
-  pivLevelCofinal_of_classical D v (h.2 v hv).1.1 (h.2 v hv).1.2.1 (h.2 v hv).1.2.2.1
-    (h.2 v hv).1.2.2.2
+  pivLevelCofinal_of_classical D v (h.pivEtaleCountable v hv) (h.2 v hv).1.2.1
+    (h.2 v hv).1.2.2.1 (h.2 v hv).1.2.2.2
 
 variable {D} in
 /-- `SteinGaloisFibreTrans.{0}` from `Phase1StripHyp` at any `v ∈ V^bad` (proved from the
@@ -146,7 +159,7 @@ WP-SGF). The statement does not depend on `D` or `v`; `v ∈ V^bad` is only need
 conjunct. -/
 theorem Phase1StripHyp.steinGaloisFibreTrans (h : Phase1StripHyp D) (v : Vnon D)
     (hv : v ∈ D.VBad) : SteinGaloisFibreTrans.{0} :=
-  SteinGaloisProof.steinGaloisFibreTrans_of_stein (h.2 v hv).2
+  SteinGaloisProof.steinGaloisFibreTrans_of_stein (h.2 v hv).2.2
 
 variable {D} in
 /-- `PivModelFibreTrans D v` at `v ∈ V^bad` from `Phase1StripHyp` (proved from

@@ -14,8 +14,11 @@ Galois presentation of `X̲_v`. This file **proves** it from four named statemen
 finite étale covers of `X̲_v` and their regular projective models (`pivLevelCofinal_of_classical`).
 Two of them (`PivEtaleCountable`, `PivModelsCountable`) are **not published in this form**; all
 four are consequences of published theorems (sources below), but each assembles several of them,
-and none of these combination steps is formalised. `Phase1StripHyp` (`Input.lean`) now contains
-the four statements instead of `PivLevelCofinal`.
+and none of these combination steps is formalised here. `Phase1StripHyp` (`Input.lean`) contains
+`PivRegularModel`, `PivResolveIndet`, `PivModelsCountable` instead of `PivLevelCofinal`; the fourth
+statement `PivEtaleCountable` is **proved** (WP-ETC, `PrimeStrip/PivEtaleCountable.lean`,
+`pivEtaleCountable_of_published`) from `PivAbsGaloisTFG` and `SmoothCurvePi1TFG`, which replace it
+in `Phase1StripHyp` since WP-PMC (accessor `Phase1StripHyp.pivEtaleCountable`).
 
 ## The proved reduction
 
@@ -64,8 +67,9 @@ Numbering of [Liu] (*Algebraic Geometry and Arithmetic Curves*, OUP 2002) and [L
   conjugation), the exact sequence `1 → π₁(X̲_{\bar K}) → π₁(X̲) → G_K → 1` ([SGA1] Exp. IX,
   Thm. 6.1), topological finite generation of `π₁(X̲_{\bar K})` in characteristic `0` ([SGA1]
   Exp. XIII, Cor. 2.12), finitely many extensions of a `p`-adic field of each degree (Krasner;
-  [Lang] Ch. II, §5, Prop. 14). Elementary combination, not formalised: then `π₁(X̲)` has only
-  finitely many open subgroups of each index.
+  [Lang] Ch. II, §5, Prop. 14). Elementary combination: then `π₁(X̲)` has only
+  finitely many open subgroups of each index. For the ring of `X̲_v` this is **proved** in
+  `PrimeStrip/PivEtaleCountable.lean` (WP-ETC) from `PivAbsGaloisTFG` and `SmoothCurvePi1TFG`.
 * `RegularModelExists O R`: a nontrivial connected finite étale `R`-algebra `B` has a good model.
   Sources: Lipman's desingularization of excellent two-dimensional schemes (J. Lipman,
   *Desingularization of two-dimensional schemes*, Ann. Math. 107 (1978); [Liu] Thm. 8.3.44,
@@ -79,13 +83,31 @@ Numbering of [Liu] (*Algebraic Geometry and Arithmetic Curves*, OUP 2002) and [L
   ([Liu] Cor. 4.1.17), elimination of indeterminacy of a rational map from a regular fibred
   surface to a projective `O`-scheme by blowing up closed points ([Liu] Thm. 9.2.7), regularity
   of such blow-ups ([Liu] Thm. 8.1.19).
-* `GoodModelsCountable O R` (**not published in this form**): the good models of `B` are
-  countably many up to isomorphism over `O` compatible with `j`. Sources: two good models are
-  dominated by an iterated blow-up of the first at closed points ([Liu] Thm. 9.2.7); a birational
-  morphism of regular fibred surfaces is a composition of blow-ups of closed points ([Liu]
-  Thm. 9.2.2), so a good model is obtained from such an iterated blow-up by contracting
-  exceptional curves (finitely many choices; Castelnuovo, [Liu] Thm. 9.3.8); the special fibres
-  are of finite type over the finite residue field, hence have countably many closed points.
+* `GoodModelsCountable O R` (**not published in this form**; expected true; **not reduced**,
+  WP-ETC and WP-PMC): the good models of `B` are countably many up to isomorphism over `O`
+  compatible with `j`. Published route (WP-PMC analysis; [Liu] statements quoted from memory,
+  **(verify)**): fix a good model `X₀` of `B`. (1) For a good model `(c, j)` the rational map
+  `X₀ ⇢ c` extending the identity of `Spec B` becomes a morphism after a finite sequence
+  `X_n → ⋯ → X₀` of blow-ups at closed points ([Liu] Thm. 9.2.7, elimination of indeterminacy:
+  for a regular fibred surface `X → S` and a rational map `X ⇢ Y` to a projective `S`-scheme).
+  (2) The birational morphism `X_n → c` of regular fibred surfaces is a composition of blow-ups
+  at closed points ([Liu] Thm. 9.2.2, factorization theorem), so `c` is obtained from `X_n` by
+  contracting a set of irreducible components of the special fibre of `X_n` (finitely many), and
+  is determined up to isomorphism by `X_n` and that set (uniqueness of contractions of normal
+  fibred surfaces; source not checked, [Liu] §8.3 **(verify)**; existence of contractions,
+  Castelnuovo's criterion [Liu] Thm. 9.3.8, is not needed). (3) The special fibre of each `X_i`
+  is of finite type over the **finite** residue field, hence has countably many closed points, and
+  a blow-up at a closed point is determined up to isomorphism by the point (universal property).
+  So the pairs `(c, j)` are indexed, up to isomorphism, by finite sequences of closed points and
+  finite sets of components: countably many. The countability comes only from (3): `O_{K_v}` is
+  uncountable, so counting finitely many defining equations of `c ⊆ ℙ^m_O` does not work.
+  **What a formal reduction needs** (none of it is in Mathlib or tfg): the blow-up of a scheme at a
+  closed point (Mathlib has `ReesAlgebra` and `Proj` of a graded ring, but neither blow-ups of
+  non-affine schemes nor their universal property), the fact that a blow-up of a `ModelCode` scheme
+  is again (isomorphic to) a `ModelCode` scheme, regular fibred surfaces, exceptional curves and
+  contractions; then (1), (2) and the uniqueness of contractions as named inputs, stated for those
+  objects (Mathlib has `Scheme.RationalMap`); (3) is elementary and provable. [Liu] is not in
+  `references/`, so the statements cannot be quoted verbatim here.
 
 All four are expected true for `R` the ring of `X̲_v`, a hyperbolic curve over the `p`-adic field
 `K_v` (for the countability statements the finiteness of the residue field and of the extensions
@@ -517,9 +539,11 @@ section Theta
 
 variable (D : InitialThetaData.{0}) (v : FinitePlace ↥(fieldOfModuli D.F D.E))
 
-/-- **Named debt `PivEtaleCountable`** (WP-PLC; **not published in this form**, a consequence of
+/-- **`PivEtaleCountable`** (WP-PLC; **not published in this form**, a consequence of
 [SGA1] Exp. V, IX Thm. 6.1, XIII Cor. 2.12 and Krasner's lemma, module docstring):
-`EtaleCountable` for the ring of `X̲_v` (its Galois presentation `DGv D v`). -/
+`EtaleCountable` for the ring of `X̲_v` (its Galois presentation `DGv D v`). **Proved** (WP-ETC,
+`pivEtaleCountable_of_published`) from `PivAbsGaloisTFG D v` and `SmoothCurvePi1TFG`, which
+replace it in `Phase1StripHyp` since WP-PMC; no longer a named debt. -/
 def PivEtaleCountable : Prop := EtaleCountable (DGv D v).R
 
 /-- **Named debt `PivRegularModel`** (WP-PLC; assembled from published theorems of Lipman,
@@ -534,9 +558,11 @@ of `X̲_v`. -/
 def PivResolveIndet : Prop :=
   ResolveIndeterminacy (canonicalValuationSubring (Kv D v)) (DGv D v).R
 
-/-- **Named debt `PivModelsCountable`** (WP-PLC; **not published in this form**, a consequence
-of [Liu] Thm. 9.2.7, Thm. 9.2.2 and the finiteness of the residue field, module docstring):
-`GoodModelsCountable` over `O_{K_v}` for the ring of `X̲_v`. -/
+/-- **Named debt `PivModelsCountable`** (WP-PLC; **not published in this form**; expected true, an
+expected consequence of [Liu] Thm. 9.2.7, Thm. 9.2.2, the uniqueness of contractions and the
+finiteness of the residue field, [Liu] numbering **(verify)**; not reduced (WP-ETC, WP-PMC): the
+reduction needs blow-ups of schemes, which are not in Mathlib or tfg; module docstring):
+`GoodModelsCountable` over `O_{K_v}` for the ring of `X̲_v`. A conjunct of `Phase1StripHyp`. -/
 def PivModelsCountable : Prop :=
   GoodModelsCountable (canonicalValuationSubring (Kv D v)) (DGv D v).R
 
