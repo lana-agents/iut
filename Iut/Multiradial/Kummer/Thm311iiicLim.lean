@@ -36,7 +36,8 @@ Generic part: `MonoTheta/KummerLevel.lean`. At the genuine objects (`k = K_v`, `
 * `J_L = aug⁻¹(G_L) ⊆ Π_v`, the augmentation `J_L → G_L`, `Π_Ÿ̲ ∩ J_L`;
 * classes `Π_Ÿ̲ ∩ J_L → μ_N` modulo coboundaries, the Kummer map `kum_L : L^× → ∏_N Cls_L N` of
   `L` (chosen roots; classes independent of them);
-* `M^×_TM(J_L) = kum_L(O^×_L)`, `O^×_L` the units of `L` integral with their inverses over `O_{K_v}`;
+* `M^×_TM(J_L) = kum_L(O^×_L)`, `O^×_L` the units of `L` integral, with their inverses, over
+  `O_{K_v}`;
 * `∞θ(J_L)` = the restriction of WP-iii3's `∞θ_env` to `Π_Ÿ̲ ∩ J_L`;
 * `∞Ψ_env(J_L) = M^×_TM(J_L) · ∞θ(J_L)^ℕ` (`envL`), the transition maps `J_L ⊇ J_{L'}` by
   restriction, and the direct limit `lim_L ∞Ψ^μ_env(J_L)` (Mathlib's `DirectLimit`).
@@ -109,7 +110,8 @@ variable (D v) in
 abbrev FinExtV : Type := FinExt (Kv D v) (OmV D v)
 
 /-- **`∞Ψ_env(J_L)`** at the genuine objects. -/
-abbrev envLV (h : ThetaYddCompatV hv) (L : FinExtV D v) : Submonoid (∀ N, ClsL (augV hv) (piYddV hv) L.1 N) :=
+abbrev envLV (h : ThetaYddCompatV hv) (L : FinExtV D v) :
+    Submonoid (∀ N, ClsL (augV hv) (piYddV hv) L.1 N) :=
   envL (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h) L.1
 
 /-- **`lim_L ∞Ψ^μ_env(J_L)`** at the genuine objects. -/

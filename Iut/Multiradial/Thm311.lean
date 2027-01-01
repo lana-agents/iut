@@ -519,7 +519,8 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   with `μ(Ω)` in place of `Πμ ⊗ Q/Z` (no cyclotomic rigidity), over the `J_L` only (not all open
   `J`), and on torsion only (`κ` above is not extended onto `O^{×μ}(G_v)`).
   Not stated: the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the
-  environments, (bv) with `Πμ ⊗ Q/Z` and the limit of the whole `∞Ψ_env`, (dv), the poly-isomorphisms
+  environments, (bv) with `Πμ ⊗ Q/Z` and the limit of the whole `∞Ψ_env`, (dv), the
+  poly-isomorphisms
   `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
@@ -587,7 +588,8 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
 `Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV` and
-WP-GAPJ's `Kummer.thm311iiicLimV` (all five from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`),
+WP-GAPJ's `Kummer.thm311iiicLimV` (all five from the WP-PLC conjuncts (via `PivCountable`),
+`PivGalSurj` in `Phase1StripHyp`),
 conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,

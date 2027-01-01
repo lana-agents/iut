@@ -58,7 +58,8 @@ steps added here are elementary group theory.
 ## Results, and how they hold (honesty requirement (2))
 
 * Generic (`Env.LimN`): `torsionOf_map_of_injective` (the torsion of an injective image is the
-  image of the torsion; since WP-GAPJ in `MonoTheta/KummerLevel.lean`) and `xmuOfHom_eq_one_iff` (for `φ` injective, `xmuOfHom φ S hS a = 1` iff
+  image of the torsion; since WP-GAPJ in `MonoTheta/KummerLevel.lean`) and
+  `xmuOfHom_eq_one_iff` (for `φ` injective, `xmuOfHom φ S hS a = 1` iff
   `a` is torsion); both **proved** (elementary group theory).
 * **`infPsiTors_eq_map_kumV`** (**proved**): `∞Ψ^μ_env = kumV(μ(K_v))`, `μ(K_v)` the torsion
   subgroup of `K_v^×`. Before this file only `kumV(μ(K_v)) ⊆ ∞Ψ^μ_env` was known
