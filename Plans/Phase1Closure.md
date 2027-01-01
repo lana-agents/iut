@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10148 declarations. Full closure (with proofs): 94927 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10289 declarations. Full closure (with proofs): 95183 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -20,9 +20,9 @@ Statement closure (types and bodies of definitions, no proofs): 10148 declaratio
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
 | `Init` | 226 | 1320 |
-| `Iut` | 5150 | 15976 |
+| `Iut` | 5287 | 16231 |
 | `LocalClassFieldTheory` | 256 | 2138 |
-| `Mathlib` | 2338 | 24621 |
+| `Mathlib` | 2342 | 24622 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
@@ -51,13 +51,13 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `PivResolveIndet` (max 9) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
 | `ElimIndetBlowUp` (max 17) | WP-PMC2 (published) | `Iut.Multiradial.PrimeStrip.BlowUp.ElimIndetBlowUp` | — | yes |
 | `PointBlowUpModel` (max 17) | WP-PMC2 (published, not verbatim) | `Iut.Multiradial.PrimeStrip.BlowUp.PointBlowUpModel` | — | yes |
-| `IsThetaRootModel` (max 10) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
+| `IsThetaRootModel` (max 12) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
 | `ModelFibreTrans` (max 21) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.ModelFibreTrans` | — | no |
 | `ModelFibreTransOI` (max 22) | WP-GFSOI (WP-MFT: proved for A trivial from SteinGaloisFibreTrans, SemistableNormal; WP-SSN: SemistableNormal proved) | `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` | — | no |
 | `SteinFactorisationAffine` (max 27) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
 | `CanLift27ArithNonCMAlgClosed` (max 19) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
 | `Phase1StripHyp` (max 57) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
-| `Phase1Hyp` (max 28) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
+| `Phase1Hyp` (max 33) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
