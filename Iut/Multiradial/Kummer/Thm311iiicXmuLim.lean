@@ -526,7 +526,8 @@ theorem xmuLimToMu_surjective : Function.Surjective (xmuLimToMu aug PYdd O θ h�
   intro x
   obtain ⟨u, rfl⟩ := QuotientGroup.mk_surjective x
   obtain ⟨L, a, rfl⟩ := exists_unitsLToΩ_eq (Ω := Ω) ι O hO u
-  exact ⟨xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a), xmuToMu_kumXmuL aug PYdd O θ hθ ι hO L a⟩
+  exact ⟨xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a),
+    xmuToMu_kumXmuL aug PYdd O θ hθ ι hO L a⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1000000 in
