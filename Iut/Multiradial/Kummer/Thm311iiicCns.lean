@@ -59,6 +59,11 @@ No new debt; `Phase1Hyp` is unchanged.
 
 ## Results, and how they hold (honesty requirement (2))
 
+* Generic: `mem_latticeG_top_iff` (**proved**; WP-A1's `mem_latticeG_iff_fixed` at `U = G_K` and
+  `fixed_top_iff`: the lattice of `G_K` consists of the classes of the units of `\bar{ℚ}_p` lying
+  in `K`), `oxMuMap_conjCont_of_mem` (WP-A1's `oxMuMap_inner_of_mem`), and `liftEquiv`,
+  `liftEquiv_mk`, `liftEquiv_injective`, `range_liftEquiv` (elementary group theory: the map
+  `X → M`, `e [a] ↦ f a`, for `e : A/S ≃* X` and `f` with kernel `S`).
 * `unitsKvToUnitGroup`, `oxBarKv`, `cnsKv`: `O^×_{K_v} → O^{×μ}(G_v)`, `a ↦ kumUnits v [ι a]`
   (**definitions**; `oxBarKv a = LogLink.unitOfKv v a` **by definition**).
 * `cnsKv_eq_one_iff` (**proved**; elementary: `ι` and `kumUnits v` are injective): its kernel is
