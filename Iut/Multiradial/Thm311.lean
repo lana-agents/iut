@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Kappa.Thm311iiid
+import Iut.Multiradial.Kummer.ArcUpperSemi
 import Iut.Multiradial.Kummer.FrobThetaV
 import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkBorel
@@ -356,6 +357,24 @@ Conjuncts (with how each holds):
   `B = ∏ A_i`. Still not covered: regions meeting the non-deep units (e.g. the whole log-shell),
   `R^ss`, `V^arc`; the log-link acts through the chosen coordinates `Φ`; it holds for every
   `F`-prime-strip alike (the log-link at `V^non` does not depend on the strip **by definition**).
+* (Ind3) at `V^arc`, the surjections "↠" (Prop. 3.5 (ii)(b); WP-GAP6, `Kummer.ArcUpperSemiArc`,
+  `Kummer/ArcUpperSemi.lean`; the **last** conjunct, (ii).18; proved by `Kummer.arcUpperSemiArc`,
+  no input from the hypothesis `h`). The archimedean log-link (Def. 1.1 (ii): `exp` is the
+  universal covering) is read in `ℂ` through the Kummer readings `LogLink.kummerRead`, and its
+  `m′`-th iterate, as a correspondence that only concerns units, relates `z` with `exp^[m′] z` when
+  all intermediate values are units (`LogLink.ArcChain`). Proved: the closed ball of radius `π`
+  contains a subset that `exp^[m′]` maps **onto** the units on which the iterate is defined
+  (`LogLink.arcIterDom m′`), for every `m′ ≥ 1`, in particular for the Kummer images of the units
+  of the arc constituents of the column's `F`-prime-strips; `arcIterDom 1` is the unit circle,
+  `arcIterDom 2 = {exp(±i)}`, `arcIterDom m′ = ∅` for `m′ ≥ 3` (so the clause is vacuous there);
+  and, in the coordinates `z/π` of the genuine packets of `Prc(n,∘D⊢_T)`, elementary tensors of
+  numbers of absolute value `≤ π` (one place per factor; units and the points of the `π`-balls)
+  lie in the datum `Raw.arcIntegralRun` (a tensor-norm computation). **Not:** the Kummer
+  isomorphism from the `F`-prime-strips to the packets at `V^arc` (not constructed; (1), (2) are
+  stated for complex numbers, not for images of units under a map of strips); the iterate built
+  from the vertical arrows (the universal covering of the units of `A_{†D_v}` is not constructed,
+  so the vertices `(n, m)`, `(n, m − m′)` are not compared); everything holds for every
+  `F`-prime-strip alike and is stable under the change of reading (complex conjugation).
 * (a) log-volumes, Prop. 3.9 (iv)(a), only on the **ambient realified product**
   `∏_j F^{⊛ℝ}_mod,j` of Prop. 3.7 (v) (WP-P39b, `ModFrob/LgpVol.lean`; `C^⊩_LGP`, `C^⊩_lgp`
   themselves are not constructed): the procession-normalised log-volume `lgpVol` (a
@@ -477,7 +496,7 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
             LogLink.logRingEquiv (pv D v)
                 (LogLink.logLinkUnits ((ht D (n, m)).FT (Kummer.labelAt (ht D (n, m)) t)) v
                   (LogLink.unitOfKv v u)) = 0) ∧
-      ∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (p : Nat.Primes)
+      (∀ (m : ℤ) (t : ZMod D.ℓ) (j : Fin (lstar D + 1)) (p : Nat.Primes)
         (c : Fin (j + 1) → Vp D p) (α : Fin (j + 1)) (σ : Type) [Finite σ]
         [MeasurableSpace (Kv D (c α).1)] [BorelSpace (Kv D (c α).1)]
         (Φ : letI : Algebra ℚ_[p] (Kv D (c α).1) := padicAlgebra (p := p) (c α).2
@@ -493,7 +512,8 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
                   (LogLink.unitOfKv (c α).1 (principalToUnitGroup hball_auto hx))) =
               LogLink.iotaV (c α).1 (padicLog (x i))) ∧
           packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S) =
-            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')
+            packetVol (coricProc D n) j p c (Kummer.kumPacket n j p '' S')) ∧
+      Kummer.ArcUpperSemiArc D n
 
 /-- **IUT III, Theorem 3.11 (iii), the pieces that are currently formalised** (`V^non` only):
 
@@ -655,7 +675,8 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
     thm311_ii_b_psiLGP, fun _ hv y => thm311_ii_b_psiLGP_units hv y,
     fun m t _ hv _ hx j u hu => thm311_ii_b_psiLGP_log (n, m) t hv hx j u hu,
     fun m t _ _ c α _ _ _ _ Φ _ hB hBS S S' hS hS' =>
-      Kummer.thm311_ii_a_packetLogLinkBorel D n m t c α Φ hB hBS S S' hS hS'⟩
+      Kummer.thm311_ii_a_packetLogLinkBorel D n m t c α Φ hB hBS S S' hS hS',
+    Kummer.arcUpperSemiArc D n⟩
 
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
