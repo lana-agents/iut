@@ -564,6 +564,7 @@ import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
+import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
@@ -626,6 +627,7 @@ import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerInj
+import Iut.Multiradial.MonoTheta.KummerLevel
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.PsiGaussPiV
 import Iut.Multiradial.MonoTheta.Rigidity
