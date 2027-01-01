@@ -71,7 +71,7 @@ theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D 
 
 -- WP-CYCR: three further inputs, NOT part of Phase1Hyp (see §3.1a)
 def Phase1HypCyc (D) : Prop :=
-  NikolovSegalLCSClosed.{0} ∧ ∀ (v : Vnon D) (hv : v ∈ D.VBad),
+  NikolovSegalLCSClosed.{0} ∧ ∀ v : Vnon D, v ∈ D.VBad →
     TateObject.TempSlimPiX … (Vv D v) (Vv_comap D v) ∧ DeltaXTwoGenEtV D v
 
 theorem thm311_cyc (h : Phase1Hyp D) (hc : Phase1HypCyc D) (v) (hv : v ∈ D.VBad)

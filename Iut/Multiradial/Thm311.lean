@@ -673,7 +673,7 @@ variable (D) in
 Kept separate from `Phase1Hyp` because of 3.; `thm311` does not take it (its conjunct
 `Kummer.Thm311iiicCycV` is an implication from these inputs at `v`). -/
 def Phase1HypCyc : Prop :=
-  EtaleTheta.Env.NikolovSegalLCSClosed.{0} ∧ ∀ (v : Vnon D) (hv : v ∈ D.VBad),
+  EtaleTheta.Env.NikolovSegalLCSClosed.{0} ∧ ∀ v : Vnon D, v ∈ D.VBad →
     EtaleTheta.TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v)
         (Vv_comap D v) ∧
       DeltaXTwoGenEtV D v
