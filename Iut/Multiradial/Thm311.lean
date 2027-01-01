@@ -731,9 +731,9 @@ on open subgroups, for `gaussEt^ℓ` up to sign; WP-GAP7 adds the multiplicative
 `Kummer.PsiLGPActV` of `Ψ^⊥_LGP` on the model packet summands: faithful, with its log-volume change
 `−N·(j+1)²·ord_p(q_v)·log p`, the action itself by construction); (ii) and (iii) are
 conjunctions of partial results, several of which hold by construction or by definition
-(labelled in `Thm311ii`, `Thm311iii`), with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
-of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
-`π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
+(labelled in `Thm311ii`, `Thm311iii`), with the Frobenius-like sides taken from the model;
+(iii) is only (a), the `F_mod`-insulation of (d) and the κ-coric part of (d) for the genuine
+pair (not reconstructed from an abstract `π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
 stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous); its
 cyclotomic-rigidity part `Kummer.Thm311iiicCycV` is an implication from three inputs not in
 `Phase1Hyp` (`Phase1HypCyc`, `thm311_cyc`).
