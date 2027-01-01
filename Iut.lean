@@ -565,6 +565,7 @@ import Iut.Multiradial.Kummer.ThetaLink3Nontriv
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
+import Iut.Multiradial.Kummer.Thm311iiicCyc
 import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.Thm311iiicXmuLim

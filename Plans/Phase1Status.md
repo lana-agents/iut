@@ -68,7 +68,21 @@ def Phase1Hyp (D) : Prop :=
     Iut.Anabelian.CanLift27ArithNonCMAlgClosed
 
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h
+
+-- WP-CYCR: three further inputs, NOT part of Phase1Hyp (see §3.1a)
+def Phase1HypCyc (D) : Prop :=
+  NikolovSegalLCSClosed.{0} ∧ ∀ v : Vnon D, v ∈ D.VBad →
+    TateObject.TempSlimPiX … (Vv D v) (Vv_comap D v) ∧ DeltaXTwoGenEtV D v
+
+theorem thm311_cyc (h : Phase1Hyp D) (hc : Phase1HypCyc D) (v) (hv : v ∈ D.VBad)
+    (hY : ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
+    EtThCor219Cyc hv N (thetaClassV hv N hY)
 ```
+
+`thm311`'s hypothesis is unchanged by WP-CYCR. Its (iii) contains the conjunct
+`Kummer.Thm311iiicCycV hv hY`, an **implication** from the three inputs of `Phase1HypCyc` at `v` to
+the cyclotomic rigidity at the theta class ([EtTh] Cor. 2.19 (i), the named statement `EtThCor219Cyc`);
+`thm311_cyc` discharges the antecedents by `Phase1HypCyc` (a pass-through of the conjunct).
 
 `Thm311i`, `Thm311ii`, `Thm311iii` are `def … : Prop` in `Thm311.lean`. Each is the conjunction of the
 statements of existing theorems, written out (no new mathematics). The proofs are the existing theorems
@@ -166,6 +180,7 @@ the unconditional single-place lemma `thm311_ii_a_upperSemi_non` of `Main.lean`.
 | `… ∧ Kummer.Thm311iiicTorsV hv hY` (WP-GAP2, `Kummer.thm311iiicTorsV`, `Kummer/Thm311iiicTors.lean`; same inputs) | (iii)(c) at `v ∈ V^bad`: (bv) of Thm 2.2 (ii) (`Πμ ⊗ Q/Z ⥲ ∞Ψ^μ_env`, IUT II Rem 1.5.2) and the `×μ`-Kummer isomorphisms of the diagram of Thm 2.2 (ii), **at the level `J = Π_v` only** | **Conditional on `ThetaYddCompatV hv`** (proved; inside the conjunct). Four conjuncts. (1) **Proved:** `∞Ψ^μ_env = kumV(μ(K_v))`, `μ(K_v)` the torsion of `K_v^×` (from WP-F2's `infPsiTors_eq'` and WP-KUMINJ's `kumV_injective`; before, only `⊆` was known). (2) An isomorphism `μ(K_v) ≃* ∞Ψ^μ_env` equal to `kumV` on elements (**formal** given (1) and the injectivity of `kumV`). (3) **Proved:** `kumXmuV a = 1 ↔ a ∈ μ(K_v)` (`a ∈ O^×_{K_v}`). (4) An isomorphism `O^×_{K_v}/μ(K_v) ≃* ∞Ψ^{×μ}_env` equal to `kumXmuV` on classes (**formal** given (3) and the surjectivity in `Thm311iiicV`). **Not** (bv) itself: the paper's torsion `Πμ ⊗ Q/Z` (all roots of unity, with `G_{K_v}`-action) lives on the direct limit over the open `J ⊆ Π_v`, which is not formed; at `J = Π_v` the torsion is `μ(K_v)` (its identification with the `G_{K_v}`-invariants of `μ_∞` is not formalised), and `Πμ` of the environments is not used. **Not** the vertical Kummer isomorphisms of Thm 2.2 (ii) either: the source `O^×_{K_v}/μ(K_v)` is field-theoretic (from `D`), not a Frobenius-like monoid of a Hodge theater, and there is no comparison with `Ψ^ss_cns(†F⊢_△)^{×μ}_v = O^{×μ}(G_v)` (built from the abstract `G_v`) |
 | `… ∧ Kummer.Thm311iiicCnsV hv hY` (WP-GAP3, `Kummer.thm311iiicCnsV`, `Kummer/Thm311iiicCns.lean`; same inputs, with WP-A1's local class field theory) | (iii)(c) at `v ∈ V^bad`: the final upper horizontal arrow `∞Ψ_env(†D>)^{×μ}_v ⥲ Ψ^ss_cns(†D⊢_△)^{×μ}_v` of the diagram of Thm 2.2 (ii), **at the level `J = Π_v` only** | **Conditional on `ThetaYddCompatV hv`** (proved; inside the conjunct). There is `κ : ∞Ψ^{×μ}_env →* O^{×μ}(G_v)` with: (1) `κ (kumXmuV a) = kumUnits v (unitOfKv v a)` for `a ∈ O^×_{K_v}` (**by definition** of `cnsKumV`; it determines `κ` since `kumXmuV` is surjective; its existence needs WP-GAP2's kernel); (2) **proved:** `κ` injective; (3) **proved:** `range κ = latticeG G_v ⊤`, the image of `O^×(G_v)` in `O^{×μ}(G_v)`, constructed from `G_v` alone (WP-A1's `mem_latticeG_iff_fixed`, Galois descent); (4) the image is fixed by the inner automorphisms of `G_v` (**formal** from (3)). **Not** the paper's arrow: built through the field `K_v` and the chosen `ι : K_v → \bar{ℚ}_p`, not by the group-theoretic algorithm of Prop 2.1 (vi) (`G_{K_v}` of the Galois presentation of `Π_v` is not compared with `G_v`); onto the lattice of `G_v` only, not onto `O^{×μ}(G_v)` (no direct limit over `J`); one map, not the poly-isomorphism; no Frobenius-like lower row |
 | `… ∧ Kummer.Thm311iiicLimV hv hY` (WP-GAPJ, `Kummer.thm311iiicLimV`, `Kummer/Thm311iiicLim.lean`, generic part `MonoTheta/KummerLevel.lean`; same inputs) | (iii)(c) at `v ∈ V^bad`: (bv) of Thm 2.2 (ii), `Πμ ⊗ Q/Z ⥲ ∞Ψ^μ_env` (IUT II Rem 1.5.2), **over the direct limit over `J`**, for the levels `J_L = aug⁻¹(G_L) ⊆ Π_v`, `L/K_v` finite in `Ω` | **Conditional on `ThetaYddCompatV hv`** (proved; inside the conjunct). WP-iii3's construction is repeated **generically at every level** `J_L` (`G_L ⊆ G_{K_v}` ≅ `Gal(k̄/L)`, `Π_Ÿ̲ ∩ J_L`, augmentation `J_L → G_L`, Kummer map `kum_L` of `L`, `M^×_TM(J_L) = kum_L(O^×_L)`, `∞θ` restricted to `J_L`, `∞Ψ_env(J_L) = M^×_TM(J_L)·∞θ(J_L)^ℕ`), with restriction maps. Six conjuncts. (1) **Proved:** `∞Ψ^μ_env(J_L) = kum_L(μ(L))` for every `L` (WP-F2's geometric nontriviality restricts to `J_L`, since geometric elements lie in every `J_L`; WP-KUMINJ's `kumHom_injective` applies to `L`, since `aug(Π_Ÿ̲ ∩ J_L) = aug(Π_Ÿ̲) ∩ G_L` has finite index in `G_L`). (2) **Proved:** `kum_L` injective. (3) **Proved:** restriction `Π_v ⊇ J_L` sends `kumV a` to `kum_L a` and WP-GAP2's `∞Ψ^μ_env` into `∞Ψ^μ_env(J_L)`. (4) **Proved:** restriction `J_L ⊇ J_{L'}` sends `kum_L a` to `kum_{L'} a`. (5) **Proved:** an isomorphism `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)` (Mathlib `DirectLimit`; **all** roots of unity) sending the class of `kum_L ζ` to `ζ` (level-wise torsion, compatibility of the Kummer isomorphisms with the transitions, every root of unity lies in `K_v(ζ)`). That `∞θ(J_L)` is the restriction of `∞θ_env` holds **by construction**. **Not:** all open `J` (only the `J_L`, those containing `ker aug`; the comparison of a general `J` with `J_{K_J}` is not formalised); the source is `μ(Ω)` (field side), not `Πμ ⊗ Q/Z` (no cyclotomic rigidity, debt `EtThCor219Cyc`); only the torsion is passed to the limit — not the whole `∞Ψ_env`, not the `×μ`-part, and WP-GAP3's `κ` is **not** extended to an isomorphism onto `O^{×μ}(G_v)` |
+| `… ∧ Kummer.Thm311iiicCycV hv hY` (WP-CYCR, `Kummer.thm311iiicCycV`, `Kummer/Thm311iiicCyc.lean`; same inputs, via WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`) | (iii)(c) at `v ∈ V^bad`: the cyclotomic rigidity of the mono-theta environments (cv), [EtTh] Cor. 2.19 (i) (`references/etth.txt` l.3384–3410), which by IUT III Rem. 2.2.1 (i) (`references/iut3.txt` l.3771–3785) the projective system of environments allows to reconstruct | **Conditional on `ThetaYddCompatV hv`** (proved; inside the conjunct) **and an implication**: `NikolovSegalLCSClosed.{0} → TempSlimPiX (at X̲_v) → DeltaXTwoGenEtV D v → ∀ N ≥ 1, EtThCor219Cyc hv N (thetaClassV hv N hY)`. **Proved** (pass-through of WP-DOV's `etThCor219Cyc_thetaClassV_of_pi`: WP-CYC's reduction, WP-TCT/WP-DLO's `thetaCommTempV_of_decomp`, WP-DOV's `decompOrdV`). The conclusion is substantive (all environments `M ≅ envD`, the algorithmic relation `IsCyc` (the paper's isomorphism of cyclotomes) pinned to `s^alg(l) ↦ x(l)⁻¹`), not true by definition. **Vacuous if an antecedent fails.** `TempSlimPiX` ([SemiAnbd] Ex 3.10) and `NikolovSegalLCSClosed` (Nikolov–Segal 2007, abstract only) are published; `DeltaXTwoGenEtV` ([SGA1] XIII 2.12) is published **only modulo an unformalised identification** (étale `π₁` of `Spec R_{K̄_v}` vs. `E_v ⊗ K̄_v ∖ O`), which is why the three are not added to `Phase1Hyp` (§3.1a). **Model caveat** (`EtThCor219Cyc` docstring): the inserted class is `η̈^Θ`, not its `ℓ`-th root (IUT I Def 3.1 (e)), so the pairing `l·Δ_Θ ⊗ ℤ/N → μ_N` is `ℓ` times an isomorphism, degenerate for `ℓ ∣ N`. **Not:** the reconstruction of `Π_μ` and `(l·Δ_Θ) ⥲ Π_μ` from an abstract projective system; compatibility over `N` (Cor 2.19 (ii), discrete rigidity); WP-GAPJ's `μ(Ω)` is **not** upgraded to `Πμ ⊗ Q/Z` (model caveat; surjectivity of the pairing and compatibility over `N` not formalised). The conclusion is **weaker** than [EtTh] Cor. 2.19 (i): `EtThCor219Cyc` identifies the algorithm's relation `IsCyc` with `s^alg(l) ↦ x(l)⁻¹`, but does not assert that it is an isomorphism of cyclotomes. At `x = η̈^Θ` this map is `ℓ` times an isomorphism, so for `ℓ ∣ N` it is not one, and for `ℓ ∤ N` bijectivity is not stated either. |
 | `… ∧ Kummer.Thm311iiicXmuLimV hv hY` (WP-GAP4, `Kummer.thm311iiicXmuLimV`, `Kummer/Thm311iiicXmuLim.lean`; same inputs, with WP-A1's local class field theory) | (iii)(c) at `v ∈ V^bad`: the final upper horizontal arrow `∞Ψ_env(†D>)^{×μ}_v ⥲ Ψ^ss_cns(†D⊢_△)^{×μ}_v` of the diagram of Thm 2.2 (ii), **over the direct limit over the levels `J_L = aug⁻¹(G_L)`** | **Conditional on `ThetaYddCompatV hv`** (proved; inside the conjunct). Three conjuncts. (1) **Proved:** for every finite `L/K_v` in `Ω`, the `×μ`-Kummer map `O^×_L → ∞Ψ^{×μ}_env(J_L)` is surjective (`θ|_{J_L}` adds no units). (2) **Proved:** its kernel is `μ(L)`. (3) There are `τ : k̄ ≅ \bar{ℚ}_p` extending `ι = iotaV v` (a **choice**, `IsAlgClosure.equiv`) and an isomorphism `Λ : lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` (Mathlib `DirectLimit`; **proved** bijective) such that (a) under WP-A1's `oxMuGalEquiv`, `Λ` sends the class of `kumXmuL a` (`a ∈ O^×_L`) to the class of `τ a` (**by definition**; it determines `Λ` by (1)); (b) **proved:** `Λ` sends the restriction to any `J_L` of `kumXmuV a` (`a ∈ O^×_{K_v}`, level `J = Π_v`) to `cnsKv a = κ(kumXmuV a)`, i.e. `Λ` extends WP-GAP3's `κ`. Content of the bijectivity: level-wise kernel `μ(L)`, and "every unit of `\bar{ℚ}_p` of norm `1` is `τ a` for some `a` integral, with its inverse, over `O_{K_v}` in a finite `L`" (spectral norm `≤ 1` iff integral over `ℤ_p`). **Not:** all open `J` (only the `J_L`); the group-theoretic arrow of Prop 2.1 (vi) (`Λ` is built through the fields `L`, the chosen `τ` and local class field theory; `G_{K_v}` of `Π_v` is not compared with `G_v`, nor the levels `J_L` with the open subgroups of `G_v`); one isomorphism depending on `τ`, not the poly-isomorphism; only the `×μ`-parts (not the theta part of `∞Ψ_env(J_L)`); no Frobenius-like lower row; no cyclotomic rigidity |
 
 Inputs actually used: `F⊢×μ_△(−)` is applied to the **group** `G_v` (`fmuAlg`), not to the category
@@ -215,7 +230,9 @@ only through its unit portion.
 - (iii): (b) beyond `Kummer.envConj_image` (`F⊩_env`, Prop 2.1 (vi); `envConj_image` is not in
   `thm311`, see `thm311_iii_partial`); (c) beyond WP-IIIC's `Thm311iiicV` (the Frobenius-like mono-theta
   environments of the tempered Frobenioids and their Kummer isomorphisms, an injective `×μ`-Kummer map,
-  cyclotomic rigidity `EtThCor219Cyc`, (bv), (dv), the evaluation maps, `F⊩_env`; all conditional on
+  cyclotomic rigidity `EtThCor219Cyc` beyond WP-CYCR's `Thm311iiicCycV` (which has it at the theta class,
+  one `N` at a time, under the three inputs of `Phase1HypCyc`; not the reconstruction of `Π_μ`,
+  compatibility over `N` not stated), (bv) with `Πμ ⊗ Q/Z`, (dv), the evaluation maps, `F⊩_env`; all conditional on
   `ThetaYddCompatV`); (d) except the insulation and WP-IIID's κ-coric part
   (the labels `j`, the group-theoretic `M^⊛_{∞κ}(†D^⊚)` from an abstract `π₁(†D^⊚)`, the Kummer
   classes, the cyclotome of IUT I Ex 5.1 (v), `V^arc`); the `×μ`-Kummer structures; "strictly smaller" in
@@ -263,6 +280,20 @@ in the library. The bundle itself has the line
 record model), but `thm311` is not shown to apply to any `D`, since no `D` is shown to satisfy
 `Phase1Hyp D`. It is a statement `∀ D, Phase1Hyp D → …`.
 
+### 3.1a The separate bundle `Phase1HypCyc D` (WP-CYCR; not a hypothesis of `thm311`)
+
+The three inputs of WP-DOV's `etThCor219Cyc_thetaClassV_of_pi` that are not in `Phase1Hyp`. They enter
+`thm311` only as **antecedents inside** the conjunct `Kummer.Thm311iiicCycV` of (iii); `thm311_cyc` takes
+them as the bundle `Phase1HypCyc D` (debts.txt line `Phase1HypCyc`). They are **not** added to `Phase1Hyp`
+because the third is not a verbatim published statement (and the first is checked only against an abstract);
+putting them into `Phase1Hyp` would make all of `thm311` conditional on them, while only one conjunct uses them.
+
+| Conjunct | debts.txt line | Source | Verbatim? possibly false? |
+|---|---|---|---|
+| `NikolovSegalLCSClosed.{0}` | `NikolovSegalLCSClosed` | N. Nikolov, D. Segal, Ann. of Math. 165 (2007) 171–238 (arXiv:math/0604399): "in every finitely generated profinite group, each term of the lower central series is closed" | published; checked against the arXiv abstract only (paper not in references/, theorem number unchecked); not flagged |
+| `TempSlimPiX` at `X̲_v`, every `v ∈ V^bad` | `TempSlimPiX` | [SemiAnbd] = [Mzk14] Ex 3.10, last sentence ("both `Δ` and `Π` are temp-slim", smooth log curve over a finite extension of `ℚ_p`; `references/semianbd.txt`) | published; stated for tempered-fundamental-groups' `temperedPi1`, which that dependency identifies with André's `π₁^temp` (its Theorem A, proved); not flagged |
+| `DeltaXTwoGenEtV D v`, every `v ∈ V^bad` | `DeltaXTwoGenEtV` | [SGA1] Exp. XIII Cor 2.12 (numbering unchecked; SGA1 not in references/): `π₁` of a genus-1 curve minus one point in char 0 is free profinite of rank 2 | **not verbatim**: it is about the étale `π₁` of `Spec R_{K̄_v}` (`R` the coordinate ring of the base change of `DGXv D v`), whose identification with `E_v ⊗ K̄_v ∖ {O}` is **not formalised**; expected true |
+
 ### 3.2 Derived, not assumed
 
 - `hS : BelyiCuspSpec (AlgebraicClosure D.Kt) (hypCurveE (EK D)) _` ([AbsTopII] Cor 3.7, 3.8):
@@ -276,11 +307,14 @@ record model), but `thm311` is not shown to apply to any `D`, since no `D` is sh
 
 ### 3.3 Not used by `thm311`
 
-No IUT-internal claim and no unpublished or flagged debt is a hypothesis of `thm311`. In particular the
+No IUT-internal claim and no unpublished or flagged debt is a hypothesis of `thm311`. (Since WP-CYCR,
+`NikolovSegalLCSClosed`, `TempSlimPiX` and `DeltaXTwoGenEtV` — the last not verbatim published, §3.1a —
+occur in the **statement** as antecedents inside the conjunct `Kummer.Thm311iiicCycV`, and `EtThCor219Cyc`
+as its conclusion; none of them is a hypothesis of `thm311`.) In particular the
 following are **not** used, because the constructions that need them are not consumed by the statement:
 `Cor53iv` (IUT I Cor 5.3 (iv) at `V^bad`; false as formalised for the old slot), `TempAutLift`,
 `CuspDivFixed` (possibly false), `KummerGeomV`, `ConstNoDivV`, `TauLift` at `V^bad`, `ThetaYddCompatV`
-(proved, `thetaYddCompatV`), `EtThCor219Cyc`, `EtThProp24V`, `ThetaYCompatV` (proved,
+(proved, `thetaYddCompatV`), `EtThProp24V`, `ThetaYCompatV` (proved,
 `thetaYCompatV`), `EtThThm16V`,
 `EtThThm16`, `CuspDecompFix` (false unrestricted),
 `hEvalKummer`, `CmodSemiAbsConj`, `TempToEtInjV`, `AbsTopIIICor110h`, `LatticeUniformization` (WP-ARC,
@@ -421,7 +455,7 @@ construct `Ψ⊥_LGP` from `Π_v`.
     packet log-volumes of regions with summand projections `Φ(Log B)` and `Φ(B)` are equal (`Log` =
     `log` in every coordinate). 6. is the case `B = ∏ A_i`.
 
-**Conclusion, (iii)** (`Thm311iii D h`, four conjuncts):
+**Conclusion, (iii)** (`Thm311iii D h`, four conjuncts; the fourth has seven parts since WP-CYCR):
 1. For every vertex `a : ℤ × ℤ`: `Kummer.kumConj '' horiz D a = Set.univ`. Every element of
    `Kummer.fmuInduced c`, for any `c : TriIso D`, is `kumConj L` for some `L ∈ horiz D a` lying over `c`.
    Some family of automorphisms of the `fmuTri D v` lies in no `fmuInduced c`.
@@ -439,7 +473,14 @@ construct `Ψ⊥_LGP` from `Π_v`.
    `… ∧ Kummer.Thm311iiicLimV hv hY`, WP-GAPJ's system over the levels `J_L = aug⁻¹(G_L)` (`L/K_v`
    finite): `∞Ψ^μ_env(J_L) = kum_L(μ(L))` at every level and `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity and, as
    `… ∧ Kummer.Thm311iiicXmuLimV hv hY`, WP-GAP4's `×μ`-parts over the same levels with an isomorphism
-   `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` extending WP-GAP3's `κ`.
+   `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` extending WP-GAP3's `κ`,
+   and, as `… ∧ Kummer.Thm311iiicCycV hv hY` (WP-CYCR), the implication
+   `NikolovSegalLCSClosed.{0} → TempSlimPiX (X̲_v) → DeltaXTwoGenEtV D v → ∀ N ≥ 1,
+   MonoTheta.EtThCor219Cyc hv N (MonoTheta.thetaClassV hv N hY)` (cyclotomic rigidity at the theta class,
+   [EtTh] Cor 2.19 (i); vacuous if an antecedent fails; the third antecedent is not verbatim published;
+   the conclusion is weaker than Cor 2.19 (i): `EtThCor219Cyc` identifies the algorithm's relation `IsCyc`
+   with `s^alg(l) ↦ x(l)⁻¹` but does not assert an isomorphism of cyclotomes (at `x = η̈^Θ` it is `ℓ` times
+   an isomorphism: not one for `ℓ ∣ N`; bijectivity not stated for `ℓ ∤ N` either).
    **`ThetaYddCompatV`
    is an antecedent inside the statement**; it is proved (`MonoTheta.thetaYddCompatV`), so
    `hY` can be discharged and the conjunct is not vacuous.
@@ -488,6 +529,17 @@ not group-theoretic (through the fields `L`, `τ`, `ι`); one isomorphism (depen
 poly-isomorphism; not the theta part of the limit. No new debt; `Phase1Hyp` unchanged; same inputs
 `h.1.pivCountable`, `h.1.pivGalSurj`, so the reached debts of `Plans/Phase1Closure.md` are
 expected unchanged (not regenerated at this PR; only the `max` of `Phase1Hyp` rises, 33 → 34).)
+(WP-CYCR, #166: (iii).4 gained the cyclotomic rigidity at the theta class, `Kummer.Thm311iiicCycV`, as an
+**implication** from `NikolovSegalLCSClosed.{0}`, `TempSlimPiX` at `X̲_v` and `DeltaXTwoGenEtV D v` to
+`EtThCor219Cyc hv N (thetaClassV hv N hY)` for every `N ≥ 1`; proved from `h.1.pivCountable`,
+`h.1.pivGalSurj` by WP-DOV's `etThCor219Cyc_thetaClassV_of_pi` (a pass-through). `Phase1Hyp` unchanged; the
+three antecedents are bundled separately as `Phase1HypCyc D` (§3.1a; `thm311_cyc` is the unconditional form
+under `Phase1Hyp D ∧ Phase1HypCyc D`). The closure report is **not** regenerated here; when it is, the four
+identifiers `NikolovSegalLCSClosed`, `TempSlimPiX`, `DeltaXTwoGenEtV`, `EtThCor219Cyc` are expected to appear
+in the statement closure of `thm311` (as antecedents and conclusion of a conjunct, not as hypotheses).
+Not done: an upgrade of WP-GAPJ's `μ(Ω)` to `Πμ ⊗ Q/Z` (model caveat: at `η̈^Θ` itself the pairing
+`l·Δ_Θ ⊗ ℤ/N → μ_N` is `ℓ` times an isomorphism; the surjectivity of the pairing and the compatibility over
+`N` are not formalised).)
 (WP-GAP5: (ii) gained a 17th conjunct, Prop. 3.9 (iv)(b) for packets of every capsule and **every Borel
 region in coordinates**, `Kummer.thm311_ii_a_packetLogLinkBorel`: for every `ℚ_p`-linear
 `Φ : K_v^σ ≅ ⊗_t K_{c t}` and every Borel set `B` of `σ`-tuples of deep units of `K_v`, the regions `Φ(Log B)`
