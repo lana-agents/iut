@@ -291,6 +291,51 @@ theorem thm311_ii_b_arcPacket (n : ℤ) (j : Fin (lstar D + 1))
       Raw.arcIntegralRun D (coricProc D n) j :=
   LogShell.mkAt_single_mem_arcIntegralAt ψ x w hx hxπ
 
+/-- **IUT III, Theorem 3.11 (ii), (Ind3) at `V^arc` (the surjections "↠"), i.e. Proposition 3.5
+(ii)(b), as formalised** at the `n`-th column (conjunct (ii).18 of `Thm311ii`):
+
+1. the surjection clause read in `ℂ`: for `m′ ≥ 1`, `exp^[m′]` maps the points `z` of the closed
+   ball of radius `π` with `ArcChain m′ z` **onto** `arcIterDom m′` (proved);
+2. `arcIterDom 1` is the unit circle, `arcIterDom 2 = {exp i, exp (−i)}`, and `arcIterDom m′ = ∅`
+   for `m′ ≥ 3` (proved; so the clause is vacuous for `m′ ≥ 3`);
+3. the clause for the Kummer images (read through any `ψ`) of the units of the arc constituents of
+   the `F`-prime-strips of the column (`thm311_ii_b_arcIterate`; proved, from 1);
+4. (1), (2) of Prop. 3.5 (ii)(b) in the coordinates of the genuine packets of `Prc(n,∘D⊢_T)`
+   (`thm311_ii_b_arcPacket`; proved, a tensor-norm computation).
+
+Not asserted: the Kummer isomorphism from the `F`-prime-strips to the packets; the iterate built
+from the vertical arrows (it is the `ℂ`-reading `exp^[m′]`); anything distinguishing the vertices. -/
+def ArcUpperSemiArc (n : ℤ) : Prop :=
+  (∀ m' : ℕ, 1 ≤ m' →
+      Complex.exp^[m'] '' {z | z ∈ closedBall (0 : ℂ) Real.pi ∧ LogLink.ArcChain m' z} =
+        LogLink.arcIterDom m') ∧
+    LogLink.arcIterDom 1 = sphere (0 : ℂ) 1 ∧
+    LogLink.arcIterDom 2 = {Complex.exp I, Complex.exp (-I)} ∧
+    (∀ m' : ℕ, 3 ≤ m' → LogLink.arcIterDom m' = ∅) ∧
+    (∀ (m : ℤ) (t : ZMod D.ℓ) (v : Varc D) (m' : ℕ), 1 ≤ m' → ∀ (L : PeriodPair)
+      (ψ : (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.S.X ≃ₜ Ell.punct L)
+      (hψ : AutHol.IsIso (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.S.A
+        (Ell.ellStr L) ψ)
+      (p : (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.S.X)
+      (A : (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.F.C)
+      (hA : IsIsotropic (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.F.P A)
+      (e : Orhd (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.F.P A),
+      LogLink.kummerRead _ hψ p A hA e ∈ LogLink.arcIterDom m' →
+      ∃ z ∈ closedBall (0 : ℂ) Real.pi, LogLink.ArcChain m' z ∧
+        Complex.exp^[m'] z = LogLink.kummerRead _ hψ p A hA e) ∧
+    ∀ (j : Fin (lstar D + 1)) (ψ : LogShell.ArcFrames (coricProc D n) j)
+      (x : Fin (j + 1) → Varc D → ℂ) (w : Fin (j + 1) → Varc D),
+      (∀ t v, v ≠ w t → x t v = 0) → (∀ t, ‖x t (w t)‖ ≤ Real.pi) →
+      LogShell.ArcPacket.mkAt ψ (LogShell.arcTprod fun t v => x t v / Real.pi) ∈
+        Raw.arcIntegralRun D (coricProc D n) j
+
+/-- **`ArcUpperSemiArc D n` holds** (proved; no hypothesis). -/
+theorem arcUpperSemiArc (n : ℤ) : ArcUpperSemiArc D n :=
+  ⟨fun _ hm => LogLink.exp_iterate_closedBall_arcChain hm, LogLink.arcIterDom_one,
+    LogLink.arcIterDom_two, fun _ hm => LogLink.arcIterDom_eq_empty hm,
+    fun m t v m' hm _ _ hψ p A hA e he => thm311_ii_b_arcIterate D n m t v m' hm hψ p A hA e he,
+    fun j ψ x w hx hxπ => thm311_ii_b_arcPacket D n j ψ x w hx hxπ⟩
+
 end Kummer
 
 end Iut.Multiradial
