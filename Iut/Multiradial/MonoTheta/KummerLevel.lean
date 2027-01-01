@@ -26,6 +26,30 @@ For an intermediate field `k ⊆ L ⊆ Ω` integral over `k` this file forms:
   `KummerLim.lean` for `L`), and its compatibility with the restriction maps.
 
 Everything is defined from `aug`, `Π_Ÿ`, `L` and chosen roots (classes independent of them).
+Further, for `O ⊆ k` a valuation subring and `θ ∈ ∏_N Cls_N` a family of classes on `Π_Ÿ`:
+
+* `unitsL O L` (`O^×_L`): the units `a` of `L` with `a`, `a⁻¹` integral over `O` (inside `Ω`);
+* `envL`: `∞Ψ_env(J_L) = kum_L(O^×_L) · (θ|_{J_L})^ℕ` (`Env.LimN.envOf`, the construction of
+  `Kummer.infPsiEnv` at `J = Π_X`, now at `J_L`), its torsion, the transition maps `torsLL`;
+* `FinExt k Ω` (the finite `L/k` in `Ω`, directed), `TorsLim`: Mathlib's `DirectLimit` of the
+  torsion subgroups `∞Ψ^μ_env(J_L)` along restriction.
+
+## Results, and how they hold
+
+* **Proved:** `resLEquiv` is an isomorphism; restriction commutes with the Kummer maps
+  (`resL_kumHom`, `resLL_kumL`: both cocycles are `g ↦ aug(g)(α)/α` for the same root `α`);
+  `resLL_self`, `resLL_resLL` (directed system); under `GeomNontriv θ` (no positive power of `θ`
+  vanishes at all geometric elements) no positive power of `θ|_{J_L}` is a unit Kummer class
+  (`resL_theta_pow_notMem`: geometric elements lie in every `J_L`); `kumL_injective` for `k`
+  finite over `ℚ_p`, `L/k` finite, `aug(Π_Ÿ)` of finite index (`finiteIndex_map_augL`:
+  `aug(Π_Ÿ ∩ J_L) = aug(Π_Ÿ) ∩ G_L`, then WP-KUMINJ's `kumHom_injective` for `L`);
+  **`torsionOf_envL`**: `∞Ψ^μ_env(J_L) = kum_L(μ(L))`; the transitions preserve `∞Ψ_env` and its
+  torsion; **`limMuEquiv`** / `limMuSpec`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, the class of `kum_L ζ`
+  going to `ζ` (every root of unity lies in the finite extension `k(ζ)`).
+* **By construction / definition:** `θ` at `J_L` is the restriction of `θ`; `torsEquivL`,
+  `limToMu` are formal given the proved statements.
+* Not here: the comparison with general open subgroups `J` (only the `J_L = aug⁻¹(G_L)`), the
+  limit of the whole monoids or of their `×μ`-parts.
 -/
 
 noncomputable section

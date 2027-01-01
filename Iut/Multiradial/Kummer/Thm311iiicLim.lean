@@ -129,8 +129,9 @@ abbrev torsLimV (h : ThetaYddCompatV hv) : Type :=
    WP-GAP2's `∞Ψ^μ_env` into `∞Ψ^μ_env(J_L)` (**proved**);
 4. restriction `J_L ⊇ J_{L'}` sends `kum_L a` to `kum_{L'} a` (**proved**);
 5. **(bv) for the limit**: there is an isomorphism `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)` (all roots of
-   unity) sending the class of `x ∈ ∞Ψ^μ_env(J_L)` with `x = kum_L ζ` to `ζ` (**proved**,
-   `limMuEquiv`; the map is determined by this property).
+   unity) sending the class of `x ∈ ∞Ψ^μ_env(J_L)` with `x = kum_L ζ` to `ζ` (the generic
+   `LimMuSpec`; **proved**, `limMuSpec`/`limMuEquiv`; the map is determined by this property, since
+   the classes of the `kum_L ζ` exhaust the limit).
 
 What this is **not** (module docstring): not all open `J` (only the `J_L`); `μ(Ω)` in place of
 `Πμ ⊗ Q/Z` (no cyclotomic rigidity); only the torsion is passed to the limit (not the whole
