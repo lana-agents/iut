@@ -638,6 +638,7 @@ import Iut.Multiradial.MonoTheta.KummerLevel
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.PsiGaussPiV
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.TempAutExtendsV
 import Iut.Multiradial.MonoTheta.TempCommRel
 import Iut.Multiradial.MonoTheta.TempDenseBasePoint
 import Iut.Multiradial.MonoTheta.TempDenseKer

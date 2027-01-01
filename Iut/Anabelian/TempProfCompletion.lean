@@ -3,8 +3,8 @@ Copyright (c) 2027 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Anabelian.Genuine.TateChar
 import Iut.Anabelian.ProfiniteCompletionExtend
-import Iut.Anabelian.Tempered
 
 /-!
 # `tempToEtale` as the profinite completion map; extension of automorphisms (WP-TAE)
@@ -43,7 +43,8 @@ image, and `TempFinIndexOpen`: every open subgroup of finite index of `X.tempere
   This is a proof of the extension from the two hypotheses; it is not a proof of [AbsTopI] §4.
 * `Orbicurve.denseRange_tempToEtale_iff` (proved): in characteristic `0`, density of
   `X.tempToEtale` is density of tfg's `temperedToEtale` of the presentation
-  `Genuine.orbifold X.E X.level X.M pm` (any `pm = X.pm`), the form of `TempEtaleDenseV`
+  `Genuine.orbifold X.E X.level X.M pm` (any `pm = X.pm`);
+  `Orbicurve.denseRange_tempToEtale_of_galois` takes it in the form of `TempEtaleDenseV`
   (`MonoTheta/TempDenseKer.lean`).
 -/
 
@@ -119,6 +120,21 @@ theorem Orbicurve.denseRange_tempToEtale_iff [CharZero k] (X : Orbicurve k) (pm 
       ((Genuine.etaleEquiv X.E X.level X.M X.pm).trans
         (Genuine.pi1EquivC X.E X.level X.M X.pm)).toHomeomorph
   exact key _ X.temperedPresentation_of_charZero
+
+/-- **Density of `X.tempToEtale` from the density of tfg's comparison in the form of a Galois
+datum** `DG = Genuine.galoisData X.E X.level X.M pm` and valuation subring `V = Genuine.tempV …`
+(proved; `denseRange_tempToEtale_iff`). Stated for a variable `DG` (with the equation as a
+hypothesis) so that instances are found at `DG.R`, as in `MonoTheta.TempEtaleDenseV`; this avoids
+expensive unification at concrete curves. -/
+theorem Orbicurve.denseRange_tempToEtale_of_galois [CharZero k] (X : Orbicurve k) (pm : Bool)
+    (hpm : X.pm = pm) (DG : Pi1.Orbifold.GaloisData k (Genuine.xG X.E))
+    (hDG : DG = Genuine.galoisData X.E X.level X.M pm) (V : ValuationSubring (Genuine.Ω X.E))
+    (hVe : V = Genuine.tempV X.E X.level X.M pm)
+    (hV : V.comap (algebraMap k (Genuine.Ω X.E)) = canonicalValuationSubring k)
+    (hd : DenseRange (temperedToEtale (canonicalValuationSubring k) DG.R DG.A V hV)) :
+    DenseRange X.tempToEtale := by
+  subst hDG hVe
+  exact (X.denseRange_tempToEtale_iff pm hpm).2 hd
 
 end
 

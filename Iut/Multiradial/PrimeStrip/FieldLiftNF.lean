@@ -192,8 +192,10 @@ def FieldLiftEt : Prop :=
   FieldLiftNFOf (piToGX (Xv D v) (pv D v))
 
 /-- **Automorphisms of the tempered `π₁^{tp}(X)` extend to the étale `π₁(X)`** along the comparison
-`Orbicurve.tempToEtale` (mathematically, `π₁(X)` is the profinite completion of `π₁^{tp}(X)`;
-not formalised). -/
+`Orbicurve.tempToEtale` (mathematically, `π₁(X)` is the profinite completion of `π₁^{tp}(X)`).
+Since WP-TAE proved from the density of `tempToEtale` and the named statement
+`Orbicurve.TempFinIndexOpen` ([AbsTopI] §4; `MonoTheta.tempAutExtends_Xv` at `X̲_v`, in
+`MonoTheta/TempAutExtendsV.lean`). -/
 def TempAutExtends {k : Type} [Field k] (X : Anabelian.Orbicurve k) : Prop :=
   ∀ σ : X.temperedPi1 ≃ₜ* X.temperedPi1, ∃ σ' : X.genuinePi1 ≃ₜ* X.genuinePi1,
     ∀ g, X.tempToEtale (σ g) = σ' (X.tempToEtale g)
