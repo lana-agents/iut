@@ -2550,7 +2550,10 @@ means: from results already proved, or reducible to verbatim published statement
    sections** (l.9220–9240, quote at l.9231–9237: "the projective system of mono-theta environments … Kummer isomorphisms
    and poly-isomorphisms … Proposition 2.1, (ii), (iii) … the second display of Theorem 2.2, (ii)").
    Importance: high (the core of the multiradiality of the theta monoids). Feasibility: low now:
-   `EtThCor219Cyc` reduces to the unpublished `DivLineGenV` (WP-DLA), possibly false as formalised;
+   `EtThCor219Cyc` reduces to `DivLineGenV` (WP-DLA), which since WP-DOV (#161) is proved, with
+   `DivLineOrdV` and `DecompOrdV`, from `PivCountable` and `PivGalSurj`; remaining inputs:
+   `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV`, `PivCountable`, `PivGalSurj` (plus `TempSlimPiX`
+   for the theta class);
    (bv) needs the direct limit over `J ⊆ Π_v` (WP-iii3 has only `J = Π_v`). **Partly done by WP-GAP2**
    (step 3, below): (bv) at the level `J = Π_v` (`∞Ψ^μ_env = kumV(μ(K_v))`, `μ(K_v) ≃* ∞Ψ^μ_env`).
    Still open: the direct limit over `J` (so `Πμ ⊗ Q/Z`), cyclotomic rigidity, (dv).
@@ -2600,8 +2603,10 @@ WP-GAP.
 `Kummer.thm311iiicTorsV` from `h.1.pivCountable`, `h.1.pivGalSurj` (`Phase1Hyp` **unchanged**; no new
 debt). Proved: `∞Ψ^μ_env = kumV(μ(K_v))` and `kumXmuV a = 1 ↔ a ∈ μ(K_v)`; formal given these: the
 isomorphisms `μ(K_v) ≃* ∞Ψ^μ_env` and `O^×_{K_v}/μ(K_v) ≃* ∞Ψ^{×μ}_env` given by the Kummer maps. Why
-not more of item 2: cyclotomic rigidity is blocked by `DivLineGenV` (WP-DLA/WP-DLG, possibly false as
-formalised); (dv) needs evaluation sections of the genuine `Π_v` with values in `Π_Ÿ̲` at the fixed base
+not more of item 2: cyclotomic rigidity still needs `NikolovSegalLCSClosed`, `DeltaXTwoGenEtV`,
+`PivCountable`, `PivGalSurj` (plus `TempSlimPiX` for the theta class), since `DivLineGenV`,
+`DivLineOrdV` and `DecompOrdV` are proved from `PivCountable`, `PivGalSurj` since WP-DOV (#161);
+(dv) needs evaluation sections of the genuine `Π_v` with values in `Π_Ÿ̲` at the fixed base
 point `Vv D v`, which `MonoTheta/EvalSectionV.lean` does not provide (its `evalSecV` is a section for an
 arbitrary rational point, not shown to lie over an evaluation point or in `Π_Ÿ̲`; the evaluation points
 exist over `K_v` only at finite levels, WP-PSI5); the full (bv) needs `∞Ψ_env` over all open `J ⊆ Π_v`.

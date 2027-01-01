@@ -197,8 +197,8 @@ theorem vertexLineOpenV_of_ord (h2 : DeltaXTwoGenEtV D v) (hO : DivLineOrdV hv) 
 
 /-- **`ThetaCommTempV` from `DivLineOrdV`** (proved; a reduction, not a proof of [EtTh]
 Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`, `PivCountable`,
-`PivGalSurj` (Phase I debts of `Π_v`) and `DivLineOrdV` (no published source, possibly false as
-formalised). -/
+`PivGalSurj` (Phase I debts of `Π_v`) and `DivLineOrdV` (proved from `PivCountable` and
+`PivGalSurj`: `divLineOrdV`, WP-DOV, `MonoTheta/DecompOrdGauss.lean`). -/
 theorem thetaCommTempV_of_ord (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hO : DivLineOrdV hv) :
     ThetaCommTempV D v :=
@@ -207,8 +207,8 @@ theorem thetaCommTempV_of_ord (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoG
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` from `DivLineOrdV`** (a
 reduction, not a proof of [EtTh] Cor. 2.19(i)). Remaining inputs: `ThetaYddCompatV` (proved by
 `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable`, `PivGalSurj`,
-`NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DivLineOrdV` (no published source, possibly
-false as formalised). -/
+`NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DivLineOrdV` (proved from `PivCountable` and
+`PivGalSurj`: `divLineOrdV`, WP-DOV, `MonoTheta/DecompOrdGauss.lean`). -/
 theorem etThCor219Cyc_thetaClassV_of_ord {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
