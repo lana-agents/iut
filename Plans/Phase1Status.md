@@ -46,10 +46,27 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   by construction or by definition, the Frobenius-like sides are taken from a model, and large parts
   ((ii)(b) beyond the Kummer image, the Frobenioids of (ii)(c), (iii)(b) in `thm311`, most of (iii)(c), much of (iii)(d), `V^arc` in (ii) and (iii))
   are not stated at all.
-- **`thm311` may be vacuous.** `InitialThetaData` is nonempty
-  (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`; non-vacuity of `InitialThetaData`
-  as formalised: Def 3.1 (a)–(c) literal, (d)–(f) record model), but no `D` is shown to satisfy
-  `Phase1Hyp D`. (The former conjunct `CanLift27ArithNonCM`, flagged possibly false as
+- **`thm311` is non-vacuous modulo twelve `D`-independent statements (WP-NV), none of them proved.**
+  `InitialThetaData` is nonempty (`Iut.NonVacuity.exists_initialThetaData`, `Plans/NonVacuity.md`;
+  non-vacuity of `InitialThetaData` as formalised: Def 3.1 (a)–(c) literal, (d)–(f) record model).
+  `Iut.NonVacuity.phase1Hyp_of_published` proves `Phase1Hyp D` for **every** `D`, and
+  `Iut.NonVacuity.exists_phase1Hyp` proves `∃ D, Phase1Hyp D`, from hypotheses that do not mention `D`
+  (`Iut/NonVacuity/Phase1Hyp.lean`). Six of them are the `D`-independent conjuncts of `Phase1Hyp`
+  (`hDGC`, `CanLift27ArithNonCMAlgClosed`, `SmoothCurvePi1TFG`, `SteinFactorisationAffine`,
+  `ElimIndetBlowUp`, `PointBlowUpModel`). The other six replace the `D`-dependent conjuncts. Each
+  `D`-dependent conjunct is obtained **by instantiation**, not by a proof of the paper statement:
+  * `NFGaloisVeryElastic` for `hEl` ([AbsTopI] Thm 1.7 (iii), all number fields; published);
+  * `CompletionAbsGaloisTFG` for `PivAbsGaloisTFG` (Jannsen–Wingberg, Diekert; published);
+  * `ModelRegularModel` and `ModelResolveIndet` for `PivRegularModel` and `PivResolveIndet` (the same
+    statements for all model curves over completions of number fields; not verbatim);
+  * `ModelAbsAnab138` and `ModelTempAutExtends` for `DeltaCharacteristic`, through the existing
+    `deltaCharacteristic_of_deltaCharacteristicEt`. The first is [AbsAnab] Lemma 1.3.8, published
+    modulo the `π₁` identification. The second is not verbatim and is **possibly false as formalised**:
+    tfg's tempered `π₁` is not identified with André's, and it was never examined at good reduction.
+
+  So the remaining vacuity risk lies in these twelve statements, chiefly in the five that are not
+  verbatim or carry a (verify) mark: `SmoothCurvePi1TFG`, `PointBlowUpModel`, `ModelRegularModel`,
+  `ModelResolveIndet`, `ModelTempAutExtends`, and the identification in `CanLift27ArithNonCMAlgClosed`. (The former conjunct `CanLift27ArithNonCM`, flagged possibly false as
   formalised because it is stated over every field of characteristic 0, is replaced since WP-HJ
   by `CanLift27ArithNonCMAlgClosed`, stated over algebraically closed fields as in [CanLift]
   Prop 2.7, §3.1; no other conjunct of `Phase1Hyp` is flagged possibly false here.)
@@ -392,8 +409,13 @@ dimension `2`),
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
 (4) `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `AffOrbicurve.CanLift27ArithNonCM.{0}`,
 flagged possibly false as formalised over non-closed fields).
-None is proved in the library. None is flagged possibly false, but no `D` is shown to
-satisfy `Phase1Hyp D`, so `thm311` may be vacuous.
+None is proved in the library. None is flagged possibly false. Since WP-NV, `Phase1Hyp D` holds for every
+`D`, and `∃ D, Phase1Hyp D`, under twelve `D`-independent hypotheses, none of them proved
+(`Iut.NonVacuity.phase1Hyp_of_published`, `Iut.NonVacuity.exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`; §1).
+The `D`-dependent conjuncts (2) and, inside (1), `DeltaCharacteristic`, `PivAbsGaloisTFG`, `PivRegularModel`,
+`PivResolveIndet` are **instances** of `D`-independent statements, one of which (`ModelTempAutExtends`, used only at
+`V^bad` for `DeltaCharacteristic`) is flagged possibly false as formalised. So `thm311` is non-vacuous modulo these
+statements; it is not shown non-vacuous outright.
 
 **Not a hypothesis, the separate bundle** (`Thm311.lean`, WP-CYCR, #166). `Phase1HypCyc D :=
 NikolovSegalLCSClosed.{0} ∧ ∀ v ∈ D.VBad, TempSlimPiX (X̲_v) ∧ DeltaXTwoGenEtV D v` is **not** a conjunct
