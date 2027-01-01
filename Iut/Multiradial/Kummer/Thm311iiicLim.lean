@@ -101,9 +101,9 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 /-- WP-F2's `ThetaGeomNontriv` is the generic `GeomNontriv` for `∞θ_env` (the evaluation of a
 class at a geometric element is the value of its representative, by definition). -/
 lemma geomNontriv_infTheta (h : ThetaYddCompatV hv) (hθ : ThetaGeomNontriv hv h) :
-    GeomNontriv (augV hv) (piYddV hv) (infTheta hv h) := fun n hn =>
-  let ⟨N, g, hg, hne⟩ := hθ n hn
-  ⟨N, g, hg, hne⟩
+    GeomNontriv (augV hv) (piYddV hv) (infTheta hv h) :=
+  geomNontriv_mk (augV hv) (piYddV hv)
+    (fun N => thetaCocV hv (N : ℕ) (thetaClassV hv (N : ℕ) h)) hθ
 
 variable (D v) in
 /-- The finite extensions `L/K_v` in `Ω` (the index set of the levels `J_L`). -/

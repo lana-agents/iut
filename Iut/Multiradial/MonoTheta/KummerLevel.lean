@@ -469,6 +469,17 @@ at a geometric element. -/
 def GeomNontriv : Prop :=
   ∀ n : ℕ, 0 < n → ∃ (N : ℕ+) (g : PYdd) (hg : aug (g : PX) = 1), geomEval g hg (θ N) ^ n ≠ 1
 
+omit [IsAlgClosed Ω] in
+/-- `GeomNontriv` for a family of classes of functions `η_N`: it suffices that for every `n > 0`
+some `η_N` has a value of order not dividing `n` at a geometric element (**by definition** of
+`geomEval`). -/
+lemma geomNontriv_mk (η : ∀ N : ℕ+, PYdd → Mu (N : ℕ) Ω)
+    (hη : ∀ n : ℕ, 0 < n → ∃ (N : ℕ+) (g : PYdd), aug (g : PX) = 1 ∧ η N g ^ n ≠ 1) :
+    GeomNontriv aug PYdd (fun N => (QuotientGroup.mk (η N) :
+      Cls aug PYdd (fun N : ℕ+ => psiMu (k := k) (Ω := Ω) (N : ℕ)) N)) := fun n hn =>
+  let ⟨N, g, hg, hne⟩ := hη n hn
+  ⟨N, g, hg, hne⟩
+
 variable (L : IntermediateField k Ω) [Algebra.IsIntegral k L]
 
 /-- **`M^×_TM` at `J_L`**: the Kummer classes of `O^×_L` on `Π_Ÿ ∩ J_L`. -/
@@ -510,6 +521,7 @@ theorem resL_theta_pow_notMem (hθ : GeomNontriv aug PYdd θ) :
 
 /-- **Injectivity of the Kummer map of `L`**: `aug(Π_Ÿ ∩ J_L)` has finite index in `G_L` if
 `aug(Π_Ÿ)` has finite index in `G_k` (group theory: it is `aug(Π_Ÿ) ∩ G_L`). -/
+omit [IsAlgClosed Ω] in
 theorem finiteIndex_map_augL [(PYdd.map aug).FiniteIndex] :
     ((PYddL aug PYdd L).map (augL aug L)).FiniteIndex := by
   have e : (PYddL aug PYdd L).map (augL aug L) =
@@ -608,6 +620,8 @@ def FinExt : Type u := {L : IntermediateField k Ω // FiniteDimensional k L}
 instance : PartialOrder (FinExt k Ω) := Subtype.partialOrder _
 
 instance (L : FinExt k Ω) : FiniteDimensional k L.1 := L.2
+
+instance (L : FinExt k Ω) : Algebra.IsIntegral k L.1 := Algebra.IsIntegral.of_finite k L.1
 
 instance : IsDirectedOrder (FinExt k Ω) :=
   ⟨fun L L' => ⟨⟨L.1 ⊔ L'.1, inferInstance⟩, le_sup_left (a := L.1), le_sup_right (b := L'.1)⟩⟩
