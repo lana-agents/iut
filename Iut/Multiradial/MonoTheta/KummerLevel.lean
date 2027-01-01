@@ -32,6 +32,25 @@ noncomputable section
 
 open KummerTheory KummerTheory.Curve
 
+namespace Iut.EtaleTheta.Env.LimN
+
+variable {A Γ : Type*} [CommGroup A] [CommGroup Γ]
+
+/-- **The torsion of an injective image is the image of the torsion** (**proved**): for
+`φ : A →* Γ` injective and a subgroup `U ≤ A`, `(φ U)^μ = φ(U^μ)`. -/
+theorem torsionOf_map_of_injective (φ : A →* Γ) (hφ : Function.Injective φ) (U : Subgroup A) :
+    torsionOf (U.map φ).toSubmonoid = (torsionOf U.toSubmonoid).map φ := by
+  ext c
+  constructor
+  · rintro ⟨⟨a, ha, rfl⟩, hc⟩
+    refine ⟨a, ⟨ha, ?_⟩, rfl⟩
+    rw [← orderOf_pos_iff, ← orderOf_injective φ hφ a]
+    exact orderOf_pos_iff.2 hc
+  · rintro ⟨a, ⟨ha, hfin⟩, rfl⟩
+    exact ⟨⟨a, ha, rfl⟩, MonoidHom.isOfFinOrder φ hfin⟩
+
+end Iut.EtaleTheta.Env.LimN
+
 namespace Iut.Multiradial.MonoTheta
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN
@@ -299,4 +318,435 @@ lemma resLL_resL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
 
 end Level
 
+/-! ### The Kummer map of `L` on `Π_Ÿ ∩ J_L`, units, theta classes -/
+
+section KumL
+
+variable {k Ω PX : Type u} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Group PX]
+  (aug : PX →* Gk k Ω) (PYdd : Subgroup PX) (L : IntermediateField k Ω) [Algebra.IsIntegral k L]
+
+/-- Chosen `N`-th roots in `k̄_L` of the elements of `L^×` (the classes do not depend on them). -/
+def rootL (N : ℕ+) (a : Lˣ) : (kbar L Ω)ˣ := (exists_root_kbar (k := L) (Ω := Ω) N a).choose
+
+omit [Algebra.IsIntegral k L] in
+lemma rootL_pow (N : ℕ+) (a : Lˣ) :
+    rootL L N a ^ (N : ℕ) = Units.map (algebraMap L (kbar L Ω) : L →* kbar L Ω) a :=
+  (exists_root_kbar (k := L) (Ω := Ω) N a).choose_spec
+
+/-- **The Kummer map of `L` on `Π_Ÿ ∩ J_L`**, `L^× → ∏_N Cls_L N` (`kumHom` of `KummerLim.lean`
+for the field `L`, the group `J_L` and `augL`). -/
+def kumL : Lˣ →* ∀ N, ClsL aug PYdd L N :=
+  kumHom (augL aug L) (PYddL aug PYdd L) (rootL L) (rootL_pow L)
+
+/-- **The restriction of the Kummer class of `a ∈ k^×` to `J_L` is the Kummer class of `a ∈ L^×`**
+(**proved**: both cocycles are `g ↦ aug(g)(α)/α` for the same root `α ∈ k̄ = k̄_L`). -/
+theorem resL_kumHom (root : ℕ+ → kˣ → (kbar k Ω)ˣ)
+    (hroot : ∀ (N : ℕ+) (a : kˣ),
+      root N a ^ (N : ℕ) = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a) (a : kˣ) :
+    resL aug PYdd L (kumHom aug PYdd root hroot a) =
+      kumL aug PYdd L (Units.map (algebraMap k L : k →* L) a) := by
+  funext N
+  let α' : (kbar L Ω)ˣ := Units.map ((kbarLEquiv L).symm : kbar k Ω →* kbar L Ω) (root N a)
+  have hα' : α' ^ (N : ℕ) = Units.map (algebraMap L (kbar L Ω) : L →* kbar L Ω)
+      (Units.map (algebraMap k L : k →* L) a) := by
+    have e := congrArg (fun u : (kbar k Ω)ˣ => ((u : kbar k Ω) : Ω)) (hroot N a)
+    apply Units.ext
+    apply Subtype.ext
+    simp only [Units.val_pow_eq_pow_val, IntermediateField.coe_pow, Units.coe_map,
+      MonoidHom.coe_coe] at e ⊢
+    exact e
+  rw [resL, clsMapPi_apply, kumHom_apply, clsMapOf_mk, kumL,
+    show kumHom (augL aug L) (PYddL aug PYdd L) (rootL L) (rootL_pow L)
+      (Units.map (algebraMap k L : k →* L) a) N = kumFam (augL aug L) (PYddL aug PYdd L)
+      (rootL L) (rootL_pow L) (Units.map (algebraMap k L : k →* L) a) N from rfl,
+    kumFam_eq _ _ _ _ _ N α' hα']
+  congr 1
+  funext g
+  apply Mu.ext
+  apply Units.ext
+  change ((Mu.val (kummerCocycleK (N : ℕ) a (root N a) (hroot N a)
+      (aug ((inclL aug PYdd L g : PYdd) : PX))) : Ωˣ) : Ω) =
+    ((Mu.val (kummerCocycleK (N : ℕ) _ α' hα' (augL aug L (g : JL aug L))) : Ωˣ) : Ω)
+  rw [coe_val_kummerCocycleK, coe_val_kummerCocycleK]
+
+/-- **Transitions of Kummer classes**: for `L ⊆ L'`, the restriction to `J_{L'}` of the Kummer
+class of `a ∈ L^×` is the Kummer class of `a ∈ L'^×` (**proved**, as `resL_kumHom`). -/
+theorem resLL_kumL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
+    [Algebra.IsIntegral k L'] (h : L ≤ L') (a : Lˣ) :
+    resLL aug PYdd h (kumL aug PYdd L a) =
+      kumL aug PYdd L' (Units.map (IntermediateField.inclusion h : L →* L') a) := by
+  funext N
+  let α' : (kbar L' Ω)ˣ := Units.map
+    ((((kbarLEquiv L).trans (kbarLEquiv L').symm : kbar L Ω ≃+* kbar L' Ω)) :
+      kbar L Ω →* kbar L' Ω) (rootL L N a)
+  have hα' : α' ^ (N : ℕ) = Units.map (algebraMap L' (kbar L' Ω) : L' →* kbar L' Ω)
+      (Units.map (IntermediateField.inclusion h : L →* L') a) := by
+    have e := congrArg (fun u : (kbar L Ω)ˣ => ((u : kbar L Ω) : Ω)) (rootL_pow L N a)
+    apply Units.ext
+    apply Subtype.ext
+    simp only [Units.val_pow_eq_pow_val, IntermediateField.coe_pow, Units.coe_map,
+      MonoidHom.coe_coe] at e ⊢
+    exact e
+  rw [show kumL aug PYdd L' (Units.map (IntermediateField.inclusion h : L →* L') a) N =
+      kumFam (augL aug L') (PYddL aug PYdd L') (rootL L') (rootL_pow L')
+      (Units.map (IntermediateField.inclusion h : L →* L') a) N from rfl,
+    kumFam_eq _ _ _ _ _ N α' hα', resLL, clsMapPi_apply, kumL, kumHom_apply, clsMapOf_mk]
+  congr 1
+  funext g
+  apply Mu.ext
+  apply Units.ext
+  change ((Mu.val (kummerCocycleK (N : ℕ) a (rootL L N a) (rootL_pow L N a)
+      (augL aug L ((inclLL aug PYdd h g : PYddL aug PYdd L) : JL aug L))) : Ωˣ) : Ω) =
+    ((Mu.val (kummerCocycleK (N : ℕ) _ α' hα' (augL aug L' (g : JL aug L'))) : Ωˣ) : Ω)
+  rw [coe_val_kummerCocycleK, coe_val_kummerCocycleK]
+  rfl
+
+end KumL
+
+
+/-! ### The units `O^×_L`, the theta classes at `J_L` and `∞Ψ_env(J_L)` -/
+
+section Units
+
+variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] (O : ValuationSubring k)
+
+/-- `O ⊆ k`, as a subring of `Ω`. -/
+def intΩ : Subring Ω := O.toSubring.map (algebraMap k Ω)
+
+variable (L : IntermediateField k Ω)
+
+/-- **`O^×_L`**: the units `a` of `L` such that `a` and `a⁻¹` are integral over `O` (the units of
+the integral closure of `O` in `L`; for `k` a `p`-adic field and `O` its valuation ring this is
+the unit group of the valuation ring of `L`, an identification which is **not** formalised). -/
+def unitsL : Subgroup Lˣ where
+  carrier := {a | IsIntegral (intΩ O) ((a : L) : Ω) ∧ IsIntegral (intΩ O) (((a⁻¹ : Lˣ) : L) : Ω)}
+  mul_mem' {a b} ha hb := ⟨by
+      rw [Units.val_mul, IntermediateField.coe_mul]
+      exact ha.1.mul hb.1, by
+      rw [mul_inv, Units.val_mul, IntermediateField.coe_mul]
+      exact ha.2.mul hb.2⟩
+  one_mem' := ⟨by
+      rw [Units.val_one, IntermediateField.coe_one]
+      exact isIntegral_one, by
+      rw [inv_one, Units.val_one, IntermediateField.coe_one]
+      exact isIntegral_one⟩
+  inv_mem' {a} ha := ⟨ha.2, by rw [inv_inv]; exact ha.1⟩
+
+/-- Roots of unity of `L` lie in `O^×_L`. -/
+lemma torsion_le_unitsL : CommGroup.torsion Lˣ ≤ unitsL O L := fun a ha => by
+  obtain ⟨n, hn, han⟩ := isOfFinOrder_iff_pow_eq_one.1 ((CommGroup.mem_torsion _).1 ha)
+  have hint : ∀ b : Lˣ, b ^ n = 1 → IsIntegral (intΩ O) ((b : L) : Ω) := fun b hb =>
+    IsIntegral.of_pow hn (by
+      rw [← IntermediateField.coe_pow, ← Units.val_pow_eq_pow_val, hb, Units.val_one,
+        IntermediateField.coe_one]
+      exact isIntegral_one)
+  exact ⟨hint a han, hint a⁻¹ (by rw [inv_pow, han, inv_one])⟩
+
+/-- **The torsion of `O^×_L` is `μ(L)`**. -/
+lemma torsionOf_unitsL : torsionOf (unitsL O L).toSubmonoid = CommGroup.torsion Lˣ := by
+  ext a
+  exact ⟨fun ha => (CommGroup.mem_torsion _).2 ha.2,
+    fun ha => ⟨torsion_le_unitsL O L ha, (CommGroup.mem_torsion _).1 ha⟩⟩
+
+lemma isIntegral_intΩ {x : k} (hx : x ∈ O) : IsIntegral (intΩ O) (algebraMap k Ω x) :=
+  isIntegral_algebraMap (R := intΩ O) (x := ⟨algebraMap k Ω x, x, hx, rfl⟩)
+
+/-- `O^×_k ⊆ O^×_L`. -/
+lemma map_unitsSub_le :
+    (unitsSub O).map (Units.map (algebraMap k L : k →* L)) ≤ unitsL O L := by
+  rintro _ ⟨a, ha, rfl⟩
+  refine ⟨isIntegral_intΩ O ha.1, ?_⟩
+  rw [← map_inv]
+  exact isIntegral_intΩ O ha.2
+
+/-- `O^×_L ⊆ O^×_{L'}` for `L ⊆ L'`. -/
+lemma map_unitsL_le {L L' : IntermediateField k Ω} (h : L ≤ L') :
+    (unitsL O L).map (Units.map (IntermediateField.inclusion h : L →* L')) ≤ unitsL O L' := by
+  rintro _ ⟨a, ha, rfl⟩
+  refine ⟨ha.1, ?_⟩
+  rw [← map_inv]
+  exact ha.2
+
+end Units
+
+section Env
+
+variable {k Ω PX : Type u} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Group PX]
+  (aug : PX →* Gk k Ω) (PYdd : Subgroup PX) (O : ValuationSubring k)
+  (θ : ∀ N, Cls aug PYdd (fun N : ℕ+ => psiMu (k := k) (Ω := Ω) (N : ℕ)) N)
+
+/-- **Geometric nontriviality** of a family of classes `θ` (generic form of
+`Kummer.ThetaGeomNontriv`): for every `n > 0` some `θ_N` has a value of order not dividing `n`
+at a geometric element. -/
+def GeomNontriv : Prop :=
+  ∀ n : ℕ, 0 < n → ∃ (N : ℕ+) (g : PYdd) (hg : aug (g : PX) = 1), geomEval g hg (θ N) ^ n ≠ 1
+
+variable (L : IntermediateField k Ω) [Algebra.IsIntegral k L]
+
+/-- **`M^×_TM` at `J_L`**: the Kummer classes of `O^×_L` on `Π_Ÿ ∩ J_L`. -/
+def unitKumL : Subgroup (∀ N, ClsL aug PYdd L N) := (unitsL O L).map (kumL aug PYdd L)
+
+/-- **`∞Ψ_env` at `J_L`** (class level): the submonoid generated by `M^×_TM(J_L)` and the
+restriction of `θ` to `J_L` (`Env.LimN.envOf`; same construction as `Kummer.infPsiEnv` at
+`J = Π_v`). -/
+def envL : Submonoid (∀ N, ClsL aug PYdd L N) :=
+  envOf (unitKumL aug PYdd O L) (resL aug PYdd L θ)
+
+/-- A geometric element of `Π_Ÿ` lies in `Π_Ÿ ∩ J_L`. -/
+def geomL (g : PYdd) (hg : aug (g : PX) = 1) : PYddL aug PYdd L :=
+  ⟨⟨(g : PX), show aug (g : PX) ∈ fixL L by rw [hg]; exact one_mem _⟩, g.2⟩
+
+lemma augL_geomL (g : PYdd) (hg : aug (g : PX) = 1) :
+    augL aug L ((geomL aug PYdd L g hg : PYddL aug PYdd L) : JL aug L) = 1 := by
+  have e : (aug.comp (JL aug L).subtype).codRestrict (fixL L) (fun g => g.2)
+      ((geomL aug PYdd L g hg : PYddL aug PYdd L) : JL aug L) = 1 := Subtype.ext hg
+  change (resLEquiv L).toMonoidHom _ = 1
+  rw [e, map_one]
+
+/-- **No positive power of `θ|_{J_L}` is a unit Kummer class of `L`** (**proved** from
+`GeomNontriv θ`; geometric elements lie in every `J_L`, the Kummer classes vanish there). -/
+theorem resL_theta_pow_notMem (hθ : GeomNontriv aug PYdd θ) :
+    ∀ n : ℕ, 0 < n → resL aug PYdd L θ ^ n ∉ unitKumL aug PYdd O L := by
+  intro n hn
+  obtain ⟨N, g, hg, hne⟩ := hθ n hn
+  refine pow_notMem_of_hom ((geomEval (geomL aug PYdd L g hg) (augL_geomL aug PYdd L g hg)).comp
+    (Pi.evalMonoidHom (fun N => ClsL aug PYdd L N) N)) ?_ ?_
+  · rintro _ ⟨a, -, rfl⟩
+    exact geomEval_kumHom (augL aug L) (PYddL aug PYdd L) (rootL L) (rootL_pow L) a N _ _
+  · change geomEval _ _ (clsMapOf _ _ N (θ N)) ^ n ≠ 1
+    rwa [geomEval_clsMapOf _ _ N _ _ hg]
+
+/-- **Injectivity of the Kummer map of `L`**: `aug(Π_Ÿ ∩ J_L)` has finite index in `G_L` if
+`aug(Π_Ÿ)` has finite index in `G_k` (group theory: it is `aug(Π_Ÿ) ∩ G_L`). -/
+theorem finiteIndex_map_augL [(PYdd.map aug).FiniteIndex] :
+    ((PYddL aug PYdd L).map (augL aug L)).FiniteIndex := by
+  have e : (PYddL aug PYdd L).map (augL aug L) =
+      ((PYdd.map aug).subgroupOf (fixL L)).map (resLEquiv L).toMonoidHom := by
+    ext τ
+    constructor
+    · rintro ⟨g, hg, rfl⟩
+      exact ⟨⟨aug (g : PX), (g : JL aug L).2⟩, ⟨(g : PX), hg, rfl⟩, rfl⟩
+    · rintro ⟨σ, ⟨x, hx, hxσ⟩, rfl⟩
+      refine ⟨⟨x, show aug x ∈ fixL L by rw [hxσ]; exact σ.2⟩, hx, ?_⟩
+      change (resLEquiv L).toMonoidHom _ = _
+      congr 1
+      exact Subtype.ext hxσ
+  rw [e]
+  constructor
+  rw [Subgroup.index_map_equiv]
+  exact Subgroup.FiniteIndex.index_ne_zero
+
+/-- **The Kummer map of `L` on `Π_Ÿ ∩ J_L` is injective** (**proved**, WP-KUMINJ's
+`kumHom_injective` for the field `L`), if `k` is finite over `ℚ_p`, `L` finite over `k`, and
+`aug(Π_Ÿ)` has finite index in `G_k`. -/
+theorem kumL_injective (p : ℕ) [Fact p.Prime] [CharZero k] [Algebra ℚ_[p] k]
+    [FiniteDimensional ℚ_[p] k] [FiniteDimensional k L] [(PYdd.map aug).FiniteIndex] :
+    Function.Injective (kumL aug PYdd L) := by
+  letI : Algebra ℚ_[p] L := ((algebraMap k L).comp (algebraMap ℚ_[p] k)).toAlgebra
+  haveI : IsScalarTower ℚ_[p] k L := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  haveI : FiniteDimensional ℚ_[p] L := Module.Finite.trans k L
+  haveI : CharZero L := charZero_of_injective_algebraMap (algebraMap k L).injective
+  haveI := finiteIndex_map_augL aug PYdd L
+  exact kumHom_injective (augL aug L) (PYddL aug PYdd L) (rootL L) (rootL_pow L) p
+
+/-- **The torsion of `∞Ψ_env(J_L)` is the image of `μ(L)`** (**proved**): `θ` adds no torsion
+(`resL_theta_pow_notMem`, generic `torsionOf_envOf`), and the Kummer map of `L` is injective
+(`kumL_injective`), so the torsion of `kum_L(O^×_L)` is `kum_L(μ(L))`. -/
+theorem torsionOf_envL (hθ : GeomNontriv aug PYdd θ) (p : ℕ) [Fact p.Prime] [CharZero k]
+    [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] [FiniteDimensional k L]
+    [(PYdd.map aug).FiniteIndex] :
+    torsionOf (envL aug PYdd O θ L) = (CommGroup.torsion Lˣ).map (kumL aug PYdd L) := by
+  rw [envL, torsionOf_envOf (resL_theta_pow_notMem aug PYdd O θ L hθ), unitKumL,
+    torsionOf_map_of_injective _ (kumL_injective aug PYdd L p), torsionOf_unitsL]
+
+/-! #### Transitions -/
+
+/-- `resLL` maps `M^×_TM(J_L)` into `M^×_TM(J_{L'})`. -/
+lemma map_unitKumL_le {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
+    [Algebra.IsIntegral k L'] (h : L ≤ L') :
+    (unitKumL aug PYdd O L).map (resLL aug PYdd h) ≤ unitKumL aug PYdd O L' := by
+  rintro _ ⟨_, ⟨a, ha, rfl⟩, rfl⟩
+  exact ⟨_, map_unitsL_le O h ⟨a, ha, rfl⟩, (resLL_kumL aug PYdd h a).symm⟩
+
+/-- **The transitions preserve `∞Ψ_env`**: `resLL` maps `∞Ψ_env(J_L)` into `∞Ψ_env(J_{L'})`. -/
+lemma resLL_mem_envL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
+    [Algebra.IsIntegral k L'] (h : L ≤ L') {c : ∀ N, ClsL aug PYdd L N}
+    (hc : c ∈ envL aug PYdd O θ L) : resLL aug PYdd h c ∈ envL aug PYdd O θ L' := by
+  obtain ⟨u, hu, n, rfl⟩ := mem_envOf.1 hc
+  rw [map_mul, map_pow, resLL_resL]
+  exact mem_envOf.2 ⟨_, map_unitKumL_le aug PYdd O h ⟨u, hu, rfl⟩, n, rfl⟩
+
+lemma resLL_mem_torsionOf {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
+    [Algebra.IsIntegral k L'] (h : L ≤ L') {c : ∀ N, ClsL aug PYdd L N}
+    (hc : c ∈ torsionOf (envL aug PYdd O θ L)) :
+    resLL aug PYdd h c ∈ torsionOf (envL aug PYdd O θ L') :=
+  ⟨resLL_mem_envL aug PYdd O θ h hc.1, MonoidHom.isOfFinOrder _ hc.2⟩
+
+/-- **The transition maps of the torsion** `∞Ψ^μ_env(J_L) → ∞Ψ^μ_env(J_{L'})`. -/
+def torsLL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
+    [Algebra.IsIntegral k L'] (h : L ≤ L') :
+    torsionOf (envL aug PYdd O θ L) →* torsionOf (envL aug PYdd O θ L') :=
+  ((resLL aug PYdd h).comp (torsionOf (envL aug PYdd O θ L)).subtype).codRestrict _
+    fun x => resLL_mem_torsionOf aug PYdd O θ h x.2
+
+/-- The restriction from `Π_X` maps the base `∞Ψ_env = envOf (kum(O^×_k)) θ` into `∞Ψ_env(J_L)`. -/
+lemma resL_mem_envL (root : ℕ+ → kˣ → (kbar k Ω)ˣ)
+    (hroot : ∀ (N : ℕ+) (a : kˣ),
+      root N a ^ (N : ℕ) = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a)
+    {c : ∀ N, Cls aug PYdd (fun N : ℕ+ => psiMu (k := k) (Ω := Ω) (N : ℕ)) N}
+    (hc : c ∈ envOf ((unitsSub O).map (kumHom aug PYdd root hroot)) θ) :
+    resL aug PYdd L c ∈ envL aug PYdd O θ L := by
+  obtain ⟨u, ⟨a, ha, rfl⟩, n, rfl⟩ := mem_envOf.1 hc
+  rw [map_mul, map_pow, resL_kumHom]
+  exact mem_envOf.2 ⟨_, ⟨_, map_unitsSub_le O L ⟨a, ha, rfl⟩, rfl⟩, n, rfl⟩
+
+end Env
+
+/-! ### The direct limit over the finite extensions `L/k` (the `J_L`) -/
+
+section Lim
+
+variable (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω]
+
+/-- **The index set**: the finite extensions `L/k` inside `Ω`, ordered by inclusion
+(`L ≤ L'` iff `J_{L'} ⊆ J_L`). -/
+def FinExt : Type u := {L : IntermediateField k Ω // FiniteDimensional k L}
+
+instance : PartialOrder (FinExt k Ω) := Subtype.partialOrder _
+
+instance (L : FinExt k Ω) : FiniteDimensional k L.1 := L.2
+
+instance : IsDirectedOrder (FinExt k Ω) :=
+  ⟨fun L L' => ⟨⟨L.1 ⊔ L'.1, inferInstance⟩, le_sup_left (a := L.1), le_sup_right (b := L'.1)⟩⟩
+
+instance : Nonempty (FinExt k Ω) := ⟨⟨⊥, inferInstance⟩⟩
+
+variable {k Ω} [IsAlgClosed Ω] {PX : Type u} [Group PX] (aug : PX →* Gk k Ω)
+  (PYdd : Subgroup PX) (O : ValuationSubring k)
+  (θ : ∀ N, Cls aug PYdd (fun N : ℕ+ => psiMu (k := k) (Ω := Ω) (N : ℕ)) N)
+
+/-- `∞Ψ^μ_env(J_L)`, indexed by `FinExt`. -/
+abbrev TorsL (L : FinExt k Ω) : Type u := torsionOf (envL aug PYdd O θ L.1)
+
+/-- The transition maps `∞Ψ^μ_env(J_L) → ∞Ψ^μ_env(J_{L'})` (restriction), indexed by `FinExt`. -/
+def torsFE (L L' : FinExt k Ω) (h : L ≤ L') : TorsL aug PYdd O θ L →* TorsL aug PYdd O θ L' :=
+  torsLL aug PYdd O θ (L := L.1) (L' := L'.1) h
+
+instance : DirectedSystem (TorsL aug PYdd O θ) (fun L L' h => torsFE aug PYdd O θ L L' h) where
+  map_self L x := Subtype.ext (resLL_self aug PYdd L.1 (x : ∀ N, ClsL aug PYdd L.1 N))
+  map_map {L'' L' L} h h' x := Subtype.ext
+    (resLL_resLL aug PYdd (L := L.1) (L' := L'.1) (L'' := L''.1) h h' (x : ∀ N, _))
+
+/-- **`lim_{J} ∞Ψ^μ_env(J)`**: the direct limit (Mathlib's `DirectLimit`) of the torsion
+subgroups `∞Ψ^μ_env(J_L)` along the restriction maps, over the finite `L/k` in `Ω`. -/
+abbrev TorsLim : Type u := DirectLimit (TorsL aug PYdd O θ) (torsFE aug PYdd O θ)
+
+/-- The inclusion `μ(L) → μ(Ω)`. -/
+def muIncl (L : IntermediateField k Ω) : CommGroup.torsion Lˣ →* CommGroup.torsion Ωˣ :=
+  ((Units.map (L.val : L →* Ω)).comp (CommGroup.torsion Lˣ).subtype).codRestrict _ fun x =>
+    (CommGroup.mem_torsion _).2 (MonoidHom.isOfFinOrder _ ((CommGroup.mem_torsion _).1 x.2))
+
+lemma muIncl_injective (L : IntermediateField k Ω) : Function.Injective (muIncl L) :=
+  fun x y hxy => Subtype.ext (Units.ext (Subtype.ext (congrArg (fun z : CommGroup.torsion Ωˣ =>
+    ((z : Ωˣ) : Ω)) hxy)))
+
+variable (hθ : GeomNontriv aug PYdd θ) (p : ℕ) [Fact p.Prime] [CharZero k] [Algebra ℚ_[p] k]
+  [FiniteDimensional ℚ_[p] k] [(PYdd.map aug).FiniteIndex]
+
+/-- **`μ(L) ≃* ∞Ψ^μ_env(J_L)`**, `ζ ↦ kum_L(ζ)` (from `torsionOf_envL`, `kumL_injective`). -/
+def torsEquivL (L : FinExt k Ω) : CommGroup.torsion L.1ˣ ≃* TorsL aug PYdd O θ L :=
+  ((CommGroup.torsion L.1ˣ).equivMapOfInjective (kumL aug PYdd L.1)
+      (kumL_injective aug PYdd L.1 p)).trans
+    (MulEquiv.subgroupCongr (torsionOf_envL aug PYdd O θ L.1 hθ p).symm)
+
+lemma coe_torsEquivL (L : FinExt k Ω) (ζ : CommGroup.torsion L.1ˣ) :
+    (torsEquivL aug PYdd O θ hθ p L ζ : ∀ N, ClsL aug PYdd L.1 N) = kumL aug PYdd L.1 ζ :=
+  rfl
+
+/-- The inclusion `μ(L) ⊆ μ(L')`. -/
+def muLL {L L' : IntermediateField k Ω} (h : L ≤ L') :
+    CommGroup.torsion Lˣ →* CommGroup.torsion L'ˣ :=
+  ((Units.map (IntermediateField.inclusion h : L →* L')).comp
+    (CommGroup.torsion Lˣ).subtype).codRestrict _ fun x =>
+    (CommGroup.mem_torsion _).2 (MonoidHom.isOfFinOrder _ ((CommGroup.mem_torsion _).1 x.2))
+
+/-- **The Kummer isomorphisms are compatible with the transitions**: restriction
+`∞Ψ^μ_env(J_L) → ∞Ψ^μ_env(J_{L'})` corresponds to the inclusion `μ(L) ⊆ μ(L')`
+(**proved**, `resLL_kumL`). -/
+theorem torsFE_torsEquivL (L L' : FinExt k Ω) (h : L ≤ L') (ζ : CommGroup.torsion L.1ˣ) :
+    torsFE aug PYdd O θ L L' h (torsEquivL aug PYdd O θ hθ p L ζ) =
+      torsEquivL aug PYdd O θ hθ p L' (muLL (L := L.1) (L' := L'.1) h ζ) :=
+  Subtype.ext (resLL_kumL aug PYdd (L := L.1) (L' := L'.1) h ζ)
+
+/-- The level-`L` map `∞Ψ^μ_env(J_L) → μ(Ω)` (inverse Kummer isomorphism, then `μ(L) ⊆ μ(Ω)`). -/
+def torsToMu (L : FinExt k Ω) : TorsL aug PYdd O θ L →* CommGroup.torsion Ωˣ :=
+  (muIncl L.1).comp (torsEquivL aug PYdd O θ hθ p L).symm.toMonoidHom
+
+lemma torsToMu_compat (L L' : FinExt k Ω) (h : L ≤ L') (x : TorsL aug PYdd O θ L) :
+    torsToMu aug PYdd O θ hθ p L x =
+      torsToMu aug PYdd O θ hθ p L' (torsFE aug PYdd O θ L L' h x) := by
+  obtain ⟨ζ, rfl⟩ := (torsEquivL aug PYdd O θ hθ p L).surjective x
+  rw [torsFE_torsEquivL]
+  simp only [torsToMu, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+    MulEquiv.symm_apply_apply]
+  rfl
+
+/-- **The map `lim_J ∞Ψ^μ_env(J) → μ(Ω)`** induced by the level maps `torsToMu`. -/
+def limToMu : TorsLim aug PYdd O θ →* CommGroup.torsion Ωˣ where
+  toFun := DirectLimit.lift _ (fun L => (torsToMu aug PYdd O θ hθ p L ·))
+    (torsToMu_compat aug PYdd O θ hθ p)
+  map_one' := DirectLimit.lift_one _ _
+  map_mul' := DirectLimit.lift_mul _ _
+
+lemma limToMu_mk (L : FinExt k Ω) (x : TorsL aug PYdd O θ L) :
+    limToMu aug PYdd O θ hθ p ⟦⟨L, x⟩⟧ = torsToMu aug PYdd O θ hθ p L x :=
+  rfl
+
+theorem limToMu_injective : Function.Injective (limToMu aug PYdd O θ hθ p) :=
+  DirectLimit.lift_injective _ _ fun L =>
+    (muIncl_injective L.1).comp (torsEquivL aug PYdd O θ hθ p L).symm.injective
+
+/-- **Every root of unity of `Ω` lies in a finite extension `L = k(ζ)` of `k`**, so it is
+reached at some level `J_L` (**proved**). -/
+theorem limToMu_surjective : Function.Surjective (limToMu aug PYdd O θ hθ p) := by
+  intro ζ
+  obtain ⟨n, hn, hζn⟩ := isOfFinOrder_iff_pow_eq_one.1 ((CommGroup.mem_torsion _).1 ζ.2)
+  have hint : IsIntegral k ((ζ : Ωˣ) : Ω) := IsIntegral.of_pow hn (by
+    rw [← Units.val_pow_eq_pow_val, hζn, Units.val_one]
+    exact isIntegral_one)
+  let L : FinExt k Ω := ⟨k⟮((ζ : Ωˣ) : Ω)⟯, IntermediateField.adjoin.finiteDimensional hint⟩
+  have hmem : ((ζ : Ωˣ) : Ω) ∈ L.1 := IntermediateField.mem_adjoin_simple_self k _
+  let z : L.1ˣ := Units.mk0 ⟨_, hmem⟩ (fun h0 => (ζ : Ωˣ).ne_zero (congrArg Subtype.val h0))
+  have hz : z ∈ CommGroup.torsion L.1ˣ := (CommGroup.mem_torsion _).2
+    (isOfFinOrder_iff_pow_eq_one.2 ⟨n, hn, Units.ext (Subtype.ext (by
+      rw [Units.val_pow_eq_pow_val, IntermediateField.coe_pow]
+      change ((ζ : Ωˣ) : Ω) ^ n = 1
+      rw [← Units.val_pow_eq_pow_val, hζn, Units.val_one]))⟩)
+  refine ⟨⟦⟨L, torsEquivL aug PYdd O θ hθ p L ⟨z, hz⟩⟩⟧, ?_⟩
+  rw [limToMu_mk]
+  simp only [torsToMu, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+    MulEquiv.symm_apply_apply]
+  exact Subtype.ext (Units.ext rfl)
+
+/-- **(bv) for the direct limit**: `lim_J ∞Ψ^μ_env(J) ≃* μ(Ω)` (all roots of unity), the class of
+`kum_L(ζ)` at the level `J_L` going to `ζ`. -/
+def limMuEquiv : TorsLim aug PYdd O θ ≃* CommGroup.torsion Ωˣ :=
+  MulEquiv.ofBijective (limToMu aug PYdd O θ hθ p)
+    ⟨limToMu_injective aug PYdd O θ hθ p, limToMu_surjective aug PYdd O θ hθ p⟩
+
+lemma limMuEquiv_mk (L : FinExt k Ω) (x : TorsL aug PYdd O θ L) (ζ : CommGroup.torsion L.1ˣ)
+    (hx : (x : ∀ N, ClsL aug PYdd L.1 N) = kumL aug PYdd L.1 ζ) :
+    limMuEquiv aug PYdd O θ hθ p ⟦⟨L, x⟩⟧ = muIncl L.1 ζ := by
+  have e : x = torsEquivL aug PYdd O θ hθ p L ζ := Subtype.ext hx
+  change limToMu aug PYdd O θ hθ p ⟦⟨L, x⟩⟧ = _
+  rw [limToMu_mk, e]
+  simp only [torsToMu, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
+    MulEquiv.symm_apply_apply]
+
+end Lim
+
 end Iut.Multiradial.MonoTheta
+
+-- the statements above are slow for Lean's premise-selection indexes; see
+-- `Iut/Util/SkipPremiseIndex.lean`
+skip_premise_index

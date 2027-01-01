@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Kummer.FrobThetaV
+import Iut.Multiradial.MonoTheta.KummerLevel
 import Iut.Util.SkipPremiseIndex
 
 /-!
@@ -57,7 +58,7 @@ steps added here are elementary group theory.
 ## Results, and how they hold (honesty requirement (2))
 
 * Generic (`Env.LimN`): `torsionOf_map_of_injective` (the torsion of an injective image is the
-  image of the torsion) and `xmuOfHom_eq_one_iff` (for `φ` injective, `xmuOfHom φ S hS a = 1` iff
+  image of the torsion; since WP-GAPJ in `MonoTheta/KummerLevel.lean`) and `xmuOfHom_eq_one_iff` (for `φ` injective, `xmuOfHom φ S hS a = 1` iff
   `a` is torsion); both **proved** (elementary group theory).
 * **`infPsiTors_eq_map_kumV`** (**proved**): `∞Ψ^μ_env = kumV(μ(K_v))`, `μ(K_v)` the torsion
   subgroup of `K_v^×`. Before this file only `kumV(μ(K_v)) ⊆ ∞Ψ^μ_env` was known
@@ -100,19 +101,6 @@ namespace Iut.EtaleTheta.Env.LimN
 section Generic
 
 variable {A Γ : Type*} [CommGroup A] [CommGroup Γ]
-
-/-- **The torsion of an injective image is the image of the torsion** (**proved**): for
-`φ : A →* Γ` injective and a subgroup `U ≤ A`, `(φ U)^μ = φ(U^μ)`. -/
-theorem torsionOf_map_of_injective (φ : A →* Γ) (hφ : Function.Injective φ) (U : Subgroup A) :
-    torsionOf (U.map φ).toSubmonoid = (torsionOf U.toSubmonoid).map φ := by
-  ext c
-  constructor
-  · rintro ⟨⟨a, ha, rfl⟩, hc⟩
-    refine ⟨a, ⟨ha, ?_⟩, rfl⟩
-    rw [← orderOf_pos_iff, ← orderOf_injective φ hφ a]
-    exact orderOf_pos_iff.2 hc
-  · rintro ⟨a, ⟨ha, hfin⟩, rfl⟩
-    exact ⟨⟨a, ha, rfl⟩, MonoidHom.isOfFinOrder φ hfin⟩
 
 variable {M : Submonoid Γ}
 
