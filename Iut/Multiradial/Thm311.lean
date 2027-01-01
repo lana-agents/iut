@@ -11,6 +11,7 @@ import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
+import Iut.Multiradial.Kummer.Thm311iiicCyc
 import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.ThetaLink
@@ -554,7 +555,7 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
     Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
       Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY ∧ Kummer.Thm311iiicTorsV hv hY ∧
-        Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY
+        Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY ∧ Kummer.Thm311iiicCycV hv hY
 
 /-! ### The theorem -/
 
@@ -599,7 +600,8 @@ theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
       Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicTorsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
-      Kummer.thm311iiicLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
+      Kummer.thm311iiicLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.thm311iiicCycV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
@@ -626,6 +628,40 @@ non-closed fields, is replaced by `CanLift27ArithNonCMAlgClosed`, stated over al
 fields as in [CanLift], WP-HJ.) -/
 theorem thm311 (h : Phase1Hyp D) : Thm311i D h ∧ Thm311ii D h ∧ Thm311iii D h :=
   ⟨thm311_i_of_phase1Hyp h, thm311_ii_pieces h, thm311_iii_pieces h⟩
+
+/-! ### The extended hypothesis for cyclotomic rigidity (WP-CYCR) -/
+
+variable (D) in
+/-- **The three further inputs of the cyclotomic rigidity at the theta class** (WP-CYCR;
+`Kummer/Thm311iiicCyc.lean`), **not** part of `Phase1Hyp` (debts.txt line `Phase1HypCyc`):
+
+1. `NikolovSegalLCSClosed.{0}` [`NikolovSegalLCSClosed`; Nikolov–Segal, Ann. of Math. 165 (2007);
+   checked against the arXiv abstract only]. Published.
+2. at every `v ∈ V^bad`, `TempSlimPiX` at `X̲_v` [`TempSlimPiX`; [SemiAnbd] Ex. 3.10, last
+   sentence; for tempered-fundamental-groups' `temperedPi1`, identified with André's `π₁^temp` by
+   its proved Theorem A]. Published.
+3. at every `v ∈ V^bad`, `DeltaXTwoGenEtV D v` [`DeltaXTwoGenEtV`; [SGA1] Exp. XIII Cor. 2.12,
+   numbering unchecked]. **Not verbatim published**: it is about the étale `π₁` of `Spec R_{K̄_v}`
+   (`R` the coordinate ring of the base change of `DGXv D v`); the identification with
+   `π₁(E_v ⊗ K̄_v ∖ {O})`, to which SGA1 applies, is not formalised. Expected true.
+
+Kept separate from `Phase1Hyp` because of 3.; `thm311` does not take it (its conjunct
+`Kummer.Thm311iiicCycV` is an implication from these inputs at `v`). -/
+def Phase1HypCyc : Prop :=
+  NikolovSegalLCSClosed.{0} ∧ ∀ (v : Vnon D) (hv : v ∈ D.VBad),
+    TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v) ∧
+      DeltaXTwoGenEtV D v
+
+/-- **[EtTh] Cor. 2.19 (i) (cyclotomic rigidity) at the theta class of the genuine `Π_v`, for
+every `v ∈ V^bad` and `N ≥ 1`**, under `Phase1Hyp D` and `Phase1HypCyc D` (WP-CYCR): the
+`Kummer.Thm311iiicCycV` conjunct of `thm311` with its inputs discharged by `Phase1HypCyc`. A
+pass-through; the content is WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`. Not the
+reconstruction of `Π_μ`, not compatible over `N` (no discrete rigidity), and with the model
+caveat of `EtThCor219Cyc` (the pairing is `ℓ` times an isomorphism). -/
+theorem thm311_cyc (h : Phase1Hyp D) (hc : Phase1HypCyc D) (v : Vnon D) (hv : v ∈ D.VBad)
+    (hY : MonoTheta.ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
+    MonoTheta.EtThCor219Cyc hv N (MonoTheta.thetaClassV hv N hY) :=
+  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
 
 end Iut.Multiradial
 
