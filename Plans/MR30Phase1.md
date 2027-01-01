@@ -2527,7 +2527,7 @@ A1/H1/B0 → H2/B1 → B2 → T → RAW → Λ → K → ii/iii → 30, i.e. 9 s
 ### 6.x Remaining gaps of the conclusion after WP-PMC2 (WP-GAP, 2026-12-31)
 
 Since #150/#154/#156 the hypothesis `Phase1Hyp` of `thm311` consists only of published statements
-(`Plans/Phase1Closure.md` at 614ea38: 19 debts reached). The distance to IUT III Thm. 3.11
+(`Plans/Phase1Closure.md` at edc5c01: 19 debts reached). The distance to IUT III Thm. 3.11
 (`references/iut3.txt` l.8925–9322) is now in the **conclusion** `Thm311i ∧ Thm311ii ∧ Thm311iii`
 (`Plans/Phase1Status.md` §6.1). Ranked by (importance for faithfulness) × (feasibility now); "feasible"
 means: from results already proved, or reducible to verbatim published statements.
