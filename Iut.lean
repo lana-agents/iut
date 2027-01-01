@@ -38,7 +38,9 @@ import Iut.Anabelian.Linear
 import Iut.Anabelian.Local
 import Iut.Anabelian.LocalInputs
 import Iut.Anabelian.Model
+import Iut.Anabelian.ProfiniteCompletionExtend
 import Iut.Anabelian.TateTorsion
+import Iut.Anabelian.TempProfCompletion
 import Iut.Anabelian.Tempered
 import Iut.Anabelian.TemperedAndre
 import Iut.Anabelian.Torsion
@@ -636,6 +638,7 @@ import Iut.Multiradial.MonoTheta.KummerLevel
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.PsiGaussPiV
 import Iut.Multiradial.MonoTheta.Rigidity
+import Iut.Multiradial.MonoTheta.TempAutExtendsV
 import Iut.Multiradial.MonoTheta.TempCommRel
 import Iut.Multiradial.MonoTheta.TempDenseBasePoint
 import Iut.Multiradial.MonoTheta.TempDenseKer
@@ -800,6 +803,7 @@ import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
 import Iut.Multiradial.ThetaPilotCompare
 import Iut.Multiradial.Thm311
+import Iut.NonVacuity.ModelTempProfCompletion
 import Iut.NonVacuity.Phase1Hyp
 import Iut.NonVacuity.ThetaData
 import Iut.NumberTheory.SixExponentials.Basic
