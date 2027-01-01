@@ -161,7 +161,8 @@ lemma norm_emb (x : AddMonoidAlgebra F Γ) : ‖(emb x : GaussField F Γ)‖ = (
   rw [emb_apply, UniformSpace.Completion.norm_coe, norm_algebraMap_gaussFrac]
 
 lemma emb_single (γ : Γ) (a : F) :
-    (emb (AddMonoidAlgebra.single γ a) : GaussField F Γ) = algebraMap F (GaussField F Γ) a * wpow γ := by
+    (emb (AddMonoidAlgebra.single γ a) : GaussField F Γ) =
+      algebraMap F (GaussField F Γ) a * wpow γ := by
   rw [emb_apply, wpow, UniformSpace.Completion.algebraMap_def, ← UniformSpace.Completion.coe_mul,
     algebraMap_k_gaussFrac, ← map_mul, AddMonoidAlgebra.single_mul_single, zero_add, mul_one]
   rfl

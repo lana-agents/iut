@@ -225,6 +225,7 @@ import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
 import Iut.EtaleTheta.GaussPoint
 import Iut.EtaleTheta.GaussPointCurve
+import Iut.EtaleTheta.GaussPointDecomp
 import Iut.EtaleTheta.GaussTate
 import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.IotaGalois
@@ -320,6 +321,7 @@ import Iut.EtaleTheta.ThetaYLevelFix
 import Iut.EtaleTheta.ThetaYddChi
 import Iut.EtaleTheta.ThetaYddLevel
 import Iut.EtaleTheta.ThetaYddProof
+import Iut.EtaleTheta.TorsionIntegral
 import Iut.EtaleTheta.Wall
 import Iut.Frobenioid.Angular.Category
 import Iut.Frobenioid.Angular.Circle

@@ -193,7 +193,8 @@ variable (t : TateParameter k)
 /-- **`X(w)` is transcendental over `k`** (proved). -/
 theorem transcendental_X : Transcendental k ((t.baseChange (GC k)).X (wU k)) := by
   intro halg
-  have halg' : IsAlgebraic (KBar k) ((t.baseChange (GC k)).X (wU k)) := IsAlgebraic.tower_top (KBar k) halg
+  have halg' : IsAlgebraic (KBar k) ((t.baseChange (GC k)).X (wU k)) :=
+    IsAlgebraic.tower_top (KBar k) halg
   have hint := halg'.isIntegral
   have hdeg : (minpoly (KBar k) ((t.baseChange (GC k)).X (wU k))).natDegree = 1 := by
     have := IsAlgClosed.degree_eq_one_of_irreducible (KBar k) (minpoly.irreducible hint)
@@ -254,7 +255,8 @@ theorem evalPt_injective (hx : Transcendental k x) : Function.Injective (evalPt 
   haveI : Module.Finite k[X] E.toAffine.CoordinateRing :=
     Module.Finite.of_basis (Affine.CoordinateRing.basis E.toAffine)
   haveI : Algebra.IsIntegral k[X] E.toAffine.CoordinateRing := Algebra.IsIntegral.of_finite _ _
-  have hcomap : (RingHom.ker (evalPt E h)).comap (algebraMap k[X] E.toAffine.CoordinateRing) = ⊥ := by
+  have hcomap :
+      (RingHom.ker (evalPt E h)).comap (algebraMap k[X] E.toAffine.CoordinateRing) = ⊥ := by
     rw [RingHom.comap_ker, evalPt_comp_algebraMap, ← RingHom.injective_iff_ker_eq_bot]
     exact (transcendental_iff_injective).1 hx
   exact (RingHom.injective_iff_ker_eq_bot _).2 (Ideal.eq_bot_of_comap_eq_bot hcomap)
@@ -309,7 +311,8 @@ lemma P0_spec : ∃ h : (E⁄(GC k)).toAffine.Nonsingular (x0 h2 t hC) (y0 h2 t 
 lemma nonsingular_P0 : (E⁄(GC k)).toAffine.Nonsingular (x0 h2 t hC) (y0 h2 t hC) :=
   (P0_spec h2 t hC).1
 
-lemma vcX_x0 : vcX (Cv.map (algebraMap k (GC k))) (x0 h2 t hC) = (t.baseChange (GC k)).X (wU k) := by
+lemma vcX_x0 :
+    vcX (Cv.map (algebraMap k (GC k))) (x0 h2 t hC) = (t.baseChange (GC k)).X (wU k) := by
   obtain ⟨h, hP⟩ := P0_spec h2 t hC
   have h1 := ptX_PsiA hC (P0 h2 t hC)
   rw [PsiA_P0, ptX_tpA t _ (wU_notMem t), hP, vcPoint_some] at h1

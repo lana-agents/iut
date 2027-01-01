@@ -218,7 +218,8 @@ lemma spectralValue_map {σ : C ≃+* C} (hσ : ∀ c, ‖σ c‖ = ‖c‖) (p 
 
 /-- **`σ̄` is isometric for the spectral norm** when `σ` is isometric (proved). -/
 lemma spectralNorm_extendAut {σ : C ≃+* C} (hσ : ∀ c, ‖σ c‖ = ‖c‖) (z : AlgebraicClosure C) :
-    spectralNorm C (AlgebraicClosure C) (extendAut σ z) = spectralNorm C (AlgebraicClosure C) z := by
+    spectralNorm C (AlgebraicClosure C) (extendAut σ z) =
+      spectralNorm C (AlgebraicClosure C) z := by
   unfold spectralNorm
   rw [minpoly_extendAut, spectralValue_map hσ]
 

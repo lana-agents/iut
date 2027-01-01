@@ -58,6 +58,12 @@ instance : IsUltrametricDist (KBar k) := IsUltrametricDist.of_normedAlgebra k
 /-- **The Gauss field** `C = (Frac K̄[w^ℚ])^`. -/
 abbrev GC : Type _ := GaussField (KBar k) ℚ
 
+instance : NontriviallyNormedField (GC k) where
+  __ := (inferInstance : NormedField (GC k))
+  non_trivial :=
+    let ⟨x, hx⟩ := NontriviallyNormedField.non_trivial (α := k)
+    ⟨algebraMap k (GC k) x, by rwa [norm_algebraMap']⟩
+
 example : CompleteSpace (GC k) := inferInstance
 
 example : NormedAlgebra k (GC k) := inferInstance
@@ -170,7 +176,8 @@ variable {N : ℕ} (hN : 0 < N)
 /-- The character of `ℚ` chosen for `N`. -/
 def chiN : Multiplicative ℚ →* (KBar k)ˣ := (exists_chi (F := KBar k) hN).choose
 
-lemma chiN_one : chiN k hN (Multiplicative.ofAdd 1) = 1 := (exists_chi (F := KBar k) hN).choose_spec.1
+lemma chiN_one : chiN k hN (Multiplicative.ofAdd 1) = 1 :=
+  (exists_chi (F := KBar k) hN).choose_spec.1
 
 lemma chiN_prim : IsPrimitiveRoot (chiN k hN (Multiplicative.ofAdd (1 / N : ℚ))) N :=
   (exists_chi (F := KBar k) hN).choose_spec.2.1
@@ -194,7 +201,8 @@ lemma sigmaN_algebraMap (c : KBar k) :
     sigmaN k hN (algebraMap (KBar k) (GC k) c) = algebraMap (KBar k) (GC k) c :=
   twistField_algebraMap (norm_chiN k hN) c
 
-lemma sigmaN_algebraMap_k (a : k) : sigmaN k hN (algebraMap k (GC k) a) = algebraMap k (GC k) a := by
+lemma sigmaN_algebraMap_k (a : k) :
+    sigmaN k hN (algebraMap k (GC k) a) = algebraMap k (GC k) a := by
   rw [IsScalarTower.algebraMap_apply k (KBar k) (GC k), sigmaN_algebraMap]
 
 lemma sigmaN_wpow (r : ℚ) :
