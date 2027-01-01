@@ -40,6 +40,7 @@ import Iut.Anabelian.LocalInputs
 import Iut.Anabelian.Model
 import Iut.Anabelian.ProfiniteCompletionExtend
 import Iut.Anabelian.TateTorsion
+import Iut.Anabelian.TempProfCompletion
 import Iut.Anabelian.Tempered
 import Iut.Anabelian.TemperedAndre
 import Iut.Anabelian.Torsion
