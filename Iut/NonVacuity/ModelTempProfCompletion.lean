@@ -67,7 +67,7 @@ theorem phase1Hyp_of_profCompletion (D : InitialThetaData.{0}) (hΔ : ModelAbsAn
     (hT : ModelTempProfCompletion)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
     (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hCL : CanLift27ArithNonCMAlgClosed) : Phase1Hyp D :=
   phase1Hyp_of_published D hΔ (modelTempAutExtends_of_modelTempProfCompletion hT) hG hR hI hC hS
@@ -79,7 +79,7 @@ modulo twelve `D`-independent statements, none proved; `exists_phase1Hyp` with
 theorem exists_phase1Hyp' (hΔ : ModelAbsAnab138) (hT : ModelTempProfCompletion)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
     (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hCL : CanLift27ArithNonCMAlgClosed) : ∃ D : InitialThetaData.{0}, Phase1Hyp D :=
   exists_phase1Hyp hΔ (modelTempAutExtends_of_modelTempProfCompletion hT) hG hR hI hC hS hEI hBU

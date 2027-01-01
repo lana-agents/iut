@@ -671,6 +671,7 @@ import Iut.Multiradial.PrimeStrip.ArcVdash
 import Iut.Multiradial.PrimeStrip.AutRigid
 import Iut.Multiradial.PrimeStrip.BasePoint
 import Iut.Multiradial.PrimeStrip.Black
+import Iut.Multiradial.PrimeStrip.BlowUpHProj
 import Iut.Multiradial.PrimeStrip.BlowUpPoint
 import Iut.Multiradial.PrimeStrip.Components
 import Iut.Multiradial.PrimeStrip.Cor53
@@ -696,6 +697,7 @@ import Iut.Multiradial.PrimeStrip.GalModelRigid
 import Iut.Multiradial.PrimeStrip.GalOI
 import Iut.Multiradial.PrimeStrip.GalOICounter
 import Iut.Multiradial.PrimeStrip.GenuineRep
+import Iut.Multiradial.PrimeStrip.GoodModelHProj
 import Iut.Multiradial.PrimeStrip.IsoClass
 import Iut.Multiradial.PrimeStrip.Kummer
 import Iut.Multiradial.PrimeStrip.KummerLiftPf

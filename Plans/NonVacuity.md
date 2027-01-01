@@ -379,11 +379,12 @@ The table shows the current form of `Phase1Hyp D` (`Thm311.lean`, `Input.lean`).
 |---|---|---|---|---|
 | `hDGC` | nothing | itself | — | published ([LocAn] Thm A) |
 | `CanLift27ArithNonCMAlgClosed` | nothing | itself | — | published; `j`-identification **(verify)** |
-| `SmoothCurvePi1TFG.{0}`, `SteinFactorisationAffine.{0}`, `ElimIndetBlowUp.{0}`, `PointBlowUpModel.{0}` (at `V^bad`) | nothing | themselves | — | as in debts.txt (the first and last are not verbatim) |
+| `SmoothCurvePi1TFG.{0}`, `SteinFactorisationAffine.{0}`, `ElimIndetBlowUp.{0}` (at `V^bad`) | nothing | themselves | — | as in debts.txt (the first is not verbatim) |
+| `PointBlowUpModel.{0}` (at `V^bad`) | nothing | `PointBlowUpHProj.{0}` (WP-RMV: the same statement for H-projective `O`-schemes, no `ModelCode`) | `pointBlowUpModel_of_hProj` (**proved equivalent**, both directions, §7.3) | published, assembled from five verbatim Stacks statements, **not verbatim** (§7.3) |
 | `hEl : IsVeryElastic (GalG (Fmod D) D.Fbar)` | the number field `F_mod` and `F̄` | `NFGaloisVeryElastic` (all number fields `k`, all algebraic closures) | instantiation, by definition (`isVeryElastic_Fmod`) | published, [AbsTopI] Thm 1.7 (iii) |
 | `PivAbsGaloisTFG D v` (`v ∈ V^bad`) | the field `K_v = completionAt K (sectFin v)` | `CompletionAbsGaloisTFG` (all completions of number fields at finite places) | instantiation, by definition | published (Jannsen–Wingberg 1982, Diekert 1984) |
-| `PivRegularModel D v`, `PivResolveIndet D v` (`v ∈ V^bad`) | `K_v` and `X̲_v = (E_v, ℓ, M, false)` | `ModelRegularModel`, `ModelResolveIndet` (all model curves `X` over all such `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`) | instantiation with the proved `piToOnce_cond_Xv` | as before: assembled, **not verbatim**; now for a larger class of `X` (including good reduction), not checked beyond WP-PLC |
-| `DeltaCharacteristic D v` (all `v ∈ V^non`) | `Π_v → G_v` (tempered at `V^bad`) | `ModelAbsAnab138` (Lemma 1.3.8 for the profinite `π₁` of all such `X`) and `ModelTempAutExtends` (since WP-NVW replaced by `ModelTempProfCompletion`, from which WP-TAE derives it; `TempAutExtends` for all such `X` with split multiplicative reduction, i.e. `Nonempty (TateStructure X.E)`, which `X̲_v` satisfies by `D.localData.tateX`; used at `V^bad` only) | instantiation plus the existing `deltaCharacteristic_of_deltaCharacteristicEt` (MR13/MR2) | the first is published ([AbsAnab] Lemma 1.3.8) modulo the `π₁` identification. The second (`ModelTempProfCompletion`, [AbsTopI] §4; WP-NVW, `exists_phase1Hyp'`) is published, with a model caveat, **no longer possibly false**: tfg's tempered `π₁` is identified with André's (`Orbicurve.temperedEquivAndre`, `Anabelian/TemperedAndre.lean`), but it is not formalised that `tempToEtale` is the profinite-completion map, i.e. that `genuinePi1` is the profinite completion of the tempered group compatibly with `tempToEtale` |
+| `PivRegularModel D v`, `PivResolveIndet D v` (`v ∈ V^bad`) | `K_v` and `X̲_v = (E_v, ℓ, M, false)` | `ModelRegularModel`, `ModelResolveIndet` (all model curves `X` over all such `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`; since WP-RMV stated for H-projective `O`-schemes, no `ModelCode`) | instantiation with the proved `piToOnce_cond_Xv`, then the proved equivalences `regularModelExists_iff`, `resolveIndeterminacy_iff` (WP-RMV) | as before: assembled, **not verbatim**; now for a larger class of `X` (including good reduction); sources and the dimension clause in §7.3 |
+| `DeltaCharacteristic D v` (all `v ∈ V^non`) | `Π_v → G_v` (tempered at `V^bad`) | `ModelAbsAnab138` (Lemma 1.3.8 for the profinite `π₁` of all such `X`) and `ModelTempAutExtends` (since WP-NVW replaced in `exists_phase1Hyp'` by `ModelTempProfCompletion`, from which WP-TAE derives it; `TempAutExtends` for all such `X` with split multiplicative reduction, i.e. `Nonempty (TateStructure X.E)`, which `X̲_v` satisfies by `D.localData.tateX`; used at `V^bad` only) | instantiation plus the existing `deltaCharacteristic_of_deltaCharacteristicEt` (MR13/MR2) | the first is published ([AbsAnab] Lemma 1.3.8) modulo the `π₁` identification. The second (`ModelTempProfCompletion`, [AbsTopI] §4; WP-NVW) is a verbatim published statement for André's `π₁^{tp}`, believed true; as formalised it is false iff tfg's `tempToEtale` is not the profinite-completion map (the model caveat; since it implies `ModelTempAutExtends`, it is not less likely to be false as formalised): tfg's tempered `π₁` is identified with André's (`Orbicurve.temperedEquivAndre`, `Anabelian/TemperedAndre.lean`), but it is not formalised that `tempToEtale` is the profinite-completion map, i.e. that `genuinePi1` is the profinite completion of the tempered group compatibly with `tempToEtale` |
 
 What the proof uses about `D`: only `piToOnce_cond_Xv` (proved, IUT I Def. 3.1 (d)) and the unfoldings
 `K_v = completionAt D.Kt (D.V.sectFin v)` and `DGv D v = galoisData (Xv D v).E …`. No `D`-dependent conjunct
@@ -394,11 +395,124 @@ about all `D` (indeed all local data), so nothing here depends on the choice `λ
 
 `thm311` is non-vacuous if the twelve statements hold. None is proved. Those not published verbatim, or carrying
 a (verify), are the risk:
-* `ModelTempProfCompletion` (WP-NVW, replacing `ModelTempAutExtends`; published, [AbsTopI] §4; the remaining risk is the model caveat: compatibility of `temperedEquivAndre` with `tempToEtale` not formalised, "finite tempered coverings are finite étale" not in tfg; no longer possibly false);
-* `ModelRegularModel`, `ModelResolveIndet` (assembled; the general class of `X` was not checked against tfg's
-  `ModelCode`);
-* `SmoothCurvePi1TFG`, `PointBlowUpModel` (assembled);
+* `ModelTempAutExtends` (possibly false as formalised only via the model caveat; since WP-NVW the input
+  of `exists_phase1Hyp'` is `ModelTempProfCompletion`, published, [AbsTopI] §4, which implies it, so
+  it is not less likely to be false as formalised);
+* `ModelRegularModel`, `ModelResolveIndet` (assembled; tfg's `ModelCode` is no longer involved (WP-RMV); what
+  is not formalised is the identification of a good model with a regular proper model of the smooth
+  compactification of `Spec B`, §7.3);
+* `SmoothCurvePi1TFG`, `PointBlowUpHProj` (assembled; §7.3 for the latter);
 * `CanLift27ArithNonCMAlgClosed` (the Takeuchi/Sijsling identification);
 * `ModelAbsAnab138` (the identification of the genuine `π₁` with `π₁ᵉᵗ`, as for `DeltaCharacteristic`).
 
 Not attempted: proving any of them, or a `D`-specific proof (e.g. at `F_mod = ℚ` for the `D` of §5).
+
+### 7.3 The three regular-model inputs (WP-RMV, PR #173)
+
+Three of the twelve hypotheses concern models of curves over `O = O_{K_w}`: `PointBlowUpModel`, `ModelRegularModel`,
+`ModelResolveIndet`. Their risk was formal. They were stated for tfg's `ModelCode O` (an integer `m` and an ideal
+sheaf on `projSpace O m = Proj O[x₀, …, x_m]`), not for the objects of the sources. The dimension clause of
+`RegularModelExists` carried a (verify). And tfg's good models had not been identified with the models of the
+sources.
+
+**Proved (Lean).**
+* `PrimeStrip/BlowUpHProj.lean`: `IsHProjOver O s` is [Stacks, Tag 01W8] (Definition 29.44.1 (2), "H-projective":
+  a closed immersion `X → 𝐏ⁿ_S` over `S`) for `S = Spec O`, with `𝐏ⁿ_O` read as `Proj O[T₀, …, Tₙ]`.
+  [Stacks, Tag 01NF] defines `𝐏ⁿ_O` as the base change of `Proj 𝐙[T₀, …, Tₙ]`. Mathlib has no base change of
+  `Proj`, so that identification is not formalised; tfg makes the same choice.
+  * The bridge (`isHProjOver_toSpec`, `exists_modelCode_of_isHProjOver`): the `ModelCode` schemes are exactly the
+    H-projective `O`-schemes, up to isomorphism over `Spec O`. The code of a closed immersion `i` is `(n, ker i)`,
+    and the isomorphism is Mathlib's `i.toImage`.
+  * Transport (`IsBlowUpAt.iso_comp_source`): a blow-up composed with an isomorphism of its source is a blow-up.
+  * `PointBlowUpHProj` is `PointBlowUpModel` for H-projective `O`-schemes, with no `ModelCode`. The two are
+    **equivalent** (`pointBlowUpModel_of_hProj`, `pointBlowUpHProj_of_model`).
+* `PrimeStrip/GoodModelHProj.lean`: `IsGoodModelH` is `IsGoodModel` with `c.toSpec` replaced by any
+  `s : X ⟶ Spec O`; `IsGoodModel c j ↔ IsGoodModelH c.toSpec j` holds **by definition**. Good models transport along
+  isomorphisms over `Spec O` (`IsGoodModelH.comp_iso`, proved). `RegularModelExistsH`, `ResolveIndeterminacyH` are
+  the statements for H-projective `O`-schemes. They are **proved equivalent** to `RegularModelExists`,
+  `ResolveIndeterminacy` (`regularModelExists_iff`, `resolveIndeterminacy_iff`).
+* `exists_phase1Hyp`, `phase1Hyp_of_published`: the input `PointBlowUpModel` is replaced by the equivalent
+  `PointBlowUpHProj`. `ModelRegularModel`, `ModelResolveIndet` now state the H-forms, equivalent to the old ones.
+  No input became stronger or weaker. `Phase1Hyp` and `Phase1StripHyp` are unchanged: `PointBlowUpModel`,
+  `PivRegularModel`, `PivResolveIndet` are derived through the equivalences.
+
+**Not proved: why.** None of the three can be proved from the present Mathlib:
+* the blow-up construction ([Stacks, Tag 01OG], relative `Proj` of the Rees algebra) is missing;
+* so are projective bundles `𝐏(ℰ)`, ample invertible sheaves and the Segre embedding;
+* so are smooth compactifications of curves and resolution of singularities.
+
+In particular the "check Mathlib's `Proj`" route for `PointBlowUpModel` fails. Mathlib's `Proj` is only the `Proj`
+of a graded ring. The blow-up of a non-affine scheme (here a `ModelCode` scheme) needs the relative `Proj` and
+gluing, and the statement then needs an embedding of the blow-up into some `𝐏ᴺ_O`.
+
+**`PointBlowUpHProj`: sources.** It is an assembly of five statements, each quoted verbatim in the module docstring
+of `BlowUpHProj.lean` (fetched from the Stacks project 2027-01-01):
+1. existence of the blowing up [Stacks, Tag 01OG] and its universal property [Stacks, Tag 0806];
+2. "If `𝓘` is of finite type, then `b : X' → X` is a projective morphism" ([Stacks, Tag 02NS], Lemma 31.33.13);
+3. "An H-projective morphism is projective" ([Stacks, Tag 01W9], Lemma 29.44.3);
+4. composition of projective morphisms over a quasi-compact quasi-separated base ([Stacks, Tag 0C4P],
+   Lemma 29.44.14);
+5. "projective ⇒ H-projective" over a scheme with an ample invertible sheaf ([Stacks, Tag 087S], Lemma 29.44.16).
+   `𝒪_{Spec O}` is ample by [Stacks, Tag 01PS] (Definition 28.27.1).
+
+The earlier untagged citation of Lemma 31.33.13 is now tagged (02NS). Steps 2–5 use "projective" in the EGA sense
+(a closed subscheme of some `𝐏(ℰ)`), which cannot be stated in Mathlib. So the assembly stays a named
+hypothesis: **published, not verbatim**.
+
+**`ModelRegularModel`: sources, and the dimension clause.** Let `B` be a nontrivial connected finite étale algebra
+over the ring `R` of the model curve. Let `C_B` be the smooth projective curve compactifying `Spec B`, over its field
+of constants `K'` (a finite extension of `K_w`), and let `O' = O_{K'}`.
+* [Stacks, Tag 0C2W] (Proposition 55.8.6): "Let `C` be a smooth projective curve over `K` with
+  `H⁰(C, 𝒪_C) = K`. A minimal model exists." A minimal model is a regular proper model ([Stacks, Tag 0C2V],
+  Definition 55.8.4). The proof goes through Lipman's theorem ([Stacks, Tag 0BGP], Theorem 54.14.5) via
+  [Stacks, Tag 0C2U].
+* [Stacks, Tag 0C5P] (Lemma 54.16.11): "Let `S` be a Noetherian scheme. Let `f : X → S` be a proper morphism with
+  `X` regular of dimension `2`. Then `X` is projective over `S`." Steps 3–5 above then make `X` H-projective over
+  `O`.
+* The special fibre is connected by Zariski's connectedness theorem ([EGA III₁] Cor. 4.3.2, numbering not checked).
+
+**The dimension clause is implied by the others (paper argument; this discharges the WP-PMC2 (verify)).** Let
+`(X, s, j)` be a good model of `B` (`B` nontrivial, connected).
+* `X` is connected: each connected component is closed, so it contains a closed point, which lies over the closed
+  point of `Spec O` (`toSpec_eq_closedPoint_of_isClosed`, proved). So every component meets the special fibre,
+  which is connected.
+* Regular local rings are domains, so `X` (Noetherian, connected) is integral.
+* `j` is open and dense, so `X` dominates `Spec O`, and the function field of `X` is `Frac B`, of transcendence
+  degree `1` over `K_w`.
+* `O` is universally catenary (a DVR, Cohen–Macaulay). The dimension formula [Stacks, Tag 02JU] (Lemma 29.53.1,
+  equality case) gives, at a closed point `x` of `X` (over the closed point, `κ(x)` finite over `κ(s)`),
+  `dim 𝒪_{X,x} = 1 + 1 − 0 = 2`.
+
+So `dim X = 2`, and adding this clause to `RegularModelExists` (WP-PMC2) does not strengthen it. This is not
+formalised: Mathlib has no dimension formula.
+
+**What is not formalised in `ModelRegularModel`, `ModelResolveIndet`.** That a good model of `B` (our
+`IsGoodModelH`) is the same as a regular proper model of `C_B` in the sense of [Stacks, Section 0C2R]
+("a flat finite type morphism `X → Spec(R)` endowed with an isomorphism `V → X_K`"), taken over `O` instead of
+`O'`. Both directions are standard:
+* `X` integral and dominating `Spec O` is flat;
+* `X_{K_w}` is regular, proper, and contains `Spec B` as a dense open, so it is `C_B`;
+* conversely, a minimal model of `C_B` over `O'` is proper over `O`.
+
+The identification needs the smooth compactification, which the library does not have.
+`ModelResolveIndet` ([Liu] Thm. 9.2.7, numbering not checked) has a route through verbatim Stacks statements.
+From a good model of dimension `2` (above), [Stacks, Tag 0C5H] (the input `ElimIndetBlowUp`) gives a sequence of
+point blow-ups dominating any model. Each blow-up is H-projective (`PointBlowUpHProj`). It is regular and
+irreducible locally over the centre ([Stacks, Tag 0AGR], Lemma 54.3.2, with the flat base change
+[Stacks, Tag 0805]), and an isomorphism off the centre ([Stacks, Tag 02OS]). Its exceptional fibre is `𝐏¹_κ`
+([Stacks, Tag 0AGQ]), so the special fibre stays connected of dimension `1`. This would replace
+`ModelResolveIndet` by `ModelRegularModel`, `ElimIndetBlowUp`, `PointBlowUpHProj` and about three new named
+Stacks statements, at the cost of formalising regularity under flat base change, integrality and fibre
+dimensions. **Not attempted** in WP-RMV: it would not reduce the number of non-verbatim inputs (the blow-up
+regularity statement is local in Stacks and would need its own assembly).
+
+**Status after WP-RMV.**
+
+| input | status |
+|---|---|
+| `PointBlowUpHProj` | replaces `PointBlowUpModel`; proved equivalent; **published, not verbatim** (assembled from five verbatim Stacks statements, all tagged) |
+| `ModelRegularModel` | proved equivalent to its `ModelCode` form; **assembled, not verbatim**; dimension clause verified on paper |
+| `ModelResolveIndet` | proved equivalent to its `ModelCode` form; **assembled, not verbatim** |
+
+No statement without a published source was added. `exists_phase1Hyp` still has twelve hypotheses. One
+debts.txt line was added (`PointBlowUpHProj`); `PointBlowUpModel` keeps its line as a conjunct of `Phase1StripHyp`.

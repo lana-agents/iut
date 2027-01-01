@@ -53,30 +53,32 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   `Iut.NonVacuity.exists_phase1Hyp` proves `∃ D, Phase1Hyp D`, from hypotheses that do not mention `D`
   (`Iut/NonVacuity/Phase1Hyp.lean`). Six of them are the `D`-independent conjuncts of `Phase1Hyp`
   (`hDGC`, `CanLift27ArithNonCMAlgClosed`, `SmoothCurvePi1TFG`, `SteinFactorisationAffine`,
-  `ElimIndetBlowUp`, `PointBlowUpModel`). The other six replace the `D`-dependent conjuncts. Each
+  `ElimIndetBlowUp`, and since WP-RMV (#173) `PointBlowUpHProj`, proved equivalent to the conjunct
+  `PointBlowUpModel` but stated without tfg's `ModelCode`). The other six replace the `D`-dependent conjuncts. Each
   `D`-dependent conjunct is obtained **by instantiation**, not by a proof of the paper statement:
   * `NFGaloisVeryElastic` for `hEl` ([AbsTopI] Thm 1.7 (iii), all number fields; published);
   * `CompletionAbsGaloisTFG` for `PivAbsGaloisTFG` (Jannsen–Wingberg, Diekert; published);
   * `ModelRegularModel` and `ModelResolveIndet` for `PivRegularModel` and `PivResolveIndet` (the same
-    statements for all model curves over completions of number fields; not verbatim);
-  * `ModelAbsAnab138` and `ModelTempProfCompletion` (formerly `ModelTempAutExtends`; WP-NVW, in
-    `Iut/NonVacuity/ModelTempProfCompletion.lean`: `phase1Hyp_of_profCompletion`,
-    `exists_phase1Hyp'`) for `DeltaCharacteristic`, through the existing
+    statements for all model curves over completions of number fields, since WP-RMV for H-projective
+    `O`-schemes instead of `ModelCode`, proved equivalent; not verbatim; `Plans/NonVacuity.md` §7.3);
+  * `ModelAbsAnab138` and `ModelTempAutExtends` (since WP-NVW, in `exists_phase1Hyp'`, replaced by
+    `ModelTempProfCompletion`) for `DeltaCharacteristic`, through the existing
     `deltaCharacteristic_of_deltaCharacteristicEt`. The first is [AbsAnab] Lemma 1.3.8, published
-    modulo the `π₁` identification. The second ([AbsTopI] §4, [SemiAnbd] §6: `π₁(X)` is the
-    profinite completion of `π₁^{tp}(X)`, with `TempFinIndexOpen`; stated for model curves with
-    split multiplicative reduction, as `X̲_v` at `v ∈ V^bad` has; used only at `V^bad`) is
-    published, with a model caveat, and no longer possibly false: `ModelTempAutExtends` follows
-    from it (WP-TAE). The remaining risk is that the compatibility of `temperedEquivAndre` with
-    `tempToEtale` is not formalised and that "finite tempered coverings are finite étale" is not
-    in tfg.
+    modulo the `π₁` identification. The second (`ModelTempProfCompletion`, [AbsTopI] §4,
+    [SemiAnbd] §6: `π₁(X)` is the profinite completion of `π₁^{tp}(X)`, with `TempFinIndexOpen`;
+    stated for model curves with split multiplicative reduction, as `X̲_v` at `v ∈ V^bad` has;
+    used only at `V^bad`) is a verbatim published statement for André's `π₁^{tp}`, believed true;
+    as formalised it is false iff tfg's `tempToEtale` is not the profinite-completion map (the
+    model caveat: the compatibility of `temperedEquivAndre` with `tempToEtale` is not formalised
+    and "finite tempered coverings are finite étale" is not in tfg). This is the same risk as
+    before, now isolated in a published statement; since it implies `ModelTempAutExtends`
+    (WP-TAE), it is not less likely to be false as formalised.
 
   So the remaining vacuity risk lies in these twelve statements, chiefly in the five that are not
-  verbatim or carry a (verify) mark: `SmoothCurvePi1TFG`, `PointBlowUpModel`, `ModelRegularModel`,
-  `ModelResolveIndet`, and in three identifications: the one in
-  `CanLift27ArithNonCMAlgClosed`, the `π₁` identification in `ModelAbsAnab138` (the genuine
-  `π₁` of the model as `π₁ᵉᵗ`, not formalised), and the model caveat of
-  `ModelTempProfCompletion` (above). (The former conjunct `CanLift27ArithNonCM`,
+  verbatim or carry a (verify) mark: `SmoothCurvePi1TFG`, `PointBlowUpHProj`, `ModelRegularModel`,
+  `ModelResolveIndet`, `ModelTempAutExtends`, and in two identifications: the one in
+  `CanLift27ArithNonCMAlgClosed`, and the `π₁` identification in `ModelAbsAnab138` (the genuine
+  `π₁` of the model as `π₁ᵉᵗ`, not formalised). (The former conjunct `CanLift27ArithNonCM`,
   flagged possibly false as formalised because it is stated over every field of characteristic 0,
   is replaced since WP-HJ by `CanLift27ArithNonCMAlgClosed`, stated over algebraically closed
   fields as in [CanLift] Prop 2.7, §3.1; no other conjunct of `Phase1Hyp` is flagged possibly
@@ -428,18 +430,21 @@ replaced `PivModelsCountable D v` (WP-PMC2, #154); `SteinFactorisationAffine` re
 (WP-SGF, #148), which had replaced `PivModelFibreTrans` (WP-MFT, #142; before, `PivGalSurj`, WP-GFSOI, #139).
 `PivGalSurj D v` and `PivModelFibreTrans D v` are derived (`Phase1StripHyp.pivGalSurj`,
 `Phase1StripHyp.pivModelFibreTrans`). `RegularModelExists`, hence `PivRegularModel`, also asks for a model of
-dimension `2`),
+dimension `2`; WP-RMV: this clause is implied by the others (paper argument via [Stacks, Tag 02JU],
+`Plans/NonVacuity.md` §7.3), so it does not strengthen the statement),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
 (4) `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `AffOrbicurve.CanLift27ArithNonCM.{0}`,
 flagged possibly false as formalised over non-closed fields).
 None is proved in the library. None of these conjuncts of `Phase1Hyp` is flagged possibly false (the
-WP-NV input `ModelTempAutExtends` was, before WP-NVW). Since WP-NV, `Phase1Hyp D` holds for every
+WP-NV input `ModelTempAutExtends` is possibly false as formalised, only via the model caveat of
+`ModelTempProfCompletion`). Since WP-NV, `Phase1Hyp D` holds for every
 `D`, and `∃ D, Phase1Hyp D`, under twelve `D`-independent hypotheses, none of them proved
 (`Iut.NonVacuity.phase1Hyp_of_published`, `Iut.NonVacuity.exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`; §1; since WP-NVW also `phase1Hyp_of_profCompletion`, `exists_phase1Hyp'` with `ModelTempProfCompletion`, `Iut/NonVacuity/ModelTempProfCompletion.lean`).
 The `D`-dependent conjuncts (2) and, inside (1), `DeltaCharacteristic`, `PivAbsGaloisTFG`, `PivRegularModel`,
 `PivResolveIndet` are **instances** of `D`-independent statements, one of which (`ModelTempProfCompletion`, since WP-NVW,
-used only at `V^bad` for `DeltaCharacteristic`) is published ([AbsTopI] §4) with a model caveat and no longer flagged possibly false. So `thm311` is non-vacuous modulo these
+used only at `V^bad` for `DeltaCharacteristic`) is published ([AbsTopI] §4) with a model caveat (false as formalised iff `tempToEtale` is not the
+profinite-completion map; not less likely to be false than `ModelTempAutExtends`, which it implies). So `thm311` is non-vacuous modulo these
 statements; it is not shown non-vacuous outright.
 
 **Not a hypothesis, the separate bundle** (`Thm311.lean`, WP-CYCR, #166). `Phase1HypCyc D :=
