@@ -73,7 +73,8 @@ decomposition group in question is that of `Gal(Ω_v / K̄_v(E))`; for `σ` geom
 element of the decomposition group moves `Q_N` by a point of the stabiliser `μ_N`, so it lies in
 `H` of `X̲_v` as soon as it moves `Q_ℓ` into `μ_ℓ`, which it does; the image of the geometric
 decomposition group of `V'` in `E[N]` should be all of `μ_N` (`u^{1/N} ↦ ζ_N u^{1/N}`).
-This route is formalised in WP-DOV (`MonoTheta/DecompOrdGauss.lean`): embed `K_v(E)` into the completion `C`
+This route is formalised in WP-DOV (`MonoTheta/DecompOrdGauss.lean`): embed `K_v(E)` into the
+completion `C`
 of `Frac(K̄_v[w^ℚ])` with the Gauss norm, by the Tate parametrisation at the generic unit `w`
 (`x ↦ X(w)`, `y ↦ Y(w)` in the model `E_q`); extend to `ι : Ω_v → C̄`, put
 `V' = {z : ‖ι z‖ ≤ 1}` (spectral norm); the isometric automorphism `w^r ↦ χ(r) w^r` of `C`
@@ -227,7 +228,8 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 /-- **Named statement `DecompOrdV`** (no published source in this form; **PROVED** by WP-DOV:
 `decompOrdV`, `MonoTheta/DecompOrdGauss.lean`, for `V'` the valuation ring of the Gauss point of the
-Tate curve; see the module docstring): some valuation subring `V'` of `Ω_v` over `O_v` such that for every `j`
+Tate curve; see the module docstring): some valuation subring `V'` of `Ω_v` over `O_v` such that
+for every `j`
 some element `h` of the geometric decomposition group of `V'` (inside `H` of `X̲_v`: fixing the
 coordinate ring of `X̲_v` and `K̄_v`, with `h(V') = V'`) moves the division point `Q_{N_j}`
 (`N_j = 2(j+1)`) by a point of additive order at least `N_j`. No fibre functor, tempered group or
