@@ -43,8 +43,10 @@ decomposition group of `V'`. Expected TRUE for `V'` over a type-II (Gauss) point
 skeleton of `E_v^{an}` (the stabiliser in `E[N]` of a point of `[N]^{-1}` of the Gauss point is
 the line `μ_N`, cyclic of order `N`, and the decomposition group maps onto it; `ρ_N(c⁻¹hc)` is a
 Galois conjugate of `ρ_N(h)`, of the same order); nothing of this is formalised (valuations of
-`Ω_v` over type-II points, their decomposition groups). **Unverified, possibly false as
-formalised.** It does not come from a published statement in this form.
+`Ω_v` over type-II points, their decomposition groups) in WP-DLG. It does not come from a
+published statement in this form. **WP-DOV**: `DivLineOrdV` now follows from `PivCountable`,
+`PivGalSurj` alone (`divLineOrdV`, `MonoTheta/DecompOrdGauss.lean`: a valuation ring of the Gauss
+point is constructed and `DecompOrdV` proved).
 
 **`divLineGenV_of_ord`** (proved): `DivLineOrdV hv → DivLineGenV hv`. Consumers `*_of_ord`
 (`divLineAtV_of_ord`, `divLineV_of_ord`, `vertexLineOpenV_of_ord`, `thetaCommTempV_of_ord`,
@@ -53,8 +55,8 @@ unpublished input of this chain. A reduction: `DivLineOrdV` is not proved.
 
 **WP-DLO** (`MonoTheta/DivLineDecomp.lean`): the order of `ρ_N(p̃)` does not depend on `η`
 (`orderOf_divFam_vertexDelta`), and `DivLineOrdV` follows from `PivCountable`, `PivGalSurj` and
-the named `DecompOrdV` (no tempered group, no `η`; no published source, possibly false as
-formalised) by `divLineOrdV_of_decomp`.
+the named `DecompOrdV` (no tempered group, no `η`) by `divLineOrdV_of_decomp`; `DecompOrdV` is
+proved by WP-DOV (`decompOrdV`).
 -/
 
 open CategoryTheory TemperedFundamentalGroups TemperedFundamentalGroups.Kummer Pi1.Orbifold
@@ -154,8 +156,8 @@ theorem vertexDelta_mem_lineGroupV {V' : ValuationSubring (OmV D v)}
   exact coverDeltaMap_vertexDelta_mem _ _ _ _ _ η h (tateDataCoverV hv) (lineGroupV hv j)
     fun b hb => ybar_subset_lineGroupV hv j b ((piYTemp_iff hv b.1).2 hb)
 
-/-- **Named statement `DivLineOrdV`** ((2) of the module docstring; NO published source;
-expected true for `V'` over a Gauss point, unverified, POSSIBLY FALSE as formalised): for some
+/-- **Named statement `DivLineOrdV`** ((2) of the module docstring; no published source in this
+form; **implied by `PivCountable`, `PivGalSurj`** (WP-DOV, `divLineOrdV`)): for some
 base point `V'` of `Ω_v` over `O_v` and some `η : F_{Vv} ≅ F_{V'}`, for every `j` some `h` in the
 geometric decomposition group of `V'` such that the value of the `[N_j]`-division homomorphism
 (`N_j = 2(j+1)`) at `h` moved along `η` has order at least `N_j`. -/
@@ -195,8 +197,8 @@ theorem vertexLineOpenV_of_ord (h2 : DeltaXTwoGenEtV D v) (hO : DivLineOrdV hv) 
 
 /-- **`ThetaCommTempV` from `DivLineOrdV`** (proved; a reduction, not a proof of [EtTh]
 Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`, `PivCountable`,
-`PivGalSurj` (Phase I debts of `Π_v`) and `DivLineOrdV` (no published source, possibly false as
-formalised). -/
+`PivGalSurj` (Phase I debts of `Π_v`) and `DivLineOrdV` (proved from `PivCountable` and
+`PivGalSurj`: `divLineOrdV`, WP-DOV, `MonoTheta/DecompOrdGauss.lean`). -/
 theorem thetaCommTempV_of_ord (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hO : DivLineOrdV hv) :
     ThetaCommTempV D v :=
@@ -205,8 +207,8 @@ theorem thetaCommTempV_of_ord (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoG
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` from `DivLineOrdV`** (a
 reduction, not a proof of [EtTh] Cor. 2.19(i)). Remaining inputs: `ThetaYddCompatV` (proved by
 `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable`, `PivGalSurj`,
-`NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DivLineOrdV` (no published source, possibly
-false as formalised). -/
+`NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DivLineOrdV` (proved from `PivCountable` and
+`PivGalSurj`: `divLineOrdV`, WP-DOV, `MonoTheta/DecompOrdGauss.lean`). -/
 theorem etThCor219Cyc_thetaClassV_of_ord {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})

@@ -223,6 +223,11 @@ import Iut.EtaleTheta.Env.ThetaTower
 import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
+import Iut.EtaleTheta.GaussPoint
+import Iut.EtaleTheta.GaussPointAction
+import Iut.EtaleTheta.GaussPointCurve
+import Iut.EtaleTheta.GaussPointDecomp
+import Iut.EtaleTheta.GaussTate
 import Iut.EtaleTheta.Heisenberg
 import Iut.EtaleTheta.IotaGalois
 import Iut.EtaleTheta.KummerClass
@@ -317,6 +322,7 @@ import Iut.EtaleTheta.ThetaYLevelFix
 import Iut.EtaleTheta.ThetaYddChi
 import Iut.EtaleTheta.ThetaYddLevel
 import Iut.EtaleTheta.ThetaYddProof
+import Iut.EtaleTheta.TorsionIntegral
 import Iut.EtaleTheta.Wall
 import Iut.Frobenioid.Angular.Category
 import Iut.Frobenioid.Angular.Circle
@@ -606,6 +612,7 @@ import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
+import Iut.Multiradial.MonoTheta.DecompOrdGauss
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.DivLineDecomp
 import Iut.Multiradial.MonoTheta.DivLineLevel
@@ -1048,8 +1055,11 @@ import Iut.Tripod.TpdTorsionRep
 import Iut.Tripod.TwoAdic
 import Iut.Tripod.Unramified
 import Iut.Tripod.WildRamIdx
+import Iut.Util.GaussField
+import Iut.Util.GaussGroupAlgebra
 import Iut.Util.PadicPowInter
 import Iut.Util.SkipPremiseIndex
+import Iut.Util.SpectralClosure
 import Iut.Wall.BPS
 import Iut.Wall.Checks
 import Iut.Wall.Constraints
