@@ -8,27 +8,27 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10289 declarations. Full closure (with proofs): 95183 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10502 declarations. Full closure (with proofs): 98505 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
 | `Batteries` | 2 | 13 |
 | `Belyi` | 216 | 1341 |
 | `ContinuousKummerTheory` | 237 | 679 |
-| `CurvesJacobian` | 338 | 13670 |
+| `CurvesJacobian` | 350 | 13673 |
 | `EllipticCurves` | 18 | 1060 |
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
-| `Init` | 226 | 1320 |
-| `Iut` | 5287 | 16231 |
-| `LocalClassFieldTheory` | 256 | 2138 |
-| `Mathlib` | 2342 | 24622 |
+| `Init` | 227 | 1381 |
+| `Iut` | 5473 | 17816 |
+| `LocalClassFieldTheory` | 256 | 2139 |
+| `Mathlib` | 2345 | 24916 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
-| `Pi1` | 428 | 3348 |
+| `Pi1` | 438 | 3348 |
 | `TateCurvesTheta` | 55 | 1097 |
-| `TemperedFundamentalGroups` | 878 | 11000 |
+| `TemperedFundamentalGroups` | 879 | 12378 |
 | `WeilCurves` | 2 | 848 |
 
 ## 3. Named debts (`scripts/debts.txt`)
@@ -57,11 +57,35 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `SteinFactorisationAffine` (max 27) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
 | `CanLift27ArithNonCMAlgClosed` (max 19) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
 | `Phase1StripHyp` (max 57) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
-| `Phase1Hyp` (max 33) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
+| `Phase1Hyp` (max 49) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
+| `EtThCor219Cyc` (max 68) | WP-B0b/Phase II | `Iut.Multiradial.MonoTheta.EtThCor219Cyc` | — | yes |
+| `CoverCommGen` (max 17) | WP-CYC/Phase II | `Iut.EtaleTheta.Env.CoverCommGen` | — | no |
+| `ThetaCommGenV` (max 17) | WP-CYC/Phase II | `Iut.Multiradial.MonoTheta.ThetaCommGenV` | — | no |
+| `CoverCommTemp` (max 36) | WP-CYC2/Phase II | `Iut.EtaleTheta.Env.CoverCommTemp` | — | no |
+| `ThetaCommTempV` (max 83) | WP-CYC2/Phase II | `Iut.Multiradial.MonoTheta.ThetaCommTempV` | — | no |
+| `NikolovSegalLCSClosed` (max 81) | WP-TCT/Phase I (published) | `Iut.EtaleTheta.Env.NikolovSegalLCSClosed` | — | yes |
+| `CoverCommRelClosed` (max 29) | WP-TVL/Phase II | `Iut.Multiradial.MonoTheta.CoverCommRelClosed` | — | no |
+| `TempCommRelClosedV` (max 29) | WP-TVL/Phase II | `Iut.Multiradial.MonoTheta.TempCommRelClosedV` | — | no |
+| `CoverVertexOpen` (max 14) | WP-TVL/Phase II | `Iut.Multiradial.MonoTheta.CoverVertexOpen` | — | no |
+| `TempVertexOpenV` (max 22) | WP-TVL/Phase II | `Iut.Multiradial.MonoTheta.TempVertexOpenV` | — | no |
+| `CoverVertexAbOpen` (max 11) | WP-TVO/Phase II | `Iut.Multiradial.MonoTheta.CoverVertexAbOpen` | — | no |
+| `VertexAbOpenV` (max 25) | WP-TVO/Phase II | `Iut.Multiradial.MonoTheta.VertexAbOpenV` | — | no |
+| `DeltaXTwoGenEtV` (max 76) | WP-TVO/Phase I (published, modulo identification) | `Iut.Multiradial.MonoTheta.DeltaXTwoGenEtV` | — | yes |
+| `CoverVertexLineOpen` (max 14) | WP-VAO/Phase II | `Iut.Multiradial.MonoTheta.CoverVertexLineOpen` | — | no |
+| `VertexLineOpenV` (max 37) | WP-VAO/Phase II | `Iut.Multiradial.MonoTheta.VertexLineOpenV` | — | no |
+| `CoverLineLevels` (max 13) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.CoverLineLevels` | — | no |
+| `LineLevelsV` (max 22) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.LineLevelsV` | — | no |
+| `CoverDivLine` (max 15) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.CoverDivLine` | — | no |
+| `DivLineV` (max 30) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.DivLineV` | — | no |
+| `CoverDivLineAt` (max 19) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.CoverDivLineAt` | — | no |
+| `DivLineAtV` (max 30) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.DivLineAtV` | — | no |
+| `DivLineGenV` (max 31) | WP-DLA/Phase II | `Iut.Multiradial.MonoTheta.DivLineGenV` | — | no |
+| `DivLineOrdV` (max 44) | WP-DLG/Phase II | `Iut.Multiradial.MonoTheta.DivLineOrdV` | — | no |
+| `TempSlimPiX` (max 81) | MR13 | `Iut.EtaleTheta.TateObject.TempSlimPiX` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `DivLineGenV`, `DivLineOrdV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `Phase1HypCyc`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
@@ -486,10 +510,10 @@ The `Prop` fields of structures recorded in the shell-lint allowlist (tag `def`:
 
 | tag | entries in the allowlist | structure in the closure | field read |
 |---|---|---|---|
-| `def` | 1124 | 664 | 611 |
+| `def` | 1124 | 664 | 614 |
 | `shell` | 30 | 0 | 0 |
 | `statement` | 49 | 0 | 0 |
-| `baseline` | 689 | 333 | 326 |
+| `baseline` | 689 | 402 | 394 |
 | `new` | 0 | 0 | 0 |
 
 Entries not tagged `def` with their structure in the closure:
@@ -677,7 +701,7 @@ Entries not tagged `def` with their structure in the closure:
 - `SemistableReduction.IsOrdinaryDoublePoint.mul_mem` (baseline), read
 - `SemistableReduction.IsOrdinaryDoublePoint.notMem₁` (baseline), read
 - `SemistableReduction.IsOrdinaryDoublePoint.notMem₂` (baseline), read
-- `SemistableReduction.IsOrdinaryDoublePoint.reduced₁` (baseline)
+- `SemistableReduction.IsOrdinaryDoublePoint.reduced₁` (baseline), read
 - `SemistableReduction.IsOrdinaryDoublePoint.reduced₂` (baseline), read
 - `SemistableReduction.IsOrdinaryDoublePoint.residue` (baseline), read
 - `SemistableReduction.KummerNormalForm.LiftedFrobeniusBasis.dense` (baseline), read
@@ -686,6 +710,20 @@ Entries not tagged `def` with their structure in the closure:
 - `SemistableReduction.NoImmediate.IsGaussComplete.genClosure_eq_top` (baseline), read
 - `SemistableReduction.NoImmediate.IsGaussComplete.norm_le_one` (baseline), read
 - `SemistableReduction.NoImmediate.IsGaussComplete.transcendental` (baseline), read
+- `SemistableReduction.NodeBranches.base` (baseline), read
+- `SemistableReduction.NodeBranches.core` (baseline), read
+- `SemistableReduction.NodeBranches.irred` (baseline), read
+- `SemistableReduction.NodeBranches.mono₁` (baseline), read
+- `SemistableReduction.NodeBranches.mono₂` (baseline), read
+- `SemistableReduction.NodeBranches.uniq₁` (baseline), read
+- `SemistableReduction.NodeBranches.uniq₂` (baseline), read
+- `SemistableReduction.NodeGerm.alg` (baseline)
+- `SemistableReduction.NodeGerm.algebraMap_mem` (baseline), read
+- `SemistableReduction.NodeGerm.frac` (baseline), read
+- `SemistableReduction.NodeGerm.gen` (baseline), read
+- `SemistableReduction.NodeGerm.mul_eq` (baseline), read
+- `SemistableReduction.NodeGerm.u_mem` (baseline), read
+- `SemistableReduction.NodeGerm.v_mem` (baseline), read
 - `SemistableReduction.S8A.GaloisInputs.edgeRepair` (baseline), read
 - `SemistableReduction.S8A.GaloisInputs.finiteBad` (baseline), read
 - `SemistableReduction.S8A.GaloisInputs.infty` (baseline), read
@@ -714,6 +752,20 @@ Entries not tagged `def` with their structure in the closure:
 - `SemistableReduction.Splitting.IsTypeFour.no_min` (baseline), read
 - `SemistableReduction.Type3.IsType3.genClosure_eq_top` (baseline), read
 - `SemistableReduction.Type3.IsType3.valTrans` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.coord` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.germ` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.isMonomialPt₁` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.isMonomialPt₂` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.one_le_e` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.one_le_n` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.residue₁` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.residue₂` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.unique₁` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.unique₂` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.β_ne` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.ε_inv_mem` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.ε_mem` (baseline), read
+- `SemistableReduction.UnfoldedNodeGerm.ε_ne` (baseline), read
 - `SemistableReduction.Unramified.UnrData.hres` (baseline), read
 - `SemistableReduction.Unramified.UnrData.irred_res` (baseline), read
 - `SemistableReduction.Unramified.UnrData.isom` (baseline), read
@@ -735,6 +787,12 @@ Entries not tagged `def` with their structure in the closure:
 - `SemistableReduction.W7.Leaves.typeFour` (baseline)
 - `SemistableReduction.W7.Leaves.typeThree` (baseline), read
 - `SemistableReduction.W7.OpenLeaves.r5` (baseline), read
+- `SemistableReduction.XChain.comap_eq` (baseline), read
+- `SemistableReduction.XChain.isMonomialPt` (baseline), read
+- `SemistableReduction.XChain.isXGauss` (baseline), read
+- `SemistableReduction.XChain.s_last` (baseline), read
+- `SemistableReduction.XChain.s_zero` (baseline), read
+- `SemistableReduction.XChain.strictMono` (baseline), read
 - `SemistableReduction.ZariskiModel.le_chart` (baseline), read
 - `SheafOfModules.IsCoherent.hasFiniteTypeRelations` (baseline), read
 - `SheafOfModules.IsCoherent.isFiniteType` (baseline), read
@@ -781,12 +839,33 @@ Entries not tagged `def` with their structure in the closure:
 - `TemperedFundamentalGroups.Orbicurve.IsAffStableGeom.act_mem` (baseline), read
 - `TemperedFundamentalGroups.Orbicurve.IsAffStableGeom.bc_mem` (baseline), read
 - `TemperedFundamentalGroups.Orbicurve.IsAffStableGeom.neg_mem` (baseline), read
+- `TemperedFundamentalGroups.Pres.act` (baseline), read
+- `TemperedFundamentalGroups.Pres.conn` (baseline), read
+- `TemperedFundamentalGroups.Pres.dom` (baseline), read
+- `TemperedFundamentalGroups.Pres.hdim` (baseline), read
+- `TemperedFundamentalGroups.Pres.idem` (baseline), read
+- `TemperedFundamentalGroups.Pres.noeth` (baseline), read
+- `TemperedFundamentalGroups.Pres.qs` (baseline), read
+- `TemperedFundamentalGroups.Pres.ss` (baseline)
+- `TemperedFundamentalGroups.Pres.sub` (baseline), read
+- `TemperedFundamentalGroups.Pres.t0` (baseline), read
 - `TemperedFundamentalGroups.PushData.range_ι` (baseline), read
 - `TemperedFundamentalGroups.PushData.u_ι` (baseline), read
 - `TemperedFundamentalGroups.PushData.ι_injective` (baseline), read
 - `TemperedFundamentalGroups.PushData.ι_natural` (baseline), read
 - `TemperedFundamentalGroups.PushData.π_ι` (baseline), read
 - `TemperedFundamentalGroups.PushData.τ_natural` (baseline)
+- `TemperedFundamentalGroups.SemistableReduction.ModelCode.Walk.joins` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.ModelCode.Walk.mem_components` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.base_mem` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.base_nonunit` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.gen` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.mul_eq` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.u_mem` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.u_nonunit` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.v_mem` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.v_nonunit` (baseline), read
+- `TemperedFundamentalGroups.SemistableReduction.NodeCore.ϖ_mem` (baseline), read
 - `TemperedFundamentalGroups.TateCovering.Decomp.disjoint` (baseline), read
 - `TemperedFundamentalGroups.TateCovering.Decomp.inter` (baseline), read
 - `TemperedFundamentalGroups.TateCovering.Decomp.isClosed_C` (baseline), read
@@ -797,6 +876,20 @@ Entries not tagged `def` with their structure in the closure:
 - `TemperedFundamentalGroups.TateObject.Data.equation` (baseline), read
 - `TemperedFundamentalGroups.TateObject.Data.π_mem` (baseline), read
 - `TemperedFundamentalGroups.TateObject.Data.π_ne_zero` (baseline), read
+- `TemperedFundamentalGroups.WData.dvr` (baseline), read
+- `TemperedFundamentalGroups.WData.fd` (baseline), read
+- `TemperedFundamentalGroups.WData.frac` (baseline), read
+- `TemperedFundamentalGroups.WData.hO'` (baseline), read
+- `TemperedFundamentalGroups.WData.hj` (baseline), read
+- `TemperedFundamentalGroups.WData.hκ` (baseline), read
+- `TemperedFundamentalGroups.WData.hκL` (baseline), read
+- `TemperedFundamentalGroups.WData.hϖ'` (baseline), read
+- `TemperedFundamentalGroups.WData.noLoops` (baseline), read
+- `TemperedFundamentalGroups.WData.semistable` (baseline), read
+- `TemperedFundamentalGroups.WData.split` (baseline), read
+- `TemperedFundamentalGroups.WData.toSpec_eq` (baseline), read
+- `TemperedFundamentalGroups.WData.tower` (baseline), read
+- `TemperedFundamentalGroups.WData.wmodel` (baseline), read
 - `Uniformization.FEt.IsLift.cont` (baseline), read
 - `Uniformization.FEt.IsLift.pt` (baseline), read
 - `Uniformization.Good.isOpen` (baseline), read
