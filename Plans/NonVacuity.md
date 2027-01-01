@@ -2,6 +2,9 @@
 
 Status: **done** for this WP (2026-12-26, PR #96). `Nonempty InitialThetaData.{0}` is proved
 (`Iut/NonVacuity/ThetaData.lean`). `Phase1Hyp` is audited (§3) but not proved.
+**Update (WP-NV, 2027-01-01, PR #171):** `∃ D, Phase1Hyp D` is proved **conditionally on twelve
+`D`-independent statements**, none proved (`Iut/NonVacuity/Phase1Hyp.lean`, §7). In fact `Phase1Hyp D`
+follows for every `D`.
 
 `thm311 (h : Phase1Hyp D)` (PR #89, `Iut/Multiradial/Thm311.lean`) quantifies over
 `D : InitialThetaData.{0}`. It says something only if (1) some `D` exists and (2) `Phase1Hyp D`
@@ -360,3 +363,42 @@ The construction does not give an explicit `ℓ`: the bound `T_K` of `cyclicBoun
   `Plans/Phase1Status.md` (PR #89) still say "the library does not construct any
   `InitialThetaData`". They are not edited here (other packages' files). After both PRs merge,
   they should point to `Iut.NonVacuity.nonempty_initialThetaData`.
+
+## 7. `∃ D, Phase1Hyp D` modulo `D`-independent statements (WP-NV, PR #171)
+
+`Iut/NonVacuity/Phase1Hyp.lean`:
+`phase1Hyp_of_published : (twelve hypotheses) → ∀ D, Phase1Hyp D` and
+`exists_phase1Hyp : (twelve hypotheses) → ∃ D, Phase1Hyp D`. The `D` comes from
+`exists_initialThetaData` (§5). No hypothesis mentions `D`.
+
+### 7.1 Which conjuncts depend on `D`, and how
+
+The table shows the current form of `Phase1Hyp D` (`Thm311.lean`, `Input.lean`).
+
+| conjunct | depends on `D` through | replaced by (`D`-independent) | how obtained | status of the replacement |
+|---|---|---|---|---|
+| `hDGC` | nothing | itself | — | published ([LocAn] Thm A) |
+| `CanLift27ArithNonCMAlgClosed` | nothing | itself | — | published; `j`-identification **(verify)** |
+| `SmoothCurvePi1TFG.{0}`, `SteinFactorisationAffine.{0}`, `ElimIndetBlowUp.{0}`, `PointBlowUpModel.{0}` (at `V^bad`) | nothing | themselves | — | as in debts.txt (the first and last are not verbatim) |
+| `hEl : IsVeryElastic (GalG (Fmod D) D.Fbar)` | the number field `F_mod` and `F̄` | `NFGaloisVeryElastic` (all number fields `k`, all algebraic closures) | instantiation, by definition (`isVeryElastic_Fmod`) | published, [AbsTopI] Thm 1.7 (iii) |
+| `PivAbsGaloisTFG D v` (`v ∈ V^bad`) | the field `K_v = completionAt K (sectFin v)` | `CompletionAbsGaloisTFG` (all completions of number fields at finite places) | instantiation, by definition | published (Jannsen–Wingberg 1982, Diekert 1984) |
+| `PivRegularModel D v`, `PivResolveIndet D v` (`v ∈ V^bad`) | `K_v` and `X̲_v = (E_v, ℓ, M, false)` | `ModelRegularModel`, `ModelResolveIndet` (all model curves `X` over all such `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`) | instantiation with the proved `piToOnce_cond_Xv` | as before: assembled, **not verbatim**; now for a larger class of `X` (including good reduction), not checked beyond WP-PLC |
+| `DeltaCharacteristic D v` (all `v ∈ V^non`) | `Π_v → G_v` (tempered at `V^bad`) | `ModelAbsAnab138` (Lemma 1.3.8 for the profinite `π₁` of all such `X`) and `ModelTempAutExtends` (`TempAutExtends` for all such `X` with split multiplicative reduction, i.e. `Nonempty (TateStructure X.E)`, which `X̲_v` satisfies by `D.localData.tateX`; used at `V^bad` only) | instantiation plus the existing `deltaCharacteristic_of_deltaCharacteristicEt` (MR13/MR2) | the first is published ([AbsAnab] Lemma 1.3.8) modulo the `π₁` identification. The second is **not verbatim and possibly false as formalised**: tfg's tempered `π₁` is identified with André's (`Orbicurve.temperedEquivAndre`, `Anabelian/TemperedAndre.lean`), but it is not formalised that `tempToEtale` is the profinite-completion map, i.e. that `genuinePi1` is the profinite completion of the tempered group compatibly with `tempToEtale` |
+
+What the proof uses about `D`: only `piToOnce_cond_Xv` (proved, IUT I Def. 3.1 (d)) and the unfoldings
+`K_v = completionAt D.Kt (D.V.sectFin v)` and `DGv D v = galoisData (Xv D v).E …`. No `D`-dependent conjunct
+is proved for the concrete `D` of §5 by an argument specific to it. Each one is an instance of a statement
+about all `D` (indeed all local data), so nothing here depends on the choice `λ = 3`.
+
+### 7.2 Remaining vacuity risk
+
+`thm311` is non-vacuous if the twelve statements hold. None is proved. Those not published verbatim, or carrying
+a (verify), are the risk:
+* `ModelTempAutExtends` (**possibly false as formalised**, see above);
+* `ModelRegularModel`, `ModelResolveIndet` (assembled; the general class of `X` was not checked against tfg's
+  `ModelCode`);
+* `SmoothCurvePi1TFG`, `PointBlowUpModel` (assembled);
+* `CanLift27ArithNonCMAlgClosed` (the Takeuchi/Sijsling identification);
+* `ModelAbsAnab138` (the identification of the genuine `π₁` with `π₁ᵉᵗ`, as for `DeltaCharacteristic`).
+
+Not attempted: proving any of them, or a `D`-specific proof (e.g. at `F_mod = ℚ` for the `D` of §5).

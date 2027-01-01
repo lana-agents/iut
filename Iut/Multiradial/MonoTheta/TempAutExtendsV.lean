@@ -29,7 +29,7 @@ Results (proved from those inputs):
 
 The consumers of `TempAutExtends (Xv D v)` (`Phase1Switch`, `TauLiftBad`, `Theater/HT`) are
 unchanged: they still take `TempAutExtends (Xv D v)` as a hypothesis, which `tempAutExtends_Xv`
-now supplies; the rewiring of the WP-NV statement `ModelTempAutExtends`
+now supplies; the rewiring of the uniform WP-NV statement (its model-curve form)
 (WP-NV, `Iut/NonVacuity/`) is left to a later task.
 -/
 

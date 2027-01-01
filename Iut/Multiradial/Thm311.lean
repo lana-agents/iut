@@ -101,9 +101,12 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   WP-GAP4's `Thm311iiicXmuLimV`: `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` extending WP-GAP3's map,
   through the fields and a chosen `τ : k̄ ≅ \bar{ℚ}_p`, not group-theoretic), (dv), (b)
   and the rest of (d) are not done. Nothing at `V^arc`.
-* **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
+* **Non-vacuous only modulo unproved inputs**: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
-  literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.
+  literal, (d)–(f) in the record model), and `∃ D, Phase1Hyp D` is proved **conditionally** on
+  twelve `D`-independent statements, none proved, one of them (`ModelTempAutExtends`) possibly
+  false as formalised (`Iut.NonVacuity.exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`; WP-NV).
+  The `D`-dependent conjuncts are obtained there by instantiation, not proved.
 
 ## The hypothesis `Phase1Hyp D`
 
