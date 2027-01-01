@@ -53,6 +53,9 @@ open TemperedFundamentalGroups
 
 universe u
 
+-- the decidability instances of `Iut.Anabelian.Model` (as in `Iut.Anabelian.Tempered`)
+attribute [local instance low] Classical.propDecidable
+
 noncomputable section
 
 variable {k : Type u} [Field k]

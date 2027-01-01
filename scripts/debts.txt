@@ -286,9 +286,19 @@ FieldLift	29	MR9/MR21	[AbsTopIII] Cor 1.10 (h) at v: Aut(Pi_v) compatible with c
 # tauLift_of_fieldLiftNF, pFixedLift_of_fieldLiftEt, tauLift_of_fieldLiftEt), not new consumers.
 # FieldLiftNF is further reduced to the profinite FieldLiftEt (equal at v not in V^bad) and, at
 # V^bad, TempAutExtends; these two are the open inputs.
-FieldLiftNF	26	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
+FieldLiftNF	27	MR9/MR21	[AbsTopIII] Thm 1.9 (e) + Cor 1.10 (h) continuity at v: Aut(Pi_v) compatible with continuous field automorphisms of Qbar (equivalent to FieldLift)
 FieldLiftEt	10	MR9/MR21	FieldLiftNF for the profinite pi_1(X_v) (local [AbsTopIII] Thm 1.9 (e) + continuity)
-TempAutExtends	34	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only)
+TempAutExtends	48	MR13/MR21	automorphisms of pi_1^tp(X_v) extend to pi_1(X_v) along tempToEtale (profinite completion; V^bad only). Since WP-TAE PROVED from TempFinIndexOpen + PivCountable + PivGalSurj (tempAutExtends_Xv); still a hypothesis of its consumers
+# WP-TAE (2027-01-01, PR #172, Anabelian/ProfiniteCompletionExtend.lean, Anabelian/TempProfCompletion.lean,
+# MonoTheta/TempAutExtendsV.lean): TempAutExtends X is PROVED from DenseRange X.tempToEtale and the new named
+# statement TempFinIndexOpen X (Orbicurve.tempAutExtends_of_denseRange; generic lemma
+# IsProfiniteCompletionMap.exists_extend: automorphisms extend along a profinite completion map, no hypotheses).
+# At X_v the density is TempEtaleDenseV (denseRange_tempToEtale_iff), proved from PivCountable/PivGalSurj (WP-TED),
+# so tempAutExtends_Xv : TempFinIndexOpen (Xv D v) -> PivCountable -> PivGalSurj -> TempAutExtends (Xv D v).
+# Consumers (Phase1Switch, TauLiftBad, Theater/HT, NonVacuity) unchanged; TempAutExtends +14 = the new reduction
+# statements and docstrings (conclusions, not new consumers). FieldLiftNF 26 -> 27: the import line of
+# MonoTheta/TempAutExtendsV.lean (module name PrimeStrip.FieldLiftNF).
+TempFinIndexOpen	20	WP-TAE	[AbsTopI] §4 (references/abstop1.txt l.3228-3241, before Prop 4.10: "the profinite completion of pi_1^tp(X) ... is naturally isomorphic to the usual etale fundamental group pi_1(X)", X hyperbolic orbicurve over an MLF, citing [Andre] §4; also [SemiAnbd] §6 l.3438-3447), its injectivity half: every open finite-index subgroup of X.temperedPi1 contains tempToEtale^-1(U), U open in X.genuinePi1. MODEL CAVEAT: stated for tfg's temperedPi1/tempToEtale (identified with tfg's Andre group by temperedEquivAndre, compatibility with tempToEtale not formalised); junk outside char 0
 # Wave 3b (2026-12-19): continuity is automatic (PrimeStrip/QbarContinuity.lean,
 # `continuous_of_preserves_fixed`: F. K. Schmidt for the henselian DVR of Qbar^{G_L} = Qbar ∩ L).
 # `FieldLiftEt` is equivalent to the field statement without continuity, `FieldLiftEtAlg`
