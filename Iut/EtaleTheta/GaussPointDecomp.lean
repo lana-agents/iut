@@ -45,6 +45,7 @@ local notation "FF" => E.toAffine.FunctionField
 abbrev algFF : Algebra FF Cb := ((algebraMap (GC k) Cb).comp (iota0 h2 t hC)).toAlgebra
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- the instances of `C̄ = AlgebraicClosure (GC k)` as a `k(E)`-algebra are slow to synthesize
 /-- **`ι : Ω → C̄`**, extending `ι₀`. -/
 def iota : Genuine.Ω E →+* Cb :=
   letI := algFF h2 t hC
@@ -52,6 +53,7 @@ def iota : Genuine.Ω E →+* Cb :=
   (IsAlgClosed.lift (R := FF) (M := Cb) (S := Genuine.Ω E)).toRingHom
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- the instances of `C̄ = AlgebraicClosure (GC k)` as a `k(E)`-algebra are slow to synthesize
 lemma iota_algebraMap (f : FF) :
     iota h2 t hC (algebraMap FF (Genuine.Ω E) f) = algebraMap (GC k) Cb (iota0 h2 t hC f) := by
   letI := algFF h2 t hC
