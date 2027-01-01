@@ -493,8 +493,9 @@ lemma xmuToMu_compat (L L' : FinExt k Ω) (h : L ≤ L') (x : XmuFE aug PYdd O �
   rfl
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 /-- **The map `lim_J ∞Ψ^{×μ}_env(J) → O^{×μ}_{Ω'}`** induced by the level maps. -/
 def xmuLimToMu : XmuLim aug PYdd O θ →* unitsMu p Ω' where
   toFun := DirectLimit.lift _ (fun L => (xmuToMu aug PYdd O θ hθ ι hO L ·))
@@ -503,16 +504,18 @@ def xmuLimToMu : XmuLim aug PYdd O θ →* unitsMu p Ω' where
   map_mul' := DirectLimit.lift_mul _ _
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 lemma xmuLimToMu_mk (L : FinExt k Ω) (x : XmuFE aug PYdd O θ L) :
     xmuLimToMu aug PYdd O θ hθ ι hO (xmuLimMk aug PYdd O θ L x) =
       xmuToMu aug PYdd O θ hθ ι hO L x :=
   rfl
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 theorem xmuLimToMu_injective : Function.Injective (xmuLimToMu aug PYdd O θ hθ ι hO) := by
   have hL : ∀ L, Function.Injective (xmuToMu aug PYdd O θ hθ ι hO L) := fun L =>
     Kummer.liftEquiv_injective _ _ _ _
@@ -520,8 +523,9 @@ theorem xmuLimToMu_injective : Function.Injective (xmuLimToMu aug PYdd O θ hθ 
     (fun L => (xmuToMu aug PYdd O θ hθ ι hO L ·)) (xmuToMu_compat aug PYdd O θ hθ ι hO) hL
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 theorem xmuLimToMu_surjective : Function.Surjective (xmuLimToMu aug PYdd O θ hθ ι hO) := by
   intro x
   obtain ⟨u, rfl⟩ := QuotientGroup.mk_surjective x
@@ -530,16 +534,18 @@ theorem xmuLimToMu_surjective : Function.Surjective (xmuLimToMu aug PYdd O θ h�
     xmuToMu_kumXmuL aug PYdd O θ hθ ι hO L a⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 /-- **`lim_J ∞Ψ^{×μ}_env(J) ≃* O^{×μ}_{Ω'}`** (**proved** bijective). -/
 def xmuLimEquiv : XmuLim aug PYdd O θ ≃* unitsMu p Ω' :=
   MulEquiv.ofBijective (xmuLimToMu aug PYdd O θ hθ ι hO)
     ⟨xmuLimToMu_injective aug PYdd O θ hθ ι hO, xmuLimToMu_surjective aug PYdd O θ hθ ι hO⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 lemma xmuLimEquiv_mk (L : FinExt k Ω) (a : unitsL O L.1) :
     xmuLimEquiv aug PYdd O θ hθ ι hO (xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a)) =
       QuotientGroup.mk (unitsLToΩ ι O hO L.1 a) :=
@@ -563,8 +569,9 @@ variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {PX 
     root N a ^ (N : ℕ) = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a)
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 /-- **The `×μ`-part over the direct limit over `J`, as a statement**, for a target group `T` with
 an isomorphism `χ : T ≃* O^{×μ}_{Ω'}` and a map `κ₀ : O^×_k → T` (at the genuine objects:
 `T = O^{×μ}(G_v)`, `χ = oxMuGalEquiv`, `κ₀ = cnsKv`): for some isomorphism `τ : k̄ ≅ Ω'` extending
@@ -583,8 +590,9 @@ def XmuLimSpec {T : Type} [CommGroup T] (χ : T ≃* unitsMu p Ω') (κ₀ : uni
           (xmuOfHom (kumHom aug PYdd root hroot) (unitsSub O) le_unitsOf_envOf a))) = κ₀ a
 
 set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 1000000 in
 -- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+set_option maxHeartbeats 1000000 in
+-- unification of the `DirectLimit` group instances with those of the levels
 /-- **`XmuLimSpec`** (**proved**: `τ = extIota`, `Λ = χ⁻¹ ∘ xmuLimEquiv`; `xmuBaseL_kum`,
 `extIota_algebraMap`), given that `χ (κ₀ a)` is the class of `ι a`. -/
 theorem xmuLimSpec [CharZero k] [(PYdd.map aug).FiniteIndex] (hθ : GeomNontriv aug PYdd θ)
