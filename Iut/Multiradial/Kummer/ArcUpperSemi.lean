@@ -47,9 +47,9 @@ vertical arrows. Two readings of one constituent differ by `id` or complex conju
 ## Results (all proved; no input from the hypothesis of `thm311`)
 
 * **`exp_iterate_closedBall_arcChain`** (Prop. 3.5 (ii)(b), the surjection clause, in `ℂ`): for
-  every `m′ ≥ 1` the closed ball of radius `π` contains a subset (its points `z` with `ArcChain m′ z`)
-  that the `m′`-th iterate maps **onto** `arcIterDom m′`. Content: the last logarithm can be taken
-  principal, `‖log u‖ ≤ π` for `‖u‖ = 1`.
+  every `m′ ≥ 1` the closed ball of radius `π` contains a subset (its points `z` with
+  `ArcChain m′ z`) that the `m′`-th iterate maps **onto** `arcIterDom m′`. Content: the last
+  logarithm can be taken principal, `‖log u‖ ≤ π` for `‖u‖ = 1`.
 * **`arcIterDom_one`**: `arcIterDom 1` is the whole unit circle (the first iterate is defined on all
   units: every unit has a logarithm in `[−πi, πi]`). **`arcIterDom_two`**: `arcIterDom 2 =
   {exp i, exp (−i)}`. **`arcIterDom_eq_empty`**: for `m′ ≥ 3` the iterate is defined on **no** unit
@@ -167,7 +167,8 @@ theorem arcIterDom_two : arcIterDom 2 = {Complex.exp I, Complex.exp (-I)} := by
   constructor
   · rintro ⟨z, hz, rfl⟩
     rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply']
-    rcases exp_eq_I_or_neg_I_of_arcChain hz le_rfl le_rfl with h | h <;> simp [h]
+    rcases exp_eq_I_or_neg_I_of_arcChain hz le_rfl le_rfl with h | h <;>
+      rw [Function.iterate_one] at h <;> simp [h]
   · have key : ∀ w : ℂ, w = I ∨ w = -I → Complex.exp w ∈ arcIterDom 2 := by
       intro w hw
       have hw1 : ‖w‖ = 1 := by rcases hw with rfl | rfl <;> simp
@@ -205,8 +206,8 @@ theorem exp_iterate_conj (i : ℕ) (z : ℂ) :
     Complex.exp^[i] (conj z) = conj (Complex.exp^[i] z) := by
   induction i generalizing z with
   | zero => rfl
-  | succ i ih => rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ← Complex.exp_conj,
-      ih]
+  | succ i ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih,
+      Complex.exp_conj]
 
 /-- Chains are stable under complex conjugation (the change of reading, `arcTransition`). -/
 theorem arcChain_conj {m' : ℕ} {z : ℂ} (hz : ArcChain m' z) : ArcChain m' (conj z) :=
@@ -218,5 +219,78 @@ theorem conj_mem_arcIterDom {m' : ℕ} {u : ℂ} (hu : u ∈ arcIterDom m') : co
   exact ⟨conj z, arcChain_conj hz, exp_iterate_conj m' z⟩
 
 end LogLink
+
+/-! ### Prop. 3.5 (ii)(b)(1), (2) in the coordinates of the genuine packets -/
+
+namespace LogShell
+
+variable {D : InitialThetaData.{0}}
+
+/-- **IUT III, Proposition 3.5 (ii)(b)(1), (2), in the coordinates of the model** (proved): for a
+procession `P`, an identification `ψ` of its archimedean factors and complex numbers `x_{t,v}`
+supported at one place `w_t ∈ V^arc` per label `t` with `|x_{t,w_t}| ≤ π` (units, of absolute value
+`1`, and the points of the closed balls of radius `π`), the element of the genuine packet
+`log(S_j; P_∞)` read through `ψ` as the elementary tensor `⊗_t (x_{t,v}/π)_v` (the coordinate `z/π`
+of WP-ARC, in which the log-shell is the unit disc) lies in the integral structure
+`I(S_j; P_∞)`. A tensor-norm computation (`norm_arcTprod`); the Kummer isomorphism from the
+`F`-prime-strips is **not** involved. -/
+theorem mkAt_single_mem_arcIntegralAt {P : Input D} {j : Fin (lstar D + 1)} (ψ : ArcFrames P j)
+    (x : Fin (j + 1) → Varc D → ℂ) (w : Fin (j + 1) → Varc D) (hx : ∀ t v, v ≠ w t → x t v = 0)
+    (hxπ : ∀ t, ‖x t (w t)‖ ≤ Real.pi) :
+    ArcPacket.mkAt ψ (arcTprod fun t v => x t v / Real.pi) ∈ arcIntegralAt P j := by
+  rw [mem_arcIntegralAt_iff ψ, ArcPacket.eval_mkAt, arcTprod_mem_arcIntegral_iff]
+  refine Finset.prod_le_one (fun t _ => Real.sqrt_nonneg _) fun t _ => ?_
+  have hs : ∑ v, ‖x t v / Real.pi‖ ^ 2 = ‖x t (w t) / Real.pi‖ ^ 2 :=
+    Finset.sum_eq_single (w t) (fun v _ hv => by rw [hx t v hv]; simp) (by simp)
+  rw [factorNorm, hs, Real.sqrt_sq (norm_nonneg _), norm_div, Complex.norm_real,
+    Real.norm_of_nonneg Real.pi_pos.le]
+  exact (div_le_one Real.pi_pos).2 (hxπ t)
+
+end LogShell
+
+/-! ### At the vertices of the `n`-th column and at `Prc(n,∘D⊢_T)` -/
+
+namespace Kummer
+
+open Iut.Frobenioid Iut.AutHol
+
+variable (D : InitialThetaData.{0})
+
+/-- **IUT III, Proposition 3.5 (ii)(b), the surjection clause, at the vertex `(n, m − m′)` of the
+`n`-th column** (proved): for every unit `e` of the arc constituent at `v ∈ V^arc` of the
+`F`-prime-strip with label `t` at `(n, m − m′)` whose Kummer image (read through any `ψ`) lies in
+the set `arcIterDom m′` on which the `m′`-th iterate is defined, there is `z` in the closed ball of
+radius `π` (at `(n, m)`) which the iterate relates to it. The iterate is the `ℂ`-reading
+`exp^[m′]` (see the module docstring); the statement holds for every `F`-prime-strip alike (every
+vertex carries the same Hodge theater by definition). -/
+theorem thm311_ii_b_arcIterate (n m : ℤ) (t : ZMod D.ℓ) (v : Varc D) (m' : ℕ) (hm : 1 ≤ m')
+    {L : PeriodPair}
+    {ψ : (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.S.X ≃ₜ Ell.punct L}
+    (hψ : AutHol.IsIso (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.S.A
+      (Ell.ellStr L) ψ)
+    (p : (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.S.X)
+    (A : (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.F.C)
+    (hA : IsIsotropic (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.F.P A)
+    (e : Orhd (((ht D (n, m - m')).FT (labelAt (ht D (n, m - m')) t)).arc v).X.F.P A)
+    (he : LogLink.kummerRead _ hψ p A hA e ∈ LogLink.arcIterDom m') :
+    ∃ z ∈ closedBall (0 : ℂ) Real.pi, LogLink.ArcChain m' z ∧
+      Complex.exp^[m'] z = LogLink.kummerRead _ hψ p A hA e := by
+  rw [← LogLink.exp_iterate_closedBall_arcChain hm] at he
+  obtain ⟨z, ⟨hz, hc⟩, hze⟩ := he
+  exact ⟨z, hz, hc, hze⟩
+
+/-- **IUT III, Proposition 3.5 (ii)(b)(1), (2), at `Prc(n,∘D⊢_T)`, in coordinates** (proved): the
+datum `Raw.arcIntegralRun D (coricProc D n) j` of the raw output (the integral structure
+`I(S_j; ∞)`, WP-RAW4) contains every element read through an identification `ψ` as `⊗_t x_t/π`,
+`x_t` supported at one place `w_t` with `|x_{t,w_t}| ≤ π`. -/
+theorem thm311_ii_b_arcPacket (n : ℤ) (j : Fin (lstar D + 1))
+    (ψ : LogShell.ArcFrames (coricProc D n) j)
+    (x : Fin (j + 1) → Varc D → ℂ) (w : Fin (j + 1) → Varc D) (hx : ∀ t v, v ≠ w t → x t v = 0)
+    (hxπ : ∀ t, ‖x t (w t)‖ ≤ Real.pi) :
+    LogShell.ArcPacket.mkAt ψ (LogShell.arcTprod fun t v => x t v / Real.pi) ∈
+      Raw.arcIntegralRun D (coricProc D n) j :=
+  LogShell.mkAt_single_mem_arcIntegralAt ψ x w hx hxπ
+
+end Kummer
 
 end Iut.Multiradial
