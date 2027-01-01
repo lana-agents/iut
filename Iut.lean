@@ -15,6 +15,7 @@ import Iut.Abc.FunctionFieldSzpiro
 import Iut.Abc.P24Table
 import Iut.Abc.Target
 import Iut.Anabelian.AdicCompletion
+import Iut.Anabelian.AndreProfCompletion
 import Iut.Anabelian.CanLift
 import Iut.Anabelian.CanLiftArithClosed
 import Iut.Anabelian.CoreAscent
