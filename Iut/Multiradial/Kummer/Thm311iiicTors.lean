@@ -79,7 +79,9 @@ steps added here are elementary group theory.
   torsion is `μ(K_v) = μ_∞^{G_{K_v}}` (the identification of `μ(K_v)` with the
   `G_{K_v}`-invariants of `μ_∞(k̄)` is **not** formalised), so `torsKumV` is the `J = Π_v` shadow
   of (bv), **not** the isomorphism `Πμ ⊗ Q/Z ⥲ ∞Ψ^μ_env` of IUT II Rem. 1.5.2. The exterior
-  cyclotome `Πμ` of the environments is not used.
+  cyclotome `Πμ` of the environments is not used. (Since WP-GAPJ, `Kummer/Thm311iiicLim.lean`: the
+  direct limit over the levels `J_L = aug⁻¹(G_L)`, `L/K_v` finite, on torsion, with
+  `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity; still not `Πμ ⊗ Q/Z`.)
 * **Not the vertical Kummer isomorphisms of Thm. 2.2 (ii).** `kumXmuVEquiv` starts at
   `O^×_{K_v}/μ(K_v)` (field-theoretic, from `D`), not at the Frobenius-like monoid
   `∞Ψ_{F_env}(†HT^Θ)^{×μ}_v` of a Hodge theater (which does not exist in the library at `V^bad`:

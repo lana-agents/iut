@@ -84,8 +84,10 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   `Kummer.Thm311iiicCnsV`) an injective Kummer map `∞Ψ^{×μ}_env → O^{×μ}(G_v)` with image exactly
   the lattice of `G_v` (level `J = Π_v`, through `K_v`; not the poly-isomorphism of Thm. 2.2 (ii)
   onto `Ψ^ss_cns(†D⊢_△)^{×μ}_v`). The Frobenioid-theoretic
-  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv) (only its level `J = Π_v`
-  shadow, `Thm311iiicTorsV`), (dv), (b) and the rest of (d) are not done. Nothing at `V^arc`.
+  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv) (its level `J = Π_v` shadow,
+  `Thm311iiicTorsV`, and WP-GAPJ's direct limit over the levels `J_L = aug⁻¹(G_L)` on torsion,
+  `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`), (dv), (b)
+  and the rest of (d) are not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.
@@ -508,9 +510,16 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   horizontal arrow of the diagram of Thm. 2.2 (ii) at the level `J = Π_v` only (onto the lattice
   of `G_v`, not onto `O^{×μ}(G_v)`), built through the field `K_v` and `ι : K_v → \bar{ℚ}_p`, not
   by the group-theoretic algorithm of Prop. 2.1 (vi) (`G_{K_v}` of `Π_v` is not compared with
-  `G_v`); one map, not the poly-isomorphism.
+  `G_v`); one map, not the poly-isomorphism. The direct limit over `J` on torsion (WP-GAPJ,
+  `Kummer.Thm311iiicLimV`, proved by `Kummer.thm311iiicLimV` from the same inputs): WP-iii3's
+  construction at every level `J_L = aug⁻¹(G_L)` (`L/K_v` finite in `Ω`; `Π_Ÿ̲ ∩ J_L`, `J_L → G_L`,
+  Kummer map `kum_L` of `L`, `∞θ` restricted), `∞Ψ^μ_env(J_L) = kum_L(μ(L))` with `kum_L` injective
+  (proved), restrictions compatible with the Kummer classes (proved), and
+  `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity (proved; Mathlib `DirectLimit`). This is (bv)
+  with `μ(Ω)` in place of `Πμ ⊗ Q/Z` (no cyclotomic rigidity), over the `J_L` only (not all open
+  `J`), and on torsion only (`κ` above is not extended onto `O^{×μ}(G_v)`).
   Not stated: the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the
-  environments, (bv) over the direct limit over `J`, (dv), the poly-isomorphisms
+  environments, (bv) with `Πμ ⊗ Q/Z` and the limit of the whole `∞Ψ_env`, (dv), the poly-isomorphisms
   `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
