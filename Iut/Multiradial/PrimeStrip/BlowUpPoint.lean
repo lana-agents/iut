@@ -76,10 +76,11 @@ the closed points of a `ModelCode` scheme over such a ring are countable
   087S], Lemma 29.44.16; `S = Spec O` is affine); an H-projective `O`-scheme has a closed
   immersion into `ℙ^n_O` over `O` ([Stacks, Tag 01W8], Definition 29.44.1), and `ℙ^n_O` is tfg's
   `projSpace O n = Proj O[x₀, …, xₙ]`. The identification of that closed subscheme with a
-  `ModelCode` (ideal sheaf data on `Proj`) is **proved** since WP-RMV (`PrimeStrip/BlowUpHProj.lean`:
-  `ModelCode` schemes are exactly the H-projective `O`-schemes up to isomorphism, and this statement
-  is equivalent to its form for H-projective schemes, with all Stacks steps tagged there); the
-  comparison of `IsBlowUpAt` with the construction of Tag 01OG is **not formalised**.
+  `ModelCode` (ideal sheaf data on `Proj`) is **proved** since WP-RMV
+  (`PrimeStrip/BlowUpHProj.lean`: `ModelCode` schemes are exactly the H-projective `O`-schemes up
+  to isomorphism, and this statement is equivalent to its form for H-projective schemes, with all
+  Stacks steps tagged there); the comparison of `IsBlowUpAt` with the construction of Tag 01OG is
+  **not formalised**.
 -/
 
 noncomputable section
