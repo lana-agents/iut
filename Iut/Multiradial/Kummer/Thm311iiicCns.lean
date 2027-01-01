@@ -71,7 +71,7 @@ No new debt; `Phase1Hyp` is unchanged.
   Since `kumXmuV` is surjective, this identity **determines** `cnsKumV`.
 * `cnsKumV_injective` (**proved**, from `cnsKv_eq_one_iff`) and `range_cnsKumV`
   (**proved**, from `range_cnsKv`).
-* `cnsKumV_conj` (**proved**; formal from `range_cnsKumV` and WP-A1's `oxMuMap_inner_of_mem`): the
+* `cnsKumV_conj` (**formal** from `range_cnsKumV` and WP-A1's `oxMuMap_inner_of_mem`): the
   image is fixed by the inner automorphisms of `G_v` acting on `O^{×μ}(G_v)`.
 * **`Thm311iiicCnsV`** / `thm311iiicCnsV`: these, bundled as a conjunct of `Thm311iii`.
 
@@ -105,7 +105,8 @@ noncomputable section
 namespace Iut.Multiradial.Kummer
 
 open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN Iut.Multiradial.PrimeStrip
-  Iut.Multiradial.MonoTheta Iut.Multiradial.LogShell Iut.Reconstruction PadicField NumberField
+  Iut.Multiradial.MonoTheta Iut.Multiradial.LogShell Iut.Reconstruction Iut.Frobenioid PadicField
+  NumberField
 open TemperedFundamentalGroups (canonicalValuationSubring)
 
 /-! ### Generic: the lattice of `G_K` is the image of the units of `K` -/
@@ -123,9 +124,9 @@ theorem mem_latticeG_top_iff (x : OxMuG (PAdicGalois.GK p K)) :
     x ∈ latticeG (PAdicGalois.GK p K) (topIdx _) ↔
       ∃ u : unitsΩ p (PadicAlgCl p), ((u : (PadicAlgCl p)ˣ) : PadicAlgCl p) ∈ K ∧
         QuotientGroup.mk u = oxMuGalEquiv p K (PadicAlgCl p) x := by
-  rw [mem_latticeG_iff_fixed]
+  rw [mem_latticeG_iff_fixed (p := p)]
   refine exists_congr fun u => and_congr_left fun _ => ?_
-  rw [fixed_top_iff (p := p), AlgHom.mem_fieldRange]
+  rw [fixed_top_iff (p := p) (k := K) (Ω := PadicAlgCl p), AlgHom.mem_fieldRange]
   constructor
   · rintro ⟨l, hl⟩
     rw [← hl]
@@ -133,7 +134,48 @@ theorem mem_latticeG_top_iff (x : OxMuG (PAdicGalois.GK p K)) :
   · intro hu
     exact ⟨⟨_, hu⟩, rfl⟩
 
+/-- The lattice of `G` is fixed by the inner automorphisms (WP-A1's `oxMuMap_inner_of_mem`). -/
+theorem oxMuMap_conjCont_of_mem {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] (σ : G) {a : OxMuG G} (ha : a ∈ latticeG G (topIdx G)) :
+    oxMuMap (conjCont σ) a = a :=
+  oxMuMap_inner_of_mem (conjCont σ) σ (conjCont_apply σ) ha
+
 end Generic
+
+/-! ### Generic: a homomorphism out of a quotient presented by an isomorphism -/
+
+section LiftEquiv
+
+variable {A X M : Type*} [CommGroup A] [CommGroup X] [CommGroup M] (S : Subgroup A)
+  (e : A ⧸ S ≃* X) (f : A →* M) (hf : ∀ a, f a = 1 ↔ a ∈ S)
+
+/-- For `e : A/S ≃* X` and `f : A → M` with kernel `S`: the map `X → M`, `e [a] ↦ f a`. -/
+def liftEquiv : X →* M :=
+  (QuotientGroup.lift S f fun a ha => MonoidHom.mem_ker.2 ((hf a).2 ha)).comp e.symm.toMonoidHom
+
+theorem liftEquiv_mk (a : A) : liftEquiv S e f hf (e (QuotientGroup.mk a)) = f a := by
+  rw [liftEquiv, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply,
+    QuotientGroup.lift_mk]
+
+theorem liftEquiv_injective : Function.Injective (liftEquiv S e f hf) := by
+  rw [injective_iff_map_eq_one]
+  intro x hx
+  obtain ⟨a, ha⟩ := QuotientGroup.mk_surjective (e.symm x)
+  have hx' : x = e (QuotientGroup.mk a) := by rw [ha, MulEquiv.apply_symm_apply]
+  rw [hx', liftEquiv_mk, hf] at hx
+  rw [hx', (QuotientGroup.eq_one_iff a).2 hx, map_one]
+
+theorem range_liftEquiv : Set.range (liftEquiv S e f hf) = Set.range f := by
+  ext m
+  constructor
+  · rintro ⟨x, rfl⟩
+    obtain ⟨a, ha⟩ := QuotientGroup.mk_surjective (e.symm x)
+    refine ⟨a, ?_⟩
+    rw [← liftEquiv_mk S e f hf a, ha, MulEquiv.apply_symm_apply]
+  · rintro ⟨a, rfl⟩
+    exact ⟨_, liftEquiv_mk S e f hf a⟩
+
+end LiftEquiv
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
@@ -143,13 +185,13 @@ attribute [local instance] padicAlg LogLink.finiteDimensional_Kv isAlgebraic_pad
 
 lemma norm_le_one_of_mem_unitsKv (a : unitsKv D v) :
     ‖((a : (Kv D v)ˣ) : Kv D v)‖ ≤ 1 :=
-  (mem_canonical_iff D v _).1 a.2.1
+  (mem_canonical_iff _).1 a.2.1
 
 /-- A unit of `O_{K_v}` has norm `1`. -/
 lemma norm_eq_one_of_mem_unitsKv (a : unitsKv D v) :
     ‖((a : (Kv D v)ˣ) : Kv D v)‖ = 1 := by
   have h1 := norm_le_one_of_mem_unitsKv a
-  have h2 : ‖(((a : (Kv D v)ˣ)⁻¹ : (Kv D v)ˣ) : Kv D v)‖ ≤ 1 := (mem_canonical_iff D v _).1 a.2.2
+  have h2 : ‖(((a : (Kv D v)ˣ)⁻¹ : (Kv D v)ˣ) : Kv D v)‖ ≤ 1 := (mem_canonical_iff _).1 a.2.2
   rw [Units.val_inv_eq_inv_val, norm_inv] at h2
   have h0 : 0 < ‖((a : (Kv D v)ˣ) : Kv D v)‖ := norm_pos_iff.2 (a : (Kv D v)ˣ).ne_zero
   exact le_antisymm h1 ((inv_le_one₀ h0).1 h2)
@@ -243,8 +285,8 @@ theorem range_cnsKv : Set.range (cnsKv D v) = latticeG (Gv D v) (topIdx _) := by
       exact u.2
     have hnorm : ‖b‖ = 1 := (norm_eq_one_iff_nrm hball_auto b).2 hnrm
     let a : unitsKv D v := ⟨Units.mk0 b hb0,
-      (mem_canonical_iff D v _).2 hnorm.le,
-      (mem_canonical_iff D v _).2 (by
+      (mem_canonical_iff _).2 hnorm.le,
+      (mem_canonical_iff _).2 (by
         rw [Units.val_inv_eq_inv_val, Units.val_mk0, norm_inv, hnorm, inv_one])⟩
     refine ⟨a, (oxMuGalEquiv (pv D v) (Lv D v) (PadicAlgCl (pv D v))).injective ?_⟩
     rw [oxMuGalEquiv_cnsKv, ← hux]
@@ -263,47 +305,33 @@ Built through the field `K_v`, not by the group-theoretic algorithm of IUT III P
 (module docstring). -/
 def cnsKumV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v) :
     infPsiXmu hv h →* OxMuG (Gv D v) :=
-  (QuotientGroup.lift (CommGroup.torsion (unitsKv D v)) (cnsKv D v) fun a ha =>
-      MonoidHom.mem_ker.2 ((cnsKv_eq_one_iff a).2 ((CommGroup.mem_torsion _).1 ha))).comp
-    (kumXmuVEquiv hv h hc hs).symm.toMonoidHom
+  liftEquiv (CommGroup.torsion (unitsKv D v)) (kumXmuVEquiv hv h hc hs) (cnsKv D v) fun a =>
+    (cnsKv_eq_one_iff a).trans (CommGroup.mem_torsion _).symm
 
 /-- **`cnsKumV ∘ kumXmuV = cnsKv`** (**by definition**, via `kumXmuVEquiv_mk`). Since
 `kumXmuV` is surjective (WP-IIIC), this determines `cnsKumV`. -/
 theorem cnsKumV_kumXmuV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v)
-    (a : unitsKv D v) : cnsKumV hv h hc hs (kumXmuV hv h a) = cnsKv D v a := by
-  have e : (kumXmuVEquiv hv h hc hs).symm (kumXmuV hv h a) = QuotientGroup.mk a :=
-    (MulEquiv.symm_apply_eq _).2 (kumXmuVEquiv_mk hv h hc hs a).symm
-  rw [cnsKumV, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, e, QuotientGroup.lift_mk]
+    (a : unitsKv D v) : cnsKumV hv h hc hs (kumXmuV hv h a) = cnsKv D v a :=
+  (congrArg (cnsKumV hv h hc hs) (kumXmuVEquiv_mk hv h hc hs a)).symm.trans
+    (liftEquiv_mk _ _ _ _ a)
 
 /-- **`cnsKumV` is injective** (**proved**, from `cnsKv_eq_one_iff`). -/
 theorem cnsKumV_injective (h : ThetaYddCompatV hv) (hc : PivCountable D v)
-    (hs : PivGalSurj D v) : Function.Injective (cnsKumV hv h hc hs) := by
-  rw [injective_iff_map_eq_one]
-  intro y hy
-  obtain ⟨a, rfl⟩ := kumXmuV_surjective hv h hc hs y
-  rw [cnsKumV_kumXmuV, cnsKv_eq_one_iff] at hy
-  exact kumXmuV_eq_one_of_isOfFinOrder hv h hy
+    (hs : PivGalSurj D v) : Function.Injective (cnsKumV hv h hc hs) :=
+  liftEquiv_injective _ _ _ _
 
-/-- **The image of `cnsKumV` is the lattice of `G_v`** (**proved**, from `range_cnsKv` and the
-surjectivity of `kumXmuV`). -/
+/-- **The image of `cnsKumV` is the lattice of `G_v`** (**proved**, from `range_cnsKv`; `cnsKumV`
+and `cnsKv` have the same image since `kumXmuVEquiv` is an isomorphism). -/
 theorem range_cnsKumV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v) :
-    Set.range (cnsKumV hv h hc hs) = latticeG (Gv D v) (topIdx _) := by
-  rw [← range_cnsKv]
-  ext x
-  constructor
-  · rintro ⟨y, rfl⟩
-    obtain ⟨a, rfl⟩ := kumXmuV_surjective hv h hc hs y
-    exact ⟨a, (cnsKumV_kumXmuV hv h hc hs a).symm⟩
-  · rintro ⟨a, rfl⟩
-    exact ⟨kumXmuV hv h a, cnsKumV_kumXmuV hv h hc hs a⟩
+    Set.range (cnsKumV hv h hc hs) = latticeG (Gv D v) (topIdx (Gv D v)) :=
+  (range_liftEquiv _ _ _ _).trans range_cnsKv
 
 /-- **The image of `cnsKumV` is fixed by the inner automorphisms of `G_v`** (**formal** from
 `range_cnsKumV` and WP-A1's `oxMuMap_inner_of_mem`). -/
 theorem cnsKumV_conj (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : PivGalSurj D v)
     (σ : Gv D v) (y : infPsiXmu hv h) :
     oxMuMap (conjCont σ) (cnsKumV hv h hc hs y) = cnsKumV hv h hc hs y :=
-  oxMuMap_inner_of_mem (conjCont σ) σ (fun _ => rfl)
-    (range_cnsKumV hv h hc hs ▸ Set.mem_range_self y)
+  oxMuMap_conjCont_of_mem σ ((range_cnsKumV hv h hc hs).subset (Set.mem_range_self y))
 
 /-- **IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`: the Kummer map `∞Ψ^{×μ}_env → O^{×μ}(G_v)`**
 (WP-GAP3; level `J = Π_v`; the final upper horizontal arrow of the diagram of IUT III
