@@ -552,6 +552,7 @@ import Iut.Multiradial.Kummer.FrobThetaV
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod
 import Iut.Multiradial.Kummer.PacketLogLink
+import Iut.Multiradial.Kummer.PacketLogLinkBorel
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
 import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Region
