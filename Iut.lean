@@ -224,6 +224,7 @@ import Iut.EtaleTheta.Env.Tower
 import Iut.EtaleTheta.Env.Transport
 import Iut.EtaleTheta.GaloisDataTransport
 import Iut.EtaleTheta.GaussPoint
+import Iut.EtaleTheta.GaussPointAction
 import Iut.EtaleTheta.GaussPointCurve
 import Iut.EtaleTheta.GaussPointDecomp
 import Iut.EtaleTheta.GaussTate
