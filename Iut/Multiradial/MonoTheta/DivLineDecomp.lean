@@ -26,7 +26,7 @@ base point `η : F_{Vv} ≅ F_{V'}`, for every `j` some `h` in the geometric dec
   map). So the order in `DivLineOrdV` depends on `h` only through the Galois element `h` of `Ω`,
   not on `η`, the tempered group or the quotient `Π_X̲ → Π_X`.
 
-## The new named statement `DecompOrdV` (NO published source)
+## The named statement `DecompOrdV` (no published source; PROVED by WP-DOV)
 
 **`DecompOrdV hv`**: some valuation subring `V'` of `Ω_v` over `O_v` such that for every `j` some
 `h ∈ geomDecomp V'` (an automorphism of `Ω_v` in `H` of `X̲_v`, fixing the coordinate ring `R`
@@ -41,7 +41,9 @@ It mentions only `Ω_v`, a valuation ring of it, the Galois action and the divis
   `DivLineOrdV` (`thetaCommTempV_of_ord`, `etThCor219Cyc_thetaClassV_of_ord`) already take
   `PivCountable` and `PivGalSurj`, so **`DecompOrdV` replaces `DivLineOrdV`** as the only
   unpublished input of this chain without adding a debt (`thetaCommTempV_of_decomp`,
-  `etThCor219Cyc_thetaClassV_of_decomp`). A reduction: `DecompOrdV` is not proved.
+  `etThCor219Cyc_thetaClassV_of_decomp`). `DecompOrdV` itself is **proved** by WP-DOV
+  (`decompOrdV`, `MonoTheta/DecompOrdGauss.lean`, no named hypothesis), so `DivLineOrdV` follows
+  from `PivCountable` and `PivGalSurj` alone (`divLineOrdV`).
 
 * **`decompOrdV_of_divLineOrdV`** (proved; converse, no `Π_v` input): the `V'`, `h` of
   `DivLineOrdV` witness `DecompOrdV` (`exists_decomp_of_ord`, by `orderOf_divFam_vertexDelta`).
@@ -71,16 +73,17 @@ decomposition group in question is that of `Gal(Ω_v / K̄_v(E))`; for `σ` geom
 element of the decomposition group moves `Q_N` by a point of the stabiliser `μ_N`, so it lies in
 `H` of `X̲_v` as soon as it moves `Q_ℓ` into `μ_ℓ`, which it does; the image of the geometric
 decomposition group of `V'` in `E[N]` should be all of `μ_N` (`u^{1/N} ↦ ζ_N u^{1/N}`).
-A concrete route (planned in WP-DOV, see the plan §3.2): embed `K_v(E)` into the completion `C`
+This route is formalised in WP-DOV (`MonoTheta/DecompOrdGauss.lean`): embed `K_v(E)` into the completion `C`
 of `Frac(K̄_v[w^ℚ])` with the Gauss norm, by the Tate parametrisation at the generic unit `w`
 (`x ↦ X(w)`, `y ↦ Y(w)` in the model `E_q`); extend to `ι : Ω_v → C̄`, put
 `V' = {z : ‖ι z‖ ≤ 1}` (spectral norm); the isometric automorphism `w^r ↦ χ(r) w^r` of `C`
 (`χ : ℚ → μ_∞`, `χ(1) = 1`, `χ(1/N)` primitive) fixes `X(w)`, `Y(w)`, hence pulls back to some
 `h ∈ geomDecomp V'` with `ι(h(Q_N) − Q_N) = X,Y-point of χ(1/N)`, of order `N`.
 
-**Possibly false as formalised** (model caveat: `geomDecomp` is the decomposition group inside
-continuous-kummer-theory's `H`, `Q_N` the chosen division points of `Genuine.divSys`); not
-claimed.
+**Proved as formalised** (WP-DOV, `decompOrdV`): for the genuine `geomDecomp` inside
+continuous-kummer-theory's `H` of `X̲_v` and the chosen division points `Q_N` of `Genuine.divSys`.
+The heuristic statements above about stabilisers and residue fields are **not** formalised; the
+proof constructs `V'` and `h` directly.
 
 **Inputs actually used.** `divLineOrdV_of_decomp` uses `DecompOrdV`, `PivCountable D v` and
 `PivGalSurj D v` (the latter two only to obtain some `η` to the `V'` of `DecompOrdV`); the order
@@ -222,9 +225,9 @@ section Genuine
 
 variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
-/-- **Named statement `DecompOrdV`** (NO published source; expected true for `V'` over the Gauss
-point of the skeleton of the Tate curve `E_v^{an}`, unverified, POSSIBLY FALSE as formalised; see
-the module docstring): some valuation subring `V'` of `Ω_v` over `O_v` such that for every `j`
+/-- **Named statement `DecompOrdV`** (no published source in this form; **PROVED** by WP-DOV:
+`decompOrdV`, `MonoTheta/DecompOrdGauss.lean`, for `V'` the valuation ring of the Gauss point of the
+Tate curve; see the module docstring): some valuation subring `V'` of `Ω_v` over `O_v` such that for every `j`
 some element `h` of the geometric decomposition group of `V'` (inside `H` of `X̲_v`: fixing the
 coordinate ring of `X̲_v` and `K̄_v`, with `h(V') = V'`) moves the division point `Q_{N_j}`
 (`N_j = 2(j+1)`) by a point of additive order at least `N_j`. No fibre functor, tempered group or
@@ -260,8 +263,8 @@ theorem decompOrdV_iff_divLineOrdV (hc : PivCountable D v) (hs : PivGalSurj D v)
 
 /-- **`ThetaCommTempV` from `DecompOrdV`** (proved; a reduction, not a proof of [EtTh]
 Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`, `PivCountable`,
-`PivGalSurj` (Phase I debts of `Π_v`) and `DecompOrdV` (no published source, possibly false as
-formalised). -/
+`PivGalSurj` (Phase I debts of `Π_v`) and `DecompOrdV` (proved: `decompOrdV`; see
+`thetaCommTempV_of_pi`, `MonoTheta/DecompOrdGauss.lean`). -/
 theorem thetaCommTempV_of_decomp (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hd : DecompOrdV hv) :
     ThetaCommTempV D v :=

@@ -261,6 +261,31 @@ theorem decompOrdV : DecompOrdV hv := by
   ext a
   rw [ValuationSubring.mem_comap, hV', mem_canonical_iff]
 
+/-! ### Consequences (pass-through) -/
+
+/-- **`DivLineOrdV` from the `Π_v` inputs alone** (proved: `divLineOrdV_of_decomp`, `decompOrdV`).
+Inputs: `PivCountable D v`, `PivGalSurj D v` (Phase I debts of `Π_v`, used only to obtain some
+change of base point `η` to `Vg`). -/
+theorem divLineOrdV (hc : PivCountable D v) (hs : PivGalSurj D v) : DivLineOrdV hv :=
+  divLineOrdV_of_decomp hc hs (decompOrdV hv)
+
+/-- **`ThetaCommTempV` without `DecompOrdV`** (proved reduction; not a proof of [EtTh]
+Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`, `PivCountable`,
+`PivGalSurj` (Phase I debts of `Π_v`). -/
+theorem thetaCommTempV_of_pi (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
+    (hc : PivCountable D v) (hs : PivGalSurj D v) : ThetaCommTempV D v :=
+  thetaCommTempV_of_decomp (hv := hv) hNS h2 hc hs (decompOrdV hv)
+
+/-- **`EtThCor219Cyc` at the theta class without `DecompOrdV`** (a reduction, not a proof of
+[EtTh] Cor. 2.19(i)). Remaining inputs: `ThetaYddCompatV` (proved by `thetaYddCompatV`),
+`TempSlimPiX` (published), `PivCountable`, `PivGalSurj`, `NikolovSegalLCSClosed`,
+`DeltaXTwoGenEtV`. -/
+theorem etThCor219Cyc_thetaClassV_of_pi {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
+    (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
+    (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
+    (h2 : DeltaXTwoGenEtV D v) : EtThCor219Cyc hv N (thetaClassV hv N h) :=
+  etThCor219Cyc_thetaClassV_of_decomp h hPX hc hs hNS h2 (decompOrdV hv)
+
 end Genuine
 
 end Iut.Multiradial.MonoTheta
