@@ -40,7 +40,8 @@ theorems are kept. At `X̲_v` alone, the density half is already proved from `Pi
 
 namespace Iut.NonVacuity
 
-open NumberField Iut.Anabelian Iut.Multiradial Iut.Multiradial.PrimeStrip
+open NumberField Iut.Anabelian Iut.HodgeTheater Iut.Multiradial Iut.Multiradial.PrimeStrip
+  Belyi.Anabelian TemperedFundamentalGroups Iut.Frobenioid
 
 /-- **The tempered-to-étale comparison is the profinite completion map (named statement,
 `D`-independent)**: for every model curve `X` over the completion `K_w` of a number field
