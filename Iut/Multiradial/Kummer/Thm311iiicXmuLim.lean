@@ -105,6 +105,8 @@ open Iut.EtaleTheta Iut.EtaleTheta.Env Iut.EtaleTheta.Env.LimN Iut.Reconstructio
 
 section ExtIota
 
+set_option linter.unusedSectionVars false
+
 variable {p : ℕ} [Fact p.Prime] {k Ω Ω' : Type} [Field k] [Field Ω] [Algebra k Ω]
   [IsAlgClosed Ω] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]
   [Field Ω'] [Algebra ℚ_[p] Ω'] [IsAlgClosed Ω'] [Algebra.IsAlgebraic ℚ_[p] Ω']
@@ -117,7 +119,7 @@ lemma isAlgClosure_of_iota :
   letI : Algebra k Ω' := ι.toRingHom.toAlgebra
   haveI : IsScalarTower ℚ_[p] k Ω' :=
     IsScalarTower.of_algebraMap_eq fun x => (ι.commutes x).symm
-  ⟨inferInstance, Algebra.IsAlgebraic.tower_top ℚ_[p]⟩
+  ⟨inferInstance, Algebra.IsAlgebraic.tower_top (K := ℚ_[p]) k⟩
 
 variable (Ω) in
 /-- **An isomorphism `τ : k̄ ≅ Ω'` extending `ι`** (a **choice**, `IsAlgClosure.equiv`: both are
@@ -157,13 +159,12 @@ theorem nrm_extIota_le_one (hO : ∀ x : k, x ∈ O ↔ nrm p k x ≤ 1) (y : kb
   have h1 : Polynomial.eval₂ (intToKbar O) y f = 0 := by
     apply Subtype.val_injective
     have := Polynomial.hom_eval₂ f (intToKbar O) (kbar k Ω).val.toRingHom y
-    rw [this]
-    exact hroot
+    exact this.trans hroot
   have h2 : Polynomial.eval₂ ((extIota Ω ι).toRingHom.comp (intToKbar O)) (extIota Ω ι y) f =
       0 := by
-    rw [← Polynomial.hom_eval₂]
-    change extIota Ω ι _ = 0
-    rw [h1, map_zero]
+    have := Polynomial.hom_eval₂ f (intToKbar O) (extIota Ω ι).toRingHom y
+    rw [h1, map_zero] at this
+    exact this.symm
   refine nrm_le_one_of_monic_root (f.map ((extIota Ω ι).toRingHom.comp (intToKbar O)))
     (hf.map _) ?_ fun i => ?_
   · rw [Polynomial.aeval_def, Polynomial.eval₂_map, Algebra.algebraMap_self, RingHom.id_comp]
@@ -195,13 +196,17 @@ theorem isIntegral_of_nrm_extIota_le_one (hO : ∀ x : k, x ∈ O ↔ nrm p k x 
     RingHom.ext fun z => by
       change extIota Ω ι (algebraMap k (kbar k Ω) _) = _
       rw [extIota_algebraMap, RingHom.comp_apply, AlgHom.commutes]
+      rfl
   have h0 : Polynomial.eval₂ α y q = 0 := by
     apply (extIota Ω ι).injective
     have := Polynomial.hom_eval₂ q α (extIota Ω ι).toRingHom y
     change extIota Ω ι _ = _ at this
     rw [this, map_zero, hτα, ← Polynomial.eval₂_map, hq]
     exact minpoly.aeval _ _
-  rw [Polynomial.eval₂_map, hαφ, ← Polynomial.hom_eval₂, h0, map_zero]
+  rw [Polynomial.eval₂_map, hαφ]
+  have := Polynomial.hom_eval₂ q α (kbar k Ω).val.toRingHom y
+  rw [h0, map_zero] at this
+  exact this.symm
 
 end ExtIota
 
@@ -209,12 +214,13 @@ end ExtIota
 
 section LevelUnits
 
+set_option linter.unusedSectionVars false
+
 variable {p : ℕ} [Fact p.Prime] {k Ω Ω' : Type} [Field k] [Field Ω] [Algebra k Ω]
   [IsAlgClosed Ω] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]
   [Field Ω'] [Algebra ℚ_[p] Ω'] [IsAlgClosed Ω'] [Algebra.IsAlgebraic ℚ_[p] Ω']
   (ι : k →ₐ[ℚ_[p]] Ω') (O : ValuationSubring k) (hO : ∀ x : k, x ∈ O ↔ nrm p k x ≤ 1)
 
-omit [IsAlgClosed Ω] in
 lemma le_kbar (L : IntermediateField k Ω) [Algebra.IsIntegral k L] : L ≤ kbar k Ω :=
   fun x hx => (Algebra.IsIntegral.isIntegral (R := k) (⟨x, hx⟩ : L)).map L.val
 
@@ -292,6 +298,8 @@ end LevelUnits
 /-! ### Generic: `∞Ψ^{×μ}_env(J_L)`, the `×μ`-Kummer maps at `J_L`, transitions -/
 
 section XmuLevel
+
+set_option linter.unusedSectionVars false
 
 variable {k Ω PX : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Group PX]
   (aug : PX →* Gk k Ω) (PYdd : Subgroup PX) (O : ValuationSubring k)
@@ -401,6 +409,8 @@ end XmuLevel
 /-! ### Generic: the direct limit `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}_{Ω'}` -/
 
 section XmuLim
+
+set_option linter.unusedSectionVars false
 
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {PX : Type} [Group PX]
   (aug : PX →* Gk k Ω) (PYdd : Subgroup PX) (O : ValuationSubring k)
@@ -514,6 +524,8 @@ end XmuLim
 /-! ### Generic: the statement -/
 
 section Spec
+
+set_option linter.unusedSectionVars false
 
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {PX : Type} [Group PX]
   (aug : PX →* Gk k Ω) (PYdd : Subgroup PX) (O : ValuationSubring k)
