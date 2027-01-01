@@ -87,7 +87,9 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   onto `Ψ^ss_cns(†D⊢_△)^{×μ}_v`). The Frobenioid-theoretic
   `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv) (its level `J = Π_v` shadow,
   `Thm311iiicTorsV`, and WP-GAPJ's direct limit over the levels `J_L = aug⁻¹(G_L)` on torsion,
-  `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`), (dv), (b)
+  `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`; and
+  WP-GAP4's `Thm311iiicXmuLimV`: `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` extending WP-GAP3's map,
+  through the fields and a chosen `τ : k̄ ≅ \bar{ℚ}_p`, not group-theoretic), (dv), (b)
   and the rest of (d) are not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
@@ -518,7 +520,14 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   (proved), restrictions compatible with the Kummer classes (proved), and
   `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity (proved; Mathlib `DirectLimit`). This is (bv)
   with `μ(Ω)` in place of `Πμ ⊗ Q/Z` (no cyclotomic rigidity), over the `J_L` only (not all open
-  `J`), and on torsion only (`κ` above is not extended onto `O^{×μ}(G_v)`).
+  `J`), and on torsion only. The `×μ`-parts over the same levels (WP-GAP4,
+  `Kummer.Thm311iiicXmuLimV`, proved by `Kummer.thm311iiicXmuLimV` from the same inputs and WP-A1's
+  local class field theory): at every level `O^×_L → ∞Ψ^{×μ}_env(J_L)` is surjective with kernel
+  `μ(L)` (proved), and for a chosen `τ : k̄ ≅ \bar{ℚ}_p` extending `ι` there is an isomorphism
+  `Λ : lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` (proved bijective; `Λ [kumXmuL a] = [τ a]` by
+  definition) extending `κ` above on the restrictions of `∞Ψ^{×μ}_env` (proved): `κ` extended onto
+  `O^{×μ}(G_v)`, over the `J_L` only, through the fields (not Prop. 2.1 (vi)), one isomorphism (not
+  the poly-isomorphism).
   Not stated: the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the
   environments, (bv) with `Πμ ⊗ Q/Z` and the limit of the whole `∞Ψ_env`, (dv), the
   poly-isomorphisms
@@ -590,8 +599,8 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
 `Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV` and
-WP-GAPJ's `Kummer.thm311iiicLimV` and WP-GAP4's `Kummer.thm311iiicXmuLimV` (all six from the WP-PLC conjuncts (via `PivCountable`),
-`PivGalSurj` in `Phase1StripHyp`),
+WP-GAPJ's `Kummer.thm311iiicLimV` and WP-GAP4's `Kummer.thm311iiicXmuLimV` (all six from the
+WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`),
 conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
