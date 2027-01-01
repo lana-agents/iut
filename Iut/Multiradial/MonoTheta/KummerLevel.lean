@@ -648,6 +648,9 @@ instance : DirectedSystem (TorsL aug PYdd O θ) (fun L L' h => torsFE aug PYdd O
 subgroups `∞Ψ^μ_env(J_L)` along the restriction maps, over the finite `L/k` in `Ω`. -/
 abbrev TorsLim : Type u := DirectLimit (TorsL aug PYdd O θ) (torsFE aug PYdd O θ)
 
+/-- The class of `x ∈ ∞Ψ^μ_env(J_L)` in the direct limit. -/
+def limMk (L : FinExt k Ω) (x : TorsL aug PYdd O θ L) : TorsLim aug PYdd O θ := ⟦⟨L, x⟩⟧
+
 /-- The inclusion `μ(L) → μ(Ω)`. -/
 def muIncl (L : IntermediateField k Ω) : CommGroup.torsion Lˣ →* CommGroup.torsion Ωˣ :=
   ((Units.map (L.val : L →* Ω)).comp (CommGroup.torsion Lˣ).subtype).codRestrict _ fun x =>
@@ -750,12 +753,28 @@ def limMuEquiv : TorsLim aug PYdd O θ ≃* CommGroup.torsion Ωˣ :=
 
 lemma limMuEquiv_mk (L : FinExt k Ω) (x : TorsL aug PYdd O θ L) (ζ : CommGroup.torsion L.1ˣ)
     (hx : (x : ∀ N, ClsL aug PYdd L.1 N) = kumL aug PYdd L.1 ζ) :
-    limMuEquiv aug PYdd O θ hθ p ⟦⟨L, x⟩⟧ = muIncl L.1 ζ := by
+    limMuEquiv aug PYdd O θ hθ p (limMk aug PYdd O θ L x) = muIncl L.1 ζ := by
   have e : x = torsEquivL aug PYdd O θ hθ p L ζ := Subtype.ext hx
   change limToMu aug PYdd O θ hθ p ⟦⟨L, x⟩⟧ = _
   rw [limToMu_mk, e]
   simp only [torsToMu, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
     MulEquiv.symm_apply_apply]
+
+omit [Fact p.Prime] [CharZero k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]
+  [(PYdd.map aug).FiniteIndex] in
+/-- **(bv) for the direct limit, as a statement**: there is an isomorphism
+`lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)` sending the class of `x ∈ ∞Ψ^μ_env(J_L)` with `x = kum_L ζ` to `ζ`
+(this property determines it). Proved by `limMuSpec`. -/
+def LimMuSpec : Prop :=
+  ∃ e : TorsLim aug PYdd O θ ≃* CommGroup.torsion Ωˣ,
+    ∀ (L : FinExt k Ω) (x : TorsL aug PYdd O θ L) (ζ : CommGroup.torsion L.1ˣ),
+      (x : ∀ N, ClsL aug PYdd L.1 N) = kumL aug PYdd L.1 ζ →
+        e (limMk aug PYdd O θ L x) = muIncl L.1 ζ
+
+include hθ p in
+/-- **`LimMuSpec`** (**proved**, `limMuEquiv`, `limMuEquiv_mk`). -/
+theorem limMuSpec : LimMuSpec aug PYdd O θ :=
+  ⟨limMuEquiv aug PYdd O θ hθ p, fun L x ζ hx => limMuEquiv_mk aug PYdd O θ hθ p L x ζ hx⟩
 
 end Lim
 

@@ -148,12 +148,7 @@ def Thm311iiicLimV (h : ThetaYddCompatV hv) : Prop :=
           (kumL (augV hv) (piYddV hv) L.1 a) =
         kumL (augV hv) (piYddV hv) L'.1
           (Units.map (IntermediateField.inclusion (E := L.1) (F := L'.1) hLL : L.1 →* L'.1) a)) ∧
-    ∃ e : torsLimV hv h ≃* CommGroup.torsion (OmV D v)ˣ,
-      ∀ (L : FinExtV D v)
-        (x : TorsL (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h) L)
-        (ζ : CommGroup.torsion L.1ˣ),
-        (x : ∀ N, ClsL (augV hv) (piYddV hv) L.1 N) = kumL (augV hv) (piYddV hv) L.1 ζ →
-          e ⟦⟨L, x⟩⟧ = muIncl L.1 ζ
+    LimMuSpec (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h)
 
 /-- **`Thm311iiicLimV`** from `ThetaYddCompatV hv` and the debts `PivCountable D v`,
 `PivGalSurj D v` (WP-F2's `thetaGeomNontriv`, WP-KUMINJ's `finiteIndex_map_piYddV`,
@@ -171,7 +166,7 @@ theorem thm311iiicLimV (h : ThetaYddCompatV hv) (hc : PivCountable D v) (hs : Pi
     fun L c hc' => ⟨resL_mem_envL _ _ _ _ L.1 (rootV D v) rootV_pow hc'.1,
       MonoidHom.isOfFinOrder _ hc'.2⟩,
     fun L L' hLL a => resLL_kumL _ _ hLL a,
-    limMuEquiv _ _ _ _ hθ (pv D v), fun L x ζ hx => limMuEquiv_mk _ _ _ _ hθ (pv D v) L x ζ hx⟩
+    limMuSpec _ _ _ _ hθ (pv D v)⟩
 
 end Iut.Multiradial.Kummer
 
