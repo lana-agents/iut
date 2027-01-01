@@ -32,16 +32,17 @@ have the same packet log-volume. Since `Φ` is bijective, the regions `Φ(B)` ar
 subsets of `Φ(U^σ)` (`U` = deep units), so this is the compatibility for every Borel region of `T`
 inside `Φ(U^σ)`, not only for the image of `Sub(K_v)^σ → Sub(T)`.
 
-## Main results (proved, no named hypothesis, `Phase1Hyp` not used)
+## Main results (proved, no named hypothesis; the hypothesis of `thm311` is not used)
 
 * `LogLink.measure_pi_image_of_isometryOn` (generic: ultrametric, complete, second countable `E`,
   translation-invariant σ-finite `μ`): if `f` maps `closedBall a ρ` isometrically onto
   `closedBall b ρ` (and `μ` is finite there), then `x ↦ (f (x i))_i` preserves the product measure
   `μ^σ` of every Borel subset of `(closedBall a ρ)^σ`. Inputs: WP-L's
   `map_restrict_eq_of_isometryOn` (factor by factor), Mathlib's `Measure.pi_map_pi`,
-  `Measure.restrict_pi_pi` and the Lusin–Souslin theorem (`MeasurableSet.image_of_continuousOn_injOn`)
-  for the measurability of the image. It does **not** follow from the one-factor statement applied
-  to rectangles alone; the product measure of a non-rectangular `B` is not a product of measures.
+  `Measure.restrict_pi_pi` and the Lusin–Souslin theorem
+  (`MeasurableSet.image_of_continuousOn_injOn`) for the measurability of the image. The product
+  measure of a non-rectangular `B` is not a product of one-factor measures, so this is not a formal
+  consequence of the product-region statement: it uses the push-forward of the product measure.
 * `LogLink.measure_pi_padicLog_image`: the same for `f = log` on the deep units
   `closedBall 1 ‖2p‖` (WP-L's `padicLog_isometryOn_deep`, `padicLog_image_deep`).
 * `LogShell.componentVol_image_congr_pi`: the packet log-volumes of `Φ(B)` and `Φ(B')` agree when
@@ -68,8 +69,8 @@ log-link of the label `α` is applied in every coordinate; the other labels ente
 **Deviations from the text.** The text's statement is about the realified semi-simplifications
 `R^ss(−)`; `R^ss` is not formalised, only the equality of log-volumes of the regions. The regions
 are those inside `Φ(U^σ)` for the deep units `U` (where `log` is an isometry onto
-`closedBall 0 ‖2p‖`); regions meeting the complement (e.g. the whole log-shell, or units that are not
-deep) are not covered. The coordinates `Φ` are arbitrary (not canonical), and the log-link acts
+`closedBall 0 ‖2p‖`); regions meeting the complement (e.g. the whole log-shell, or units that are
+not deep) are not covered. The coordinates `Φ` are arbitrary (not canonical), and the log-link acts
 through the coordinates of `Φ`, i.e. on `Φ(B)` by `Φ ∘ Log ∘ Φ⁻¹` (not by an intrinsic log-link of
 the packet, which is not additive and does not exist on `T`). `V^arc` is not treated.
 -/
@@ -165,7 +166,8 @@ variable {k : Type*} [Field k] [Valued k (WithZero (Multiplicative ℤ))]
 include hp hpk
 
 /-- **The logarithm, applied in every coordinate, preserves the product measure of every Borel
-set of `σ`-tuples of deep units** (`μ` translation invariant, σ-finite, finite on the deep units). -/
+set of `σ`-tuples of deep units** (`μ` translation invariant, σ-finite, finite on the deep
+units). -/
 theorem measure_pi_padicLog_image (hfin : μ (closedBall 0 ‖2 * (p : k)‖) ≠ ⊤) {σ : Type*}
     [Fintype σ] {B : Set (σ → k)} (hB : MeasurableSet B)
     (hBS : B ⊆ univ.pi fun _ => closedBall (1 : k) ‖2 * (p : k)‖) :
