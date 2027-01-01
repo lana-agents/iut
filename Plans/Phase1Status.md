@@ -743,8 +743,7 @@ and the conjunct `PivGalSurj D v`, through WP-F2's `thetaGeomNontriv`.
 - **Formal / by construction:** the compatibility with arbitrary automorphisms of `F⊢×μ_△(D⊢_△)_v`
   (by definition of `×μ`); the independence of the vertex (no vertex argument, not stated).
 - **Why it is not a faithful (iii)(c):** the Frobenius-like side (tempered Frobenioids of the Hodge
-  theater with a theta function) does not exist; `kumXmuV` is not shown injective (needs
-  `Π_Ÿ̲ ↠ G_{K_v}` and `⋂_N (K_v^×)^N = 1`); the cyclotomic rigidity of the environments is the debt
+  theater with a theta function) does not exist; since WP-GAP2 (#160, `Kummer.Thm311iiicTorsV`), the kernel of `kumXmuV` is `μ(K_v)` at `J = Π_v`; the Kummer poly-isomorphism to `Ψ^ss_cns` is still not constructed; the cyclotomic rigidity of the environments is the debt
   `EtThCor219Cyc` (PR #102 open, not used); the lifting of `Aut(Π_v)` to the environments
   (`etThCor218_thetaClassV`) needs the debts `EtThThm16V`, `EtThProp24V`, `TempSlimPiX` (`ThetaYCompatV` is proved) and is
   left out of `thm311`; the theta monoids are not shown to be `Aut(Π_v)`-stable (`ThetaAutLift` allows

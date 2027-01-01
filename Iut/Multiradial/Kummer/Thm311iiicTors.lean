@@ -37,7 +37,7 @@ All objects are those of WP-iii3/WP-IIIC (`infPsiEnv`, `infPsiTors`, `infPsiXmu`
 `kumXmuV`): they depend on `D` and `v` only through `Π_v` with its canonical Galois presentation,
 `Π_Ÿ̲`, `K_v ⊆ Ω`, chosen `N`-th roots (the classes do not depend on them), and MR14's chosen theta
 system pulled back along `ι` (for `∞θ_env`), under the explicit hypothesis
-`h : ThetaYddCompatV hv` (proved, `thetaYddCompatV`). The proofs use two new proved results,
+`h : ThetaYddCompatV hv` (proved, `thetaYddCompatV`). The proofs use two further proved results,
 both under the debts `PivCountable D v` and `PivGalSurj D v` (available under `Phase1Hyp` as
 `h.1.pivCountable`, `h.1.pivGalSurj`), besides WP-IIIC's `kumXmuV_surjective` (which comes from
 WP-F2's `infPsiUnits_eq'`, also under these debts):
