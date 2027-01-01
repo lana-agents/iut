@@ -5,6 +5,8 @@ Authors: LANA Project
 -/
 import Iut.Multiradial.MonoTheta.DivLineDecomp
 import Iut.EtaleTheta.GaussPointAction
+import Iut.Multiradial.MonoTheta.ThetaRootV
+import Iut.Multiradial.PrimeStrip.XvTorsion
 import Iut.Util.SkipPremiseIndex
 
 /-!
@@ -104,6 +106,162 @@ theorem exists_geomDecomp_gauss {ℓ : ℕ} (hℓ : 0 < ℓ) (M : AddSubgroup E.
   exact (addOrderOf_divCoc h2 t hC hN).ge
 
 end Generic
+
+/-! ### Instantiation at `v ∈ V^bad` -/
+
+section Genuine
+
+variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)} (hv : v ∈ D.VBad)
+
+/-- `K_v` as a nontrivially normed field (`0 < ‖q_v‖ < 1`); not an instance. -/
+abbrev kvNT : NontriviallyNormedField (Kv D v) :=
+  NontriviallyNormedField.ofNormNeOne ⟨((tateS hv).t.q : Kv D v), (tateS hv).t.q.ne_zero,
+    (tateS hv).t.norm_lt_one.ne⟩
+
+lemma norm_eq_one_of_pow_eq_one {K : Type*} [NormedField K] {u : K} {n : ℕ} (hn : 0 < n)
+    (h : u ^ n = 1) : ‖u‖ = 1 := by
+  have h' : ‖u‖ ^ n = 1 := by rw [← norm_pow, h, norm_one]
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne').1 h'
+
+lemma M_eq_graphLine : (Xv D v).M = (tateS hv).graphLine (Xv D v).level := by
+  have h := (isThetaRootModel_Xv hv)
+  rw [h.1.2.1]
+  exact h.2
+
+/-- **`μ_ℓ(K̄_v)` comes from `K_v`** (proved: the graph line `M` has `ℓ` elements and is the image
+of `μ_ℓ(K_v)`, so `μ_ℓ(K_v)` has `≥ ℓ`, hence exactly `ℓ` elements). -/
+theorem mu_Xv : letI := kvNT hv
+    ∀ z : (KBar (Kv D v))ˣ, z ^ (Xv D v).level = 1 →
+      ∃ ζ : (Kv D v)ˣ, Units.map (algebraMap (Kv D v) (KBar (Kv D v))).toMonoidHom ζ = z := by
+  letI := kvNT hv
+  intro z hz
+  set ℓ := (Xv D v).level
+  have hℓ : 0 < ℓ := level_pos_Xv
+  haveI : NeZero ℓ := ⟨hℓ.ne'⟩
+  -- `μ_ℓ(K_v) ↠ M`
+  let f : rootsOfUnity ℓ (Kv D v) → (Xv D v).M := fun ξ =>
+    ⟨(tateS hv).ofUnit (ξ : (Kv D v)ˣ), by
+      rw [M_eq_graphLine hv]
+      exact ⟨ξ, (mem_rootsOfUnity _ _).1 ξ.2, rfl⟩⟩
+  have hf : Function.Surjective f := by
+    rintro ⟨P, hP⟩
+    rw [M_eq_graphLine hv] at hP
+    obtain ⟨u, hu, rfl⟩ := hP
+    exact ⟨⟨u, (mem_rootsOfUnity _ _).2 hu⟩, rfl⟩
+  have h1 : ℓ ≤ Nat.card (rootsOfUnity ℓ (Kv D v)) := by
+    have := Nat.card_le_card_of_surjective f hf
+    rwa [card_M_Xv] at this
+  let g := restrictRootsOfUnity (algebraMap (Kv D v) (KBar (Kv D v))) ℓ
+  have hg : Function.Injective g := fun a b hab => by
+    apply Subtype.ext
+    apply Units.map_injective (algebraMap (Kv D v) (KBar (Kv D v))).injective
+    exact congrArg Subtype.val hab
+  have h2 : Nat.card (rootsOfUnity ℓ (KBar (Kv D v))) ≤ Nat.card (rootsOfUnity ℓ (Kv D v)) :=
+    (card_rootsOfUnity ..).trans h1
+  obtain ⟨ξ, hξ⟩ := (hg.bijective_of_nat_card_le h2).2 ⟨z, (mem_rootsOfUnity _ _).2 hz⟩
+  exact ⟨ξ, congrArg Subtype.val hξ⟩
+
+/-- A unit of norm `1` of `K_v` in `q^ℤ` is `1`. -/
+lemma offOrbit_of_pow_eq_one {ζ : (Kv D v)ˣ} {n : ℕ} (hn : 0 < n) (hζ : ζ ^ n = 1)
+    (hζ1 : ζ ≠ 1) : ∀ m : ℤ, (((tateS hv).t.q : Kv D v)) ^ m * (ζ : Kv D v) ≠ 1 := by
+  intro m hm
+  have hn1 : ‖(ζ : Kv D v)‖ = 1 := norm_eq_one_of_pow_eq_one hn (by
+    rw [← Units.val_pow_eq_pow_val, hζ, Units.val_one])
+  have hq := (tateS hv).t.norm_lt_one
+  have hq0 := (tateS hv).t.norm_q_pos
+  have hnorm : ‖((tateS hv).t.q : Kv D v)‖ ^ m = 1 := by
+    have := congrArg norm hm
+    rwa [norm_mul, norm_zpow, hn1, mul_one, norm_one] at this
+  have hm0 : m = 0 := by
+    rcases lt_trichotomy m 0 with h | h | h
+    · have : 1 < ‖((tateS hv).t.q : Kv D v)‖ ^ m := one_lt_zpow_of_neg₀ hq0 hq h
+      linarith
+    · exact h
+    · have : ‖((tateS hv).t.q : Kv D v)‖ ^ m < 1 := zpow_lt_one₀ hq0 hq h
+      linarith
+  rw [hm0, zpow_zero, one_mul] at hm
+  exact hζ1 (Units.ext hm)
+
+set_option maxHeartbeats 800000 in
+-- unifying the generic normed-field objects with those of `K_v` is slow
+/-- **The Tate points of `μ_ℓ(K_v)` lie in `M`** (proved): `T = S.ofUnit ζ` is in the graph line
+`M`, and its coordinates in the Tate model are `(X(ζ), Y(ζ))` (the pinning of the Tate structure
+`iso_x`, `iso_y`), which base change to the coordinates of the Tate point of `ζ` over `C`. -/
+theorem tatePts_Xv : letI := kvNT hv
+    ∀ ζ : (Kv D v)ˣ, ζ ^ (Xv D v).level = 1 → ∃ T ∈ (Xv D v).M,
+      pointMap (Xv D v).E (algebraMap (Kv D v) (GC (Kv D v))) T =
+        (PsiA (tateS hv).hC (GC (Kv D v))).symm (tpA (tateS hv).t
+          (tame_GC (Kv D v) (norm_two_Kv hv))
+          (Units.map (algebraMap (Kv D v) (GC (Kv D v))).toMonoidHom ζ)) := by
+  letI := kvNT hv
+  intro ζ hζ
+  have hℓ : 0 < (Xv D v).level := level_pos_Xv
+  refine ⟨(tateS hv).ofUnit ζ, ?_, ?_⟩
+  · rw [M_eq_graphLine hv]
+    exact ⟨ζ, hζ, rfl⟩
+  apply (PsiA (tateS hv).hC (GC (Kv D v))).injective
+  rw [AddEquiv.apply_symm_apply]
+  by_cases hζ1 : ζ = 1
+  · subst hζ1
+    rw [TateStructure.ofUnit_one, map_one, tpA_one]
+    exact AddEquiv.map_zero _
+  have hoff := offOrbit_of_pow_eq_one hv hℓ hζ hζ1
+  set f := algebraMap (Kv D v) (GC (Kv D v))
+  have hζ' : Units.map f.toMonoidHom ζ ∉ ((tateS hv).t.baseChange (GC (Kv D v))).qpowers := by
+    rw [mem_qpowers_of_norm_one]
+    · intro h
+      apply hζ1
+      apply Units.map_injective f.injective
+      rw [h, map_one]
+    · change ‖f (ζ : Kv D v)‖ = 1
+      rw [norm_algebraMap']
+      exact norm_eq_one_of_pow_eq_one hℓ (by rw [← Units.val_pow_eq_pow_val, hζ, Units.val_one])
+  have hx := (tateS hv).iso_x ζ hoff
+  have hy := (tateS hv).iso_y ζ hoff
+  change xCoord (tateS hv).C ((tateS hv).ofUnit ζ) = _ at hx
+  change yCoord (tateS hv).C ((tateS hv).ofUnit ζ) = _ at hy
+  have hne : (tateS hv).ofUnit ζ ≠ 0 := by
+    intro h0
+    rw [← TateStructure.ofUnit_one (tateS hv), TateStructure.ofUnit_eq_iff] at h0
+    obtain ⟨m, hm⟩ := h0
+    have := congrArg Units.val hm
+    rw [Units.val_one, Units.val_mul, Units.val_zpow_eq_zpow_val] at this
+    exact hoff m this.symm
+  generalize hP : (tateS hv).ofUnit ζ = P at hx hy hne
+  rcases P with _ | ⟨x, y, h⟩
+  · exact absurd rfl hne
+  refine eq_of_ptXY' ?_ ?_ ?_
+  · rw [AddEquiv.map_eq_zero_iff, tpA_eq_zero_iff]
+    exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _), fun h' => absurd h' hζ'⟩
+  · rw [ptX_PsiA, ptX_tpA _ _ hζ']
+    change vcX _ (f x) = _
+    rw [← TateParameter.algebraMap_X, ← hx]
+    change _ = f (vcX _ x)
+    simp only [vcX, map_div₀, map_sub, map_pow, VariableChange.map_r, VariableChange.map_u,
+      Units.coe_map, MonoidHom.coe_coe]
+    rfl
+  · rw [ptY_PsiA, ptY_tpA _ _ hζ']
+    change vcY _ (f x) (f y) = _
+    rw [← TateParameter.algebraMap_Y, ← hy]
+    change _ = f (vcY _ x y)
+    simp only [vcY, map_div₀, map_sub, map_mul, map_pow, VariableChange.map_r,
+      VariableChange.map_s, VariableChange.map_t, VariableChange.map_u, Units.coe_map,
+      MonoidHom.coe_coe]
+    rfl
+
+set_option maxHeartbeats 800000 in
+-- unifying the generic normed-field objects with those of `K_v` is slow
+/-- **`DecompOrdV` holds** (proved; WP-DOV): the valuation ring `Vg` of the Gauss point and the
+automorphisms `h_N` (`exists_geomDecomp_gauss`). No named hypothesis. -/
+theorem decompOrdV : DecompOrdV hv := by
+  letI := kvNT hv
+  obtain ⟨V', hV', h⟩ := exists_geomDecomp_gauss (norm_two_Kv hv) (tateS hv).t (tateS hv).hC
+    level_pos_Xv (Xv D v).M (mu_Xv hv) (tatePts_Xv hv)
+  refine ⟨V', ?_, fun j => h _ (Nat.mul_pos two_pos j.succ_pos)⟩
+  ext a
+  rw [ValuationSubring.mem_comap, hV', mem_canonical_iff]
+
+end Genuine
 
 end Iut.Multiradial.MonoTheta
 

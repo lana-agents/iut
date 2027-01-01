@@ -59,6 +59,10 @@ lemma ptX_PsiA (P : (E⁄A).toAffine.Point) :
     ptX (PsiA hC A P) = ptX (vcPoint (Cv.map (algebraMap k A)) (E⁄A) P) := by
   simp only [PsiA, AddEquiv.trans_apply, ptX_pointCongr, vcEquiv_apply]
 
+lemma ptY_PsiA (P : (E⁄A).toAffine.Point) :
+    ptY (PsiA hC A P) = ptY (vcPoint (Cv.map (algebraMap k A)) (E⁄A) P) := by
+  simp only [PsiA, AddEquiv.trans_apply, ptY_pointCongr, vcEquiv_apply]
+
 /-- **`Ψ` commutes with `k`-algebra maps** (proved). -/
 lemma PsiA_map {B : Type*} [Field B] [Algebra k B] (f : A →ₐ[k] B) (X : (E⁄A).toAffine.Point) :
     PsiA hC B (Affine.Point.map (W' := E) f X) = Affine.Point.map (W' := E') f (PsiA hC A X) := by
