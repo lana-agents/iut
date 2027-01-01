@@ -11,6 +11,7 @@ import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
+import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
@@ -543,7 +544,7 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
     Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
       Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY ∧ Kummer.Thm311iiicTorsV hv hY ∧
-        Kummer.Thm311iiicCnsV hv hY
+        Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY
 
 /-! ### The theorem -/
 
@@ -576,8 +577,8 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV` and WP-GAP3's `Kummer.thm311iiicCnsV`
-(all four from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`),
+`Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV` and
+WP-GAPJ's `Kummer.thm311iiicLimV` (all five from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`),
 conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
@@ -586,7 +587,8 @@ theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
     fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicTorsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
-      Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
+      Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.thm311iiicLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named

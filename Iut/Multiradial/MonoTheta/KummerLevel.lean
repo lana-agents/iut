@@ -144,10 +144,10 @@ end Res
 
 section Values
 
-variable {F Ω : Type u} [Field F] [Field Ω] [Algebra F Ω] (N : ℕ) [NeZero N]
+variable {F Ω : Type u} [Field F] [Field Ω] [Algebra F Ω] (N : ℕ)
 
 /-- The cyclotomic character `psiMu` computed in `Ω`: `σ(ζ)` for `ζ ∈ μ_N ⊆ k̄`. -/
-lemma coe_val_psiMu (σ : Gk F Ω) (ζ : Mu N Ω) (y : kbar F Ω)
+lemma coe_val_psiMu [NeZero N] (σ : Gk F Ω) (ζ : Mu N Ω) (y : kbar F Ω)
     (hy : (y : Ω) = ((Mu.val ζ : Ωˣ) : Ω)) :
     ((Mu.val (psiMu N σ ζ) : Ωˣ) : Ω) = (σ y : Ω) := by
   set ζ' := (muEquiv (k := F) (Ω := Ω) N).symm ζ
@@ -160,7 +160,6 @@ lemma coe_val_psiMu (σ : Gk F Ω) (ζ : Mu N Ω) (y : kbar F Ω)
   change ((σ ((Mu.val ζ' : (kbar F Ω)ˣ) : kbar F Ω) : kbar F Ω) : Ω) = _
   rw [e2]
 
-omit [NeZero N] in
 set_option synthInstance.maxHeartbeats 400000 in
 -- the action of `G_F` on `(k̄)ˣ` goes through the intermediate-field instances of `k̄ ⊆ Ω`
 /-- The Kummer cocycle computed in `Ω`: `σ(α)/α`. -/
