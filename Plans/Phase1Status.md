@@ -151,6 +151,7 @@ at `Prc(n,∘D⊢_T) = coricProc D n`.
 | `packetVol … (kumPacket '' S) = componentVol … (packetProj '' S)` (`thm311_ii_a_vol`) | Prop 3.9 (ii) for the Kummer isomorphism of packets | **Proved** (WP-A3's `packetVol_eq`, injectivity of `modelEquiv`) |
 | log-link of the strip with label `t` of `ht D (n, m)` maps deep units `A ⊆ K_v` to `ι(log A)`, and `packetVol (kumPacket '' S) = packetVol (kumPacket '' S')` for regions with summand projections `E(log A)`, `E(A)` (`thm311_ii_a_packetLogLink`, WP-P39) | Prop 3.9 (iv)(b) as used in the last sentence of (ii)(a), **one-label packets only** (capsule `j` with `(j : ℕ) = 0`) | **Proved** (WP-L's Prop 1.2 (iii) via `logVol_padicLog_image`; `componentVol = logVol_v / [K_v : ℚ_p]`, `LogShell/PacketHaar.lean`). Holds for every `F`-strip alike, so it does not distinguish the vertices. `E` depends only on `v ∣ p` (concrete packets), not on the vertex |
 | log-link of the strip with label `t` of `ht D (n, m)` maps deep units `A_i ⊆ K_v` (`v = c α`) to `ι(log A_i)`, and `packetVol (kumPacket '' S) = packetVol (kumPacket '' S')` for regions with summand projections `Φ(∏ log A_i)`, `Φ(∏ A_i)`, any `ℚ_p`-linear `Φ : K_v^σ ≅ ⊗_t K_{c t}` (`thm311_ii_a_packetLogLinkMulti`, WP-P39b) | Prop 3.9 (iv)(b) for packets of **every** capsule `j`, on product regions, as in Rem 3.9.4 (v) ("`d_α`-th tensor power" of Prop 1.2 (iii)) | **Proved** (WP-L's Prop 1.2 (iii) in each coordinate; `μ_T(Φ(∏ A_i)) = κ_Φ ∏ μ_v(A_i)`, `LogShell/PacketProduct.lean`). `K_v`-linear `Φ` exist (`exists_kvCoords`) but `Φ` is quantified, not canonical. Holds for every `F`-strip alike; does not distinguish the vertices. `R^ss` and non-product regions not covered |
+| log-link of the strip with label `t` of `ht D (n, m)` maps every coordinate `x_i` of every `x ∈ B` to `ι(log x_i)`, and `packetVol (kumPacket '' S) = packetVol (kumPacket '' S')` for regions with summand projections `Φ(Log B)`, `Φ(B)`, any `ℚ_p`-linear `Φ : K_v^σ ≅ ⊗_t K_{c t}` and **any Borel set `B` of `σ`-tuples of deep units** (`thm311_ii_a_packetLogLinkBorel`, WP-GAP5, last conjunct) | Prop 3.9 (iv)(b) for packets of every capsule `j`, **every Borel region** of the product measure space of Rem 3.9.4 (v) inside `Φ(U^σ)` (`U` the deep units) | **Proved**, no input from `Phase1Hyp` (`Kummer/PacketLogLinkBorel.lean`: a coordinatewise isometry of balls preserves the product measure of every Borel subset, from WP-L's `map_restrict_eq_of_isometryOn`, Mathlib's `Measure.pi_map_pi`, Lusin–Souslin; then `μ_T(Φ(−)) = κ_Φ · μ_v^σ(−)`, WP-P39b's `piMeasure_eq`). Not a formal consequence of the product-region row (non-rectangular `B`). Holds for every `F`-strip alike (the `V^non` log-link does not depend on the strip, **by definition**); `Φ` quantified, not canonical; the log-link acts through the coordinates of `Φ`. Not covered: regions meeting the non-deep units (e.g. the whole log-shell), `R^ss`, `V^arc` |
 | `lgpVol X = lgpVol Y` for `X ≅ Y` in `∏_j F^{⊛ℝ}_mod,j`; `lgpVol (ofIdeals J) = (1/l^⋇) Σ_j (Σ_{V^non} weight_v logVol_v(J_{j,v}) + Σ_{V^arc} weight_v log r_v(J_j))` (`ModFrob.lgpVol_eq_of_iso`, `ModFrob.lgpVol_ofIdeals`, WP-P39b) | Prop 3.9 (iv)(a), only on the ambient realified product of Prop 3.7 (v) (`C^⊩_LGP`, `C^⊩_lgp` not constructed) | **Proved** (product formula; Prop 3.9 (iii) `deg_eq_logVol_weight`). `LgpAmb`, `lgpVol` (average over `j`) are **definitions**; LGP and lgp ambients coincide **by definition** (WP-MOD). Independent of the input and vertex (**by construction**, `MD_eq`); the log-link does not enter |
 | `kumSplit D (n, m) v (σ • x) = …` (`thm311_ii_b_equivariant`) | (b), unit portions modulo `μ` only | **Proved** (`G_v`-equivariance, local class field theory). `kumSplit` does not depend on the vertex |
 | log-link of the strip kills `u` iff `u` is torsion (`thm311_ii_b_log`) | (b), "roots of unity" clause on unit portions (Prop 3.5 (ii)(c)) | **Proved** (kernel of the `p`-adic logarithm on units) |
@@ -217,7 +218,9 @@ only through its unit portion.
   its multiplicative action on the packets; (b) `Ψ^ss_gau` inside the packets; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); at `V^arc`, `F^⊚|_v ≅ C_v` at the level of the orbispace `C_v` (WP-ARC2 has
   the `X_v`-level `F^⊚|_v ≅ F_v`, WP-ARC3 the `D-NF` arrow at that level, without `β ∈ Aut_ε(D^⊚)`).
 - (ii): everything at `V^arc` (the surjections `↠` of (Ind3), Prop 3.5 (ii)(b)); Prop 3.9 (iv) for packets
-  with two or more labels beyond product regions (one-label packets: WP-P39; product regions: WP-P39b);
+  with two or more labels for regions that meet the non-deep units, and at the level of `R^ss`
+  (one-label packets: WP-P39; product regions: WP-P39b; every Borel region of tuples of deep units in
+  coordinates `Φ`: WP-GAP5);
   (iv)(a) for `C^⊩_LGP`, `C^⊩_lgp` themselves (only the ambient realified product, WP-P39b);
   the Frobenius-like packets of a vertex as an isomorphism `I(S^±_{j+1}; n,mF_{v_ℚ}) ⥲ I(S^±_{j+1};
   n,∘D⊢_{v_ℚ})`; (b) as a comparison of two independent constructions (WP-PSI's `Ψ^⊥_LGP` is the Kummer image of
@@ -416,7 +419,7 @@ proved content (WP-PSI3–5 chain); its right-hand side `gaussValPiV` is a defin
 defined from `D.qroot`, so 4 compares the theta class of `Π_v` with that defined element; it does not
 construct `Ψ⊥_LGP` from `Π_v`.
 
-**Conclusion, (ii)** (`Thm311ii D h`): for every column `n : ℤ`, sixteen conjuncts:
+**Conclusion, (ii)** (`Thm311ii D h`): for every column `n : ℤ`, seventeen conjuncts:
 1. `UpperSemiCompatible (fun m => kumRegion D (n, m)) (MRRep.possibleRegion (reg D (coricProc D n))
    (alg D (coricProc D n)))`, i.e. `kumRegion D (n, m) ⊆` the union of the possible regions, for
    every `m`.
@@ -446,6 +449,11 @@ construct `Ψ⊥_LGP` from `Π_v`.
     unity.
 16. At `v ∈ V^bad`, an element of `perpUnits v` with a component in `O^×_{K_v}` is the diagonal of a
     `2l`-th root of unity, and that component is killed by every log-link of `ht D (n, m)`.
+17. (WP-GAP5) 6. for **every Borel region in coordinates**: for every `ℚ_p`-linear
+    `Φ : K_v^σ ≅ ⊗_t K_{c t}` and every Borel set `B ⊆ K_v^σ` of `σ`-tuples of deep units, the log-link
+    of every strip of `ht D (n, m)` maps every coordinate `x_i` of `x ∈ B` to `ι(log x_i)`, and the
+    packet log-volumes of regions with summand projections `Φ(Log B)` and `Φ(B)` are equal (`Log` =
+    `log` in every coordinate). 6. is the case `B = ∏ A_i`.
 
 **Conclusion, (iii)** (`Thm311iii D h`, four conjuncts; the fourth has seven parts since WP-CYCR):
 1. For every vertex `a : ℤ × ℤ`: `Kummer.kumConj '' horiz D a = Set.univ`. Every element of
@@ -532,6 +540,16 @@ in the statement closure of `thm311` (as antecedents and conclusion of a conjunc
 Not done: an upgrade of WP-GAPJ's `μ(Ω)` to `Πμ ⊗ Q/Z` (model caveat: at `η̈^Θ` itself the pairing
 `l·Δ_Θ ⊗ ℤ/N → μ_N` is `ℓ` times an isomorphism; the surjectivity of the pairing and the compatibility over
 `N` are not formalised).)
+(WP-GAP5: (ii) gained a 17th conjunct, Prop. 3.9 (iv)(b) for packets of every capsule and **every Borel
+region in coordinates**, `Kummer.thm311_ii_a_packetLogLinkBorel`: for every `ℚ_p`-linear
+`Φ : K_v^σ ≅ ⊗_t K_{c t}` and every Borel set `B` of `σ`-tuples of deep units of `K_v`, the regions `Φ(Log B)`
+and `Φ(B)` have equal packet log-volumes (proved; WP-P39b had only `B = ∏ A_i`). Content: a coordinatewise
+isometry of balls preserves the product Haar measure of every Borel subset (not a formal consequence of the
+rectangle case). It holds for every `F`-prime-strip alike (the `V^non` log-link does not depend on the strip,
+by definition), so it does not distinguish the vertices of a column; `Φ` is quantified, not canonical; regions
+meeting the non-deep units, `R^ss` and `V^arc` are not covered. No new debt; `Phase1Hyp` unchanged; the proof
+uses no conjunct of `Phase1Hyp`, so the reached debts of `Plans/Phase1Closure.md` are expected unchanged (not
+regenerated at this PR).)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 
