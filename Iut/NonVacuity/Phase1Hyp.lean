@@ -3,6 +3,7 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.PrimeStrip.BlowUpHProj
 import Iut.Multiradial.PrimeStrip.Phase1Switch
 import Iut.Multiradial.Thm311
 import Iut.NonVacuity.ThetaData
@@ -202,11 +203,11 @@ module docstring for the status of each hypothesis). -/
 theorem phase1StripHyp_of_published (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0}) :
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0}) :
     Phase1StripHyp D :=
   ⟨deltaCharacteristic_of D hΔ hT, fun v _ =>
     ⟨⟨pivAbsGaloisTFG_of D hG v, pivRegularModel_of D hR v, pivResolveIndet_of D hI v⟩,
-      hC, hS, hEI, hBU⟩⟩
+      hC, hS, hEI, BlowUp.pointBlowUpModel_of_hProj hBU⟩⟩
 
 /-- **`Phase1Hyp D` for every `D : InitialThetaData.{0}` from `D`-independent statements**
 (instantiation; none of the twelve hypotheses is proved; status of each in the module docstring).
@@ -214,7 +215,7 @@ theorem phase1StripHyp_of_published (hΔ : ModelAbsAnab138) (hT : ModelTempAutEx
 theorem phase1Hyp_of_published (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
     (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hCL : CanLift27ArithNonCMAlgClosed) : Phase1Hyp D :=
   ⟨phase1StripHyp_of_published D hΔ hT hG hR hI hC hS hEI hBU, isVeryElastic_Fmod D hEl, hDGC,
@@ -226,7 +227,7 @@ Conditional on the twelve `D`-independent hypotheses, none proved (module docstr
 theorem exists_phase1Hyp (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
     (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hCL : CanLift27ArithNonCMAlgClosed) : ∃ D : InitialThetaData.{0}, Phase1Hyp D :=
   let ⟨D, _⟩ := exists_initialThetaData
