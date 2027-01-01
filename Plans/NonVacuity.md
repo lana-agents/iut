@@ -396,6 +396,16 @@ about all `D` (indeed all local data), so nothing here depends on the choice `λ
 `thm311` is non-vacuous if the twelve statements hold. None is proved. Those not published verbatim, or carrying
 a (verify), are the risk:
 * `ModelTempAutExtends` (**possibly false as formalised**, see above);
+  since WP-TAE (#172) it is proved from `ModelTempProfCompletion` ([AbsTopI] §4 for tfg's group), and since
+  WP-TFI (#175) `ModelTempProfCompletion` is proved from `ModelAndreProfCompletion`
+  (`NonVacuity/ModelAndreProfCompletion.lean`). That is the same published statement for André's group
+  `X.andrePi1` and André's natural map `X.andreToEtale`, and this map is **proved** to be restriction to finite
+  étale coverings (the unique such map: `Orbicurve.isAndreComparison_andreToEtale`,
+  `Orbicurve.eq_andreToEtale_of_isAndreComparison`). The compatibility of `temperedEquivAndre` with
+  `tempToEtale`, which the caveat above says is missing, is therefore proved. What remains is the published
+  statement itself, which is not proved: finite-degree tempered coverings are finite étale, an algebraisation
+  theorem that tfg does not have. The remaining model caveat is that tfg's `andreGroup` (semistable-model
+  presentation) is André's group (cited in tfg's Blueprint, not formalised);
 * `ModelRegularModel`, `ModelResolveIndet` (assembled; tfg's `ModelCode` is no longer involved (WP-RMV); what
   is not formalised is the identification of a good model with a regular proper model of the smooth
   compactification of `Spec B`, §7.3);
