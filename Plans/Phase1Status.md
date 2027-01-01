@@ -317,7 +317,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2026-12-31 (`main` at 467fa4a) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2027-01-01 (`main` at 614ea38) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -327,7 +327,7 @@ Re-confirmed on 2026-12-31 (`main` at 467fa4a) by `scripts/phase1_closure.sh`, w
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 467fa4a (after WP-PMC2, #154). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at 614ea38 (after WP-GAP2, #160). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -437,15 +437,12 @@ stated properties exist and are consistent under `Phase1Hyp D`", **not** as IUT 
 (WP-GAP, #158: (i).4 is proved content — the theta class of the genuine `Π_v` against the Gaussian
 element of `Ψ⊥_LGP` — but its right-hand side `gaussValPiV` is a definition built from `D.qroot`.
 `Phase1Hyp` is unchanged; the remaining gaps of the conclusion are ranked in `Plans/MR30Phase1.md` §6.x.
-`Plans/Phase1Closure.md` regenerated on the WP-GAP branch: still 19 debts reached, 86 not reached (the
-new `DivLineGenV` of WP-DLA, #155, and `DivLineOrdV` of WP-DLG, #157, are not reached); axioms unchanged.)
+`Plans/Phase1Closure.md` was regenerated at 614ea38: 19 debts reached, 87 not reached; axioms unchanged.)
 (WP-GAP2, #160: (iii).4 gained proved content — `∞Ψ^μ_env = kumV(μ(K_v))` and the kernel of `kumXmuV`
 is `μ(K_v)`, both from WP-F2's `infPsiTors_eq'` and WP-KUMINJ's `kumV_injective`. The two isomorphisms
 `μ(K_v) ≃* ∞Ψ^μ_env`, `O^×_{K_v}/μ(K_v) ≃* ∞Ψ^{×μ}_env` are formal given these. This is (bv) of Thm. 2.2 (ii)
 **only at the level `J = Π_v`**: the paper's `Πμ ⊗ Q/Z ⥲ ∞Ψ^μ_env` lives on the direct limit over `J`
-(all roots of unity), which is not formed. No new debt; `Phase1Hyp` unchanged. `Plans/Phase1Closure.md` was **not** regenerated (the local run was
-OOM-killed); the reached debts are expected to be the same, since the new proof uses only
-`h.1.pivCountable`, `h.1.pivGalSurj`, already used by (iii).4.)
+(all roots of unity), which is not formed. No new debt; `Phase1Hyp` unchanged. The regeneration at 614ea38 confirms the same 19 reached debts.)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 
@@ -454,12 +451,12 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 467fa4a (regenerated 2026-12-31 after #142–#154). **Changes since the report at 5481a02:** the reached set of `thm311` changed. `Phase1StripHyp` and `Phase1Hyp` changed (WP-PMC, WP-PMC2, WP-SGF, WP-MFT, WP-SSN, WP-HJ): `PivEtaleCountable` is replaced as a reached row by `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#151); `PivModelsCountable` by `ElimIndetBlowUp`, `PointBlowUpModel` (#154); `SteinFactorisationAffine` is a new row (#148). `PivModelFibreTrans` is no longer a row (proved, no longer a line of `scripts/debts.txt`); `ModelFibreTrans`, `ModelFibreTransOI` are still reached, but only in proofs (not in the statement closure, not assumed). `CanLift27ArithNonCM` is no longer reached; `CanLift27ArithNonCMAlgClosed` replaces it (#150). The new lines `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV` are not reached. 19 identifiers of `scripts/debts.txt` are reached (§3.1 of the report). §6.1 was compared with `Input.lean` and `Thm311.lean` at 467fa4a and updated (see there). *History, from the regeneration at 5481a02 (against the report at 57c6804):* `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans` (#139). `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. *Earlier history:* the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127). `PivLevelCofinal` (which replaced `PivCountable`) is proved (#129) and no longer a line of `scripts/debts.txt`. `DeltaXFinGenV` is proved (#134) and no longer a line; the lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) were not reached until WP-PMC.
+Result on `main` at 614ea38 (regenerated 2027-01-01 after #142–#160; the reached set is the same as in the regeneration at 467fa4a: 19 debts reached; WP-GAP #158, WP-GAP2 #160, WP-DLA/DLG/DLO #155, #157, #159 changed no row of §3.1, only the counts below). **Changes since the report at 5481a02:** the reached set of `thm311` changed. `Phase1StripHyp` and `Phase1Hyp` changed (WP-PMC, WP-PMC2, WP-SGF, WP-MFT, WP-SSN, WP-HJ): `PivEtaleCountable` is replaced as a reached row by `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#151); `PivModelsCountable` by `ElimIndetBlowUp`, `PointBlowUpModel` (#154); `SteinFactorisationAffine` is a new row (#148). `PivModelFibreTrans` is no longer a row (proved, no longer a line of `scripts/debts.txt`); `ModelFibreTrans`, `ModelFibreTransOI` are still reached, but only in proofs (not in the statement closure, not assumed). `CanLift27ArithNonCM` is no longer reached; `CanLift27ArithNonCMAlgClosed` replaces it (#150). The new lines `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV` are not reached. 19 identifiers of `scripts/debts.txt` are reached (§3.1 of the report). §6.1 was compared with `Input.lean` and `Thm311.lean` at 614ea38 (`Phase1Hyp`, `Phase1StripHyp`, `Thm311i`, `Thm311ii`, `Thm311iii`); it matches, no change to §6.1 was needed in this regeneration. *History, from the regeneration at 5481a02 (against the report at 57c6804):* `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans` (#139). `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. *Earlier history:* the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127). `PivLevelCofinal` (which replaced `PivCountable`) is proved (#129) and no longer a line of `scripts/debts.txt`. `DeltaXFinGenV` is proved (#134) and no longer a line; the lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) were not reached until WP-PMC.
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 10029 declarations in the statement closure, 94419 in the full closure. Of the full
-  closure, 15497 are in `Iut` and 24602 in Mathlib. The rest are in the lana-agents dependencies; the
-  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 10990.
+- **Size:** 10158 declarations in the statement closure, 94959 in the full closure. Of the full
+  closure, 16008 are in `Iut` and 24621 in Mathlib. The rest are in the lana-agents dependencies; the
+  largest are `Oka` 14875, `CurvesJacobian` 13670 and `TemperedFundamentalGroups` 11000.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
   hypothesis `h : Phase1Hyp D`, each hit is one of the following:
@@ -492,7 +489,7 @@ Result on `main` at 467fa4a (regenerated 2026-12-31 after #142–#154). **Change
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 467fa4a, the remaining 84 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` 614ea38, the remaining 87 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `EtThCor219Cyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure
@@ -840,7 +837,7 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
 * **Net effect on the hypothesis.** The one remaining conjunct "not published in this form" is replaced by one
   verbatim published statement and one assembly of published lemmas, and `PivRegularModel` is slightly strengthened.
   Accessors (`Phase1StripHyp.pivLevelCofinal`, `.steinGaloisFibreTrans`) are adapted; consumers are unchanged.
-* **Closure report:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`; regenerated at 467fa4a, #156).
+* **Closure report:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`; regenerated at 614ea38).
 
 ## WP-PMC (PR #151, 2026-12-31): the unpublished WP-PLC conjuncts `PivEtaleCountable`, `PivModelsCountable`
 
@@ -860,7 +857,7 @@ component, (c'_∞) `Raw.arcModPosF`; `raw_ind2_fixed` has two more conjuncts). 
   schemes at closed points (Mathlib has `ReesAlgebra` and `Proj` of a graded ring only), their universal property and
   projectivity over `O` (blow-ups of `ModelCode` schemes as `ModelCode` schemes), fibred surfaces, exceptional curves,
   contractions. [Liu] is not in `references/`: no verbatim quotes, numbering **(verify)**.
-* **Closure report:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`; regenerated at 467fa4a, #156).
+* **Closure report:** `Plans/Phase1Closure.md` (generated by `scripts/phase1_closure.sh`; regenerated at 614ea38).
 
 ## WP-GFSOI (PR #139, 2026-12-30): `GalFibreSurjOI` reduced to the model statement `ModelFibreTransOI`
 

@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10148 declarations. Full closure (with proofs): 94927 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10158 declarations. Full closure (with proofs): 94959 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -20,7 +20,7 @@ Statement closure (types and bodies of definitions, no proofs): 10148 declaratio
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
 | `Init` | 226 | 1320 |
-| `Iut` | 5150 | 15976 |
+| `Iut` | 5160 | 16008 |
 | `LocalClassFieldTheory` | 256 | 2138 |
 | `Mathlib` | 2338 | 24621 |
 | `Oka` | 0 | 14875 |
@@ -57,11 +57,11 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `SteinFactorisationAffine` (max 27) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
 | `CanLift27ArithNonCMAlgClosed` (max 19) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
 | `Phase1StripHyp` (max 57) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
-| `Phase1Hyp` (max 28) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
+| `Phase1Hyp` (max 30) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `DivLineGenV`, `DivLineOrdV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThCor219Cyc`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `NikolovSegalLCSClosed`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `DivLineGenV`, `DivLineOrdV`, `DecompOrdV`, `TempSlimPiX`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
