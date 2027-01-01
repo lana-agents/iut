@@ -204,4 +204,65 @@ theorem addOrderOf_divCoc :
   exact (chiN_prim k hN).map_of_injective
     (Units.map_injective (algebraMap (KBar k) (GC k)).injective)
 
+/-! ### `h_N` lies in `H` of `(E, ℓ, M, false)` when `M` contains the Tate points of `μ_ℓ` -/
+
+lemma iotaP_base (T : E.toAffine.Point) :
+    iotaP h2 t hC (Genuine.base E T) =
+      Affine.Point.map (W' := E) (algC (k := k)) (pointMap E (algebraMap k (GC k)) T) := by
+  rcases T with _ | ⟨x, y, h⟩
+  · rfl
+  · refine eq_of_ptXY' ?_ ?_ ?_
+    · rw [map_eq_zero_iff', map_eq_zero_iff']
+      exact ⟨fun h' => absurd h' (Affine.Point.some_ne_zero _),
+        fun h' => absurd h' (Affine.Point.some_ne_zero _)⟩
+    · rw [ptX_map', ptX_map']
+      change iota h2 t hC (algebraMap k (Genuine.Ω E) x) =
+        algebraMap (GC k) Cb (algebraMap k (GC k) x)
+      rw [iota_algebraMap_k, ← IsScalarTower.algebraMap_apply]
+    · rw [ptY_map', ptY_map']
+      change iota h2 t hC (algebraMap k (Genuine.Ω E) y) =
+        algebraMap (GC k) Cb (algebraMap k (GC k) y)
+      rw [iota_algebraMap_k, ← IsScalarTower.algebraMap_apply]
+
+lemma chiN_pow {n : ℕ} (hn : 0 < n) : chiN k hN (Multiplicative.ofAdd (1 / n : ℚ)) ^ n = 1 := by
+  rw [← map_pow, ← ofAdd_nsmul, nsmul_eq_mul, show (n : ℚ) * (1 / n) = 1 by field_simp, chiN_one]
+
+/-- **`h_N ∈ H` of `(E, ℓ, M, false)`** (proved), if every `ℓ`-th root of unity of `K̄` comes from
+`k` (`hμ`) and `M` contains the point of `E(k)` of the Tate point of every `ζ ∈ μ_ℓ(k)` (`hM`):
+`h_N(Q_ℓ) − Q_ℓ` is the point of the Tate point of `χ_N(1/ℓ) ∈ μ_ℓ`. -/
+theorem galHom_hK_mem_Hgp {ℓ : ℕ} (hℓ : 0 < ℓ) (M : AddSubgroup E.toAffine.Point)
+    (hμ : ∀ z : (KBar k)ˣ, z ^ ℓ = 1 →
+      ∃ ζ : kˣ, Units.map (algebraMap k (KBar k)).toMonoidHom ζ = z)
+    (hM : ∀ ζ : kˣ, ζ ^ ℓ = 1 → ∃ T ∈ M, pointMap E (algebraMap k (GC k)) T =
+      (PsiA hC (GC k)).symm
+        (tpA t (tame_GC k h2) (Units.map (algebraMap k (GC k)).toMonoidHom ζ))) :
+    Genuine.galHom E (hK h2 t hC hN) ∈ Genuine.Hgp E ℓ M false := by
+  rw [Genuine.mem_Hgp_false]
+  obtain ⟨ζ, hζ⟩ := hμ _ (chiN_pow hN hℓ)
+  have hζℓ : ζ ^ ℓ = 1 := by
+    apply Units.map_injective (algebraMap k (KBar k)).injective
+    rw [map_pow, hζ, chiN_pow hN hℓ, map_one]
+  obtain ⟨T, hTM, hT⟩ := hM ζ hζℓ
+  have hzeta : zeta (k := k) hN ℓ = Units.map (algebraMap k (GC k)).toMonoidHom ζ := by
+    apply Units.ext
+    change algebraMap (KBar k) (GC k) (chiN k hN (Multiplicative.ofAdd (1 / ℓ : ℚ)) : KBar k) =
+      algebraMap k (GC k) (ζ : k)
+    rw [← hζ, IsScalarTower.algebraMap_apply k (KBar k) (GC k)]
+    rfl
+  have hEq : Genuine.act E (Genuine.galHom E (hK h2 t hC hN)) (Genuine.Qpt E ℓ) -
+      Genuine.Qpt E ℓ = Genuine.base E T := by
+    apply iotaP_injective h2 t hC
+    rw [iotaP_divCoc h2 t hC hN hℓ, iotaP_base, hT, Dn, hzeta]
+  rw [hEq]
+  refine ⟨T, ⟨hTM, ?_⟩, rfl⟩
+  have hℓ' : Genuine.effLevel ℓ = ℓ := by rw [Genuine.effLevel, if_neg hℓ.ne']
+  change T ∈ Submodule.torsionBy ℤ E.toAffine.Point ((Genuine.effLevel ℓ : ℕ) : ℤ)
+  rw [Submodule.mem_torsionBy_iff, hℓ']
+  have h0 : (ℓ : ℤ) • (PsiA hC (GC k)).symm
+      (tpA t (tame_GC k h2) (Units.map (algebraMap k (GC k)).toMonoidHom ζ)) = 0 := by
+    rw [← map_zsmul, natCast_zsmul, ← tpA_pow, ← map_pow, hζℓ, map_one, tpA_one, map_zero]
+  apply pointMap_injective E (algebraMap k (GC k))
+  rw [map_zsmul, hT, map_zero]
+  exact h0
+
 end Iut.EtaleTheta.GaussPoint
