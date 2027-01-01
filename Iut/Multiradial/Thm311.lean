@@ -14,6 +14,7 @@ import Iut.Multiradial.Kummer.Thm311iiicCns
 import Iut.Multiradial.Kummer.Thm311iiicCyc
 import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
+import Iut.Multiradial.Kummer.Thm311iiicXmuLim
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
 import Iut.Multiradial.MonoTheta.PsiGaussPiV
@@ -93,7 +94,9 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   projective system (cyclotomic rigidity beyond one `N` at a time), (bv) (its level `J = Π_v`
   shadow,
   `Thm311iiicTorsV`, and WP-GAPJ's direct limit over the levels `J_L = aug⁻¹(G_L)` on torsion,
-  `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`), (dv), (b)
+  `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`; and
+  WP-GAP4's `Thm311iiicXmuLimV`: `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` extending WP-GAP3's map,
+  through the fields and a chosen `τ : k̄ ≅ \bar{ℚ}_p`, not group-theoretic), (dv), (b)
   and the rest of (d) are not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
@@ -532,7 +535,14 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   (proved), restrictions compatible with the Kummer classes (proved), and
   `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity (proved; Mathlib `DirectLimit`). This is (bv)
   with `μ(Ω)` in place of `Πμ ⊗ Q/Z` (no cyclotomic rigidity), over the `J_L` only (not all open
-  `J`), and on torsion only (`κ` above is not extended onto `O^{×μ}(G_v)`).
+  `J`), and on torsion only. The `×μ`-parts over the same levels (WP-GAP4,
+  `Kummer.Thm311iiicXmuLimV`, proved by `Kummer.thm311iiicXmuLimV` from the same inputs and WP-A1's
+  local class field theory): at every level `O^×_L → ∞Ψ^{×μ}_env(J_L)` is surjective with kernel
+  `μ(L)` (proved), and for a chosen `τ : k̄ ≅ \bar{ℚ}_p` extending `ι` there is an isomorphism
+  `Λ : lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` (proved bijective; `Λ [kumXmuL a] = [τ a]` by
+  definition) extending `κ` above on the restrictions of `∞Ψ^{×μ}_env` (proved): `κ` extended onto
+  `O^{×μ}(G_v)`, over the `J_L` only, through the fields (not Prop. 2.1 (vi)), one isomorphism (not
+  the poly-isomorphism).
   The cyclotomic rigidity (WP-CYCR, `Kummer.Thm311iiicCycV`, proved by `Kummer.thm311iiicCycV`
   from the same inputs, a pass-through of WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`): the
   **implication** `NikolovSegalLCSClosed.{0} → TempSlimPiX (X̲_v) → DeltaXTwoGenEtV D v → ∀ N ≥ 1,
@@ -540,7 +550,11 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   `envD` at the theta class and every environment isomorphic to it; substantive, not by
   definition). Vacuous if an antecedent fails; `DeltaXTwoGenEtV` is published only modulo an
   unformalised identification. Model caveat: at `η̈^Θ` itself (not its `ℓ`-th root) the pairing is
-  `ℓ` times an isomorphism. It is **not** used to upgrade the `μ(Ω)` of `Thm311iiicLimV` to
+  `ℓ` times an isomorphism. The conclusion is **weaker** than [EtTh] Cor. 2.19 (i):
+  `EtThCor219Cyc` identifies the algorithm's relation `IsCyc` with `s^alg(l) ↦ x(l)⁻¹`, but does
+  not assert that it is an isomorphism of cyclotomes. At `x = η̈^Θ` this map is `ℓ` times an
+  isomorphism, so for `ℓ ∣ N` it is not one, and for `ℓ ∤ N` bijectivity is not stated either.
+  It is **not** used to upgrade the `μ(Ω)` of `Thm311iiicLimV` to
   `Πμ ⊗ Q/Z`.
   Not stated: the cyclotomic rigidity beyond one `N` at a time (reconstruction of `Π_μ`, discrete
   rigidity), the lifting of `Aut(Π_v)` to the environments, (bv) with `Πμ ⊗ Q/Z` and the limit
@@ -578,7 +592,8 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
     Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
       Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY ∧ Kummer.Thm311iiicTorsV hv hY ∧
-        Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY ∧ Kummer.Thm311iiicCycV hv hY
+        Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY ∧
+          Kummer.Thm311iiicXmuLimV hv hY ∧ Kummer.Thm311iiicCycV hv hY
 
 /-! ### The theorem -/
 
@@ -612,9 +627,10 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
 `Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV`,
-WP-GAPJ's `Kummer.thm311iiicLimV` and WP-CYCR's `Kummer.thm311iiicCycV` (all six from the WP-PLC
-conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`; the last an implication from
-three further inputs, see `Phase1HypCyc`), conjoined. -/
+WP-GAPJ's `Kummer.thm311iiicLimV`, WP-GAP4's `Kummer.thm311iiicXmuLimV` and WP-CYCR's
+`Kummer.thm311iiicCycV` (all seven from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in
+`Phase1StripHyp`; the last an implication from three further inputs, see `Phase1HypCyc`),
+conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
@@ -624,6 +640,7 @@ theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
       Kummer.thm311iiicTorsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.thm311iiicXmuLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicCycV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
@@ -682,12 +699,16 @@ def Phase1HypCyc : Prop :=
 every `v ∈ V^bad` and `N ≥ 1`**, under `Phase1Hyp D` and `Phase1HypCyc D` (WP-CYCR): the
 `Kummer.Thm311iiicCycV` conjunct of `thm311` with its inputs discharged by `Phase1HypCyc`. A
 pass-through; the content is WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`. Not the
-reconstruction of `Π_μ`, not compatible over `N` (no discrete rigidity), and with the model
-caveat of `EtThCor219Cyc` (the pairing is `ℓ` times an isomorphism). -/
+reconstruction of `Π_μ`, compatibility over `N` not stated (no discrete rigidity), and with the
+model caveat of `EtThCor219Cyc` (the pairing is `ℓ` times an isomorphism). The conclusion is
+weaker than [EtTh] Cor. 2.19 (i): `EtThCor219Cyc` identifies the algorithm's relation `IsCyc` with
+`s^alg(l) ↦ x(l)⁻¹`, but does not assert that it is an isomorphism of cyclotomes. At `x = η̈^Θ`
+this map is `ℓ` times an isomorphism, so for `ℓ ∣ N` it is not one, and for `ℓ ∤ N` bijectivity is
+not stated either. -/
 theorem thm311_cyc (h : Phase1Hyp D) (hc : Phase1HypCyc D) (v : Vnon D) (hv : v ∈ D.VBad)
     (hY : MonoTheta.ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
     MonoTheta.EtThCor219Cyc hv N (MonoTheta.thetaClassV hv N hY) :=
-  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
+  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2.2 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
 
 end Iut.Multiradial
 

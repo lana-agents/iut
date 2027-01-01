@@ -567,6 +567,7 @@ import Iut.Multiradial.Kummer.Thm311iiicCns
 import Iut.Multiradial.Kummer.Thm311iiicCyc
 import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
+import Iut.Multiradial.Kummer.Thm311iiicXmuLim
 import Iut.Multiradial.Lattice.BiCoric
 import Iut.Multiradial.Lattice.BiCoricArc
 import Iut.Multiradial.Lattice.BiCoricArcVert

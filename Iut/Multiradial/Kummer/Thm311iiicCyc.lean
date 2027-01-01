@@ -94,9 +94,13 @@ the genuine `Π_v`, every `N ≥ 1`), **under** the three inputs `NikolovSegalLC
 (published [SGA1] XIII 2.12 only modulo an unformalised identification, **not verbatim**): an
 implication, vacuous if an input fails. The conclusion is the named statement `EtThCor219Cyc`
 (debts.txt), which is substantive (it quantifies over all mono-theta environments isomorphic to
-`envD` and pins the algorithmic isomorphism of cyclotomes, `MonoThetaEnv.IsCyc`, to
-`s^alg(l) ↦ x(l)⁻¹`); it is not true by definition. Model caveat: for `x = η̈^Θ` (not its `ℓ`-th
-root) the pairing is `ℓ` times an isomorphism (`EtThCor219Cyc` docstring). -/
+`envD` and pins the algorithmic relation `MonoThetaEnv.IsCyc` (the paper's isomorphism of
+cyclotomes) to `s^alg(l) ↦ x(l)⁻¹`); it is not true by definition. Model caveat: for `x = η̈^Θ`
+(not its `ℓ`-th root) the pairing is `ℓ` times an isomorphism (`EtThCor219Cyc` docstring). The
+conclusion is weaker than [EtTh] Cor. 2.19 (i): `EtThCor219Cyc` identifies the algorithm's relation
+`IsCyc` with `s^alg(l) ↦ x(l)⁻¹`, but does not assert that it is an isomorphism of cyclotomes. At
+`x = η̈^Θ` this map is `ℓ` times an isomorphism, so for `ℓ ∣ N` it is not one, and for `ℓ ∤ N`
+bijectivity is not stated either. -/
 def Thm311iiicCycV (h : ThetaYddCompatV hv) : Prop :=
   NikolovSegalLCSClosed.{0} →
     TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v) →
