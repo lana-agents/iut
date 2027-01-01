@@ -11,6 +11,7 @@ import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
+import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.ThetaLink
 import Iut.Multiradial.ModFrob.LgpVol
@@ -83,8 +84,10 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   `Kummer.Thm311iiicCnsV`) an injective Kummer map `∞Ψ^{×μ}_env → O^{×μ}(G_v)` with image exactly
   the lattice of `G_v` (level `J = Π_v`, through `K_v`; not the poly-isomorphism of Thm. 2.2 (ii)
   onto `Ψ^ss_cns(†D⊢_△)^{×μ}_v`). The Frobenioid-theoretic
-  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv) (only its level `J = Π_v`
-  shadow, `Thm311iiicTorsV`), (dv), (b) and the rest of (d) are not done. Nothing at `V^arc`.
+  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv) (its level `J = Π_v` shadow,
+  `Thm311iiicTorsV`, and WP-GAPJ's direct limit over the levels `J_L = aug⁻¹(G_L)` on torsion,
+  `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`), (dv), (b)
+  and the rest of (d) are not done. Nothing at `V^arc`.
 * **Possibly vacuous as a whole**, through its hypothesis only: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), but no `D` is shown to satisfy that hypothesis.
@@ -507,9 +510,17 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   horizontal arrow of the diagram of Thm. 2.2 (ii) at the level `J = Π_v` only (onto the lattice
   of `G_v`, not onto `O^{×μ}(G_v)`), built through the field `K_v` and `ι : K_v → \bar{ℚ}_p`, not
   by the group-theoretic algorithm of Prop. 2.1 (vi) (`G_{K_v}` of `Π_v` is not compared with
-  `G_v`); one map, not the poly-isomorphism.
+  `G_v`); one map, not the poly-isomorphism. The direct limit over `J` on torsion (WP-GAPJ,
+  `Kummer.Thm311iiicLimV`, proved by `Kummer.thm311iiicLimV` from the same inputs): WP-iii3's
+  construction at every level `J_L = aug⁻¹(G_L)` (`L/K_v` finite in `Ω`; `Π_Ÿ̲ ∩ J_L`, `J_L → G_L`,
+  Kummer map `kum_L` of `L`, `∞θ` restricted), `∞Ψ^μ_env(J_L) = kum_L(μ(L))` with `kum_L` injective
+  (proved), restrictions compatible with the Kummer classes (proved), and
+  `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity (proved; Mathlib `DirectLimit`). This is (bv)
+  with `μ(Ω)` in place of `Πμ ⊗ Q/Z` (no cyclotomic rigidity), over the `J_L` only (not all open
+  `J`), and on torsion only (`κ` above is not extended onto `O^{×μ}(G_v)`).
   Not stated: the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the
-  environments, (bv) over the direct limit over `J`, (dv), the poly-isomorphisms
+  environments, (bv) with `Πμ ⊗ Q/Z` and the limit of the whole `∞Ψ_env`, (dv), the
+  poly-isomorphisms
   `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
@@ -543,7 +554,7 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
     Kappa.Genuine.Thm311iiidKappa D (Kappa.Genuine.prRat D) ∧
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
       Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY ∧ Kummer.Thm311iiicTorsV hv hY ∧
-        Kummer.Thm311iiicCnsV hv hY
+        Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY
 
 /-! ### The theorem -/
 
@@ -576,8 +587,9 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV` and WP-GAP3's `Kummer.thm311iiicCnsV`
-(all four from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`),
+`Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV` and
+WP-GAPJ's `Kummer.thm311iiicLimV` (all five from the WP-PLC conjuncts (via `PivCountable`),
+`PivGalSurj` in `Phase1StripHyp`),
 conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
@@ -586,7 +598,8 @@ theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
     fun v hv hY => ⟨Kummer.thm311iiicV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.frobRowV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicTorsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
-      Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
+      Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.thm311iiicLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named

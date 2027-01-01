@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.Kummer.FrobThetaV
+import Iut.Multiradial.MonoTheta.KummerLevel
 import Iut.Util.SkipPremiseIndex
 
 /-!
@@ -57,7 +58,8 @@ steps added here are elementary group theory.
 ## Results, and how they hold (honesty requirement (2))
 
 * Generic (`Env.LimN`): `torsionOf_map_of_injective` (the torsion of an injective image is the
-  image of the torsion) and `xmuOfHom_eq_one_iff` (for `φ` injective, `xmuOfHom φ S hS a = 1` iff
+  image of the torsion; since WP-GAPJ in `MonoTheta/KummerLevel.lean`) and
+  `xmuOfHom_eq_one_iff` (for `φ` injective, `xmuOfHom φ S hS a = 1` iff
   `a` is torsion); both **proved** (elementary group theory).
 * **`infPsiTors_eq_map_kumV`** (**proved**): `∞Ψ^μ_env = kumV(μ(K_v))`, `μ(K_v)` the torsion
   subgroup of `K_v^×`. Before this file only `kumV(μ(K_v)) ⊆ ∞Ψ^μ_env` was known
@@ -78,7 +80,9 @@ steps added here are elementary group theory.
   torsion is `μ(K_v) = μ_∞^{G_{K_v}}` (the identification of `μ(K_v)` with the
   `G_{K_v}`-invariants of `μ_∞(k̄)` is **not** formalised), so `torsKumV` is the `J = Π_v` shadow
   of (bv), **not** the isomorphism `Πμ ⊗ Q/Z ⥲ ∞Ψ^μ_env` of IUT II Rem. 1.5.2. The exterior
-  cyclotome `Πμ` of the environments is not used.
+  cyclotome `Πμ` of the environments is not used. (Since WP-GAPJ, `Kummer/Thm311iiicLim.lean`: the
+  direct limit over the levels `J_L = aug⁻¹(G_L)`, `L/K_v` finite, on torsion, with
+  `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity; still not `Πμ ⊗ Q/Z`.)
 * **Not the vertical Kummer isomorphisms of Thm. 2.2 (ii).** `kumXmuVEquiv` starts at
   `O^×_{K_v}/μ(K_v)` (field-theoretic, from `D`), not at the Frobenius-like monoid
   `∞Ψ_{F_env}(†HT^Θ)^{×μ}_v` of a Hodge theater (which does not exist in the library at `V^bad`:
@@ -100,19 +104,6 @@ namespace Iut.EtaleTheta.Env.LimN
 section Generic
 
 variable {A Γ : Type*} [CommGroup A] [CommGroup Γ]
-
-/-- **The torsion of an injective image is the image of the torsion** (**proved**): for
-`φ : A →* Γ` injective and a subgroup `U ≤ A`, `(φ U)^μ = φ(U^μ)`. -/
-theorem torsionOf_map_of_injective (φ : A →* Γ) (hφ : Function.Injective φ) (U : Subgroup A) :
-    torsionOf (U.map φ).toSubmonoid = (torsionOf U.toSubmonoid).map φ := by
-  ext c
-  constructor
-  · rintro ⟨⟨a, ha, rfl⟩, hc⟩
-    refine ⟨a, ⟨ha, ?_⟩, rfl⟩
-    rw [← orderOf_pos_iff, ← orderOf_injective φ hφ a]
-    exact orderOf_pos_iff.2 hc
-  · rintro ⟨a, ⟨ha, hfin⟩, rfl⟩
-    exact ⟨⟨a, ha, rfl⟩, MonoidHom.isOfFinOrder φ hfin⟩
 
 variable {M : Submonoid Γ}
 
