@@ -273,6 +273,8 @@ theorem exists_unitsLToΩ_eq (u : unitsΩ p Ω') :
   have hint : IsIntegral k (y : Ω) := y.2
   let L : FinExt k Ω :=
     ⟨IntermediateField.adjoin k {(y : Ω)}, IntermediateField.adjoin.finiteDimensional hint⟩
+  haveI : FiniteDimensional k L.1 := IntermediateField.adjoin.finiteDimensional hint
+  haveI : Algebra.IsIntegral k L.1 := Algebra.IsIntegral.of_finite k L.1
   have hmem : (y : Ω) ∈ L.1 := IntermediateField.mem_adjoin_simple_self k _
   let z : L.1ˣ := Units.mk0 ⟨_, hmem⟩ fun h0 => hy0 (congrArg Subtype.val h0)
   have hzy : toKbar L.1 (z : L.1) = y := rfl
@@ -346,7 +348,7 @@ def unitsLL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L] [Algebra.Is
 /-- **The transition maps** `∞Ψ^{×μ}_env(J_L) → ∞Ψ^{×μ}_env(J_{L'})` (restriction). -/
 def xmuLL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L] [Algebra.IsIntegral k L']
     (h : L ≤ L') : XmuL aug PYdd O θ L →* XmuL aug PYdd O θ L' :=
-  QuotientGroup.map _ _ (unitsLL aug PYdd O θ h) fun x hx =>
+  QuotientGroup.map _ _ (unitsLL aug PYdd O θ h) fun _ hx =>
     resLL_mem_torsionOf aug PYdd O θ h hx
 
 lemma xmuLL_mk {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L] [Algebra.IsIntegral k L']
@@ -385,8 +387,8 @@ def xmuBaseL (root : ℕ+ → kˣ → (kbar k Ω)ˣ)
       root N a ^ (N : ℕ) = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a)
     (L : IntermediateField k Ω) [Algebra.IsIntegral k L] :
     xmuOf (envOf ((unitsSub O).map (kumHom aug PYdd root hroot)) θ) →* XmuL aug PYdd O θ L :=
-  QuotientGroup.map _ _ (unitsBaseL aug PYdd O θ root hroot L) fun x hx =>
-    ⟨resL_mem_envL aug PYdd O θ L root hroot hx.1, MonoidHom.isOfFinOrder _ hx.2⟩
+  QuotientGroup.map _ _ (unitsBaseL aug PYdd O θ root hroot L) fun _ hx =>
+    ⟨resL_mem_envL aug PYdd O θ L root hroot hx.1, MonoidHom.isOfFinOrder (resL aug PYdd L) hx.2⟩
 
 /-- `O^×_k ⊆ O^×_L`. -/
 def unitsSubL (L : IntermediateField k Ω) : unitsSub O →* unitsL O L :=
@@ -419,6 +421,10 @@ variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {PX 
 /-- `∞Ψ^{×μ}_env(J_L)`, indexed by `FinExt`. -/
 abbrev XmuFE (L : FinExt k Ω) : Type := XmuL aug PYdd O θ L.1
 
+instance (priority := high) instCommGroupXmuFE (L : FinExt k Ω) :
+    CommGroup (XmuFE aug PYdd O θ L) :=
+  inferInstance
+
 /-- The transition maps, indexed by `FinExt`. -/
 def xmuFE (L L' : FinExt k Ω) (h : L ≤ L') : XmuFE aug PYdd O θ L →* XmuFE aug PYdd O θ L' :=
   xmuLL aug PYdd O θ (L := L.1) (L' := L'.1) h
@@ -444,6 +450,7 @@ variable {p : ℕ} [Fact p.Prime] [CharZero k] [Algebra ℚ_[p] k] [FiniteDimens
   {Ω' : Type} [Field Ω'] [Algebra ℚ_[p] Ω'] [IsAlgClosed Ω'] [Algebra.IsAlgebraic ℚ_[p] Ω']
   (ι : k →ₐ[ℚ_[p]] Ω') (hO : ∀ x : k, x ∈ O ↔ nrm p k x ≤ 1)
 
+variable (p) in
 /-- `O^×_L / μ(L) ≃* ∞Ψ^{×μ}_env(J_L)` (first isomorphism theorem; content: `kumXmuL_eq_one_iff`,
 `kumXmuL_surjective`). -/
 def kumXmuLEquiv (L : FinExt k Ω) :
@@ -454,7 +461,7 @@ def kumXmuLEquiv (L : FinExt k Ω) :
     (QuotientGroup.quotientKerEquivOfSurjective _ (kumXmuL_surjective aug PYdd O θ hθ L.1))
 
 lemma kumXmuLEquiv_mk (L : FinExt k Ω) (a : unitsL O L.1) :
-    kumXmuLEquiv aug PYdd O θ hθ (p := p) L (QuotientGroup.mk a) = kumXmuL aug PYdd O θ L.1 a :=
+    kumXmuLEquiv aug PYdd O θ p hθ L (QuotientGroup.mk a) = kumXmuL aug PYdd O θ L.1 a :=
   rfl
 
 /-- The level map `O^×_L → O^{×μ}_{Ω'}`, `a ↦ [τ a]`. -/
@@ -471,7 +478,7 @@ lemma unitsLToMu_eq_one_iff (L : IntermediateField k Ω) [Algebra.IsIntegral k L
 /-- **The level map `∞Ψ^{×μ}_env(J_L) → O^{×μ}_{Ω'}`**, `kumXmuL a ↦ [τ a]` (**definition**, via
 `kumXmuLEquiv`; `Kummer.liftEquiv`). -/
 def xmuToMu (L : FinExt k Ω) : XmuFE aug PYdd O θ L →* unitsMu p Ω' :=
-  Kummer.liftEquiv _ (kumXmuLEquiv aug PYdd O θ hθ L) (unitsLToMu O ι hO L.1)
+  Kummer.liftEquiv _ (kumXmuLEquiv aug PYdd O θ p hθ L) (unitsLToMu O ι hO L.1)
     (unitsLToMu_eq_one_iff O ι hO L.1)
 
 lemma xmuToMu_kumXmuL (L : FinExt k Ω) (a : unitsL O L.1) :
@@ -485,6 +492,9 @@ lemma xmuToMu_compat (L L' : FinExt k Ω) (h : L ≤ L') (x : XmuFE aug PYdd O �
   rw [xmuFE, xmuLL_kumXmuL, xmuToMu_kumXmuL, xmuToMu_kumXmuL]
   rfl
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
 /-- **The map `lim_J ∞Ψ^{×μ}_env(J) → O^{×μ}_{Ω'}`** induced by the level maps. -/
 def xmuLimToMu : XmuLim aug PYdd O θ →* unitsMu p Ω' where
   toFun := DirectLimit.lift _ (fun L => (xmuToMu aug PYdd O θ hθ ι hO L ·))
@@ -492,32 +502,47 @@ def xmuLimToMu : XmuLim aug PYdd O θ →* unitsMu p Ω' where
   map_one' := DirectLimit.lift_one _ _
   map_mul' := DirectLimit.lift_mul _ _
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
 lemma xmuLimToMu_mk (L : FinExt k Ω) (x : XmuFE aug PYdd O θ L) :
     xmuLimToMu aug PYdd O θ hθ ι hO (xmuLimMk aug PYdd O θ L x) =
       xmuToMu aug PYdd O θ hθ ι hO L x :=
   rfl
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
 theorem xmuLimToMu_injective : Function.Injective (xmuLimToMu aug PYdd O θ hθ ι hO) := by
   have hL : ∀ L, Function.Injective (xmuToMu aug PYdd O θ hθ ι hO L) := fun L =>
     Kummer.liftEquiv_injective _ _ _ _
   exact DirectLimit.lift_injective (xmuFE aug PYdd O θ)
     (fun L => (xmuToMu aug PYdd O θ hθ ι hO L ·)) (xmuToMu_compat aug PYdd O θ hθ ι hO) hL
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
 theorem xmuLimToMu_surjective : Function.Surjective (xmuLimToMu aug PYdd O θ hθ ι hO) := by
   intro x
   obtain ⟨u, rfl⟩ := QuotientGroup.mk_surjective x
-  obtain ⟨L, a, rfl⟩ := exists_unitsLToΩ_eq ι O hO u
-  exact ⟨xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a), xmuToMu_kumXmuL _ _ _ _ _ _ _ _ _⟩
+  obtain ⟨L, a, rfl⟩ := exists_unitsLToΩ_eq (Ω := Ω) ι O hO u
+  exact ⟨xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a), xmuToMu_kumXmuL aug PYdd O θ hθ ι hO L a⟩
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
 /-- **`lim_J ∞Ψ^{×μ}_env(J) ≃* O^{×μ}_{Ω'}`** (**proved** bijective). -/
 def xmuLimEquiv : XmuLim aug PYdd O θ ≃* unitsMu p Ω' :=
   MulEquiv.ofBijective (xmuLimToMu aug PYdd O θ hθ ι hO)
     ⟨xmuLimToMu_injective aug PYdd O θ hθ ι hO, xmuLimToMu_surjective aug PYdd O θ hθ ι hO⟩
 
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
 lemma xmuLimEquiv_mk (L : FinExt k Ω) (a : unitsL O L.1) :
     xmuLimEquiv aug PYdd O θ hθ ι hO (xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a)) =
       QuotientGroup.mk (unitsLToΩ ι O hO L.1 a) :=
-  xmuToMu_kumXmuL _ _ _ _ _ _ _ _ _
+  xmuToMu_kumXmuL aug PYdd O θ hθ ι hO L a
 
 end XmuLim
 
@@ -536,34 +561,44 @@ variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] {PX 
   (hroot : ∀ (N : ℕ+) (a : kˣ),
     root N a ^ (N : ℕ) = Units.map (algebraMap k (kbar k Ω) : k →* kbar k Ω) a)
 
-/-- **The `×μ`-part over the direct limit over `J`, as a statement**: for some isomorphism
-`τ : k̄ ≅ Ω'` extending `ι`, there is an isomorphism `e : lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}_{Ω'}`
-sending the class of `kumXmuL a` (`a ∈ O^×_L`) to the class of `τ a`, and the class of the
-restriction to `J_L` of the `×μ`-Kummer class of `a ∈ O^×_k` (level `J = Π_X`) to the class of
-`ι a`. (The first property determines `e`, since the `kumXmuL a` exhaust every level.) -/
-def XmuLimSpec : Prop :=
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+/-- **The `×μ`-part over the direct limit over `J`, as a statement**, for a target group `T` with
+an isomorphism `χ : T ≃* O^{×μ}_{Ω'}` and a map `κ₀ : O^×_k → T` (at the genuine objects:
+`T = O^{×μ}(G_v)`, `χ = oxMuGalEquiv`, `κ₀ = cnsKv`): for some isomorphism `τ : k̄ ≅ Ω'` extending
+`ι`, there is an isomorphism `Λ : lim_L ∞Ψ^{×μ}_env(J_L) ≃* T` such that `χ ∘ Λ` sends the class
+of `kumXmuL a` (`a ∈ O^×_L`) to the class of `τ a`, and `Λ` sends the class of the restriction to
+`J_L` of the `×μ`-Kummer class of `a ∈ O^×_k` (level `J = Π_X`) to `κ₀ a`. (The first property
+determines `Λ`, since the `kumXmuL a` exhaust every level.) -/
+def XmuLimSpec {T : Type} [CommGroup T] (χ : T ≃* unitsMu p Ω') (κ₀ : unitsSub O →* T) : Prop :=
   ∃ τ : kbar k Ω ≃+* Ω', (∀ x : k, τ (algebraMap k (kbar k Ω) x) = ι x) ∧
-    ∃ e : XmuLim aug PYdd O θ ≃* unitsMu p Ω',
+    ∃ Λ : XmuLim aug PYdd O θ ≃* T,
       (∀ (L : FinExt k Ω) (a : unitsL O L.1) (u : unitsΩ p Ω'),
         ((u : Ω'ˣ) : Ω') = τ (toKbar L.1 ((a : L.1ˣ) : L.1)) →
-          e (xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a)) = QuotientGroup.mk u) ∧
-      (∀ (L : FinExt k Ω) (a : unitsSub O) (u : unitsΩ p Ω'),
-        ((u : Ω'ˣ) : Ω') = ι ((a : kˣ) : k) →
-          e (xmuLimMk aug PYdd O θ L (xmuBaseL aug PYdd O θ root hroot L.1
-            (xmuOfHom (kumHom aug PYdd root hroot) (unitsSub O) le_unitsOf_envOf a))) =
-            QuotientGroup.mk u)
+          χ (Λ (xmuLimMk aug PYdd O θ L (kumXmuL aug PYdd O θ L.1 a))) = QuotientGroup.mk u) ∧
+      ∀ (L : FinExt k Ω) (a : unitsSub O),
+        Λ (xmuLimMk aug PYdd O θ L (xmuBaseL aug PYdd O θ root hroot L.1
+          (xmuOfHom (kumHom aug PYdd root hroot) (unitsSub O) le_unitsOf_envOf a))) = κ₀ a
 
-/-- **`XmuLimSpec`** (**proved**: `τ = extIota`, `e = xmuLimEquiv`; `xmuBaseL_kum`,
-`extIota_algebraMap`). -/
+set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 1000000 in
+-- instance search through Mathlib's `DirectLimit` of the quotient groups `∞Ψ^{×μ}_env(J_L)`
+/-- **`XmuLimSpec`** (**proved**: `τ = extIota`, `Λ = χ⁻¹ ∘ xmuLimEquiv`; `xmuBaseL_kum`,
+`extIota_algebraMap`), given that `χ (κ₀ a)` is the class of `ι a`. -/
 theorem xmuLimSpec [CharZero k] [(PYdd.map aug).FiniteIndex] (hθ : GeomNontriv aug PYdd θ)
-    (hO : ∀ x : k, x ∈ O ↔ nrm p k x ≤ 1) : XmuLimSpec aug PYdd O θ ι root hroot := by
-  refine ⟨extIota Ω ι, extIota_algebraMap ι, xmuLimEquiv aug PYdd O θ hθ ι hO,
-    fun L a u hu => ?_, fun L a u hu => ?_⟩
-  · rw [xmuLimEquiv_mk]
+    (hO : ∀ x : k, x ∈ O ↔ nrm p k x ≤ 1) {T : Type} [CommGroup T] (χ : T ≃* unitsMu p Ω')
+    (κ₀ : unitsSub O →* T)
+    (hκ₀ : ∀ (a : unitsSub O) (u : unitsΩ p Ω'), ((u : Ω'ˣ) : Ω') = ι ((a : kˣ) : k) →
+      χ (κ₀ a) = QuotientGroup.mk u) :
+    XmuLimSpec aug PYdd O θ ι root hroot χ κ₀ := by
+  refine ⟨extIota Ω ι, extIota_algebraMap ι, (xmuLimEquiv aug PYdd O θ hθ ι hO).trans χ.symm,
+    fun L a u hu => ?_, fun L a => ?_⟩
+  · rw [MulEquiv.trans_apply, MulEquiv.apply_symm_apply, xmuLimEquiv_mk]
     exact congrArg QuotientGroup.mk (Subtype.ext (Units.ext hu.symm))
-  · rw [xmuBaseL_kum, xmuLimEquiv_mk]
-    refine congrArg QuotientGroup.mk (Subtype.ext (Units.ext ?_))
-    rw [coe_unitsLToΩ, hu]
+  · rw [MulEquiv.trans_apply, MulEquiv.symm_apply_eq, xmuBaseL_kum, xmuLimEquiv_mk]
+    refine (hκ₀ a _ ?_).symm
+    rw [coe_unitsLToΩ]
     exact extIota_algebraMap ι _
 
 end Spec
@@ -586,10 +621,6 @@ lemma mem_canonical_iff_nrm (x : Kv D v) :
     x ∈ canonicalValuationSubring (Kv D v) ↔ nrm (pv D v) (Kv D v) x ≤ 1 :=
   (mem_canonical_iff x).trans (hball_auto x)
 
-/-- **`lim_L ∞Ψ^{×μ}_env(J_L)`** at the genuine objects. -/
-abbrev xmuLimV (h : ThetaYddCompatV hv) : Type :=
-  XmuLim (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h)
-
 /-- **`∞Ψ^{×μ}_env(J_L)`** at the genuine objects. -/
 abbrev xmuLV (h : ThetaYddCompatV hv) (L : FinExtV D v) : Type :=
   XmuFE (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h) L
@@ -599,11 +630,6 @@ abbrev kumXmuLV (h : ThetaYddCompatV hv) (L : FinExtV D v) :
     unitsL (canonicalValuationSubring (Kv D v)) L.1 →* xmuLV hv h L :=
   kumXmuL (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h) L.1
 
-/-- **Restriction `∞Ψ^{×μ}_env → ∞Ψ^{×μ}_env(J_L)`** at the genuine objects. -/
-abbrev xmuResV (h : ThetaYddCompatV hv) (L : FinExtV D v) : infPsiXmu hv h →* xmuLV hv h L :=
-  xmuBaseL (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h)
-    (rootV D v) rootV_pow L.1
-
 /-- **IUT III, Thm. 3.11 (iii)(c) at `v ∈ V^bad`: the `×μ`-parts over the direct limit over
 `J`, and WP-GAP3's `κ` extended to an isomorphism onto `O^{×μ}(G_v)`** (WP-GAP4; for WP-iii3's
 construction at the levels `J_L = aug⁻¹(G_L)` of WP-GAPJ, under `h : ThetaYddCompatV hv`).
@@ -612,7 +638,8 @@ Conjuncts, and how each holds:
 1. for every finite `L/K_v` in `Ω`, the `×μ`-Kummer map `O^×_L → ∞Ψ^{×μ}_env(J_L)` is surjective
    (**proved**: `θ|_{J_L}` adds no units, WP-F2 restricted to `J_L`), and
 2. its kernel is `μ(L)` (**proved**: `kum_L` injective, WP-KUMINJ for `L`);
-3. there are an isomorphism `τ : k̄ ≅ \bar{ℚ}_p` extending `ι = iotaV v` (a **choice**,
+3. (`XmuLimSpec` with `T = O^{×μ}(G_v)`, `χ = oxMuGalEquiv`, `κ₀ = cnsKv`) there are an
+   isomorphism `τ : k̄ ≅ \bar{ℚ}_p` extending `ι = iotaV v` (a **choice**,
    `IsAlgClosure.equiv`) and an isomorphism `Λ : lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` (**proved**
    bijective) such that
    (a) under WP-A1's `oxMuGalEquiv` (local class field theory) `Λ` sends the class of
@@ -631,38 +658,26 @@ def Thm311iiicXmuLimV (h : ThetaYddCompatV hv) : Prop :=
   (∀ L : FinExtV D v, Function.Surjective (kumXmuLV hv h L)) ∧
     (∀ (L : FinExtV D v) (a : unitsL (canonicalValuationSubring (Kv D v)) L.1),
       kumXmuLV hv h L a = 1 ↔ IsOfFinOrder a) ∧
-    ∃ τ : kbar (Kv D v) (OmV D v) ≃+* PadicAlgCl (pv D v),
-      (∀ x : Kv D v, τ (algebraMap (Kv D v) (kbar (Kv D v) (OmV D v)) x) = LogLink.iotaV v x) ∧
-      ∃ Λ : xmuLimV hv h ≃* OxMuG (Gv D v),
-        (∀ (L : FinExtV D v) (a : unitsL (canonicalValuationSubring (Kv D v)) L.1)
-          (u : unitsΩ (pv D v) (PadicAlgCl (pv D v))),
-          ((u : (PadicAlgCl (pv D v))ˣ) : PadicAlgCl (pv D v)) =
-              τ (toKbar L.1 ((a : L.1ˣ) : L.1)) →
-            oxMuGalEquiv (pv D v) (Lv D v) (PadicAlgCl (pv D v))
-                (Λ (xmuLimMk (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v))
-                  (infTheta hv h) L (kumXmuLV hv h L a))) = QuotientGroup.mk u) ∧
-        ∀ (L : FinExtV D v) (a : unitsKv D v),
-          Λ (xmuLimMk (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h) L
-            (xmuResV hv h L (kumXmuV hv h a))) = cnsKv D v a
+    XmuLimSpec (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h)
+      (LogLink.iotaV v) (rootV D v) rootV_pow (T := OxMuG (Gv D v))
+      (oxMuGalEquiv (pv D v) (Lv D v) (PadicAlgCl (pv D v))) (cnsKv D v)
 
+set_option maxHeartbeats 4000000 in
+-- elaborating `XmuLimSpec` at the concrete `K_v`, `Π_v`
 /-- **`Thm311iiicXmuLimV`** from `ThetaYddCompatV hv` and the debts `PivCountable D v`,
 `PivGalSurj D v` (WP-F2's `thetaGeomNontriv`, WP-KUMINJ's `finiteIndex_map_piYddV`), with
-WP-A1's local class field theory (`oxMuGalEquiv`). -/
+WP-A1's local class field theory (`oxMuGalEquiv`, through WP-GAP3's `oxMuGalEquiv_cnsKv`). -/
 theorem thm311iiicXmuLimV (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     (hs : PivGalSurj D v) : Thm311iiicXmuLimV hv h := by
   haveI := finiteIndex_map_piYddV hv hc hs
   have hθ := geomNontriv_infTheta hv h (thetaGeomNontriv hv h hc hs)
-  obtain ⟨τ, hτ, e, he, hbase⟩ := xmuLimSpec (augV hv) (piYddV hv)
-    (canonicalValuationSubring (Kv D v)) (infTheta hv h) (LogLink.iotaV v) (rootV D v) rootV_pow
-    hθ mem_canonical_iff_nrm
   refine ⟨fun L => kumXmuL_surjective _ _ _ _ hθ L.1,
-    fun L a => kumXmuL_eq_one_iff _ _ _ _ (pv D v) L.1 a, τ, hτ,
-    e.trans (oxMuGalEquiv (pv D v) (Lv D v) (PadicAlgCl (pv D v))).symm,
-    fun L a u hu => ?_, fun L a => ?_⟩
-  · rw [MulEquiv.trans_apply, MulEquiv.apply_symm_apply]
-    exact he L a u hu
-  · rw [MulEquiv.trans_apply, MulEquiv.symm_apply_eq, oxMuGalEquiv_cnsKv]
-    exact hbase L a _ rfl
+    fun L a => kumXmuL_eq_one_iff _ _ _ _ (pv D v) L.1 a,
+    xmuLimSpec (augV hv) (piYddV hv) (canonicalValuationSubring (Kv D v)) (infTheta hv h)
+      (LogLink.iotaV v) (rootV D v) rootV_pow hθ mem_canonical_iff_nrm
+      (oxMuGalEquiv (pv D v) (Lv D v) (PadicAlgCl (pv D v))) (cnsKv D v) fun a u hu => ?_⟩
+  rw [oxMuGalEquiv_cnsKv]
+  exact congrArg QuotientGroup.mk (Subtype.ext (Units.ext hu.symm))
 
 end Iut.Multiradial.Kummer
 
