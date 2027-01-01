@@ -360,8 +360,6 @@ theorem resL_kumHom (root : ℕ+ → kˣ → (kbar k Ω)ˣ)
       (rootL L) (rootL_pow L) (Units.map (algebraMap k L : k →* L) a) N from rfl,
     kumFam_eq _ _ _ _ _ N α' hα']
   congr 1
-  funext g
-  apply Mu.ext
 
 /-- **Transitions of Kummer classes**: for `L ⊆ L'`, the restriction to `J_{L'}` of the Kummer
 class of `a ∈ L^×` is the Kummer class of `a ∈ L'^×` (**proved**, as `resL_kumHom`). -/
@@ -386,8 +384,6 @@ theorem resLL_kumL {L L' : IntermediateField k Ω} [Algebra.IsIntegral k L]
       (Units.map (IntermediateField.inclusion h : L →* L') a) N from rfl,
     kumFam_eq _ _ _ _ _ N α' hα', resLL, clsMapPi_apply, kumL, kumHom_apply, clsMapOf_mk]
   congr 1
-  funext g
-  apply Mu.ext
 
 end KumL
 
@@ -438,8 +434,10 @@ lemma torsionOf_unitsL : torsionOf (unitsL O L).toSubmonoid = CommGroup.torsion 
   exact ⟨fun ha => (CommGroup.mem_torsion _).2 ha.2,
     fun ha => ⟨torsion_le_unitsL O L ha, (CommGroup.mem_torsion _).1 ha⟩⟩
 
-lemma isIntegral_intΩ {x : k} (hx : x ∈ O) : IsIntegral (intΩ Ω O) (algebraMap k Ω x) :=
-  isIntegral_algebraMap (R := intΩ O) (x := ⟨algebraMap k Ω x, x, hx, rfl⟩)
+variable (Ω) in
+lemma isIntegral_intΩ {x : k} (hx : x ∈ O) : IsIntegral (intΩ Ω O) (algebraMap k Ω x) := by
+  have hmem : algebraMap k Ω x ∈ intΩ Ω O := ⟨x, hx, rfl⟩
+  exact isIntegral_algebraMap (R := intΩ Ω O) (A := Ω) (x := ⟨_, hmem⟩)
 
 /-- `O^×_k ⊆ O^×_L`. -/
 lemma map_unitsSub_le :
@@ -506,8 +504,9 @@ theorem resL_theta_pow_notMem (hθ : GeomNontriv aug PYdd θ) :
   · rintro _ ⟨a, -, rfl⟩
     exact geomEval_kumHom (augL aug L) (PYddL aug PYdd L) (rootL L) (rootL_pow L) a N
       (geomL aug PYdd L g hg) (augL_geomL aug PYdd L g hg)
-  · change geomEval _ _ (clsMapOf _ _ N (θ N)) ^ n ≠ 1
-    rwa [geomEval_clsMapOf _ _ N _ _ hg]
+  · change geomEval (geomL aug PYdd L g hg) (augL_geomL aug PYdd L g hg)
+      (resL aug PYdd L θ N) ^ n ≠ 1
+    rwa [resL, clsMapPi_apply, geomEval_clsMapOf _ _ N _ _ hg]
 
 /-- **Injectivity of the Kummer map of `L`**: `aug(Π_Ÿ ∩ J_L)` has finite index in `G_L` if
 `aug(Π_Ÿ)` has finite index in `G_k` (group theory: it is `aug(Π_Ÿ) ∩ G_L`). -/
@@ -639,7 +638,7 @@ abbrev TorsLim : Type u := DirectLimit (TorsL aug PYdd O θ) (torsFE aug PYdd O 
 def muIncl (L : IntermediateField k Ω) : CommGroup.torsion Lˣ →* CommGroup.torsion Ωˣ :=
   ((Units.map (L.val : L →* Ω)).comp (CommGroup.torsion Lˣ).subtype).codRestrict _ fun x =>
     (CommGroup.mem_torsion _).2
-      (MonoidHom.isOfFinOrder _ ((CommGroup.mem_torsion (x : Lˣ)).1 x.2))
+      (MonoidHom.isOfFinOrder (Units.map (L.val : L →* Ω)) ((CommGroup.mem_torsion (x : Lˣ)).1 x.2))
 
 omit [IsAlgClosed Ω] in
 lemma muIncl_injective (L : IntermediateField k Ω) : Function.Injective (muIncl L) :=
@@ -664,8 +663,9 @@ def muLL {L L' : IntermediateField k Ω} (h : L ≤ L') :
     CommGroup.torsion Lˣ →* CommGroup.torsion L'ˣ :=
   ((Units.map (IntermediateField.inclusion h : L →* L')).comp
     (CommGroup.torsion Lˣ).subtype).codRestrict _ fun x =>
-    (CommGroup.mem_torsion _).2
-      (MonoidHom.isOfFinOrder _ ((CommGroup.mem_torsion (x : Lˣ)).1 x.2))
+    (CommGroup.mem_torsion _).2 (MonoidHom.isOfFinOrder
+      (Units.map (IntermediateField.inclusion h : L →* L'))
+      ((CommGroup.mem_torsion (x : Lˣ)).1 x.2))
 
 /-- **The Kummer isomorphisms are compatible with the transitions**: restriction
 `∞Ψ^μ_env(J_L) → ∞Ψ^μ_env(J_{L'})` corresponds to the inclusion `μ(L) ⊆ μ(L')`
@@ -699,9 +699,11 @@ lemma limToMu_mk (L : FinExt k Ω) (x : TorsL aug PYdd O θ L) :
     limToMu aug PYdd O θ hθ p ⟦⟨L, x⟩⟧ = torsToMu aug PYdd O θ hθ p L x :=
   rfl
 
-theorem limToMu_injective : Function.Injective (limToMu aug PYdd O θ hθ p) :=
-  DirectLimit.lift_injective _ _ _ fun L =>
+theorem limToMu_injective : Function.Injective (limToMu aug PYdd O θ hθ p) := by
+  have hL : ∀ L, Function.Injective (torsToMu aug PYdd O θ hθ p L) := fun L =>
     (muIncl_injective L.1).comp (torsEquivL aug PYdd O θ hθ p L).symm.injective
+  exact DirectLimit.lift_injective (torsFE aug PYdd O θ)
+    (fun L => (torsToMu aug PYdd O θ hθ p L ·)) (torsToMu_compat aug PYdd O θ hθ p) hL
 
 /-- **Every root of unity of `Ω` lies in a finite extension `L = k(ζ)` of `k`**, so it is
 reached at some level `J_L` (**proved**). -/
