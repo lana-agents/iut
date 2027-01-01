@@ -80,7 +80,7 @@ noncomputable section
 namespace Iut.NonVacuity
 
 open NumberField Iut.Anabelian Iut.HodgeTheater Iut.Multiradial Iut.Multiradial.PrimeStrip
-  Belyi.Anabelian TemperedFundamentalGroups
+  Belyi.Anabelian TemperedFundamentalGroups Iut.Frobenioid
 
 /-! ### The `D`-independent statements -/
 
@@ -178,7 +178,8 @@ theorem pivResolveIndet_of (h : ModelResolveIndet) (v : Vnon D) : PivResolveInde
 
 /-- `DeltaCharacteristic D v` at every `v ∈ V^non` from `ModelAbsAnab138` and
 `ModelTempAutExtends` (the latter used only at `v ∈ V^bad`): instantiation at `X̲_v` and the
-existing reduction `deltaCharacteristic_of_deltaCharacteristicEt` (`PrimeStrip/Phase1Switch.lean`). -/
+existing reduction `deltaCharacteristic_of_deltaCharacteristicEt`
+(`PrimeStrip/Phase1Switch.lean`). -/
 theorem deltaCharacteristic_of (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends) (v : Vnon D) :
     DeltaCharacteristic D v :=
   let hc := piToOnce_cond_Xv D v
@@ -224,3 +225,5 @@ theorem exists_phase1Hyp (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
 end Iut.NonVacuity
 
 end
+
+skip_premise_index

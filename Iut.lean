@@ -797,6 +797,7 @@ import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
 import Iut.Multiradial.ThetaPilotCompare
 import Iut.Multiradial.Thm311
+import Iut.NonVacuity.Phase1Hyp
 import Iut.NonVacuity.ThetaData
 import Iut.NumberTheory.SixExponentials.Basic
 import Iut.NumberTheory.SixExponentials.ExpPolyZeros
