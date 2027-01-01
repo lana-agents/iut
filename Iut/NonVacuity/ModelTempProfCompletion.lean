@@ -31,10 +31,11 @@ continuity is proved).
 * **`modelTempAutExtends_of_modelTempProfCompletion`** (proved, by
   `PrimeStrip.tempAutExtends_of_denseRange`).
 
-This file does not change WP-NV's file; replacing the hypothesis `ModelTempAutExtends` of
-`phase1Hyp_of_published` by `ModelTempProfCompletion` is left to the WP-NV wiring task. At `X̲_v`
-alone, the density half is already proved from `PivCountable`, `PivGalSurj`
-(`MonoTheta.tempAutExtends_Xv`).
+`Phase1Hyp.lean` cannot import this file (this file imports it), so the wiring (WP-NVW) is here:
+`phase1Hyp_of_profCompletion` and `exists_phase1Hyp'` are `phase1Hyp_of_published` and
+`exists_phase1Hyp` with `ModelTempProfCompletion` in place of `ModelTempAutExtends`. The old
+theorems are kept. At `X̲_v` alone, the density half is already proved from `PivCountable`,
+`PivGalSurj` (`MonoTheta.tempAutExtends_Xv`).
 -/
 
 namespace Iut.NonVacuity
@@ -57,5 +58,30 @@ profinite completion map, `IsProfiniteCompletionMap.exists_extend`). -/
 theorem modelTempAutExtends_of_modelTempProfCompletion (h : ModelTempProfCompletion) :
     ModelTempAutExtends := fun K _ _ w X h1 h2 h3 h4 =>
   tempAutExtends_of_denseRange X (h K w X h1 h2 h3 h4).1 (h K w X h1 h2 h3 h4).2
+
+/-- **`Phase1Hyp D` for every `D` from `D`-independent statements, with `ModelTempProfCompletion`**
+(WP-NVW): `phase1Hyp_of_published` with `ModelTempAutExtends` replaced by
+`ModelTempProfCompletion` ([AbsTopI] §4; model caveat). None of the twelve hypotheses is proved. -/
+theorem phase1Hyp_of_profCompletion (D : InitialThetaData.{0}) (hΔ : ModelAbsAnab138)
+    (hT : ModelTempProfCompletion)
+    (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
+    (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hCL : CanLift27ArithNonCMAlgClosed) : Phase1Hyp D :=
+  phase1Hyp_of_published D hΔ (modelTempAutExtends_of_modelTempProfCompletion hT) hG hR hI hC hS
+    hEI hBU hEl hDGC hCL
+
+/-- **Non-vacuity of `thm311`, with `ModelTempProfCompletion`** (WP-NVW): `∃ D, Phase1Hyp D`
+modulo twelve `D`-independent statements, none proved; `exists_phase1Hyp` with
+`ModelTempAutExtends` replaced by `ModelTempProfCompletion`. -/
+theorem exists_phase1Hyp' (hΔ : ModelAbsAnab138) (hT : ModelTempProfCompletion)
+    (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
+    (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hCL : CanLift27ArithNonCMAlgClosed) : ∃ D : InitialThetaData.{0}, Phase1Hyp D :=
+  exists_phase1Hyp hΔ (modelTempAutExtends_of_modelTempProfCompletion hT) hG hR hI hC hS hEI hBU
+    hEl hDGC hCL
 
 end Iut.NonVacuity

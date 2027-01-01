@@ -58,9 +58,13 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
     tempered group is identified with André's (`Orbicurve.temperedEquivAndre`,
     `Anabelian/TemperedAndre.lean`); what is **not formalised** is that `tempToEtale` is the
     profinite-completion map, i.e. that `genuinePi1` is the profinite completion of
-    `temperedPi1` compatibly with `tempToEtale`. **Not a verbatim published statement; possibly
-    false as formalised** if `genuinePi1` or `tempToEtale` is not that completion at some `X` of
-    the class.
+    `temperedPi1` compatibly with `tempToEtale`. **Not a verbatim published statement.** Since
+    WP-NVW this input is replaced, in `Iut/NonVacuity/ModelTempProfCompletion.lean` (which
+    imports this file, so the new versions `phase1Hyp_of_profCompletion` and `exists_phase1Hyp'`
+    are there), by `ModelTempProfCompletion` ([AbsTopI] §4, [SemiAnbd] §6; WP-TAE derives
+    `ModelTempAutExtends` from it). Its only remaining risk is the model caveat: the
+    compatibility of `temperedEquivAndre` with `tempToEtale` is not formalised, and \"finite
+    tempered coverings are finite étale\" is not in tfg. It is no longer \"possibly false\".
 
 So the proof of `phase1Hyp_of_published` is pure instantiation plus the existing reduction of
 `DeltaCharacteristic`; it uses nothing about `D` beyond `piToOnce_cond_Xv` (the conditions
@@ -77,7 +81,8 @@ verbatim (up to formalisation): `hDGC`, `NFGaloisVeryElastic`, `CompletionAbsGal
 `ElimIndetBlowUp` ((verify) on "agree"), `SteinFactorisationAffine`, `ModelAbsAnab138` (modulo the
 `π₁` identification); published with an identification **(verify)**: `CanLift27ArithNonCMAlgClosed`
 (Sijsling's table); not verbatim: `SmoothCurvePi1TFG`, `PointBlowUpModel`, `ModelRegularModel`,
-`ModelResolveIndet`, `ModelTempAutExtends` (the last **possibly false as formalised**, see above).
+`ModelResolveIndet`, `ModelTempAutExtends` (the last is implied by `ModelTempProfCompletion`,
+published with a model caveat, see above; not possibly false any more).
 -/
 
 noncomputable section
