@@ -548,6 +548,7 @@ import Iut.Multiradial.Kappa.Thm311iiid
 import Iut.Multiradial.Kappa.Values
 import Iut.Multiradial.Kappa.ValuesLocal
 import Iut.Multiradial.Kappa.ValuesSol
+import Iut.Multiradial.Kummer.ArcUpperSemi
 import Iut.Multiradial.Kummer.FrobThetaV
 import Iut.Multiradial.Kummer.Lattice
 import Iut.Multiradial.Kummer.Mod

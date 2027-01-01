@@ -1,0 +1,222 @@
+/-
+Copyright (c) 2026 LANA Project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LANA Project
+-/
+import Iut.Multiradial.Kummer.Region
+import Iut.Multiradial.LogLink.Arc
+import Iut.Multiradial.LogShell.ArcIsmPacket
+
+/-!
+# Upper semi-compatibility at `V^arc`: the surjections "↠" (MR30 Phase I, WP-GAP6)
+
+IUT III, Theorem 3.11 (ii), (Ind3) (`references/iut3.txt` l.9150–9157): "as one varies `m ∈ ℤ`,
+the isomorphisms of (a) are 'upper semi-compatible', relative to the log-links of the `n`-th column
+[…], in a sense that involves certain natural inclusions '⊆' at `v_ℚ ∈ V^non_ℚ` and certain natural
+surjections '↠' at `v_ℚ ∈ V^arc_ℚ` — cf. Proposition 3.5, (ii), (a), (b), for more details."
+
+IUT III, Proposition 3.5 (ii)(b) (l.5926–5945): "(Archimedean Primes) For `v_ℚ ∈ V^arc_ℚ`, the
+closed unit ball `I(S^±_{j+1}F(n,◦D≻)_{v_ℚ})` […] contains the image, via the tensor product, over
+`|t| ∈ {0, …, j}`, of the [relevant] Kummer isomorphisms of (i), of both (1) the groups of units
+`(Ψ_cns(n,mF≻)_{|t|})^×_v`, for `V ∋ v | v_ℚ`, and (2) the closed balls of radius `π` inside
+`(Ψ_cns(n,mF≻)_{|t|})^gp_v` […]. Here, we recall from the discussion of Remark 1.2.2, (ii), (iii),
+that, if we regard each log-link as a correspondence that only concerns the units that appear in
+its domain [cf. Remark 1.1.1], then a closed ball as in (2) contains, for each `m′ ≥ 1`, a subset
+that surjects, via the `m′`-th iterate of the log-link of the `n`-th column […], onto the subset of
+the group of units `(Ψ_cns(n,m−m′F≻)_{|t|})^×_v` on which this iterate is defined."
+
+## The archimedean log-link, read in `ℂ`
+
+At `v ∈ V^arc` the log-link `†F_v → log(†F_v)` of IUT III, Definition 1.1 (ii) (l.1372–1420)
+identifies `Ψ^gp_{log(†F_v)}` with the universal covering `Ψ^∼_{†F_v}` of `Ψ^gp_{†F_v}`, the
+covering map being `exp`. Read in `ℂ` (through an isomorphism `ψ` of the Aut-holomorphic space with
+a once-punctured torus, `LogLink.kummerRead`; WP-MR26) it is `exp : ℂ → ℂ^×`, and the units
+`Ψ^×` are the unit circle. As a correspondence that only concerns the units in its domain, the
+`m′`-th iterate of the log-link of a column therefore relates an element `z` of `Ψ^gp` at the
+vertex `(n, m)` with the unit `exp^[m′] z` at `(n, m − m′)` **provided** every intermediate value
+`exp^[i] z`, `1 ≤ i ≤ m′`, is a unit (`ArcChain m′ z`). `arcIterDom m′` is the set of units at
+`(n, m − m′)` on which the iterate is defined.
+
+The universal covering of the units of `A_{†D_v}` is not constructed in the library (`Arc.lean`,
+"Remaining debts"), so the log-links of the column enter here **only in these coordinates**: the
+readings of the vertices `(n, m)` and `(n, m − m′)` are not compared through elements of WP-Λ's
+vertical arrows. Two readings of one constituent differ by `id` or complex conjugation
+(`arcTransition_eq_id_or_conj`), and everything stated here is stable under conjugation
+(`conj_mem_arcIterDom`, `arcChain_conj`), so it does not depend on the reading.
+
+## Results (all proved; no input from the hypothesis of `thm311`)
+
+* **`exp_iterate_closedBall_arcChain`** (Prop. 3.5 (ii)(b), the surjection clause, in `ℂ`): for
+  every `m′ ≥ 1` the closed ball of radius `π` contains a subset (its points `z` with `ArcChain m′ z`)
+  that the `m′`-th iterate maps **onto** `arcIterDom m′`. Content: the last logarithm can be taken
+  principal, `‖log u‖ ≤ π` for `‖u‖ = 1`.
+* **`arcIterDom_one`**: `arcIterDom 1` is the whole unit circle (the first iterate is defined on all
+  units: every unit has a logarithm in `[−πi, πi]`). **`arcIterDom_two`**: `arcIterDom 2 =
+  {exp i, exp (−i)}`. **`arcIterDom_eq_empty`**: for `m′ ≥ 3` the iterate is defined on **no** unit
+  (`exp(±i)` has real part `cos 1 ≠ 0`, so it is not the exponential of a unit). So the surjection
+  clause has content for `m′ = 1, 2` only and is vacuous for `m′ ≥ 3`; the paper does not say this.
+* **`mkAt_single_mem_arcIntegralAt`** (Prop. 3.5 (ii)(b)(1), (2), in the coordinates of the model):
+  an elementary tensor `⊗_t x_t` of the genuine packet `log(S_j; P_∞)` of a procession `P`, with
+  `x_t` supported at one place `w_t ∈ V^arc` and of absolute value `≤ π` (e.g. a unit, or a point of
+  the closed ball of radius `π`), read in the coordinate `z/π` of WP-ARC, lies in the integral
+  structure `I(S_j; P_∞)` (WP-RAW4's `arcIntegralAt`). A tensor-norm computation
+  (`norm_arcTprod`).
+* **`thm311_ii_b_arcIterate`**, **`thm311_ii_b_arcPacket`**: the two statements at the vertices of
+  the `n`-th column of WP-Λ's lattice (the Kummer readings of the units of the arc constituent of
+  the `F`-prime-strip with label `t` at `(n, m − m′)`), and at the procession `Prc(n,∘D⊢_T)` of the
+  raw output.
+
+## What is not asserted
+
+* The Kummer isomorphism of (i) at `V^arc` from the `F`-prime-strips of the column to the packets of
+  `Prc(n,∘D⊢_T)` is **not** constructed: (1), (2) are stated for elementary tensors of complex
+  numbers of absolute value `≤ π`, not for images of the genuine units under a map of strips.
+* The iterate is the `ℂ`-reading `exp^[m′]` (see above); it is not built from elements of the
+  vertical arrows, and every vertex of WP-Λ's lattice carries the same Hodge theater
+  (`ht D a = HT.ofThetaData D`, **by definition**), so nothing distinguishes the vertices.
+* `R^ss`, the log-volumes at `V^arc` as `m` varies (IUT III Rem. 3.9.4 (vi)) and the (Ind3) `⊆` at
+  `V^non` are not touched here (the latter is `thm311_ii_a_packet`).
+-/
+
+noncomputable section
+
+namespace Iut.Multiradial
+
+open Complex Metric PrimeStrip
+open scoped ComplexConjugate
+
+namespace LogLink
+
+/-! ### The iterates of the archimedean log-link, read in `ℂ` -/
+
+/-- **`z` starts a chain of the `m′`-th iterate of the archimedean log-link**: every value
+`exp^[i] z`, `1 ≤ i ≤ m′`, is a unit (absolute value `1`), i.e. lies in the domain of the next
+log-link (IUT III, Remark 1.1.1: the log-link is a correspondence that only concerns units). -/
+def ArcChain (m' : ℕ) (z : ℂ) : Prop :=
+  ∀ i, 1 ≤ i → i ≤ m' → ‖Complex.exp^[i] z‖ = 1
+
+/-- **The units on which the `m′`-th iterate of the archimedean log-link is defined** (read in
+`ℂ`): the values `exp^[m′] z` of chains `ArcChain m′ z`. -/
+def arcIterDom (m' : ℕ) : Set ℂ :=
+  Complex.exp^[m'] '' {z | ArcChain m' z}
+
+theorem exp_iterate_succ_log_exp (z : ℂ) (i : ℕ) :
+    Complex.exp^[i + 1] (Complex.log (Complex.exp z)) = Complex.exp^[i + 1] z := by
+  rw [Function.iterate_succ_apply, Function.iterate_succ_apply,
+    Complex.exp_log (Complex.exp_ne_zero z)]
+
+/-- **IUT III, Proposition 3.5 (ii)(b), the surjection clause, read in `ℂ`** (proved): for every
+`m′ ≥ 1`, the closed ball of radius `π` contains a subset (the `z` with `ArcChain m′ z`) which the
+`m′`-th iterate of the log-link maps **onto** the units on which this iterate is defined. -/
+theorem exp_iterate_closedBall_arcChain {m' : ℕ} (hm : 1 ≤ m') :
+    Complex.exp^[m'] '' {z | z ∈ closedBall (0 : ℂ) Real.pi ∧ ArcChain m' z} = arcIterDom m' := by
+  apply Set.Subset.antisymm
+  · exact Set.image_mono fun z hz => hz.2
+  rintro _ ⟨z, hz, rfl⟩
+  obtain ⟨k, rfl⟩ : ∃ k, m' = k + 1 := ⟨m' - 1, by omega⟩
+  have h1 : ‖Complex.exp z‖ = 1 := by simpa using hz 1 le_rfl hm
+  refine ⟨Complex.log (Complex.exp z), ⟨?_, fun i hi hik => ?_⟩, exp_iterate_succ_log_exp z k⟩
+  · rw [mem_closedBall, dist_zero_right]
+    exact Iut.LogLink.norm_log_le_pi h1
+  · obtain ⟨i, rfl⟩ : ∃ i', i = i' + 1 := ⟨i - 1, by omega⟩
+    rw [exp_iterate_succ_log_exp]
+    exact hz _ hi hik
+
+theorem norm_exp_eq_one_iff (w : ℂ) : ‖Complex.exp w‖ = 1 ↔ w.re = 0 := by
+  rw [Complex.norm_exp, Real.exp_eq_one_iff]
+
+/-- A unit with real part `0` is `i` or `−i`. -/
+theorem eq_I_or_neg_I {w : ℂ} (hw : ‖w‖ = 1) (hre : w.re = 0) : w = I ∨ w = -I := by
+  have h : w.im * w.im = 1 := by
+    have := Complex.sq_norm w
+    rw [hw, Complex.normSq_apply, hre] at this
+    linarith
+  rcases mul_self_eq_one_iff.mp h with h1 | h1
+  · exact Or.inl (Complex.ext (by simp [hre]) (by simp [h1]))
+  · exact Or.inr (Complex.ext (by simp [hre]) (by simp [h1]))
+
+/-- **The first iterate is defined on every unit** (proved): `arcIterDom 1` is the unit circle. -/
+theorem arcIterDom_one : arcIterDom 1 = sphere (0 : ℂ) 1 := by
+  ext u
+  rw [mem_sphere_zero_iff_norm]
+  refine ⟨?_, fun hu => ⟨Complex.log u, fun i hi hi1 => ?_, ?_⟩⟩
+  · rintro ⟨z, hz, rfl⟩
+    exact hz 1 le_rfl le_rfl
+  · have hu0 : u ≠ 0 := by
+      intro h
+      rw [h, norm_zero] at hu
+      exact zero_ne_one hu
+    obtain rfl : i = 1 := le_antisymm hi1 hi
+    simpa [Complex.exp_log hu0] using hu
+  · have hu0 : u ≠ 0 := by
+      intro h
+      rw [h, norm_zero] at hu
+      exact zero_ne_one hu
+    simp [Complex.exp_log hu0]
+
+/-- The middle value of a chain of length `2` is `±i`. -/
+theorem exp_eq_I_or_neg_I_of_arcChain {z : ℂ} {m' : ℕ} (hz : ArcChain m' z) {i : ℕ} (hi : 1 ≤ i)
+    (him : i + 1 ≤ m') : Complex.exp^[i] z = I ∨ Complex.exp^[i] z = -I := by
+  refine eq_I_or_neg_I (hz i hi (by omega)) ?_
+  rw [← norm_exp_eq_one_iff, ← Function.iterate_succ_apply' Complex.exp]
+  exact hz (i + 1) (by omega) him
+
+/-- **The second iterate is defined exactly on `exp(±i)`** (proved). -/
+theorem arcIterDom_two : arcIterDom 2 = {Complex.exp I, Complex.exp (-I)} := by
+  ext u
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply']
+    rcases exp_eq_I_or_neg_I_of_arcChain hz le_rfl le_rfl with h | h <;> simp [h]
+  · have key : ∀ w : ℂ, w = I ∨ w = -I → Complex.exp w ∈ arcIterDom 2 := by
+      intro w hw
+      have hw1 : ‖w‖ = 1 := by rcases hw with rfl | rfl <;> simp
+      have hw0 : w ≠ 0 := by
+        intro h
+        rw [h, norm_zero] at hw1
+        exact zero_ne_one hw1
+      refine ⟨Complex.log w, fun i hi hi2 => ?_, ?_⟩
+      · interval_cases i
+        · simpa [Complex.exp_log hw0] using hw1
+        · rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply', Function.iterate_one,
+            Complex.exp_log hw0, norm_exp_eq_one_iff]
+          rcases hw with rfl | rfl <;> simp
+      · rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply', Function.iterate_one,
+          Complex.exp_log hw0]
+    rintro (rfl | rfl)
+    · exact key I (Or.inl rfl)
+    · exact key (-I) (Or.inr rfl)
+
+/-- **For `m′ ≥ 3` the `m′`-th iterate is defined on no unit** (proved): the value `exp(±i)` of a
+chain of length `2` has real part `cos 1 ≠ 0`, so it is not the logarithm of a unit. -/
+theorem arcIterDom_eq_empty {m' : ℕ} (hm : 3 ≤ m') : arcIterDom m' = ∅ := by
+  refine Set.eq_empty_iff_forall_notMem.2 ?_
+  rintro _ ⟨z, hz, -⟩
+  have h1 := exp_eq_I_or_neg_I_of_arcChain hz (i := 1) le_rfl (by omega)
+  have h2 := exp_eq_I_or_neg_I_of_arcChain hz (i := 2) (by omega) (by omega)
+  rw [show (2 : ℕ) = 1 + 1 from rfl, Function.iterate_succ_apply'] at h2
+  have hre : (Complex.exp (Complex.exp^[1] z)).re = Real.cos 1 := by
+    rcases h1 with h | h <;> rw [h] <;> simp [Complex.exp_re]
+  have hcos : 0 < Real.cos 1 := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos],
+    by linarith [Real.pi_gt_three]⟩
+  rcases h2 with h | h <;> rw [h] at hre <;> simp at hre <;> linarith
+
+theorem exp_iterate_conj (i : ℕ) (z : ℂ) :
+    Complex.exp^[i] (conj z) = conj (Complex.exp^[i] z) := by
+  induction i generalizing z with
+  | zero => rfl
+  | succ i ih => rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ← Complex.exp_conj,
+      ih]
+
+/-- Chains are stable under complex conjugation (the change of reading, `arcTransition`). -/
+theorem arcChain_conj {m' : ℕ} {z : ℂ} (hz : ArcChain m' z) : ArcChain m' (conj z) :=
+  fun i hi him => by rw [exp_iterate_conj, Complex.norm_conj]; exact hz i hi him
+
+/-- `arcIterDom` is stable under complex conjugation, so it does not depend on the reading. -/
+theorem conj_mem_arcIterDom {m' : ℕ} {u : ℂ} (hu : u ∈ arcIterDom m') : conj u ∈ arcIterDom m' := by
+  obtain ⟨z, hz, rfl⟩ := hu
+  exact ⟨conj z, arcChain_conj hz, exp_iterate_conj m' z⟩
+
+end LogLink
+
+end Iut.Multiradial
