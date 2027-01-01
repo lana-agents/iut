@@ -304,7 +304,8 @@ theorem thm311_ii_b_arcPacket (n : ℤ) (j : Fin (lstar D + 1))
    (`thm311_ii_b_arcPacket`; proved, a tensor-norm computation).
 
 Not asserted: the Kummer isomorphism from the `F`-prime-strips to the packets; the iterate built
-from the vertical arrows (it is the `ℂ`-reading `exp^[m′]`); anything distinguishing the vertices. -/
+from the vertical arrows (it is the `ℂ`-reading `exp^[m′]`); anything distinguishing the
+vertices. -/
 def ArcUpperSemiArc (n : ℤ) : Prop :=
   (∀ m' : ℕ, 1 ≤ m' →
       Complex.exp^[m'] '' {z | z ∈ closedBall (0 : ℂ) Real.pi ∧ LogLink.ArcChain m' z} =
