@@ -647,7 +647,8 @@ Conjuncts, and how each holds:
    `kumXmuL a` (`a ∈ O^×_L`) to the class of `τ a` (**by definition** of `Λ`; this determines `Λ`
    by 1.), and
    (b) `Λ` sends the restriction to any `J_L` of `kumXmuV a` (`a ∈ O^×_{K_v}`, level `J = Π_v`) to
-   `cnsKv a`, i.e. to WP-GAP3's `κ (kumXmuV a)` (**proved**): `Λ` extends `κ`.
+   `cnsKv a`, i.e. to WP-GAP3's `κ (kumXmuV a)` (**proved**): `Λ` extends `κ`. (The class is
+   written `xmuOfHom (kumHom …) (unitsSub O) _ a` in `XmuLimSpec`; it is `kumXmuV a` by definition.)
 
 Injectivity of `Λ` is the level-wise kernel computation; surjectivity is the content "every unit
 of `\bar{ℚ}_p` of norm `1` is, through `τ`, a unit of some finite `L/K_v` integral over
