@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10502 declarations. Full closure (with proofs): 98505 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10502 declarations. Full closure (with proofs): 98524 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -20,9 +20,9 @@ Statement closure (types and bodies of definitions, no proofs): 10502 declaratio
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
 | `Init` | 227 | 1381 |
-| `Iut` | 5473 | 17816 |
+| `Iut` | 5473 | 17825 |
 | `LocalClassFieldTheory` | 256 | 2139 |
-| `Mathlib` | 2345 | 24916 |
+| `Mathlib` | 2345 | 24926 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
