@@ -51,11 +51,16 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
     the identification of the genuine `π₁` of the model with `π₁ᵉᵗ`, which the library does not
     formalise, as for `DeltaCharacteristic` itself), and, used only at `v ∈ V^bad`,
     `ModelTempAutExtends` (automorphisms of tfg's tempered `π₁^{tp}(X)` extend along
-    `tempToEtale` to `π₁(X)`; "immediate" in the proof of [SemiAnbd] Thm. 6.6 once `π₁(X)` is the
-    profinite completion of `π₁^{tp}(X)` ([André] Ch. III), an identification that is **not
-    formalised**: **not a verbatim published statement; possibly false as formalised** if tfg's
-    `canonicalTemperedPi1` or `tempToEtale` differs from André's objects at some `X` of the
-    class, in particular at good reduction, where it was never examined).
+    `tempToEtale` to `π₁(X)`, for the model curves `X` as above whose `E` has split multiplicative
+    reduction, i.e. carries a Tate structure (`Nonempty (TateStructure X.E)`); `X̲_v` at
+    `v ∈ V^bad` does, by `D.localData.tateX`). It is "immediate" in the proof of [SemiAnbd]
+    Thm. 6.6 once `π₁(X)` is the profinite completion of `π₁^{tp}(X)` ([André] Ch. III). tfg's
+    tempered group is identified with André's (`Orbicurve.temperedEquivAndre`,
+    `Anabelian/TemperedAndre.lean`); what is **not formalised** is that `tempToEtale` is the
+    profinite-completion map, i.e. that `genuinePi1` is the profinite completion of
+    `temperedPi1` compatibly with `tempToEtale`. **Not a verbatim published statement; possibly
+    false as formalised** if `genuinePi1` or `tempToEtale` is not that completion at some `X` of
+    the class.
 
 So the proof of `phase1Hyp_of_published` is pure instantiation plus the existing reduction of
 `DeltaCharacteristic`; it uses nothing about `D` beyond `piToOnce_cond_Xv` (the conditions
@@ -119,15 +124,19 @@ def ModelAbsAnab138 : Prop :=
 /-- **Automorphisms of the tempered `π₁` extend to the profinite `π₁` (named statement,
 `D`-independent; not verbatim published, possibly false as formalised)**: `TempAutExtends X` for
 every model curve `X` over the completion `K_w` of a number field (`0 < ℓ`, `M ⊆ E[ℓ]`,
-`± = false`). Mathematically immediate once `π₁(X)` is the profinite completion of `π₁^{tp}(X)`
-([André] Ch. III; used as "it is immediate that every outer isomorphism Πtemp → Πtemp determines
-an outer isomorphism Π → Π" in the proof of [SemiAnbd] Thm. 6.6, `references/semianbd.txt`
-l.3634–3636); that identification for tfg's `canonicalTemperedPi1` and `tempToEtale` is **not
-formalised**, and for `X` with good reduction tfg's tempered group was never examined. Not proved.
-Used only at `v ∈ V^bad`. -/
+`± = false`) whose `E` has split multiplicative reduction, i.e. carries a Tate structure
+(`Nonempty (TateStructure X.E)`: `C • E = E_q` with `‖q‖ < 1`, so `j(E) ∉ O_{K_w}`). Mathematically
+immediate once `π₁(X)` is the profinite completion of `π₁^{tp}(X)` ([André] Ch. III; used as "it
+is immediate that every outer isomorphism Πtemp → Πtemp determines an outer isomorphism Π → Π" in
+the proof of [SemiAnbd] Thm. 6.6, `references/semianbd.txt` l.3634–3636). tfg's tempered group is
+identified with André's (`Orbicurve.temperedEquivAndre`, `Anabelian/TemperedAndre.lean`); it is
+**not formalised** that `tempToEtale` is the profinite-completion map, i.e. that `genuinePi1` is
+the profinite completion of `temperedPi1` compatibly with `tempToEtale`. Not proved. Used only at
+`v ∈ V^bad`, where `X̲_v` carries the Tate structure `D.localData.tateX v hv`. -/
 def ModelTempAutExtends : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlace K) (X : Orbicurve (completionAt K w)),
-    0 < X.level → X.M ≤ X.torsion → X.pm = false → TempAutExtends X
+    0 < X.level → X.M ≤ X.torsion → X.pm = false → Nonempty (TateStructure X.E) →
+      TempAutExtends X
 
 /-- **Good models (named statement, `D`-independent; assembled from published theorems, not
 verbatim)**: `RegularModelExists` over `O_{K_w}` for the ring of the Galois data of every model
@@ -177,14 +186,15 @@ theorem pivResolveIndet_of (h : ModelResolveIndet) (v : Vnon D) : PivResolveInde
   h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2
 
 /-- `DeltaCharacteristic D v` at every `v ∈ V^non` from `ModelAbsAnab138` and
-`ModelTempAutExtends` (the latter used only at `v ∈ V^bad`): instantiation at `X̲_v` and the
-existing reduction `deltaCharacteristic_of_deltaCharacteristicEt`
-(`PrimeStrip/Phase1Switch.lean`). -/
+`ModelTempAutExtends` (the latter used only at `v ∈ V^bad`, with the Tate structure
+`D.localData.tateX v hv` of `X̲_v`): instantiation at `X̲_v` and the existing reduction
+`deltaCharacteristic_of_deltaCharacteristicEt` (`PrimeStrip/Phase1Switch.lean`). -/
 theorem deltaCharacteristic_of (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends) (v : Vnon D) :
     DeltaCharacteristic D v :=
   let hc := piToOnce_cond_Xv D v
   deltaCharacteristic_of_deltaCharacteristicEt D v
-    (fun _ => hT D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2)
+    (fun hv => hT D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2
+      ⟨D.localData.tateX v hv⟩)
     (hΔ D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2)
 
 /-- **`Phase1StripHyp D` for every `D` from `D`-independent statements** (instantiation; see the
