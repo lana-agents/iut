@@ -38,6 +38,7 @@ import Iut.Anabelian.Linear
 import Iut.Anabelian.Local
 import Iut.Anabelian.LocalInputs
 import Iut.Anabelian.Model
+import Iut.Anabelian.ProfiniteCompletionExtend
 import Iut.Anabelian.TateTorsion
 import Iut.Anabelian.Tempered
 import Iut.Anabelian.TemperedAndre
