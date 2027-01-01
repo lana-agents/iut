@@ -25,7 +25,9 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
 
 * Independent of `D` (passed through unchanged): `hDGC` (`∀ k, RelIsomDGC.Exists k`),
   `CanLift27ArithNonCMAlgClosed`, `SmoothCurvePi1TFG.{0}`, `SteinFactorisationAffine.{0}`,
-  `BlowUp.ElimIndetBlowUp.{0}`, `BlowUp.PointBlowUpModel.{0}`.
+  `BlowUp.ElimIndetBlowUp.{0}`. Also `BlowUp.PointBlowUpModel.{0}`, which since WP-RMV is
+  obtained from the input `BlowUp.PointBlowUpHProj.{0}` (the same statement for H-projective
+  `O`-schemes instead of tfg's `ModelCode`; **proved equivalent**, `PrimeStrip/BlowUpHProj.lean`).
 * Dependent on `D`, each replaced by a `D`-independent statement of which it is an instance:
   * `hEl : IsVeryElastic (GalG (Fmod D) D.Fbar)` depends on `D` only through the number field
     `F_mod` and the algebraic closure `F̄`. Instance of `NFGaloisVeryElastic` (all number fields,
@@ -39,12 +41,16 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
   * `PivRegularModel D v`, `PivResolveIndet D v` depend on `D` only through `K_v` and the model
     orbicurve `X̲_v = (E_v, ℓ, M, false)` (through the ring `R` of its Galois data `DGv D v`).
     Instances of `ModelRegularModel`, `ModelResolveIndet` (every completion `K_w` of every number
-    field, every model curve `X` over `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`). These have
+    field, every model curve `X` over `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`), up to the
+    proved equivalences `regularModelExists_iff`, `resolveIndeterminacy_iff` (since WP-RMV they
+    are stated for H-projective `O`-schemes, without tfg's `ModelCode`). These have
     the status of the `D`-dependent statements they replace: **assembled from published
     theorems, not verbatim** (Lipman, Lichtenbaum, Zariski; [Liu] Thm. 9.2.7; see
     `PivRegularModel`, `PivResolveIndet`), and now stated in a generality (all such `X`, not only
-    the `X̲_v` at `V^bad`, i.e. also good reduction) that the sources cover but that is **not
-    checked** against tfg's `ModelCode` beyond what WP-PLC checked.
+    the `X̲_v` at `V^bad`, i.e. also good reduction) that the sources cover. The identification
+    of tfg's `ModelCode` with H-projective `O`-schemes is proved (WP-RMV); the identification of
+    a good model with a regular proper model of the smooth compactification of `Spec B` is not
+    formalised (`Plans/NonVacuity.md` §7.3).
   * `DeltaCharacteristic D v` (every `v ∈ V^non`) depends on `D` through `Π_v → G_v`. Proved here
     (by the existing `deltaCharacteristic_of_deltaCharacteristicEt`, MR13/MR2) from two
     `D`-independent statements about model curves over `K_w` (same class of `X` as above):
@@ -69,8 +75,8 @@ So the proof of `phase1Hyp_of_published` is pure instantiation plus the existing
 `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false` for `X̲_v`, proved, IUT I Def. 3.1 (d)) and the definitional
 unfolding `K_v = completionAt K (sectFin v)`. It is **not** a proof of any of the paper
 statements: each `D`-dependent conjunct is obtained **by instantiation** of the corresponding
-`D`-independent hypothesis (by definition for `hEl`, `PivAbsGaloisTFG`, `PivRegularModel`,
-`PivResolveIndet`).
+`D`-independent hypothesis (by definition for `hEl`, `PivAbsGaloisTFG`; for `PivRegularModel`,
+`PivResolveIndet` followed by the proved `ModelCode` bridges of WP-RMV).
 
 ## The remaining vacuity risk
 
@@ -78,8 +84,9 @@ statements: each `D`-dependent conjunct is obtained **by instantiation** of the 
 verbatim (up to formalisation): `hDGC`, `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`,
 `ElimIndetBlowUp` ((verify) on "agree"), `SteinFactorisationAffine`, `ModelAbsAnab138` (modulo the
 `π₁` identification); published with an identification **(verify)**: `CanLift27ArithNonCMAlgClosed`
-(Sijsling's table); not verbatim: `SmoothCurvePi1TFG`, `PointBlowUpModel`, `ModelRegularModel`,
-`ModelResolveIndet`, `ModelTempAutExtends` (the last **possibly false as formalised**, see above).
+(Sijsling's table); not verbatim: `SmoothCurvePi1TFG`, `PointBlowUpHProj` (an assembly of five
+verbatim Stacks statements), `ModelRegularModel`, `ModelResolveIndet`, `ModelTempAutExtends` (the
+last **possibly false as formalised**, see above).
 -/
 
 noncomputable section

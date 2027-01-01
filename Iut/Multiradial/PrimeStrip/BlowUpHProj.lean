@@ -44,24 +44,34 @@ there is a blowing up `b : X' ⟶ X` at `x` (`IsBlowUpAt`) with `X'` H-projectiv
 `PointBlowUpModel` by `PointBlowUpHProj` changes neither its strength nor its content: it only
 states it in the terms of the sources.
 
-Sources of `PointBlowUpHProj` (quoted from the Stacks project, fetched 2027-01-01):
+Sources of `PointBlowUpHProj` (quoted from the Stacks project, fetched 2027-01-01). Each step is a
+verbatim published statement; only their assembly is ours:
 
-* existence and universal property of the blowing up: [Stacks, Tag 01OG] (Definition 31.33.1:
-  "the morphism `b : Proj_X(⊕_{n ≥ 0} 𝓘ⁿ) → X`") and [Stacks, Tag 0806] (Lemma 31.33.5, quoted in
-  `BlowUpPoint.lean`);
-* [Stacks, Tag 02NS] (Lemma 31.33.13): "Let `X` be a scheme. Let `𝓘 ⊂ 𝒪_X` be a quasi-coherent
-  sheaf of ideals. Let `b : X' → X` be the blowing up of `X` in the ideal sheaf `𝓘`. If `𝓘` is of
-  finite type, then `b : X' → X` is a projective morphism, and `𝒪_{X'}(1)` is a `b`-relatively
-  ample invertible sheaf." (The ideal of a closed point of a Noetherian scheme is of finite type.)
-* [Stacks, Tag 087S] (Lemma 29.44.16): "Let `S` be a scheme which admits an ample invertible
-  sheaf. Then any projective morphism `X → S` is H-projective, and any quasi-projective morphism
-  `X → S` is H-quasi-projective." (Applied with `S = X`; that an H-projective scheme over an affine
-  scheme admits an ample invertible sheaf, namely `𝒪(1)`, is used without a tag **(verify)**.)
-* [Stacks, Tag 01WE] (Lemma 29.44.7): "A composition of H-projective morphisms is H-projective."
+1. existence and universal property of the blowing up: [Stacks, Tag 01OG] (Definition 31.33.1:
+   "the morphism `b : Proj_X(⊕_{n ≥ 0} 𝓘ⁿ) → X`") and [Stacks, Tag 0806] (Lemma 31.33.5, quoted in
+   `BlowUpPoint.lean`), so `b` satisfies `IsBlowUpAt`;
+2. [Stacks, Tag 02NS] (Lemma 31.33.13): "Let `X` be a scheme. Let `𝓘 ⊂ 𝒪_X` be a quasi-coherent
+   sheaf of ideals. Let `b : X' → X` be the blowing up of `X` in the ideal sheaf `𝓘`. If `𝓘` is of
+   finite type, then `b : X' → X` is a projective morphism, and `𝒪_{X'}(1)` is a `b`-relatively
+   ample invertible sheaf." (The ideal of a closed point of a Noetherian scheme is of finite
+   type.)
+3. [Stacks, Tag 01W9] (Lemma 29.44.3): "An H-projective morphism is H-quasi-projective. An
+   H-projective morphism is projective." (Applied to `s`.)
+4. [Stacks, Tag 0C4P] (Lemma 29.44.14): "Let `f : X → Y` and `g : Y → S` be morphisms of schemes.
+   If `S` is quasi-compact and quasi-separated and `f` and `g` are projective, then `g ∘ f` is
+   projective." (Applied to `b`, `s`, `S = Spec O` affine.)
+5. [Stacks, Tag 087S] (Lemma 29.44.16): "Let `S` be a scheme which admits an ample invertible
+   sheaf. Then any projective morphism `X → S` is H-projective, and any quasi-projective morphism
+   `X → S` is H-quasi-projective." (Applied to `b ≫ s` over `S = Spec O`; `𝒪_S` is ample by
+   [Stacks, Tag 01PS] (Definition 28.27.1) with `n = 1`, `s = 1`, as `S` is affine.)
 
-The assembly is not formalised: Mathlib has no relative `Proj`, no projective bundles `𝐏(ℰ)`, no
-ample invertible sheaves and no Segre embedding, so none of these four can be stated verbatim
-here, and the blow-up itself is only characterised by its universal property (`IsBlowUpAt`).
+The assembly is not formalised: Mathlib has no relative `Proj`, no projective bundles `𝐏(ℰ)` (the
+notion "projective morphism" of [Stacks, Tag 01W8] (1)) and no ample invertible sheaves, so steps
+2–5 cannot be stated verbatim here, and the blow-up itself is only characterised by its universal
+property (`IsBlowUpAt`). Whether `PointBlowUpHProj` could instead be **proved** was checked: it
+needs the construction of the blowing up (relative `Proj` of the Rees algebra, glued over an
+affine cover) and an embedding of it into some `𝐏ᴺ_O`. Neither is available in Mathlib, so this
+is out of reach here.
 -/
 
 noncomputable section
@@ -174,7 +184,7 @@ end HProj
 /-! ### The named statement and its equivalence with `PointBlowUpModel` -/
 
 /-- **Named statement `PointBlowUpHProj`** (published, **not verbatim**: assembled from
-[Stacks, Tags 01OG, 0806, 02NS, 087S, 01WE], quoted in the module docstring). For a Noetherian
+[Stacks, Tags 01OG, 0806, 02NS, 01W9, 0C4P, 087S], quoted in the module docstring). For a Noetherian
 ring `O`, a Noetherian scheme `X` with an H-projective `s : X ⟶ Spec O` and a closed point `x`
 of `X`, there is a blowing up `b : X' ⟶ X` at `x` such that `b ≫ s` is H-projective. Equivalent
 to `PointBlowUpModel` (`pointBlowUpModel_of_hProj`, `pointBlowUpHProj_of_model`, proved). -/
