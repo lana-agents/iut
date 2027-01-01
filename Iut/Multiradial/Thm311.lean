@@ -9,6 +9,7 @@ import Iut.Multiradial.Kummer.FrobThetaV
 import Iut.Multiradial.Kummer.PacketLogLink
 import Iut.Multiradial.Kummer.PacketLogLinkBorel
 import Iut.Multiradial.Kummer.PacketLogLinkMulti
+import Iut.Multiradial.Kummer.PsiLGPAction
 import Iut.Multiradial.Kummer.PsiLGPKummer
 import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
@@ -299,7 +300,21 @@ class of `Π_v` with `gaussEt` only through that identity (the constructions are
 independent); it does **not** compute `Ψ⊥_LGP` from `Π_v`: `gaussEt` is still **defined** from
 `D.qroot`, only its `ℓ`-th power up to the undetermined
 sign `svSign` enters, and only on an open subgroup, modulo `m + 1` (which does not determine
-`gaussEt`). -/
+`gaussEt`).
+
+Fifth conjunct (WP-GAP7, datum (b), "equipped with a(n) [multiplicative] action on
+`⊗_j I^ℚ(S±_{j+1,j}; n,◦D⊢_v)`"; IUT III Thm. 3.11 (i)(b), Prop. 3.4): for every prime `p`, index
+`j` (label `j + 1 ∈ F*_l`) and choice `c` of places over `p` for the labels of the capsule
+`S±_{j+2}`, `Kummer.PsiLGPActV j c` (proved by `Kummer.psiLGPActV`, **no input from `h`**). The
+action `Kummer.psiLGPAct j c` of `Ψ⊥_LGP(v)`, `v = c (j + 1)`, on the summand `⊗_t K_{c t}` is
+**by construction** (the `j`-th component read back in `K_v` through the inverse Kummer
+isomorphism, in the factor labelled `j + 1`). **Proved** at `v ∈ V^bad`: it is faithful;
+`y = κ(ζ)·γ^N` changes the normalised log-volume of every region of positive finite measure by
+`−N·(j+1)²·ord_p(q_v)·log p` (IUT IV Prop. 1.4 and the Haar modulus); `ord_p(q_v) > 0`; `y` is a
+unit iff its action preserves the integral structure `(R_I)^∼` of the summand. **Not:** the
+action on the mono-analytic packets of `D⊢`-prime-strips (the summand is the model, read through
+WP-A3's identifications), the log-shell integral structure of Prop. 3.2 (ii), (Ind2)-equivariance,
+`Ψ⊥_LGP` computed from `Π_v` (`γ` is still defined from `D.qroot`). -/
 def Thm311i (h : Phase1Hyp D) : Prop :=
   Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D) ∧
     (∀ n n' : ℤ, restrict0 '' etalePicture D n n' = biCoric h.1 (n, 0) (n', 0) ∧
@@ -308,8 +323,10 @@ def Thm311i (h : Phase1Hyp D) : Prop :=
     (∀ n n' : ℤ, restrictAll '' etalePicture D n n' = biCoricAll h.1 (n, 0) (n', 0) ∧
       ∀ c ∈ biCoricAll h.1 (n, 0) (n', 0), ∃ f ∈ etalePicture D n n', restrictAll f = c ∧
         MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')) ∧
-    ∀ (v : Vnon D) (hv : v ∈ D.VBad) (j : Fin (Iut.Wall.nC D)) (m : ℕ),
-      MonoTheta.PsiGaussFromPiV hv j m
+    (∀ (v : Vnon D) (hv : v ∈ D.VBad) (j : Fin (Iut.Wall.nC D)) (m : ℕ),
+      MonoTheta.PsiGaussFromPiV hv j m) ∧
+    ∀ (p : Nat.Primes) (j : Fin (Iut.Wall.nC D)) (c : Fin (j.1 + 1 + 1) → LogShell.Vp D p),
+      Kummer.PsiLGPActV j c
 
 /-- **IUT III, Theorem 3.11 (ii), the pieces that are currently formalised**, for the `n`-th
 column `m ↦ ht D (n, m)` of WP-Λ's log-theta-lattice and the raw output at `Prc(n,∘D⊢_T)`.
@@ -654,7 +671,8 @@ variable {D}
 /-- (i) of `thm311`: `thm311_i`. -/
 theorem thm311_i_of_phase1Hyp (h : Phase1Hyp D) : Thm311i D h :=
   ⟨(thm311_i h.1).1, (thm311_i h.1).2.1, (thm311_i h.1).2.2, fun v hv j m =>
-    MonoTheta.psiGaussFromPiV hv (h.1.pivCountable v hv) (h.1.pivGalSurj v hv) j m⟩
+    MonoTheta.psiGaussFromPiV hv (h.1.pivCountable v hv) (h.1.pivGalSurj v hv) j m,
+    fun _ j c => Kummer.psiLGPActV j c⟩
 
 /-- (ii) of `thm311`: the WP-K and WP-ii lemmas at the `n`-th column, conjoined (there is no
 single `thm311_ii`). -/
@@ -709,14 +727,16 @@ image of the field-side `Ψ⊥` (not computed from the theta class of `Π_v`), w
 horizontal arrows, the archimedean portion of the
 horizontal ones being full by construction (WP-GAP adds to (i) the comparison
 `MonoTheta.PsiGaussFromPiV` of the Gaussian element of `Ψ^⊥_LGP` with the theta class of `Π_v`,
-on open subgroups, for `gaussEt^ℓ` up to sign); (ii) and (iii) are conjunctions of partial results,
-several of which hold by construction or by definition (labelled in `Thm311ii`, `Thm311iii`),
-with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
-of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
-`π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
-stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous); its
-cyclotomic-rigidity part `Kummer.Thm311iiicCycV` is an implication from three inputs not in
-`Phase1Hyp` (`Phase1HypCyc`, `thm311_cyc`).
+on open subgroups, for `gaussEt^ℓ` up to sign; WP-GAP7 adds the multiplicative action
+`Kummer.PsiLGPActV` of `Ψ^⊥_LGP` on the model packet summands: faithful, with its log-volume change
+`−N·(j+1)²·ord_p(q_v)·log p`, the action itself by construction); (ii) and (iii) are
+conjunctions of partial results, several of which hold by construction or by definition
+(labelled in `Thm311ii`, `Thm311iii`), with the Frobenius-like sides taken from the model;
+(iii) is only (a), the `F_mod`-insulation of (d) and the κ-coric part of (d) for the genuine pair
+(not reconstructed from an abstract `π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a
+part of (c) at `V^bad` that is stated with `ThetaYddCompatV` (inside the conjunct; proved by
+`thetaYddCompatV`, not vacuous); its cyclotomic-rigidity part `Kummer.Thm311iiicCycV` is an
+implication from three inputs not in `Phase1Hyp` (`Phase1HypCyc`, `thm311_cyc`).
 `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
 (d)–(f) record model), but no `D` is shown to satisfy the hypothesis, so `thm311` may be

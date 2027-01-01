@@ -137,6 +137,17 @@ these assertions."
    `Π_v`: `gaussEt` is still defined from `D.qroot`; only `gaussEt^ℓ`, the sign `svSign = ±1`
    undetermined; only on an open subgroup and modulo `m+1`, which does not determine `gaussEt`;
    `gaussValPiV` (the right-hand side) is a definition.
+5. (WP-GAP7, #170) Datum (b), "equipped with a(n) [multiplicative] action on `∏_j I^ℚ(S±_{j+1,j}; n,◦D⊢_v)`"
+   (l.8984–8988; Prop. 3.4, l.5809–5817): for every prime `p`, index `j` (label `j+1`) and places
+   `c : Fin (j+2) → V_p` of the capsule `S±_{j+2}`, `Kummer.PsiLGPActV j c` (`Kummer/PsiLGPAction.lean`; proved by
+   `Kummer.psiLGPActV`, **no input from `Phase1Hyp`**). The action `Kummer.psiLGPAct j c` of `Ψ⊥_LGP(v)`,
+   `v = c (j+1)`, on the summand `⊗_t K_{c t}` is **by construction** (the `j`-th component read back in `K_v^×`
+   through the inverse Kummer isomorphism, placed in the factor labelled `j+1`). **Proved** at `v ∈ V^bad`:
+   the action is faithful; `y = κ(ζ)·γ^N` changes the normalised log-volume of every region of positive finite
+   measure by `−N·(j+1)²·ord_p(q_v)·log p` (Haar modulus; IUT IV Prop. 1.4); `ord_p(q_v) > 0`; `y` is a unit
+   iff its action preserves `(R_I)^∼`. **Not:** the mono-analytic packets of `D⊢`-strips (the summand is the
+   model, in whose coordinates `packetVol` measures), the log-shell integral structure of Prop. 3.2 (ii),
+   (Ind2)-equivariance; `γ` is still defined from `D.qroot`, so the volume formula is about that `q_v`.
 
 ### 1.2 `Thm311ii D h`: pieces of Theorem 3.11 (ii) (`Kummer/Lattice.lean`, `Kummer/Thm311ii.lean`)
 
@@ -203,7 +214,7 @@ only through its unit portion.
 | raw output `n,∘R^LGP`, (a) | `Raw.shellsF`, `volF`, `integralF`, `nvolF` | log-shells at all places with the genuine (Ind2)-action; packet log-volumes, integral structures `I ⊆ I^ℚ` and procession-normalised volumes at `V^non`; since WP-ARC the regions of the archimedean tensor packets (`Raw.arcIntegralF`, the unit ball of the tensor Hermitian metric; since WP-RAW4 (#114) on the genuine packets `LogShell.ArcPacket P j`, naturality **proved**). Since WP-ARC2 (#98) the procession-normalised log-volumes of the archimedean packets (`Raw.arcNvolF`, `LogShell.arcProcVol`; packet-normalisation and invariance under the readings proved; `μ^log(I) = 0` and naturality **by construction**; normalised by the mono-analytic `I`, not the holomorphic `O`). Since WP-RAW3 (#93) the copies of `Ism` act on the packets at `V^non` (`LogShell.ismPacket`, through the comparison `unitsQToTilde`, `LogShell/IsmField.lean`; depends on the (Ind2)-element only through its copies at `P_{j,t,v}`, `v ∣ p`, read through chosen identifications) and fix `I(P_j)_p`, the packet log-volumes and the procession-normalised log-volumes (`raw_ind2_fixed`, **proved**; the paper does not state this separately, it is implicit in Thm 3.11 (i)(a) and Prop 3.9 (ii)). Since WP-RAW4 (#114) the `ℤ/2`-copies act on the genuine archimedean packets (complex conjugation on the summands; equivariance and the compatibility with the action on the log-shells proved) and fix `I(S_j; P_∞)` and the archimedean log-volumes (`raw_ind2_fixed`, **proved**). The datum (a) is the whole log-shell, so the possible region is everything (**by construction**) |
 | (b) | `Raw.gaussF` | WP-B2b's semi-simplified Gaussian monoids `Ψ^ss_gau` with formal values `j² log p_v` at all `v ∈ V^non`. **This is not** the splitting monoid `Ψ^⊥_LGP` of Prop 3.5 (ii)(c): no theta values, no log-link, not inside the packets. Since WP-RAW3 (#93) also (b') `Raw.splitPosF` (`RawSplit.lean`): positions in the packets of the splitting monoids at `V^bad`, at every label `t ≤ j`; naturality proved, independence of the identifications **by construction**; `Ism` acts by images; no multiplicative action. Since WP-PSI (#109) the datum is the étale-like `Ψ^⊥_LGP = PsiLGP.psiLGP` (Kummer classes in `∏_j H¹(G_w, Ẑ(1))`) read through the inverse Kummer isomorphism; equal as a set to the positions of the field-side `Ψ⊥ = μ_{2l}·(q_w^{j²})^ℕ` (`Raw.splitPosRun_eq_perpAt`, proved from the injectivity of the Kummer map). Its Gaussian element is **defined** from `D.qroot`, not computed from the theta class of `Π_w`. The theta class `thetaClassV` (WP-B0c) exists, conditional on `ThetaYddCompatV` (flagged until WP-YDD; proved since, `thetaYddCompatV`); it is not used in the raw output, but since WP-GAP (#158) the fourth conjunct of `Thm311i` compares it with the Gaussian element (`gaussEt^ℓ` up to sign, on open subgroups, `MonoTheta.PsiGaussFromPiV`) |
 | (c) | `Raw.modF`, `modPosF` | `M^⊛_MOD(∘D^⊚) ⊆ ∏_v K_v`, one copy, **the same for every input** (**by construction**); positions in the packets read through all identifications (union over them, **by construction**); since WP-RAW4 (#114) also at `v_ℚ = ∞` (`Raw.arcModPosF`, positions in the archimedean packets through all identifications and continuous embeddings `K_v → ℂ`; independence of the identifications and `ℤ/2`-invariance **by construction**, only the relabelling is proved). **Missing:** the Frobenioids `F^⊛_MOD ≅ F^⊛_mod`, the per-label copies |
-| (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images; since WP-RAW3 (#93) on the packet components (a'), (a''), (a'''), (b'), (c') through `LogShell.ismPacket`; since WP-RAW4 (#114) on the archimedean components (a_∞), (a'''_∞), (c'_∞) through the `ℤ/2`-copies (only the angular inversion = complex conjugation; the radial-sign and `−1` copies of the paper's poly-automorphism, Prop 1.2 (vii), do not act, as in WP-A2's deviation note); **trivially on (b) `gaussF` and (c) `modF`**: they are not subsets of the packets, and the paper's (b), (c) are acted on only as subsets of the packets ((b'), (c'), (c'_∞) here, which are acted on). Not constructed: the multiplicative action of `Ψ⊥_LGP` |
+| (Ind2) | `LogShell.Ind2At P` | genuine copies of `Ism` and `ℤ/2`, built from the input. Acts on (a) by images; since WP-RAW3 (#93) on the packet components (a'), (a''), (a'''), (b'), (c') through `LogShell.ismPacket`; since WP-RAW4 (#114) on the archimedean components (a_∞), (a'''_∞), (c'_∞) through the `ℤ/2`-copies (only the angular inversion = complex conjugation; the radial-sign and `−1` copies of the paper's poly-automorphism, Prop 1.2 (vii), do not act, as in WP-A2's deviation note); **trivially on (b) `gaussF` and (c) `modF`**: they are not subsets of the packets, and the paper's (b), (c) are acted on only as subsets of the packets ((b'), (c'), (c'_∞) here, which are acted on). Not constructed: the multiplicative action of `Ψ⊥_LGP` (since WP-GAP7, #170, it exists on the model summands, `Kummer.psiLGPAct`, not as a component of the raw output; its (Ind2)-equivariance is not stated) |
 | lattice vertices `n,mHT` | `ht D a := HT.ofThetaData D` | the same Hodge theater (copies) at every vertex |
 | vertical arrows | `vert D a`: all `HTLogLink`s (`fullLogLink`) | built over WP-L's `logLink`, which uses the `D`-strip of the HT plus chosen Kummer identifications. The field `k∼` of each level is the model's, so log-link statements do not depend on the strip |
 | horizontal arrows | `horiz D a := thetaLink D 1` | WP-T's `Θ×μ_LGP`-link between the `F^{⊩▶×μ}`-strips `thetaPilotData D 1`, `qPilotData D`. **Built from `D` by formula, not from the vertices**; `thetaLink := Set.univ` (full poly-iso). At `V^arc` (WP-ARC): `horizArc`, the full poly-iso of the constituents carrying `D⊢_w` (**by construction**, not derived from `horiz`) |
@@ -216,7 +227,8 @@ only through its unit portion.
 - (i): `Ψ^⊥_LGP` computed from `Π_v` (WP-PSI has only its Kummer image, in the packets as (b'); WP-GAP's
   fourth conjunct of `Thm311i` compares its Gaussian element with the theta class of `Π_v`, for
   `gaussEt^ℓ` up to sign on open subgroups, which does not determine it) and
-  its multiplicative action on the packets; (b) `Ψ^ss_gau` inside the packets; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); at `V^arc`, `F^⊚|_v ≅ C_v` at the level of the orbispace `C_v` (WP-ARC2 has
+  its multiplicative action on the mono-analytic packets of `D⊢`-strips (WP-GAP7 has it on the model summands
+  `⊗_t K_{c t}`: faithful, with its log-volume change, the action by construction); (b) `Ψ^ss_gau` inside the packets; the Frobenioids of (c) and their global degrees (Prop 3.9 (iii)); at `V^arc`, `F^⊚|_v ≅ C_v` at the level of the orbispace `C_v` (WP-ARC2 has
   the `X_v`-level `F^⊚|_v ≅ F_v`, WP-ARC3 the `D-NF` arrow at that level, without `β ∈ Aut_ε(D^⊚)`).
 - (ii): at `V^arc`, the surjections `↠` of (Ind3) (Prop 3.5 (ii)(b)) beyond the `ℂ`-reading of WP-GAP6
   (the iterates of the log-link built from the vertical arrows, the Kummer isomorphism from the `F`-strips to
@@ -255,7 +267,8 @@ of `horizArc` on `D⊢_w` (`horizArcVdash_surjective`), hence `biCoricArc_eq_uni
 `biCoricAll_eq_univ` and the `V^arc`-part of the third conjunct of `Thm311i`; (WP-ARC3)
 `phiNFArc_eq_univ`, `HT.phiNFArcJ_eq_univ` (formal), so the lying-over of `ψ^NF` at `V^arc` is vacuous; (until WP-RAW4) `Raw.arcIntegralF_map_run` and `Raw.arcNvolF_map_run`
 (constant functors; since WP-RAW4 proved for the genuine archimedean packets); (WP-RAW4)
-`LogShell.arcPacketVolAt_arcIntegralAt` (`μ^log(I) = 0`, normalisation).
+`LogShell.arcPacketVolAt_arcIntegralAt` (`μ^log(I) = 0`, normalisation); (WP-GAP7) the action
+`Kummer.psiLGPAct` itself and `Kummer.psiLGPAct_psiLGPEquiv`.
 
 ---
 
@@ -403,7 +416,7 @@ EtThCor219Cyc hv N (thetaClassV hv N hY)`. In `thm311` its three inputs occur on
 the conjunct `Kummer.Thm311iiicCycV` of (iii).4 (below), so they are part of the statement, not assumed.
 `DeltaXTwoGenEtV` is not verbatim published, which is why the bundle is kept separate.
 
-**Conclusion, (i)** (`Thm311i D h`, four conjuncts since WP-GAP, #158):
+**Conclusion, (i)** (`Thm311i D h`, four conjuncts since WP-GAP, #158; five since WP-GAP7, #170):
 1. `Thm311iShape (raw D) (alg D) (coricProc D) (etalePicture D)`: `alg` is functorial in isomorphisms
    of inputs (`IsFunctorialAlg`), and for all `n n' : ℤ` and every `f ∈ etalePicture D n n'`,
    `MRRep.transport f (alg D (coricProc D n)) = alg D (coricProc D n')`. Here `alg D P` is the class of
@@ -424,6 +437,14 @@ the conjunct `Kummer.Thm311iiicCycV` of (iii).4 (below), so they are part of the
    `θ(γ) = gaussValPiV hv j m ψ σ _ · θ(γ₀)` (`θ` = `thetaClassPull` at level `m+1` of `thetaClassV`'s
    system; `gaussValPiV` = `ψ` of the value at `resOf ψ σ` of the `h1Proj` mod `m+1` of
    `(kum v (svSign hv) ^ (j+1) * gaussEt v j ^ l)⁻¹`).
+5. (WP-GAP7) For every `p : Nat.Primes`, `j : Fin (Iut.Wall.nC D)`, `c : Fin (j.1 + 1 + 1) → LogShell.Vp D p`:
+   `Kummer.PsiLGPActV j c`, i.e. if `v := (c (Fin.last _)).1` satisfies `IsBadK D (D.V.sectFin v)`, then
+   (a) `Kummer.psiLGPAct j c : PsiLGP.psiLGP v →* (LocalConstruct.Tensor D.Kt (.finite p) (cPl c))ˣ` is
+   injective; (b) for `ζ` with `ζ ^ (2 * D.ℓ) = 1`, `N : ℕ` and `X` with `0 < haar X < ⊤`,
+   `componentVol (psiLGPAct j c (psiLGPEquiv v (perpElt j c ζ hζ N)) • X) = componentVol X −
+   N·(j+1)²·ordp (D.qroot (D.V.sectFin v))·log p`; (c) `0 < ordp (D.qroot (D.V.sectFin v))`; (d) for every
+   `y ∈ psiLGP v`, `IsUnit y ↔ psiLGPAct j c y • integralAt = integralAt`. Here `psiLGPAct j c y` is
+   `incl` (factor `Fin.last`) of the `j`-th component of `psiLGPEquiv.symm y` (**by construction**).
 
 Both sides of 2 and 3 are full poly-isomorphisms (`biCoric_eq_univ`, `biCoricAll_eq_univ`). 4 is
 proved content (WP-PSI3–5 chain); its right-hand side `gaussValPiV` is a definition and `gaussEt` is
@@ -580,6 +601,17 @@ archimedean packets (a tensor-norm computation). What it does not assert: the it
 vertical arrows of the lattice, the Kummer isomorphism from the `F`-strips to the packets at `V^arc` is not
 constructed, nothing distinguishes the vertices. No new debt; `Phase1Hyp` unchanged; reached debts of
 `Plans/Phase1Closure.md` expected unchanged (not regenerated at this PR).)
+(WP-GAP7: (i) gained a 5th conjunct, `Kummer.PsiLGPActV j c`, the multiplicative action of `Ψ⊥_LGP` of datum
+(b), proved with no input from `Phase1Hyp`. How much this asserts: the action itself is a definition (inverse
+Kummer map, then the factor labelled `j+1` of the model summand `⊗_t K_{c t}`; this is the paper's "regard via
+the natural poly-isomorphisms as a subset equipped with a multiplicative action"). What is asserted about it
+and proved: it is faithful; the Gaussian element `γ` moves every region of positive finite measure by exactly
+`−(j+1)²·ord_p(q_v)·log p` in normalised log-volume, with `ord_p(q_v) > 0`, and the roots of unity by `0`; the
+units of `Ψ⊥_LGP` are exactly the elements preserving `(R_I)^∼`. What it does not assert: the action on the
+mono-analytic packets of `D⊢`-strips (the raw output's packets are identified with the model summands only
+through chosen identifications, WP-A3), the log-shell integral structure, (Ind2)-equivariance, anything about
+`Ψ⊥_LGP` computed from `Π_v` (`γ` is still defined from `D.qroot`). No new debt; `Phase1Hyp` unchanged; no
+debts.txt count changed; reached debts of `Plans/Phase1Closure.md` expected unchanged (not regenerated).)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 
