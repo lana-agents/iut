@@ -269,6 +269,7 @@ change of base point `η` to `Vg`). -/
 theorem divLineOrdV (hc : PivCountable D v) (hs : PivGalSurj D v) : DivLineOrdV hv :=
   divLineOrdV_of_decomp hc hs (decompOrdV hv)
 
+include hv in
 /-- **`ThetaCommTempV` without `DecompOrdV`** (proved reduction; not a proof of [EtTh]
 Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`, `PivCountable`,
 `PivGalSurj` (Phase I debts of `Π_v`). -/
