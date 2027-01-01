@@ -275,8 +275,8 @@ theorem thetaCommTempV_of_decomp (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXT
 /-- **`EtThCor219Cyc` at the theta class, with `ThetaCommTempV` from `DecompOrdV`** (a
 reduction, not a proof of [EtTh] Cor. 2.19(i)). Remaining inputs: `ThetaYddCompatV` (proved by
 `thetaYddCompatV`), `TempSlimPiX` (published), `PivCountable`, `PivGalSurj`,
-`NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DecompOrdV` (no published source, possibly
-false as formalised). -/
+`NikolovSegalLCSClosed`, `DeltaXTwoGenEtV` and `DecompOrdV` (proved: `decompOrdV`; see
+`etThCor219Cyc_thetaClassV_of_pi`). -/
 theorem etThCor219Cyc_thetaClassV_of_decomp {N : ℕ} [NeZero N] (h : ThetaYddCompatV hv)
     (hPX : TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v))
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hNS : NikolovSegalLCSClosed.{0})
