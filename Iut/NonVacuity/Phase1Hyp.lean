@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import Iut.Multiradial.PrimeStrip.BlowUpHProj
+import Iut.Multiradial.PrimeStrip.GoodModelHProj
 import Iut.Multiradial.PrimeStrip.Phase1Switch
 import Iut.Multiradial.Thm311
 import Iut.NonVacuity.ThetaData
@@ -140,25 +141,36 @@ def ModelTempAutExtends : Prop :=
       TempAutExtends X
 
 /-- **Good models (named statement, `D`-independent; assembled from published theorems, not
-verbatim)**: `RegularModelExists` over `O_{K_w}` for the ring of the Galois data of every model
-curve `X` over the completion `K_w` of a number field (`0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`): the
-statement of `PivRegularModel` (Lipman, Lichtenbaum, Zariski; dimension `2` **(verify)**) for all
-such `X`. Not proved. `PivRegularModel D v` is its instance at `X̲_v` (by definition). -/
+verbatim)**: `RegularModelExistsH` (the form of `RegularModelExists` without tfg's `ModelCode`:
+good models are H-projective `O`-schemes, WP-RMV, `PrimeStrip/GoodModelHProj.lean`) over
+`O_{K_w}` for the ring of the Galois data of every model curve `X` over the completion `K_w` of a
+number field (`0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`). Proved equivalent to the statement of
+`PivRegularModel` for all such `X` (`regularModelExists_iff`). Sources: [Stacks, Tag 0C2W]
+(Proposition 55.8.6, existence of a minimal (in particular regular, proper) model of a smooth
+projective curve), [Stacks, Tag 0C5P] (Lemma 54.16.11, projectivity) and Zariski's connectedness
+theorem; the dimension clause is implied by the other conditions (the dimension formula
+[Stacks, Tag 02JU]; `Plans/NonVacuity.md` §7.3). The identification of a good model with a
+regular proper model of the smooth compactification of `Spec B` is **not formalised**. Not
+proved. `PivRegularModel D v` follows from its instance at `X̲_v` (`pivRegularModel_of`). -/
 def ModelRegularModel : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlace K) (X : Orbicurve (completionAt K w)),
     0 < X.level → X.M ≤ X.torsion → X.pm = false →
-    RegularModelExists (canonicalValuationSubring (completionAt K w))
+    RegularModelExistsH (canonicalValuationSubring (completionAt K w))
       (Genuine.galoisData X.E X.level X.M false).R
 
 /-- **Resolution of indeterminacy (named statement, `D`-independent; assembled from published
-theorems, not verbatim)**: `ResolveIndeterminacy` over `O_{K_w}` for the ring of the Galois data
-of every model curve `X` over the completion `K_w` of a number field (`0 < ℓ`, `M ⊆ E[ℓ]`,
-`± = false`): the statement of `PivResolveIndet` ([Liu] Cor. 4.1.17, Thm. 9.2.7, Thm. 8.1.19) for
-all such `X`. Not proved. `PivResolveIndet D v` is its instance at `X̲_v` (by definition). -/
+theorems, not verbatim)**: `ResolveIndeterminacyH` (the form of `ResolveIndeterminacy` without
+tfg's `ModelCode`, WP-RMV, `PrimeStrip/GoodModelHProj.lean`) over `O_{K_w}` for the ring of the
+Galois data of every model curve `X` over the completion `K_w` of a number field (`0 < ℓ`,
+`M ⊆ E[ℓ]`, `± = false`). Proved equivalent to the statement of `PivResolveIndet` for all such `X`
+(`resolveIndeterminacy_iff`). Sources ([Liu] Cor. 4.1.17, Thm. 9.2.7, Thm. 8.1.19, numbering not
+checked; or [Stacks, Tags 0C5H, 0AGR] with the blow-up statements) in `Plans/NonVacuity.md` §7.3.
+Not proved. `PivResolveIndet D v` follows from its instance at `X̲_v`
+(`pivResolveIndet_of`). -/
 def ModelResolveIndet : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlace K) (X : Orbicurve (completionAt K w)),
     0 < X.level → X.M ≤ X.torsion → X.pm = false →
-    ResolveIndeterminacy (canonicalValuationSubring (completionAt K w))
+    ResolveIndeterminacyH (canonicalValuationSubring (completionAt K w))
       (Genuine.galoisData X.E X.level X.M false).R
 
 /-! ### Instantiation at `D` -/
@@ -175,16 +187,16 @@ theorem pivAbsGaloisTFG_of (h : CompletionAbsGaloisTFG) (v : Vnon D) : PivAbsGal
   h D.Kt (D.V.sectFin v)
 
 /-- `PivRegularModel D v` from `ModelRegularModel` (instantiation at `X̲_v`, with the proved
-`piToOnce_cond_Xv`). -/
+`piToOnce_cond_Xv`, and the proved equivalence `regularModelExists_iff`). -/
 theorem pivRegularModel_of (h : ModelRegularModel) (v : Vnon D) : PivRegularModel D v :=
   let hc := piToOnce_cond_Xv D v
-  h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2
+  regularModelExists_iff.2 (h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2)
 
 /-- `PivResolveIndet D v` from `ModelResolveIndet` (instantiation at `X̲_v`, with the proved
-`piToOnce_cond_Xv`). -/
+`piToOnce_cond_Xv`, and the proved equivalence `resolveIndeterminacy_iff`). -/
 theorem pivResolveIndet_of (h : ModelResolveIndet) (v : Vnon D) : PivResolveIndet D v :=
   let hc := piToOnce_cond_Xv D v
-  h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2
+  resolveIndeterminacy_iff.2 (h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2)
 
 /-- `DeltaCharacteristic D v` at every `v ∈ V^non` from `ModelAbsAnab138` and
 `ModelTempAutExtends` (the latter used only at `v ∈ V^bad`, with the Tate structure
