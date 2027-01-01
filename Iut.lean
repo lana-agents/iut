@@ -609,6 +609,7 @@ import Iut.Multiradial.ModFrob.Rlf
 import Iut.Multiradial.MonoTheta.AugPiToG
 import Iut.Multiradial.MonoTheta.ConstMult
 import Iut.Multiradial.MonoTheta.DecompLift
+import Iut.Multiradial.MonoTheta.DecompOrdGauss
 import Iut.Multiradial.MonoTheta.DeltaXFinGen
 import Iut.Multiradial.MonoTheta.DivLineDecomp
 import Iut.Multiradial.MonoTheta.DivLineLevel
