@@ -28,9 +28,10 @@ here is new mathematics. `thm311` is the conjunction of results proved in `Main.
 WP-Λ2), `Kummer/Lattice.lean` (WP-K), `Kummer/Thm311ii.lean` (WP-ii) and
 `Kummer/ThetaLink.lean` (WP-iii), with WP-IIID's κ-coric part of (iii)(d) and WP-IIIC's part of
 (iii)(c) at `V^bad` (`Kummer/Thm311iiic.lean`), and WP-GAP2's torsion and `×μ` part of (iii)(c), the
-partial (bv) at `J = Π_v` (`Kummer/Thm311iiicTors.lean`). A full account, with every deviation
-from the paper, is `Plans/Phase1Status.md`. There is no single theorem `thm311_ii` or
-`thm311_iii` in the library:
+partial (bv) at `J = Π_v` (`Kummer/Thm311iiicTors.lean`), and WP-CYCR's cyclotomic rigidity at the
+theta class as an implication from three inputs not in `Phase1Hyp` (`Kummer/Thm311iiicCyc.lean`).
+A full account, with every deviation from the paper, is `Plans/Phase1Status.md`. There is no
+single theorem `thm311_ii` or `thm311_iii` in the library:
 WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_ii_b_log`,
 `thm311_ii_c_nonInterference`, `thm311_ii_c_logKummer`, next to WP-K's `thm311_ii_a_upperSemi`,
 `thm311_ii_a_kummer`, `thm311_ii_b_equivariant`, `thm311_ii_c_MOD`), and WP-iii is partial
@@ -84,8 +85,13 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   `Ψ_F ≅ ∞Ψ_env` (proved; `κ(Θ_F) = ∞θ_env` holds **by definition**), and (WP-GAP3,
   `Kummer.Thm311iiicCnsV`) an injective Kummer map `∞Ψ^{×μ}_env → O^{×μ}(G_v)` with image exactly
   the lattice of `G_v` (level `J = Π_v`, through `K_v`; not the poly-isomorphism of Thm. 2.2 (ii)
-  onto `Ψ^ss_cns(†D⊢_△)^{×μ}_v`). The Frobenioid-theoretic
-  `Θ_v`, the cyclotomic rigidity (debt `EtThCor219Cyc`), (bv) (its level `J = Π_v` shadow,
+  onto `Ψ^ss_cns(†D⊢_△)^{×μ}_v`), and (WP-CYCR, `Kummer.Thm311iiicCycV`) the cyclotomic rigidity
+  at the theta class, [EtTh] Cor. 2.19 (i) (`EtThCor219Cyc hv N (thetaClassV hv N hY)`, every `N`),
+  as an **implication** from `NikolovSegalLCSClosed`, `TempSlimPiX` at `X̲_v` and `DeltaXTwoGenEtV`
+  (the last not verbatim published; vacuous if one fails; see `Phase1HypCyc`). The
+  Frobenioid-theoretic `Θ_v`, the reconstruction of `Π_μ` and `(l·Δ_Θ) ⥲ Π_μ` from an abstract
+  projective system (cyclotomic rigidity beyond one `N` at a time), (bv) (its level `J = Π_v`
+  shadow,
   `Thm311iiicTorsV`, and WP-GAPJ's direct limit over the levels `J_L = aug⁻¹(G_L)` on torsion,
   `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`), (dv), (b)
   and the rest of (d) are not done. Nothing at `V^arc`.
@@ -157,6 +163,14 @@ is now **proved** (WP-SGA, `Kappa.Genuine.absTopIIIThm19Rat`). The surjection is
 composed with conjugation by a chosen field isomorphism `\bar{L}_C ≃ K(Ē_mod)^alg` over `F̄(x)`.
 
 The bundle itself has the debts.txt line `Phase1Hyp`.
+
+**Not in `Phase1Hyp`** (WP-CYCR): `NikolovSegalLCSClosed` (published, Nikolov–Segal 2007),
+`TempSlimPiX` at `X̲_v` (published, [SemiAnbd] Ex. 3.10) and `DeltaXTwoGenEtV` ([SGA1] XIII 2.12
+only modulo an identification that is not formalised: **not verbatim published**) are bundled
+separately as `Phase1HypCyc D` (debts.txt `Phase1HypCyc`). In `thm311` they are only antecedents
+inside the conjunct `Kummer.Thm311iiicCycV`; `thm311_cyc` is the form under `Phase1Hyp D ∧
+Phase1HypCyc D`. Adding them to `Phase1Hyp` would make all of `thm311` conditional on a
+non-verbatim input used by one conjunct only.
 
 No IUT-internal claim and no flagged unpublished debt enters `Phase1Hyp` (the flagged debts
 that are not used, e.g. IUT I Cor. 5.3 (iv) at `V^bad`, are listed in `Plans/Phase1Status.md`
@@ -519,9 +533,18 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity (proved; Mathlib `DirectLimit`). This is (bv)
   with `μ(Ω)` in place of `Πμ ⊗ Q/Z` (no cyclotomic rigidity), over the `J_L` only (not all open
   `J`), and on torsion only (`κ` above is not extended onto `O^{×μ}(G_v)`).
-  Not stated: the cyclotomic rigidity (debt `EtThCor219Cyc`), the lifting of `Aut(Π_v)` to the
-  environments, (bv) with `Πμ ⊗ Q/Z` and the limit of the whole `∞Ψ_env`, (dv), the
-  poly-isomorphisms
+  The cyclotomic rigidity (WP-CYCR, `Kummer.Thm311iiicCycV`, proved by `Kummer.thm311iiicCycV`
+  from the same inputs, a pass-through of WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`): the
+  **implication** `NikolovSegalLCSClosed.{0} → TempSlimPiX (X̲_v) → DeltaXTwoGenEtV D v → ∀ N ≥ 1,
+  EtThCor219Cyc hv N (thetaClassV hv N hY)` ([EtTh] Cor. 2.19 (i) for the genuine environment
+  `envD` at the theta class and every environment isomorphic to it; substantive, not by
+  definition). Vacuous if an antecedent fails; `DeltaXTwoGenEtV` is published only modulo an
+  unformalised identification. Model caveat: at `η̈^Θ` itself (not its `ℓ`-th root) the pairing is
+  `ℓ` times an isomorphism. It is **not** used to upgrade the `μ(Ω)` of `Thm311iiicLimV` to
+  `Πμ ⊗ Q/Z`.
+  Not stated: the cyclotomic rigidity beyond one `N` at a time (reconstruction of `Π_μ`, discrete
+  rigidity), the lifting of `Aut(Π_v)` to the environments, (bv) with `Πμ ⊗ Q/Z` and the limit
+  of the whole `∞Ψ_env`, (dv), the poly-isomorphisms
   `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
@@ -588,10 +611,10 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 /-- (iii) of `thm311`: the two WP-iii results, `Kummer.thm311_iii_a` and
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
-`Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV` and
-WP-GAPJ's `Kummer.thm311iiicLimV` (all five from the WP-PLC conjuncts (via `PivCountable`),
-`PivGalSurj` in `Phase1StripHyp`),
-conjoined. -/
+`Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV`,
+WP-GAPJ's `Kummer.thm311iiicLimV` and WP-CYCR's `Kummer.thm311iiicCycV` (all six from the WP-PLC
+conjuncts (via `PivCountable`), `PivGalSurj` in `Phase1StripHyp`; the last an implication from
+three further inputs, see `Phase1HypCyc`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
@@ -619,7 +642,9 @@ several of which hold by construction or by definition (labelled in `Thm311ii`, 
 with the Frobenius-like sides taken from the model; (iii) is only (a), the `F_mod`-insulation
 of (d) and the κ-coric part of (d) for the genuine pair (not reconstructed from an abstract
 `π₁(†D^⊚)`; no labels, no Kummer classes), at `V^non`, and a part of (c) at `V^bad` that is
-stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous).
+stated with `ThetaYddCompatV` (inside the conjunct; proved by `thetaYddCompatV`, not vacuous); its
+cyclotomic-rigidity part `Kummer.Thm311iiicCycV` is an implication from three inputs not in
+`Phase1Hyp` (`Phase1HypCyc`, `thm311_cyc`).
 `InitialThetaData` is nonempty
 (`Iut.NonVacuity.exists_initialThetaData`; as formalised: Def. 3.1 (a)–(c) literal,
 (d)–(f) record model), but no `D` is shown to satisfy the hypothesis, so `thm311` may be
@@ -648,8 +673,9 @@ variable (D) in
 Kept separate from `Phase1Hyp` because of 3.; `thm311` does not take it (its conjunct
 `Kummer.Thm311iiicCycV` is an implication from these inputs at `v`). -/
 def Phase1HypCyc : Prop :=
-  NikolovSegalLCSClosed.{0} ∧ ∀ (v : Vnon D) (hv : v ∈ D.VBad),
-    TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v) (Vv_comap D v) ∧
+  EtaleTheta.Env.NikolovSegalLCSClosed.{0} ∧ ∀ (v : Vnon D) (hv : v ∈ D.VBad),
+    EtaleTheta.TateObject.TempSlimPiX (R := (DGv D v).R) (A := (DGv D v).A) (Vv D v)
+        (Vv_comap D v) ∧
       DeltaXTwoGenEtV D v
 
 /-- **[EtTh] Cor. 2.19 (i) (cyclotomic rigidity) at the theta class of the genuine `Π_v`, for

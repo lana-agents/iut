@@ -72,10 +72,10 @@ true (SGA1 plus the unformalised identification), not proved.
   (ii) discrete rigidity, is not stated).
 * Not an upgrade of WP-GAPJ's torsion limit `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)` to `Π_μ ⊗ ℚ/ℤ`: at the
   theta class `η̈^Θ` (not its `ℓ`-th root, model caveat) the cyclotomic rigidity pairing is `ℓ`
-  times an isomorphism `l·Δ_Θ ⊗ ℤ/N ≅ μ_N`, so it does not identify `μ_N(Ω_v)` with a group-theoretic
-  cyclotome of `Π_v` for `ℓ ∣ N`; even for `ℓ ∤ N` the surjectivity of the pairing (Weil pairing)
-  and the compatibility over `N` are not formalised. The Kummer classes of WP-GAP2/GAP3/GAPJ keep
-  the field-theoretic `μ(K_v)`, `μ(Ω)`.
+  times an isomorphism `l·Δ_Θ ⊗ ℤ/N ≅ μ_N`, so it does not identify `μ_N(Ω_v)` with a
+  group-theoretic cyclotome of `Π_v` for `ℓ ∣ N`; even for `ℓ ∤ N` the surjectivity of the pairing
+  (Weil pairing) and the compatibility over `N` are not formalised. The Kummer classes of
+  WP-GAP2/GAP3/GAPJ keep the field-theoretic `μ(K_v)`, `μ(Ω)`.
 -/
 
 noncomputable section
