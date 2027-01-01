@@ -619,6 +619,7 @@ import Iut.Multiradial.MonoTheta.Genuine
 import Iut.Multiradial.MonoTheta.GenuineCyc
 import Iut.Multiradial.MonoTheta.GenuineRigidity
 import Iut.Multiradial.MonoTheta.KummerInj
+import Iut.Multiradial.MonoTheta.KummerLevel
 import Iut.Multiradial.MonoTheta.KummerLim
 import Iut.Multiradial.MonoTheta.PsiGaussPiV
 import Iut.Multiradial.MonoTheta.Rigidity
