@@ -3,6 +3,8 @@ Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Multiradial.PrimeStrip.BlowUpHProj
+import Iut.Multiradial.PrimeStrip.GoodModelHProj
 import Iut.Multiradial.PrimeStrip.Phase1Switch
 import Iut.Multiradial.Thm311
 import Iut.NonVacuity.ThetaData
@@ -23,7 +25,9 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
 
 * Independent of `D` (passed through unchanged): `hDGC` (`∀ k, RelIsomDGC.Exists k`),
   `CanLift27ArithNonCMAlgClosed`, `SmoothCurvePi1TFG.{0}`, `SteinFactorisationAffine.{0}`,
-  `BlowUp.ElimIndetBlowUp.{0}`, `BlowUp.PointBlowUpModel.{0}`.
+  `BlowUp.ElimIndetBlowUp.{0}`. Also `BlowUp.PointBlowUpModel.{0}`, which since WP-RMV is
+  obtained from the input `BlowUp.PointBlowUpHProj.{0}` (the same statement for H-projective
+  `O`-schemes instead of tfg's `ModelCode`; **proved equivalent**, `PrimeStrip/BlowUpHProj.lean`).
 * Dependent on `D`, each replaced by a `D`-independent statement of which it is an instance:
   * `hEl : IsVeryElastic (GalG (Fmod D) D.Fbar)` depends on `D` only through the number field
     `F_mod` and the algebraic closure `F̄`. Instance of `NFGaloisVeryElastic` (all number fields,
@@ -37,12 +41,16 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
   * `PivRegularModel D v`, `PivResolveIndet D v` depend on `D` only through `K_v` and the model
     orbicurve `X̲_v = (E_v, ℓ, M, false)` (through the ring `R` of its Galois data `DGv D v`).
     Instances of `ModelRegularModel`, `ModelResolveIndet` (every completion `K_w` of every number
-    field, every model curve `X` over `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`). These have
+    field, every model curve `X` over `K_w` with `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`), up to the
+    proved equivalences `regularModelExists_iff`, `resolveIndeterminacy_iff` (since WP-RMV they
+    are stated for H-projective `O`-schemes, without tfg's `ModelCode`). These have
     the status of the `D`-dependent statements they replace: **assembled from published
     theorems, not verbatim** (Lipman, Lichtenbaum, Zariski; [Liu] Thm. 9.2.7; see
     `PivRegularModel`, `PivResolveIndet`), and now stated in a generality (all such `X`, not only
-    the `X̲_v` at `V^bad`, i.e. also good reduction) that the sources cover but that is **not
-    checked** against tfg's `ModelCode` beyond what WP-PLC checked.
+    the `X̲_v` at `V^bad`, i.e. also good reduction) that the sources cover. The identification
+    of tfg's `ModelCode` with H-projective `O`-schemes is proved (WP-RMV); the identification of
+    a good model with a regular proper model of the smooth compactification of `Spec B` is not
+    formalised (`Plans/NonVacuity.md` §7.3).
   * `DeltaCharacteristic D v` (every `v ∈ V^non`) depends on `D` through `Π_v → G_v`. Proved here
     (by the existing `deltaCharacteristic_of_deltaCharacteristicEt`, MR13/MR2) from two
     `D`-independent statements about model curves over `K_w` (same class of `X` as above):
@@ -67,8 +75,8 @@ So the proof of `phase1Hyp_of_published` is pure instantiation plus the existing
 `0 < ℓ`, `M ⊆ E[ℓ]`, `± = false` for `X̲_v`, proved, IUT I Def. 3.1 (d)) and the definitional
 unfolding `K_v = completionAt K (sectFin v)`. It is **not** a proof of any of the paper
 statements: each `D`-dependent conjunct is obtained **by instantiation** of the corresponding
-`D`-independent hypothesis (by definition for `hEl`, `PivAbsGaloisTFG`, `PivRegularModel`,
-`PivResolveIndet`).
+`D`-independent hypothesis (by definition for `hEl`, `PivAbsGaloisTFG`; for `PivRegularModel`,
+`PivResolveIndet` followed by the proved `ModelCode` bridges of WP-RMV).
 
 ## The remaining vacuity risk
 
@@ -76,8 +84,9 @@ statements: each `D`-dependent conjunct is obtained **by instantiation** of the 
 verbatim (up to formalisation): `hDGC`, `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`,
 `ElimIndetBlowUp` ((verify) on "agree"), `SteinFactorisationAffine`, `ModelAbsAnab138` (modulo the
 `π₁` identification); published with an identification **(verify)**: `CanLift27ArithNonCMAlgClosed`
-(Sijsling's table); not verbatim: `SmoothCurvePi1TFG`, `PointBlowUpModel`, `ModelRegularModel`,
-`ModelResolveIndet`, `ModelTempAutExtends` (the last **possibly false as formalised**, see above).
+(Sijsling's table); not verbatim: `SmoothCurvePi1TFG`, `PointBlowUpHProj` (an assembly of five
+verbatim Stacks statements), `ModelRegularModel`, `ModelResolveIndet`, `ModelTempAutExtends` (the
+last **possibly false as formalised**, see above).
 -/
 
 noncomputable section
@@ -139,25 +148,36 @@ def ModelTempAutExtends : Prop :=
       TempAutExtends X
 
 /-- **Good models (named statement, `D`-independent; assembled from published theorems, not
-verbatim)**: `RegularModelExists` over `O_{K_w}` for the ring of the Galois data of every model
-curve `X` over the completion `K_w` of a number field (`0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`): the
-statement of `PivRegularModel` (Lipman, Lichtenbaum, Zariski; dimension `2` **(verify)**) for all
-such `X`. Not proved. `PivRegularModel D v` is its instance at `X̲_v` (by definition). -/
+verbatim)**: `RegularModelExistsH` (the form of `RegularModelExists` without tfg's `ModelCode`:
+good models are H-projective `O`-schemes, WP-RMV, `PrimeStrip/GoodModelHProj.lean`) over
+`O_{K_w}` for the ring of the Galois data of every model curve `X` over the completion `K_w` of a
+number field (`0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`). Proved equivalent to the statement of
+`PivRegularModel` for all such `X` (`regularModelExists_iff`). Sources: [Stacks, Tag 0C2W]
+(Proposition 55.8.6, existence of a minimal (in particular regular, proper) model of a smooth
+projective curve), [Stacks, Tag 0C5P] (Lemma 54.16.11, projectivity) and Zariski's connectedness
+theorem; the dimension clause is implied by the other conditions (the dimension formula
+[Stacks, Tag 02JU]; `Plans/NonVacuity.md` §7.3). The identification of a good model with a
+regular proper model of the smooth compactification of `Spec B` is **not formalised**. Not
+proved. `PivRegularModel D v` follows from its instance at `X̲_v` (`pivRegularModel_of`). -/
 def ModelRegularModel : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlace K) (X : Orbicurve (completionAt K w)),
     0 < X.level → X.M ≤ X.torsion → X.pm = false →
-    RegularModelExists (canonicalValuationSubring (completionAt K w))
+    RegularModelExistsH (canonicalValuationSubring (completionAt K w))
       (Genuine.galoisData X.E X.level X.M false).R
 
 /-- **Resolution of indeterminacy (named statement, `D`-independent; assembled from published
-theorems, not verbatim)**: `ResolveIndeterminacy` over `O_{K_w}` for the ring of the Galois data
-of every model curve `X` over the completion `K_w` of a number field (`0 < ℓ`, `M ⊆ E[ℓ]`,
-`± = false`): the statement of `PivResolveIndet` ([Liu] Cor. 4.1.17, Thm. 9.2.7, Thm. 8.1.19) for
-all such `X`. Not proved. `PivResolveIndet D v` is its instance at `X̲_v` (by definition). -/
+theorems, not verbatim)**: `ResolveIndeterminacyH` (the form of `ResolveIndeterminacy` without
+tfg's `ModelCode`, WP-RMV, `PrimeStrip/GoodModelHProj.lean`) over `O_{K_w}` for the ring of the
+Galois data of every model curve `X` over the completion `K_w` of a number field (`0 < ℓ`,
+`M ⊆ E[ℓ]`, `± = false`). Proved equivalent to the statement of `PivResolveIndet` for all such `X`
+(`resolveIndeterminacy_iff`). Sources ([Liu] Cor. 4.1.17, Thm. 9.2.7, Thm. 8.1.19, numbering not
+checked; or [Stacks, Tags 0C5H, 0AGR] with the blow-up statements) in `Plans/NonVacuity.md` §7.3.
+Not proved. `PivResolveIndet D v` follows from its instance at `X̲_v`
+(`pivResolveIndet_of`). -/
 def ModelResolveIndet : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlace K) (X : Orbicurve (completionAt K w)),
     0 < X.level → X.M ≤ X.torsion → X.pm = false →
-    ResolveIndeterminacy (canonicalValuationSubring (completionAt K w))
+    ResolveIndeterminacyH (canonicalValuationSubring (completionAt K w))
       (Genuine.galoisData X.E X.level X.M false).R
 
 /-! ### Instantiation at `D` -/
@@ -174,16 +194,16 @@ theorem pivAbsGaloisTFG_of (h : CompletionAbsGaloisTFG) (v : Vnon D) : PivAbsGal
   h D.Kt (D.V.sectFin v)
 
 /-- `PivRegularModel D v` from `ModelRegularModel` (instantiation at `X̲_v`, with the proved
-`piToOnce_cond_Xv`). -/
+`piToOnce_cond_Xv`, and the proved equivalence `regularModelExists_iff`). -/
 theorem pivRegularModel_of (h : ModelRegularModel) (v : Vnon D) : PivRegularModel D v :=
   let hc := piToOnce_cond_Xv D v
-  h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2
+  regularModelExists_iff.2 (h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2)
 
 /-- `PivResolveIndet D v` from `ModelResolveIndet` (instantiation at `X̲_v`, with the proved
-`piToOnce_cond_Xv`). -/
+`piToOnce_cond_Xv`, and the proved equivalence `resolveIndeterminacy_iff`). -/
 theorem pivResolveIndet_of (h : ModelResolveIndet) (v : Vnon D) : PivResolveIndet D v :=
   let hc := piToOnce_cond_Xv D v
-  h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2
+  resolveIndeterminacy_iff.2 (h D.Kt (D.V.sectFin v) (Xv D v) hc.1 hc.2.1 hc.2.2)
 
 /-- `DeltaCharacteristic D v` at every `v ∈ V^non` from `ModelAbsAnab138` and
 `ModelTempAutExtends` (the latter used only at `v ∈ V^bad`, with the Tate structure
@@ -202,11 +222,11 @@ module docstring for the status of each hypothesis). -/
 theorem phase1StripHyp_of_published (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0}) :
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0}) :
     Phase1StripHyp D :=
   ⟨deltaCharacteristic_of D hΔ hT, fun v _ =>
     ⟨⟨pivAbsGaloisTFG_of D hG v, pivRegularModel_of D hR v, pivResolveIndet_of D hI v⟩,
-      hC, hS, hEI, hBU⟩⟩
+      hC, hS, hEI, BlowUp.pointBlowUpModel_of_hProj hBU⟩⟩
 
 /-- **`Phase1Hyp D` for every `D : InitialThetaData.{0}` from `D`-independent statements**
 (instantiation; none of the twelve hypotheses is proved; status of each in the module docstring).
@@ -214,7 +234,7 @@ theorem phase1StripHyp_of_published (hΔ : ModelAbsAnab138) (hT : ModelTempAutEx
 theorem phase1Hyp_of_published (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
     (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hCL : CanLift27ArithNonCMAlgClosed) : Phase1Hyp D :=
   ⟨phase1StripHyp_of_published D hΔ hT hG hR hI hC hS hEI hBU, isVeryElastic_Fmod D hEl, hDGC,
@@ -226,7 +246,7 @@ Conditional on the twelve `D`-independent hypotheses, none proved (module docstr
 theorem exists_phase1Hyp (hΔ : ModelAbsAnab138) (hT : ModelTempAutExtends)
     (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
     (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
-    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpModel.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
     (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (hCL : CanLift27ArithNonCMAlgClosed) : ∃ D : InitialThetaData.{0}, Phase1Hyp D :=
   let ⟨D, _⟩ := exists_initialThetaData
