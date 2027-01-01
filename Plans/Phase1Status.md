@@ -53,12 +53,14 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   `Iut.NonVacuity.exists_phase1Hyp` proves `∃ D, Phase1Hyp D`, from hypotheses that do not mention `D`
   (`Iut/NonVacuity/Phase1Hyp.lean`). Six of them are the `D`-independent conjuncts of `Phase1Hyp`
   (`hDGC`, `CanLift27ArithNonCMAlgClosed`, `SmoothCurvePi1TFG`, `SteinFactorisationAffine`,
-  `ElimIndetBlowUp`, `PointBlowUpModel`). The other six replace the `D`-dependent conjuncts. Each
+  `ElimIndetBlowUp`, and since WP-RMV (#173) `PointBlowUpHProj`, proved equivalent to the conjunct
+  `PointBlowUpModel` but stated without tfg's `ModelCode`). The other six replace the `D`-dependent conjuncts. Each
   `D`-dependent conjunct is obtained **by instantiation**, not by a proof of the paper statement:
   * `NFGaloisVeryElastic` for `hEl` ([AbsTopI] Thm 1.7 (iii), all number fields; published);
   * `CompletionAbsGaloisTFG` for `PivAbsGaloisTFG` (Jannsen–Wingberg, Diekert; published);
   * `ModelRegularModel` and `ModelResolveIndet` for `PivRegularModel` and `PivResolveIndet` (the same
-    statements for all model curves over completions of number fields; not verbatim);
+    statements for all model curves over completions of number fields, since WP-RMV for H-projective
+    `O`-schemes instead of `ModelCode`, proved equivalent; not verbatim; `Plans/NonVacuity.md` §7.3);
   * `ModelAbsAnab138` and `ModelTempAutExtends` for `DeltaCharacteristic`, through the existing
     `deltaCharacteristic_of_deltaCharacteristicEt`. The first is [AbsAnab] Lemma 1.3.8, published
     modulo the `π₁` identification. The second (stated for model curves with split multiplicative
@@ -69,7 +71,7 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
     profinite completion of the tempered group compatibly with `tempToEtale`.
 
   So the remaining vacuity risk lies in these twelve statements, chiefly in the five that are not
-  verbatim or carry a (verify) mark: `SmoothCurvePi1TFG`, `PointBlowUpModel`, `ModelRegularModel`,
+  verbatim or carry a (verify) mark: `SmoothCurvePi1TFG`, `PointBlowUpHProj`, `ModelRegularModel`,
   `ModelResolveIndet`, `ModelTempAutExtends`, and in two identifications: the one in
   `CanLift27ArithNonCMAlgClosed`, and the `π₁` identification in `ModelAbsAnab138` (the genuine
   `π₁` of the model as `π₁ᵉᵗ`, not formalised). (The former conjunct `CanLift27ArithNonCM`,
@@ -424,7 +426,8 @@ replaced `PivModelsCountable D v` (WP-PMC2, #154); `SteinFactorisationAffine` re
 (WP-SGF, #148), which had replaced `PivModelFibreTrans` (WP-MFT, #142; before, `PivGalSurj`, WP-GFSOI, #139).
 `PivGalSurj D v` and `PivModelFibreTrans D v` are derived (`Phase1StripHyp.pivGalSurj`,
 `Phase1StripHyp.pivModelFibreTrans`). `RegularModelExists`, hence `PivRegularModel`, also asks for a model of
-dimension `2`),
+dimension `2`; WP-RMV: this clause is implied by the others (paper argument via [Stacks, Tag 02JU],
+`Plans/NonVacuity.md` §7.3), so it does not strengthen the statement),
 (2) `Iut.HodgeTheater.Elastic.IsVeryElastic (GalG (Fmod D) D.Fbar)`,
 (3) `∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k`,
 (4) `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `AffOrbicurve.CanLift27ArithNonCM.{0}`,
