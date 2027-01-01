@@ -519,9 +519,9 @@ theorem resL_theta_pow_notMem (hθ : GeomNontriv aug PYdd θ) :
       (resL aug PYdd L θ N) ^ n ≠ 1
     rwa [resL, clsMapPi_apply, geomEval_clsMapOf _ _ N _ _ hg]
 
+omit [IsAlgClosed Ω] in
 /-- **Injectivity of the Kummer map of `L`**: `aug(Π_Ÿ ∩ J_L)` has finite index in `G_L` if
 `aug(Π_Ÿ)` has finite index in `G_k` (group theory: it is `aug(Π_Ÿ) ∩ G_L`). -/
-omit [IsAlgClosed Ω] in
 theorem finiteIndex_map_augL [(PYdd.map aug).FiniteIndex] :
     ((PYddL aug PYdd L).map (augL aug L)).FiniteIndex := by
   have e : (PYddL aug PYdd L).map (augL aug L) =
