@@ -293,6 +293,98 @@ theorem exists_evalSecPl (hHL : (galoisData E ℓ M false).HL = (galoisData E �
   rw [hval]
   exact ⟨⟨V', hV', hle, ηF, ê, hê, hêμ, hêL, hêr, τ, hτμ, hτ0, hτj, rfl⟩, hP V' hV' ηF τ hτTE⟩
 
+omit [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] in
+/-- **The coordinate of `X̲` is integral at a place over a Tate point** (`LiesOverExt`): it is a
+polynomial in the Tate coordinate `τ` (`omegaEquiv_xG_mem`), which lifts to the cover ring
+(`liftA₀_spec`), whose functions are integral at the place. -/
+theorem omegaEquiv_xG_mem_of_liesOverExt {K' : Type u} [NormedField K'] [NormedAlgebra K K']
+    [CompleteSpace K'] [IsUltrametricDist K'] {m : ℕ} [NeZero m] {u' : K'ˣ}
+    {hoff : OffOrbit (t.bc K') u'}
+    {hψ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hoff (psiN (t.bc K').tateCurve m) ≠ 0}
+    {A : ValuationSubring Ωq} (hlie : LiesOverExt h12 hoff hψ A) :
+    omegaEquiv hC (xG E) ∈ A := by
+  obtain ⟨hmem, -⟩ := hlie
+  have h := hmem (liftA₀ t.tateCurve m ⟨_, omegaEquiv_xG_mem hC⟩)
+  rwa [liftA₀_spec] at h
+
+variable {i : Kˣ}
+
+/-- **"There is an evaluation section over a point over the zero-labelled evaluation point, and
+the theta class along it is the Kummer character of `Θ̈(i)`"** (a definition, a statement;
+generic). There are a complete finite extension `K'/K`, a Tate point `u₀ ∈ K'^×` with
+`u₀^{2(j+1)} = i` (the evaluation point labelled `0` at level `j`, `evalPoint s i 0 = i`), a
+place `A₀` of `Ωq` over it (`LiesOverExt`), a finite `T ⊆ k̄` and a homomorphism
+`s : Fix(T) →* Π^tp_V` with `augT ∘ s = incl`, whose values are moved evaluation elements over
+`A₀` lying in `P`, such that the theta class mod `j + 1` at `s(σ)` is `σ(β)/β` for every
+`(j+1)`-th root `β ∈ k̄` of `Θ̈(i)`. -/
+def EvalSecZeroExtG (_hi : i ^ 2 = -1)
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (j : ℕ) : Prop :=
+  ∃ (K' : Type u) (_ : NormedField K') (_ : NormedAlgebra K K') (_ : CompleteSpace K')
+    (_ : IsUltrametricDist K') (_ : FiniteDimensional K K') (u₀ : K'ˣ)
+    (_ : u₀ ^ (2 * (j + 1)) = unitsBC i)
+    (A₀ : ValuationSubring Ωq) (hoff₀ : OffOrbit (t.bc K') u₀)
+    (hψ₀ : evalTate (t.bc K') (twelve_ne_zero_bc h12) hoff₀
+      (psiN (t.bc K').tateCurve (2 * (2 * (j + 1)))) ≠ 0),
+    haveI : NeZero (2 * (2 * (j + 1))) := ⟨by omega⟩
+    LiesOverExt h12 hoff₀ hψ₀ A₀ ∧
+    ∃ (T : Finset (kbar K (Ω E))) (sec : fixSub T →* TempPi (galoisData E ℓ M false) O V hV),
+      (∀ σ, augT (galoisData E ℓ M false) O V hV (sec σ) = σ) ∧
+      ∀ σ, ∃ (hγ : MovedEvalAtPl h2 h12 hs hO hgp hC hV j A₀ (sec σ)) (hP : sec σ ∈ P),
+        ∀ β : kbar K (Ω E), (β : Ω E) ^ (j + 1) = algebraMap K (Ω E) (etaleTheta t i) →
+          (β : Ω E) ≠ 0 →
+          ((Mu.val (ContH1.evalTriv (⟨sec σ, hP⟩ : P)
+            (MovedEvalAtPl.smul_mu h2 h12 hs hO hgp hC hV hγ)
+            (thetaClassPull h2 h12 hs hO hgp hC hV P h1 (j + 1))) : (Ω E)ˣ) : Ω E) =
+            ((((σ : Gk K (Ω E)) β : kbar K (Ω E))) : Ω E) / β
+
+set_option maxHeartbeats 4000000 in
+-- the chosen system at the concrete Tate-curve levels
+set_option synthInstance.maxHeartbeats 400000 in
+-- as for `exists_evalSecPl`
+include h2 in
+/-- **`EvalSecZeroExtG` holds** (proved from `hiso`, `hd`, `hP`; generic, no condition on roots
+of unity in `K`): the extension with `u₀` exists (`exists_finiteExt_roots`), the place over it
+carries the class value `Θ̈(i)` (`thetaSys_evalPlaces` at label `0`), the coordinate of `X̲` is
+integral there (`omegaEquiv_xG_mem_of_liesOverExt`), `exists_evalSecPl` gives the section and
+`thetaClassPull_movedEvalPl` the values. -/
+theorem evalSecZeroExtG_holds
+    (hHL : (galoisData E ℓ M false).HL = (galoisData E ℓ M false).H)
+    (hiso : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      Nonempty (tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV'))
+    (hd : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O),
+      TempDenseAt (galoisData E ℓ M false) O hV')
+    (hi : i ^ 2 = -1)
+    (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV)) (TE : Finset (Ω E))
+    (hP : ∀ (V' : ValuationSubring (Ω E)) (hV' : V'.comap (algebraMap K (Ω E)) = O)
+      (ηF : tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V hV ≅
+        tempFibre O (galoisData E ℓ M false).R (galoisData E ℓ M false).A V' hV')
+      (τ : decompositionGroup (galoisData E ℓ M false).R V'),
+      (∀ y ∈ TE, (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y) →
+      (PrimeStrip.FibreIso.conjEquiv ηF).symm (galoisToTempered O _ _ hV' τ) ∈ P)
+    (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (j : ℕ) :
+    EvalSecZeroExtG h2 h12 hs hO hgp hC hV hi P h1 j := by
+  haveI : NeZero (2 * (2 * (j + 1))) := ⟨by omega⟩
+  obtain ⟨K', iNF, iNA, iCS, iUD, iFD, -, u₀, -, hu₀⟩ :=
+    exists_finiteExt_roots t (2 * (j + 1)) (by omega) i i
+  have hu₀' : u₀ ^ (2 * (j + 1)) = unitsBC (evalPoint s i 0) := by
+    rw [hu₀]; congr 1; simp [evalPoint]
+  obtain ⟨A₀, hk₀, hoff₀, hψ₀, hlie₀, hfin₀, -, hA₀⟩ :=
+    thetaSys_evalPlaces h2 h12 hs O hO hi 0 j u₀ hu₀'
+  have hPl : PlaceClass h2 h12 hs hO j A₀ (etaleTheta t i) := by
+    unfold PlaceClass
+    intro W hW hWA n _ hn
+    simpa using hA₀ W hW hWA n hn
+  obtain ⟨T, sec, hsec, hmov⟩ := exists_evalSecPl h2 h12 hs hO hgp hC hV hHL hiso hd j A₀ hk₀
+    hfin₀ (omegaEquiv_xG_mem_of_liesOverExt h12 hC hlie₀) P TE hP
+  refine ⟨K', iNF, iNA, iCS, iUD, iFD, u₀, hu₀, A₀, hoff₀, hψ₀, hlie₀, T, sec, hsec,
+    fun σ => ?_⟩
+  obtain ⟨hγ, hPσ⟩ := hmov σ
+  refine ⟨hγ, hPσ, fun β hβ hβ0 => ?_⟩
+  rw [thetaClassPull_movedEvalPl h2 h12 hs hO hgp hC hV j A₀ _ hPl (sec σ) hγ P h1 hPσ β hβ hβ0,
+    hsec σ]
+
 end Pl
 
 end Iut.Multiradial.MonoTheta
