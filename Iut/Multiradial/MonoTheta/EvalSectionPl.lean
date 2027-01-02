@@ -316,7 +316,9 @@ generic). There are a complete finite extension `K'/K`, a Tate point `u₀ ∈ K
 place `A₀` of `Ωq` over it (`LiesOverExt`), a finite `T ⊆ k̄` and a homomorphism
 `s : Fix(T) →* Π^tp_V` with `augT ∘ s = incl`, whose values are moved evaluation elements over
 `A₀` lying in `P`, such that the theta class mod `j + 1` at `s(σ)` is `σ(β)/β` for every
-`(j+1)`-th root `β ∈ k̄` of `Θ̈(i)`. -/
+`(j+1)`-th root `β ∈ k̄` of `Θ̈(i)`. The statement records the values of `s` only as
+`MovedEvalAtPl` (a base point `V' ≤ A₀`), not as members of the moved decomposition group of `A₀`,
+although the construction does land there. -/
 def EvalSecZeroExtG (_hi : i ^ 2 = -1)
     (P : Subgroup (TempPi (galoisData E ℓ M false) O V hV))
     (h1 : ThetaYddCompat h2 h12 hs hO hgp hC hV P) (j : ℕ) : Prop :=

@@ -126,9 +126,10 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   `Π_v`, `envDIso`); the induced environment of an abstract environment ([EtTh] Def. 2.13 (ii),
   a quotient) is not formed. The compatibility of "the identity automorphism" of the system with
   the automorphisms of `×μ` holds trivially (the system does not involve `×μ`), as in the paper.
-* **(dv)**: the evaluation sections at `V^bad` of the genuine `Π_v` are not constructed (inputs of
-  WP-B2a/WP-H2e), so the splittings by restriction to zero-labeled evaluation points are not
-  formed.
+* **(dv)**: WP-DV constructs homomorphic zero-labelled evaluation sections of the genuine `Π_v`
+  into `Π_Ÿ̲` at finite level (`Kummer.Thm311iiicDvV`, `MonoTheta/EvalSectionPl.lean`). Still
+  open: the limit over `N`, independence of the choices (conjugacy), all of `G_{K_v}`, and
+  `θ° ∈ ∞Ψ_env`.
 * `∞θ_env` with `ℚ_{≥0}`-exponents and the inversion automorphisms `ι` (only `θ^ℕ`, one `ι`).
 -/
 

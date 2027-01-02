@@ -259,7 +259,9 @@ set_option maxHeartbeats 2000000 in
 a point `u₀`, `u₀^{2(j+1)} = i`, of a finite extension of `K_v`), acting trivially on `μ_{j+1}`,
 such that (3) `θ°` restricts to `1` along `s`, (4) `kumV a` restricts to the Kummer cocycle of `a`,
 (5) every `x ∈ ⟨θ°⟩·∞Ψ^μ_env` is `kumV(a)·θ°^k`, `a ∈ μ(K_v)`, with the same restriction along `s`
-as `kumV(a)`, and (6) `(a, k)` is unique. -/
+as `kumV(a)`, and (6) `(a, k)` is unique. The statement records the values of `s` only as
+`MovedEvalAtPl` (a base point `V' ≤ A₀`), not as members of the moved decomposition group of `A₀`,
+although the construction does land there. -/
 def DvSplitV (h : ThetaYddCompatV hv) (j : ℕ) : Prop :=
   ∃ (i : (Kv D v)ˣ) (hi : i ^ 2 = -1) (hθ : etaleTheta (tateS hv).t i ≠ 0)
     (T : Finset (kbar (Kv D v) (OmV D v))) (s : fixSub T →* piYddV hv),
