@@ -54,7 +54,9 @@ All at `v ∈ V^bad`, level `J = Π_v`, for WP-iii3's `∞Ψ_env = infPsiEnv hv 
 ## Results (honesty requirement (2))
 
 `thm311iiicDvV` proves `Thm311iiicDvV hv h` (`∀ j, DvSplitV hv h j`) from `PivCountable`,
-`PivGalSurj` and `ThetaYddCompatV`. Its clauses, and how each holds:
+`PivGalSurj` and `ThetaYddCompatV` (`evalSecZeroV`: the section; `exists_decomp_perpNormV`,
+`decomp_perpNormV_unique`: the decomposition; `dvSplitV`: assembly). Its clauses, and how each
+holds:
 
 1. `s` is a section of `augV` over `Fix(T)`, with values in `Π_Ÿ̲` (**proved**, above).
 2. its values are moved evaluation elements over the zero-labelled point (**proved**, above).

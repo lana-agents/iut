@@ -811,7 +811,7 @@ not stated either. -/
 theorem thm311_cyc (h : Phase1Hyp D) (hc : Phase1HypCyc D) (v : Vnon D) (hv : v ∈ D.VBad)
     (hY : MonoTheta.ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
     MonoTheta.EtThCor219Cyc hv N (MonoTheta.thetaClassV hv N hY) :=
-  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2.2 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
+  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2.2.1 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
 
 end Iut.Multiradial
 
