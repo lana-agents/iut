@@ -70,13 +70,13 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `TempVertexOpenV` (max 22) | WP-TVL/Phase II | `Iut.Multiradial.MonoTheta.TempVertexOpenV` | — | no |
 | `CoverVertexAbOpen` (max 11) | WP-TVO/Phase II | `Iut.Multiradial.MonoTheta.CoverVertexAbOpen` | — | no |
 | `VertexAbOpenV` (max 25) | WP-TVO/Phase II | `Iut.Multiradial.MonoTheta.VertexAbOpenV` | — | no |
-| `DeltaXTwoGenEtV` (max 76) | WP-TVO/Phase I (published, modulo identification) | `Iut.Multiradial.MonoTheta.DeltaXTwoGenEtV` | — | yes |
+| `DeltaXTwoGenEtV` (max 77) | WP-TVO/Phase I (published, modulo identification) | `Iut.Multiradial.MonoTheta.DeltaXTwoGenEtV` | — | yes |
 | `CoverVertexLineOpen` (max 14) | WP-VAO/Phase II | `Iut.Multiradial.MonoTheta.CoverVertexLineOpen` | — | no |
 | `VertexLineOpenV` (max 37) | WP-VAO/Phase II | `Iut.Multiradial.MonoTheta.VertexLineOpenV` | — | no |
 | `CoverLineLevels` (max 13) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.CoverLineLevels` | — | no |
 | `LineLevelsV` (max 22) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.LineLevelsV` | — | no |
 | `CoverDivLine` (max 15) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.CoverDivLine` | — | no |
-| `DivLineV` (max 30) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.DivLineV` | — | no |
+| `DivLineV` (max 31) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.DivLineV` | — | no |
 | `CoverDivLineAt` (max 19) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.CoverDivLineAt` | — | no |
 | `DivLineAtV` (max 31) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.DivLineAtV` | — | no |
 | `DivLineGenV` (max 31) | WP-DLA/Phase II | `Iut.Multiradial.MonoTheta.DivLineGenV` | — | no |
