@@ -400,7 +400,7 @@ a (verify), are the risk:
   it is not less likely to be false as formalised).
   Since WP-TAE (#172) it is proved from `ModelTempProfCompletion` ([AbsTopI] §4 for tfg's group), and since
   WP-TFI (#175) `ModelTempProfCompletion` is proved from `ModelAndreProfCompletion`
-  (`NonVacuity/ModelAndreProfCompletion.lean`). That is the same published statement for André's group
+  (`NonVacuity/ModelAndreProfCompletion.lean`; `exists_phase1Hyp_andre` is `exists_phase1Hyp'` with this input). That is the same published statement for André's group
   `X.andrePi1` and André's natural map `X.andreToEtale`, and this map is **proved** to be restriction to finite
   étale coverings (the unique such map: `Orbicurve.isAndreComparison_andreToEtale`,
   `Orbicurve.eq_andreToEtale_of_isAndreComparison`). The compatibility of `temperedEquivAndre` with
