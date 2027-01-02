@@ -406,7 +406,15 @@ a (verify), are the risk:
   `Orbicurve.eq_andreToEtale_of_isAndreComparison`). The compatibility of `temperedEquivAndre` with
   `tempToEtale`, which the caveat above says is missing, is therefore proved. What remains is the published
   statement itself, which is not proved: finite-degree tempered coverings are finite étale, an algebraisation
-  theorem that tfg does not have. The remaining model caveat is that tfg's `andreGroup` (semistable-model
+  theorem that tfg does not have. `ModelAndreProfCompletion ↔ ModelTempProfCompletion` is **proved**
+  (`modelAndreProfCompletion_iff`, transport along the homeomorphic isomorphism `temperedEquivAndre`, since
+  `andreToEtale := tempToEtale ∘ temperedEquivAndre⁻¹`), likewise `AndreFinIndexOpen ↔ TempFinIndexOpen`. The
+  swap changes no logical strength; it only rephrases the input for André's group. Any reduction of the
+  "false as formalised" risk comes from the proved compatibility and applies equally to `TempFinIndexOpen`
+  and `ModelTempProfCompletion`. That `andreToEtale` is restriction to finite étale coverings holds by
+  construction (tfg's `temperedToEtale` is `FibreAut.restrict` along `etaleToTemp`; `andreEquiv'` is
+  restriction, `rfl`) plus naturality; the only non-definitional content is uniqueness
+  (`eq_of_isAndreComparison`, via tfg's `andreInput`). The remaining model caveat is that tfg's `andreGroup` (semistable-model
   presentation) is André's group (cited in tfg's Blueprint, not formalised);
 * `ModelRegularModel`, `ModelResolveIndet` (assembled; tfg's `ModelCode` is no longer involved (WP-RMV); what
   is not formalised is the identification of a good model with a regular proper model of the smooth

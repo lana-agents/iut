@@ -27,6 +27,18 @@ degree are finite étale.
 
 This file proves (a) and states the published claim for André's group.
 
+**The swap to André's group changes no logical strength.** `AndreFinIndexOpen hp X ↔
+TempFinIndexOpen X` (`Orbicurve.andreFinIndexOpen_iff`) holds by transport along the homeomorphic
+isomorphism `temperedEquivAndre`, since `Orbicurve.andreToEtale := tempToEtale ∘
+temperedEquivAndre⁻¹`. The new input only rephrases the old one for André's group. Any reduction
+of the risk that the statement is "false as formalised" comes from the proved compatibility (a)
+and applies equally to `TempFinIndexOpen`.
+
+**What holds by construction.** That `andreToEtale` is restriction to finite étale coverings
+follows from the definitions (tfg's `temperedToEtale` is `FibreAut.restrict` along
+`etaleToTemp`; `andreEquiv'` is restriction, `rfl`) plus naturality. The only non-definitional
+content is uniqueness (`eq_of_isAndreComparison`, via tfg's `andreInput`).
+
 ## Proved (generic, for `[Spec R / A]` over a valued field `(K, O)`)
 
 * `IsAndreComparison φ` (definition): a homomorphism `φ : andreGroup → π₁ᵉᵗ` is **restriction
@@ -331,7 +343,9 @@ André's natural map `X.andreToEtale hp` of an open subgroup of `X.genuinePi1`. 
 semistable models, André III.2.1.5); its identification with André's definition through
 Berkovich étale coverings is cited in tfg's Blueprint, not formalised. The natural map is
 proved to be restriction to finite étale coverings (`Orbicurve.isAndreComparison_andreToEtale`,
-unique by `Orbicurve.eq_andreToEtale_of_isAndreComparison`). -/
+unique by `Orbicurve.eq_andreToEtale_of_isAndreComparison`). **Equivalent** to `TempFinIndexOpen X`
+(`Orbicurve.andreFinIndexOpen_iff`, transport along `temperedEquivAndre`): the same logical
+strength, rephrased for André's group. -/
 def Orbicurve.AndreFinIndexOpen (X : Orbicurve k) : Prop :=
   ∀ N : Subgroup X.andrePi1, IsOpen (N : Set X.andrePi1) → N.FiniteIndex →
     ∃ U : OpenSubgroup X.genuinePi1, (U : Subgroup X.genuinePi1).comap (X.andreToEtale hp) ≤ N
@@ -357,6 +371,34 @@ theorem Orbicurve.tempFinIndexOpen_of_andre (X : Orbicurve k) (h : X.AndreFinInd
     exact hg)
   have : e.symm (e g) ∈ N := hmem
   rwa [ContinuousMulEquiv.symm_apply_apply] at this
+
+/-- **`AndreFinIndexOpen` from `TempFinIndexOpen`** (proved): the converse of
+`Orbicurve.tempFinIndexOpen_of_andre`, by the same transport with `e` and `e⁻¹` swapped. -/
+theorem Orbicurve.andreFinIndexOpen_of_temp (X : Orbicurve k) (h : X.TempFinIndexOpen) :
+    X.AndreFinIndexOpen hp := by
+  intro N hN hfi
+  set e := X.temperedEquivAndre hp
+  let N' : Subgroup X.temperedPi1 := N.comap e.toMulEquiv.toMonoidHom
+  have hN' : IsOpen (N' : Set X.temperedPi1) := hN.preimage e.continuous
+  have hfi' : N'.FiniteIndex := by
+    refine ⟨?_⟩
+    rw [Subgroup.index_comap_of_surjective _ e.surjective]
+    exact hfi.index_ne_zero
+  obtain ⟨U, hU⟩ := h N' hN' hfi'
+  refine ⟨U, fun g hg => ?_⟩
+  have hmem : e.symm g ∈ N' := hU (by
+    change X.tempToEtale (e.symm g) ∈ U
+    exact hg)
+  have : e (e.symm g) ∈ N := hmem
+  rwa [ContinuousMulEquiv.apply_symm_apply] at this
+
+/-- **`AndreFinIndexOpen ↔ TempFinIndexOpen`** (proved). The two statements are the same
+statement transported along the homeomorphic isomorphism `temperedEquivAndre`, because
+`andreToEtale = tempToEtale ∘ temperedEquivAndre⁻¹` by definition. The swap changes no logical
+strength; it only rephrases the input for André's group. -/
+theorem Orbicurve.andreFinIndexOpen_iff (X : Orbicurve k) :
+    X.AndreFinIndexOpen hp ↔ X.TempFinIndexOpen :=
+  ⟨X.tempFinIndexOpen_of_andre hp, X.andreFinIndexOpen_of_temp hp⟩
 
 /-- The density halves agree: `andreToEtale` has dense range iff `tempToEtale` has (proved; the
 two maps differ by the isomorphism `temperedEquivAndre`). -/

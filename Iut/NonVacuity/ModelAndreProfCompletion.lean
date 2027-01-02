@@ -17,9 +17,10 @@ of a number field) was stated for tfg's tempered group and `tempToEtale`, with t
 that the compatibility of `Orbicurve.temperedEquivAndre` with `tempToEtale` was not formalised.
 
 * `ModelAndreProfCompletion` — **named statement** (debt line in `scripts/debts.txt`): the same
-  two halves for André's group `X.andrePi1` and André's natural map `X.andreToEtale`, which is
-  proved to be restriction to finite étale coverings (`Orbicurve.isAndreComparison_andreToEtale`,
-  unique: `Orbicurve.eq_andreToEtale_of_isAndreComparison`). Remaining model caveat: `andrePi1` is
+  two halves for André's group `X.andrePi1` and André's natural map `X.andreToEtale`; equivalent
+  to `ModelTempProfCompletion` (`modelAndreProfCompletion_iff`). The map is proved to be
+  restriction to finite étale coverings (`Orbicurve.isAndreComparison_andreToEtale`, unique:
+  `Orbicurve.eq_andreToEtale_of_isAndreComparison`). Remaining model caveat: `andrePi1` is
   tfg's formalisation of André's group (semistable-model presentation, André III.2.1.5); its
   identification with the definition through Berkovich étale coverings is cited in tfg's
   Blueprint, not formalised. Not proved.
@@ -27,6 +28,15 @@ that the compatibility of `Orbicurve.temperedEquivAndre` with `tempToEtale` was 
   `Orbicurve.denseRange_andreToEtale_iff`, `Orbicurve.tempFinIndexOpen_of_andre`). The hypotheses
   of Theorem A at `K_w` (characteristic `0`, complete DVR with perfect residue field of mixed
   characteristic) are `Iut.Anabelian.AdicCompletion`.
+* **`modelAndreProfCompletion_iff`**: `ModelAndreProfCompletion ↔ ModelTempProfCompletion`
+  (proved, transport along `Orbicurve.temperedEquivAndre`, since
+  `andreToEtale := tempToEtale ∘ temperedEquivAndre⁻¹`). The swap changes no logical strength; it
+  only rephrases the input for André's group. Any reduction of the "false as formalised" risk
+  comes from the proved compatibility and applies equally to `ModelTempProfCompletion`.
+* What holds by construction: `andreToEtale` being restriction to finite étale coverings follows
+  from the definitions (tfg's `temperedToEtale` is `FibreAut.restrict` along `etaleToTemp`;
+  `andreEquiv'` is restriction, `rfl`) plus naturality. The only non-definitional content is
+  uniqueness (`eq_of_isAndreComparison`, via tfg's `andreInput`).
 * `exists_phase1Hyp_andre`: WP-NVW's `exists_phase1Hyp'` with `ModelAndreProfCompletion` in
   place of `ModelTempProfCompletion` (proved, by the previous theorem). The other eleven
   hypotheses are unchanged.
@@ -42,7 +52,8 @@ statement, `D`-independent)**: for every model curve `X` over the completion `K_
 field (`0 < ℓ`, `M ⊆ E[ℓ]`, `± = false`) with split multiplicative reduction, André's natural map
 `X.andreToEtale` has dense range and `AndreFinIndexOpen` holds. [AbsTopI] §4,
 `references/abstop1.txt` l.3228–3241 (both halves); **model caveat:** `X.andrePi1` is tfg's
-formalisation of André's group. Not proved. -/
+formalisation of André's group. Not proved. **Equivalent** to `ModelTempProfCompletion`
+(`modelAndreProfCompletion_iff`): a rephrasing with the same logical strength. -/
 def ModelAndreProfCompletion : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (w : FinitePlace K) (X : Orbicurve (completionAt K w)),
     0 < X.level → X.M ≤ X.torsion → X.pm = false → Nonempty (TateStructure X.E) →
@@ -56,6 +67,22 @@ theorem modelTempProfCompletion_of_modelAndreProfCompletion (h : ModelAndreProfC
     ModelTempProfCompletion := fun K _ _ w X h1 h2 h3 h4 =>
   ⟨(X.denseRange_andreToEtale_iff _).1 (h K w X h1 h2 h3 h4).1,
     X.tempFinIndexOpen_of_andre _ (h K w X h1 h2 h3 h4).2⟩
+
+/-- **`ModelAndreProfCompletion` from `ModelTempProfCompletion`** (proved): the converse of
+`modelTempProfCompletion_of_modelAndreProfCompletion`, by the same transport. -/
+theorem modelAndreProfCompletion_of_modelTempProfCompletion (h : ModelTempProfCompletion) :
+    ModelAndreProfCompletion := fun K _ _ w X h1 h2 h3 h4 =>
+  ⟨(X.denseRange_andreToEtale_iff _).2 (h K w X h1 h2 h3 h4).1,
+    X.andreFinIndexOpen_of_temp _ (h K w X h1 h2 h3 h4).2⟩
+
+/-- **`ModelAndreProfCompletion ↔ ModelTempProfCompletion`** (proved). The two statements are the
+same statement transported along `Orbicurve.temperedEquivAndre`, since
+`X.andreToEtale = X.tempToEtale ∘ (X.temperedEquivAndre _)⁻¹` by definition. The swap changes no
+logical strength. -/
+theorem modelAndreProfCompletion_iff :
+    ModelAndreProfCompletion ↔ ModelTempProfCompletion :=
+  ⟨modelTempProfCompletion_of_modelAndreProfCompletion,
+    modelAndreProfCompletion_of_modelTempProfCompletion⟩
 
 /-- **`∃ D, Phase1Hyp D` from the statement for André's group** (proved): `exists_phase1Hyp'` with
 `ModelAndreProfCompletion` in place of `ModelTempProfCompletion`. None of the twelve hypotheses is

@@ -88,9 +88,18 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   (the profinite completion of `π₁^{tp}` is `π₁`) for tfg's André group and André's natural map
   `Orbicurve.andreToEtale`. That this map is restriction to finite étale coverings, i.e. the compatibility of
   `temperedEquivAndre` with `tempToEtale`, is proved (`Iut/Anabelian/AndreProfCompletion.lean`).
-  Remaining risk for this input: the published statement itself is not proved (finite tempered
-  coverings are finite étale, an algebraisation theorem that tfg does not have), and tfg's
-  `andreGroup` is André's group only by the citation in tfg's Blueprint.
+  `ModelAndreProfCompletion ↔ ModelTempProfCompletion` is proved (`modelAndreProfCompletion_iff`,
+  transport along the homeomorphic isomorphism `temperedEquivAndre`, since
+  `andreToEtale := tempToEtale ∘ temperedEquivAndre⁻¹`), so the swap changes no logical strength:
+  it only rephrases the input for André's group, and the new input is **not safer** than the old
+  one. Any reduction of the "false as formalised" risk comes from the proved compatibility and
+  applies equally to `ModelTempProfCompletion` and `TempFinIndexOpen`. That `andreToEtale` is
+  restriction to finite étale coverings holds by construction (tfg's `temperedToEtale` is
+  `FibreAut.restrict` along `etaleToTemp`; `andreEquiv'` is restriction, `rfl`) plus naturality;
+  the only non-definitional content is uniqueness (`eq_of_isAndreComparison`, via tfg's
+  `andreInput`). Remaining risk, unchanged: the published statement itself is not proved (finite
+  tempered coverings are finite étale, an algebraisation theorem that tfg does not have), and
+  tfg's `andreGroup` is André's group only by the citation in tfg's Blueprint.
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
 over" beyond what is stated and proved in Lean for the objects named below.
