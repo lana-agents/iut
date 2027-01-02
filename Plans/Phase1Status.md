@@ -403,7 +403,7 @@ importing `Iut.Multiradial.Thm311` (CI builds the file with `--wfail`):
 
 No `sorry`, no new `axiom`, no `opaque`, no `native_decide`.
 
-Re-confirmed on 2027-01-01 (`main` at 95ad194c) by `scripts/phase1_closure.sh`, which calls
+Re-confirmed on 2027-01-02 (`main` at 22117d6c) by `scripts/phase1_closure.sh`, which calls
 `Lean.collectAxioms` (`Plans/Phase1Closure.md` §1).
 
 ---
@@ -413,7 +413,7 @@ Re-confirmed on 2027-01-01 (`main` at 95ad194c) by `scripts/phase1_closure.sh`, 
 ### 6.1 Comparator challenge: what `thm311` asserts
 
 This is the statement as an external checker reads it. It is checked against `Iut/Multiradial/Thm311.lean`
-on `main` at 95ad194c (after WP-DOV, #161, WP-GAP3, #162, WP-GAPJ, #164, WP-GAP4, #165, WP-CYCR, #166 and WP-GAP5, #167). Names are fully qualified below `Iut.Multiradial` unless
+on `main` at 22117d6c (after WP-DOV, #161, WP-GAP3, #162, WP-GAPJ, #164, WP-GAP4, #165, WP-CYCR, #166, WP-GAP5, #167, WP-GAP6, #169, WP-GAP7, #170, WP-NV, #171, WP-TAE, #172, WP-RMV, #173 and WP-NVW, #174). Names are fully qualified below `Iut.Multiradial` unless
 stated otherwise.
 
 **Signature.** `Iut.Multiradial.thm311 {D : Iut.InitialThetaData.{0}} (h : Phase1Hyp D) :
@@ -639,7 +639,7 @@ clause has content only for `m′ = 1, 2`); and (1), (2) of Prop. 3.5 (ii)(b) in
 archimedean packets (a tensor-norm computation). What it does not assert: the iterates are not built from the
 vertical arrows of the lattice, the Kummer isomorphism from the `F`-strips to the packets at `V^arc` is not
 constructed, nothing distinguishes the vertices. No new debt; `Phase1Hyp` unchanged; reached debts of
-`Plans/Phase1Closure.md` expected unchanged (not regenerated at this PR).)
+`Plans/Phase1Closure.md` expected unchanged (confirmed by the regeneration at 22117d6c: the same 43 reached).)
 (WP-GAP7: (i) gained a 5th conjunct, `Kummer.PsiLGPActV j c`, the multiplicative action of `Ψ⊥_LGP` of datum
 (b), proved with no input from `Phase1Hyp`. How much this asserts: the action itself is a definition (inverse
 Kummer map, then the factor labelled `j+1` of the model summand `⊗_t K_{c t}`; this is the paper's "regard via
@@ -650,7 +650,8 @@ units of `Ψ⊥_LGP` are exactly the elements preserving `(R_I)^∼`. What it do
 mono-analytic packets of `D⊢`-strips (the raw output's packets are identified with the model summands only
 through chosen identifications, WP-A3), the log-shell integral structure, (Ind2)-equivariance, anything about
 `Ψ⊥_LGP` computed from `Π_v` (`γ` is still defined from `D.qroot`). No new debt; `Phase1Hyp` unchanged; no
-debts.txt count changed; reached debts of `Plans/Phase1Closure.md` expected unchanged (not regenerated).)
+debts.txt count changed; reached debts of `Plans/Phase1Closure.md` unchanged (confirmed by the regeneration at 22117d6c: the same 43 reached).)
+(#171–#174, WP-NV, WP-TAE, WP-RMV, WP-NVW: no change to `Thm311.lean`'s conjuncts or to `Phase1Hyp`. They add the non-vacuity theorems `exists_phase1Hyp`, `exists_phase1Hyp'` and nine lines to `scripts/debts.txt`, none reached by `thm311`. The regeneration at 22117d6c: 43 reached, 72 not reached, the reached set unchanged; only the `max` column of the reached rows and the declaration counts rose.)
 
 ### 6.2 Closure report (`Plans/Phase1Closure.md`)
 
@@ -659,15 +660,15 @@ It computes two dependency closures of `thm311`. The *statement closure* follows
 of definitions. The *full closure* also follows proofs. Third-party roots (Lean core, Mathlib, …) are
 counted but not expanded.
 
-Result on `main` at 95ad194c (regenerated 2027-01-01 after #165, #166, #167; **43 reached / 63 not reached**, 43 + 63 = 106 = the non-comment lines of `scripts/debts.txt`). **Changes since the report at edc5c01** (19 reached / 86 not reached of 105 lines): 24 lines of `scripts/debts.txt` are newly reached. `Phase1Hyp` did not change, and none of the 24 is a hypothesis of `thm311`; `Phase1HypCyc` itself is **not reached** (it is the hypothesis of `thm311_cyc`, not of `thm311`; §3.2 of the report). The 24 (§3.1 of the report), by how they are reached:
+Result on `main` at 22117d6c (regenerated 2027-01-02 after #169–#174; **43 reached / 72 not reached**, 43 + 72 = 115 = the non-comment lines of `scripts/debts.txt`). **Changes since the report at 95ad194c** (43 reached / 63 not reached of 106 lines): the reached rows are the same 43. Nine lines were added to `scripts/debts.txt` and none is reached: `PointBlowUpHProj` (WP-RMV), `TempFinIndexOpen` (WP-TAE), and WP-NV's `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`, `ModelAbsAnab138`, `ModelTempAutExtends`, `ModelRegularModel`, `ModelResolveIndet`, plus `ModelTempProfCompletion` (WP-TAE). They are inputs of the non-vacuity theorems, not of `thm311`. Only the `max` column of reached rows and the sizes changed (`Phase1Hyp` 49 → 66, `Phase1StripHyp` 57 → 61, `hDGC` 467 → 478, `hEl` 158 → 171, …). **Changes at the report of 95ad194c** (regenerated 2027-01-01 after #165, #166, #167; 43 reached / 63 not reached, 43 + 63 = 106 lines). **Changes since the report at edc5c01** (19 reached / 86 not reached of 105 lines): 24 lines of `scripts/debts.txt` are newly reached. `Phase1Hyp` did not change, and none of the 24 is a hypothesis of `thm311`; `Phase1HypCyc` itself is **not reached** (it is the hypothesis of `thm311_cyc`, not of `thm311`; §3.2 of the report). The 24 (§3.1 of the report), by how they are reached:
   - **in the statement of `thm311`, only as antecedents or conclusion of the conjunct `Kummer.Thm311iiicCycV`** ("in the statement" = yes): `EtThCor219Cyc` (the conclusion, for every `N ≥ 1`, at `thetaClassV hv N hY`), `NikolovSegalLCSClosed`, `TempSlimPiX`, `DeltaXTwoGenEtV` (the three antecedents; the third is not verbatim published). Not assumed: if an antecedent fails the conjunct is vacuous;
   - **reached in proofs only** ("in the statement" = no; not assumed, not in the statement closure): `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `DivLineGenV`, `DivLineOrdV`. These are inputs of the proof `Kummer.thm311iiicCycV`, a pass-through of WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`; `thm311` reaches that proof only through the `Thm311iiicCycV` conjunct (#166), which is why they were not reached at edc5c01. (The report does not separate proof uses by conjunct; this attribution is by the commit that added the conjunct, not by a separate closure run.) #165 (WP-GAP4) reaches no new debt.
 
   The 19 rows reached at edc5c01 are unchanged; the paragraph below is the history up to edc5c01 (then 19 reached / 86 not reached of the 105 lines of `scripts/debts.txt`; the reached set is the same as in the regeneration at 467fa4a; WP-GAP #158, WP-GAP2 #160, WP-GAP3 #162, WP-GAPJ #164, WP-DLA/DLG/DLO #155, #157, #159, WP-DOV #161 changed no row of §3.1, only the counts below; the new `Thm311iiicLimV` (#164) changed only the `max` of `Phase1Hyp`, 32 → 33). **Changes since the report at 5481a02:** the reached set of `thm311` changed at that time. `Phase1StripHyp` and `Phase1Hyp` changed (WP-PMC, WP-PMC2, WP-SGF, WP-MFT, WP-SSN, WP-HJ): `PivEtaleCountable` is replaced as a reached row by `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#151); `PivModelsCountable` by `ElimIndetBlowUp`, `PointBlowUpModel` (#154); `SteinFactorisationAffine` is a new row (#148). `PivModelFibreTrans` is no longer a row (proved, no longer a line of `scripts/debts.txt`); `ModelFibreTrans`, `ModelFibreTransOI` are still reached, but only in proofs (not in the statement closure, not assumed). `CanLift27ArithNonCM` is no longer reached; `CanLift27ArithNonCMAlgClosed` replaces it (#150). The new lines `CoverVertexAbOpen`, `VertexAbOpenV`, `DeltaXTwoGenEtV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV` are not reached. `DecompOrdV` is proved (WP-DOV, #161) and no longer a line of `scripts/debts.txt`; `DivLineOrdV`, `DivLineGenV`, `DivLineAtV` (still lines, not reached) now follow from `PivCountable` and `PivGalSurj`. 19 identifiers of `scripts/debts.txt` are reached (§3.1 of the report). §6.1 was compared with `Input.lean` and `Thm311.lean` at edc5c01 (`Phase1Hyp`, `Phase1StripHyp`, `Thm311i`, `Thm311ii`, `Thm311iii`); it lists all conjuncts of (i), (ii), (iii), including `PsiGaussFromPiV`, `Thm311iiicTorsV`, `Thm311iiicCnsV`, `Thm311iiicLimV` (as of edc5c01); at b0184948 it also lists `Thm311iiicXmuLimV`, `Thm311iiicCycV` and the separate `Phase1HypCyc`, `thm311_cyc`, checked against `Thm311.lean` and `Input.lean` (`Input.lean` is unchanged since edc5c01). At 95ad194c (after #167) §6.1 was checked again against `Thm311.lean` and `Input.lean`: it lists all 17 conjuncts of (ii) (the 17th, `Kummer.thm311_ii_a_packetLogLinkBorel`, is new), all four conjuncts of (iii) and all seven parts of (iii).4 (`Thm311iiicV`, `FrobRowV`, `Thm311iiicTorsV`, `Thm311iiicCnsV`, `Thm311iiicLimV`, `Thm311iiicXmuLimV`, `Thm311iiicCycV`), the four conjuncts of (i) including `PsiGaussFromPiV`, and the separate `Phase1HypCyc`, `thm311_cyc`; the hypothesis paragraph matches `Phase1Hyp` and `Phase1StripHyp` (`Input.lean` unchanged). At 5b1d5b9f (after #169, WP-GAP6) §6.1 was checked again against `Thm311.lean` and `Input.lean`: the list of (ii) now has eighteen conjuncts, the 18th being `Kummer.ArcUpperSemiArc D n` ((ii).18), and the hypothesis paragraph still matches `Input.lean` (unchanged). Report regenerated at 95ad194c; no debt change since (#169 adds no debt, so the 43 reached / 63 not reached and the sizes of the report stay valid). *History, from the regeneration at 5481a02 (against the report at 57c6804):* `GalFibreSurj` and `PivGalSurj` (WP-GFSOI, #139) are no longer rows of §3.1; `PivGalSurj D v` is now proved from `PivModelFibreTrans` (#139). `GalFibreSurj` and `PivGalSurjO` are now in §3.2 (not reached). `TempDenseV` is no longer a line of `scripts/debts.txt`; `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV` (#141) are new, not reached. *Earlier history:* the debts `PivCountable`, `ThetaYddCompat`, `ThetaYddCompatV` are no longer lines of `scripts/debts.txt` (proved, #118, #127). `PivLevelCofinal` (which replaced `PivCountable`) is proved (#129) and no longer a line of `scripts/debts.txt`. `DeltaXFinGenV` is proved (#134) and no longer a line; the lines `PivAbsGaloisTFG`, `AbsGaloisTFG`, `SmoothCurvePi1TFG` (#132, #134) were not reached until WP-PMC.
 
 - **Foundations:** `propext`, `Classical.choice`, `Quot.sound` (as in §5).
-- **Size:** 10502 declarations in the statement closure, 98524 in the full closure. Of the full
-  closure, 17825 are in `Iut` and 24926 in Mathlib. The rest are in the lana-agents dependencies; the
+- **Size:** 10547 declarations in the statement closure, 98777 in the full closure. Of the full
+  closure, 18037 are in `Iut` and 24967 in Mathlib. The rest are in the lana-agents dependencies; the
   largest are `Oka` 14875, `CurvesJacobian` 13673 and `TemperedFundamentalGroups` 12378.
 - **Debts reached** (`Plans/Phase1Closure.md` §3.1). The script matches each identifier of
   `scripts/debts.txt` against declaration names and binder names. Since `thm311` has the single
@@ -701,7 +702,7 @@ Result on `main` at 95ad194c (regenerated 2027-01-01 after #165, #166, #167; **4
     `PiToGQuotient`) and `TempRecon` (`tempRecon_of_countable`, from `PivCountable`). Neither is in
     the statement closure.
 
-  At `main` 95ad194c, the remaining 63 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
+  At `main` 22117d6c, the remaining 72 identifiers of `scripts/debts.txt` (the count at that sha; later additions to the file change it) are not reached (§3.2 there). These include
   `Cor53iv`, `TauLift`, the `FieldLift*` and `Local*Conj*` families, `ThetaAutLift`,
   `Phase1HypCyc`, `EtThThm16*`, `LatticeUniformization` and `WeierstrassAnalyticIso`.
 - **Model layer** (`Plans/Phase1Closure.md` §4). From the tier-`model` prefixes the full closure

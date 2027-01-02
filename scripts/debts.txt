@@ -212,12 +212,14 @@ PivResolveIndet	17	WP-PLC	every model of a cover of X_v is dominated by a good m
 # (Tag 02IS for locally Noetherian X); dimension = Krull dimension of the space; blowing up = IsBlowUpAt (universal property).
 # PointBlowUpModel: PUBLISHED, NOT VERBATIM (assembled): for a Noetherian ring O, the blowing up of a ModelCode scheme at
 # a closed point is isomorphic over it to a ModelCode scheme, compatibly with the maps to Spec O. Sources (quoted from the
-# Stacks site 2026-12-31): Tag 01OG (Def 31.33.1, blowing up), Tag 0806 (Lemma 31.33.5, universal property), Lemma
-# 31.33.13 in Tag 01OF ("If I is of finite type, then b : X' -> X is a projective morphism"), Tag 0C4P (Lemma 29.44.14,
+# Stacks site 2026-12-31): Tag 01OG (Def 31.33.1, blowing up), Tag 0806 (Lemma 31.33.5, universal property), [Stacks, Tag 02NS]
+# (Lemma 31.33.13) ("If I is of finite type, then b : X' -> X is a projective morphism"), Tag 0C4P (Lemma 29.44.14,
 # composition of projective morphisms over a qcqs base), Tag 087S (Lemma 29.44.16, projective over a scheme with an ample
 # invertible sheaf is H-projective), Tag 01W8 (Def 29.44.1, H-projective = closed immersion into P^n_S). The identification
 # of the resulting closed subscheme of P^n_O with tfg's ModelCode (ideal sheaf data on Proj O[x_0..x_n]) and with
-# IsBlowUpAt is not formalised. Expected true.
+# IsBlowUpAt was not formalised when this line was written; since WP-RMV (#173) it is: PointBlowUpModel is PROVED
+# EQUIVALENT to PointBlowUpHProj (Iut/Multiradial/PrimeStrip/BlowUpHProj.lean: pointBlowUpModel_of_hProj,
+# pointBlowUpHProj_of_model). Expected true.
 ElimIndetBlowUp	24	WP-PMC2 (published)	Stacks Tag 0C5H (Lemma 54.4.3): elimination of indeterminacy of an S-rational map from a Noetherian regular 2-dimensional scheme to a proper S-scheme by blowing up closed points not over U, verbatim up to reading "agree" as equality on b^-1(U) ((verify)); PrimeStrip/BlowUpPoint.lean; conjunct of Phase1StripHyp (independent of D, v); consumer exists_countable_dominating
 PointBlowUpModel	28	WP-PMC2 (published, not verbatim)	the blowing up of a ModelCode scheme at a closed point is a ModelCode scheme over Spec O; since WP-RMV PROVED EQUIVALENT to PointBlowUpHProj (BlowUpHProj.lean: pointBlowUpModel_of_hProj, pointBlowUpHProj_of_model), which replaces it as input of exists_phase1Hyp; PrimeStrip/BlowUpPoint.lean; conjunct of Phase1StripHyp (independent of D, v); consumer exists_countable_dominating
 PointBlowUpHProj	18	WP-RMV (published, not verbatim)	for a Noetherian ring O, a Noetherian scheme X H-projective over Spec O (Stacks Tag 01W8, P^n_O read as Proj O[T_0..T_n]) and a closed point x, a blowing up b : X' -> X at x (IsBlowUpAt, universal property Tag 0806) exists with X' H-projective over Spec O; assembled from the verbatim Stacks Tags 01OG, 0806, 02NS (Lemma 31.33.13), 01W9 (29.44.3), 0C4P (29.44.14), 087S (29.44.16) with 01PS; no ModelCode; PROVED equivalent to PointBlowUpModel; PrimeStrip/BlowUpHProj.lean; hypothesis of exists_phase1Hyp / phase1Hyp_of_published
