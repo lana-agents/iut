@@ -217,6 +217,21 @@ theorem isAndreRestriction_genuineAndreEquiv [CharZero k]
   subst hY
   exact fun _ _ _ => rfl
 
+/-- `exists_semistable_bijective` for an affine orbifold presentation over `k` with the
+hypotheses of Theorem A as instances. -/
+theorem exists_semistable_bijective_orb [CharZero k]
+    [IsDiscreteValuationRing (canonicalValuationSubring k)]
+    [IsAdicComplete (maximalIdeal (canonicalValuationSubring k)) (canonicalValuationSubring k)]
+    [PerfectField (ResidueField (canonicalValuationSubring k))]
+    (hp : ∃ p : ℕ, p.Prime ∧ (p : canonicalValuationSubring k) ∈ maximalIdeal _)
+    (Y : AffineOrbifold k) [Algebra.Smooth k Y.R] [IsDomain Y.R] [Finite Y.A] [IsAlgClosed Y.Ω]
+    (hR : ringKrullDim Y.R = 1) (X : TempObj (canonicalValuationSubring k) Y.R Y.A) :
+    ∃ (c : (semistableObj (canonicalValuationSubring k) Y.R Y.A).FullSubcategory)
+      (m : (semistableObj (canonicalValuationSubring k) Y.R Y.A).ι.obj c ⟶ X),
+      Function.Bijective ((tempFibre (canonicalValuationSubring k) Y.R Y.A
+        (Y.V (canonicalValuationSubring k)) (Y.V_comap (canonicalValuationSubring k))).map m) :=
+  exists_semistable_bijective _ _ hp hR X
+
 /-- `exists_semistable_bijective` at the Galois presentation of a model orbicurve. -/
 theorem exists_semistable_bijective_genuine [CharZero k]
     [IsDiscreteValuationRing (canonicalValuationSubring k)]
@@ -240,9 +255,7 @@ theorem exists_semistable_bijective_genuine [CharZero k]
     inferInstanceAs (Finite (Genuine.galoisData E ℓ M pm).A)
   haveI : IsAlgClosed (Genuine.orbifold E ℓ M pm).Ω :=
     inferInstanceAs (IsAlgClosed (Genuine.Ω E))
-  haveI : Algebra.Smooth k (Genuine.galoisData E ℓ M pm).R :=
-    Pi1.Orbifold.GaloisData.smooth_R (Genuine.galoisData E ℓ M pm)
-  exact exists_semistable_bijective _ _ hp
+  exact exists_semistable_bijective_orb hp _
     (Pi1.Orbifold.GaloisData.ringKrullDim_R (Genuine.galoisData E ℓ M pm)) X
 
 variable [CharZero k] [IsDiscreteValuationRing (canonicalValuationSubring k)]
