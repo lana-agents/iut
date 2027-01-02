@@ -62,6 +62,9 @@ Cor. 2.5 (ii)).
   `thetaClassV` along it is not computed. WP-B2b's sections `s` and WP-H2e's `sec` remain inputs
   (`sec` is also indexed by `G_v = Gal(Q̄_p/K_v)`, while `evalSecV` has source `Gal(k̄/K_v)`,
   `k̄ ⊆ Ω_v`).
+  The evaluation section over the evaluation points, with values in `Π_Ÿ̲` and with the theta
+  class computed along it, is now `exists_evalSecPl` / `evalSecZeroExtG_holds` /
+  `Kummer.evalSecZeroV` (WP-DV, finite level).
 * As in WP-B2a: only the open subgroup of the decomposition group fixing the levels is covered,
   rational points of the level exist over `K_v` only if `u ∈ K_v`, and `i` is an input.
 -/

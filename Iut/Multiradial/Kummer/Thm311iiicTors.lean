@@ -92,8 +92,8 @@ steps added here are elementary group theory.
   (ii)): the target `O^{×μ}(G_v) = unitsBar G_v / μ` is constructed from the abstract group
   `G_v` (WP-A1) and is not compared with `O^×_{K_v}/μ(K_v)` here (it is an ind-object over the
   finite extensions; its comparison needs the same direct limit over `J`).
-* Cyclotomic rigidity (`EtThCor219Cyc`, reduced to the possibly false `DivLineGenV`), (dv) (the
-  evaluation sections of the genuine `Π_v` into `Π_Ÿ̲` are not constructed) and the rest of the
+* Cyclotomic rigidity (`EtThCor219Cyc`, reduced to the possibly false `DivLineGenV`), (dv) beyond
+  finite level (see `Kummer/Thm311iiicDv.lean`, WP-DV) and the rest of the
   list in `Kummer/Thm311iiic.lean` stay open.
 -/
 

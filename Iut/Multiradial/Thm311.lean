@@ -15,6 +15,7 @@ import Iut.Multiradial.Kummer.Thm311ii
 import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
 import Iut.Multiradial.Kummer.Thm311iiicCyc
+import Iut.Multiradial.Kummer.Thm311iiicDv
 import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.Thm311iiicXmuLim
@@ -99,8 +100,12 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
   `Thm311iiicTorsV`, and WP-GAPJ's direct limit over the levels `J_L = aug⁻¹(G_L)` on torsion,
   `Thm311iiicLimV`: `lim_L ∞Ψ^μ_env(J_L) ≃* μ(Ω)`, all roots of unity, not `Πμ ⊗ Q/Z`; and
   WP-GAP4's `Thm311iiicXmuLimV`: `lim_L ∞Ψ^{×μ}_env(J_L) ≃* O^{×μ}(G_v)` extending WP-GAP3's map,
-  through the fields and a chosen `τ : k̄ ≅ \bar{ℚ}_p`, not group-theoretic), (dv), (b)
-  and the rest of (d) are not done. Nothing at `V^arc`.
+  through the fields and a chosen `τ : k̄ ≅ \bar{ℚ}_p`, not group-theoretic), (dv) beyond finite
+  level (WP-DV's `Thm311iiicDvV`: at each level `j + 1`, a homomorphic zero-labelled evaluation
+  section `Fix(T) → Π_Ÿ̲ ⊆ Π_v` over a point of a finite extension of `K_v`, along which the
+  normalised theta `∞θ_env·kumV(Θ̈(i))^{−1}` restricts to `1`, so that the unique decomposition
+  `x = kumV(a)·θ°^k` of `⟨θ°⟩·∞Ψ^μ_env` is read off by restriction; no limit over `N`, one choice of
+  section), (b) and the rest of (d) are not done. Nothing at `V^arc`.
 * **Non-vacuous only modulo unproved inputs**: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), and `∃ D, Phase1Hyp D` is proved **conditionally** on
@@ -630,9 +635,25 @@ def Thm311ii (h : Phase1Hyp D) : Prop :=
   isomorphism, so for `ℓ ∣ N` it is not one, and for `ℓ ∤ N` bijectivity is not stated either.
   It is **not** used to upgrade the `μ(Ω)` of `Thm311iiicLimV` to
   `Πμ ⊗ Q/Z`.
+  (dv) at finite level (WP-DV, `Kummer.Thm311iiicDvV`, proved by `Kummer.thm311iiicDvV` from the
+  same inputs): for every level `j` there are `i ∈ K_v` (`i² = −1`) and a **homomorphic section**
+  `s : Fix(T) →* Π_Ÿ̲ ⊆ Π_v` of `augV` over an open subgroup `Fix(T) ⊆ G_{K_v}`, all of whose values
+  are moved evaluation elements (Galois elements of a base point over a place `A₀`, moved to the
+  base point `Vv D v` of `Π_v` along an adapted change of base point) over a place over a point
+  `u₀`, `u₀^{2(j+1)} = i`, of a finite extension of `K_v` (the evaluation point labelled `0`)
+  (proved: WP-DV's `tempPlaceSection` of the place and `exists_evalSecPl`); along `s`, at level
+  `j + 1`, the normalised theta `θ° = ∞θ_env · kumV(Θ̈(i))^{−1}` restricts to `1` (proved, from
+  MR14's evaluation at the place moved to `Vv D v`, WP-PSI3/5), `kumV a` restricts to the Kummer
+  cocycle of `a` (formal); every element of `⟨θ°⟩·∞Ψ^μ_env` is uniquely `kumV(a)·θ°^k` with
+  `a ∈ μ(K_v)` (uniqueness proved from WP-F2's `thetaGeomNontriv` and WP-KUMINJ) and has the same
+  restriction along `s` as `kumV(a)`: the splitting `⟨θ°⟩·∞Ψ^μ_env ↠ ∞Ψ^μ_env` is computed by
+  restriction to the zero-labelled evaluation section, at one level `j + 1` at a time. **Not:** one
+  section for all levels (the limit over `N`), the independence of the choices (conjugacy), all of
+  `G_{K_v}` (points over `K'`), `θ° ∈ ∞Ψ_env` (`Θ̈(i) ∈ O^×_{K_v}` not proved; WP-iii3's `∞Ψ⊥_env`
+  uses the unnormalised `∞θ_env`, whose zero-labelled restriction is `κ(Θ̈(i))`).
   Not stated: the cyclotomic rigidity beyond one `N` at a time (reconstruction of `Π_μ`, discrete
   rigidity), the lifting of `Aut(Π_v)` to the environments, (bv) with `Πμ ⊗ Q/Z` and the limit
-  of the whole `∞Ψ_env`, (dv), the poly-isomorphisms
+  of the whole `∞Ψ_env`, (dv) beyond finite level, the poly-isomorphisms
   `n,◦R ⥲ n+1,◦R` (the identity **by construction**: no vertex argument).
 
 (iii)(b) now exists at the `F⊢×μ` level as `Kummer.envConj_image` (both sides full; (a)
@@ -667,7 +688,8 @@ def Thm311iii (_h : Phase1Hyp D) : Prop :=
     ∀ (v : Vnon D) (hv : v ∈ D.VBad) (hY : MonoTheta.ThetaYddCompatV hv),
       Kummer.Thm311iiicV hv hY ∧ Kummer.FrobRowV hv hY ∧ Kummer.Thm311iiicTorsV hv hY ∧
         Kummer.Thm311iiicCnsV hv hY ∧ Kummer.Thm311iiicLimV hv hY ∧
-          Kummer.Thm311iiicXmuLimV hv hY ∧ Kummer.Thm311iiicCycV hv hY
+          Kummer.Thm311iiicXmuLimV hv hY ∧ Kummer.Thm311iiicCycV hv hY ∧
+            Kummer.Thm311iiicDvV hv hY
 
 /-! ### The theorem -/
 
@@ -705,10 +727,10 @@ theorem thm311_ii_pieces (h : Phase1Hyp D) : Thm311ii D h := fun n =>
 `Kummer.fmod_unit_insulated`, WP-IIID's `Kappa.Genuine.thm311iiidKappa` (from the surjectivity
 of `Kappa.Genuine.prRat D` and `Mmod.allRelated`), WP-IIIC's `Kummer.thm311iiicV` and WP-FROB's
 `Kummer.frobRowV`, WP-GAP2's `Kummer.thm311iiicTorsV`, WP-GAP3's `Kummer.thm311iiicCnsV`,
-WP-GAPJ's `Kummer.thm311iiicLimV`, WP-GAP4's `Kummer.thm311iiicXmuLimV` and WP-CYCR's
-`Kummer.thm311iiicCycV` (all seven from the WP-PLC conjuncts (via `PivCountable`), `PivGalSurj` in
-`Phase1StripHyp`; the last an implication from three further inputs, see `Phase1HypCyc`),
-conjoined. -/
+WP-GAPJ's `Kummer.thm311iiicLimV`, WP-GAP4's `Kummer.thm311iiicXmuLimV`, WP-CYCR's
+`Kummer.thm311iiicCycV` and WP-DV's `Kummer.thm311iiicDvV` (all eight from the WP-PLC conjuncts (via
+`PivCountable`), `PivGalSurj` in `Phase1StripHyp`; WP-CYCR's an implication from three further
+inputs, see `Phase1HypCyc`), conjoined. -/
 theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
   ⟨fun a => Kummer.thm311_iii_a a, fun A s hint _ _ ι φ => Kummer.fmod_unit_insulated A s hint ι φ,
     Kappa.Genuine.thm311iiidKappa (Kappa.Genuine.prRat D) (Kappa.Genuine.prRat_surjective D)
@@ -719,7 +741,8 @@ theorem thm311_iii_pieces (h : Phase1Hyp D) : Thm311iii D h :=
       Kummer.thm311iiicCnsV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
       Kummer.thm311iiicXmuLimV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
-      Kummer.thm311iiicCycV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
+      Kummer.thm311iiicCycV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv),
+      Kummer.thm311iiicDvV hv hY (h.1.pivCountable v hv) (h.1.pivGalSurj v hv)⟩⟩
 
 /-- **IUT III, Theorem 3.11 (i), (ii), (iii), as currently formalised** (MR30 Phase I), for the
 objects computed from `D : InitialThetaData.{0}`, conditional only on `Phase1Hyp D` (four named
@@ -788,7 +811,7 @@ not stated either. -/
 theorem thm311_cyc (h : Phase1Hyp D) (hc : Phase1HypCyc D) (v : Vnon D) (hv : v ∈ D.VBad)
     (hY : MonoTheta.ThetaYddCompatV hv) (N : ℕ) [NeZero N] :
     MonoTheta.EtThCor219Cyc hv N (MonoTheta.thetaClassV hv N hY) :=
-  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2.2 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
+  ((thm311 h).2.2.2.2.2 v hv hY).2.2.2.2.2.2.1 hc.1 (hc.2 v hv).1 (hc.2 v hv).2 N
 
 end Iut.Multiradial
 

@@ -81,8 +81,7 @@ of `Ψ^ss_cns(†F⊢_△)^{×μ}_v`.
     `N`-torsion, so the `×μ`-quotient is trivial and the zero-map clauses are empty. `lim_N` is not
     formed. The projective system and the compatible classes are proved here, but not the limit
     monoid `∞Ψ_env`, its torsion `∞Ψ^μ_env ≅ Πμ ⊗ Q/Z` (IUT II Rem. 1.5.2), or `∞Ψ⊥_env`.
-  - The splittings (dv) need the evaluation sections at `V^bad` of the genuine `Π_v`. These are
-    still inputs (WP-B2a).
+  - The splittings (dv) beyond finite level: see `Kummer/Thm311iiicDv.lean` (WP-DV).
   - The Frobenius-like theta monoids `Ψ_{F_env}(†HT^Θ)` of the tempered Frobenioids of a Hodge
     theater, and their Kummer isomorphisms (IUT II Prop. 3.3, 3.4; IUT III Prop. 2.1 (ii), (iii)),
     are not constructed. So the vertical arrows of the diagram of Thm. 2.2 (ii) do not exist.
