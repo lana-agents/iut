@@ -61,14 +61,18 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   * `ModelRegularModel` and `ModelResolveIndet` for `PivRegularModel` and `PivResolveIndet` (the same
     statements for all model curves over completions of number fields, since WP-RMV for H-projective
     `O`-schemes instead of `ModelCode`, proved equivalent; not verbatim; `Plans/NonVacuity.md` §7.3);
-  * `ModelAbsAnab138` and `ModelTempAutExtends` for `DeltaCharacteristic`, through the existing
+  * `ModelAbsAnab138` and `ModelTempAutExtends` (since WP-NVW, in `exists_phase1Hyp'`, replaced by
+    `ModelTempProfCompletion`) for `DeltaCharacteristic`, through the existing
     `deltaCharacteristic_of_deltaCharacteristicEt`. The first is [AbsAnab] Lemma 1.3.8, published
-    modulo the `π₁` identification. The second (stated for model curves with split multiplicative
-    reduction, i.e. with a Tate structure, as `X̲_v` at `v ∈ V^bad` has; used only at `V^bad`) is
-    not verbatim and is **possibly false as formalised**: tfg's tempered `π₁` is identified with
-    André's (`Orbicurve.temperedEquivAndre`, `Anabelian/TemperedAndre.lean`), but it is not
-    formalised that `tempToEtale` is the profinite-completion map, i.e. that `genuinePi1` is the
-    profinite completion of the tempered group compatibly with `tempToEtale`.
+    modulo the `π₁` identification. The second (`ModelTempProfCompletion`, [AbsTopI] §4,
+    [SemiAnbd] §6: `π₁(X)` is the profinite completion of `π₁^{tp}(X)`, with `TempFinIndexOpen`;
+    stated for model curves with split multiplicative reduction, as `X̲_v` at `v ∈ V^bad` has;
+    used only at `V^bad`) is a verbatim published statement for André's `π₁^{tp}`, believed true;
+    as formalised it is false iff tfg's `tempToEtale` is not the profinite-completion map (the
+    model caveat: the compatibility of `temperedEquivAndre` with `tempToEtale` is not formalised
+    and "finite tempered coverings are finite étale" is not in tfg). This is the same risk as
+    before, now isolated in a published statement; since it implies `ModelTempAutExtends`
+    (WP-TAE), it is not less likely to be false as formalised.
 
   So the remaining vacuity risk lies in these twelve statements, chiefly in the five that are not
   verbatim or carry a (verify) mark: `SmoothCurvePi1TFG`, `PointBlowUpHProj`, `ModelRegularModel`,
@@ -441,12 +445,14 @@ dimension `2`; WP-RMV: this clause is implied by the others (paper argument via 
 (4) `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` (since WP-HJ; before, `AffOrbicurve.CanLift27ArithNonCM.{0}`,
 flagged possibly false as formalised over non-closed fields).
 None is proved in the library. None of these conjuncts of `Phase1Hyp` is flagged possibly false (the
-WP-NV input `ModelTempAutExtends` below is). Since WP-NV, `Phase1Hyp D` holds for every
+WP-NV input `ModelTempAutExtends` is possibly false as formalised, only via the model caveat of
+`ModelTempProfCompletion`). Since WP-NV, `Phase1Hyp D` holds for every
 `D`, and `∃ D, Phase1Hyp D`, under twelve `D`-independent hypotheses, none of them proved
-(`Iut.NonVacuity.phase1Hyp_of_published`, `Iut.NonVacuity.exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`; §1).
+(`Iut.NonVacuity.phase1Hyp_of_published`, `Iut.NonVacuity.exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`; §1; since WP-NVW also `phase1Hyp_of_profCompletion`, `exists_phase1Hyp'` with `ModelTempProfCompletion`, `Iut/NonVacuity/ModelTempProfCompletion.lean`).
 The `D`-dependent conjuncts (2) and, inside (1), `DeltaCharacteristic`, `PivAbsGaloisTFG`, `PivRegularModel`,
-`PivResolveIndet` are **instances** of `D`-independent statements, one of which (`ModelTempAutExtends`, used only at
-`V^bad` for `DeltaCharacteristic`) is flagged possibly false as formalised. So `thm311` is non-vacuous modulo these
+`PivResolveIndet` are **instances** of `D`-independent statements, one of which (`ModelTempProfCompletion`, since WP-NVW,
+used only at `V^bad` for `DeltaCharacteristic`) is published ([AbsTopI] §4) with a model caveat (false as formalised iff `tempToEtale` is not the
+profinite-completion map; not less likely to be false than `ModelTempAutExtends`, which it implies). So `thm311` is non-vacuous modulo these
 statements; it is not shown non-vacuous outright.
 
 **Not a hypothesis, the separate bundle** (`Thm311.lean`, WP-CYCR, #166). `Phase1HypCyc D :=

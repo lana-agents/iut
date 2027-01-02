@@ -66,9 +66,17 @@ PivRegularModel D v ∧ PivResolveIndet D v` together with four statements that 
     tempered group is identified with André's (`Orbicurve.temperedEquivAndre`,
     `Anabelian/TemperedAndre.lean`); what is **not formalised** is that `tempToEtale` is the
     profinite-completion map, i.e. that `genuinePi1` is the profinite completion of
-    `temperedPi1` compatibly with `tempToEtale`. **Not a verbatim published statement; possibly
-    false as formalised** if `genuinePi1` or `tempToEtale` is not that completion at some `X` of
-    the class.
+    `temperedPi1` compatibly with `tempToEtale`. **Not a verbatim published statement.** Since
+    WP-NVW this input is replaced, in `Iut/NonVacuity/ModelTempProfCompletion.lean` (which
+    imports this file, so the new versions `phase1Hyp_of_profCompletion` and `exists_phase1Hyp'`
+    are there), by `ModelTempProfCompletion` ([AbsTopI] §4, [SemiAnbd] §6; WP-TAE derives
+    `ModelTempAutExtends` from it). `ModelTempProfCompletion` is a verbatim published statement
+    ([AbsTopI] §4) for André's `π₁^{tp}`, believed true; as formalised it is false iff tfg's
+    `tempToEtale` is not the profinite-completion map (the model caveat: the compatibility of
+    `temperedEquivAndre` with `tempToEtale` is not formalised, and "finite tempered coverings are
+    finite étale" is not in tfg). This is the same risk as before, now isolated in a published
+    statement; since it implies `ModelTempAutExtends`, it is not less likely to be false as
+    formalised.
 
 So the proof of `phase1Hyp_of_published` is pure instantiation plus the existing reduction of
 `DeltaCharacteristic`; it uses nothing about `D` beyond `piToOnce_cond_Xv` (the conditions
@@ -86,7 +94,8 @@ verbatim (up to formalisation): `hDGC`, `NFGaloisVeryElastic`, `CompletionAbsGal
 `π₁` identification); published with an identification **(verify)**: `CanLift27ArithNonCMAlgClosed`
 (Sijsling's table); not verbatim: `SmoothCurvePi1TFG`, `PointBlowUpHProj` (an assembly of five
 verbatim Stacks statements), `ModelRegularModel`, `ModelResolveIndet`, `ModelTempAutExtends` (the
-last **possibly false as formalised**, see above).
+last is implied by `ModelTempProfCompletion`, published with a model caveat, see above; it is
+possibly false as formalised only via that caveat).
 -/
 
 noncomputable section
@@ -131,7 +140,8 @@ def ModelAbsAnab138 : Prop :=
       piConstX X (α g) = 1 ↔ piConstX X g = 1
 
 /-- **Automorphisms of the tempered `π₁` extend to the profinite `π₁` (named statement,
-`D`-independent; not verbatim published, possibly false as formalised)**: `TempAutExtends X` for
+`D`-independent; not verbatim published, possibly false as formalised only via the model
+caveat, see `ModelTempProfCompletion`)**: `TempAutExtends X` for
 every model curve `X` over the completion `K_w` of a number field (`0 < ℓ`, `M ⊆ E[ℓ]`,
 `± = false`) whose `E` has split multiplicative reduction, i.e. carries a Tate structure
 (`Nonempty (TateStructure X.E)`: `C • E = E_q` with `‖q‖ < 1`, so `j(E) ∉ O_{K_w}`). Mathematically

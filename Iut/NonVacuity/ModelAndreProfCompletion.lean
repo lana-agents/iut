@@ -27,11 +27,14 @@ that the compatibility of `Orbicurve.temperedEquivAndre` with `tempToEtale` was 
   `Orbicurve.denseRange_andreToEtale_iff`, `Orbicurve.tempFinIndexOpen_of_andre`). The hypotheses
   of Theorem A at `K_w` (characteristic `0`, complete DVR with perfect residue field of mixed
   characteristic) are `Iut.Anabelian.AdicCompletion`.
+* `exists_phase1Hyp_andre`: WP-NVW's `exists_phase1Hyp'` with `ModelAndreProfCompletion` in place of
+  `ModelTempProfCompletion` (proved, by the previous theorem). The other eleven hypotheses are unchanged.
 -/
 
 namespace Iut.NonVacuity
 
-open NumberField Iut.Anabelian
+open NumberField Iut.Anabelian Iut.HodgeTheater Iut.Multiradial Iut.Multiradial.PrimeStrip
+  Belyi.Anabelian TemperedFundamentalGroups Iut.Frobenioid
 
 /-- **The comparison of André's tempered group is the profinite completion map (named
 statement, `D`-independent)**: for every model curve `X` over the completion `K_w` of a number
@@ -52,5 +55,17 @@ theorem modelTempProfCompletion_of_modelAndreProfCompletion (h : ModelAndreProfC
     ModelTempProfCompletion := fun K _ _ w X h1 h2 h3 h4 =>
   ⟨(X.denseRange_andreToEtale_iff _).1 (h K w X h1 h2 h3 h4).1,
     X.tempFinIndexOpen_of_andre _ (h K w X h1 h2 h3 h4).2⟩
+
+/-- **`∃ D, Phase1Hyp D` from the statement for André's group** (proved): `exists_phase1Hyp'` with
+`ModelAndreProfCompletion` in place of `ModelTempProfCompletion`. None of the twelve hypotheses is
+proved. -/
+theorem exists_phase1Hyp_andre (hΔ : ModelAbsAnab138) (hT : ModelAndreProfCompletion)
+    (hG : CompletionAbsGaloisTFG) (hR : ModelRegularModel) (hI : ModelResolveIndet)
+    (hC : SmoothCurvePi1TFG.{0}) (hS : SteinFactorisationAffine.{0})
+    (hEI : BlowUp.ElimIndetBlowUp.{0}) (hBU : BlowUp.PointBlowUpHProj.{0})
+    (hEl : NFGaloisVeryElastic) (hDGC : ∀ (k : Type) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hCL : CanLift27ArithNonCMAlgClosed) : ∃ D : InitialThetaData.{0}, Phase1Hyp D :=
+  exists_phase1Hyp' hΔ (modelTempProfCompletion_of_modelAndreProfCompletion hT) hG hR hI hC hS hEI
+    hBU hEl hDGC hCL
 
 end Iut.NonVacuity
