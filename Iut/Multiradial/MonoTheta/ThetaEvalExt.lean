@@ -238,7 +238,10 @@ include hV' in
 /-- **Galois elements of `D_{V'}` with prescribed image in an open subgroup of `G_K`, over a
 place** (proved; as `exists_decomp_tau`, for a place `A ⊇ K` with `FinResidues` on the cover
 `L_{4(j+1)}` in place of MR14's `K`-rational point; `DecompLift.exists_decomp_lift_of_span` and
-`finite_span_residues_of_fin`). -/
+`finite_span_residues_of_fin`). The last conjunct (added by WP-DV): `τ` also preserves the place
+`A` (read in `Ω(E)` through `omegaEquiv`), so `τ` lies in the decomposition group of the place,
+not only of the base point `V'` (used for the evaluation sections, `MonoTheta/EvalSectionPl.lean`).
+-/
 theorem exists_decomp_tauPl [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O]
     (j : ℕ) (A : ValuationSubring Ωq) (hk : ∀ c : K, algebraMap K Ωq c ∈ A)
     (hfin : FinResidues K A hk (mulByNField t.tateCurve (2 * (2 * (j + 1)))))
@@ -252,7 +255,9 @@ theorem exists_decomp_tauPl [IsDiscreteValuationRing O] [IsAdicComplete (maximal
           decompositionGroup (dataX t.tateCurve).R _) : Ωq ≃ₐ[(dataX t.tateCurve).R] Ωq) x = x) ∧
         (∀ y ∈ TE, (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) y = y) ∧
         hToGk (galoisData E ℓ M false)
-          (galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E)) = g := by
+          (galoisToH (τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E)) = g ∧
+        (∀ z : Ω E, omegaEquiv hC ((τ : Ω E ≃ₐ[(galoisData E ℓ M false).R] Ω E) z) ∈ A ↔
+          omegaEquiv hC z ∈ A) := by
   haveI := thetaSysL_fact h2 h12 hs O hO
   haveI := thetaSysL_etale h2 h12 hs O hO
   letI := resAlg A hk
@@ -342,7 +347,7 @@ theorem exists_decomp_tauPl [IsDiscreteValuationRing O] [IsAdicComplete (maximal
       ((omegaEquiv hC).symm z)))) = _
     rw [AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
   refine ⟨⟨τR, hτV⟩, fun y hy => ?_, fun z hz => (hconj z).trans (hσL0 z hz),
-    fun z hz => (hconj z).trans (hσLj z hz), fun y hy => ?_, ?_⟩
+    fun z hz => (hconj z).trans (hσLj z hz), fun y hy => ?_, ?_, fun z => ?_⟩
   · change τR y = y
     rw [hτR, hfixS _ (by simp [hSQ, Polynomial.mem_nthRootsFinset (Nat.succ_pos j), hy]),
       AlgEquiv.symm_apply_apply]
@@ -356,6 +361,9 @@ theorem exists_decomp_tauPl [IsDiscreteValuationRing O] [IsAdicComplete (maximal
     change (omegaEquiv hC).symm ((φk (g (φk.symm (φk y))) : kbar K Ωq) : Ωq) = _
     rw [AlgEquiv.symm_apply_apply]
     exact (omegaEquiv hC).symm_apply_apply _
+  · change omegaEquiv hC (τR z) ∈ A ↔ _
+    rw [hτR, AlgEquiv.apply_symm_apply]
+    exact hσA _
 
 set_option maxHeartbeats 4000000 in
 -- as for `exists_decomp_tauPl`
@@ -393,7 +401,7 @@ theorem exists_movedEvalAtPl [IsDiscreteValuationRing O] [IsAdicComplete (maxima
   obtain ⟨T₀, hT₀⟩ := exists_decomp_tauPl h2 h12 hs hO hgp hC hV' j A hk hfin hle TE
   obtain ⟨ē, hē⟩ : ∃ ē, hToGk (galoisData E ℓ M false) ê = ē := ⟨_, rfl⟩
   refine ⟨T₀.image ⇑ē.symm, fun σ hσ => ?_⟩
-  obtain ⟨τ, hτμ, hτ0, hτj, hτTE, hτg⟩ := hT₀ (ē * σ * ē⁻¹) fun y hy => by
+  obtain ⟨τ, hτμ, hτ0, hτj, hτTE, hτg, -⟩ := hT₀ (ē * σ * ē⁻¹) fun y hy => by
     have h := hσ (ē.symm y) (Finset.mem_image_of_mem _ hy)
     change ē (σ (ē.symm y)) = y
     rw [h, AlgEquiv.apply_symm_apply]

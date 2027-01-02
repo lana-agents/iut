@@ -251,6 +251,7 @@ import Iut.EtaleTheta.TateElliptic
 import Iut.EtaleTheta.TateFunctionField
 import Iut.EtaleTheta.TateMulByN
 import Iut.EtaleTheta.TateTwoTorsSqrt
+import Iut.EtaleTheta.TempPlaceSection
 import Iut.EtaleTheta.TempPointSection
 import Iut.EtaleTheta.TempSlimPiX
 import Iut.EtaleTheta.TempSlimPiY
@@ -627,6 +628,7 @@ import Iut.Multiradial.MonoTheta.DivLineLevel
 import Iut.Multiradial.MonoTheta.DivLineOrd
 import Iut.Multiradial.MonoTheta.DivLineSplit
 import Iut.Multiradial.MonoTheta.Env
+import Iut.Multiradial.MonoTheta.EvalSectionPl
 import Iut.Multiradial.MonoTheta.EvalSectionV
 import Iut.Multiradial.MonoTheta.GaussMonoid
 import Iut.Multiradial.MonoTheta.GaussSS
