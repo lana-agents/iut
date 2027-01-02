@@ -69,7 +69,7 @@ the closed points of a `ModelCode` scheme over such a ring are countable
   at a closed point is isomorphic over the scheme to a `ModelCode` scheme, compatibly with the maps
   to `Spec O`. Sources: existence of the blowing up [Stacks, Tag 01OG] and its universal property
   [Stacks, Tag 0806]; "If `𝓘` is of finite type, then `b : X' → X` is a projective morphism"
-  ([Stacks, Tag 01OF], Lemma 31.33.13; the ideal of a closed point of a Noetherian scheme is of
+  ([Stacks, Tag 02NS] (Lemma 31.33.13); the ideal of a closed point of a Noetherian scheme is of
   finite type); "If `S` is quasi-compact and quasi-separated and `f` and `g` are projective, then
   `g ∘ f` is projective" ([Stacks, Tag 0C4P], Lemma 29.44.14); "Let `S` be a scheme which admits
   an ample invertible sheaf. Then any projective morphism `X → S` is H-projective" ([Stacks, Tag
@@ -380,7 +380,7 @@ def ElimIndetBlowUp : Prop :=
         ∃ fn : X' ⟶ Y, fn ≫ sY = b ≫ sX ∧ (b ⁻¹ᵁ f.domain).ι ≫ fn = (b ∣_ f.domain) ≫ f.hom
 
 /-- **Named statement `PointBlowUpModel`** (published, **not verbatim**: assembled from
-[Stacks, Tags 01OG, 0806], Lemma 31.33.13 of [Stacks, Tag 01OF], [Stacks, Tags 0C4P, 087S,
+[Stacks, Tags 01OG, 0806], [Stacks, Tag 02NS] (Lemma 31.33.13), [Stacks, Tags 0C4P, 087S,
 01W8], module docstring). Over a Noetherian ring `O`, the blowing up of a `ModelCode` scheme at a
 closed point is (isomorphic over it to) a `ModelCode` scheme, compatibly with the maps to
 `Spec O`. -/
