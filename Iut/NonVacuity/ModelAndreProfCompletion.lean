@@ -27,8 +27,9 @@ that the compatibility of `Orbicurve.temperedEquivAndre` with `tempToEtale` was 
   `Orbicurve.denseRange_andreToEtale_iff`, `Orbicurve.tempFinIndexOpen_of_andre`). The hypotheses
   of Theorem A at `K_w` (characteristic `0`, complete DVR with perfect residue field of mixed
   characteristic) are `Iut.Anabelian.AdicCompletion`.
-* `exists_phase1Hyp_andre`: WP-NVW's `exists_phase1Hyp'` with `ModelAndreProfCompletion` in place of
-  `ModelTempProfCompletion` (proved, by the previous theorem). The other eleven hypotheses are unchanged.
+* `exists_phase1Hyp_andre`: WP-NVW's `exists_phase1Hyp'` with `ModelAndreProfCompletion` in
+  place of `ModelTempProfCompletion` (proved, by the previous theorem). The other eleven
+  hypotheses are unchanged.
 -/
 
 namespace Iut.NonVacuity

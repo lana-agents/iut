@@ -240,6 +240,8 @@ theorem exists_semistable_bijective_genuine [CharZero k]
     inferInstanceAs (Finite (Genuine.galoisData E ℓ M pm).A)
   haveI : IsAlgClosed (Genuine.orbifold E ℓ M pm).Ω :=
     inferInstanceAs (IsAlgClosed (Genuine.Ω E))
+  haveI : Algebra.Smooth k (Genuine.galoisData E ℓ M pm).R :=
+    Pi1.Orbifold.GaloisData.smooth_R (Genuine.galoisData E ℓ M pm)
   exact exists_semistable_bijective _ _ hp
     (Pi1.Orbifold.GaloisData.ringKrullDim_R (Genuine.galoisData E ℓ M pm)) X
 
