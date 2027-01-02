@@ -69,8 +69,9 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
     stated for model curves with split multiplicative reduction, as `X̲_v` at `v ∈ V^bad` has;
     used only at `V^bad`) is a verbatim published statement for André's `π₁^{tp}`, believed true;
     as formalised it is false iff tfg's `tempToEtale` is not the profinite-completion map (the
-    model caveat: the compatibility of `temperedEquivAndre` with `tempToEtale` is not formalised
-    and "finite tempered coverings are finite étale" is not in tfg). This is the same risk as
+    model caveat: the compatibility of `temperedEquivAndre` with `tempToEtale` is proved, by
+    construction plus uniqueness, in #175; what remains is that "finite tempered coverings are
+    finite étale" is not in tfg). This is the same risk as
     before, now isolated in a published statement; since it implies `ModelTempAutExtends`
     (WP-TAE), it is not less likely to be false as formalised.
 
@@ -83,6 +84,23 @@ Theorem 3.11 (i), (ii), (iii). **It is not IUT III, Theorem 3.11.** It is much w
   is replaced since WP-HJ by `CanLift27ArithNonCMAlgClosed`, stated over algebraically closed
   fields as in [CanLift] Prop 2.7, §3.1; no other conjunct of `Phase1Hyp` is flagged possibly
   false here.)
+  Since WP-TAE (#172) and WP-TFI (#175), `ModelTempAutExtends` is **proved** from
+  `ModelTempProfCompletion`, and that in turn from `ModelAndreProfCompletion`: the verbatim [AbsTopI] §4 statement
+  (the profinite completion of `π₁^{tp}` is `π₁`) for tfg's André group and André's natural map
+  `Orbicurve.andreToEtale`. That this map is restriction to finite étale coverings, i.e. the compatibility of
+  `temperedEquivAndre` with `tempToEtale`, is proved (`Iut/Anabelian/AndreProfCompletion.lean`).
+  `ModelAndreProfCompletion ↔ ModelTempProfCompletion` is proved (`modelAndreProfCompletion_iff`,
+  transport along the homeomorphic isomorphism `temperedEquivAndre`, since
+  `andreToEtale := tempToEtale ∘ temperedEquivAndre⁻¹`), so the swap changes no logical strength:
+  it only rephrases the input for André's group, and the new input is **not safer** than the old
+  one. Any reduction of the "false as formalised" risk comes from the proved compatibility and
+  applies equally to `ModelTempProfCompletion` and `TempFinIndexOpen`. That `andreToEtale` is
+  restriction to finite étale coverings holds by construction (tfg's `temperedToEtale` is
+  `FibreAut.restrict` along `etaleToTemp`; `andreEquiv'` is restriction, `rfl`) plus naturality;
+  the only non-definitional content is uniqueness (`eq_of_isAndreComparison`, via tfg's
+  `andreInput`). Remaining risk, unchanged: the published statement itself is not proved (finite
+  tempered coverings are finite étale, an algebraisation theorem that tfg does not have), and
+  tfg's `andreGroup` is André's group only by the citation in tfg's Blueprint.
 
 Nothing in this document, in `thm311` or in its docstrings claims that a result of the paper "carries
 over" beyond what is stated and proved in Lean for the objects named below.
@@ -661,6 +679,7 @@ of definitions. The *full closure* also follows proofs. Third-party roots (Lean 
 counted but not expanded.
 
 Result on `main` at 22117d6c (regenerated 2027-01-02 after #169–#174; **43 reached / 72 not reached**, 43 + 72 = 115 = the non-comment lines of `scripts/debts.txt`). **Changes since the report at 95ad194c** (43 reached / 63 not reached of 106 lines): the reached rows are the same 43. Nine lines were added to `scripts/debts.txt` and none is reached: `PointBlowUpHProj` (WP-RMV), `TempFinIndexOpen` (WP-TAE), and WP-NV's `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`, `ModelAbsAnab138`, `ModelTempAutExtends`, `ModelRegularModel`, `ModelResolveIndet`, plus `ModelTempProfCompletion` (WP-TAE). They are inputs of the non-vacuity theorems, not of `thm311`. Only the `max` column of reached rows and the sizes changed (`Phase1Hyp` 49 → 66, `Phase1StripHyp` 57 → 61, `hDGC` 467 → 478, `hEl` 158 → 171, …). **Changes at the report of 95ad194c** (regenerated 2027-01-01 after #165, #166, #167; 43 reached / 63 not reached, 43 + 63 = 106 lines). **Changes since the report at edc5c01** (19 reached / 86 not reached of 105 lines): 24 lines of `scripts/debts.txt` are newly reached. `Phase1Hyp` did not change, and none of the 24 is a hypothesis of `thm311`; `Phase1HypCyc` itself is **not reached** (it is the hypothesis of `thm311_cyc`, not of `thm311`; §3.2 of the report). The 24 (§3.1 of the report), by how they are reached:
+Note (2027-01-02): #175 (after 22117d6) added two debts lines, `AndreFinIndexOpen` and `ModelAndreProfCompletion`, not reached by thm311 (they feed only the NonVacuity theorems); the next regeneration will list them. The counts 43 / 72 above are unchanged and refer to 22117d6.
   - **in the statement of `thm311`, only as antecedents or conclusion of the conjunct `Kummer.Thm311iiicCycV`** ("in the statement" = yes): `EtThCor219Cyc` (the conclusion, for every `N ≥ 1`, at `thetaClassV hv N hY`), `NikolovSegalLCSClosed`, `TempSlimPiX`, `DeltaXTwoGenEtV` (the three antecedents; the third is not verbatim published). Not assumed: if an antecedent fails the conjunct is vacuous;
   - **reached in proofs only** ("in the statement" = no; not assumed, not in the statement closure): `CoverCommGen`, `ThetaCommGenV`, `CoverCommTemp`, `ThetaCommTempV`, `CoverCommRelClosed`, `TempCommRelClosedV`, `CoverVertexOpen`, `TempVertexOpenV`, `CoverVertexAbOpen`, `VertexAbOpenV`, `CoverVertexLineOpen`, `VertexLineOpenV`, `CoverLineLevels`, `LineLevelsV`, `CoverDivLine`, `DivLineV`, `CoverDivLineAt`, `DivLineAtV`, `DivLineGenV`, `DivLineOrdV`. These are inputs of the proof `Kummer.thm311iiicCycV`, a pass-through of WP-DOV's `MonoTheta.etThCor219Cyc_thetaClassV_of_pi`; `thm311` reaches that proof only through the `Thm311iiicCycV` conjunct (#166), which is why they were not reached at edc5c01. (The report does not separate proof uses by conjunct; this attribution is by the commit that added the conjunct, not by a separate closure run.) #165 (WP-GAP4) reaches no new debt.
 

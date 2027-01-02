@@ -3,6 +3,8 @@ Copyright (c) 2027 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
+import Iut.Anabelian.AdicCompletion
+import Iut.Anabelian.AndreProfCompletion
 import Iut.Anabelian.TempProfCompletion
 import Iut.Multiradial.MonoTheta.TempEtaleDense
 import Iut.Multiradial.PrimeStrip.FieldLiftNF
@@ -25,7 +27,11 @@ Results (proved from those inputs):
 * `tempAutExtends_of_tempEtaleDenseV` (any orbicurve-level hypotheses at `X̲_v`);
 * **`tempAutExtends_Xv`**: `TempFinIndexOpen (Xv D v) → PivCountable D v → PivGalSurj D v →
   TempAutExtends (Xv D v)`;
-* `PrimeStrip.tempAutExtends_of_denseRange` for an arbitrary model orbicurve.
+* `PrimeStrip.tempAutExtends_of_denseRange` for an arbitrary model orbicurve;
+* **`tempAutExtends_Xv_of_andre`** (WP-TFI): the same with `TempFinIndexOpen (Xv D v)` replaced by
+  the statement for André's group `Orbicurve.AndreFinIndexOpen` (named debt, [AbsTopI] §4 for
+  André's group and André's natural map, `Iut/Anabelian/AndreProfCompletion.lean`), through the
+  proved `Orbicurve.tempFinIndexOpen_of_andre`.
 
 The consumers of `TempAutExtends (Xv D v)` (`Phase1Switch`, `TauLiftBad`, `Theater/HT`) are
 unchanged: they still take `TempAutExtends (Xv D v)` as a hypothesis, which `tempAutExtends_Xv`
@@ -67,6 +73,15 @@ theorem tempAutExtends_of_tempEtaleDenseV (hd : TempEtaleDenseV D v)
 theorem tempAutExtends_Xv (hfi : (Xv D v).TempFinIndexOpen) (hc : PivCountable D v)
     (hs : PivGalSurj D v) : TempAutExtends (Xv D v) :=
   tempAutExtends_of_tempEtaleDenseV (tempEtaleDenseV_of_piv hc hs) hfi
+
+/-- **`TempAutExtends (X̲_v)` from the statement for André's group** (WP-TFI; proved from the
+named debts `AndreFinIndexOpen (Xv D v)`, `PivCountable D v`, `PivGalSurj D v`):
+`TempFinIndexOpen (Xv D v)` is `Orbicurve.tempFinIndexOpen_of_andre`, the hypotheses of Theorem A
+at `K_v` are `Iut.Anabelian.AdicCompletion`. -/
+theorem tempAutExtends_Xv_of_andre
+    (hfi : (Xv D v).AndreFinIndexOpen (AdicCompletion.exists_prime_canonical _))
+    (hc : PivCountable D v) (hs : PivGalSurj D v) : TempAutExtends (Xv D v) :=
+  tempAutExtends_Xv ((Xv D v).tempFinIndexOpen_of_andre _ hfi) hc hs
 
 end MonoTheta
 
