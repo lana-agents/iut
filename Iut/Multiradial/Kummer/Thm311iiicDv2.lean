@@ -42,8 +42,8 @@ All at `v ∈ V^bad`, level `J = Π_v`, for WP-iii3's `∞Ψ_env = infPsiEnv hv 
 * **`θ°` is a compatible family in `N`** (`thetaNormV_mem_limSub`, **proved**): `∞θ_env` is
   (WP-iii2's `infTheta_mem_infPsiLim`) and so are the Kummer classes (`kumHom_mem_limSub`).
 * **Restrictions are compatible in `N`** (`clsEvalTriv_clsTr`, generic, **by construction**: the
-  evaluation of a function commutes with composing it with `μ_n → μ_m`); hence (`evalTriv_thetaNormV_of_dvd`,
-  **proved** from the compatibility of `θ°`): if `θ°` restricts to `1` at an element `g` at level
+  evaluation of a function commutes with composing it with `μ_n → μ_m`); hence
+  (`evalTriv_thetaNormV_of_dvd`, **proved** from the compatibility of `θ°`): if `θ°` restricts to `1` at an element `g` at level
   `n`, it restricts to `1` at `g` at every level `m ∣ n` (`g` acts trivially on `μ_m` if it does on
   `μ_n`: `triv_of_dvd`, from the surjectivity of `μ_n ↠ μ_m`, `transition_surjective`).
 * **(A), finite-set-of-levels form** (`exists_evalSec_levels`, **proved** from `PivCountable`,
@@ -143,6 +143,11 @@ theorem clsEvalTriv_conj_resAug {N : ℕ+} (κ : G → μ N) {δ : PYdd} (hδ : 
   change κ (aug ((δ * g * δ⁻¹ : PYdd) : PX)) = κ (aug (g : PX))
   rw [aug_conj hδ]
 
+/-- Two homomorphisms agreeing at `a` and `b` agree at `a·b⁻¹` (generic). -/
+lemma map_mul_inv_congr {A B : Type*} [Group A] [Group B] (φ φ' : A →* B) (a b : A)
+    (ha : φ a = φ' a) (hb : φ b = φ' b) : φ (a * b⁻¹) = φ' (a * b⁻¹) := by
+  rw [map_mul, map_mul, map_inv, map_inv, ha, hb]
+
 variable (r : ∀ {m n : ℕ+}, (m : ℕ) ∣ n → μ n →* μ m)
   (hr : ∀ {m n : ℕ+} (h : (m : ℕ) ∣ n) (g : G) (x : μ n), r h (ψ n g x) = ψ m g (r h x))
 
@@ -179,7 +184,7 @@ variable {D : InitialThetaData.{0}} {v : FinitePlace ↥(fieldOfModuli D.F D.E)}
 
 /-- **`‖Θ̈(i)‖ = 1` at `v ∈ V^bad`** (proved; `norm_etaleTheta_sqrtNeg`, `‖2‖ = 1`). -/
 theorem norm_thetaI {i : (Kv D v)ˣ} (hi : i ^ 2 = -1) : ‖etaleTheta (tateS hv).t i‖ = 1 :=
-  norm_etaleTheta_sqrtNeg _ (norm_two_Kv (D := D) (v := v)) hi
+  norm_etaleTheta_sqrtNeg (tateS hv).t (norm_two_Kv hv) hi
 
 /-- **`Θ̈(i) ∈ O^×_{K_v}`** (proved, from `norm_thetaI`). -/
 theorem thetaI_mem_unitsSub {i : (Kv D v)ˣ} (hi : i ^ 2 = -1)
@@ -241,26 +246,28 @@ def DvLevelsV (h : ThetaYddCompatV hv) : Prop :=
         psiV D v m (augV hv (s σ : (Piv D v).carrier)) z = z,
       ∀ σ, clsEvalTriv (s σ) (htriv σ) (thetaNormV hv h i hθ m) = 1
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 8000000 in
 -- destructuring WP-DV's statement at the concrete objects of `D`
 /-- **`DvLevelsV`** (proved from `PivCountable`, `PivGalSurj`; WP-DV's `dvSplitV` at the level
 `∏_{m ∈ F} m` and `evalTriv_thetaNormV_of_dvd`). -/
 theorem exists_evalSec_levels (h : ThetaYddCompatV hv) (hc : PivCountable D v)
     (hs : PivGalSurj D v) : DvLevelsV hv h := by
   intro F
-  set n : ℕ := ∏ m ∈ F, (m : ℕ) with hn
-  have hn0 : 0 < n := Finset.prod_pos fun m _ => m.pos
-  obtain ⟨i, hi, hθ, T, s, haug, -, htriv, hnorm, -⟩ := dvSplitV hv h hc hs (n - 1)
-  have hlvl : ((lvl (n - 1) : ℕ+) : ℕ) = n := Nat.sub_add_cancel hn0
+  have hn0 : 0 < ∏ m ∈ F, (m : ℕ) := Finset.prod_pos fun m _ => m.pos
+  obtain ⟨i, hi, hθ, T, s, haug, -, htriv, hnorm, -⟩ :=
+    dvSplitV hv h hc hs ((∏ m ∈ F, (m : ℕ)) - 1)
   refine ⟨i, hi, hθ, T, s, haug, fun m hm => ?_⟩
-  have hmn : (m : ℕ) ∣ (lvl (n - 1) : ℕ+) := by
-    rw [hlvl]
+  have hmn : (m : ℕ) ∣ (lvl ((∏ m ∈ F, (m : ℕ)) - 1) : ℕ+) := by
+    change (m : ℕ) ∣ (∏ m ∈ F, (m : ℕ)) - 1 + 1
+    rw [Nat.sub_add_cancel hn0]
     exact Finset.dvd_prod_of_mem _ hm
   exact ⟨fun σ => trivV_of_dvd hv hmn (s σ) (htriv σ),
     fun σ => evalTriv_thetaNormV_of_dvd hv h i hθ hmn (s σ) (htriv σ) (hnorm σ)⟩
 
 /-! ### Conjugation by geometric elements of `Π_Ÿ̲` -/
 
+set_option maxHeartbeats 1000000 in
+-- unfolding `infTheta`, `kumV` to classes of cocycles at the concrete objects of `D`
 /-- **The restriction of `θ°` is invariant under conjugation by `δ ∈ Π_Ÿ̲` with `augV δ = 1`**
 (proved: `cocycle_conj` for MR14's theta cocycles, `isCocycle_thetaCocV`; the Kummer part factors
 through `augV`). -/
@@ -270,10 +277,14 @@ theorem evalTriv_thetaNormV_conj (h : ThetaYddCompatV hv) (i : (Kv D v)ˣ)
     (hg : ∀ z : muV D v N, psiV D v N (augV hv (g : (Piv D v).carrier)) z = z) :
     clsEvalTriv (δ * g * δ⁻¹) (triv_conj hδ hg) (thetaNormV hv h i hθ N) =
       clsEvalTriv g hg (thetaNormV hv h i hθ N) := by
-  rw [thetaNormV_apply, map_mul, map_mul, map_inv, map_inv]
-  congr 1
-  · exact clsEvalTriv_conj_mk (isCocycle_thetaCocV hv (N : ℕ) _) hδ g hg
-  · exact congrArg _ (clsEvalTriv_conj_resAug _ hδ g hg)
+  have e1 : clsEvalTriv (δ * g * δ⁻¹) (triv_conj hδ hg) (infTheta hv h N) =
+      clsEvalTriv g hg (infTheta hv h N) :=
+    clsEvalTriv_conj_mk (isCocycle_thetaCocV hv (N : ℕ) _) hδ g hg
+  have e2 : clsEvalTriv (δ * g * δ⁻¹) (triv_conj hδ hg) (kumV hv (Units.mk0 _ hθ) N) =
+      clsEvalTriv g hg (kumV hv (Units.mk0 _ hθ) N) :=
+    clsEvalTriv_conj_resAug _ hδ g hg
+  rw [thetaNormV_apply]
+  exact map_mul_inv_congr _ _ _ _ e1 e2
 
 /-- **The conjugate section `δ·s·δ⁻¹`** (a definition). -/
 def conjSec (δ : piYddV hv) {T : Finset (kbar (Kv D v) (OmV D v))} (s : fixSub T →* piYddV hv) :
@@ -312,7 +323,7 @@ companion conjunct of `Thm311iiicDvV`): (D) for every `i` with `i² = −1`, `�
 `θ° ∈ ∞Ψ_env`, `⟨θ°⟩·∞Ψ^μ_env ⊆ ∞Ψ_env`, and `θ°` is a compatible family in `N`; (A, finite
 sets of levels) `DvLevelsV`; (B, geometric conjugates) `DvConjV`. -/
 def Thm311iiicDv2V (h : ThetaYddCompatV hv) : Prop :=
-  (∀ (i : (Kv D v)ˣ) (hi : i ^ 2 = -1) (hθ : etaleTheta (tateS hv).t i ≠ 0),
+  (∀ (i : (Kv D v)ˣ) (_ : i ^ 2 = -1) (hθ : etaleTheta (tateS hv).t i ≠ 0),
     ‖etaleTheta (tateS hv).t i‖ = 1 ∧ thetaNormV hv h i hθ ∈ infPsiEnv hv h ∧
       infPsiPerpNormV hv h i hθ ≤ infPsiEnv hv h ∧
       thetaNormV hv h i hθ ∈ limSub (fun {_ _} hmn => clsTrV hv hmn)) ∧

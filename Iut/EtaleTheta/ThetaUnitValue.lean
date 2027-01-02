@@ -52,7 +52,7 @@ theorem norm_theta_one (h2 : ‖(2 : K)‖ = 1) : ‖t.theta 1‖ = 1 := by
   have hgs : Summable g := by
     have e : g = Function.update f 0 0 := by
       funext n
-      by_cases hn : n = 0 <;> simp [hg, Function.update_apply, hn]
+      by_cases hn : n = 0 <;> simp [hg, hn]
     rw [e]
     exact hfs.update 0 0
   set R : ℤ → K := fun n => if n = -1 then 0 else g n with hR
