@@ -293,7 +293,7 @@ theorem exists_evalSecPl (hHL : (galoisData E ℓ M false).HL = (galoisData E �
   rw [hval]
   exact ⟨⟨V', hV', hle, ηF, ê, hê, hêμ, hêL, hêr, τ, hτμ, hτ0, hτj, rfl⟩, hP V' hV' ηF τ hτTE⟩
 
-omit [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] in
+omit [IsUltrametricDist K] [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] in
 /-- **The coordinate of `X̲` is integral at a place over a Tate point** (`LiesOverExt`): it is a
 polynomial in the Tate coordinate `τ` (`omegaEquiv_xG_mem`), which lifts to the cover ring
 (`liftA₀_spec`), whose functions are integral at the place. -/
