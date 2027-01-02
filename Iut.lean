@@ -320,6 +320,7 @@ import Iut.EtaleTheta.ThetaTemperedCusp
 import Iut.EtaleTheta.ThetaTemperedPoint
 import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
+import Iut.EtaleTheta.ThetaUnitValue
 import Iut.EtaleTheta.ThetaValues
 import Iut.EtaleTheta.ThetaYCompatProof
 import Iut.EtaleTheta.ThetaYLevelFix
@@ -573,6 +574,7 @@ import Iut.Multiradial.Kummer.Thm311iiic
 import Iut.Multiradial.Kummer.Thm311iiicCns
 import Iut.Multiradial.Kummer.Thm311iiicCyc
 import Iut.Multiradial.Kummer.Thm311iiicDv
+import Iut.Multiradial.Kummer.Thm311iiicDv2
 import Iut.Multiradial.Kummer.Thm311iiicLim
 import Iut.Multiradial.Kummer.Thm311iiicTors
 import Iut.Multiradial.Kummer.Thm311iiicXmuLim
