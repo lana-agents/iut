@@ -43,9 +43,10 @@ All at `v ∈ V^bad`, level `J = Π_v`, for WP-iii3's `∞Ψ_env = infPsiEnv hv 
   (WP-iii2's `infTheta_mem_infPsiLim`) and so are the Kummer classes (`kumHom_mem_limSub`).
 * **Restrictions are compatible in `N`** (`clsEvalTriv_clsTr`, generic, **by construction**: the
   evaluation of a function commutes with composing it with `μ_n → μ_m`); hence
-  (`evalTriv_thetaNormV_of_dvd`, **proved** from the compatibility of `θ°`): if `θ°` restricts to `1` at an element `g` at level
-  `n`, it restricts to `1` at `g` at every level `m ∣ n` (`g` acts trivially on `μ_m` if it does on
-  `μ_n`: `triv_of_dvd`, from the surjectivity of `μ_n ↠ μ_m`, `transition_surjective`).
+  (`evalTriv_thetaNormV_of_dvd`, **proved** from the compatibility of `θ°`): if `θ°` restricts
+  to `1` at an element `g` at level `n`, it restricts to `1` at `g` at every level `m ∣ n` (`g`
+  acts trivially on `μ_m` if it does on `μ_n`: `triv_of_dvd`, from the surjectivity of
+  `μ_n ↠ μ_m`, `transition_surjective`).
 * **(A), finite-set-of-levels form** (`exists_evalSec_levels`, **proved** from `PivCountable`,
   `PivGalSurj`, `ThetaYddCompatV`): for every finite set `F` of levels there are `i`, a finite
   `T ⊆ k̄` and **one** homomorphic section `s : Fix(T) →* Π_Ÿ̲` of `augV` along which `θ°`
