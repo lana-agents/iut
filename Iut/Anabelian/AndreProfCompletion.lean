@@ -186,7 +186,7 @@ theorem exists_semistable_bijective
     (X : TempObj O R A) :
     ∃ (c : (semistableObj O R A).FullSubcategory) (m : (semistableObj O R A).ι.obj c ⟶ X),
       Function.Bijective ((tempFibre O R A V hV).map m) := by
-  have hI := andreInput V hV SemistableReduction.Statement.strongA hp hR
+  have hI := andreInput (R := R) (A := A) V hV SemistableReduction.Statement.strongA hp hR
   obtain ⟨Lv₃, ℓ, hss, hbc⟩ := hI.refinement X.Lv
   obtain ⟨P', m, -, hm, -⟩ := hI.pullback X Lv₃ ℓ (hI.bc_isRefinement ℓ hbc)
   exact ⟨⟨⟨Lv₃, P'⟩, hss⟩, m, hm⟩
@@ -231,6 +231,7 @@ theorem exists_semistable_bijective_genuine [CharZero k]
       Function.Bijective ((tempFibre (canonicalValuationSubring k) Y.R Y.A
         (Y.V (canonicalValuationSubring k)) (Y.V_comap (canonicalValuationSubring k))).map m) := by
   subst hY
+  haveI : PerfectField k := PerfectField.ofCharZero
   haveI : Algebra.Smooth k (Genuine.orbifold E ℓ M pm).R :=
     Pi1.Orbifold.GaloisData.smooth_R (Genuine.galoisData E ℓ M pm)
   haveI : IsDomain (Genuine.orbifold E ℓ M pm).R :=
@@ -257,7 +258,8 @@ def Orbicurve.andreToEtale (X : Orbicurve k) : X.andrePi1 →* X.genuinePi1 :=
 /-- `tempToEtale = andreToEtale ∘ temperedEquivAndre` (by definition). -/
 lemma Orbicurve.andreToEtale_apply (X : Orbicurve k) (α : X.temperedPi1) :
     X.andreToEtale hp (X.temperedEquivAndre hp α) = X.tempToEtale α := by
-  simp [Orbicurve.andreToEtale]
+  change X.tempToEtale ((X.temperedEquivAndre hp).symm (X.temperedEquivAndre hp α)) = _
+  rw [ContinuousMulEquiv.symm_apply_apply]
 
 /-- `andreToEtale` is continuous. -/
 lemma Orbicurve.continuous_andreToEtale (X : Orbicurve k) : Continuous (X.andreToEtale hp) :=
@@ -300,7 +302,7 @@ theorem Orbicurve.eq_andreToEtale_of_isAndreComparison (X : Orbicurve k)
         (X.temperedPresentation.1.V_comap (canonicalValuationSubring k))
         (X.temperedEquivAndre hp).toMulEquiv :=
   eq_of_isAndreComparison _ _ _ _ _
-    (fun Y => (exists_semistable_bijective_genuine hp X.E X.level X.M X.pm _
+    (fun _ => (exists_semistable_bijective_genuine hp X.E X.level X.M X.pm _
       (congrArg Sigma.fst X.temperedPresentation_of_charZero) _).imp fun _ h =>
         h.imp fun _ hm => hm.2)
     hφ (X.isAndreComparison_andreToEtale hp)
