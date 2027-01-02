@@ -320,6 +320,7 @@ import Iut.EtaleTheta.ThetaTemperedCusp
 import Iut.EtaleTheta.ThetaTemperedPoint
 import Iut.EtaleTheta.ThetaTransFactor
 import Iut.EtaleTheta.ThetaTranslate
+import Iut.EtaleTheta.ThetaUnitValue
 import Iut.EtaleTheta.ThetaValues
 import Iut.EtaleTheta.ThetaYCompatProof
 import Iut.EtaleTheta.ThetaYLevelFix
