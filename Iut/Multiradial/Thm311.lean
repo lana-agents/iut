@@ -104,8 +104,10 @@ WP-ii proves separate lemmas (`thm311_ii_a_packet`, `thm311_ii_a_vol`, `thm311_i
 * **Non-vacuous only modulo unproved inputs**: `InitialThetaData` is nonempty
   (`Iut.NonVacuity.exists_initialThetaData`; non-vacuity as formalised: IUT I Def. 3.1 (a)–(c)
   literal, (d)–(f) in the record model), and `∃ D, Phase1Hyp D` is proved **conditionally** on
-  twelve `D`-independent statements, none proved, one of them (`ModelTempAutExtends`) possibly
-  false as formalised (`Iut.NonVacuity.exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`; WP-NV).
+  twelve `D`-independent statements, none proved, one of them (`ModelTempProfCompletion`,
+  [AbsTopI] §4, with a model caveat) in place of the former `ModelTempAutExtends`
+  (`Iut.NonVacuity.exists_phase1Hyp'`, `Iut/NonVacuity/ModelTempProfCompletion.lean`; WP-NVW;
+  `exists_phase1Hyp`, `Iut/NonVacuity/Phase1Hyp.lean`, WP-NV).
   The `D`-dependent conjuncts are obtained there by instantiation, not proved.
 
 ## The hypothesis `Phase1Hyp D`
