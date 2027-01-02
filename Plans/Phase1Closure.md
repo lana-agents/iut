@@ -8,21 +8,21 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10547 declarations. Full closure (with proofs): 98777 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10591 declarations. Full closure (with proofs): 98904 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
 | `Batteries` | 2 | 13 |
 | `Belyi` | 216 | 1341 |
-| `ContinuousKummerTheory` | 237 | 679 |
+| `ContinuousKummerTheory` | 237 | 680 |
 | `CurvesJacobian` | 350 | 13673 |
 | `EllipticCurves` | 18 | 1060 |
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
-| `Init` | 227 | 1381 |
-| `Iut` | 5507 | 18037 |
+| `Init` | 228 | 1381 |
+| `Iut` | 5549 | 18163 |
 | `LocalClassFieldTheory` | 256 | 2139 |
-| `Mathlib` | 2356 | 24967 |
+| `Mathlib` | 2357 | 24967 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
@@ -39,26 +39,26 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 
 | debts.txt line | removed by | declarations in the full closure | binders in the full closure | in the statement |
 |---|---|---|---|---|
-| `hDGC` (max 478) | MR7 | `Iut.Multiradial.Phase1Hyp.hDGC` | 325 (e.g. `Belyi.Anabelian.ElemOp.exists_full_fill`, `Belyi.Anabelian.ElemOp.hasInfCusp_of_decusp_cover₂`, `Belyi.Anabelian.ElemOp.hasInfCusp_target_of_cover₂`) | yes |
-| `hEl` (max 171) | MR9 | `Iut.Multiradial.Phase1Hyp.hEl` | 11 (e.g. `Iut.HodgeTheater.ckuStrictSemiAbs`, `Iut.HodgeTheater.hAbsCKu_of_strict`, `Iut.Multiradial.Global.Mmod.allRelated`) | yes |
+| `hDGC` (max 480) | MR7 | `Iut.Multiradial.Phase1Hyp.hDGC` | 325 (e.g. `Belyi.Anabelian.ElemOp.exists_full_fill`, `Belyi.Anabelian.ElemOp.hasInfCusp_of_decusp_cover₂`, `Belyi.Anabelian.ElemOp.hasInfCusp_target_of_cover₂`) | yes |
+| `hEl` (max 173) | MR9 | `Iut.Multiradial.Phase1Hyp.hEl` | 11 (e.g. `Iut.HodgeTheater.ckuStrictSemiAbs`, `Iut.HodgeTheater.hAbsCKu_of_strict`, `Iut.Multiradial.Global.Mmod.allRelated`) | yes |
 | `KummerLift` (max 19) | MR21 | `Iut.Multiradial.PrimeStrip.KummerLift` | — | no |
 | `DeltaCharacteristic` (max 62) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
 | `TempRecon` (max 6) | MR18 | `Iut.Multiradial.PrimeStrip.TempRecon` | — | no |
 | `PivAbsGaloisTFG` (max 20) | WP-ETC | `Iut.Multiradial.PrimeStrip.PivAbsGaloisTFG` | — | yes |
 | `AbsGaloisTFG` (max 9) | WP-ETC | `Iut.Multiradial.PrimeStrip.AbsGaloisTFG` | — | yes |
-| `SmoothCurvePi1TFG` (max 56) | WP-ETC | `Iut.Multiradial.PrimeStrip.SmoothCurvePi1TFG` | — | yes |
+| `SmoothCurvePi1TFG` (max 57) | WP-ETC | `Iut.Multiradial.PrimeStrip.SmoothCurvePi1TFG` | — | yes |
 | `PivRegularModel` (max 18) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivRegularModel` | — | yes |
 | `PivResolveIndet` (max 17) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
-| `ElimIndetBlowUp` (max 24) | WP-PMC2 (published) | `Iut.Multiradial.PrimeStrip.BlowUp.ElimIndetBlowUp` | — | yes |
+| `ElimIndetBlowUp` (max 25) | WP-PMC2 (published) | `Iut.Multiradial.PrimeStrip.BlowUp.ElimIndetBlowUp` | — | yes |
 | `PointBlowUpModel` (max 28) | WP-PMC2 (published, not verbatim) | `Iut.Multiradial.PrimeStrip.BlowUp.PointBlowUpModel` | — | yes |
 | `IsThetaRootModel` (max 12) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
 | `ModelFibreTrans` (max 21) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.ModelFibreTrans` | — | no |
 | `ModelFibreTransOI` (max 22) | WP-GFSOI (WP-MFT: proved for A trivial from SteinGaloisFibreTrans, SemistableNormal; WP-SSN: SemistableNormal proved) | `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` | — | no |
-| `SteinFactorisationAffine` (max 34) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
-| `CanLift27ArithNonCMAlgClosed` (max 26) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
+| `SteinFactorisationAffine` (max 35) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
+| `CanLift27ArithNonCMAlgClosed` (max 27) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
 | `Phase1StripHyp` (max 61) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
-| `Phase1Hyp` (max 66) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
-| `EtThCor219Cyc` (max 68) | WP-B0b/Phase II | `Iut.Multiradial.MonoTheta.EtThCor219Cyc` | — | yes |
+| `Phase1Hyp` (max 68) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
+| `EtThCor219Cyc` (max 67) | WP-B0b/Phase II | `Iut.Multiradial.MonoTheta.EtThCor219Cyc` | — | yes |
 | `CoverCommGen` (max 17) | WP-CYC/Phase II | `Iut.EtaleTheta.Env.CoverCommGen` | — | no |
 | `ThetaCommGenV` (max 17) | WP-CYC/Phase II | `Iut.Multiradial.MonoTheta.ThetaCommGenV` | — | no |
 | `CoverCommTemp` (max 36) | WP-CYC2/Phase II | `Iut.EtaleTheta.Env.CoverCommTemp` | — | no |
@@ -78,14 +78,14 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 | `CoverDivLine` (max 15) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.CoverDivLine` | — | no |
 | `DivLineV` (max 30) | WP-VLO/Phase II | `Iut.Multiradial.MonoTheta.DivLineV` | — | no |
 | `CoverDivLineAt` (max 19) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.CoverDivLineAt` | — | no |
-| `DivLineAtV` (max 30) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.DivLineAtV` | — | no |
+| `DivLineAtV` (max 31) | WP-DLV/Phase II | `Iut.Multiradial.MonoTheta.DivLineAtV` | — | no |
 | `DivLineGenV` (max 31) | WP-DLA/Phase II | `Iut.Multiradial.MonoTheta.DivLineGenV` | — | no |
 | `DivLineOrdV` (max 44) | WP-DLG/Phase II | `Iut.Multiradial.MonoTheta.DivLineOrdV` | — | no |
 | `TempSlimPiX` (max 81) | MR13 | `Iut.EtaleTheta.TateObject.TempSlimPiX` | — | yes |
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PointBlowUpHProj`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `TempFinIndexOpen`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `Phase1HypCyc`, `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`, `ModelAbsAnab138`, `ModelTempAutExtends`, `ModelTempProfCompletion`, `ModelRegularModel`, `ModelResolveIndet`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PointBlowUpHProj`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `TempFinIndexOpen`, `AndreFinIndexOpen`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `Phase1HypCyc`, `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`, `ModelAbsAnab138`, `ModelTempAutExtends`, `ModelTempProfCompletion`, `ModelAndreProfCompletion`, `ModelRegularModel`, `ModelResolveIndet`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
