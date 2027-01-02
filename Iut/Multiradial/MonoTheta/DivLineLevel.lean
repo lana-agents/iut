@@ -71,18 +71,12 @@ proved `zM` (`ybar_subset_lineGroupV`: `Ȳ` fixes `K_v(E_{q^{N}})` for every eve
 removes the tfg model caveat), and reduces `DivLineAtV` to the named `DivLineGenV` (the second
 point; `divLineAtV_of_gen`).
 
-So `DivLineAtV` (equivalently `DivLineV`) is **expected true for `V'` over a Gauss point**, by
-the argument above; the statement as formalised does not appear to be false for a formal reason.
-WP-DLA discharges the model caveat on the `Ȳ` side (`ybar_subset_lineGroupV`,
-`MonoTheta/DivLineSplit.lean`); `η` and `p̃` are still tfg tempered objects. What remains is
-`DivLineGenV`: the Gauss-point decomposition group together with `ρ_N(lineGroupV) = μ_N`,
-and none of the ingredients is formalised: the Tate uniformisation of `E(Ω_v)` and of
-`E[n](Ω_v)` with its line `μ_n`, valuations of `Ω_v` over type-II points, and the
-decomposition-group computation. It has **no published source in this form** (the closest
-published statements: [EtTh] Prop. 2.12(i), whose proof appeals to "the well-known structure of
-the 'theta-group' `(Δ^tp_X)^Θ`", and the Tate uniformisation [Silverman, ATAEC] Thm. V.3.1, a
-statement about points over `K̄_v`, not about the function field); it remains **unverified and
-possibly false as formalised** (via `DivLineGenV`).
+So `DivLineAtV` (equivalently `DivLineV`) is true for `V'` over a Gauss point, by the argument
+above. WP-DLA discharges the model caveat on the `Ȳ` side (`ybar_subset_lineGroupV`,
+`MonoTheta/DivLineSplit.lean`); `η` and `p̃` are still tfg tempered objects. The remaining point,
+`DivLineGenV` (the Gauss-point decomposition group together with `ρ_N(lineGroupV) = μ_N`), has
+**no published source in this form**, but it is **proved** since WP-DOV (`decompOrdV`,
+`divLineOrdV`, hence `DivLineGenV` and `DivLineAtV`, from `PivCountable` and `PivGalSurj`).
 
 **Inputs actually used.** The quantifier swap uses only: compactness of `geomDecomp O V'`,
 continuity of `h ↦ p̃` into `Δ_X`, open kernels and compatibility of `ρ`; nothing about `V'`, `η`
@@ -400,7 +394,8 @@ theorem vertexLineOpenV_of_divAt (h2 : DeltaXTwoGenEtV D v)
 /-- **`ThetaCommTempV` from `DivLineAtV`** (proved; a reduction, not a proof of
 [EtTh] Prop. 2.12(i)). Inputs: `NikolovSegalLCSClosed` (published), `DeltaXTwoGenEtV`,
 `PivCountable`, `PivGalSurj`
-(Phase I debts of `Π_v`) and `DivLineAtV` (no published source, possibly false as formalised). -/
+(Phase I debts of `Π_v`) and `DivLineAtV` (no published source in this form; since WP-DOV
+proved from `PivCountable` and `PivGalSurj`). -/
 theorem thetaCommTempV_of_divAt (hNS : NikolovSegalLCSClosed.{0}) (h2 : DeltaXTwoGenEtV D v)
     (hc : PivCountable D v) (hs : PivGalSurj D v) (hL : DivLineAtV hv) :
     ThetaCommTempV D v :=
