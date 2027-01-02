@@ -127,9 +127,10 @@ to exist). Apart from it they depend on `D` and `v` only through the objects `th
   a quotient) is not formed. The compatibility of "the identity automorphism" of the system with
   the automorphisms of `×μ` holds trivially (the system does not involve `×μ`), as in the paper.
 * **(dv)**: WP-DV constructs homomorphic zero-labelled evaluation sections of the genuine `Π_v`
-  into `Π_Ÿ̲` at finite level (`Kummer.Thm311iiicDvV`, `MonoTheta/EvalSectionPl.lean`). Still
-  open: the limit over `N`, independence of the choices (conjugacy), all of `G_{K_v}`, and
-  `θ° ∈ ∞Ψ_env`.
+  into `Π_Ÿ̲` at finite level (`Kummer.Thm311iiicDvV`, `MonoTheta/EvalSectionPl.lean`); WP-DV2
+  (`Kummer.Thm311iiicDv2V`) proves `θ° ∈ ∞Ψ_env`, one section for each finite set of levels and
+  invariance under `ker(augV) ∩ Π_Ÿ̲`-conjugation. Still open: the limit over `N`,
+  `Δ^±_v`-independence of the choices, all of `G_{K_v}`.
 * `∞θ_env` with `ℚ_{≥0}`-exponents and the inversion automorphisms `ι` (only `θ^ℕ`, one `ι`).
 -/
 

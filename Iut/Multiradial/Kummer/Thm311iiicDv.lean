@@ -40,7 +40,8 @@ All at `v ∈ V^bad`, level `J = Π_v`, for WP-iii3's `∞Ψ_env = infPsiEnv hv 
   by definition. **`infPsiPerpNormV`** `= ⟨θ°⟩·∞Ψ^μ_env` (`perpOf`): the paper's `∞Ψ⊥_env` for the
   normalised theta (`∞Ψ⊥_env` of WP-iii3, `infPsiPerp`, uses the unnormalised `∞θ_env`, whose
   zero-labelled restriction is `κ(Θ̈(i))`, **not** torsion). That `θ° ∈ ∞Ψ_env`, i.e. that
-  `Θ̈(i) ∈ O^×_{K_v}`, is **not** proved here (it is [EtTh] Prop. 1.4 (ii) for the series).
+  `Θ̈(i) ∈ O^×_{K_v}`, is **not** proved here; it is proved in WP-DV2 (`Kummer/Thm311iiicDv2.lean`,
+  `thetaNormV_mem_infPsiEnv`, from `‖Θ̈(i)‖ = 1`, `EtaleTheta/ThetaUnitValue.lean`).
 * The **zero-labelled evaluation sections** (`Kummer.DvSplitV`): for every level `j`, a finite
   `T ⊆ k̄`, and a **homomorphism** `s : Fix(T) →* Π^tp_Ÿ̲ ⊆ Π_v` (genuine `Π_v`, through
   `pivEquivTemp`) with `augV ∘ s = incl`, all of whose values are moved evaluation elements
@@ -76,6 +77,10 @@ holds:
    restriction to the zero-labelled evaluation section.
 
 ## What this is not (precisely)
+
+(WP-DV2, `Kummer/Thm311iiicDv2.lean`, adds: `θ° ∈ ∞Ψ_env`; one section for every finite set of
+levels; invariance of the restriction under conjugation by `ker(augV) ∩ Π_Ÿ̲`. The points below
+otherwise stand.)
 
 * **Finite level, open subgroup**: the section exists for each level `j` separately (the adapted
   change of base point depends on `j`), on an open subgroup `Fix(T)` of `G_{K_v}` (`T` not
