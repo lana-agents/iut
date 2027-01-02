@@ -8,7 +8,7 @@
 
 ## 2. Size of the closures
 
-Statement closure (types and bodies of definitions, no proofs): 10502 declarations. Full closure (with proofs): 98524 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
+Statement closure (types and bodies of definitions, no proofs): 10547 declarations. Full closure (with proofs): 98777 declarations. Third-party declarations (Lean core, Mathlib, …) are counted but not expanded.
 
 | package root | statement closure | full closure |
 |---|---|---|
@@ -20,9 +20,9 @@ Statement closure (types and bodies of definitions, no proofs): 10502 declaratio
 | `FormalSchemes` | 0 | 427 |
 | `Heights` | 0 | 215 |
 | `Init` | 227 | 1381 |
-| `Iut` | 5473 | 17825 |
+| `Iut` | 5507 | 18037 |
 | `LocalClassFieldTheory` | 256 | 2139 |
-| `Mathlib` | 2345 | 24926 |
+| `Mathlib` | 2356 | 24967 |
 | `Oka` | 0 | 14875 |
 | `OrbicurveCores` | 0 | 2248 |
 | `PadicLogVolume` | 4 | 51 |
@@ -39,25 +39,25 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 
 | debts.txt line | removed by | declarations in the full closure | binders in the full closure | in the statement |
 |---|---|---|---|---|
-| `hDGC` (max 467) | MR7 | `Iut.Multiradial.Phase1Hyp.hDGC` | 325 (e.g. `Belyi.Anabelian.ElemOp.exists_full_fill`, `Belyi.Anabelian.ElemOp.hasInfCusp_of_decusp_cover₂`, `Belyi.Anabelian.ElemOp.hasInfCusp_target_of_cover₂`) | yes |
-| `hEl` (max 158) | MR9 | `Iut.Multiradial.Phase1Hyp.hEl` | 11 (e.g. `Iut.HodgeTheater.ckuStrictSemiAbs`, `Iut.HodgeTheater.hAbsCKu_of_strict`, `Iut.Multiradial.Global.Mmod.allRelated`) | yes |
+| `hDGC` (max 478) | MR7 | `Iut.Multiradial.Phase1Hyp.hDGC` | 325 (e.g. `Belyi.Anabelian.ElemOp.exists_full_fill`, `Belyi.Anabelian.ElemOp.hasInfCusp_of_decusp_cover₂`, `Belyi.Anabelian.ElemOp.hasInfCusp_target_of_cover₂`) | yes |
+| `hEl` (max 171) | MR9 | `Iut.Multiradial.Phase1Hyp.hEl` | 11 (e.g. `Iut.HodgeTheater.ckuStrictSemiAbs`, `Iut.HodgeTheater.hAbsCKu_of_strict`, `Iut.Multiradial.Global.Mmod.allRelated`) | yes |
 | `KummerLift` (max 19) | MR21 | `Iut.Multiradial.PrimeStrip.KummerLift` | — | no |
-| `DeltaCharacteristic` (max 55) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
+| `DeltaCharacteristic` (max 62) | MR13/MR2 | `Iut.Multiradial.PrimeStrip.DeltaCharacteristic` | — | yes |
 | `TempRecon` (max 6) | MR18 | `Iut.Multiradial.PrimeStrip.TempRecon` | — | no |
-| `PivAbsGaloisTFG` (max 14) | WP-ETC | `Iut.Multiradial.PrimeStrip.PivAbsGaloisTFG` | — | yes |
-| `AbsGaloisTFG` (max 6) | WP-ETC | `Iut.Multiradial.PrimeStrip.AbsGaloisTFG` | — | yes |
-| `SmoothCurvePi1TFG` (max 49) | WP-ETC | `Iut.Multiradial.PrimeStrip.SmoothCurvePi1TFG` | — | yes |
-| `PivRegularModel` (max 10) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivRegularModel` | — | yes |
-| `PivResolveIndet` (max 9) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
-| `ElimIndetBlowUp` (max 17) | WP-PMC2 (published) | `Iut.Multiradial.PrimeStrip.BlowUp.ElimIndetBlowUp` | — | yes |
-| `PointBlowUpModel` (max 17) | WP-PMC2 (published, not verbatim) | `Iut.Multiradial.PrimeStrip.BlowUp.PointBlowUpModel` | — | yes |
+| `PivAbsGaloisTFG` (max 20) | WP-ETC | `Iut.Multiradial.PrimeStrip.PivAbsGaloisTFG` | — | yes |
+| `AbsGaloisTFG` (max 9) | WP-ETC | `Iut.Multiradial.PrimeStrip.AbsGaloisTFG` | — | yes |
+| `SmoothCurvePi1TFG` (max 56) | WP-ETC | `Iut.Multiradial.PrimeStrip.SmoothCurvePi1TFG` | — | yes |
+| `PivRegularModel` (max 18) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivRegularModel` | — | yes |
+| `PivResolveIndet` (max 17) | WP-PLC | `Iut.Multiradial.PrimeStrip.PivResolveIndet` | — | yes |
+| `ElimIndetBlowUp` (max 24) | WP-PMC2 (published) | `Iut.Multiradial.PrimeStrip.BlowUp.ElimIndetBlowUp` | — | yes |
+| `PointBlowUpModel` (max 28) | WP-PMC2 (published, not verbatim) | `Iut.Multiradial.PrimeStrip.BlowUp.PointBlowUpModel` | — | yes |
 | `IsThetaRootModel` (max 12) | MR13/MR14 | `Iut.Anabelian.Orbicurve.IsThetaRootModel` | — | yes |
 | `ModelFibreTrans` (max 21) | WP-GFSOI | `Iut.Multiradial.PrimeStrip.ModelFibreTrans` | — | no |
 | `ModelFibreTransOI` (max 22) | WP-GFSOI (WP-MFT: proved for A trivial from SteinGaloisFibreTrans, SemistableNormal; WP-SSN: SemistableNormal proved) | `Iut.Multiradial.PrimeStrip.ModelFibreTransOI` | — | no |
-| `SteinFactorisationAffine` (max 27) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
-| `CanLift27ArithNonCMAlgClosed` (max 19) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
-| `Phase1StripHyp` (max 57) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
-| `Phase1Hyp` (max 49) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
+| `SteinFactorisationAffine` (max 34) | WP-SGF (published) | `Iut.Multiradial.PrimeStrip.SteinFactorisationAffine` | — | yes |
+| `CanLift27ArithNonCMAlgClosed` (max 26) | published ([CanLift] Prop 2.7 + Sijsling Table 4) | `Iut.Anabelian.CanLift27ArithNonCMAlgClosed` | — | yes |
+| `Phase1StripHyp` (max 61) | MR13/MR18/MR20 | `Iut.Multiradial.Phase1StripHyp` | — | yes |
+| `Phase1Hyp` (max 66) | MR30 Phase II | `Iut.Multiradial.Phase1Hyp` | — | yes |
 | `EtThCor219Cyc` (max 68) | WP-B0b/Phase II | `Iut.Multiradial.MonoTheta.EtThCor219Cyc` | — | yes |
 | `CoverCommGen` (max 17) | WP-CYC/Phase II | `Iut.EtaleTheta.Env.CoverCommGen` | — | no |
 | `ThetaCommGenV` (max 17) | WP-CYC/Phase II | `Iut.Multiradial.MonoTheta.ThetaCommGenV` | — | no |
@@ -85,7 +85,7 @@ For each identifier of `scripts/debts.txt` (in file order): the declarations of 
 
 ### 3.2 Debts not reached by `thm311`
 
-`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `Phase1HypCyc`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
+`hAbs`, `CuspDecompFix`, `PreservesBase`, `PreservesFrobeniusStructure`, `Cor53iv`, `TempAutLift`, `PointBlowUpHProj`, `PFixedLift`, `TauLift`, `hKummer`, `IsQCyclotomic`, `hDGCp`, `FieldLift`, `FieldLiftNF`, `FieldLiftEt`, `TempAutExtends`, `TempFinIndexOpen`, `FieldLiftEtAlg`, `GalFibreSurj`, `PivGalSurjO`, `TateLevelGal`, `TateLevelGalV`, `FourGonCoverV`, `hEvalKummer`, `DeltaCharacteristicEt`, `PivAutExtends`, `LocalNFConj`, `LocalNFConjAt`, `AutNFConj`, `AutPreservesNFPoints`, `LocalNFStageConj`, `AutPreservesNFPointsAt`, `LocalNFStageConjAt`, `CanLift27ArithNonCM`, `LocalNFConstKummer`, `LocalNFConstKummerAt`, `LocalConstKummer`, `LocalConstKummerAt`, `LocalAbsGCConst`, `LocalAbsGCConstAt`, `TempThetaAutLift`, `AutLiftsToEnv`, `ThetaAutLift`, `GkHomRankPadic`, `Phase1HypCyc`, `NFGaloisVeryElastic`, `CompletionAbsGaloisTFG`, `ModelAbsAnab138`, `ModelTempAutExtends`, `ModelTempProfCompletion`, `ModelRegularModel`, `ModelResolveIndet`, `GkHomRankAt`, `DeltaHomRankEt`, `AbsTopIIICor110h`, `EtThProp24`, `EtThProp24V`, `EtThThm16Pull`, `EtThThm16V`, `TateLoopV`, `CoverVertexLine`, `TempVertexLineV`, `CoverVertexGal`, `TempVertexGalV`, `CmodSemiAbsConj`, `EtThThm16`, `TempToEtInjV`, `CuspDivFixed`, `KummerGeomV`, `ConstNoDivV`, `LatticeUniformization`, `WeierstrassAnalyticIso`.
 
 ## 4. Definitions of the model layer (and of the pre-MR30 layers) in the full closure
 
@@ -140,7 +140,7 @@ Reason: P14 idelic stand-ins for `F^⊛_mod`.
   - `Iut.Arakelov.ArithLineBundle.inf` (def) **S**
   - `Iut.Arakelov.ArithLineBundle.principal` (def) **S**
 
-### `Iut.Concrete`: tier pre-MR30 (80 definitions)
+### `Iut.Concrete`: tier pre-MR30 (91 definitions)
 
 Reason: concrete local theory of the Corollary 3.12 variant (fields, tensor packets, log-shells).
 
@@ -152,11 +152,17 @@ Reason: concrete local theory of the Corollary 3.12 variant (fields, tensor pack
   - `Iut.LocalConstruct.archChar` (def) **S**
   - `Iut.LocalConstruct.archCharLin` (def)
   - `Iut.LocalConstruct.archEmb` (def) **S**
+  - `Iut.LocalConstruct.archFactorEquiv` (def)
   - `Iut.LocalConstruct.archIntegral` (def) **S**
   - `Iut.LocalConstruct.archProj` (def) **S**
+  - `Iut.LocalConstruct.archResidueEquiv` (def)
   - `Iut.LocalConstruct.instFieldArchResidueField` (def)
   - `Iut.LocalConstruct.instFintypeMaximalSpectrumTensorInfinite` (def)
   - `Iut.LocalConstruct.kerSpec` (def)
+- `Iut.Concrete.LocalConstruct.Haar`:
+  - `Iut.LocalConstruct.instMeasurableSpacePadic_iut` (def)
+  - `Iut.LocalConstruct.mulPadic` (def)
+  - `Iut.LocalConstruct.padicCoset` (def)
 - `Iut.Concrete.LocalConstruct.Integral`:
   - `Iut.LocalConstruct.IntegralTuple` (def)
   - `Iut.LocalConstruct.factorMkₗ` (def) **S**
@@ -191,9 +197,12 @@ Reason: concrete local theory of the Corollary 3.12 variant (fields, tensor pack
   - `Iut.LocalConstruct.archField` (def) **S**
   - `Iut.LocalConstruct.archPlace` (def) **S**
   - `Iut.LocalConstruct.baseField` (def) **S**
+  - `Iut.LocalConstruct.completionCongr` (def) **S**
   - `Iut.LocalConstruct.factorAlgebraMap` (def) **S**
   - `Iut.LocalConstruct.factorMk` (def) **S**
   - `Iut.LocalConstruct.finPart` (def) **S**
+  - `Iut.LocalConstruct.incl` (def) **S**
+  - `Iut.LocalConstruct.inclFactor` (def) **S**
   - `Iut.LocalConstruct.instAlgebraFactor'` (def) **S**
   - `Iut.LocalConstruct.instAlgebraPadicValNatPrimeFactor` (def) **S**
   - `Iut.LocalConstruct.instAlgebraRealArchFactor` (def) **S**
@@ -214,6 +223,10 @@ Reason: concrete local theory of the Corollary 3.12 variant (fields, tensor pack
   - `Iut.LocalConstruct.padicCast` (def) **S**
   - `Iut.LocalConstruct.padicEmb` (def) **S**
   - `Iut.LocalConstruct.ratHom` (def) **S**
+- `Iut.Concrete.LocalConstruct.ScaleVolume`:
+  - `Iut.LocalConstruct.unitModulus` (def)
+- `Iut.Concrete.LocalConstruct.TensorIntegral`:
+  - `Iut.LocalConstruct.primeUnit` (def)
 - `Iut.Concrete.LocalConstruct.Volume`:
   - `Iut.LocalConstruct.componentVol` (def) **S**
   - `Iut.LocalConstruct.haar` (def) **S**
@@ -225,6 +238,7 @@ Reason: concrete local theory of the Corollary 3.12 variant (fields, tensor pack
   - `Iut.completionAt` (def) **S**
   - `Iut.inertDeg` (def) **S**
   - `Iut.localDeg` (def) **S**
+  - `Iut.ordp` (def) **S**
   - `Iut.placeWeight` (def) **S**
   - `Iut.ramIdx` (def) **S**
 - `Iut.Concrete.ThetaLocalConstruct.Data`:
