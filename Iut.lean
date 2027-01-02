@@ -15,6 +15,7 @@ import Iut.Abc.FunctionFieldSzpiro
 import Iut.Abc.P24Table
 import Iut.Abc.Target
 import Iut.Anabelian.AdicCompletion
+import Iut.Anabelian.AndreProfCompletion
 import Iut.Anabelian.CanLift
 import Iut.Anabelian.CanLiftArithClosed
 import Iut.Anabelian.CoreAscent
@@ -803,6 +804,7 @@ import Iut.Multiradial.ThetaLink.Link
 import Iut.Multiradial.ThetaLink.PilotStrip
 import Iut.Multiradial.ThetaPilotCompare
 import Iut.Multiradial.Thm311
+import Iut.NonVacuity.ModelAndreProfCompletion
 import Iut.NonVacuity.ModelTempProfCompletion
 import Iut.NonVacuity.Phase1Hyp
 import Iut.NonVacuity.ThetaData
